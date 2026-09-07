@@ -4,22 +4,16 @@ import Ficha from "./componentes/Ficha.jsx";
 import Repaso from "./componentes/Repaso.jsx";
 import Buscador from "./componentes/Buscador.jsx";
 import Ruta from "./componentes/Ruta.jsx";
+import Bloque from "./componentes/Bloque.jsx";
 import { FICHAS, cargarFicha } from "./datos/fichas/index.js";
 import { TEMAS } from "./datos/temario.js";
 import { leerProgreso, guardarProgreso, exportarProgreso, leerArchivoProgreso } from "./almacen.js";
 import { programar, hoyISO, contarVencidas } from "./repaso.js";
+import { parsearRuta } from "./rutas.js";
 
-/* Enrutado por hash, sin dependencias: #/ para el plan, #/ficha/5.02 para una
-   ficha, #/repaso para el repaso espaciado, #/buscar para la búsqueda y
-   #/ruta para la ruta de estudio. */
-function rutaActual() {
-  const h = window.location.hash.replace(/^#\/?/, "");
-  if (h.startsWith("ficha/")) return { vista: "ficha", codigo: h.slice(6) };
-  if (h === "repaso") return { vista: "repaso" };
-  if (h === "ruta") return { vista: "ruta" };
-  if (h.startsWith("buscar")) return { vista: "buscar", q: decodeURIComponent(h.slice(7)) };
-  return { vista: "plan" };
-}
+/* El análisis del hash vive en rutas.js, que es una función pura y se puede
+   probar sin navegador. Aquí solo se lee la barra de direcciones. */
+const rutaActual = () => parsearRuta(window.location.hash);
 
 export default function App() {
   const [ruta, setRuta] = useState(rutaActual);
@@ -127,6 +121,7 @@ export default function App() {
   );
 
   const irAFicha = (codigo) => { window.location.hash = `#/ficha/${codigo}`; };
+  const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
   const irARepaso = () => { window.location.hash = "#/repaso"; };
   const irABuscar = () => { window.location.hash = "#/buscar"; };
   const irARuta = () => { window.location.hash = "#/ruta"; };
@@ -170,12 +165,24 @@ export default function App() {
           estudiados={estado.estudiados}
           alternar={alternar}
           irAFicha={irAFicha}
+          irABloque={irABloque}
           reiniciar={() => setEstado({ estudiados: {}, notas: {}, repaso: {} })}
           exportar={() => exportarProgreso(estado)}
           importar={importar}
           preguntas={preguntas}
           repaso={estado.repaso}
           irARepaso={irARepaso}
+        />
+      )}
+
+      {ruta.vista === "bloque" && (
+        <Bloque
+          id={ruta.bloque}
+          estudiados={estado.estudiados}
+          alternar={alternar}
+          irAFicha={irAFicha}
+          irABloque={irABloque}
+          volver={volver}
         />
       )}
 

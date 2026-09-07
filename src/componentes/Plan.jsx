@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useRef } from "react";
-import { BLOQUES, TEMAS, NIVELES } from "../datos/temario.js";
+import { BLOQUES, BLOQUES_POR_AREA, TEMAS, NIVELES } from "../datos/temario.js";
 import { FICHAS } from "../datos/fichas/index.js";
 import { resumen, hoyISO } from "../repaso.js";
 
@@ -51,7 +51,7 @@ function TarjetaRepaso({ preguntas, repaso, estudiados, irARepaso }) {
   );
 }
 
-export default function Plan({ estudiados, alternar, irAFicha, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
+export default function Plan({ estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
   const campoArchivo = useRef(null);
   const [vista, setVista] = useState("bloques");
   const [busqueda, setBusqueda] = useState("");
@@ -90,7 +90,7 @@ export default function Plan({ estudiados, alternar, irAFicha, reiniciar, export
 
   return (
     <div className="envoltorio">
-      <p className="eyebrow">{total} temas · {BLOQUES.length} bloques · Cuatro niveles</p>
+      <p className="eyebrow">{total} temas · {BLOQUES.length} bloques · {BLOQUES_POR_AREA.length} áreas</p>
       <h1 className="titular">
         Economía, Finanzas,
         <br />
@@ -103,9 +103,19 @@ export default function Plan({ estudiados, alternar, irAFicha, reiniciar, export
       </p>
 
       <div className="matriz" role="group" aria-label={`Mapa de los ${TEMAS.length} temas`}>
-        {BLOQUES.map((bl) => (
+        {BLOQUES_POR_AREA.map((area) => (
+          <div className="matrizArea" key={area.id} role="group" aria-label={area.nombre}>
+            <p className="matrizAreaTit">{area.nombre}</p>
+            {area.bloques.map((bl) => (
           <div className="matrizFila" key={bl.id}>
-            <span className="matrizNum">{bl.id}</span>
+            <button
+              className="matrizNum"
+              onClick={() => irABloque(bl.id)}
+              title={`${bl.nombre} — ver el índice del bloque`}
+              aria-label={`Bloque ${bl.id}, ${bl.nombre}`}
+            >
+              {bl.id}
+            </button>
             {TEMAS.filter((tm) => tm.bloque === bl.id).map((tm) => {
               const on = !!estudiados[tm.codigo];
               const dentro = visibles.has(tm.codigo);
@@ -120,6 +130,8 @@ export default function Plan({ estudiados, alternar, irAFicha, reiniciar, export
                 />
               );
             })}
+          </div>
+            ))}
           </div>
         ))}
       </div>
@@ -195,25 +207,38 @@ export default function Plan({ estudiados, alternar, irAFicha, reiniciar, export
       )}
 
       {vista === "bloques" &&
-        BLOQUES.map((bl) => {
+        BLOQUES_POR_AREA.flatMap((area) => {
+          /* La cabecera del área solo se pinta si algún bloque suyo sobrevive
+             al filtro; si no, quedarían rótulos huérfanos sobre nada. */
+          const conTemas = area.bloques.filter((bl) =>
+            filtrados.some((tm) => tm.bloque === bl.id)
+          );
+          if (!conTemas.length) return [];
+          return [
+            <p className="areaTit" key={`area-${area.id}`}>
+              {area.nombre} <span className="areaDesc">{area.desc}</span>
+            </p>,
+            ...conTemas.map((bl) => {
           const lista = filtrados.filter((tm) => tm.bloque === bl.id);
-          if (!lista.length) return null;
           const hechosBl = lista.filter((tm) => estudiados[tm.codigo]).length;
           return (
             <section className="seccion" key={bl.id}>
-              <div className="seccionCab">
+              <button className="seccionCab seccionCabEnlace" onClick={() => irABloque(bl.id)}>
                 <span className="seccionNum">{String(bl.id).padStart(2, "0")}</span>
                 <h2 className="seccionTit">{bl.nombre}</h2>
                 <span className="seccionCont">
                   {hechosBl}/{lista.length}
+                  <span className="seccionIr" aria-hidden="true">→</span>
                 </span>
-              </div>
+              </button>
               <p className="seccionDesc">{bl.resumen}</p>
               {lista.map((tm) => (
                 <FilaTema key={tm.codigo} tema={tm} estudiado={!!estudiados[tm.codigo]} abrir={abrir} />
               ))}
             </section>
           );
+            }),
+          ];
         })}
 
       {vista === "itinerario" &&

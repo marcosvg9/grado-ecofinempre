@@ -11,6 +11,7 @@ export const NIVELES = {
 export const BLOQUES = [
   {
     id: 1,
+    area: "nucleo",
     nombre: "Fundamentos y método económico",
     resumen: "Cómo piensa un economista y con qué unidades mide.",
     temas: [
@@ -29,6 +30,7 @@ export const BLOQUES = [
   },
   {
     id: 2,
+    area: "nucleo",
     nombre: "Microeconomía",
     resumen: "Decisiones individuales y funcionamiento de los mercados.",
     temas: [
@@ -48,6 +50,7 @@ export const BLOQUES = [
   },
   {
     id: 3,
+    area: "nucleo",
     nombre: "Macroeconomía",
     resumen: "Agregados, ciclo, política económica y crecimiento.",
     temas: [
@@ -66,6 +69,7 @@ export const BLOQUES = [
   },
   {
     id: 4,
+    area: "metodo",
     nombre: "Métodos cuantitativos y econometría",
     resumen: "Las herramientas que convierten datos en afirmaciones defendibles.",
     temas: [
@@ -83,6 +87,7 @@ export const BLOQUES = [
   },
   {
     id: 5,
+    area: "empresa",
     nombre: "Contabilidad financiera",
     resumen: "Cómo se registra y se presenta la actividad de una empresa.",
     temas: [
@@ -104,6 +109,7 @@ export const BLOQUES = [
   },
   {
     id: 6,
+    area: "empresa",
     nombre: "Contabilidad de gestión y análisis",
     resumen: "Costes hacia dentro, diagnóstico hacia fuera.",
     temas: [
@@ -121,6 +127,7 @@ export const BLOQUES = [
   },
   {
     id: 7,
+    area: "empresa",
     nombre: "Finanzas corporativas",
     resumen: "Qué invertir, cómo financiarlo y cuánto vale el resultado.",
     temas: [
@@ -138,6 +145,7 @@ export const BLOQUES = [
   },
   {
     id: 8,
+    area: "empresa",
     nombre: "Mercados financieros e inversión",
     resumen: "Precios de los activos, riesgo y carteras.",
     temas: [
@@ -156,6 +164,7 @@ export const BLOQUES = [
   },
   {
     id: 9,
+    area: "empresa",
     nombre: "Dirección de empresas",
     resumen: "El bloque propio de ADE: estrategia, personas, mercado y operaciones.",
     temas: [
@@ -173,6 +182,7 @@ export const BLOQUES = [
   },
   {
     id: 10,
+    area: "nacional",
     nombre: "Economía española y contabilidad nacional",
     resumen: "Aplicación al caso español y al marco estadístico oficial.",
     temas: [
@@ -191,6 +201,7 @@ export const BLOQUES = [
   },
   {
     id: 11,
+    area: "nucleo",
     nombre: "Historia económica",
     resumen: "Los hechos que dieron origen a los modelos, y por qué unos países se hicieron ricos.",
     temas: [
@@ -208,6 +219,7 @@ export const BLOQUES = [
   },
   {
     id: 12,
+    area: "nacional",
     nombre: "Cuentas de los sectores institucionales",
     resumen: "La anatomía del SEC 2010: qué hay dentro de cada cuenta, operación por operación.",
     temas: [
@@ -225,6 +237,7 @@ export const BLOQUES = [
   },
   {
     id: 13,
+    area: "nacional",
     nombre: "Operaciones y activos del SEC 2010",
     resumen: "Qué hay exactamente dentro de cada operación y de cada activo, con ejemplos reconocibles.",
     temas: [
@@ -242,6 +255,7 @@ export const BLOQUES = [
   },
   {
     id: 14,
+    area: "empresa",
     nombre: "Derecho de la empresa",
     resumen: "Las reglas que deciden quién responde de qué, y por qué una decisión de forma jurídica es una decisión económica.",
     temas: [
@@ -259,6 +273,7 @@ export const BLOQUES = [
   },
   {
     id: 15,
+    area: "metodo",
     nombre: "Ajuste estacional y series oficiales",
     resumen: "Cómo se produce de verdad una serie ajustada: pre-ajuste, descomposición, diagnóstico y conciliación, con JDemetra+ como herramienta.",
     temas: [
@@ -278,6 +293,7 @@ export const BLOQUES = [
   },
   {
     id: 16,
+    area: "metodo",
     nombre: "Series temporales jerárquicas",
     resumen: "Cómo lograr que las previsiones de las partes sumen la del total, y por qué imponer esa coherencia además las mejora.",
     temas: [
@@ -295,6 +311,7 @@ export const BLOQUES = [
   },
   {
     id: 17,
+    area: "publico",
     nombre: "Fiscalidad española",
     resumen: "Los tributos como norma: quién realiza el hecho imponible, sobre qué base y con qué cuota.",
     temas: [
@@ -312,6 +329,7 @@ export const BLOQUES = [
   },
   {
     id: 18,
+    area: "publico",
     nombre: "Presupuesto y financiación pública",
     resumen: "Cómo se decide, se aprueba, se ejecuta y se controla el gasto de las administraciones.",
     temas: [
@@ -327,6 +345,30 @@ export const BLOQUES = [
   },
 ];
 
+
+/* Agrupación de los bloques en cinco áreas. Es solo una capa de lectura:
+   con 18 bloques, una lista plana ya no se abarca de un vistazo. Los códigos
+   NO dependen de esto y no se tocan — el progreso guardado y los identificadores
+   de repaso están indexados por código, y renumerar equivale a reasignar en
+   silencio lo que cada persona lleva estudiado.
+
+   Los grupos salen del grafo de prerrequisitos, no de una intuición: 4→15→16,
+   10→12→13, 10→17→18 y 3→11 son las cadenas que más aristas concentran. Por eso
+   dos bloques quedan fuera de su tramo numérico —el 11 va con 1-3 y el 14 con
+   5-9—, y la matriz los muestra junto a los suyos conservando su número. */
+export const AREAS = [
+  { id: "nucleo", nombre: "Núcleo económico", desc: "Cómo funciona una economía y de dónde vienen sus ideas." },
+  { id: "metodo", nombre: "Método cuantitativo", desc: "Las herramientas con las que se mide y se contrasta." },
+  { id: "empresa", nombre: "Empresa", desc: "Cómo se registra, se financia, se dirige y se regula una empresa." },
+  { id: "nacional", nombre: "Contabilidad nacional", desc: "El sistema con el que un país se mide a sí mismo." },
+  { id: "publico", nombre: "Sector público", desc: "De dónde sale el dinero público y cómo se decide su destino." },
+];
+
+/* Los bloques de cada área, en su orden numérico. */
+export const BLOQUES_POR_AREA = AREAS.map((a) => ({
+  ...a,
+  bloques: BLOQUES.filter((bl) => bl.area === a.id),
+}));
 
 // Aplanamos la estructura y generamos códigos tipo 3.07
 export const TEMAS = BLOQUES.flatMap((bl) =>

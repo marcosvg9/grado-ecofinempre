@@ -64,7 +64,21 @@ p.parrafo, .errorD, .respuesta, .fuente, .destacado .lista li {
 /* --- Matriz 10x10 --- */
 .matriz { display: flex; flex-direction: column; gap: 3px; margin: 0 0 10px; }
 .matrizFila { display: flex; gap: 3px; align-items: center; }
-.matrizNum { font-family: var(--mono); font-size: 10px; width: 18px; text-align: right; color: var(--tinta2); flex: none; }
+/* El número de fila abre el índice del bloque. Es un botón, pero tiene que
+   seguir leyéndose como una etiqueta: la matriz ya está llena de cosas que
+   piden ser pulsadas y otro elemento con aspecto de botón la ensuciaría. */
+.matrizNum { font-family: var(--mono); font-size: 10px; width: 18px; text-align: right; color: var(--tinta2); flex: none; padding: 0; border: none; background: none; cursor: pointer; line-height: 1; }
+.matrizNum:hover { color: var(--acento); text-decoration: underline; }
+.matrizNum:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 2px; }
+
+/* Rótulos de área. Con 18 bloques la matriz dejó de abarcarse de un vistazo:
+   estos separadores la parten en cinco tramos legibles. */
+.matrizArea { display: flex; flex-direction: column; gap: 3px; }
+.matrizArea + .matrizArea { margin-top: 12px; }
+.matrizAreaTit { font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tinta2); margin: 0 0 3px 22px; }
+.areaTit { font-family: var(--mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tinta); margin: 30px 0 4px; padding-bottom: 5px; border-bottom: 1px solid var(--linea); }
+.areaTit:first-of-type { margin-top: 12px; }
+.areaDesc { text-transform: none; letter-spacing: 0; color: var(--tinta2); margin-left: 8px; }
 .celda { flex: 1 1 0; height: 16px; border: none; padding: 0; cursor: pointer; border-radius: 1px; transition: transform .12s ease, opacity .12s ease; }
 .celda:hover { transform: scaleY(1.5); }
 .celda:focus-visible { outline: 2px solid var(--tinta); outline-offset: 1px; }
@@ -95,6 +109,29 @@ p.parrafo, .errorD, .respuesta, .fuente, .destacado .lista li {
 /* --- Secciones y listas de temas --- */
 .seccion { margin: 0 0 38px; }
 .seccionCab { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--linea); padding-bottom: 7px; margin-bottom: 10px; }
+/* La cabecera de bloque del plan es ahora un enlace al índice del bloque. */
+.seccionCabEnlace { width: 100%; text-align: left; background: none; border-top: none; border-left: none; border-right: none; font-family: inherit; color: inherit; cursor: pointer; }
+.seccionCabEnlace:hover .seccionTit { color: var(--acento); }
+.seccionCabEnlace:hover .seccionIr { opacity: 1; transform: translateX(2px); }
+.seccionCabEnlace:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.seccionIr { margin-left: 8px; opacity: 0; transition: opacity .12s, transform .12s; }
+
+/* Índice de un bloque: cada tema con su idea clave debajo. */
+.indiceBloque { list-style: none; margin: 0 0 30px; padding: 0; }
+.indiceTema { border-bottom: 1px solid var(--linea); padding: 14px 0 12px; }
+.indiceCab { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; padding: 0; border: none; background: none; font-family: inherit; color: inherit; cursor: pointer; }
+.indiceCab[disabled] { cursor: default; }
+.indiceCab:not([disabled]):hover .tituloTema { color: var(--acento); }
+.indiceCab:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.indiceTema[data-hecho="true"] .tituloTema { color: var(--tinta2); }
+.indiceIdea { font-size: 14px; line-height: 1.55; color: var(--tinta2); margin: 7px 0 0 78px; }
+.indicePie { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 0 78px; }
+.indiceFuente { font-family: var(--mono); font-size: 10px; color: var(--tinta2); }
+.nivelPastilla { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; }
+
+@media (max-width: 560px) {
+  .indiceIdea, .indicePie { margin-left: 0; }
+}
 .seccionNum { font-family: var(--mono); font-size: 11px; color: var(--tinta2); letter-spacing: .12em; }
 .seccionTit { font-family: var(--serif); font-weight: 400; font-size: 20px; margin: 0; }
 .seccionDesc { font-size: 13px; color: var(--tinta2); margin: 0 0 4px; }

@@ -1,0 +1,128 @@
+import React, { useMemo } from "react";
+import { BLOQUES, AREAS, TEMAS, NIVELES } from "../datos/temario.js";
+import { FICHAS } from "../datos/fichas/index.js";
+
+/* Índice de un bloque.
+
+   No repite lo que ya hace el plan. El plan es un mapa de los 190 temas y
+   responde a «dónde estoy»; esto responde a «de qué va este bloque», y por
+   eso muestra la idea clave de cada tema, que en el plan solo se ve abriendo
+   el panel de uno en uno. Es la vista que faltaba para poder leer un bloque
+   entero de un tirón antes de decidir por dónde entrar. */
+export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, volver }) {
+  const bloque = BLOQUES.find((bl) => bl.id === id);
+  const temas = useMemo(() => TEMAS.filter((tm) => tm.bloque === id), [id]);
+
+  /* Anterior y siguiente dentro del área, no del número: si el 11 se lee con
+     el 1-3, saltar de él al 12 sería devolver a la persona a otra parte del
+     temario. */
+  const area = bloque && AREAS.find((a) => a.id === bloque.area);
+  const hermanos = useMemo(
+    () => (bloque ? BLOQUES.filter((bl) => bl.area === bloque.area) : []),
+    [bloque]
+  );
+
+  if (!bloque) {
+    return (
+      <div className="envoltorio estrecho">
+        <p className="vacio">
+          No hay ningún bloque con el número {id}.{" "}
+          <button className="navEnlace" onClick={volver}>Volver al plan</button>
+        </p>
+      </div>
+    );
+  }
+
+  const i = hermanos.findIndex((bl) => bl.id === bloque.id);
+  const anterior = hermanos[i - 1] || null;
+  const siguiente = hermanos[i + 1] || null;
+
+  const hechos = temas.filter((tm) => estudiados[tm.codigo]).length;
+  const conFicha = temas.filter((tm) => FICHAS[tm.codigo]).length;
+  const porNivel = [1, 2, 3, 4]
+    .map((n) => ({ n, cuantos: temas.filter((tm) => tm.n === n).length }))
+    .filter((x) => x.cuantos);
+
+  return (
+    <div className="envoltorio estrecho">
+      <div className="metaFicha">
+        <span>Bloque {String(bloque.id).padStart(2, "0")}</span>
+        <span>·</span>
+        <span>{area ? area.nombre : "Sin área"}</span>
+        <span>·</span>
+        <span>{temas.length} temas</span>
+        <span>·</span>
+        <span>{conFicha === temas.length ? "todos con ficha" : `${conFicha} con ficha`}</span>
+      </div>
+
+      <h1 className="titular">{bloque.nombre}</h1>
+      <p className="nucleo">{bloque.resumen}</p>
+
+      <div className="barraProgreso">
+        <span className="cuenta">
+          {hechos}
+          <span> / {temas.length} estudiados</span>
+        </span>
+        <span className="nota">
+          {porNivel.map(({ n, cuantos }) => (
+            <span className="nivelPastilla" key={n}>
+              <i className="punto" style={{ background: NIVELES[n].color }} />
+              {cuantos} de nivel {n}
+            </span>
+          ))}
+        </span>
+      </div>
+
+      <ol className="indiceBloque">
+        {temas.map((tm) => {
+          const tieneFicha = !!FICHAS[tm.codigo];
+          const hecho = !!estudiados[tm.codigo];
+          return (
+            <li className="indiceTema" key={tm.codigo} data-hecho={hecho ? "true" : undefined}>
+              <button
+                className="indiceCab"
+                onClick={() => (tieneFicha ? irAFicha(tm.codigo) : null)}
+                disabled={!tieneFicha}
+                aria-label={`${tm.codigo}. ${tm.t}${tieneFicha ? "" : " (sin ficha)"}`}
+              >
+                <span className="barraNivel" style={{ background: NIVELES[tm.n].color }} />
+                <span className="codigo">{tm.codigo}</span>
+                <span className="tituloTema">
+                  {tm.t}
+                  {tieneFicha && <span className="insignia">Ficha</span>}
+                </span>
+              </button>
+              <p className="indiceIdea">{tm.k}</p>
+              <p className="indicePie">
+                <span className="indiceFuente">{tm.b}</span>
+                <button
+                  className="botonMini"
+                  style={{ marginLeft: "auto" }}
+                  onClick={() => alternar(tm.codigo)}
+                >
+                  {hecho ? "Marcar pendiente" : "Marcar estudiado"}
+                </button>
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="pieFicha">
+        <button className="botonMini" style={{ marginLeft: 0 }} onClick={volver}>
+          Volver al plan
+        </button>
+        {anterior && (
+          <button className="botonMini" onClick={() => irABloque(anterior.id)}>
+            ← {String(anterior.id).padStart(2, "0")} {anterior.nombre}
+          </button>
+        )}
+        {siguiente && (
+          <button className="botonMini" onClick={() => irABloque(siguiente.id)}>
+            {String(siguiente.id).padStart(2, "0")} {siguiente.nombre} →
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
