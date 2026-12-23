@@ -65,7 +65,7 @@ export function textosDeFicha(ficha) {
       v.forEach((x) => meter(x, seccion, esDestacado));
     } else if (v && typeof v === "object") {
       for (const k of Object.keys(v)) {
-        if (k === "tipo" || k === "color" || k === "puntos" || k === "clase") continue;
+        if (k === "url" || k === "tipo" || k === "color" || k === "puntos" || k === "clase") continue;
         if (k === "modo" || k === "ancla" || k === "alto" || k === "dominio") continue;
         meter(v[k], seccion, esDestacado);
       }

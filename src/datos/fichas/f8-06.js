@@ -9,8 +9,8 @@ export default {
   tiempo: "5 h",
   nucleo:
     "Si el riesgo específico se elimina diversificando, solo puede remunerarse el que no se puede diversificar. El CAPM convierte esa idea en una relación lineal entre rentabilidad exigida y beta, y su valor está más en la intuición que ofrece que en su capacidad de ajustar los datos.",
-  requiere: "8.05 Diversificación · 7.05 Coste de capital",
-  abre: "8.07 Eficiencia de mercados · 8.10 Gestión de riesgos",
+  requiere: "8.05 Diversificación",
+  abre: "7.05 Coste de capital · 8.07 Eficiencia de mercados · 8.10 Gestión de riesgos",
   secciones: [
     {
       titulo: "Desarrollo",

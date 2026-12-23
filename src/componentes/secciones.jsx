@@ -209,6 +209,7 @@ function Preguntas({ items }) {
   return items.map((p, i) => (
     <div className="pregunta" key={i}>
       <p className="preguntaT">{enLinea(p.q)}</p>
+      <textarea className="borrador" rows="2" placeholder="Tu borrador se borra al salir de la ficha…" aria-label={"Tu respuesta a la pregunta "+(i+1)} />
       {vistas[i] ? (
         <p className="respuesta">{enLinea(p.a)}</p>
       ) : (
@@ -228,11 +229,10 @@ function Preguntas({ items }) {
    que uno comete es más informativo que la respuesta correcta. */
 const LETRAS = "abcdefgh";
 
-/* En las primeras siete materias, cada vez que se abre un test se barajan
+/* Cada vez que se abre un test se barajan
    sus opciones. Opciones y explicaciones viajan siempre juntas. */
 function aleatorizarTest(items, codigo) {
-  const bloque = Number(codigo?.split(".")[0]);
-  if (!Number.isInteger(bloque) || bloque > 7) return items;
+
 
   return items.map((p) => {
     const n = p.opciones.length;
@@ -249,7 +249,8 @@ function aleatorizarTest(items, codigo) {
 }
 
 function Test({ items = [], nota, codigo }) {
-  const preguntas = useMemo(() => aleatorizarTest(items, codigo), [items, codigo]);
+  const [vuelta, setVuelta] = useState(0);
+  const preguntas = useMemo(() => aleatorizarTest(items, codigo), [items, codigo, vuelta]);
   const [elegidas, setElegidas] = useState({});
   const respondidas = Object.keys(elegidas).length;
   const aciertos = preguntas.reduce((n, p, i) => n + (elegidas[i] === p.correcta ? 1 : 0), 0);
@@ -294,7 +295,7 @@ function Test({ items = [], nota, codigo }) {
       {completo && (
         <p className="testMarcador">
           <strong>{aciertos} de {items.length}.</strong>
-          <button className="preguntaBtn" onClick={() => setElegidas({})}>Repetir</button>
+          <button className="preguntaBtn" onClick={() => {setElegidas({});setVuelta(v=>v+1);}}>Repetir</button>
         </p>
       )}
       {nota && <p className="respuesta" style={{ marginTop: 12 }}>{enLinea(nota)}</p>}
@@ -303,9 +304,11 @@ function Test({ items = [], nota, codigo }) {
 }
 
 /* --- Bloque destacado (puente con contabilidad nacional, avisos) --- */
-function Destacado({ parrafos = [], lista = [], cierre }) {
+function Destacado({ titulo, texto, parrafos = [], lista = [], cierre }) {
   return (
     <div className="destacado">
+      {titulo && <h3>{enLinea(titulo)}</h3>}
+      {texto && <p className="parrafo">{enLinea(texto)}</p>}
       {parrafos.map((t, i) => (
         <p className="parrafo" key={i} style={{ marginBottom: 12 }}>
           {enLinea(t)}
@@ -331,8 +334,8 @@ function Destacado({ parrafos = [], lista = [], cierre }) {
 function Fuentes({ items }) {
   return items.map((f, i) => (
     <p className="fuente" key={i}>
-      <b>{f.ref}</b>
-      {f.nota ? ` — ${f.nota}` : ""}
+      <b>{f.url ? <a href={f.url} target="_blank" rel="noopener noreferrer" className="refFicha">{f.ref ?? f.t} ↗</a> : (f.ref ?? f.t)}</b>
+      {(f.nota || f.d) && <> — {enLinea(f.nota ?? f.d)}</>}
     </p>
   ));
 }

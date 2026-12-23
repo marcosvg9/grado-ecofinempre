@@ -1,4 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
+import Itinerarios from "./componentes/Itinerarios.jsx";
+import {porItinerario} from "./itinerarios.js";
+import Laboratorio from "./componentes/Laboratorio.jsx";
+import {registrarTaller} from "./coyuntura.js";
+import { registrar, fechaLocal } from "./practica.js";
 import Plan from "./componentes/Plan.jsx";
 import Ficha from "./componentes/Ficha.jsx";
 import Repaso from "./componentes/Repaso.jsx";
@@ -17,9 +22,10 @@ const rutaActual = () => parsearRuta(window.location.hash);
 
 export default function App() {
   const [ruta, setRuta] = useState(rutaActual);
+  const [sinGuardar, avisar] = useState(false);
   const [estado, setEstado] = useState(() => leerProgreso());
   const [ficha, setFicha] = useState(null);
-  const [cargando, setCargando] = useState(false);
+  const [errorFicha, setErrorFicha] = useState(null);
   const [preguntas, setPreguntas] = useState(null);
   const [indiceBusqueda, setIndiceBusqueda] = useState(null);
 
@@ -50,7 +56,7 @@ export default function App() {
   }, [ruta.vista, indiceBusqueda]);
 
   useEffect(() => {
-    guardarProgreso(estado);
+    avisar(!guardarProgreso(estado));
   }, [estado]);
 
   /* Barra inclinada para buscar desde cualquier sitio, salvo si se está
@@ -68,15 +74,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (ruta.vista === "ficha" && FICHAS[ruta.codigo]) {
-      setCargando(true);
-      cargarFicha(ruta.codigo).then((f) => {
-        setFicha(f);
-        setCargando(false);
-      });
-    } else {
-      setFicha(null);
+    let vigente = true;
+    setErrorFicha(null);
+    setFicha(null);
+    if (ruta.vista === "ficha" && Object.hasOwn(FICHAS,ruta.codigo)) {
+      cargarFicha(ruta.codigo)
+        .then(f => { if (vigente) setFicha(f); })
+        .catch(() => { if (vigente) setErrorFicha(ruta.codigo); });
     }
+    return () => { vigente = false; };
   }, [ruta]);
 
   const alternar = useCallback((codigo) => {
@@ -86,6 +92,20 @@ export default function App() {
       else estudiados[codigo] = new Date().toISOString().slice(0, 10);
       return { ...prev, estudiados };
     });
+  }, []);
+
+  const anotar = useCallback((id,resultado) => {
+    const hoy = fechaLocal();
+    setEstado(prev => ({ ...prev, practicas: {
+      ...prev.practicas, [id]: registrar(prev.practicas?.[id], resultado, hoy),
+    }}));
+  }, []);
+
+  const anotarTaller = useCallback((id,puntos) => {
+    const hoy=fechaLocal();
+    setEstado(prev=>({...prev,talleres:{
+      ...prev.talleres,[id]:registrarTaller(prev.talleres?.[id],puntos,hoy),
+    }}));
   }, []);
 
   const calificar = useCallback((id, acierto) => {
@@ -110,9 +130,11 @@ export default function App() {
       const plural = (n, singular, prural) => `${n} ${n === 1 ? singular : prural}`;
       const aviso =
         `El archivo contiene ${plural(estudiados, "ficha estudiada", "fichas estudiadas")} ` +
-        `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}.` +
+        `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}. Casos con intentos · ${Object.keys(r.estado.practicas || {}).length}.` +
+        ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
+        ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá tus prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -120,6 +142,10 @@ export default function App() {
     [estado]
   );
 
+  const rutaPersonal=porItinerario[estado.perfil?.activo];
+  const datosRuta={
+    perfil:estado.perfil, estudiados:estado.estudiados, historial:estado.practicas||{},
+  };
   const irAFicha = (codigo) => { window.location.hash = `#/ficha/${codigo}`; };
   const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
   const irARepaso = () => { window.location.hash = "#/repaso"; };
@@ -137,15 +163,18 @@ export default function App() {
     <>
       <nav className="navSuperior">
         <div className="interior">
-          <span className="marca">Grado autodidacta</span>
+          <a className="identidad" href="#/">Grado autodidacta</a>
           <button className="navEnlace" data-activo={ruta.vista === "plan"} onClick={volver}>
             Plan
+          </button>
+          <button className="navEnlace" data-activo={ruta.vista === "laboratorio"} onClick={() => {window.location.hash="#/laboratorio";}}>
+            Laboratorio
           </button>
           <button className="navEnlace" data-activo={ruta.vista === "repaso"} onClick={irARepaso}>
             Repaso
             {vencidas > 0 && <i className="insigniaNav">{vencidas}</i>}
           </button>
-          <button className="navEnlace" data-activo={ruta.vista === "ruta"} onClick={irARuta}>
+          <button className="navEnlace" data-activo={ruta.vista === "ruta" || ruta.vista === "itinerario"} onClick={irARuta}>
             Ruta
           </button>
           <button className="navEnlace" data-activo={ruta.vista === "buscar"} onClick={irABuscar}>
@@ -159,14 +188,29 @@ export default function App() {
           </span>
         </div>
       </nav>
+      {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
+        El navegador ha bloqueado el guardado. Exporta tu progreso desde Plan antes de cerrar.
+      </div>}
+
+      {ruta.vista === "itinerario" && (
+        <Itinerarios key={ruta.id} id={ruta.id} {...datosRuta} banco={preguntas}
+          guardar={perfil=>setEstado(prev=>({...prev,perfil}))}/>
+      )}
+
+      {ruta.vista === "laboratorio" && (
+        <Laboratorio key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
+          talleres={estado.talleres} anotarTaller={anotarTaller}
+          empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
+      )}
 
       {ruta.vista === "plan" && (
         <Plan
-          estudiados={estado.estudiados}
+          {...datosRuta}
+          empresa={estado.empresa} talleres={estado.talleres}
           alternar={alternar}
           irAFicha={irAFicha}
           irABloque={irABloque}
-          reiniciar={() => setEstado({ estudiados: {}, notas: {}, repaso: {} })}
+          reiniciar={() => { if (window.confirm("¿Borrar todo el progreso de lectura, repaso, laboratorio, itinerarios y Arlanza de este navegador?")) setEstado({ estudiados: {}, notas: {}, repaso: {} }); }}
           exportar={() => exportarProgreso(estado)}
           importar={importar}
           preguntas={preguntas}
@@ -188,7 +232,7 @@ export default function App() {
 
       {ruta.vista === "ruta" && (
         <main className="interior contenido">
-          <Ruta estudiados={estado.estudiados} irAFicha={irAFicha} alternar={alternar} />
+          <Ruta {...datosRuta} irAFicha={irAFicha} alternar={alternar} />
         </main>
       )}
 
@@ -215,8 +259,8 @@ export default function App() {
         ))}
 
       {ruta.vista === "ficha" &&
-        (ficha ? (
-          <Ficha
+        (ficha && ficha.codigo === ruta.codigo ? (
+          <Ficha key={ficha.codigo} rutaPersonal={rutaPersonal}
             ficha={ficha}
             estudiado={!!estado.estudiados[ficha.codigo]}
             alternar={alternar}
@@ -227,7 +271,7 @@ export default function App() {
         ) : (
           <div className="envoltorio estrecho">
             <p className="vacio">
-              No hay ficha escrita para «{ruta.codigo}».{" "}
+              {!Object.hasOwn(FICHAS,ruta.codigo) ? "No existe esa ficha." : errorFicha === ruta.codigo ? "No se pudo cargar la ficha. Comprueba la conexión." : "Cargando ficha…"}{" "}
               <button className="navEnlace" onClick={volver}>Volver al plan</button>
             </p>
           </div>

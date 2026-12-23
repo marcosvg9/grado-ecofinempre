@@ -1,13 +1,30 @@
 /* Persistencia del progreso en el navegador.
    Una sola clave con todo el estado, para evitar escrituras dispersas. */
 
+import {TALLER} from "./coyuntura.js";
+import {esEscenario} from "./arlanza.js";
+import {porItinerario} from "./itinerarios.js";
+import { porId } from "./practica.js";
+
 const CLAVE = "grado-autodidacta:v1";
 
 export function leerProgreso() {
   try {
     const bruto = localStorage.getItem(CLAVE);
     const base = { estudiados: {}, notas: {}, repaso: {} };
-    return bruto ? { ...base, ...JSON.parse(bruto) } : base;
+    if(!bruto)return base;
+    const estado={ ...base, ...JSON.parse(bruto) };
+    // Las decisiones pueden haber quedado a medio guardar en una versión anterior.
+    if("empresa" in estado || "perfil" in estado || "talleres" in estado){
+      const leidos=validarProgreso(bruto).estado;
+      if(leidos?.empresa)estado.empresa=leidos.empresa;
+      else delete estado.empresa;
+      if(leidos?.perfil)estado.perfil=leidos.perfil;
+      else delete estado.perfil;
+      if(leidos?.talleres)estado.talleres=leidos.talleres;
+      else delete estado.talleres;
+    }
+    return estado;
   } catch (e) {
     // Modo privado o almacenamiento deshabilitado: se sigue en memoria.
     return { estudiados: {}, notas: {}, repaso: {} };
@@ -89,11 +106,64 @@ export function validarProgreso(bruto) {
     else descartados++;
   }
 
+  const practicas = {};
+  const fechaValida = f => typeof f==="string" && FECHA.test(f) && f<"9999-01-01" &&
+    Number.isFinite(Date.parse(f)) && new Date(f).toISOString().slice(0,10)===f;
+  for (const [codigo, h] of Object.entries(datos.practicas || {})) {
+    if (!Object.hasOwn(porId,codigo) || !esObjeto(h) || !fechaValida(h.ultima) ||
+        !["acierto","ayuda","error"].includes(h.resultado) ||
+        (h.resultado==="acierto" ? !fechaValida(h.inicio)||h.inicio>h.ultima : h.inicio!==null) ||
+        !Number.isSafeInteger(h.intentos) || h.intentos<1 ||
+        !Number.isSafeInteger(h.aciertos) || h.aciertos<0 || h.aciertos>h.intentos ||
+        (h.inicio && h.aciertos < (h.inicio===h.ultima?1:2))) { descartados++; continue; }
+    const {intentos,aciertos,ultima,inicio,resultado}=h;
+    practicas[codigo]={intentos,aciertos,ultima,inicio,resultado};
+  }
+  const extras={};
+  if ("talleres" in datos) {
+    const talleres={};
+    if(!esObjeto(datos.talleres))descartados++;
+    else for(const [id,h] of Object.entries(datos.talleres)){
+      if(!Object.hasOwn(TALLER,id)||!esObjeto(h)||!fechaValida(h.fecha)||
+         !Number.isSafeInteger(h.intentos)||h.intentos<1||
+         !Number.isInteger(h.ultimo)||!Number.isInteger(h.mejor)||
+         h.ultimo<0||h.mejor>4||h.ultimo>h.mejor||(h.intentos===1&&h.mejor!==h.ultimo)){
+        descartados++;continue;
+      }
+      const {intentos,ultimo,mejor,fecha}=h;
+      talleres[id]={intentos,ultimo,mejor,fecha};
+    }
+    if(Object.keys(talleres).length)extras.talleres=talleres;
+  }
+  if ("empresa" in datos) {
+    if(esEscenario(datos.empresa))extras.empresa=datos.empresa;
+    else descartados++;
+  }
+  if ("perfil" in datos) {
+    const resultados={};
+    const perfil=datos.perfil;
+    if(esObjeto(perfil?.resultados)){
+      for(const [id,r] of Object.entries(perfil.resultados)){
+        if(!Object.hasOwn(porItinerario,id) || !fechaValida(r?.fecha) ||
+           !Array.isArray(r.puntos) || r.puntos.length!==3 ||
+           !r.puntos.every(n=>Number.isInteger(n) && n>=0 && n<=2)){
+          descartados++;continue;
+        }
+        resultados[id]={puntos:r.puntos,fecha:r.fecha};
+      }
+    }
+    const ids=Object.keys(resultados);
+    if(ids.length){
+      const activo=typeof perfil.activo==="string" && ids.includes(perfil.activo)?perfil.activo:ids[0];
+      extras.perfil={activo,resultados};
+    } else descartados++;
+  }
+  const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
-  return { ok: true, estado: { estudiados, notas, repaso }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
+  return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }
 
 /* Lee un File del selector y lo valida. No toca el almacenamiento: quien

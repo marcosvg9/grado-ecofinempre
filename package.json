@@ -9,7 +9,8 @@
     "test": "node --test \"pruebas/*.test.mjs\"",
     "dev": "npm run indices && vite",
     "build": "npm run indices && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "portatil": "npm run indices && node herramientas/portatil.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -7,7 +7,7 @@ export default {
   bloque: "Finanzas corporativas",
   tiempo: "5 h",
   nucleo:
-    "El VAN mide cuánto valor crea un proyecto en euros de hoy y es el criterio correcto sin excepciones. La TIR es más intuitiva porque se expresa en porcentaje, y precisamente por eso falla al comparar proyectos de distinto tamaño, distinto perfil temporal o con flujos que cambian de signo más de una vez.",
+    "El VAN expresa el valor creado en euros de hoy. Para comparar inversiones conviene identificar el desembolso, la fecha de cada cobro, el riesgo y las alternativas disponibles. La TIR resume la rentabilidad en porcentaje, pero puede ordenar los proyectos de otra manera.",
   requiere: "7.01 Valor temporal del dinero · 7.02 Rentas",
   abre: "7.04 Flujos de caja libres · 7.05 Coste de capital",
   secciones: [
@@ -20,8 +20,8 @@ export default {
             "El **valor actual neto** responde a la única pregunta que importa en una decisión de inversión: ¿vale el proyecto más de lo que cuesta? Se descuentan todos los flujos futuros a la tasa que refleja su riesgo y se resta el desembolso inicial. Si el resultado es positivo, el proyecto crea valor por encima de lo que exigirían quienes aportan el dinero, y ese excedente pertenece a los accionistas.",
             "Sus propiedades son las que lo convierten en el criterio de referencia. Está expresado en **euros**, de modo que los VAN de proyectos distintos se pueden sumar. Incorpora explícitamente el **coste de oportunidad** a través de la tasa de descuento. Y respeta el objetivo de maximizar el valor de la empresa, que es lo que en última instancia se persigue.",
             "La **tasa interna de rentabilidad** es la tasa que anula el VAN, es decir, el rendimiento que el proyecto ofrece sobre el capital invertido. Su atractivo es evidente: un porcentaje se compara mentalmente con el coste de la financiación sin necesidad de explicar nada. Para un proyecto aislado con flujos convencionales —un desembolso seguido de entradas— aceptar si la TIR supera al coste de capital da el mismo veredicto que el VAN.",
-            "Los problemas aparecen en cuanto se sale de ese caso. Al **comparar proyectos mutuamente excluyentes**, la TIR puede ordenar al revés que el VAN, porque un porcentaje alto sobre poco dinero puede crear menos valor que uno moderado sobre mucho. Con **flujos no convencionales**, que cambian de signo más de una vez, puede haber varias TIR matemáticamente válidas o ninguna. Y la TIR lleva implícito un supuesto incómodo: que los flujos intermedios se reinvierten a la propia TIR, lo cual es dudoso justamente en los proyectos muy rentables.",
-            "Hay además dos situaciones que exigen criterios adicionales. Con **racionamiento de capital**, cuando el presupuesto no alcanza para todos los proyectos con VAN positivo, hay que ordenar por valor creado **por euro invertido**, lo que da el índice de rentabilidad. Y con **vidas útiles distintas**, comparar VAN directamente favorece al proyecto más largo, por lo que se recurre a la anualidad equivalente o a la cadena de reemplazo.",
+            "Al comparar proyectos excluyentes, la escala y el calendario de cobros pueden invertir la clasificación. Una TIR alta sobre una inversión pequeña puede crear menos valor que una tasa moderada en un proyecto mayor. Con varios cambios de signo puede haber varias TIR o ninguna admisible.",
+            "Si hay presupuesto limitado y proyectos indivisibles, compara las combinaciones viables por su VAN conjunto. Un índice de rentabilidad puede orientar la elección cuando las inversiones son divisibles. Para equipos sustituibles que prestan un servicio continuado durante vidas distintas, plantea una cadena de reemplazo o una anualidad equivalente.",
           ],
         },
         {
@@ -30,10 +30,10 @@ export default {
           filas: [
             { nom: "Proyecto aislado, flujos convencionales", sub: "Un desembolso y después entradas", cols: ["Sí, coincide con el VAN", "Cualquiera de los dos"] },
             { nom: "Proyectos excluyentes de distinto tamaño", sub: "Hay que elegir uno", cols: ["No, puede ordenar mal", "VAN"] },
-            { nom: "Proyectos con distinto perfil temporal", sub: "Uno cobra pronto y otro tarde", cols: ["No, hay tasa de corte", "VAN a la tasa correcta"] },
-            { nom: "Flujos que cambian de signo varias veces", sub: "Desmantelamientos, reinversiones", cols: ["No, TIR múltiple", "VAN o TIR modificada"] },
-            { nom: "Presupuesto limitado", sub: "No caben todos los proyectos buenos", cols: ["No directamente", "Índice de rentabilidad"] },
-            { nom: "Vidas útiles distintas", sub: "5 años frente a 10", cols: ["No", "Anualidad equivalente"] },
+            { nom: "Proyectos con distinto perfil temporal", sub: "Uno cobra pronto y otro tarde", cols: ["Puede cambiar el orden", "VAN a la tasa correcta"] },
+            { nom: "Flujos que cambian de signo varias veces", sub: "Desmantelamientos, reinversiones", cols: ["Puede haber varias TIR", "VAN o TIR modificada"] },
+            { nom: "Presupuesto limitado", sub: "No caben todos los proyectos buenos", cols: ["No directamente", "VAN del conjunto factible"] },
+            { nom: "Vidas útiles distintas", sub: "Sustituciones repetibles", cols: ["No", "Anualidad equivalente"] },
           ],
         },
       ],
@@ -48,7 +48,7 @@ export default {
             { nom: "Valor actual neto", sub: "Aceptar si es positivo. Elegir el mayor si son excluyentes.", cols: ["$\\mathrm{VAN} = -I_0 + \\sum_t \\dfrac{FC_t}{(1+k)^t}$"] },
             { nom: "Tasa interna de rentabilidad", sub: "Se resuelve numéricamente: no hay fórmula cerrada.", cols: ["$\\mathrm{VAN}(\\mathrm{TIR}) = 0$"] },
             { nom: "Índice de rentabilidad", sub: "Valor creado por euro invertido.", cols: ["$\\mathrm{IR} = \\dfrac{\\text{VA de los flujos}}{I_0}$"] },
-            { nom: "TIR modificada", sub: "Corrige el supuesto de reinversión.", cols: ["$\\mathrm{TIRM} = \\left(\\dfrac{\\text{VF de entradas a } k}{\\text{VA de salidas a } k}\\right)^{1/n} - 1$"] },
+            { nom: "TIR modificada", sub: "Fija una tasa explícita de reinversión.", cols: ["$\\mathrm{TIRM} = \\left(\\dfrac{\\text{VF de entradas a } k}{\\text{VA de salidas a } k}\\right)^{1/n} - 1$"] },
             { nom: "Anualidad equivalente", sub: "Para comparar proyectos de distinta duración.", cols: ["$\\mathrm{AE} = \\dfrac{\\mathrm{VAN} \\cdot i}{1 - (1+i)^{-n}}$"] },
             { nom: "Tasa de corte entre dos proyectos", sub: "El tipo al que ambos VAN coinciden.", cols: ["TIR de la corriente diferencial (B − A)"] },
           ],
@@ -117,7 +117,7 @@ export default {
           filas: [
             ["VAN al 10 %", "25.920 €", "26.371 €", "B, por poco"],
             ["TIR", "25,3 %", "21,1 %", "A, con claridad"],
-            ["Índice de rentabilidad", "1,26", "1,26", "Empate"],
+            ["Índice de rentabilidad", "1,2592", "1,2637", "B"],
             { celdas: ["Tasa de corte", "—", "—", "10,61 %"], clase: "total" },
           ],
           nota: "**Contradicción directa**: la TIR prefiere A y el VAN prefiere B. La clave está en la tasa de corte del 10,61 %: por debajo de ella gana B, por encima gana A. Como el coste de capital real es del 10 %, estamos justo por debajo y B es la elección correcta. Si el coste de capital fuera del 12 %, la respuesta cambiaría.",
@@ -125,7 +125,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El motivo de la discrepancia es el **supuesto de reinversión implícito**. La TIR asume que los 60.000 € que A devuelve el primer año se reinvierten al 25,3 % durante dos años más, lo cual solo es cierto si la empresa tiene otros proyectos igual de rentables esperando. El VAN asume que se reinvierten al coste de capital, un supuesto mucho más defendible. Cuando la empresa no tiene una cartera inagotable de proyectos excelentes, el VAN acierta y la TIR sobrevalora los proyectos de retorno temprano.",
+            "¿Por qué cambia el orden? Los cobros de B llegan más tarde y pierden más valor al aumentar la tasa de descuento. Es posible calcular VAN y TIR sin especificar una reinversión de cobros intermedios. Para proyectar la riqueza al final del horizonte sí hay que decidir a qué tasa se colocan esos cobros.",
             "**El caso de la TIR múltiple.** Considera un proyecto minero con flujos −100.000, +250.000 y −150.000, donde el último desembolso es el coste de restauración del terreno. Este proyecto tiene **dos TIR: 0 % y 50 %**, ambas matemáticamente correctas. La regla «aceptar si la TIR supera al coste de capital» es directamente inaplicable, y no hay forma de arreglarlo eligiendo una de las dos. El VAN, en cambio, da un número único para cada tasa de descuento y decide sin ambigüedad.",
           ],
         },
@@ -152,10 +152,10 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Elegir entre proyectos excluyentes por la TIR", d: "La TIR ignora la escala. Con flujos a un año y un coste de capital del 10 %, un proyecto que rinde el 40 % sobre 10.000 € tiene un VAN de 2.727 €; uno que rinde el 15 % sobre 500.000 €, de 22.727 €. Ojo con multiplicar la TIR por la inversión: eso da el beneficio, no el valor creado, porque falta descontar el coste de capital. Si este fuera del 20 %, el segundo proyecto destruiría valor. Cuando hay que elegir uno y solo uno, el criterio es el VAN sin excepciones." },
+            { t: "Elegir entre proyectos excluyentes por la TIR", d: "La TIR ignora la escala. Con flujos a un año y un coste de capital del 10 %, un proyecto que rinde el 40 % sobre 10.000 € tiene un VAN de 2.727 €; uno que rinde el 15 % sobre 500.000 €, de 22.727 €. Ojo con multiplicar la TIR por la inversión: eso da el beneficio, no el valor creado, porque falta descontar el coste de capital. Si este fuera del 20 %, el segundo proyecto destruiría valor. Cuando hay que elegir uno y solo uno, compara el VAN de las alternativas viables con supuestos coherentes." },
             { t: "Aplicar la regla de la TIR a flujos no convencionales", d: "Si los flujos cambian de signo más de una vez puede haber varias TIR o ninguna. La regla «aceptar si supera al coste de capital» carece entonces de sentido. Hay que usar el VAN o, si se necesita un porcentaje, la TIR modificada." },
             { t: "Incluir los intereses en los flujos del proyecto", d: "El coste de la financiación ya está en la tasa de descuento. Restarlo también del flujo lo cuenta dos veces y hunde artificialmente el VAN. Los flujos del proyecto se estiman antes de intereses; la estructura financiera vive en el denominador." },
-            { t: "Comparar VAN de proyectos con vidas distintas", d: "Un proyecto a diez años tiene más ocasiones de generar valor que uno a cinco. Comparar sus VAN directamente favorece al largo. Hay que igualar horizontes con la anualidad equivalente o repitiendo el proyecto corto." },
+            { t: "Ignorar qué ocurre al finalizar un proyecto", d: "Si dos máquinas deben prestar el mismo servicio de manera continuada, incluye las reposiciones. Si son oportunidades únicas y sus flujos ya incluyen el cierre, compara los VAN de las alternativas completas." },
             { t: "Usar el plazo de recuperación como criterio principal", d: "Ignora todo lo que ocurre después de recuperar la inversión y, en su versión simple, no descuenta. Es útil como filtro de liquidez o de riesgo político, nunca como criterio de decisión: rechazaría sistemáticamente los proyectos de maduración lenta y alto valor." },
             { t: "Descontar todos los proyectos a la misma tasa", d: "La tasa debe reflejar el riesgo del proyecto, no el de la empresa que lo emprende. Una empresa estable que acomete un proyecto arriesgado y lo descuenta a su WACC habitual lo sobrevalorará sistemáticamente. Es el tema central de la ficha 7.05." },
             { t: "Mezclar flujos nominales con tasas reales", d: "Si los flujos incorporan inflación hay que descontarlos a tasa nominal, y si están en euros constantes, a tasa real. Cruzar ambos criterios en proyectos largos puede invertir la decisión." },
@@ -190,7 +190,7 @@ export default {
           items: [
             { q: "Un proyecto exige 50.000 € y genera 20.000 € anuales durante 4 años. Al 8 %, ¿cuál es su VAN?", a: "$20.000 \\times \\dfrac{1 - 1{,}08^{-4}}{0{,}08} = 66.243$ €. VAN $= 66.243 - 50.000 = 16.243$ €. Positivo: crea valor y debe aceptarse." },
             { q: "El proyecto X tiene TIR del 30 % y VAN de 12.000 €; el Y, TIR del 18 % y VAN de 40.000 €. Son excluyentes. ¿Cuál eliges?", a: "Y. El VAN mide el valor creado en euros y es el criterio correcto entre proyectos excluyentes. La TIR ignora la escala de la inversión." },
-            { q: "¿Qué supuesto de reinversión lleva implícito cada criterio?", a: "La TIR supone que los flujos intermedios se reinvierten a la propia TIR; el VAN, que se reinvierten al coste de capital. El segundo supuesto es más realista, sobre todo en proyectos de TIR elevada." },
+            { q: "¿Qué explica el cambio de orden entre A y B al subir la tasa?", a: "B concentra sus cobros más tarde. El descuento reduce su valor con más intensidad. Las curvas de VAN se cruzan en torno al 10,61 %." },
             { q: "Flujos: −100, +250, −150. ¿Cuál es la TIR?", a: "Hay dos: 0 % y 50 %, ambas anulan el VAN. Con flujos que cambian de signo más de una vez la TIR deja de ser única y la regla de decisión es inaplicable. Hay que usar el VAN." },
             { q: "¿Por qué no se restan los intereses de los flujos de un proyecto?", a: "Porque el coste de la financiación ya está incorporado en la tasa de descuento. Restarlo también del numerador lo contabilizaría dos veces. Los flujos son antes de intereses; la financiación vive en el denominador." },
           ],
@@ -204,7 +204,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Hay que elegir un proyecto y solo uno. Ambos duran un año y el coste de capital es del 10 %. El A tiene una TIR del 40 % sobre 10.000 € y el B del 15 % sobre 500.000 €. ¿Cuál se elige?",
+              q: "Hay que elegir un proyecto y solo uno. Ambos duran un año, tienen un único cobro al vencimiento y el coste de capital es del 10 %. El A tiene una TIR del 40 % sobre 10.000 € y el B del 15 % sobre 500.000 €. ¿Cuál se elige?",
               opciones: [
                 "El A, porque su rentabilidad es mucho mayor",
                 "Es indiferente: ambos superan cualquier coste de capital razonable",
@@ -236,19 +236,19 @@ export default {
               ],
             },
             {
-              q: "Se comparan dos proyectos por su VAN: uno dura diez años y otro cinco. ¿Es una comparación válida tal cual?",
+              q: "Dos máquinas sustituibles prestan el mismo servicio indefinidamente en condiciones constantes. Una dura diez años y otra cinco. ¿Basta con comparar el VAN de un solo ciclo?",
               opciones: [
                 "Sí, si ambos se descuentan a la misma tasa",
                 "No, pero basta con dividir cada VAN entre los años de vida del proyecto",
-                "No: hay que igualar horizontes o usar la anualidad equivalente",
+                "Hay que incluir los reemplazos o anualizar",
                 "Sí: el VAN ya incorpora el momento de cada flujo",
               ],
               correcta: 2,
               porque: [
-                "La misma tasa es necesaria pero no suficiente: el sesgo a favor del proyecto largo persiste.",
+                "Una misma tasa de descuento deja pendiente el coste de sustituir la máquina que termina antes.",
                 "Dividir por los años no es lo mismo que anualizar: ignora el descuento y da una cifra que no corresponde a ningún flujo real.",
                 "El proyecto largo tiene más ocasiones de generar valor, y hay que igualar horizontes o usar la anualidad equivalente. La anualidad equivalente traduce cada VAN a un flujo anual constante, que sí es comparable porque se expresa en la misma unidad temporal.",
-                "Incorpora el momento de cada flujo, pero no corrige que uno acumule el doble de períodos generando valor.",
+                "El VAN de un ciclo omite los flujos de las reposiciones futuras.",
               ],
             },
             {
@@ -279,6 +279,7 @@ export default {
         {
           tipo: "fuentes",
           items: [
+            { ref: "A. Damodaran · Applied Corporate Finance, capítulo 6", url: "https://pages.stern.nyu.edu/~adamodar/pdfiles/acf3E/book/ch6.pdf", nota: "Comparación de proyectos excluyentes y flujos diferenciales." },
             { ref: "Brealey, Myers y Allen, Principios de finanzas corporativas", nota: "el capítulo sobre criterios de inversión, con el catálogo completo de trampas de la TIR." },
             { ref: "Berk y DeMarzo, Finanzas corporativas", nota: "más ordenado en la exposición del racionamiento de capital y del índice de rentabilidad." },
             { ref: "Guide to Cost-Benefit Analysis of Investment Projects, Comisión Europea", nota: "la aplicación del VAN a proyectos públicos, con tasas sociales de descuento y precios sombra." },

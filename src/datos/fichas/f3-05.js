@@ -72,7 +72,7 @@ export default {
             { x: 1700, y: 2, etiqueta: "E" },
             { x: 1800, y: 3, etiqueta: "E'" },
           ],
-          nota: "El impulso fiscal desplaza la IS a la derecha **150 unidades** —que es el multiplicador de 2,5 aplicado a los 60— pero el equilibrio solo se mueve **100**, de 1.700 a 1.800. La diferencia son **50 unidades de desplazamiento de la inversión privada**, provocadas por la subida del tipo del 2 % al 3 % que la LM impone. Geométricamente: **la IS se mueve horizontalmente 150 y el cruce avanza solo hasta donde lo permite la pendiente de la LM**. Cuanto más empinada sea esa LM, menos llega el impulso fiscal.",
+          nota: "El impulso fiscal desplaza la IS a la derecha **150 unidades** —que es el multiplicador de 2,5 aplicado a los 60— pero el equilibrio solo se mueve **100**, de 1.700 a 1.800. La diferencia son **50 unidades de renta**. El tipo sube del 2 % al 3 %, la inversión privada cae en 20 y el multiplicador de 2,5 amplifica la caída. Geométricamente: **la IS se mueve horizontalmente 150 y el cruce avanza solo hasta donde lo permite la pendiente de la LM**. Cuanto más empinada sea esa LM, menos llega el impulso fiscal.",
         },
         {
           tipo: "tabla",
@@ -83,12 +83,12 @@ export default {
             ["Expansión monetaria: $\\Delta(M/P) = 75$", "1,0 %", "1.750", "I = 300 (sube 20)"],
             { celdas: ["Multiplicador simple, sin mercado de dinero", "2,0 % fijo", "1.850", "I = 280 (sin cambio)"], clase: "total" },
           ],
-          nota: "Las tres primeras filas elevan la renta y **hacen cosas opuestas con la inversión**: la fiscal la reduce en 20, la monetaria la aumenta en 20. Producir lo mismo con más inversión o con más gasto público no es indiferente, porque **la inversión de hoy es la capacidad productiva de mañana**. La última fila es la predicción del modelo de la ficha 3.04, que ignora el mercado de dinero: **1.850 frente a 1.800 reales**. Ese exceso de 50 es exactamente lo que el multiplicador simple sobrestima por no dejar reaccionar al tipo de interés.",
+          nota: "Frente a la primera fila, las dos expansiones elevan la renta y **hacen cosas opuestas con la inversión**: la fiscal la reduce en 20, la monetaria la aumenta en 20. Producir lo mismo con más inversión o con más gasto público no es indiferente, porque **la inversión de hoy es la capacidad productiva de mañana**. La última fila es la predicción del modelo de la ficha 3.04, que ignora el mercado de dinero: **1.850 frente a 1.800 reales**. Ese exceso de 50 es exactamente lo que el multiplicador simple sobrestima por no dejar reaccionar al tipo de interés.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Y la combinación que resuelve el conflicto.** Si se quisiera llegar a 1.800 sin subir el tipo, bastaría acompañar el impulso fiscal con una expansión monetaria que desplace la LM lo justo para que el cruce se produzca de nuevo al 2 %. La renta sería la misma y la inversión no habría caído. **Ese es el argumento técnico a favor de coordinar ambas políticas**, y también el motivo por el que una consolidación fiscal duele mucho más cuando el banco central no tiene margen para acompañarla, que es el caso del siguiente apartado.",
+            "**Y la combinación que resuelve el conflicto.** Para llegar a 1.800 manteniendo el tipo en el 2 %, aumenta G en 40 y M/P en 50. Así se conservan los 280 de inversión. Si mantienes el aumento de G en 60 y elevas M/P en 75, la renta llega a 1.850 al mismo tipo. **Ese es el argumento técnico a favor de coordinar ambas políticas**, y también el motivo por el que una consolidación fiscal duele mucho más cuando el banco central no tiene margen para acompañarla, que es el caso del siguiente apartado.",
           ],
         },
       ],
@@ -115,7 +115,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Aplicar el multiplicador simple ignorando el tipo de interés", d: "El multiplicador de la ficha 3.04 mide el desplazamiento horizontal de la IS, no el cambio de la renta de equilibrio. En el ejemplo, la IS se mueve 150 y la renta solo 100: los otros 50 son inversión privada desplazada por la subida del tipo." },
+            { t: "Aplicar el multiplicador simple ignorando el tipo de interés", d: "El multiplicador de la ficha 3.04 mide el desplazamiento horizontal de la IS, no el cambio de la renta de equilibrio. En el ejemplo, la IS se mueve 150 y la renta solo 100: la caída de 20 en la inversión reduce en 50 la expansión de la renta." },
             { t: "Confundir el desplazamiento de una curva con un movimiento a lo largo de ella", d: "La política fiscal desplaza la IS; la subida del tipo que provoca es un movimiento a lo largo de la LM. Es la misma distinción de la ficha 1.02, y en un modelo con dos curvas los errores se multiplican." },
             { t: "Creer que fiscal y monetaria son intercambiables", d: "Ambas elevan la renta, pero mueven el tipo en direcciones opuestas y por tanto eligen composiciones distintas del gasto: la fiscal desplaza inversión privada, la monetaria la estimula. Producir lo mismo con más o menos inversión tiene consecuencias sobre el crecimiento futuro." },
             { t: "Suponer que la política monetaria siempre funciona igual", d: "Con el tipo en su límite inferior la LM es casi horizontal y las inyecciones de liquidez apenas mueven la renta. La eficacia de cada instrumento depende del régimen en que se esté, y por eso el modelo se usa para comparar escenarios, no para dar una respuesta única." },

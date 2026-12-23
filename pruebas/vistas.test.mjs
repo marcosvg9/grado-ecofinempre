@@ -1,0 +1,91 @@
+import {TALLERES,ARCHIVOS} from "../src/coyuntura.js";
+import {readFile,writeFile} from "node:fs/promises";
+import {ITINERARIOS} from "../src/itinerarios.js";
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createElement as h} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {build} from "vite";
+import {mkdtemp,rm} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+import {resolve,join} from "node:path";
+import {CASOS} from "../src/practica.js";
+import {TEMAS} from "../src/datos/temario.js";
+import {cargarFicha} from "../src/datos/fichas/index.js";
+
+test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
+  const dir=await mkdtemp(resolve(".prueba-"));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta"];
+  const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
+  await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
+  const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta]=await Promise.all(nombres.map(vista));
+  const props={historial:{},estudiados:{},repaso:{}};
+  const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
+  assert.match(render(Plan),/Abrir laboratorio/);
+  assert.match(render(Bloque,{id:19}),/Huellas digitales/);
+  assert.match(render(Laboratorio),/Prueba mixta/);
+  assert.match(render(Laboratorio,{id:"examen"}),new RegExp("1 de "+CASOS.length));
+  assert.match(render(Ruta),/Hacer la prueba de nivel/);
+  const selector=render(Itinerarios,{id:"nivel"});
+  const menu=render(Laboratorio);
+  for(const r of ITINERARIOS){
+    assert.ok(selector.includes("#/ruta/"+r.id));
+    const perfil={activo:r.id,resultados:{[r.id]:{puntos:[0,1,2],fecha:"2026-12-22"}}};
+    assert.match(render(Itinerarios,{perfil,id:r.id}),/3 de 6 aciertos/);
+    assert.ok(render(Plan,{perfil}).includes("#/ruta/"+r.id));
+  }
+  async function comprobarCSV(html){
+    const encontrado=html.match(/download="([^"]+\.csv)" href="data:text\/csv;charset=utf-8,([^"]+)"/);
+    if(!encontrado)return;
+    const [,nombre,datos]=encontrado;
+    const csv=decodeURIComponent(datos);
+    const filas=csv.trim().split(/\r?\n/);
+    assert.ok(filas.length>1&&filas.every(f=>f.split(";").length===filas[0].split(";").length));
+    assert.doesNotMatch(csv,/NaN|undefined|Infinity/);
+    const archivo=resolve("practicas",nombre);
+    if(process.env.GENERAR_EJEMPLOS==="1")await writeFile(archivo,csv.replaceAll("\r",""));
+    assert.equal((await readFile(archivo,"utf8")).replaceAll("\r",""),csv.replaceAll("\r",""),nombre);
+  }
+  const catalogo=render(Laboratorio,{id:"datos"});
+  assert.ok(menu.includes("#/laboratorio/datos")&&render(Plan).includes("#/laboratorio/datos"));
+  for(const t of TALLERES){
+    assert.ok(catalogo.includes("#/laboratorio/datos/"+t.id));
+    const pagina=render(Laboratorio,{id:"datos/"+t.id});
+    assert.ok(pagina.includes(t.titulo));
+    assert.match(pagina,/Ver solución sin puntuar/);
+    assert.doesNotMatch(pagina,/NaN|undefined|Infinity/);
+    for(const k of t.archivos)assert.ok(pagina.includes(ARCHIVOS[k].nombre+".csv"));
+    for(const [,nombre,csv] of pagina.matchAll(/download="([^"]+\.csv)" href="data:text\/csv;charset=utf-8,([^"]+)"/g)){
+      assert.equal(await readFile(resolve("practicas/datos",nombre),"utf8"),decodeURIComponent(csv).replaceAll("\r",""));
+    }
+  }
+  const empresa=render(Laboratorio,{id:"arlanza"});
+  assert.match(empresa,/Cinco años al frente de Arlanza/);
+  assert.match(empresa,/Arlanza-cinco-ejercicios.csv/);
+  await comprobarCSV(empresa);
+  for(const {id} of CASOS){
+    assert.ok(menu.includes("#/laboratorio/"+id));
+    const salida=render(Laboratorio,{id});
+    assert.match(salida,/Resuélvelo tú/);
+    if(!["5.14","13.04","10.09"].includes(id)&&!id.startsWith("19.")){
+      assert.match(salida,/Descargar escenario/);
+      await comprobarCSV(salida);
+    }
+    assert.doesNotMatch(salida,/NaN|undefined|Infinity/);
+    if(id.startsWith("19."))assert.match(salida,/Comparar huellas|Firmar y verificar|Cifrar y probar apertura/);
+  }
+  for(const {codigo} of TEMAS){
+    const salida=render(Ficha,{ficha:await cargarFicha(codigo)});
+    assert.ok(salida.includes("Marcar como estudiada"),codigo);
+    assert.ok(!salida.includes("Tipo de bloque desconocido"),codigo);
+    assert.doesNotMatch(salida,/<div class="destacado"><\/div>|<p class="fuente"><b><\/b>/,codigo);
+    for(const t of TALLERES.filter(t=>t.fichas.includes(codigo)))assert.ok(salida.includes("#/laboratorio/datos/"+t.id));
+    if(codigo==="5.14"){
+      assert.match(salida,/OCDE, Taxing Wages/);
+      assert.match(salida,/La nómina en la secuencia de cuentas/);
+    }
+    if(CASOS.some(c=>c.id===codigo))assert.ok(salida.includes("#/laboratorio/"+codigo));
+  }
+});

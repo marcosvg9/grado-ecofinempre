@@ -1,19 +1,18 @@
 # Grado autodidacta — Economía, Finanzas, Contabilidad y Empresa
 
-Aplicación local con el plan de 100 temas y las fichas de estudio. El progreso se
-guarda en el navegador; no hay servidor ni cuenta de usuario.
+Plan de 193 temas en 19 bloques con 15 prácticas, ocho casos con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
 
 ## Puesta en marcha
 
-Necesitas Node.js 18 o superior. Comprueba si ya lo tienes:
+Necesitas Node.js 22 o superior. Comprueba la versión instalada.
 
     node -v
 
-Si no aparece una versión, instálalo desde nodejs.org o, en Mac con Homebrew:
+Si no aparece una versión, instálalo desde nodejs.org o, en Mac con Homebrew.
 
     brew install node
 
-Después, desde la carpeta del proyecto:
+Ejecuta estos comandos desde la carpeta del proyecto.
 
     npm install      # solo la primera vez
     npm run dev      # arranca el servidor de desarrollo
@@ -29,14 +28,18 @@ Para dejar de usarlo: Ctrl+C en la terminal.
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
-        temario.js            los 100 temas: bloques, niveles, ideas y fuentes
+        temario.js            los 193 temas con bloques, niveles, ideas y fuentes
         fichas/
           index.js            registro de fichas escritas
           f5-01.js            ficha en formato de datos
           f5-02.js            ficha en formato de datos
           PLANTILLA.js        copia esto para empezar una ficha nueva
       componentes/
-        Plan.jsx              matriz 10x10, listado y panel lateral
+        Laboratorio.jsx       selector, ejercicios y prueba mixta
+        Economia.jsx          siete simuladores de economía y series
+        Arlanza.jsx           decisiones y estados de cinco ejercicios
+        Itinerarios.jsx       diagnóstico y pasos personalizados
+        Plan.jsx              mapa de bloques, listado y panel lateral
         Ficha.jsx             armazón de una ficha
         secciones.jsx         los tipos de bloque y el simulador de diario
 
@@ -73,5 +76,7 @@ hacer copia antes de vaciar el navegador.
 
     npm run build
 
-Genera `dist/`. Las rutas son relativas, así que puedes abrir `dist/index.html`
-directamente o subir la carpeta a cualquier alojamiento estático.
+Genera `dist/` para un servidor web estático. Para probarlo en local ejecuta
+`npm run preview`. Para abrir la aplicación directamente desde un archivo
+usa `npm run portatil` y abre `dist/Grado-Interactivo.html`. Ninguno de estos
+comandos publica cambios.

@@ -104,7 +104,7 @@ export const BLOQUES = [
       { t: "Contabilidad del IVA: soportado, repercutido y prorrata", n: 2, k: "El IVA no es ni gasto ni ingreso de la empresa: es dinero ajeno que se recauda y se ingresa. Salvo cuando no es deducible, y entonces sí es coste.", b: "PGC, grupo 47; Ley 37/1992 del IVA" },
       { t: "Subvenciones, donaciones y legados. Inversiones inmobiliarias", n: 2, k: "Una subvención no es un ingreso del año en que llega: se imputa al ritmo del gasto que financia, y hasta entonces vive en el patrimonio neto.", b: "PGC, normas de registro y valoración 14.ª y 18.ª" },
       { t: "Patrimonio neto y operaciones de capital", n: 2, k: "Ampliar, reducir y recomprar capital no pasa por la cuenta de resultados: son operaciones con el socio, no con el mercado.", b: "PGC, grupo 1; TRLSC" },
-      { t: "Cuentas a cobrar, a pagar y de personal", n: 1, k: "El grueso del balance de una empresa mediana son clientes, proveedores y nóminas pendientes. Lo más rutinario es lo que más veces se contabiliza mal.", b: "PGC, grupos 4 y 64" },
+      { t: "Cuentas a cobrar, a pagar y de personal", n: 2, k: "El grueso del balance de una empresa mediana son clientes, proveedores y nóminas pendientes. Lo más rutinario es lo que más veces se contabiliza mal.", b: "PGC, grupos 4 y 64" },
     ],
   },
   {
@@ -133,7 +133,7 @@ export const BLOQUES = [
     temas: [
       { t: "Valor temporal del dinero: capitalización y descuento", n: 1, k: "Un euro hoy no es un euro mañana. Toda la disciplina se deriva de esta única frase.", b: "Brealey, Myers y Allen, Principios de finanzas corporativas" },
       { t: "Rentas, préstamos y cuadros de amortización", n: 1, k: "Sistema francés, alemán, americano: el mismo capital con perfiles de pago y de intereses muy distintos.", b: "Manuales de matemática financiera" },
-      { t: "Criterios de inversión: VAN, TIR y sus trampas", n: 2, k: "La TIR falla con flujos no convencionales y al comparar proyectos de tamaño distinto. El VAN no.", b: "Brealey, Myers y Allen" },
+      { t: "Criterios de inversión: VAN, TIR y sus trampas", n: 2, k: "La escala y el calendario de los flujos pueden cambiar el orden de preferencia entre proyectos.", b: "Brealey, Myers y Allen" },
       { t: "Estimación de flujos de caja libres", n: 2, k: "Flujos incrementales, después de impuestos, sin intereses. Los costes hundidos no cuentan.", b: "Berk y DeMarzo, Finanzas corporativas" },
       { t: "Coste de capital y WACC", n: 3, k: "La tasa de descuento debe reflejar el riesgo del proyecto, no el de la empresa que lo acomete.", b: "Berk y DeMarzo, Finanzas corporativas" },
       { t: "Estructura de capital: Modigliani-Miller e impuestos", n: 3, k: "Sin fricciones la financiación es irrelevante. Toda la teoría real trata de qué fricción domina.", b: "Brealey, Myers y Allen" },
@@ -341,6 +341,17 @@ export const BLOQUES = [
       { t: "Sistema de financiación de las Comunidades Autónomas", n: 3, k: "Tributos cedidos, participación en los grandes impuestos y fondos de nivelación. Su complejidad no es accidental: reparte dinero entre territorios.", b: "Ley 22/2009 de financiación autonómica" },
       { t: "Haciendas locales: recursos y suficiencia", n: 2, k: "El IBI sostiene a los ayuntamientos, y es el impuesto más visible y peor recibido del sistema. Esa tensión define la hacienda local.", b: "RDLeg 2/2004 de Haciendas Locales" },
       { t: "Control y fiscalización: IGAE, Tribunal de Cuentas y AIReF", n: 3, k: "Tres controles distintos: uno interno y previo, otro externo y posterior, y un tercero que vigila las previsiones antes de que se voten.", b: "Ley 47/2003; LO 6/2013" },
+    ],
+  },
+  {
+    id: 19,
+    area: "metodo",
+    nombre: "Criptografía aplicada",
+    resumen: "Verificar una publicación, validar su firma y proteger una entrega confidencial con ejemplos de estadística y empresa.",
+    temas: [
+      { t: "Huellas digitales e integridad de datos", n: 1, k: "La misma tabla puede tener dos representaciones distintas. ¿Qué comprueba exactamente un resumen SHA-256?", b: "NIST, FIPS 180-4" },
+      { t: "Firma digital, clave pública y procedencia", n: 2, k: "Una firma válida vincula unos bytes con una clave. ¿Cómo averiguamos a quién pertenece?", b: "NIST, FIPS 186-5" },
+      { t: "Cifrado autenticado y entrega de información", n: 2, k: "Una entrega bajo embargo requiere confidencialidad, control de acceso y una versión identificable.", b: "NIST, SP 800-38D" },
     ],
   },
 ];

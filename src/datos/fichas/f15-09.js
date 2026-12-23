@@ -7,7 +7,7 @@ export default {
   bloque: "Ajuste estacional y series oficiales",
   tiempo: "5 h",
   nucleo:
-    "Cuadrar una serie trimestral con su total anual sin destrozar su perfil. Repartir la discrepancia a partes iguales parece lo natural y es lo peor: introduce escalones justo en el salto de año, que es donde nadie quiere un artefacto.",
+    "¿Cómo respetar una referencia anual cuando hay que preservar el perfil trimestral? Compara el reparto uniforme con Denton y mide cuánto cambia el crecimiento entre el cuarto trimestre y el primero.",
   requiere: "15.08 Política de revisiones · 15.01 El flujo del ajuste estacional · 4.01 Álgebra y optimización",
   abre: "15.10 Desagregación temporal · 15.11 Agregación directa e indirecta · 10.10 Cuentas trimestrales",
 
@@ -18,10 +18,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El problema aparece en cuanto conviven dos estadísticas del mismo fenómeno con distinta periodicidad. Las **cuentas anuales** se elaboran con fuentes completas —declaraciones fiscales, encuestas estructurales, registros administrativos cerrados— y son el dato de referencia. Las **cuentas trimestrales** se construyen con indicadores de coyuntura, más rápidos y menos exhaustivos. Cuando se suman los cuatro trimestres de un año, el resultado no coincide con el dato anual. Y no puede haber dos cifras oficiales del mismo año.",
+            "Para un flujo trimestral y una referencia anual con igual definición y cobertura, la suma de cuatro trimestres puede diferir del dato anual más completo. Si este último es vinculante, el objetivo es reproducirlo preservando la evolución del indicador trimestral. En una serie ajustada hay que justificar primero la restricción y decidir cómo tratar el calendario.",
             "El **benchmarking** es el procedimiento que impone la coincidencia. Toma la serie de alta frecuencia como **indicador de perfil** —dice cómo se reparte la actividad dentro del año— y el dato de baja frecuencia como **referencia de nivel** —dice cuánto hubo en total—. La operación consiste en modificar la serie trimestral lo menos posible para que sume el total anual, y la clave está en qué significa *lo menos posible*.",
-            "La respuesta ingenua es repartir la discrepancia a partes iguales entre los cuatro trimestres. Es tentadora, es trivial de calcular y **es la peor opción disponible**. Si un año necesita repartir 0,03 y el siguiente 0,15, cada trimestre del primero recibe 0,0075 y cada uno del segundo 0,0375: la corrección da un salto entre el cuarto trimestre de un año y el primero del siguiente. Ese salto no existe en la economía, lo ha creado el reparto, y aparece exactamente en el punto de la serie que más se mira, que es el enlace entre ejercicios.",
-            "**Denton** planteó el problema como lo que es: una optimización. En lugar de minimizar la magnitud de la corrección, minimiza la **suavidad de sus cambios**, es decir, la suma de los cuadrados de las diferencias sucesivas de la corrección, sujeto a que cada año sume lo que debe. El resultado es una corrección que evoluciona gradualmente y **no tiene escalones en los saltos de año**. Hay dos variantes: la aditiva, que suaviza las diferencias de la corrección, y la proporcional, que suaviza las de la corrección relativa; la proporcional es preferible cuando la serie tiene tendencia acusada, porque reparte proporcionalmente al nivel.",
+            "Repartir el desfase en cuatro partes iguales cumple la restricción. Si la discrepancia cambia de un año al siguiente, esa corrección también cambia de golpe entre T4 y T1. Conviene medir el efecto sobre la tasa intertrimestral.",
+            "**Denton de primeras diferencias** elige la trayectoria que minimiza la suma de los cambios al cuadrado de la corrección, sujeta a las restricciones anuales. La variante aditiva trabaja con diferencias de nivel. La proporcional suaviza los cocientes entre la serie conciliada y el indicador, lo que resulta útil para series positivas con tendencia.",
             "**Cholette y Dagum** generalizaron el planteamiento en dos direcciones útiles. Primera: admitir que el **indicador tenga sesgo** además de ruido, y estimarlo en lugar de suponer que solo hay que corregir el nivel. Segunda: admitir que la **referencia anual también tenga error**, lo que permite un benchmarking no vinculante en el que la serie trimestral no está obligada a sumar exactamente el total, sino a acercarse ponderando la fiabilidad de cada fuente. En cuentas nacionales suele usarse la versión vinculante, porque el dato anual es autoridad, pero la generalización importa cuando ambas fuentes son comparables.",
             "Conviene entender que el benchmarking **es una revisión más**, y de naturaleza distinta a las de la ficha 15.08. Cuando llega un dato anual nuevo, cambian trimestres ya publicados aunque su dato bruto y su ajuste no se hayan tocado: ha cambiado el ancla. Es una revisión contable, no estadística, y al documentar el origen de los movimientos de una serie conviene contabilizarla por separado.",
           ],
@@ -39,7 +39,7 @@ export default {
             { nom: "El problema", sub: "Dos estadísticas del mismo año.", cols: ["La suma de los trimestres no coincide con el dato anual"] },
             { nom: "Reparto de papeles", sub: "Cada fuente aporta lo suyo.", cols: ["Indicador: el perfil · referencia: el nivel"] },
             { nom: "Restricción", sub: "Lo que hay que cumplir.", cols: ["$\\sum$ de los trimestres del año $=$ total anual"] },
-            { nom: "Reparto ingenuo", sub: "Lo que no hay que hacer.", cols: ["Discrepancia $/\\,4$: crea escalones en el salto de año"] },
+            { nom: "Reparto uniforme", sub: "Control de referencia.", cols: ["Discrepancia $/\\,4$: puede crear saltos entre años"] },
             { nom: "Denton aditivo", sub: "Suaviza los cambios de la corrección.", cols: ["$\\min \\sum_t (d_t - d_{t-1})^2$ sujeto a la restricción anual"] },
             { nom: "Denton proporcional", sub: "Preferible con tendencia acusada.", cols: ["Suaviza las diferencias de la corrección relativa"] },
             { nom: "Cholette-Dagum", sub: "La generalización.", cols: ["Admite sesgo del indicador y error en la referencia"] },
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La ficha 15.01 dejó un cabo suelto: la serie ajustada suma **399,97**, **408,90** y **419,85** en los tres años, frente a los totales de la serie bruta, que son **400,0**, **409,0** y **420,0**. Hay que repartir **0,03**, **0,09** y **0,15**. Las cantidades son pequeñas a propósito: lo que se compara no es la magnitud del ajuste sino **dónde se coloca**.",
+            "Usamos los doce índices redondeados de 15.01. Sus sumas ajustadas son **399,97**, **408,91** y **419,85**. Por hipótesis, no hay efecto de calendario y necesitamos conservar las medias anuales originales. Multiplicadas por cuatro, las referencias son **400,00**, **409,00** y **420,00**. Los desfases son **0,03**, **0,09** y **0,15**. Aquí aplicamos Denton aditivo sin penalización inicial.",
           ],
         },
         {
@@ -89,14 +89,14 @@ export default {
             ["2023 T4 → 2024 T1", "0,506 %", "0,510 %", "0,521 %", "0,004 pp", "0,015 pp"],
             { celdas: ["2024 T4 → 2025 T1", "0,629 %", "0,633 %", "0,643 %", "0,004 pp", "0,014 pp"], clase: "total" },
           ],
-          nota: "Aquí se ve el precio del atajo. En los dos enlaces de año, el reparto a partes iguales distorsiona la tasa intertrimestral **entre tres y cuatro veces más** que Denton. Y no es un efecto que se diluya: aparece siempre en el mismo sitio, año tras año, de modo que una serie conciliada con reparto ingenuo tiene un **sesgo sistemático en el primer trimestre** de cada ejercicio.",
+          nota: "En estos dos enlaces, el reparto uniforme altera la tasa más que Denton. El tamaño y el signo del efecto dependen de cómo cambien las discrepancias entre ejercicios.",
         },
         {
           tipo: "parrafos",
           items: [
             "Merece la pena ver por qué Denton produce esa curva. El problema es **minimizar la suma de los cuadrados de las diferencias sucesivas de la corrección**, sujeto a que las correcciones de cada año sumen la discrepancia correspondiente. Es un problema cuadrático con restricciones lineales, y su solución se obtiene resolviendo un sistema de ecuaciones que combina la condición de suavidad con los multiplicadores de las tres restricciones. No hay nada iterativo ni aproximado: es álgebra lineal directa, del tipo que trata la ficha 4.01.",
             "Un detalle técnico que sorprende al implementarlo. La función objetivo tiene un **núcleo no trivial**: sumar una constante a todas las correcciones no cambia la suma de sus diferencias. Eso hace que la matriz del sistema sea singular por sí sola, y solo las restricciones anuales la vuelven resoluble. En la práctica conviene añadir una regularización mínima para que el sistema sea numéricamente estable, y comprobar después que las sumas anuales cuadran exactamente, que es la verificación que no se puede saltar.",
-            "Sobre la elección entre variante aditiva y proporcional: la aditiva reparte la misma cantidad absoluta con independencia del nivel, así que en una serie con tendencia fuerte pesa relativamente más al principio, cuando los valores son bajos. La **proporcional** reparte proporcionalmente al nivel de la serie y es la recomendada para magnitudes económicas que crecen. En el ejemplo la diferencia es imperceptible porque la serie apenas crece un 5 % en tres años; en una serie nominal con inflación acumulada, no lo sería.",
+            "La variante aditiva controla los cambios en unidades del indicador. Una corrección de un punto equivale al 2 % sobre 50 y al 0,5 % sobre 200. La variante proporcional trabaja con cambios relativos y exige especial cuidado ante ceros y cambios de signo.",
           ],
         },
       ],
@@ -124,8 +124,8 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Repartir la discrepancia a partes iguales", d: "Parece lo natural y es lo peor: la corrección queda constante dentro de cada año y salta entre ejercicios, creando un escalón artificial justo en el enlace de año. En el ejemplo distorsiona la tasa del primer trimestre entre tres y cuatro veces más que Denton, y lo hace sistemáticamente, año tras año." },
-            { t: "Usar la variante aditiva en series con tendencia fuerte", d: "La aditiva reparte la misma cantidad absoluta con independencia del nivel, así que pesa relativamente más donde la serie vale menos. En magnitudes nominales que crecen con la inflación eso deforma el perfil, y la variante proporcional, que reparte según el nivel, es la recomendada." },
+            { t: "Repartir por igual sin examinar los enlaces", d: "Si la corrección media cambia mucho entre años, comprueba su efecto sobre la tasa de T1." },
+            { t: "Confundir Denton aditivo con un reparto uniforme", d: "Denton aditivo permite que la corrección varíe dentro del año. Penaliza sus cambios en unidades absolutas." },
             { t: "Conciliar sin mirar la magnitud de la corrección", d: "Si la corrección es del orden de la variabilidad trimestral de la serie, el benchmarking está sobrescribiendo el perfil del indicador en lugar de retocarlo. El resultado cumple la restricción y no informa de nada. La comprobación es comparar la corrección con la variación trimestral típica." },
             { t: "Aplicar benchmarking a una discrepancia con causa conocida", d: "Cuando el desajuste se concentra en un año por un cambio metodológico o de perímetro, repartirlo por toda la serie disuelve un problema que tiene fecha y explicación. Lo correcto es tratarlo antes como un escalón documentado y conciliar después." },
             { t: "Olvidar que el benchmarking es una revisión", d: "Al llegar un dato anual nuevo cambian trimestres ya publicados aunque su dato bruto y su ajuste no se hayan tocado: ha cambiado el ancla. Es una revisión de naturaleza contable, distinta de las estadísticas de la ficha anterior, y conviene contabilizarla por separado al explicar los movimientos de la serie." },
@@ -143,10 +143,10 @@ export default {
         {
           tipo: "destacado",
           parrafos: [
-            "El benchmarking no es una técnica auxiliar de las cuentas trimestrales: es lo que hace posible que existan sin contradecir a las anuales.",
+            "En las cuentas trimestrales, la conciliación permite combinar información de diferentes frecuencias preservando movimientos a corto plazo.",
           ],
           lista: [
-            "El principio de **prelación** es explícito en los manuales: las cuentas anuales son la referencia porque se elaboran con fuentes exhaustivas, y las trimestrales deben sumarlas. No es una convención arbitraria sino un reconocimiento de que las fuentes de coyuntura de la ficha 10.10 son más rápidas y menos completas. El benchmarking formaliza esa prelación.",
+            "En los flujos originales, la referencia anual puede incorporar fuentes más completas. Para una serie desestacionalizada valora por separado si la restricción está justificada. Cuando hay efectos de calendario, Eurostat recomienda usar la referencia corregida de calendario si se impone la coherencia.",
             "La conciliación en cuentas nacionales tiene **dos dimensiones a la vez**, y esta ficha solo trata una. La temporal —que los trimestres sumen el año— es la que resuelve Denton. La **contable** —que el PIB siga siendo la suma de sus componentes en cada trimestre, según la identidad de la ficha 13.02— es un problema distinto y simultáneo. Resolverlas por separado no garantiza que ambas se cumplan, y el planteamiento completo es un problema de conciliación multidimensional.",
             "Cuando se trabaja con **volúmenes encadenados** aparece una dificultad de fondo. Los índices encadenados de la ficha 10.08 **no son aditivos**: la suma de los componentes en volumen no da el agregado en volumen, ni siquiera antes de conciliar. Imponer coherencia sobre magnitudes que son intrínsecamente no aditivas obliga a decidir dónde se coloca la discrepancia, y la práctica habitual es conciliar sobre valores nominales y derivar después los volúmenes.",
             "El benchmarking es también la operación que cierra la **desagregación temporal** de la ficha 15.10. Ahí no se concilia una serie observada con un total, sino que se construye la serie trimestral desde cero a partir del total anual y de un indicador; la restricción de suma es la misma y el instrumental, también. Denton aparece en ambos problemas porque en el fondo son el mismo con distinto punto de partida.",
@@ -174,7 +174,7 @@ export default {
             },
             {
               q: "¿Cuándo conviene la variante proporcional en lugar de la aditiva?",
-              a: "Cuando la serie tiene tendencia acusada. La aditiva reparte la misma cantidad absoluta con independencia del nivel, así que pesa relativamente más donde la serie vale menos, deformando el perfil. La proporcional reparte según el nivel y es la recomendada para magnitudes económicas que crecen, especialmente en series nominales con inflación acumulada.",
+              a: "Suele ser útil para un indicador positivo cuyo nivel varía mucho. Penalizar cambios de los cocientes permite comparar ajustes relativos en distintos puntos de la serie.",
             },
             {
               q: "La corrección de Denton resulta ser del mismo orden que la variación trimestral de la serie. ¿Qué indica?",
@@ -217,14 +217,14 @@ export default {
                 "Porque exige que la serie sea estacionaria",
                 "Porque no garantiza que se cumpla la restricción anual",
                 "Porque genera correcciones negativas al principio de la serie",
-                "Porque reparte igual cantidad donde la serie vale menos",
+                "Porque controla cambios absolutos y su peso relativo varía",
               ],
               correcta: 3,
               porque: [
                 "Ninguna de las dos variantes exige estacionariedad.",
                 "La restricción se cumple en ambas variantes: es lo que las define.",
                 "El signo de las correcciones depende de la discrepancia, no de la variante.",
-                "Porque reparte la misma cantidad absoluta con independencia del nivel, y pesa relativamente más donde la serie vale menos. En una magnitud que se ha multiplicado por tres a lo largo de la serie, la misma corrección absoluta es un porcentaje muy distinto al principio que al final.",
+                "La variante aditiva suaviza diferencias en unidades absolutas. En una magnitud que se ha multiplicado por tres a lo largo de la serie, la misma corrección absoluta es un porcentaje muy distinto al principio que al final.",
               ],
             },
             {
@@ -244,7 +244,7 @@ export default {
               ],
             },
             {
-              q: "Una serie conciliada tiene buen aspecto. ¿Cómo se verifica que el benchmarking se ha hecho bien?",
+              q: "Con referencias anuales vinculantes para una serie de flujos, ¿qué comprobación aritmética es necesaria aunque por sí sola no acredita la calidad del perfil?",
               opciones: [
                 "Comprobando que la serie no presenta saltos visibles entre ejercicios",
                 "Comparando con la serie sin conciliar",
@@ -271,6 +271,7 @@ export default {
         {
           tipo: "fuentes",
           items: [
+            { ref: "Eurostat · ESS Guidelines on Seasonal Adjustment, 2024", url: "https://ec.europa.eu/eurostat/documents/3859598/19355229/KS-GQ-24-012-EN-N.pdf#page=24", nota: "Coherencia anual, efectos de calendario y elección de la referencia." },
             { ref: "Denton, «Adjustment of Monthly or Quarterly Series to Annual Totals»", nota: "el planteamiento original de 1971 como problema de minimización cuadrática con restricciones; breve y sorprendentemente legible." },
             { ref: "Dagum y Cholette, Benchmarking, Temporal Distribution and Reconciliation Methods for Time Series", nota: "el tratamiento sistemático del problema, con la generalización que admite sesgo del indicador y error en la referencia." },
             { ref: "Fondo Monetario Internacional, Quarterly National Accounts Manual", nota: "cómo se aplica todo esto en la producción de cuentas trimestrales, con las recomendaciones sobre qué hacer cuando la discrepancia es grande." },

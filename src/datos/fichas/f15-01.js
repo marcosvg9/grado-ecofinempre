@@ -68,7 +68,7 @@ export default {
             ["T3", "0,8709", "−12,9 %: el trimestre de las vacaciones"],
             { celdas: ["T4", "1,1060", "+10,6 %: campaña de fin de año"], clase: "total" },
           ],
-          nota: "Los cuatro factores **promedian exactamente 1**, que es la condición de normalización: el ajuste redistribuye dentro del año, no añade ni quita nivel. Nótese la magnitud de lo que se está corrigiendo: entre el trimestre más flojo y el más fuerte hay **24 puntos porcentuales** de pura estacionalidad, más de veinte veces el crecimiento subyacente anual.",
+          nota: "Los cuatro factores promedian 1. Esta normalización fija la escala del componente estacional. Al dividir niveles trimestrales distintos por sus factores, las sumas anuales pueden variar.",
         },
         {
           tipo: "grafico",
@@ -111,8 +111,8 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Queda un cabo suelto que el bloque tardará ocho fichas en atar. Los totales anuales de la serie bruta son **400,0**, **409,0** y **420,0**. Los de la serie ajustada son **399,97**, **408,90** y **419,85**. No coinciden. La diferencia es pequeña —una décima como mucho— y perfectamente esperable, porque los factores estacionales se estiman con datos de todos los años y no se ajustan a cada uno, pero **es inaceptable en contabilidad nacional**: si la serie trimestral ajustada no suma el dato anual publicado, hay dos cifras oficiales incompatibles del mismo periodo.",
-            "Resolverlo se llama **benchmarking**, y no consiste en repartir la diferencia a partes iguales, porque eso introduciría escalones artificiales en los saltos de año. La ficha 15.09 lo plantea como lo que es: un problema de optimización que busca cuadrar el total alterando lo menos posible el perfil de la serie. El hecho de que un procedimiento tan cuidadoso deje un residuo que hay que repartir a mano dice bastante sobre la naturaleza del oficio.",
+            "Las sumas de los cuatro índices trimestrales brutos son **400,00**, **409,00** y **420,00**. Con los datos ajustados del gráfico redondeados a dos decimales se obtienen **399,97**, **408,91** y **419,85**. Para expresar el índice medio de cada año, divide esas sumas por cuatro. La diferencia entre ambas series puede ser legítima.",
+            "**¿Conviene imponer una restricción anual?** Primero identifica el objetivo de la publicación y los efectos del calendario. Eurostat aconseja justificar la restricción por necesidades estadísticas o de los usuarios. Si hay efectos de calendario y se necesita coherencia, se toma como referencia la serie corregida de calendario. En 15.09 probaremos qué ocurre al imponer una referencia concreta.",
           ],
         },
       ],
@@ -163,7 +163,7 @@ export default {
           ],
           lista: [
             "Las **cuentas trimestrales** son las mismas cuentas del SEC de la ficha 12.02, con la misma secuencia de operaciones, pero con periodicidad trimestral. El reglamento europeo exige publicarlas ajustadas de estacionalidad y de efectos de calendario, y esa exigencia convierte el procedimiento de este bloque en parte del proceso estadístico oficial, sujeto a auditoría metodológica.",
-            "La condición más exigente es la **coherencia con las cuentas anuales**. Las anuales son el dato de referencia, elaborado con fuentes más completas; las trimestrales deben sumar ese total. Como el ajuste estacional no lo respeta por sí solo —en el ejemplo la serie ajustada suma 399,97 frente a los 400,0 de la bruta—, hace falta la etapa de benchmarking de la ficha 15.09. El orden importa: manda el dato anual.",
+            "Distingue la coherencia de los flujos trimestrales originales con las cuentas anuales de la decisión de restringir la serie ajustada. Una diferencia de días laborables entre años puede cambiar legítimamente el total corregido. Documenta qué referencia has elegido y qué ocurre con las tasas trimestrales.",
             "El segundo requisito es la **coherencia contable interna**. En cuentas nacionales las identidades tienen que cumplirse también en los datos ajustados: el PIB por el gasto debe seguir siendo la suma de sus componentes, y la ficha 13.02 recuerda que el equilibrio por producto no admite un residuo. Pero el ajuste estacional aplicado por separado a cada componente rompe la identidad, y esa tensión es la que obliga a decidir entre agregación directa e indirecta en la ficha 15.11.",
             "Buena parte de las series trimestrales **no se observan directamente**: se construyen distribuyendo un total anual conocido con la ayuda de indicadores de coyuntura que sí se miden con frecuencia trimestral. Esa operación es la desagregación temporal de la ficha 15.10, y es la columna vertebral de la contabilidad trimestral en la mayoría de los países. El dato trimestral es, en ese sentido, tanto una estimación como el ajuste que se le aplica después.",
             "Conviene ligar todo esto con la ficha 10.08: cuando se trabaja con volúmenes encadenados, la **no aditividad** de los índices encadenados se suma a la no linealidad del ajuste estacional. Son dos fuentes independientes de discrepancia entre el agregado y la suma de sus partes, y conviene no confundirlas al diagnosticar por qué un cuadro no cuadra.",
@@ -186,7 +186,7 @@ export default {
             },
             {
               q: "Los factores estacionales estimados son 0,9711 · 1,0520 · 0,8709 · 1,1060. ¿Qué condición cumplen y por qué importa?",
-              a: "Promedian exactamente 1, que es la condición de normalización en una descomposición multiplicativa. Importa porque garantiza que el ajuste solo redistribuye actividad dentro del año sin añadir ni quitar nivel: el total anual de la serie ajustada queda muy próximo al de la bruta. Si los factores no estuvieran normalizados, el ajuste desplazaría el nivel de la serie.",
+              a: "Su media es 1. Esta normalización identifica la escala de los factores y deja abierta la posibilidad de que cambie el total anual.",
             },
             {
               q: "La serie bruta crece un 27,4 % en un trimestre y la ajustada un 0,3 %. ¿Cuál es correcta?",
@@ -198,7 +198,7 @@ export default {
             },
             {
               q: "La serie ajustada suma 399,97 en el año y la bruta 400,0. ¿Es un error de cálculo?",
-              a: "No: es el comportamiento normal del procedimiento. Los factores estacionales se estiman con información de todos los años y no se adaptan exactamente a cada uno, así que la suma anual de la serie ajustada no coincide con la de la bruta. En contabilidad nacional esa diferencia es inaceptable porque produciría dos cifras oficiales del mismo año, y se corrige con benchmarking, que reparte el desfase alterando lo menos posible el perfil de la serie.",
+              a: "La diferencia es compatible con el ajuste multiplicativo. Antes de conciliar, comprueba los efectos de calendario y si existe una necesidad justificada de coherencia anual.",
             },
           ],
         },
@@ -287,6 +287,7 @@ export default {
         {
           tipo: "fuentes",
           items: [
+            { ref: "Eurostat · ESS Guidelines on Seasonal Adjustment, 2024", url: "https://ec.europa.eu/eurostat/documents/3859598/19355229/KS-GQ-24-012-EN-N.pdf#page=24", nota: "Coherencia anual, efectos de calendario y elección de la referencia." },
             { ref: "Eurostat, ESS Guidelines on Seasonal Adjustment", nota: "el documento que fija las prácticas comunes del sistema estadístico europeo: qué se recomienda en cada etapa y qué se considera inaceptable; el punto de partida obligado." },
             { ref: "INE, notas metodológicas de la Contabilidad Nacional Trimestral", nota: "cómo se aplica todo esto al caso español, con las opciones concretas elegidas y su justificación." },
             { ref: "Ladiray y Quenneville, Seasonal Adjustment with the X-11 Method", nota: "el tratamiento detallado de los promedios móviles y de por qué se eligieron los filtros que se eligieron; más legible de lo que sugiere el tema." },

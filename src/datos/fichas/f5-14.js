@@ -3,11 +3,11 @@
 export default {
   codigo: "5.14",
   titulo: "Cuentas a cobrar, a pagar y de personal",
-  nivel: 1,
+  nivel: 2,
   bloque: "Contabilidad financiera",
   tiempo: "3 h",
   nucleo:
-    "El grueso del balance de una empresa mediana son clientes, proveedores y nóminas pendientes, y precisamente por rutinario es lo que más veces se contabiliza mal. El asiento de la nómina resume la ficha entera: entre lo que la empresa paga y lo que el trabajador cobra hay un 40 % que nunca pasa por las manos de ninguno de los dos.",
+    "Una nómina permite reconstruir el coste que registra la empresa, la deuda con las administraciones y lo que cobra el trabajador. El ejemplo utiliza porcentajes ilustrativos que cambian de un supuesto a otro.",
   requiere: "5.02 La partida doble · 5.11 Contabilidad del IVA",
   abre: "5.10 Cuentas anuales · 6.06 Análisis de liquidez · 7.08 Gestión del circulante",
   secciones: [
@@ -137,9 +137,9 @@ export default {
       contenido: [
         {
           tipo: "destacado",
-          titulo: "D.1 mide el coste de empresa, no el bruto ni el líquido",
+          titulo: "La nómina en la secuencia de cuentas",
           texto:
-            "La **remuneración de asalariados D.1** del SEC, que estudia la ficha 13.04, se descompone en **D.11, sueldos y salarios**, y **D.12, cotizaciones sociales a cargo de los empleadores**. Es decir: la contabilidad nacional mide exactamente **el coste de empresa —los 2.630 € del ejemplo—** y no el salario bruto ni el líquido. Y hay un detalle que sorprende la primera vez: **D.11 se registra en términos brutos, antes de retenciones y de cotizaciones del trabajador**, porque desde el punto de vista económico esas cantidades son renta del asalariado que después se transfiere a las administraciones, y el SEC las recoge más adelante como **D.51 impuestos sobre la renta** y **D.61 cotizaciones sociales**. La consecuencia práctica es que **la misma nómina aparece en tres sitios distintos de la secuencia de cuentas**: como coste en la cuenta de explotación, como renta del hogar en la de asignación de renta primaria y como transferencia al Estado en la de distribución secundaria. Quien compare una cifra de «salarios» de fuente estadística con una nómina real tiene que saber cuál de las tres está mirando.",
+            "En este ejemplo, **D.11** recoge los 2.000 € brutos y **D.12** los 630 € de cotización patronal. Por tanto, D.1 asciende a 2.630 €. El trabajador recibe 1.570 € en su cuenta bancaria. La diferencia se explica por las cotizaciones y la retención del ejercicio. Si hay pagos en especie o cotizaciones imputadas, como en la ficha 13.04, incorpora también esos conceptos al pasar de la nómina a la remuneración de asalariados.",
         },
       ],
     },
@@ -167,7 +167,7 @@ export default {
             },
             {
               q: "¿Qué magnitud del sueldo mide la remuneración de asalariados D.1 del SEC?",
-              a: "El coste de empresa: D.11 sueldos y salarios más D.12 cotizaciones a cargo del empleador, los 2.630 € del ejemplo. Además D.11 se registra en bruto, antes de retenciones y cotizaciones del trabajador, que reaparecen después como D.51 y D.61 en la distribución secundaria.",
+              a: "En este supuesto, D.1 suma 2.630 € por la adición de D.11 y D.12. La retención y la cotización del trabajador forman parte del salario bruto y se registran después en la distribución secundaria.",
             },
           ],
         },

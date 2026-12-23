@@ -1,3 +1,4 @@
+import {AccesoRuta} from "./Itinerarios.jsx";
 import React, { useState, useMemo } from "react";
 import { PRERREQUISITOS } from "../datos/grafo.js";
 import { analizarRuta, caminoHasta } from "../ruta.js";
@@ -44,7 +45,7 @@ function Fila({ codigo, abre, faltan, estudiada, irAFicha, alternar, onRuta }) {
   );
 }
 
-export default function Ruta({ estudiados, irAFicha, alternar }) {
+export default function Ruta({ estudiados, irAFicha, alternar, perfil, historial }) {
   const [modo, setModo] = useState("progresion");
   const [verBloqueadas, setVerBloqueadas] = useState(false);
   const [destino, setDestino] = useState(null);
@@ -65,6 +66,7 @@ export default function Ruta({ estudiados, irAFicha, alternar }) {
     <div className="envoltorio estrecho">
       <p className="eyebrow">{r.estudiadas} de {r.total} · Orden por prerrequisitos</p>
       <h1 className="titular">Ruta de estudio</h1>
+      <AccesoRuta perfil={perfil} estudiados={estudiados} historial={historial}/>
       <p className="lede">
         Cada ficha declara de qué otras depende. Con eso se ordenan las {TEMAS.length}: aquí están las que
         ya puedes abordar porque tienes hechos sus prerrequisitos, y las que todavía no.

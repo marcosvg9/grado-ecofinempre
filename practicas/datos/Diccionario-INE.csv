@@ -1,0 +1,27 @@
+﻿campo;serie;tabla;unidad;nombre
+volumen;CNTR6652;67822;Índice;Total Nacional. Datos ajustados de estacionalidad y calendario. Producto interior bruto a precios de mercado. Dato base. Índices de volumen encadenados.
+pib;CNTR6597;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Producto interior bruto a precios de mercado. Dato base. Precios corrientes.
+d1;CNTR7362;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Dato base. Precios corrientes.
+d11;CNTR7365;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Sueldos y salarios. Dato base. Precios corrientes.
+d12;CNTR7368;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Cotizaciones sociales a cargo de los empleadores. Dato base. Precios corrientes.
+a;CNTR7371;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Agricultura, ganadería, silvicultura y pesca (A, CNAE 2009). Dato base. Precios corrientes.
+be;CNTR7380;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Industria (B-E, CNAE 2009). Dato base. Precios corrientes.
+f;CNTR7398;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Construcción (F, CNAE 2009). Dato base. Precios corrientes.
+servicios;CNTR7407;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Servicios (G-T, CNAE 2009). Dato base. Precios corrientes.
+gi;CNTR7416;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Comercio, transporte y hostelería (G-I, CNAE 2009). Dato base. Precios corrientes.
+j;CNTR7425;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Información y comunicaciones  (J, CNAE 2009). Dato base. Precios corrientes.
+k;CNTR7434;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Actividades financieras y de seguros (K, CNAE 2009). Dato base. Precios corrientes.
+l;CNTR7443;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Actividades inmobiliarias (L, CNAE 2009). Dato base. Precios corrientes.
+mn;CNTR7452;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Actividades profesionales, científicas y técnicas y otras (M-N, CNAE 2009). Dato base. Precios corrientes.
+oq;CNTR7461;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Administración pública, educación y sanidad (O-Q, CNAE 2009). Dato base. Precios corrientes.
+rt;CNTR7470;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Remuneración de los asalariados. Actividades artísticas, recreativas y otros servicios  (R-T, CNAE 2009). Dato base. Precios corrientes.
+ebeMixta;CNTR7479;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Excedente de explotación bruto y Renta mixta bruta. Dato base. Precios corrientes.
+netos;CNTR7482;67825;Millones Euros;Total Nacional. Datos ajustados de estacionalidad y calendario. Impuestos menos subvenciones sobre la producción y las importaciones. Dato base. Precios corrientes.
+etc;CNTR7818;67827;Miles Puestos de trabajo;Ocupado/a. Total Nacional. Puestos de trabajo equivalentes a tiempo completo. Datos ajustados de estacionalidad y calendario. Total CNAE. Dato base.
+horas;CNTR7896;67827;Miles Horas;Ocupado/a. Total Nacional. Horas trabajadas. Datos ajustados de estacionalidad y calendario. Total CNAE. Dato base.
+etcAsa;CNTR8136;67827;Miles Puestos de trabajo;Asalariados. Total Nacional. Puestos de trabajo equivalentes a tiempo completo. Datos ajustados de estacionalidad y calendario. Total CNAE. Dato base.
+horasAsa;CNTR8214;67827;Miles Horas;Asalariados. Total Nacional. Horas trabajadas. Datos ajustados de estacionalidad y calendario. Total CNAE. Dato base.
+prodEtc;CNTR8241;67828;Tasas;Productividad por puesto de trabajo equivalente a tiempo completo. Datos ajustados de estacionalidad y calendario. Variación anual. Total Nacional.
+prodHora;CNTR8242;67828;Tasas;Productividad por hora efectivamente trabajada. Datos ajustados de estacionalidad y calendario. Variación anual. Total Nacional.
+remEtc;CNTR8243;67828;Tasas;Remuneración por puesto de trabajo equivalente asalariado. Datos ajustados de estacionalidad y calendario. Variación anual. Total Nacional.
+clu;CNTR8244;67828;Tasas;Coste laboral unitario. Datos ajustados de estacionalidad y calendario. Variación anual. Total Nacional.

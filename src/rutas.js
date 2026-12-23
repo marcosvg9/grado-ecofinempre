@@ -34,7 +34,12 @@ export function parsearRuta(hash) {
       : { vista: "plan" };
   }
 
+  if (h === "laboratorio") return { vista: "laboratorio" };
+  const lab = /^laboratorio\/(examen|arlanza|datos(?:\/[a-z]+)?|\d{1,2}\.\d{2})$/.exec(h);
+  if (lab) return { vista: "laboratorio", id: lab[1] };
   if (h === "repaso") return { vista: "repaso" };
+  const itinerario = /^ruta\/(nivel|empresa|macro|mercados|cntr|datos)$/.exec(h);
+  if (itinerario) return {vista:"itinerario", id:itinerario[1]};
   if (h === "ruta") return { vista: "ruta" };
   if (h.startsWith("buscar")) return { vista: "buscar", q: decodeURIComponent(h.slice(7)) };
   return { vista: "plan" };

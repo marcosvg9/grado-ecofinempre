@@ -3,6 +3,8 @@ import { BLOQUES, BLOQUES_POR_AREA, TEMAS, NIVELES } from "../datos/temario.js";
 import { FICHAS } from "../datos/fichas/index.js";
 import { resumen, hoyISO } from "../repaso.js";
 
+import { Invitacion } from "./Laboratorio.jsx";
+
 function FilaTema({ tema, estudiado, abrir, mostrarBloque }) {
   const tieneFicha = !!FICHAS[tema.codigo];
   return (
@@ -51,7 +53,7 @@ function TarjetaRepaso({ preguntas, repaso, estudiados, irARepaso }) {
   );
 }
 
-export default function Plan({ estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
+export default function Plan({ perfil, empresa, talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
   const campoArchivo = useRef(null);
   const [vista, setVista] = useState("bloques");
   const [busqueda, setBusqueda] = useState("");
@@ -96,10 +98,9 @@ export default function Plan({ estudiados, alternar, irAFicha, irABloque, reinic
         <br />
         Contabilidad y Empresa
       </h1>
+      <Invitacion historial={historial} estudiados={estudiados} perfil={perfil}/>
       <p className="lede">
-        El temario completo de un grado, desmontado en fichas. Cada celda de la rejilla es un tema;
-        cada fila, un bloque. El color indica el nivel: cuanto más oscuro, más tarde conviene
-        abordarlo.
+        Elige un bloque por su número o abre una ficha desde el mapa. Los tonos más oscuros corresponden a los niveles avanzados.
       </p>
 
       <div className="matriz" role="group" aria-label={`Mapa de los ${TEMAS.length} temas`}>
@@ -163,7 +164,7 @@ export default function Plan({ estudiados, alternar, irAFicha, irABloque, reinic
             if (archivo) importar(archivo);
           }}
         />
-        {hechos > 0 && (
+        {(hechos > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
           <button className="botonMini" style={{ marginLeft: 0 }} onClick={reiniciar}>
             Empezar de cero
           </button>
@@ -175,7 +176,7 @@ export default function Plan({ estudiados, alternar, irAFicha, irABloque, reinic
           Por bloques
         </button>
         <button className="pestana" data-activo={vista === "itinerario"} onClick={() => setVista("itinerario")}>
-          Itinerario
+          Por nivel
         </button>
         <input
           className="buscador"

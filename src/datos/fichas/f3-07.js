@@ -8,8 +8,8 @@ export default {
   tiempo: "4 h",
   nucleo:
     "El dinero bancario nace del crédito. El multiplicador monetario es una simplificación con fecha de caducidad: describe una relación contable entre agregados, no el mecanismo por el que se crea el dinero, y confundir ambas cosas llevó a predicciones espectacularmente erróneas tras 2008.",
-  requiere: "3.05 Modelo IS-LM · 3.02 Inflación",
-  abre: "3.08 Política monetaria · 8.01 Bancos e intermediación · 3.10 Economía abierta",
+  requiere: "3.02 Inflación",
+  abre: "3.05 Modelo IS-LM · 3.08 Política monetaria · 8.01 Bancos e intermediación · 3.10 Economía abierta",
   secciones: [
     {
       titulo: "Desarrollo",

@@ -8,7 +8,7 @@ export default {
   tiempo: "5 h",
   nucleo:
     "El riesgo de un activo dentro de una cartera no es su volatilidad individual sino su covarianza con el resto. De ahí se deduce que combinar activos imperfectamente correlacionados reduce el riesgo sin sacrificar rentabilidad, y que una parte del riesgo desaparece gratis mientras otra es irreducible.",
-  requiere: "4.02 Estadística descriptiva · 8.04 Renta variable",
+  requiere: "4.02 Estadística descriptiva · 8.01 Sistema financiero",
   abre: "8.06 CAPM y beta · 8.11 Fondos de inversión · 8.10 Gestión de riesgos",
   secciones: [
     {
@@ -115,7 +115,7 @@ export default {
           filas: [
             ["$\\rho = +1$", "20,00 %", "Media ponderada: no hay diversificación"],
             ["$\\rho = +0{,}2$", "15,81 %", "El caso del ejemplo"],
-            ["$\\rho = 0$", "14,58 %", "Activos independientes"],
+            ["$\\rho = 0$", "14,58 %", "Activos incorrelacionados"],
             { celdas: ["$\\rho = -1$", "5,00 %", "Cobertura casi perfecta"], clase: "total" },
           ],
           nota: "Con correlación perfecta positiva, la volatilidad es exactamente la media ponderada y la diversificación no aporta nada. **Cualquier correlación inferior a uno genera beneficio**, y el beneficio crece a medida que la correlación baja. Con correlación perfecta negativa se podría construir una cartera de riesgo nulo, algo que no existe en la práctica pero que marca el límite teórico.",

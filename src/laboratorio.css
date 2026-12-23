@@ -1,0 +1,160 @@
+.navSuperior .identidad { font: 18px var(--serif); letter-spacing:-.03em; margin-right:18px; color:var(--tinta); text-decoration:none }
+.navSuperior .interior { min-height:58px; gap:20px }
+.navSuperior .navEnlace[data-activo="true"] { box-shadow:inset 0 -2px var(--acento) }
+.invitacion, .examenLab { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:24px 28px; margin:24px 0 30px; background:#103d35; color:white; border-radius:5px }
+.invitacion { background:radial-gradient(ellipse at 63% 130%, #225847, transparent 62%),#103d35 }
+.invitacion .eyebrow {color:#b4dacf; font-size:10px}
+.invitacion h2,.laboratorio h2 { font:normal clamp(22px,3vw,29px)/1.16 var(--serif); margin:0 0 12px; letter-spacing:-.02em }
+.invitacion a,.laboratorio a {text-underline-offset:4px; font-size:14px; color:var(--acento)}
+.invitacion a {color:#c6ebdf}
+.invitacion .atajos {display:grid; gap:12px; text-align:center; flex-shrink:0}
+.invitacion .atajos a:last-child {font-size:12px}
+.laboratorio .boton,.invitacion .boton {color:white; text-decoration:none; display:inline-block; padding:11px 16px}
+.invitacion a.boton,.examenLab a.boton {color:#123d32; background:#d6efdf; border-color:#d6efdf}
+.invitacion a.boton:hover,.examenLab a.boton:hover {background:#fff}
+.examenLab {padding:19px 24px}
+.examenLab span {display:block; font-size:13px; margin-top:4px; color:#d5e9e3}
+.laboratorio .zonaLab {margin:30px 0 14px; font-size:25px}
+.listaLabs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.listaLabs .casoLink {display:flex; flex-direction:column; padding:20px; color:var(--tinta); background:var(--papel2); border:1px solid var(--linea); text-decoration:none; border-radius:4px}
+.casoLink:hover {border-color:var(--acento); background:white}
+.casoLink .eyebrow {margin:0; font-size:10px; letter-spacing:.06em}
+.casoLink h3 {font:normal 23px/1.15 var(--serif); margin:19px 0 8px; letter-spacing:-.015em}
+.casoLink>span {color:var(--tinta2); line-height:1.55; margin-bottom:18px}
+.casoLink>div:last-child {margin-top:auto; color:var(--acento)}
+.casoLink b {font-size:20px}
+.casoLink [data-nivel] {padding:4px 7px; color:var(--tinta2); background:#e9efeb; border-radius:3px}
+.casoLink [data-nivel="Revisar"], .casoLink [data-nivel="Comprobar"] {background:#ffe5cb; color:#823905}
+.casoLink [data-nivel="Dominado"] {background:#165345; color:white}
+.lineaLab {display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.migasLab {margin:0 0 32px}
+.laboratorio p:not(.eyebrow,.nota) {font-size:15px; line-height:1.65}
+.panelLab {background:var(--papel2); border:1px solid var(--linea); border-radius:4px; margin:20px 0; padding:clamp(16px,3vw,28px)}
+.panelLab .lineaLab h2 {margin-bottom:0}
+.laboratorio small,.cifraLab small {color:var(--tinta2); font-weight:400; font-size:12px; line-height:1.5}
+.panelLab progress {width:100%; height:7px; margin:0 0 20px; accent-color:var(--acento)}
+.laboratorio input {accent-color:var(--acento)}
+.laboratorio .nota {margin:22px 0; line-height:1.6}
+.modelos {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:28px; align-items:center; margin:22px 0}
+.ajuste {display:grid; grid-template-columns:1fr auto; font-size:14px; align-items:center; gap:10px; margin:12px 0}
+.ajuste b,.pares dd {font:14px var(--mono); color:var(--acento)}
+.ajuste input {grid-column:span 2; margin:0; min-height:22px; width:100%; cursor:pointer}
+.pares {margin:0}
+.pares div {display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:baseline; padding:10px 0; border-top:1px solid var(--linea); font-size:13px}
+.pares dd {margin:0}
+.pares div:last-child {font-weight:600}
+.curvas {margin:0; min-width:0}
+.curvas svg {width:100%; display:block}
+.curvas text {font:15px var(--mono); fill:var(--tinta2)}
+.curvas figcaption {display:flex; flex-wrap:wrap; gap:7px 18px; justify-content:center; font-size:12px}
+.curvas span:before {display:inline-block; content:""; border-top:3px solid #09695c; width:16px; margin-right:6px; vertical-align:middle}
+.curvas span+span:before {border-top:3px dashed #a25427}
+.tablaLab {overflow:auto}
+.tablaLab table {width:100%; border-collapse:collapse; text-align:right; font-size:13px; font-variant-numeric:tabular-nums}
+.tablaLab caption {text-align:left; color:var(--tinta2); font-size:13px; margin:5px 0}
+.tablaLab th,.tablaLab td {border-bottom:1px solid var(--linea); padding:9px 6px}
+.tablaLab th:first-child {text-align:left}
+.lectura,.pistaLab {padding:14px 18px; border-left:3px solid var(--acento); margin:16px 0; background:#e2f0e9; font-size:14px; line-height:1.55}
+p.lectura:last-child {margin-bottom:0}
+.lectura[data-error="true"],.pistaLab {border-color:#a25427; background:#f8ecdf}
+.lectura p {margin:5px 0}
+.opcionesLab {display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:18px 0}
+.opcionesLab .botonMini,.lineaLab .botonMini {margin:0; padding:8px 12px}
+.muestras {display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0}
+.muestras pre {font:13px/1.6 var(--mono); background:var(--papel); margin:0; padding:14px; white-space:pre-wrap; overflow-wrap:anywhere}
+.resultadoCrypto {font-size:13px; margin-top:20px}
+.resultadoCrypto code {font:13px/1.5 var(--mono); overflow-wrap:anywhere; display:block; margin:5px 0 12px; color:var(--tinta2)}
+.cifraLab {display:grid; gap:8px; font-size:14px; font-weight:600}
+.cifraLab input {width:100%; max-width:290px; font:18px var(--mono); background:white; padding:11px; border-radius:3px; border:1px solid #849f96; color:var(--tinta)}
+.respuestasLab {border:0; padding:0; margin:18px 0}
+.respuestasLab legend {font-size:13px; color:var(--tinta2); padding:0 0 5px}
+.respuestasLab label {display:flex; gap:10px; border:1px solid var(--linea); cursor:pointer; padding:12px; margin:6px 0; font-size:14px}
+.respuestasLab label:has(input:checked) {background:#e2f0e9; border-color:var(--acento)}
+.laboratorio button:disabled {opacity:.55; cursor:default}
+.laboratorio :focus-visible,.invitacion :focus-visible {outline:3px solid #bd782d; outline-offset:3px}
+.abrirPractica {display:flex; flex-wrap:wrap; gap:5px 14px; justify-content:space-between; font-size:14px; background:#daeae2; padding:14px 16px; margin:20px 0; color:var(--tinta); text-decoration:none; border-left:3px solid var(--acento)}
+.abrirPractica b {color:var(--acento)}
+.abrirPractica:hover b {text-decoration:underline}
+.borrador {width:100%; resize:vertical; display:block; padding:10px 12px; margin:8px 0; font:15px/1.5 var(--sans); background:var(--papel2); border:1px solid var(--linea); color:var(--tinta); border-radius:3px}
+@media (max-width:880px){
+ .listaLabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .navSuperior .identidad {display:none}
+}
+@media (max-width:660px){
+ .invitacion,.examenLab {align-items:start; flex-direction:column; padding:20px}
+ .invitacion .atajos {display:flex; flex-wrap:wrap; align-items:center; gap:12px}
+ .listaLabs,.modelos {grid-template-columns:minmax(0,1fr); gap:14px}
+ .navSuperior .interior {gap:12px; padding:10px 14px; min-height:48px}
+ .navSuperior .navEnlace {font-size:10px; letter-spacing:.035em}
+ .navSuperior .navTecla,.navSuperior .navDerecha {display:none}
+ .muestras pre {font-size:11px; padding:10px}
+ .panelLab .pestana {font-size:10px; padding:9px}
+ .tablaLab table {font-size:12px}
+ .tablaLab th,.tablaLab td {padding:8px 4px}
+}
+.descargaLab {display:inline-block; margin:4px 0 2px}
+.avisoLocal {color:var(--alerta); padding-block:15px; font-size:14px}
+
+/* Experimentos, empresa e itinerarios */
+.invitacion .atajos a:not(.boton) {font-size:13px}
+.destinosLab,.rejillaMint {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.destinosLab a {background:var(--papel2);padding:19px 22px;line-height:1.55;border:1px solid var(--linea);color:var(--tinta2);text-decoration:none;border-radius:4px}
+.destinosLab a:hover {border-color:var(--acento)}
+.destinosLab b {display:block;font:normal 23px/1.2 var(--serif);color:var(--acento);margin-bottom:6px}
+.laboratorio .listaLabs:has(>a:nth-child(4)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.rejillaMint {gap:0 32px;margin-bottom:16px}
+.rejillaMint .ajuste {margin:8px 0}
+.diagrama {margin:0;min-width:0}
+.diagrama svg {width:100%;display:block}
+.diagrama text {fill:var(--tinta2);font:14px var(--sans)}
+.diagrama figcaption {display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;font-size:12px}
+.diagrama span {padding-top:4px;border-top:3px solid}
+.diagrama span:nth-child(2) {border-top-style:dashed}
+.diagrama span:nth-child(3) {border-top-style:dotted}
+.calculoLab {padding:14px 0;border-top:1px solid var(--linea);font-size:14px;line-height:1.5}
+.calculoLab summary {cursor:pointer;color:var(--acento);font-weight:550}
+.calculoLab[open] {margin-bottom:8px}
+.enlacesCaso {display:flex;gap:10px 15px;flex-wrap:wrap}
+.enlacesFicha {margin:12px 0 24px}
+.enlacesFicha a,.accesoRuta a:not(.boton) {color:var(--acento);font-size:14px;text-underline-offset:4px}
+.aniosLab {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.aniosLab button {padding:16px;text-align:left;background:var(--papel2);color:var(--tinta);border:1px solid var(--linea);font:14px/1.4 var(--sans);cursor:pointer;border-radius:3px}
+.aniosLab b {display:block;font:14px var(--mono);margin-bottom:8px}
+.aniosLab button[aria-pressed=true] {color:white;background:#103d35}
+.aniosLab button:hover {border-color:var(--acento)}
+.empresa .tablaLab [data-elegido=true] {background:#d8eae1;font-weight:600}
+.empresa .tablaLab {margin:0 -1px}
+.empresa .tablaLab th,.empresa .tablaLab td {white-space:nowrap;padding:11px 9px}
+.empresa .tablaLab th:first-child {position:sticky;left:0;background:var(--papel2);white-space:normal;min-width:130px;max-width:175px}
+.empresa .tablaLab caption {max-width:80vw}
+.empresa .nota {color:var(--tinta2);font-size:13px}
+.empresa .lineaLab .botonMini {margin-left:0}
+.accesoRuta .boton {color:white;text-decoration:none;display:inline-block}
+.accesoRuta h2 {font:normal 23px var(--serif);margin:8px 0}
+.accesoRuta p:not(.eyebrow) {font-size:15px;line-height:1.55;margin:10px 0 16px}
+.itinerario .respuestasLab {min-inline-size:0}
+.itinerario .respuestasLab legend {font:normal 22px/1.32 var(--serif);color:var(--tinta);margin-bottom:8px;max-width:100%}
+.itinerario .respuestasLab label {line-height:1.5;align-items:flex-start}
+.itinerario .respuestasLab input {margin:4px 0 0;flex-shrink:0}
+.itinerario .boton[data-secundario=true] {color:var(--acento)}
+.pasosLab {list-style:none;padding:0;counter-reset:paso}
+.pasosLab li {counter-increment:paso;display:flex;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--linea)}
+.pasosLab li:before {content:counter(paso,decimal-leading-zero);font:16px var(--mono);color:var(--tinta2)}
+.pasosLab a {display:block;margin-top:3px;line-height:1.45}
+.laboratorio .tablaLab a {font-size:inherit}
+.laboratorio a:focus-visible {outline-offset:3px}
+@media(max-width:720px){
+  .aniosLab button {text-align:center;padding:12px 2px}
+  .aniosLab b {margin:0}
+  .aniosLab span {display:none}
+  .destinosLab,.rejillaMint,.laboratorio .listaLabs:has(>a:nth-child(4)) {grid-template-columns:minmax(0,1fr)}
+  .laboratorio .modelos {grid-template-columns:minmax(0,1fr);gap:14px}
+  .empresa .tablaLab th:first-child {min-width:103px}
+  .modelos .diagrama,.modelos .curvas {width:100%;max-width:445px;justify-self:center}
+  .empresa .pestana {letter-spacing:.03em}
+  .diagrama text {font-size:15px}
+  .laboratorio .tablaLab caption {font-size:12px}
+  .ajuste span {min-width:0}
+  .ajuste input {min-width:0}
+  .itinerario .respuestasLab legend {font-size:19px}
+}

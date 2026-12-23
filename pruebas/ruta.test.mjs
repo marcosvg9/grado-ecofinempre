@@ -111,11 +111,11 @@ describe("el grafo real del temario", () => {
     assert.deepEqual(violaciones(r, PRERREQUISITOS), []);
   });
 
-  test("ablanda exactamente dos aristas, y son las conocidas", () => {
-    /* Si aparece una tercera, alguien ha metido un «requiere» que cierra un
-       ciclo nuevo y hay que mirarlo, no aceptarlo en silencio. */
-    assert.equal(r.blandas.length, 2);
-    assert.deepEqual(r.blandas.map((b) => b.join("→")).sort(), ["3.05→3.07", "7.05→8.06"]);
+  test("no hay ciclos y se estudian las bases antes de las aplicaciones", () => {
+    assert.deepEqual(r.blandas, []);
+    for (const [a, b] of [["3.07","3.05"], ["8.06","7.05"], ["5.11","5.14"]]) {
+      assert.ok(r.orden.indexOf(a) < r.orden.indexOf(b));
+    }
   });
 
   test("es determinista", () => {

@@ -1,0 +1,29 @@
+﻿codigo;pais;periodo;t_oct;t_dic;a_oct;a_dic
+ES;España;2025T4;0,7;0,7;2,5;2,5
+ES;España;2026T1;0,6;0,6;2,6;2,6
+ES;España;2026T2;0,7;0,7;2,6;2,6
+ES;España;2026T3;0,6;0,6;2,7;2,7
+EA21;Zona euro;2025T4;0,2;0,2;1,1;1,1
+EA21;Zona euro;2026T1;0;0;0,6;0,6
+EA21;Zona euro;2026T2;0,6;0,7;1,2;1,2
+EA21;Zona euro;2026T3;0,4;0,4;1,3;1,3
+EU27;Unión Europea;2025T4;0,3;0,3;1,3;1,3
+EU27;Unión Europea;2026T1;0,1;0;0,9;0,9
+EU27;Unión Europea;2026T2;0,7;0,7;1,4;1,4
+EU27;Unión Europea;2026T3;0,5;0,5;1,5;1,5
+DE;Alemania;2025T4;0,3;0,3;0,3;0,3
+DE;Alemania;2026T1;0,4;0,4;0,6;0,6
+DE;Alemania;2026T2;0,3;0,3;1;1
+DE;Alemania;2026T3;0,2;0,1;1,2;1,1
+FR;Francia;2025T4;0,2;0,2;1,1;1,1
+FR;Francia;2026T1;-0,2;-0,2;0,8;0,7
+FR;Francia;2026T2;0;0;0,5;0,5
+FR;Francia;2026T3;-0,1;-0,2;-0,1;-0,2
+IT;Italia;2025T4;0,3;0,3;0,9;0,9
+IT;Italia;2026T1;0,3;0,3;0,9;0,9
+IT;Italia;2026T2;0,2;0,2;1;1,1
+IT;Italia;2026T3;0;0,1;0,8;0,9
+PT;Portugal;2025T4;1;1;1,9;1,9
+PT;Portugal;2026T1;0,2;0,2;2,4;2,4
+PT;Portugal;2026T2;0,9;0,9;2,6;2,6
+PT;Portugal;2026T3;0,2;0,3;2,4;2,4

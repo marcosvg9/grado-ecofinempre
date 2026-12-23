@@ -1,0 +1,78 @@
+.laboratorio .portadaDatos,.cabeceraDatos {
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:clamp(18px,3vw,30px);border-radius:4px;
+  background:linear-gradient(112deg,#123b34,#175347);color:#fff
+}
+.laboratorio .portadaDatos {margin:0 0 16px;text-decoration:none;line-height:1.55}
+.laboratorio .portadaDatos:hover {background:#164f42}
+.portadaDatos b {display:block;font:normal 25px/1.2 var(--serif);margin-bottom:5px}
+.portadaDatos strong,.avanceDatos strong {display:block;font:normal 30px/1.3 var(--serif);white-space:nowrap}
+.portadaDatos strong {text-align:right}
+.portadaDatos small,.cabeceraDatos .eyebrow,.avanceDatos small {display:block;color:#b9e3d4;font-family:var(--mono)}
+.cabeceraDatos .lede {margin:0;color:#e3f0e9}
+.avanceDatos {flex-shrink:0;font-size:13px;border-left:1px solid #599687;padding-left:28px}
+.avanceDatos strong {margin-top:5px}
+.avanceDatos progress {display:block;width:100%;height:8px;accent-color:#91dec2;margin:5px 0 9px}
+.datos .migasLab {margin-bottom:22px}
+.datos .casosDatos {grid-template-columns:repeat(2,minmax(0,1fr))}
+.datos .casoLink:hover {background:white;border-color:var(--acento)}
+.datos .casoLink h3 {margin-top:14px}
+.datos .casoLink [data-nivel] {white-space:nowrap}
+.datos .pestana {letter-spacing:.045em}
+.controlesDatos {display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 9px}
+.controlesDatos label {flex:1 1 190px;font-size:13px;font-weight:600;min-width:0}
+.controlesDatos label:only-child {max-width:395px}
+.controlesDatos label:has(option:nth-child(10)):last-child {flex-basis:340px}
+.controlesDatos select {display:block;color:var(--tinta);font:15px var(--sans);width:100%;padding:10px 7px;background:white;border:1px solid #849f96;border-radius:4px;margin-top:6px;min-height:44px}
+.mesaDatos {display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:20px 0 30px}
+.mesaDatos .panelLab {margin:0;min-width:0;line-height:1.45}
+.mesaDatos h2 {font-size:clamp(22px,2.4vw,26px);line-height:1.23}
+.mesaDatos p:not(.eyebrow,.nota) {font-size:14px}
+.tablaDatos table {margin-bottom:15px}
+.tablaDatos td {white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablaDatos tbody th {font-weight:400}
+.tablaDatos thead {background:#e2ebe6}
+.tablaDatos caption {padding-bottom:10px}
+.tablaDatos tr[data-elegida=true] {background:#d6ebe0;color:#0f4738}
+.tablaDatos tr[data-elegida=true]>* {font-weight:650}
+.fuentesDatos {font-size:13px;overflow-wrap:anywhere}
+.fuentesDatos summary {cursor:pointer;font-size:14px;color:var(--acento);font-weight:600;padding:8px 0}
+.fuentesDatos>div {padding:15px 0 0}
+.fuentesDatos>div>div {margin-top:12px}
+.fuentesDatos a {line-height:1.7}
+.fuentesDatos small {display:block;margin:4px 0}
+.calculosDatos .cifraLab {margin-top:14px;padding-top:14px;border-top:1px solid var(--linea)}
+.respuestaDatos {display:flex;gap:12px;align-items:center;color:var(--tinta2)}
+.respuestaDatos input {max-width:180px;padding:8px 10px}
+.calculosDatos .respuestasLab {min-inline-size:0}
+.calculosDatos legend {color:var(--tinta);font:600 14px/1.5 var(--sans);max-width:100%}
+.calculosDatos .respuestasLab label {border-radius:4px;align-items:baseline}
+.calculosDatos input[type=radio] {flex-shrink:0;margin-inline:0}
+.calculosDatos .opcionesLab {margin-bottom:0}
+.pasoDatos {font-size:14px;padding:14px 0;border-top:1px solid var(--linea);overflow-wrap:anywhere}
+.pasoDatos b {display:block;color:var(--acento);margin:5px 0}
+.pasoDatos[data-error=true] b {color:#963d11}
+.pasoDatos p {margin:4px 0 0;color:var(--tinta2)}
+.solucionDatos h2 {scroll-margin-top:100px}
+.barrasDatos {margin:12px 0 18px;font-size:12px}
+.barrasDatos figcaption {font-size:14px;font-weight:600;margin-bottom:10px}
+.barrasDatos>div {display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 8ch;padding:5px 0;border-top:1px solid var(--linea)}
+.barrasDatos strong {text-align:right;font:13px var(--mono)}
+.escalaDatos {position:relative;background:#e6eeea;height:11px}
+.escalaDatos>* {position:absolute;background:var(--acento);height:100%}
+.escalaDatos i {z-index:1;background:var(--tinta2);width:1px;top:-3px;height:17px}
+.escalaDatos b[data-negativa=true] {background:#af5529}
+@media (max-width:880px){
+  .mesaDatos {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .datos .casosDatos {grid-template-columns:minmax(0,1fr)}
+  .laboratorio .portadaDatos,.cabeceraDatos {flex-direction:column;align-items:stretch;gap:15px}
+  .avanceDatos {padding:12px 0 0;border-left:0;border-top:1px solid #599687}
+  .portadaDatos strong {display:flex;gap:12px;align-items:center;font-size:22px}
+  .datos .pestana {font-size:10px;padding:10px}
+  .controlesDatos select,.respuestaDatos input {font-size:16px}
+  .tablaDatos tbody th {overflow-wrap:anywhere}
+  .barrasDatos>div {grid-template-columns:minmax(0,1fr) 8ch}
+  .barrasDatos>div>span {grid-column:span 2}
+}

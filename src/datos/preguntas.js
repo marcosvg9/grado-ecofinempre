@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   1770 preguntas de 190 fichas: 1010 abiertas y 760 de test.
+   1788 preguntas de 193 fichas: 1019 abiertas y 769 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -5212,7 +5212,7 @@ export default [
   "nivel": 3,
   "titulo": "La remuneración de asalariados (D.1) por dentro",
   "q": "¿Qué mide exactamente la remuneración de asalariados?",
-  "a": "Todo lo que desembolsa el empleador por tener a alguien trabajando: sueldos y salarios en efectivo y en especie, más las cotizaciones sociales efectivas e imputadas a su cargo. No es la nómina del trabajador, y la diferencia en España supera el treinta por ciento del salario bruto."
+  "a": "La remuneración devengada por el trabajo asalariado. Suma el salario bruto en efectivo y en especie y las cotizaciones efectivas e imputadas del empleador."
  },
  {
   "id": "13.04#1",
@@ -5229,8 +5229,8 @@ export default [
   "bloque": 13,
   "nivel": 3,
   "titulo": "La remuneración de asalariados (D.1) por dentro",
-  "q": "¿Qué son las cotizaciones imputadas y por qué existen?",
-  "a": "Son la contrapartida de las prestaciones que un empleador paga directamente sin haber constituido un fondo, como las pensiones de clases pasivas. No hay ningún flujo real. Sin ellas, esos trabajadores parecerían no generar derechos de pensión y sus empleadores tendrían costes laborales artificialmente bajos. Por construcción, D.122 iguala a D.622."
+  "q": "¿Cuándo pueden diferir las cotizaciones imputadas de las prestaciones pagadas?",
+  "a": "Por ejemplo, cuando los derechos de pensión devengados se valoran actuarialmente y las prestaciones se abonan a otra generación de trabajadores. D.122 coincide con D.612."
  },
  {
   "id": "13.04#3",
@@ -5238,8 +5238,8 @@ export default [
   "bloque": 13,
   "nivel": 3,
   "titulo": "La remuneración de asalariados (D.1) por dentro",
-  "q": "Una aerolínea da billetes gratis a sus empleados. ¿Por cuánto se valora esa retribución?",
-  "a": "Por su coste de producción, no por la tarifa, porque la retribución en especie se valora a precios básicos cuando la produce el propio empleador y a precios de adquisición cuando la compra. Usar el precio de mercado sobreestimaría la remuneración de las empresas que retribuyen con producto propio."
+  "q": "Una aerolínea regala a sus empleados vuelos propios para uso privado. ¿Cómo se valora esta retribución?",
+  "a": "A precios básicos por tratarse de servicios producidos por el empleador. Si la empresa comprase el vuelo a terceros, usaría el precio de adquisición."
  },
  {
   "id": "13.04#4",
@@ -5297,13 +5297,13 @@ export default [
   "bloque": 13,
   "nivel": 3,
   "titulo": "La remuneración de asalariados (D.1) por dentro",
-  "q": "Dos estudios dan participaciones salariales distintas para el mismo país y año. ¿Cuál puede ser la causa?",
-  "a": "**Que uno divida por el PIB y otro por el VAB.** Que uno divida por el PIB a precios de mercado y otro por el valor añadido a precios básicos. El valor añadido a precios básicos excluye los impuestos netos sobre productos, así que el denominador es menor y la participación sale mayor. La diferencia entre ambas medidas es de varios puntos.",
+  "q": "Con idéntica remuneración de asalariados, cobertura, período y precios corrientes, ¿qué diferencia de denominador modifica la participación salarial?",
+  "a": "**PIB a precios de mercado o VAB a precios básicos.** Con los mismos asalariados y período, el PIB a precios de mercado incorpora los impuestos netos sobre los productos. Si son positivos, la participación calculada sobre el PIB es menor.",
   "opciones": [
    "Que uno use datos trimestrales y otro anuales",
    "Que uno incluya al sector público y otro no",
    "Que uno mida en términos nominales y otro en volumen",
-   "Que uno divida por el PIB y otro por el VAB"
+   "PIB a precios de mercado o VAB a precios básicos"
   ],
   "correcta": 3
  },
@@ -5313,13 +5313,13 @@ export default [
   "bloque": 13,
   "nivel": 3,
   "titulo": "La remuneración de asalariados (D.1) por dentro",
-  "q": "¿Qué relación hay entre las cotizaciones imputadas (D.122) y las prestaciones sociales directas del empleador (D.622)?",
-  "a": "**Son iguales por construcción: la primera existe precisamente para dar origen contable a la segunda.** Sin la cotización imputada, la prestación aparecería sin haber sido financiada por nadie. El sistema inventa el flujo de entrada para que el de salida tenga procedencia.",
+  "q": "Una empresa registra 8 de D.122. ¿Qué importe puedes deducir sin información adicional?",
+  "a": "**D.612 asciende a 8.** D.612 recoge la misma cotización imputada en la distribución secundaria de la renta. Consulta el apartado 4.97 del SEC.",
   "opciones": [
-   "Son iguales por construcción: la primera existe precisamente para dar origen contable a la segunda",
-   "La D.122 suele superar a la D.622, y la diferencia se acumula como reserva",
-   "Son independientes: una está en la cuenta de explotación y la otra en la de distribución secundaria",
-   "La D.622 se calcula como un porcentaje fijo de la D.122"
+   "D.612 asciende a 8",
+   "D.622 asciende siempre a 8",
+   "D.612 y D.622 suman 8",
+   "D.121 tiene que valer 8"
   ],
   "correcta": 0
  },
@@ -5601,8 +5601,8 @@ export default [
   "bloque": 13,
   "nivel": 3,
   "titulo": "Cotizaciones y prestaciones sociales (D.6) por dentro",
-  "q": "¿Por qué D.612, D.122 y D.622 son necesariamente el mismo número?",
-  "a": "Porque la cotización imputada existe únicamente como contrapartida de una prestación que un empleador paga directamente sin fondo constituido. Si no coincidieran, habría una prestación surgida de la nada o una cotización sin destino. En partida doble, las imputaciones tienen que cuadrar igual que los flujos reales."
+  "q": "Si D.122 asciende a 8 y D.622 a 5, ¿cuánto vale D.612?",
+  "a": "Vale 8 por su correspondencia con D.122. La prestación de 5 es un flujo distinto y puede reflejar derechos de períodos anteriores."
  },
  {
   "id": "13.07#5",
@@ -7227,7 +7227,7 @@ export default [
   "nivel": 3,
   "titulo": "El flujo del ajuste estacional: de la serie bruta a la publicada",
   "q": "Los factores estacionales estimados son 0,9711 · 1,0520 · 0,8709 · 1,1060. ¿Qué condición cumplen y por qué importa?",
-  "a": "Promedian exactamente 1, que es la condición de normalización en una descomposición multiplicativa. Importa porque garantiza que el ajuste solo redistribuye actividad dentro del año sin añadir ni quitar nivel: el total anual de la serie ajustada queda muy próximo al de la bruta. Si los factores no estuvieran normalizados, el ajuste desplazaría el nivel de la serie."
+  "a": "Su media es 1. Esta normalización identifica la escala de los factores y deja abierta la posibilidad de que cambie el total anual."
  },
  {
   "id": "15.01#2",
@@ -7254,7 +7254,7 @@ export default [
   "nivel": 3,
   "titulo": "El flujo del ajuste estacional: de la serie bruta a la publicada",
   "q": "La serie ajustada suma 399,97 en el año y la bruta 400,0. ¿Es un error de cálculo?",
-  "a": "No: es el comportamiento normal del procedimiento. Los factores estacionales se estiman con información de todos los años y no se adaptan exactamente a cada uno, así que la suma anual de la serie ajustada no coincide con la de la bruta. En contabilidad nacional esa diferencia es inaceptable porque produciría dos cifras oficiales del mismo año, y se corrige con benchmarking, que reparte el desfase alterando lo menos posible el perfil de la serie."
+  "a": "La diferencia es compatible con el ajuste multiplicativo. Antes de conciliar, comprueba los efectos de calendario y si existe una necesidad justificada de coherencia anual."
  },
  {
   "id": "15.01#t0",
@@ -8108,7 +8108,7 @@ export default [
   "nivel": 4,
   "titulo": "Benchmarking y conciliación: Denton y Cholette-Dagum",
   "q": "¿Cuándo conviene la variante proporcional en lugar de la aditiva?",
-  "a": "Cuando la serie tiene tendencia acusada. La aditiva reparte la misma cantidad absoluta con independencia del nivel, así que pesa relativamente más donde la serie vale menos, deformando el perfil. La proporcional reparte según el nivel y es la recomendada para magnitudes económicas que crecen, especialmente en series nominales con inflación acumulada."
+  "a": "Suele ser útil para un indicador positivo cuyo nivel varía mucho. Penalizar cambios de los cocientes permite comparar ajustes relativos en distintos puntos de la serie."
  },
  {
   "id": "15.09#3",
@@ -8151,12 +8151,12 @@ export default [
   "nivel": 4,
   "titulo": "Benchmarking y conciliación: Denton y Cholette-Dagum",
   "q": "¿Por qué la variante aditiva de Denton es problemática en series con tendencia fuerte?",
-  "a": "**Porque reparte igual cantidad donde la serie vale menos.** Porque reparte la misma cantidad absoluta con independencia del nivel, y pesa relativamente más donde la serie vale menos. En una magnitud que se ha multiplicado por tres a lo largo de la serie, la misma corrección absoluta es un porcentaje muy distinto al principio que al final.",
+  "a": "**Porque controla cambios absolutos y su peso relativo varía.** La variante aditiva suaviza diferencias en unidades absolutas. En una magnitud que se ha multiplicado por tres a lo largo de la serie, la misma corrección absoluta es un porcentaje muy distinto al principio que al final.",
   "opciones": [
    "Porque exige que la serie sea estacionaria",
    "Porque no garantiza que se cumpla la restricción anual",
    "Porque genera correcciones negativas al principio de la serie",
-   "Porque reparte igual cantidad donde la serie vale menos"
+   "Porque controla cambios absolutos y su peso relativo varía"
   ],
   "correcta": 3
  },
@@ -8182,7 +8182,7 @@ export default [
   "bloque": 15,
   "nivel": 4,
   "titulo": "Benchmarking y conciliación: Denton y Cholette-Dagum",
-  "q": "Una serie conciliada tiene buen aspecto. ¿Cómo se verifica que el benchmarking se ha hecho bien?",
+  "q": "Con referencias anuales vinculantes para una serie de flujos, ¿qué comprobación aritmética es necesaria aunque por sí sola no acredita la calidad del perfil?",
   "a": "**Comprobando aritméticamente que la suma de los cuatro trimestres da el total anual.** Es la verificación imprescindible y la única que no admite discusión: o cuadra o no cuadra.",
   "opciones": [
    "Comprobando que la serie no presenta saltos visibles entre ejercicios",
@@ -11571,6 +11571,231 @@ export default [
   "correcta": 3
  },
  {
+  "id": "19.01#0",
+  "codigo": "19.01",
+  "bloque": 19,
+  "nivel": 1,
+  "titulo": "Huellas digitales e integridad de datos",
+  "q": "¿Cuántos bytes ocupa el resumen binario SHA-256?",
+  "a": "256 bits divididos entre ocho dan 32 bytes. Su representación hexadecimal ocupa 64 dígitos."
+ },
+ {
+  "id": "19.01#1",
+  "codigo": "19.01",
+  "bloque": 19,
+  "nivel": 1,
+  "titulo": "Huellas digitales e integridad de datos",
+  "q": "¿Por qué puede cambiar la huella si todos los importes son iguales?",
+  "a": "Puede cambiar la codificación, el formato de los decimales, el orden de las filas o los saltos de línea."
+ },
+ {
+  "id": "19.01#2",
+  "codigo": "19.01",
+  "bloque": 19,
+  "nivel": 1,
+  "titulo": "Huellas digitales e integridad de datos",
+  "q": "¿Qué ganas al obtener la referencia de una fuente de confianza?",
+  "a": "Puedes contrastar la descarga con una versión identificada por el editor."
+ },
+ {
+  "id": "19.01#t0",
+  "codigo": "19.01",
+  "bloque": 19,
+  "nivel": 1,
+  "titulo": "Huellas digitales e integridad de datos",
+  "q": "Una descarga tiene una huella diferente de la referencia. ¿Qué puedes concluir?",
+  "a": "**Los bytes difieren.** La misma entrada siempre da el mismo resultado con SHA-256.",
+  "opciones": [
+   "Se ha revisado una cifra",
+   "Los bytes difieren",
+   "Ha cambiado el editor",
+   "La serie contiene errores"
+  ],
+  "correcta": 1
+ },
+ {
+  "id": "19.01#t1",
+  "codigo": "19.01",
+  "bloque": 19,
+  "nivel": 1,
+  "titulo": "Huellas digitales e integridad de datos",
+  "q": "¿Qué dato permite comparar de forma directa dos copias binarias?",
+  "a": "**Sus huellas SHA-256.** Compara resúmenes calculados con el mismo algoritmo sobre todos los bytes.",
+  "opciones": [
+   "La fecha de modificación",
+   "El número de registros",
+   "Sus huellas SHA-256",
+   "El nombre del documento"
+  ],
+  "correcta": 2
+ },
+ {
+  "id": "19.01#t2",
+  "codigo": "19.01",
+  "bloque": 19,
+  "nivel": 1,
+  "titulo": "Huellas digitales e integridad de datos",
+  "q": "¿Cuántos dígitos hexadecimales ocupa una huella completa de SHA-256?",
+  "a": "**64.** Cada dígito representa cuatro bits.",
+  "opciones": [
+   "64",
+   "256",
+   "32",
+   "128"
+  ],
+  "correcta": 0
+ },
+ {
+  "id": "19.02#0",
+  "codigo": "19.02",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Firma digital, clave pública y procedencia",
+  "q": "¿Qué clave utiliza el destinatario para verificar?",
+  "a": "La clave pública correspondiente al firmante."
+ },
+ {
+  "id": "19.02#1",
+  "codigo": "19.02",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Firma digital, clave pública y procedencia",
+  "q": "¿Cómo puede ser válida una firma y errónea la previsión?",
+  "a": "La firma acredita integridad respecto a la clave. El modelo y las hipótesis pueden ser erróneos."
+ },
+ {
+  "id": "19.02#2",
+  "codigo": "19.02",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Firma digital, clave pública y procedencia",
+  "q": "¿Qué compruebas si recibes un CSV y un manifiesto firmado?",
+  "a": "La confianza en la clave, la firma del manifiesto, la versión solicitada y la huella del CSV frente a la del manifiesto."
+ },
+ {
+  "id": "19.02#t0",
+  "codigo": "19.02",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Firma digital, clave pública y procedencia",
+  "q": "El editor corrige un decimal del documento firmado. ¿Qué necesita la edición revisada?",
+  "a": "**Una firma nueva.** El contenido firmado es distinto.",
+  "opciones": [
+   "Solo un nuevo nombre",
+   "Otra clave pública del lector",
+   "Un nuevo certificado siempre",
+   "Una firma nueva"
+  ],
+  "correcta": 3
+ },
+ {
+  "id": "19.02#t1",
+  "codigo": "19.02",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Firma digital, clave pública y procedencia",
+  "q": "Una firma verifica con una clave recién recibida. ¿Qué cuestión sigue pendiente?",
+  "a": "**A quién pertenece la clave.** Hay que establecer el vínculo con el editor.",
+  "opciones": [
+   "A quién pertenece la clave",
+   "Si se han usado los bytes del mensaje",
+   "Si cabe abrir el CSV en otro equipo",
+   "Cuánto ocupa la clave privada"
+  ],
+  "correcta": 0
+ },
+ {
+  "id": "19.02#t2",
+  "codigo": "19.02",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Firma digital, clave pública y procedencia",
+  "q": "¿Qué publicarías para que terceros puedan verificar un informe firmado?",
+  "a": "**Informe, firma y clave pública verificable.** El destinatario necesita el contenido, la firma y una clave cuya procedencia pueda validar.",
+  "opciones": [
+   "La clave privada de firma",
+   "Solo el último párrafo del informe",
+   "Informe, firma y clave pública verificable",
+   "Una captura con el nombre del autor"
+  ],
+  "correcta": 2
+ },
+ {
+  "id": "19.03#0",
+  "codigo": "19.03",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Cifrado autenticado y entrega de información",
+  "q": "¿Qué debe conservar el receptor para abrir el ejemplo?",
+  "a": "La clave autorizada, el IV, el texto cifrado con su etiqueta y los mismos datos adicionales autenticados."
+ },
+ {
+  "id": "19.03#1",
+  "codigo": "19.03",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Cifrado autenticado y entrega de información",
+  "q": "¿Qué información podría permanecer visible?",
+  "a": "Por ejemplo, el período asociado como dato adicional. El sistema protege su integridad sin ocultarlo."
+ },
+ {
+  "id": "19.03#2",
+  "codigo": "19.03",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Cifrado autenticado y entrega de información",
+  "q": "¿Qué hacer si falla la autenticación?",
+  "a": "Interrumpir la entrega y revisar con el emisor autorizado la versión, el contexto y las credenciales aplicables."
+ },
+ {
+  "id": "19.03#t0",
+  "codigo": "19.03",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Cifrado autenticado y entrega de información",
+  "q": "¿Qué protege la confidencialidad de un informe durante una entrega?",
+  "a": "**Cifrarlo con la clave protegida.** Solo quien tenga acceso autorizado a la clave podrá recuperar el contenido.",
+  "opciones": [
+   "Una huella publicada junto al documento",
+   "Cifrarlo con la clave protegida",
+   "Una firma digital sobre el texto en claro",
+   "Especificar la fecha de publicación"
+  ],
+  "correcta": 1
+ },
+ {
+  "id": "19.03#t1",
+  "codigo": "19.03",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Cifrado autenticado y entrega de información",
+  "q": "El trimestre se incluye como dato adicional autenticado. ¿Qué ocurre si el receptor proporciona otro trimestre?",
+  "a": "**Falla la autenticación.** Los datos adicionales forman parte de la comprobación.",
+  "opciones": [
+   "Se recupera una versión histórica",
+   "Se actualiza la etiqueta automáticamente",
+   "Se obtiene el informe con la fecha nueva",
+   "Falla la autenticación"
+  ],
+  "correcta": 3
+ },
+ {
+  "id": "19.03#t2",
+  "codigo": "19.03",
+  "bloque": 19,
+  "nivel": 2,
+  "titulo": "Cifrado autenticado y entrega de información",
+  "q": "Si varias unidades conocen una misma clave simétrica, ¿qué hace falta para atribuir un informe a una unidad concreta?",
+  "a": "**Una firma individual verificable.** Una clave de firma identificada permite atribuir el documento al titular autorizado.",
+  "opciones": [
+   "Una firma individual verificable",
+   "Guardar una copia extra del texto cifrado",
+   "Un nombre de archivo que incluya la unidad",
+   "Aumentar el número de decimales"
+  ],
+  "correcta": 0
+ },
+ {
   "id": "2.01#0",
   "codigo": "2.01",
   "bloque": 2,
@@ -13756,8 +13981,8 @@ export default [
   "bloque": 3,
   "nivel": 3,
   "titulo": "Crecimiento económico: Solow, capital humano y productividad",
-  "q": "¿Por qué el capital por trabajador deja de crecer en el modelo de Solow?",
-  "a": "Porque la inversión es proporcional a una producción con rendimientos decrecientes —una curva cóncava— mientras que la reposición es proporcional al capital —una recta—. Una curva cóncava y una recta acaban cortándose siempre, y en ese punto la acumulación neta es cero."
+  "q": "¿Por qué el capital por unidad de trabajo efectivo deja de crecer en el modelo de Solow?",
+  "a": "Porque la inversión es proporcional a una producción con rendimientos decrecientes —una curva cóncava— mientras que la reposición es proporcional al capital —una recta—. Con esta función y tasas positivas de ahorro y reposición, el cociente entre inversión y capital cae hasta igualar la tasa de reposición. En ese punto la acumulación neta es cero."
  },
  {
   "id": "3.09#1",
@@ -16678,7 +16903,7 @@ export default [
   "id": "5.14#0",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "Salario bruto 2.000 €, retención 300 €, cotización del trabajador 130 € y patronal 630 €. ¿Cómo queda el asiento?",
   "a": "Al debe, 640 por 2.000 € y 642 por 630 €. Al haber, 4751 por 300 €, 476 por 760 € —las dos cotizaciones juntas— y bancos por 1.570 €. Cuadra en 2.630 €, que es el coste de empresa."
@@ -16687,7 +16912,7 @@ export default [
   "id": "5.14#1",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "¿Cuánto vale la cuña fiscal en ese caso y por qué importa que sea invisible?",
   "a": "1.060 €, el 40,3 % del coste de empresa. No pasa por las manos de la empresa ni del trabajador: va de la nómina directamente a Hacienda y a la Seguridad Social. La cotización patronal es probablemente la mayor carga asociada a un trabajador y casi nadie la percibe como propia, porque nunca aparece como algo que haya cobrado y perdido."
@@ -16696,7 +16921,7 @@ export default [
   "id": "5.14#2",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "Una empresa descuenta 100.000 € en efectos y recibe 97.000 €. ¿Puede dar de baja los clientes?",
   "a": "No. El descuento es financiación con recurso: si el cliente no paga, el banco devuelve el efecto. El derecho pasa a la cuenta 4311 y nace una deuda en la 5208 por el nominal anticipado. Darlo de baja borraría del balance un riesgo vivo y reduciría el endeudamiento aparente."
@@ -16705,7 +16930,7 @@ export default [
   "id": "5.14#3",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "¿Qué distingue a un proveedor de un acreedor por prestación de servicios?",
   "a": "La relación con la actividad, no el importe ni el plazo. Es proveedor quien suministra bienes o servicios que forman parte del objeto propio de la empresa; acreedor, quien suministra lo demás. La misma factura va a una cuenta o a otra según a qué se dedique quien la recibe."
@@ -16714,16 +16939,16 @@ export default [
   "id": "5.14#4",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "¿Qué magnitud del sueldo mide la remuneración de asalariados D.1 del SEC?",
-  "a": "El coste de empresa: D.11 sueldos y salarios más D.12 cotizaciones a cargo del empleador, los 2.630 € del ejemplo. Además D.11 se registra en bruto, antes de retenciones y cotizaciones del trabajador, que reaparecen después como D.51 y D.61 en la distribución secundaria."
+  "a": "En este supuesto, D.1 suma 2.630 € por la adición de D.11 y D.12. La retención y la cotización del trabajador forman parte del salario bruto y se registran después en la distribución secundaria."
  },
  {
   "id": "5.14#t0",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "En un asiento de nómina con 130 € de cotización del trabajador y 630 € de cotización patronal, ¿qué importe va a la cuenta 476?",
   "a": "**760 €: la cuenta recoge las dos cotizaciones, la del trabajador y la de la empresa.** Son dos conceptos de naturaleza distinta con el mismo acreedor, y por eso comparten cuenta.",
@@ -16739,7 +16964,7 @@ export default [
   "id": "5.14#t1",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "Una empresa descuenta efectos por 100.000 € y recibe 97.000 €. ¿Cómo se registra?",
   "a": "**Manteniendo el derecho en la cuenta 4311 y reconociendo una deuda en la 5208.** Es financiación garantizada con el papel, no una realización del crédito.",
@@ -16755,7 +16980,7 @@ export default [
   "id": "5.14#t2",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "Una asesoría factura a un fabricante de muebles. ¿En qué cuenta se registra la deuda?",
   "a": "**En acreedores (410): no es del objeto de su actividad.** En acreedores por prestación de servicios (410): no es del objeto propio de la actividad. El fabricante de muebles compra madera a proveedores; la asesoría es acreedor.",
@@ -16771,7 +16996,7 @@ export default [
   "id": "5.14#t3",
   "codigo": "5.14",
   "bloque": 5,
-  "nivel": 1,
+  "nivel": 2,
   "titulo": "Cuentas a cobrar, a pagar y de personal",
   "q": "¿Qué magnitud debe usarse para comparar costes laborales entre empresas o países?",
   "a": "**El coste de empresa, que incluye la cotización patronal.** En el ejemplo, 2.630 € frente a los 2.000 € del bruto, y es lo que mide el D.1 del SEC.",
@@ -18115,8 +18340,8 @@ export default [
   "bloque": 7,
   "nivel": 2,
   "titulo": "Criterios de inversión: VAN, TIR y sus trampas",
-  "q": "¿Qué supuesto de reinversión lleva implícito cada criterio?",
-  "a": "La TIR supone que los flujos intermedios se reinvierten a la propia TIR; el VAN, que se reinvierten al coste de capital. El segundo supuesto es más realista, sobre todo en proyectos de TIR elevada."
+  "q": "¿Qué explica el cambio de orden entre A y B al subir la tasa?",
+  "a": "B concentra sus cobros más tarde. El descuento reduce su valor con más intensidad. Las curvas de VAN se cruzan en torno al 10,61 %."
  },
  {
   "id": "7.03#3",
@@ -18142,7 +18367,7 @@ export default [
   "bloque": 7,
   "nivel": 2,
   "titulo": "Criterios de inversión: VAN, TIR y sus trampas",
-  "q": "Hay que elegir un proyecto y solo uno. Ambos duran un año y el coste de capital es del 10 %. El A tiene una TIR del 40 % sobre 10.000 € y el B del 15 % sobre 500.000 €. ¿Cuál se elige?",
+  "q": "Hay que elegir un proyecto y solo uno. Ambos duran un año, tienen un único cobro al vencimiento y el coste de capital es del 10 %. El A tiene una TIR del 40 % sobre 10.000 € y el B del 15 % sobre 500.000 €. ¿Cuál se elige?",
   "a": "**El B, porque su VAN es mayor: 22.727 € frente a 2.727 €.** El B devuelve 575.000 € dentro de un año, que hoy valen 522.727 €: su VAN es de 22.727 €. El A devuelve 14.000 €, que hoy valen 12.727 €: 2.727 €. Entre proyectos excluyentes manda el VAN, que mide el valor creado en euros. El resultado depende del coste de capital: al 20 %, el B tendría VAN negativo.",
   "opciones": [
    "El A, porque su rentabilidad es mucho mayor",
@@ -18174,12 +18399,12 @@ export default [
   "bloque": 7,
   "nivel": 2,
   "titulo": "Criterios de inversión: VAN, TIR y sus trampas",
-  "q": "Se comparan dos proyectos por su VAN: uno dura diez años y otro cinco. ¿Es una comparación válida tal cual?",
-  "a": "**No: hay que igualar horizontes o usar la anualidad equivalente.** El proyecto largo tiene más ocasiones de generar valor, y hay que igualar horizontes o usar la anualidad equivalente. La anualidad equivalente traduce cada VAN a un flujo anual constante, que sí es comparable porque se expresa en la misma unidad temporal.",
+  "q": "Dos máquinas sustituibles prestan el mismo servicio indefinidamente en condiciones constantes. Una dura diez años y otra cinco. ¿Basta con comparar el VAN de un solo ciclo?",
+  "a": "**Hay que incluir los reemplazos o anualizar.** El proyecto largo tiene más ocasiones de generar valor, y hay que igualar horizontes o usar la anualidad equivalente. La anualidad equivalente traduce cada VAN a un flujo anual constante, que sí es comparable porque se expresa en la misma unidad temporal.",
   "opciones": [
    "Sí, si ambos se descuentan a la misma tasa",
    "No, pero basta con dividir cada VAN entre los años de vida del proyecto",
-   "No: hay que igualar horizontes o usar la anualidad equivalente",
+   "Hay que incluir los reemplazos o anualizar",
    "Sí: el VAN ya incorpora el momento de cada flujo"
   ],
   "correcta": 2

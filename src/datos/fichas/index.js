@@ -197,6 +197,9 @@ const CARGADORES = {
   "18.06": () => import("./f18-06.js"),
   "18.07": () => import("./f18-07.js"),
   "18.08": () => import("./f18-08.js"),
+  "19.01": () => import("./f19-01.js"),
+  "19.02": () => import("./f19-02.js"),
+  "19.03": () => import("./f19-03.js"),
 };
 
 /* Codigos con ficha escrita. El plan lo usa para pintar la etiqueta «Ficha»

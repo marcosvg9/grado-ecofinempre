@@ -7,7 +7,7 @@ export default {
   bloque: "Mercados financieros e inversión",
   tiempo: "5 h",
   nucleo:
-    "El precio de un bono es el valor actual de sus flujos, así que se mueve en sentido contrario a los tipos de interés. La duración mide esa sensibilidad y es, literalmente, la primera derivada disfrazada de plazo; la convexidad es la segunda y corrige el error de la primera.",
+    "El precio de un bono es el valor actual de sus flujos, así que se mueve en sentido contrario a los tipos de interés. La duración modificada permite estimar el cambio porcentual del precio ante un pequeño movimiento del rendimiento. La convexidad mejora esa estimación al incorporar la curvatura de la relación.",
   requiere: "7.01 Valor temporal del dinero · 7.02 Rentas",
   abre: "8.03 Curva de tipos · 8.10 Gestión de riesgos",
   secciones: [
@@ -71,20 +71,20 @@ export default {
             ["1", "40 €", "38,10 €", "3,98 %", "38,10"],
             ["2", "40 €", "36,28 €", "3,79 %", "72,56"],
             ["3", "40 €", "34,55 €", "3,61 %", "103,66"],
-            ["4", "40 €", "32,91 €", "3,44 %", "131,64"],
-            ["5", "1.040 €", "814,87 €", "85,17 %", "4.074,33"],
-            { celdas: ["Total", "1.200 €", "956,70 €", "100 %", "4.420,28"], clase: "total" },
+            ["4", "40 €", "32,91 €", "3,44 %", "131,63"],
+            ["5", "1.040 €", "814,87 €", "85,17 %", "4.074,34"],
+            { celdas: ["Total", "1.200 €", "956,71 €", "100 %", "4.420,29"], clase: "total" },
           ],
-          nota: "El **85 % del valor** del bono está en el último flujo. Esa concentración es la razón de que la duración se acerque tanto al plazo en bonos de cupón bajo, y de que los bonos cupón cero sean los más sensibles de todos.",
+          nota: "Los totales se calculan antes del redondeo. El **85 % del valor** del bono está en el último flujo. Esa concentración es la razón de que la duración se acerque tanto al plazo en bonos de cupón bajo, y de que los bonos cupón cero sean los más sensibles de todos.",
         },
         {
           tipo: "tabla",
           cabecera: ["Medida", "Cálculo", "Resultado"],
           filas: [
-            ["Precio", "suma de valores actuales", "956,70 €"],
-            ["Duración de Macaulay", "4.420,28 / 956,70", "4,62 años"],
+            ["Precio", "suma de valores actuales", "956,71 €"],
+            ["Duración de Macaulay", "4.420,29 / 956,71", "4,62 años"],
             ["Duración modificada", "4,62 / 1,05", "4,40"],
-            { celdas: ["Convexidad", "$25.812{,}7 / (956{,}70 \\times 1{,}05^2)$", "24,47"], clase: "total" },
+            { celdas: ["Convexidad", "$25.812{,}7 / (956{,}71 \\times 1{,}05^2)$", "24,47"], clase: "total" },
           ],
         },
         {
@@ -126,11 +126,11 @@ export default {
           tipo: "tabla",
           cabecera: ["Escenario", "Solo duración", "Con convexidad", "Precio exacto"],
           filas: [
-            ["TIR sube al 6 %", "914,60 €", "915,77 €", "915,75 €"],
+            ["TIR sube al 6 %", "914,61 €", "915,78 €", "915,75 €"],
             ["TIR baja al 4 %", "998,80 €", "999,97 €", "1.000,00 €"],
-            { celdas: ["Error de la duración sola", "−1,15 €", "+0,02 €", "—"], clase: "total" },
+            { celdas: ["Error al subir al 6 %", "−1,15 €", "+0,03 €", "—"], clase: "total" },
           ],
-          nota: "La corrección de convexidad —$\\tfrac12 \\times 24{,}47 \\times 0{,}01^2 = 0{,}122\\ \\%$ del precio— reduce el error de más de un euro a dos céntimos. Y fíjate en la asimetría: usar solo duración **exagera la pérdida** cuando los tipos suben y **subestima la ganancia** cuando bajan. En ambos casos el error va en contra del tenedor, que es lo que significa que la convexidad sea favorable.",
+          nota: "La corrección de convexidad —$\\tfrac12 \\times 24{,}47 \\times 0{,}01^2 = 0{,}122\\ \\%$ del precio— reduce el error de más de un euro a unos tres céntimos. Y fíjate en la asimetría: usar solo duración **exagera la pérdida** cuando los tipos suben y **subestima la ganancia** cuando bajan. En ambos casos el precio observado en el modelo supera la estimación lineal.",
         },
         {
           tipo: "parrafos",

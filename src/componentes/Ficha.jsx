@@ -1,9 +1,16 @@
+import {TALLERES} from "../coyuntura.js";
+import {ETAPAS} from "../arlanza.js";
 import React from "react";
 import BloqueContenido, { enLinea } from "./secciones.jsx";
+import { porId } from "../practica.js";
 import { NIVELES } from "../datos/temario.js";
 
-export default function Ficha({ ficha, estudiado, alternar, volver, siguiente, irA }) {
+export default function Ficha({ ficha, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
+  const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
+  const arlanza=ETAPAS.some(e=>e.fichas.includes(ficha.codigo));
+  const volverRuta=rutaPersonal?.tramos.some(tramo=>tramo.includes(ficha.codigo));
   const nivel = NIVELES[ficha.nivel];
+  const caso = porId[{"13.07":"13.04","15.01":"15.09"}[ficha.codigo] || ficha.codigo];
 
   return (
     <div className="envoltorio estrecho">
@@ -33,6 +40,14 @@ export default function Ficha({ ficha, estudiado, alternar, volver, siguiente, i
         </p>
       )}
 
+      {caso && <a className="abrirPractica" href={"#/laboratorio/"+caso.id}>
+        <span>{caso.objetivo}</span><b>Practicar en el laboratorio →</b>
+      </a>}
+      {(arlanza||volverRuta||talleres.length>0)&&<div className="enlacesCaso enlacesFicha">
+        {talleres.map(t=><a key={t.id} href={"#/laboratorio/datos/"+t.id}>{t.fuente} · {t.titulo} →</a>)}
+        {arlanza&&<a href="#/laboratorio/arlanza">Caso Arlanza →</a>}
+        {volverRuta&&<a href={"#/ruta/"+rutaPersonal.id}>Mi itinerario →</a>}
+      </div>}
       {ficha.secciones.map((sec, i) => (
         <section className="seccion" key={i}>
           <div className="seccionCab">
@@ -52,6 +67,7 @@ export default function Ficha({ ficha, estudiado, alternar, volver, siguiente, i
         <button className="botonMini" style={{ marginLeft: 0 }} onClick={volver}>
           Volver al plan
         </button>
+        {volverRuta&&<a className="navEnlace" href={"#/ruta/"+rutaPersonal.id}>Mi itinerario →</a>}
         {siguiente && (
           <button className="botonMini" onClick={() => irA(siguiente.codigo)}>
             Siguiente: {siguiente.codigo} {siguiente.t} →
