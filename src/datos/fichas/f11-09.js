@@ -185,14 +185,14 @@ export default {
             {
               q: "¿Qué desató el crecimiento español de los años sesenta?",
               opciones: [
-                "La apertura al exterior del giro de 1959: devaluación, entrada de divisas, turismo, remesas e inversión extranjera",
+                "La apertura al exterior de 1959, con turismo, remesas e inversión",
                 "El aumento de la población activa por la incorporación de las mujeres al mercado laboral",
                 "Los Planes de Desarrollo del régimen, que planificaron la industrialización",
                 "La inversión pública en infraestructuras de la década anterior",
               ],
               correcta: 0,
               porque: [
-                "El Plan de Estabilización fue un ajuste de urgencia con las reservas agotadas, y lo que cambió el rumbo fue dejar entrar bienes, capital y turistas.",
+                "La apertura al exterior del giro de 1959: devaluación, entrada de divisas, turismo, remesas e inversión extranjera. El Plan de Estabilización fue un ajuste de urgencia con las reservas agotadas, y lo que cambió el rumbo fue dejar entrar bienes, capital y turistas.",
                 "La incorporación femenina al empleo fue muy posterior y no explica el despegue de los sesenta.",
                 "Los Planes llegaron después del giro de 1959 y su eficacia es muy discutida: atribuirles el crecimiento invierte el orden de los hechos.",
                 "La inversión de los años cincuenta se hizo en plena autarquía y con la renta todavía por debajo de 1935.",
@@ -203,14 +203,14 @@ export default {
               opciones: [
                 "Sí, porque la industria incorporaba tecnología más avanzada",
                 "Sí: la productividad media del país subió",
-                "No es lo mismo: mover gente de un sector de productividad 40 a otro de 140 eleva la media sin que mejore nada dentro de cada sector",
+                "No es lo mismo: la media sube sin que mejore ningún sector",
                 "No: el traslado sectorial no afecta a la productividad agregada",
               ],
               correcta: 2,
               porque: [
                 "La industria sí incorporaba mejor tecnología, y ese es un efecto distinto y adicional al puramente composicional.",
                 "La media sube, y conviene saber si sube porque alguien produce más o porque ha cambiado la composición del empleo.",
-                "Es un efecto composicional, y tiene un límite claro: se agota cuando ya no queda gente en el sector de baja productividad. Confundirlo con mejora de eficiencia lleva a esperar que el crecimiento continúe cuando el mecanismo se ha acabado.",
+                "No es lo mismo: mover gente de un sector de productividad 40 a otro de 140 eleva la media sin que mejore nada dentro de cada sector. Es un efecto composicional, y tiene un límite claro: se agota cuando ya no queda gente en el sector de baja productividad. Confundirlo con mejora de eficiencia lleva a esperar que el crecimiento continúe cuando el mecanismo se ha acabado.",
                 "Sí la afecta, y mucho: es precisamente el mecanismo descrito.",
               ],
             },
@@ -234,14 +234,14 @@ export default {
               q: "¿Fueron 1959 y 1986 el mismo tipo de decisión?",
               opciones: [
                 "Sí, y ambas se tomaron bajo presión de organismos internacionales",
-                "No: la primera fue un ajuste de urgencia con las reservas agotadas y sin red de compensación; la segunda, una decisión política de largo plazo",
+                "No: 1959 fue un ajuste de urgencia y 1986, una elección",
                 "Sí: ambas abrieron la economía española al exterior",
                 "No: 1959 fue política y 1986 puramente técnica",
               ],
               correcta: 1,
               porque: [
                 "El Plan de Estabilización sí respondió a presión externa con las reservas exhaustas; la adhesión fue una elección con años de negociación por delante.",
-                "Tratar ambas como el mismo tipo de decisión borra que una se tomó sin alternativa y la otra con alternativas sobre la mesa y fondos de compensación negociados.",
+                "La primera fue un ajuste de urgencia con las reservas agotadas y sin red de compensación; la segunda, una decisión política de largo plazo. Tratar ambas como el mismo tipo de decisión borra que una se tomó sin alternativa y la otra con alternativas sobre la mesa y fondos de compensación negociados.",
                 "Ambas abrieron la economía y lo hicieron en circunstancias y con márgenes de elección incomparables.",
                 "La adhesión de 1986 fue una decisión eminentemente política; lo técnico vino después.",
               ],

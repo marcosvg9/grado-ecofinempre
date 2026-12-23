@@ -196,14 +196,14 @@ export default {
                 "El margen bruto de la actividad comercial",
                 "El coste de lo vendido en el ejercicio",
                 "El valor de las existencias al cierre",
-                "Las compras del período, que solo coinciden con el consumo si las existencias no varían",
+                "Las compras del período, no el consumo",
               ],
               correcta: 3,
               porque: [
                 "El margen sale de comparar ventas con coste de ventas, y no es lo que registra ninguna cuenta de compras.",
                 "El coste de ventas es $E_i + \\text{Compras} - E_f$ y no tiene cuenta propia: aparece al cierre por diferencia, no se anota nunca directamente.",
                 "Las existencias finales están en el grupo 3 del balance, no en la cuenta 600.",
-                "Si la empresa compra 100 y no vende nada, la 600 marca 100 y el consumo es cero. La diferencia la recoge la variación de existencias.",
+                "Las compras del período, que solo coinciden con el consumo si las existencias no varían. Si la empresa compra 100 y no vende nada, la 600 marca 100 y el consumo es cero. La diferencia la recoge la variación de existencias.",
               ],
             },
             {
@@ -228,7 +228,7 @@ export default {
                 "Sí, por el principio de prudencia",
                 "Sí: el valor de reposición es menor que el coste registrado",
                 "No, porque el deterioro de existencias no está previsto en el PGC",
-                "No necesariamente: el criterio es el valor neto realizable, que mira al precio de venta",
+                "No necesariamente: lo que cuenta es el precio de venta esperado",
               ],
               correcta: 3,
               porque: [

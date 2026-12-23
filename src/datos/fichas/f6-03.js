@@ -180,14 +180,14 @@ export default {
               opciones: [
                 "Lo reduce solo si los indirectos superan el 50 % del total",
                 "Lo aumenta, por el coste de mantener el sistema",
-                "Ninguno: no cambia el coste agregado ni un céntimo, solo cambia su atribución entre productos",
+                "Ninguno: solo cambia su reparto entre productos",
                 "Lo reduce, porque elimina repartos ineficientes",
               ],
               correcta: 2,
               porque: [
                 "El peso de los indirectos determina cuánto distorsiona el reparto tradicional, no si el total cambia.",
                 "El mantenimiento tiene coste, pero esa no es la confusión que interesa: el error corriente es esperar que el ABC baje el coste de los productos por sí solo.",
-                "Lo que reduce el coste son las decisiones que se toman después, cuando por fin se ve dónde se consume de verdad. El sistema informa; ahorrar es una decisión posterior.",
+                "Ninguno: no cambia el coste agregado ni un céntimo, solo cambia su atribución entre productos. Lo que reduce el coste son las decisiones que se toman después, cuando por fin se ve dónde se consume de verdad. El sistema informa; ahorrar es una decisión posterior.",
                 "Un reparto no gasta recursos: distribuye una cifra que ya está gastada. Cambiar el criterio no devuelve dinero.",
               ],
             },
@@ -211,14 +211,14 @@ export default {
               q: "El ABC atribuye a un producto un coste superior a su precio de venta. ¿Basta para retirarlo del catálogo?",
               opciones: [
                 "Sí: vender por debajo de coste destruye valor de forma demostrada",
-                "No: los indirectos no se evaporan al retirarlo, se redistribuyen sobre los que quedan salvo que la capacidad se elimine o se reutilice",
+                "No: los indirectos que soporta pasarían a los demás productos",
                 "Sí, siempre que el sistema ABC esté correctamente implantado",
                 "No, porque el ABC no sirve para decisiones sobre la cartera de productos",
               ],
               correcta: 1,
               porque: [
                 "El coste ABC es una atribución, no un desembolso evitable. Lo que se ahorra al retirar el producto es solo lo que deja de gastarse de verdad.",
-                "Una decisión de eliminación exige preguntarse qué costes desaparecen realmente. Si la nave, los supervisores y el sistema siguen ahí, el problema se traslada a los productos restantes.",
+                "Los indirectos no se evaporan al retirarlo, se redistribuyen sobre los que quedan salvo que la capacidad se elimine o se reutilice. Una decisión de eliminación exige preguntarse qué costes desaparecen realmente. Si la nave, los supervisores y el sistema siguen ahí, el problema se traslada a los productos restantes.",
                 "La calidad de la implantación no cambia la naturaleza del dato: sigue siendo un reparto de costes en su mayoría comprometidos.",
                 "Sí sirve, y muy bien, para señalar dónde mirar. Lo que no puede es sustituir el análisis de costes evitables.",
               ],
@@ -226,14 +226,14 @@ export default {
             {
               q: "¿Por qué no conviene repartir los costes de estructura —dirección general, jurídico, sede— entre los productos?",
               opciones: [
-                "Porque no tienen inductor razonable respecto de los productos, y forzar el reparto reintroduce la arbitrariedad que el ABC venía a eliminar",
+                "Porque ningún inductor razonable los liga a los productos",
                 "Porque su importe es siempre pequeño y no altera el resultado",
                 "Porque el PGC lo prohíbe expresamente",
                 "Porque son costes variables y no pertenecen al sistema de costes",
               ],
               correcta: 0,
               porque: [
-                "Dejarlos sin repartir y presentarlos como lo que son —coste de existir de la empresa— es más informativo que inventar una clave de reparto.",
+                "Porque no tienen inductor razonable respecto de los productos, y forzar el reparto reintroduce la arbitrariedad que el ABC venía a eliminar. Dejarlos sin repartir y presentarlos como lo que son —coste de existir de la empresa— es más informativo que inventar una clave de reparto.",
                 "Suelen ser importes considerables, y repartidos arbitrariamente pueden dar la vuelta a la rentabilidad aparente de una línea.",
                 "El PGC regula las cuentas anuales, no el diseño del sistema interno de gestión.",
                 "Son costes fijos de estructura, no variables. El problema no es su comportamiento sino la ausencia de relación causal con cada producto.",

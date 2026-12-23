@@ -195,27 +195,27 @@ export default {
                 "Sí: si lo fueran, el mercado las anticiparía y no ocurrirían",
                 "No: los modelos de riesgo actuales permiten datarlas con meses de antelación",
                 "Sí, porque dependen de sucesos externos imprevisibles",
-                "No en cuanto a su mecánica: la brecha del crédito sobre PIB, el precio real de la vivienda y el déficit exterior las anuncian; lo que no se puede predecir es la fecha",
+                "No en su mecánica, que da señales; sí en la fecha en que estallan",
               ],
               correcta: 3,
               porque: [
                 "El argumento de la anticipación explicaría por qué no se repiten, y se repiten con notable regularidad.",
                 "Ningún modelo data una crisis: identificar la acumulación de riesgo no es lo mismo que saber cuándo se romperá.",
                 "El detonante suele ser menor y casi anecdótico: lo que hace grande la crisis es la fragilidad acumulada antes.",
-                "Los indicadores son conocidos y públicos. El problema no es de información sino de incentivos: pararse mientras todos siguen tiene coste inmediato y beneficio incierto.",
+                "No en cuanto a su mecánica: la brecha del crédito sobre PIB, el precio real de la vivienda y el déficit exterior las anuncian; lo que no se puede predecir es la fecha. Los indicadores son conocidos y públicos. El problema no es de información sino de incentivos: pararse mientras todos siguen tiene coste inmediato y beneficio incierto.",
               ],
             },
             {
               q: "Durante el auge, la morosidad de un banco es mínima. ¿Prueba que su cartera es sólida?",
               opciones: [
-                "No: nadie impaga mientras puede refinanciar contra una garantía que se revaloriza",
+                "No: nadie impaga mientras puede refinanciar su deuda",
                 "Sí, si además su ratio de capital supera el mínimo regulatorio",
                 "Sí: la morosidad es la medida directa de la calidad del crédito",
                 "No, salvo que la cartera esté diversificada por sectores",
               ],
               correcta: 0,
               porque: [
-                "La morosidad baja del auge no mide solvencia: mide que el precio del activo sigue subiendo. Cuando deja de subir, aparece de golpe todo lo que estaba tapado.",
+                "Nadie impaga mientras puede refinanciar contra una garantía que se revaloriza. La morosidad baja del auge no mide solvencia: mide que el precio del activo sigue subiendo. Cuando deja de subir, aparece de golpe todo lo que estaba tapado.",
                 "El capital regulatorio se calcula con ponderaciones que en el auge también parecen benignas.",
                 "Es una medida directa de lo que está ocurriendo hoy, no de la calidad subyacente de los préstamos.",
                 "La diversificación sectorial no protege si la garantía común —el inmueble— se deprecia en todos los sectores a la vez.",
@@ -224,14 +224,14 @@ export default {
             {
               q: "Un banco opera con un 3 % de capital sobre activos. ¿Por qué es difícil que las entidades prudentes resistan la presión de imitarlo?",
               opciones: [
-                "Porque con ese apalancamiento una subida del 1 % en los activos eleva la rentabilidad sobre recursos propios un 33 %, y la entidad prudente parece mediocre durante años",
+                "Porque durante el auge el banco prudente parece mediocre",
                 "Porque los depositantes prefieren bancos apalancados",
                 "Porque la regulación premia el apalancamiento con menores exigencias",
                 "Porque el coste de capital de una entidad prudente es más alto",
               ],
               correcta: 0,
               porque: [
-                "El apalancamiento no es una decisión aislada de cada entidad: es una carrera en la que el prudente pierde cuota, bolsa y consejero delegado mucho antes de tener razón.",
+                "Porque con ese apalancamiento una subida del 1 % en los activos eleva la rentabilidad sobre recursos propios un 33 %, y la entidad prudente parece mediocre durante años. El apalancamiento no es una decisión aislada de cada entidad: es una carrera en la que el prudente pierde cuota, bolsa y consejero delegado mucho antes de tener razón.",
                 "Los depositantes rara vez miran el balance: están cubiertos hasta el límite garantizado.",
                 "La regulación pone mínimos; el problema es el incentivo a quedarse justo en ellos.",
                 "El coste de capital de una entidad prudente suele ser menor, no mayor.",

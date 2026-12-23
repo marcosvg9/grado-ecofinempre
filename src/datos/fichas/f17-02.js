@@ -171,13 +171,13 @@ export default {
             {
               q: "Un contribuyente pierde 9.000 € al vender acciones y tiene 34.000 € de rendimientos del trabajo. ¿Qué efecto tiene la pérdida?",
               opciones: [
-                "Compensa rentas del ahorro y el remanente queda pendiente hasta cuatro ejercicios; no toca el sueldo",
+                "Compensa rentas del ahorro, ahora o en los cuatro años siguientes",
                 "Reduce la base general en 9.000 €, rebajando el impuesto sobre el sueldo",
                 "Reduce la base general con el límite del 25 % de su importe",
                 "Se pierde íntegramente en el ejercicio en que se produce",],
               correcta: 0,
               porque: [
-                "Por eso muchos contribuyentes realizan plusvalías latentes en el mismo ejercicio en que materializan pérdidas: para que la pérdida encuentre con qué compensarse antes de caducar.",
+                "Compensa rentas del ahorro y el remanente queda pendiente hasta cuatro ejercicios; no toca el sueldo. Por eso muchos contribuyentes realizan plusvalías latentes en el mismo ejercicio en que materializan pérdidas: para que la pérdida encuentre con qué compensarse antes de caducar.",
                 "Las dos bases del impuesto no se comunican: es la característica que ordena todo el cálculo.",
                 "Ese tipo de límite porcentual opera entre componentes de la base general, no entre las dos bases.",
                 "No se pierde de inmediato: hay un plazo de cuatro ejercicios para encontrar rentas del ahorro con las que compensarla.",],
@@ -213,13 +213,13 @@ export default {
             {
               q: "Un matrimonio en el que cada cónyuge gana 24.000 € se plantea declarar conjuntamente. ¿Qué cabe esperar?",
               opciones: [
-                "Que salga peor: acumular ambas rentas en una sola escala progresiva empuja a tramos altos",
+                "Que salga peor: sumar las rentas lleva a tramos más altos",
                 "Que no puedan optar: la conjunta exige que un cónyuge no obtenga rentas",
                 "Que salga mejor por la reducción específica de la tributación conjunta",
                 "Que sea indiferente: la escala se aplica igual en ambos casos",],
               correcta: 0,
               porque: [
-                "Por separado, cada uno recorre la escala desde abajo y aprovecha íntegros los tramos bajos y su mínimo personal. La conjunta renuncia a una de esas dos tarifas.",
+                "Que salga peor: acumular ambas rentas en una sola escala progresiva empuja a tramos altos. Por separado, cada uno recorre la escala desde abajo y aprovecha íntegros los tramos bajos y su mínimo personal. La conjunta renuncia a una de esas dos tarifas.",
                 "Sí pueden optar; la conjunta no exige que un cónyuge carezca de rentas, solo suele compensar en ese caso.",
                 "La reducción existe y rara vez compensa lo que se pierde al saturar una única tarifa progresiva.",
                 "No es indiferente en absoluto: con progresividad, repartir la renta entre dos tarifas siempre paga menos que acumularla en una.",],

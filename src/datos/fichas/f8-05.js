@@ -235,14 +235,14 @@ export default {
               opciones: [
                 "Sí: treinta posiciones superan de sobra el umbral habitual",
                 "Sí, siempre que ninguna pese más del 10 %",
-                "No: lo que importa es la estructura de correlaciones, y esos treinta valores se mueven casi juntos",
+                "No: esos valores están muy correlacionados entre sí",
                 "No se puede saber sin conocer la rentabilidad esperada de cada valor",
               ],
               correcta: 2,
               porque: [
                 "El recuento de posiciones es un sustituto cómodo y engañoso de la diversificación real.",
                 "Repartir bien los pesos entre activos que suben y bajan a la vez no reduce apenas el riesgo.",
-                "Treinta valores altamente correlacionados se comportan casi como uno solo. La diversificación la da la correlación, no el número.",
+                "Lo que importa es la estructura de correlaciones, y esos treinta valores se mueven casi juntos. Treinta valores altamente correlacionados se comportan casi como uno solo. La diversificación la da la correlación, no el número.",
                 "La rentabilidad esperada no interviene en el diagnóstico de diversificación, que es una cuestión de covarianzas.",
               ],
             },
@@ -267,14 +267,14 @@ export default {
               opciones: [
                 "Ninguno: son los datos más limpios, sin episodios atípicos",
                 "Sobrestimar la rentabilidad esperada de los activos defensivos",
-                "Que la cartera esté menos diversificada de lo que aparenta, porque las correlaciones aumentan en las crisis",
+                "Que diversifique menos de lo que aparenta al llegar una crisis",
                 "Que la optimización no converja numéricamente",
               ],
               correcta: 2,
               porque: [
                 "Precisamente por limpios describen mal el momento en que la diversificación tendría que trabajar.",
                 "El problema no está en las rentabilidades esperadas sino en la matriz de correlaciones sobre la que se optimiza.",
-                "Las correlaciones se disparan justo cuando se necesita la protección, así que la cobertura desaparece en el único escenario en que hacía falta.",
+                "Que la cartera esté menos diversificada de lo que aparenta, porque las correlaciones aumentan en las crisis. Las correlaciones se disparan justo cuando se necesita la protección, así que la cobertura desaparece en el único escenario en que hacía falta.",
                 "La optimización converge sin problema: devuelve una cartera perfectamente calculada sobre supuestos que fallan cuando importa.",
               ],
             },

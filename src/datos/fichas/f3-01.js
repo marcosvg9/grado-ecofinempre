@@ -223,14 +223,14 @@ export default {
             {
               q: "Un terremoto destruye viviendas y la reconstrucción posterior eleva el PIB. ¿Es eso una paradoja de la contabilidad?",
               opciones: [
-                "No: el PIB mide producción del período, y la pérdida de patrimonio va a los balances, no al flujo",
+                "No: el PIB mide producción, no pérdidas de patrimonio",
                 "Sí: demuestra que el PIB está mal construido",
                 "Sí, y por eso las catástrofes se descuentan del PIB",
                 "No, porque la reconstrucción se financia con seguros y no computa",
               ],
               correcta: 0,
               porque: [
-                "Es la misma distinción entre cuenta de resultados y balance: el flujo anual y el fondo acumulado son magnitudes distintas y ambas hacen falta.",
+                "El PIB mide producción del período, y la pérdida de patrimonio va a los balances, no al flujo. Es la misma distinción entre cuenta de resultados y balance: el flujo anual y el fondo acumulado son magnitudes distintas y ambas hacen falta.",
                 "No es un defecto corregible sino una consecuencia de qué mide el agregado. Pedirle que recoja la destrucción de patrimonio es pedirle que sea otra cosa.",
                 "No se descuentan: el sistema de cuentas registra la pérdida en la cuenta de otras variaciones de activos, que es donde corresponde.",
                 "La financiación no cambia el registro: la actividad constructora es producción del año se pague como se pague.",
@@ -242,14 +242,14 @@ export default {
                 "Que el PIB per cápita no es comparable entre países de distinto tamaño",
                 "Ninguno: es la conversión estándar",
                 "Que habría que usar el PIB nominal en vez del real",
-                "Que los bienes no comerciables tienen precios muy distintos y el tipo de cambio no los recoge, exagerando la diferencia",
+                "Que no recoge los distintos precios de lo no comerciable",
               ],
               correcta: 3,
               porque: [
                 "El per cápita ya normaliza por población: el tamaño no es el problema.",
                 "Es una conversión válida para flujos que efectivamente cruzan la frontera, no para comparar niveles de vida.",
                 "Nominal o real es otra dimensión: el problema de la conversión persiste con cualquiera de los dos.",
-                "Un corte de pelo o un alquiler cuestan mucho menos en la India y el tipo de cambio no lo refleja. Por eso se usan paridades de poder adquisitivo, que corrigen justo eso.",
+                "Que los bienes no comerciables tienen precios muy distintos y el tipo de cambio no los recoge, exagerando la diferencia. Un corte de pelo o un alquiler cuestan mucho menos en la India y el tipo de cambio no lo refleja. Por eso se usan paridades de poder adquisitivo, que corrigen justo eso.",
               ],
             },
           ],

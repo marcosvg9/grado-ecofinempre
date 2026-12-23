@@ -236,14 +236,14 @@ export default {
               opciones: [
                 "En unidades, sumando las de todos los productos",
                 "Producto a producto, repartiendo los fijos por partes iguales",
-                "En euros de venta, con el ratio de margen de contribución medio ponderado por la mezcla",
+                "En euros, con el margen medio ponderado por la mezcla",
                 "En unidades del producto más vendido, tomándolo como referencia",
               ],
               correcta: 2,
               porque: [
                 "Una unidad de un producto y una de otro no cubren lo mismo: sumarlas es sumar magnitudes distintas.",
                 "El reparto por partes iguales es arbitrario y hace depender el punto muerto de cuántos productos haya en el catálogo.",
-                "Y con una advertencia incorporada: el resultado vale para esa mezcla. Si cambia el peso de cada producto, cambia el punto muerto sin que se haya movido ningún coste.",
+                "En euros de venta, con el ratio de margen de contribución medio ponderado por la mezcla. Y con una advertencia incorporada: el resultado vale para esa mezcla. Si cambia el peso de cada producto, cambia el punto muerto sin que se haya movido ningún coste.",
                 "Tomar un producto como referencia supone implícitamente que la mezcla no varía, y además ignora los márgenes del resto.",
               ],
             },

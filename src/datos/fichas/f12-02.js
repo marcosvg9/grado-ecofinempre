@@ -198,14 +198,14 @@ export default {
               q: "El excedente neto de explotación de las administraciones públicas es cero. ¿Qué informa ese dato?",
               opciones: [
                 "Que el sector público no genera beneficios, como corresponde a su naturaleza",
-                "Nada económico: es una identidad del método, porque la producción se define como la suma de los costes y luego se restan esos mismos costes",
+                "Nada: resulta de medir la producción por la suma de sus costes",
                 "Que sus servicios se prestan de forma eficiente",
                 "Que su producción se valora exactamente a coste de mercado",
               ],
               correcta: 1,
               porque: [
                 "Suena a conclusión económica y es aritmética: no podría dar otra cosa.",
-                "Si se suman los costes para obtener la producción y después se van restando uno a uno, lo que queda al final es cero por construcción.",
+                "Nada económico: es una identidad del método, porque la producción se define como la suma de los costes y luego se restan esos mismos costes. Si se suman los costes para obtener la producción y después se van restando uno a uno, lo que queda al final es cero por construcción.",
                 "La eficiencia no se puede leer en un número que el método determina de antemano.",
                 "No se valora a coste de mercado sino por sus propios costes, que es distinto y es justamente lo que fuerza el resultado.",
               ],
@@ -230,14 +230,14 @@ export default {
               q: "Un hospital público mejora sus procesos y atiende a más pacientes con el mismo presupuesto. ¿Cómo lo recoge la contabilidad nacional?",
               opciones: [
                 "Como un aumento del valor añadido del sector sanidad",
-                "Apenas lo recoge: si el producto se define como el coste de los insumos, la relación entre ambos es casi constante por construcción",
+                "Apenas: su producción se mide por lo que cuestan los insumos",
                 "Como una mejora de la productividad, visible en el excedente",
                 "Como un aumento de la producción del sector público",
               ],
               correcta: 1,
               porque: [
                 "El valor añadido tampoco cambia, por la misma razón.",
-                "Por eso juzgar la eficiencia del sector público con su productividad medida en las cuentas nacionales no lleva a ninguna parte: el indicador no puede moverse.",
+                "Apenas lo recoge: si el producto se define como el coste de los insumos, la relación entre ambos es casi constante por construcción. Por eso juzgar la eficiencia del sector público con su productividad medida en las cuentas nacionales no lleva a ninguna parte: el indicador no puede moverse.",
                 "El excedente de las administraciones es cero por método: no puede reflejar ninguna mejora.",
                 "La producción medida no sube, porque se calcula desde los costes y estos no han cambiado.",
               ],
@@ -245,14 +245,14 @@ export default {
             {
               q: "¿Qué es la producción de no mercado?",
               opciones: [
-                "Aquella cuyo precio no es económicamente significativo, incluidos los pagos parciales como tasas universitarias o entradas de museo",
+                "La que se ofrece a precios no significativos",
                 "La que realizan las administraciones públicas y las familias",
                 "La que se presta gratuitamente a la población",
                 "La que no genera valor añadido",
               ],
               correcta: 0,
               porque: [
-                "Lo que la define no es que no se cobre, sino que lo que se cobra no cubre razonablemente el coste. Las tasas universitarias son el ejemplo típico.",
+                "Aquella cuyo precio no es económicamente significativo, incluidos los pagos parciales como tasas universitarias o entradas de museo. Lo que la define no es que no se cobre, sino que lo que se cobra no cubre razonablemente el coste. Las tasas universitarias son el ejemplo típico.",
                 "El sector no determina la categoría: las administraciones pueden tener producción de mercado, y las empresas no.",
                 "La gratuidad no es la definición: hay producción de no mercado que se cobra en parte.",
                 "Sí genera valor añadido, valorado por los costes de los factores empleados.",

@@ -189,27 +189,27 @@ export default {
                 "Aumentarla, para reflejar el mayor desgaste",
                 "Suspenderla hasta que revierta el deterioro",
                 "Nada: la cuota se calculó al dar de alta el activo",
-                "Recalcularla: la base amortizable pendiente es menor y la cuota tiene que bajar",
+                "Recalcularla: la base pendiente es menor",
               ],
               correcta: 3,
               porque: [
                 "El deterioro reduce el importe pendiente; aumentar la cuota lo agotaría antes todavía.",
                 "El activo se sigue consumiendo aunque se haya deteriorado: suspender la amortización no tiene fundamento.",
                 "Seguir con la cuota antigua amortiza más de lo que queda por amortizar y lleva el valor contable por debajo de cero antes de tiempo.",
-                "El deterioro ha reducido el valor contable, así que lo que resta por repartir entre los años pendientes es menor. Es un recálculo obligado, no opcional.",
+                "Recalcularla: la base amortizable pendiente es menor y la cuota tiene que bajar. El deterioro ha reducido el valor contable, así que lo que resta por repartir entre los años pendientes es menor. Es un recálculo obligado, no opcional.",
               ],
             },
             {
               q: "Una empresa amortiza según las tablas de la Ley del Impuesto sobre Sociedades. ¿Es correcto?",
               opciones: [
-                "No necesariamente: el PGC exige estimar la vida útil real, y las tablas fijan límites de deducibilidad fiscal",
+                "No siempre: el PGC exige estimar la vida real",
                 "Sí, siempre que se aplique el coeficiente máximo",
                 "No: las tablas fiscales están derogadas",
                 "Sí: son las tablas oficiales",
               ],
               correcta: 0,
               porque: [
-                "Si coinciden, perfecto y sin ajustes. Si no, hay que amortizar contablemente según la vida útil real y practicar los ajustes extracontables que correspondan.",
+                "El PGC exige estimar la vida útil real, y las tablas fijan límites de deducibilidad fiscal. Si coinciden, perfecto y sin ajustes. Si no, hay que amortizar contablemente según la vida útil real y practicar los ajustes extracontables que correspondan.",
                 "Usar el máximo optimiza el impuesto, no acerca la cifra a la realidad económica del bien.",
                 "Siguen vigentes; el problema es confundir su finalidad con la contable.",
                 "Son oficiales a efectos fiscales, que es una finalidad distinta de la información contable.",
@@ -218,14 +218,14 @@ export default {
             {
               q: "Se sustituye el motor de una máquina, lo que alarga su vida útil tres años. ¿Cómo se registra?",
               opciones: [
-                "Se capitaliza: aumenta la vida útil, y hay que dar de baja la parte sustituida",
+                "Se capitaliza y se da de baja lo sustituido",
                 "Como provisión para grandes reparaciones",
                 "Como gasto anticipado, repartido en tres años",
                 "Como gasto de reparación del ejercicio",
               ],
               correcta: 0,
               porque: [
-                "Solo se capitaliza lo que aumenta capacidad, productividad o vida útil, y este caso lo hace. Dar de baja el componente antiguo evita duplicar valor en el activo.",
+                "Se capitaliza: aumenta la vida útil, y hay que dar de baja la parte sustituida. Solo se capitaliza lo que aumenta capacidad, productividad o vida útil, y este caso lo hace. Dar de baja el componente antiguo evita duplicar valor en el activo.",
                 "Las provisiones para grandes reparaciones tienen un tratamiento propio y anticipan un gasto futuro previsible, no registran una mejora ya realizada.",
                 "Los gastos anticipados corresponden a servicios pagados por adelantado, que no es el caso.",
                 "El mantenimiento ordinario, la reparación y la conservación sí son gasto; esto no es ninguna de las tres cosas.",

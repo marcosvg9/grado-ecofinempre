@@ -232,14 +232,14 @@ export default {
               q: "Una administración concede una beca que cubre la matrícula universitaria y una subvención para que una empresa compre maquinaria. ¿Cómo se clasifican?",
               opciones: [
                 "Ambas como transferencias de capital, por proceder del presupuesto de inversión",
-                "La beca es corriente y la subvención de capital, porque la primera financia gasto y la segunda va ligada a la adquisición de un activo",
+                "La beca es corriente y la subvención, de capital por financiar un activo",
                 "Ambas como transferencias corrientes, por ser ayudas públicas",
                 "La beca es de capital, por invertir en formación, y la subvención corriente",
               ],
               correcta: 1,
               porque: [
                 "La partida presupuestaria de origen no determina la clasificación en cuentas nacionales.",
-                "Y la consecuencia importa: la corriente afecta a la renta disponible del receptor y la de capital no, porque entra en la secuencia después del ahorro.",
+                "La beca es corriente y la subvención de capital, porque la primera financia gasto y la segunda va ligada a la adquisición de un activo. Y la consecuencia importa: la corriente afecta a la renta disponible del receptor y la de capital no, porque entra en la secuencia después del ahorro.",
                 "El carácter público de la ayuda no decide nada: lo que decide es para qué sirve.",
                 "La formación es capital humano en sentido económico, y el SEC no la reconoce como activo: la beca financia gasto corriente.",
               ],

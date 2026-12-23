@@ -207,14 +207,14 @@ export default {
             {
               q: "Un indicador tiene correlación 0,8 con la variable objetivo. ¿Qué proporción de la incertidumbre elimina?",
               opciones: [
-                "Menos de lo que sugiere: la reducción de varianza es proporcional al cuadrado de la correlación, y la incertidumbre se mide en desviaciones típicas",
+                "Menos de lo que sugiere: esa cifra no es la reducción",
                 "Toda ella, si el indicador cubre el trimestre completo",
                 "El 64 % de la incertidumbre, que es la correlación al cuadrado",
                 "El 80 %, en proporción a la correlación",
               ],
               correcta: 0,
               porque: [
-                "Una correlación de 0,8 es alta para coyuntura y aun así deja bastante más incertidumbre de la que la cifra sugiere a primera vista.",
+                "Menos de lo que sugiere: la reducción de varianza es proporcional al cuadrado de la correlación, y la incertidumbre se mide en desviaciones típicas. Una correlación de 0,8 es alta para coyuntura y aun así deja bastante más incertidumbre de la que la cifra sugiere a primera vista.",
                 "Ningún indicador elimina toda la incertidumbre: si lo hiciera, sería el dato.",
                 "El 64 % es la reducción de varianza, no de incertidumbre: al pasar a desviaciones típicas se toma la raíz y la mejora es menor.",
                 "La correlación no se traduce uno a uno en reducción de incertidumbre.",
@@ -241,14 +241,14 @@ export default {
               opciones: [
                 "Ninguna: la retropredicción usa la misma metodología que el resto de la serie",
                 "Que hay que reponderarla por la longitud del periodo reconstruido",
-                "Que puede ser un artefacto del procedimiento, si ese tramo se generó con una relación estimada en el solape",
+                "Que puede ser un artefacto de la relación usada para reconstruir",
                 "Que solo es válida si el solape supera los diez años",
               ],
               correcta: 2,
               porque: [
                 "El tramo reconstruido no es una medición: es el resultado de proyectar hacia atrás una relación estimada.",
                 "Ninguna reponderación convierte una estimación en observación.",
-                "La regularidad puede venir de la relación impuesta y no de lo que ocurrió. Y una clasificación suele cambiarse precisamente porque la antigua había dejado de describir bien la realidad.",
+                "Que puede ser un artefacto del procedimiento, si ese tramo se generó con una relación estimada en el solape. La regularidad puede venir de la relación impuesta y no de lo que ocurrió. Y una clasificación suele cambiarse precisamente porque la antigua había dejado de describir bien la realidad.",
                 "Un solape largo mejora la estimación y no elimina la advertencia de fondo.",
               ],
             },

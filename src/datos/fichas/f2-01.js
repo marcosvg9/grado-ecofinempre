@@ -178,7 +178,7 @@ export default {
             {
               q: "En el óptimo del consumidor la relación marginal de sustitución iguala al cociente de precios. ¿Qué es eso?",
               opciones: [
-                "El resultado del problema: la RMS describe gustos y el precio relativo, el mercado",
+                "El resultado de optimizar: iguala gustos y precio relativo",
                 "Un supuesto del modelo, necesario para que haya solución",
                 "Una identidad contable, cierta por construcción",
                 "Una condición que solo se cumple con preferencias Cobb-Douglas",

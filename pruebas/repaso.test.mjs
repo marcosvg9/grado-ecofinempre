@@ -8,7 +8,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import {
   INTERVALOS, MAX_NUEVAS, MAX_SESION,
-  hoyISO, sumarDias, programar, contarVencidas, construirSesion, resumen,
+  hoyISO, sumarDias, programar, contarVencidas, construirSesion, reencolar, resumen,
 } from "../src/repaso.js";
 import PREGUNTAS from "../src/datos/preguntas.js";
 
@@ -280,5 +280,16 @@ describe("índice de preguntas", () => {
     for (const p of deTest) cuenta[p.correcta] += 1;
     const tope = Math.max(...cuenta) / deTest.length;
     assert.ok(tope < 0.4, `la correcta cae en la «${"abcd"[cuenta.indexOf(Math.max(...cuenta))]}» el ${Math.round(tope * 100)} % de las veces`);
+  });
+});
+
+describe("reintentos en la misma sesión", () => {
+  test("la fallada vuelve al final, marcada, sin tocar la cola original", () => {
+    const cola = [{ id: "1.01#0" }, { id: "1.01#1" }];
+    const nueva = reencolar(cola, cola[0]);
+    assert.deepEqual(nueva.map((p) => p.id), ["1.01#0", "1.01#1", "1.01#0"]);
+    assert.equal(nueva[2].reintento, true);
+    assert.equal(cola.length, 2);
+    assert.equal(cola[0].reintento, undefined);
   });
 });

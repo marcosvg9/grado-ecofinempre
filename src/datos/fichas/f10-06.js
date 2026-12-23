@@ -198,14 +198,14 @@ export default {
               q: "Alguien pide a la vez menos déficit público, más ahorro de las familias y el mismo saldo exterior. ¿Es posible?",
               opciones: [
                 "Sí, si las empresas mantienen su posición financiera",
-                "No: los saldos sectoriales suman el saldo frente al resto del mundo por identidad contable, así que fijar tres determina el cuarto",
+                "No: los saldos suman cero por identidad contable",
                 "No, salvo que aumente la inversión pública",
                 "Sí, siempre que el crecimiento del PIB lo permita",
               ],
               correcta: 1,
               porque: [
                 "Si las empresas mantienen su posición, precisamente entonces el sistema queda sobredeterminado y la petición es imposible.",
-                "No es una cuestión de voluntad política ni de coyuntura: es aritmética de las cuentas nacionales. Alguien tiene que acabar endeudándose.",
+                "Los saldos sectoriales suman el saldo frente al resto del mundo por identidad contable, así que fijar tres determina el cuarto. No es una cuestión de voluntad política ni de coyuntura: es aritmética de las cuentas nacionales. Alguien tiene que acabar endeudándose.",
                 "La inversión pública forma parte del saldo de las administraciones y no libera la restricción.",
                 "El crecimiento cambia el nivel de las magnitudes, no la identidad que las liga.",
               ],
@@ -230,14 +230,14 @@ export default {
               q: "Una administración retrasa el pago a sus proveedores hasta el ejercicio siguiente. ¿Reduce el déficit del año?",
               opciones: [
                 "Sí, si el retraso se documenta con la conformidad del proveedor",
-                "No: el SEC registra en devengo, así que la obligación se contabiliza cuando se genera",
+                "No: el SEC registra el gasto cuando se genera",
                 "Sí: no ha salido dinero de la caja",
                 "Solo en la contabilidad presupuestaria, no en la nacional",
               ],
               correcta: 1,
               porque: [
                 "La conformidad del proveedor no cambia cuándo se generó la obligación.",
-                "Retrasar el pago convierte gasto en deuda comercial sin alterar el déficit registrado: cambia la forma de la deuda, no su existencia.",
+                "El SEC registra en devengo, así que la obligación se contabiliza cuando se genera. Retrasar el pago convierte gasto en deuda comercial sin alterar el déficit registrado: cambia la forma de la deuda, no su existencia.",
                 "La caja no es el criterio del SEC, precisamente para que este tipo de maniobra no altere la cifra.",
                 "En contabilidad presupuestaria de caja podría aparecer el efecto, y la cifra que se compara en Europa es la nacional.",
               ],

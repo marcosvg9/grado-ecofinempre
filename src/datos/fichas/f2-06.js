@@ -221,14 +221,14 @@ export default {
                 "Que ninguna empresa supere el 10 % de cuota de mercado",
                 "Que el producto sea homogéneo y el precio esté regulado",
                 "Que las empresas sean pequeñas y numerosas",
-                "Que la demanda residual de cada empresa sea horizontal y que la entrada sea libre",
+                "Demanda horizontal para cada empresa y libre entrada",
               ],
               correcta: 3,
               porque: [
                 "Cualquier umbral concreto es arbitrario. La concentración informa, pero no es lo que define el comportamiento competitivo.",
                 "La homogeneidad ayuda a que la demanda sea horizontal, pero la regulación del precio es justo lo contrario de competencia: aquí el precio sale del mercado.",
                 "El tamaño es un síntoma habitual, no el requisito. Un mercado con pocas empresas grandes pero entrada realmente libre puede comportarse de forma competitiva.",
-                "De la demanda horizontal se sigue que el ingreso marginal es el precio, y de la entrada libre que el beneficio económico tiende a cero. Todo el modelo descansa en esas dos cosas.",
+                "Que la demanda residual de cada empresa sea horizontal y que la entrada sea libre. De la demanda horizontal se sigue que el ingreso marginal es el precio, y de la entrada libre que el beneficio económico tiende a cero. Todo el modelo descansa en esas dos cosas.",
               ],
             },
             {
@@ -268,14 +268,14 @@ export default {
               opciones: [
                 "Sí: en competencia el margen tiende a cero",
                 "No, porque el margen contable nunca refleja el poder de mercado",
-                "No necesariamente: puede ser la renta transitoria de una escasez de capacidad, que es justo la señal que atrae la entrada",
+                "No: puede ser una renta transitoria por falta de capacidad",
                 "Sí, si se mantiene más de un ejercicio",
               ],
               correcta: 2,
               porque: [
                 "El margen tiende a cero en el equilibrio de largo plazo, no en cada momento. El camino hasta ahí pasa precisamente por márgenes altos.",
                 "El margen sí informa —el índice de Lerner se construye con él— pero requiere interpretarlo junto a las condiciones de entrada.",
-                "Un beneficio extraordinario es el mecanismo del modelo, no su anomalía: sin él nadie entraría y la oferta no se ajustaría. Lo que delata poder de mercado es que persista pese a haber entrada posible.",
+                "Puede ser la renta transitoria de una escasez de capacidad, que es justo la señal que atrae la entrada. Un beneficio extraordinario es el mecanismo del modelo, no su anomalía: sin él nadie entraría y la oferta no se ajustaría. Lo que delata poder de mercado es que persista pese a haber entrada posible.",
                 "La duración es un indicio útil, pero un ejercicio no basta y el criterio real es si la entrada está impedida por algo.",
               ],
             },

@@ -182,13 +182,13 @@ export default {
               opciones: [
                 "Que se exige aunque el inmueble no genere renta alguna",
                 "Que su base la fija el Estado y no el ayuntamiento que lo cobra",
-                "Su visibilidad: recibo único, importe atribuible y administración identificable",
+                "Su visibilidad: un recibo único y muy identificable",
                 "Que su tipo es superior al de la mayoría de figuras del sistema",],
               correcta: 2,
               porque: [
                 "Es cierto que grava titularidad y no renta, pero eso no es lo que explica la diferencia de percepción.",
                 "El reparto de competencias sobre base y tipo genera confusión política, pero no es la causa del rechazo.",
-                "Es la ilusión fiscal: la carga percibida depende de cómo se paga, no solo de cuánto.",
+                "Su visibilidad: recibo único, importe atribuible y administración identificable. Es la ilusión fiscal: la carga percibida depende de cómo se paga, no solo de cuánto.",
                 "El tipo es bajo y la cuantía menor que la del IVA soportado por el mismo hogar.",],
             },
             {

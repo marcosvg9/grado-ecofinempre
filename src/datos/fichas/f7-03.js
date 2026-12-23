@@ -152,7 +152,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Elegir entre proyectos excluyentes por la TIR", d: "Un 40 % sobre 10.000 € crea 4.000 € de valor; un 15 % sobre 500.000 € crea 75.000 €. La TIR ignora la escala. Cuando hay que elegir uno y solo uno, el criterio es el VAN sin excepciones." },
+            { t: "Elegir entre proyectos excluyentes por la TIR", d: "La TIR ignora la escala. Con flujos a un año y un coste de capital del 10 %, un proyecto que rinde el 40 % sobre 10.000 € tiene un VAN de 2.727 €; uno que rinde el 15 % sobre 500.000 €, de 22.727 €. Ojo con multiplicar la TIR por la inversión: eso da el beneficio, no el valor creado, porque falta descontar el coste de capital. Si este fuera del 20 %, el segundo proyecto destruiría valor. Cuando hay que elegir uno y solo uno, el criterio es el VAN sin excepciones." },
             { t: "Aplicar la regla de la TIR a flujos no convencionales", d: "Si los flujos cambian de signo más de una vez puede haber varias TIR o ninguna. La regla «aceptar si supera al coste de capital» carece entonces de sentido. Hay que usar el VAN o, si se necesita un porcentaje, la TIR modificada." },
             { t: "Incluir los intereses en los flujos del proyecto", d: "El coste de la financiación ya está en la tasa de descuento. Restarlo también del flujo lo cuenta dos veces y hunde artificialmente el VAN. Los flujos del proyecto se estiman antes de intereses; la estructura financiera vive en el denominador." },
             { t: "Comparar VAN de proyectos con vidas distintas", d: "Un proyecto a diez años tiene más ocasiones de generar valor que uno a cinco. Comparar sus VAN directamente favorece al largo. Hay que igualar horizontes con la anualidad equivalente o repitiendo el proyecto corto." },
@@ -204,18 +204,18 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Hay que elegir un proyecto y solo uno. El A tiene una TIR del 40 % sobre 10.000 € y el B del 15 % sobre 500.000 €. ¿Cuál se elige?",
+              q: "Hay que elegir un proyecto y solo uno. Ambos duran un año y el coste de capital es del 10 %. El A tiene una TIR del 40 % sobre 10.000 € y el B del 15 % sobre 500.000 €. ¿Cuál se elige?",
               opciones: [
                 "El A, porque su rentabilidad es mucho mayor",
                 "Es indiferente: ambos superan cualquier coste de capital razonable",
-                "El B: crea 75.000 € de valor frente a los 4.000 € del A, y en proyectos excluyentes manda el VAN",
+                "El B, porque su VAN es mayor: 22.727 € frente a 2.727 €",
                 "El A, salvo que la empresa no pueda colocar los 490.000 € restantes",
               ],
               correcta: 2,
               porque: [
                 "La TIR ignora la escala: es un porcentaje, y un porcentaje alto sobre poco dinero crea poco valor.",
                 "Superar el coste de capital basta para aceptar un proyecto aislado; no basta para ordenar dos que se excluyen.",
-                "El criterio correcto cuando hay que elegir uno y solo uno es siempre el VAN, porque mide creación de valor en euros y no en tanto por ciento.",
+                "El B devuelve 575.000 € dentro de un año, que hoy valen 522.727 €: su VAN es de 22.727 €. El A devuelve 14.000 €, que hoy valen 12.727 €: 2.727 €. Entre proyectos excluyentes manda el VAN, que mide el valor creado en euros. El resultado depende del coste de capital: al 20 %, el B tendría VAN negativo.",
                 "El destino del resto del dinero es una cuestión real, pero no rescata a la TIR como criterio de elección entre excluyentes.",
               ],
             },
@@ -240,14 +240,14 @@ export default {
               opciones: [
                 "Sí, si ambos se descuentan a la misma tasa",
                 "No, pero basta con dividir cada VAN entre los años de vida del proyecto",
-                "No: el proyecto largo tiene más ocasiones de generar valor, y hay que igualar horizontes o usar la anualidad equivalente",
+                "No: hay que igualar horizontes o usar la anualidad equivalente",
                 "Sí: el VAN ya incorpora el momento de cada flujo",
               ],
               correcta: 2,
               porque: [
                 "La misma tasa es necesaria pero no suficiente: el sesgo a favor del proyecto largo persiste.",
                 "Dividir por los años no es lo mismo que anualizar: ignora el descuento y da una cifra que no corresponde a ningún flujo real.",
-                "La anualidad equivalente traduce cada VAN a un flujo anual constante, que sí es comparable porque se expresa en la misma unidad temporal.",
+                "El proyecto largo tiene más ocasiones de generar valor, y hay que igualar horizontes o usar la anualidad equivalente. La anualidad equivalente traduce cada VAN a un flujo anual constante, que sí es comparable porque se expresa en la misma unidad temporal.",
                 "Incorpora el momento de cada flujo, pero no corrige que uno acumule el doble de períodos generando valor.",
               ],
             },
@@ -257,7 +257,7 @@ export default {
                 "Descartarse por completo: no aporta información útil",
                 "Ser el criterio principal, por su sencillez y su prudencia",
                 "Sustituir al VAN cuando los flujos son difíciles de estimar",
-                "Servir como filtro de liquidez o de riesgo político, nunca como criterio principal",
+                "Servir de filtro de liquidez, nunca de criterio principal",
               ],
               correcta: 3,
               porque: [

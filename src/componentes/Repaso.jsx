@@ -1,30 +1,46 @@
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { enLinea } from "./secciones.jsx";
-import { construirSesion, hoyISO, INTERVALOS } from "../repaso.js";
+import { construirSesion, reencolar, hoyISO, INTERVALOS } from "../repaso.js";
+
+const LETRAS = "abcdefgh";
 
 /* La pregunta se muestra sin decir de qué ficha viene: reconocer una
    respuesta junto al texto que la explica no es recordarla. La procedencia
-   aparece al revelar. */
+   aparece al revelar.
+
+   Las de test se responden pulsando una opción y las corrige la aplicación;
+   las abiertas las califica quien estudia, porque nadie más puede. */
 export default function Repaso({ preguntas, repaso, estudiados, calificar, volver, irAFicha }) {
-  const hoy = hoyISO();
+  const [hoy] = useState(() => hoyISO());
+  // La sesión se fija al montar: responder no debe reordenar lo que queda.
+  const [sesion] = useState(() => construirSesion({ preguntas, repaso, estudiados, hoy }));
+  const [cola, setCola] = useState(sesion.cola);
   const [i, setI] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [elegida, setElegida] = useState(null);
   const [hechas, setHechas] = useState({ bien: 0, mal: 0 });
 
-  const sesion = useMemo(
-    () => construirSesion({ preguntas, repaso, estudiados, hoy }),
-    // La cola se fija al montar: responder no debe reordenar lo que queda.
-    [preguntas, estudiados, hoy] // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const actual = cola[i];
+  const esTest = !!actual?.opciones;
+  const acertada = esTest && elegida === actual.correcta;
 
-  const actual = sesion.cola[i];
+  /* k es null cuando se pulsa «No la sé»: cuenta como fallo, y evita que
+     adivinar sea la única salida. */
+  const elegir = useCallback((k) => {
+    setElegida(k);
+    setVisible(true);
+  }, []);
 
   const responder = useCallback(
     (acierto) => {
       if (!actual) return;
-      calificar(actual.id, acierto);
-      setHechas((h) => ({ bien: h.bien + (acierto ? 1 : 0), mal: h.mal + (acierto ? 0 : 1) }));
+      if (!actual.reintento) {
+        calificar(actual.id, acierto);
+        setHechas((h) => ({ bien: h.bien + (acierto ? 1 : 0), mal: h.mal + (acierto ? 0 : 1) }));
+      }
+      if (!acierto) setCola((c) => reencolar(c, actual));
       setVisible(false);
+      setElegida(null);
       setI((n) => n + 1);
     },
     [actual, calificar]
@@ -33,21 +49,34 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
   useEffect(() => {
     const onTecla = (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      if (!actual) return;
-      if (!visible && (e.code === "Space" || e.code === "Enter")) {
+      if (!actual || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const confirmar = e.code === "Space" || e.code === "Enter";
+      // Con un botón enfocado, espacio e intro ya lo pulsan: no hay que duplicarlo.
+      if (confirmar && e.target.tagName === "BUTTON" && !e.target.disabled) return;
+
+      if (esTest && !visible) {
+        const tecla = e.key.toLowerCase();
+        const k = /^[1-9]$/.test(tecla) ? Number(tecla) - 1 : tecla.length === 1 ? LETRAS.indexOf(tecla) : -1;
+        if (k < 0 || k >= actual.opciones.length) return;
+        e.preventDefault();
+        elegir(k);
+      } else if (esTest && confirmar) {
+        e.preventDefault();
+        responder(acertada);
+      } else if (!esTest && !visible && confirmar) {
         e.preventDefault();
         setVisible(true);
-      } else if (visible && (e.key === "1" || e.key === "2")) {
+      } else if (!esTest && visible && (e.key === "1" || e.key === "2")) {
         e.preventDefault();
         responder(e.key === "2");
       }
     };
     window.addEventListener("keydown", onTecla);
     return () => window.removeEventListener("keydown", onTecla);
-  }, [actual, visible, responder]);
+  }, [actual, esTest, visible, acertada, elegir, responder]);
 
   /* --- Nada que repasar --- */
-  if (!sesion.cola.length) {
+  if (!cola.length) {
     const sinEstudiar = !Object.keys(estudiados).length;
     const proxima = Object.values(repaso)
       .map((e) => e.prox)
@@ -93,44 +122,62 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
       <div className="repasoCab">
         <p className="eyebrow" style={{ margin: 0 }}>Repaso</p>
         <span className="repasoCuenta">
-          {i + 1} <span>de {sesion.cola.length}</span>
+          {i + 1} <span>de {cola.length}</span>
         </span>
         <button className="botonMini" onClick={volver}>Dejarlo aquí</button>
       </div>
 
       <div className="repasoBarra">
-        <i style={{ width: `${(i / sesion.cola.length) * 100}%` }} />
+        <i style={{ width: `${(i / cola.length) * 100}%` }} />
       </div>
 
       <div className="tarjeta">
         <p className="tarjetaEtiq">
-          {paso === undefined
+          {actual.reintento
+            ? "Otra vez: la has fallado hace un momento"
+            : paso === undefined
             ? "Pregunta nueva"
             : `${repaso[actual.id].vistas === 1 ? "Vista una vez" : `Vista ${repaso[actual.id].vistas} veces`} · intervalo de ${INTERVALOS[paso]} ${INTERVALOS[paso] === 1 ? "día" : "días"}`}
         </p>
         <p className="tarjetaQ">{enLinea(actual.q)}</p>
 
-        {/* Las de test llegan con opciones: sin ellas la pregunta suele ser
-            incontestable. Se enseñan siempre y al revelar se marca la buena,
-            pero no se pulsan: quien califica sigue siendo el que estudia, y
-            mezclar dos formas de responder en la misma sesión confundiría. */}
-        {actual.opciones && (
-          <ol className="tarjetaOpciones" data-revelado={visible}>
+        {esTest && (
+          <ol className="testOpciones tarjetaOpciones">
             {actual.opciones.map((op, k) => (
-              <li key={k} data-correcta={visible && k === actual.correcta}>
-                <span className="tarjetaLetra">{"abcd"[k]}</span>
-                <span>{enLinea(op)}</span>
+              <li key={`${i}-${k}`}>
+                <button
+                  className="testOpcion"
+                  disabled={visible}
+                  data-estado={!visible ? "" : k === actual.correcta ? "bien" : k === elegida ? "mal" : "gris"}
+                  onClick={() => elegir(k)}
+                >
+                  <span className="testLetra">{LETRAS[k]}</span>
+                  <span>{enLinea(op)}</span>
+                </button>
               </li>
             ))}
           </ol>
         )}
 
         {!visible ? (
-          <button className="boton" onClick={() => setVisible(true)}>
-            Ver respuesta <kbd>espacio</kbd>
-          </button>
+          esTest ? (
+            <button className="boton" data-secundario="true" onClick={() => elegir(null)}>
+              No la sé
+            </button>
+          ) : (
+            <button className="boton" onClick={() => setVisible(true)}>
+              Ver respuesta <kbd>espacio</kbd>
+            </button>
+          )
         ) : (
           <>
+            {esTest && (
+              <p className="testVeredicto" data-ok={acertada} role="status">
+                {acertada
+                  ? "Correcta."
+                  : `${elegida === null ? "La" : "Incorrecta: la"} buena es la ${LETRAS[actual.correcta]}.`}
+              </p>
+            )}
             <p className="tarjetaA">{enLinea(actual.a)}</p>
             <p className="tarjetaOrigen">
               Ficha{" "}
@@ -139,12 +186,20 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
               </button>
             </p>
             <div className="repasoBotones">
-              <button className="boton" data-secundario="true" onClick={() => responder(false)}>
-                No la sabía <kbd>1</kbd>
-              </button>
-              <button className="boton" onClick={() => responder(true)}>
-                La sabía <kbd>2</kbd>
-              </button>
+              {esTest ? (
+                <button className="boton" onClick={() => responder(acertada)}>
+                  Continuar <kbd>espacio</kbd>
+                </button>
+              ) : (
+                <>
+                  <button className="boton" data-secundario="true" onClick={() => responder(false)}>
+                    No la sabía <kbd>1</kbd>
+                  </button>
+                  <button className="boton" onClick={() => responder(true)}>
+                    La sabía <kbd>2</kbd>
+                  </button>
+                </>
+              )}
             </div>
           </>
         )}

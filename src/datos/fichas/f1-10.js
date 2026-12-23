@@ -173,7 +173,7 @@ export default {
             {
               q: "Un informe de coste-beneficio usa una tasa de descuento del 4 %. ¿Qué tipo de decisión es esa?",
               opciones: [
-                "En parte valorativa, porque fija cuánto pesa el bienestar de las generaciones futuras",
+                "En parte valorativa: fija cuánto pesan las generaciones futuras",
                 "Técnica: se toma del tipo de interés observado en los mercados",
                 "Irrelevante, porque afecta por igual a costes y beneficios",
                 "Puramente convencional, ya que todos los organismos usan la misma",
@@ -206,14 +206,14 @@ export default {
               q: "Dos economistas discrepan sobre una política. ¿Cómo saber si el desacuerdo puede resolverse con evidencia?",
               opciones: [
                 "Depende de si ambos usan el mismo modelo teórico",
-                "Viendo de cuál de las cuatro fuentes viene: mecanismo y parámetro sí se resuelven; criterio de valor y ámbito, no",
+                "Viendo si discrepan en mecanismos y parámetros o en valores",
                 "No puede: todo desacuerdo entre economistas es en el fondo ideológico",
                 "Se resuelve siempre con datos suficientes y de calidad",
               ],
               correcta: 1,
               porque: [
                 "Usar el mismo modelo no garantiza acuerdo: pueden diferir en los parámetros. Y usar modelos distintos no lo impide: pueden coincidir en la predicción relevante.",
-                "Distinguir la fuente es lo primero que conviene hacer, porque determina si tiene sentido buscar datos o si lo que hace falta es explicitar el criterio y discutirlo como tal.",
+                "Viendo de cuál de las cuatro fuentes viene: mecanismo y parámetro sí se resuelven; criterio de valor y ámbito, no. Distinguir la fuente es lo primero que conviene hacer, porque determina si tiene sentido buscar datos o si lo que hace falta es explicitar el criterio y discutirlo como tal.",
                 "Es la atribución fácil y casi siempre falsa. Las dos fuentes más frecuentes —qué mecanismo domina y cuánto vale un parámetro— son empíricas y se zanjan con evidencia.",
                 "Los datos no deciden cuánto pesa la desigualdad ni cuánto vale un año de vida. Esas preguntas no tienen respuesta empírica por muchos datos que haya.",
               ],
@@ -224,14 +224,14 @@ export default {
                 "No debe intervenir, porque su análisis es solo positivo",
                 "Puede recomendar siempre que use el criterio de eficiencia, que es neutral",
                 "Puede y debe recomendar la política óptima, que es su función técnica",
-                "Puede cuantificar efectos, intercambios, ganadores y perdedores; no establecer cuánto pesa la desigualdad",
+                "Puede cuantificar efectos, pero no fijar cuánto pesa la desigualdad",
               ],
               correcta: 3,
               porque: [
                 "Puede intervenir y aportar mucho. Retirarse deja el terreno a quien no cuantifica nada.",
                 "Elegir la eficiencia como vara ya es un juicio: no ordena repartos y admite resultados extremadamente desiguales. Es útil por ser mínimo, pero no es la ausencia de criterio.",
                 "Pedirle que decida lo que no le corresponde produce recomendaciones con premisas ocultas, que es lo peor de los dos mundos: ni transparentes ni neutrales.",
-                "Y también señalar incoherencias, que es una aportación fuerte: detectar que un plan es aritméticamente imposible no exige ningún juicio de valor.",
+                "Puede cuantificar efectos, intercambios, ganadores y perdedores; no establecer cuánto pesa la desigualdad. Y también señalar incoherencias, que es una aportación fuerte: detectar que un plan es aritméticamente imposible no exige ningún juicio de valor.",
               ],
             },
           ],

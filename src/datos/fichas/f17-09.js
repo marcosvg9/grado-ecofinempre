@@ -215,13 +215,13 @@ export default {
               opciones: [
                 "Que el impuesto es progresivo y una de las bases cae en un tramo inferior",
                 "Que una de las comunidades tiene régimen foral y la otra no",
-                "Que Sucesiones es un tributo cedido con amplias competencias normativas, y una comunidad aplica una bonificación del 99 %",
+                "Que cada comunidad puede fijar sus propias bonificaciones",
                 "Que una de las herencias incluye bienes exentos por la normativa estatal",],
               correcta: 2,
               porque: [
                 "La progresividad actuaría igual en ambos casos: la cuota estatal de partida es la misma, unos 60.000 €.",
                 "El régimen foral explicaría otras diferencias, pero aquí la causa es una bonificación autonómica dentro del régimen común.",
-                "Es el sistema funcionando como fue diseñado: la autonomía de ingreso produce diferencias territoriales, con competencia a la baja como efecto no buscado.",
+                "Que Sucesiones es un tributo cedido con amplias competencias normativas, y una comunidad aplica una bonificación del 99 %. Es el sistema funcionando como fue diseñado: la autonomía de ingreso produce diferencias territoriales, con competencia a la baja como efecto no buscado.",
                 "El enunciado parte de patrimonios equivalentes y de una misma cuota según la normativa estatal.",],
             },
           ],

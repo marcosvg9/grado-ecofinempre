@@ -173,14 +173,14 @@ export default {
               opciones: [
                 "Sí: aprovecha al máximo la inversión realizada",
                 "Sí, siempre que la demanda sea estable",
-                "Con variabilidad, no: los tiempos de espera crecen de forma no lineal al acercarse al 100 %, y el servicio empeora mucho",
+                "No si hay variabilidad: las esperas se disparan",
                 "Depende de si la capacidad se mide en horas o en unidades",
               ],
               correcta: 2,
               porque: [
                 "Aprovechar el activo es un objetivo legítimo que choca con otro: entregar a tiempo. El triángulo de capacidad, inventario y variabilidad no deja tener las dos cosas.",
                 "Con demanda perfectamente estable sí, y esa condición no se cumple casi nunca.",
-                "Una planta al 95 % ofrece un servicio mucho peor que una al 85 %, y la diferencia no es proporcional: la cola se dispara cerca del límite.",
+                "Con variabilidad, no: los tiempos de espera crecen de forma no lineal al acercarse al 100 %, y el servicio empeora mucho. Una planta al 95 % ofrece un servicio mucho peor que una al 85 %, y la diferencia no es proporcional: la cola se dispara cerca del límite.",
                 "La unidad de medida no altera el comportamiento de las colas.",
               ],
             },
@@ -204,14 +204,14 @@ export default {
               q: "Se plantea elevar el nivel de servicio del 95 % al 99,9 %. ¿Qué hay que valorar?",
               opciones: [
                 "Que exige renegociar los plazos con los proveedores",
-                "Que el stock de seguridad casi se duplica: cada punto adicional cuesta mucho más que el anterior",
+                "Que el stock de seguridad casi se duplica por esa mejora",
                 "Que obliga a cambiar el sistema de previsión de demanda",
                 "Nada: un nivel de servicio más alto siempre mejora la posición competitiva",
               ],
               correcta: 1,
               porque: [
                 "Puede hacer falta, pero no es lo que dispara el coste de la decisión.",
-                "El coste crece de forma acelerada, así que elegir el nivel «porque suena bien» compromete cantidades de dinero que nadie ha calculado.",
+                "Que el stock de seguridad casi se duplica: cada punto adicional cuesta mucho más que el anterior. El coste crece de forma acelerada, así que elegir el nivel «porque suena bien» compromete cantidades de dinero que nadie ha calculado.",
                 "El sistema de previsión influye en la variabilidad, pero el salto de coste aparece igualmente.",
                 "Mejora el servicio a un coste que puede no compensar. La decisión exige comparar ambas cosas.",
               ],

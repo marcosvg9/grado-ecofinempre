@@ -188,14 +188,14 @@ export default {
               opciones: [
                 "Sí, pero se reparte entre ambos sectores a partes iguales",
                 "Sí: la sanidad y la educación que prestan son consumo individual suyo",
-                "No: todo su consumo individual se transfiere a los hogares en especie, y solo les queda el colectivo",
+                "No: el individual se transfiere en especie a los hogares",
                 "Sí, en la parte que financian con tasas y precios públicos",
               ],
               correcta: 2,
               porque: [
                 "No hay reparto: lo individualizable pasa entero a los hogares.",
                 "Lo pagan ellas y lo consumen las familias: en el consumo efectivo manda quién consume, no quién paga.",
-                "Defensa, justicia, seguridad o diplomacia no se pueden individualizar, y eso es lo único que las administraciones consumen de verdad.",
+                "Todo su consumo individual se transfiere a los hogares en especie, y solo les queda el colectivo. Defensa, justicia, seguridad o diplomacia no se pueden individualizar, y eso es lo único que las administraciones consumen de verdad.",
                 "La forma de financiación no cambia quién disfruta el servicio.",
               ],
             },
@@ -205,7 +205,7 @@ export default {
                 "El ajuste por variación de derechos por pensiones",
                 "Los impuestos corrientes ya satisfechos",
                 "Las rentas de la propiedad imputadas a los asegurados",
-                "Las transferencias sociales en especie que el hogar recibe sin pagarlas",
+                "Las transferencias sociales en especie recibidas",
               ],
               correcta: 3,
               porque: [
@@ -234,14 +234,14 @@ export default {
             {
               q: "¿Qué sectores tienen gasto en consumo final en el SEC?",
               opciones: [
-                "Las administraciones públicas, los hogares y las instituciones sin fines de lucro al servicio de los hogares",
+                "Administraciones, hogares e ISFLSH",
                 "Todos los sectores residentes",
                 "Todos menos las instituciones financieras",
                 "Solo las administraciones públicas y los hogares",
               ],
               correcta: 0,
               porque: [
-                "Son los tres sectores que consumen para satisfacer necesidades y no para producir otra cosa.",
+                "Las administraciones públicas, los hogares y las instituciones sin fines de lucro al servicio de los hogares. Son los tres sectores que consumen para satisfacer necesidades y no para producir otra cosa.",
                 "Las sociedades no consumen: todo lo que compran es consumo intermedio o formación de capital.",
                 "Las financieras tampoco consumen, y las no financieras tampoco.",
                 "Faltan las instituciones sin fines de lucro al servicio de los hogares, que sí tienen consumo final.",

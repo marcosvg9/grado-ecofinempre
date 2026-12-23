@@ -184,7 +184,7 @@ export default {
               opciones: [
                 "Por los 8 dólares de valor añadido local",
                 "Por el valor de los componentes, excluyendo el margen comercial",
-                "Por los 500 dólares completos, aunque casi todo ese valor se generó en otros países",
+                "Por los 500 dólares completos, el valor del producto final",
                 "Depende del acuerdo comercial aplicable",
               ],
               correcta: 2,
@@ -201,14 +201,14 @@ export default {
                 "A los consumidores del país importador únicamente",
                 "Solo al país señalado, que es quien lo exporta",
                 "Al país señalado y a sus proveedores directos",
-                "También al país que impone el arancel, porque el producto final incorpora valor de muchos orígenes, incluido el suyo",
+                "También al país que lo impone, si aporta piezas",
               ],
               correcta: 3,
               porque: [
                 "Los consumidores lo soportan en buena medida, y no son los únicos afectados.",
                 "En una cadena fragmentada, quien ensambla aporta a menudo la parte más pequeña del valor.",
                 "La cadena es más larga que un escalón: incluye proveedores de proveedores repartidos por medio mundo.",
-                "Gravar el producto ensamblado grava también los componentes propios que viajaron hasta allí. El arancel se cobra sobre el valor total, no sobre la parte extranjera.",
+                "También al país que impone el arancel, porque el producto final incorpora valor de muchos orígenes, incluido el suyo. Gravar el producto ensamblado grava también los componentes propios que viajaron hasta allí. El arancel se cobra sobre el valor total, no sobre la parte extranjera.",
               ],
             },
             {
@@ -216,14 +216,14 @@ export default {
               opciones: [
                 "Sí: son empleos que se trasladaron a otros países",
                 "Sí, aunque con un retraso de varios años",
-                "No: una parte importante no se fue a ningún sitio, dejó de existir por automatización",
+                "No: muchos desaparecieron por la automatización",
                 "No, porque los trabajadores desplazados ya se han reciclado",
               ],
               correcta: 2,
               porque: [
                 "Parte se trasladó y parte simplemente desapareció, y las dos causas actuaron a la vez.",
                 "El retraso no cambia que los puestos automatizados no vuelven al cerrar una frontera.",
-                "Distinguir ambos efectos es difícil porque ocurrieron simultáneamente y en los mismos sectores, y esa dificultad es la que alimenta el debate político.",
+                "Una parte importante no se fue a ningún sitio, dejó de existir por automatización. Distinguir ambos efectos es difícil porque ocurrieron simultáneamente y en los mismos sectores, y esa dificultad es la que alimenta el debate político.",
                 "La evidencia sobre las comarcas expuestas muestra lo contrario: desempleo persistente y participación laboral en caída.",
               ],
             },

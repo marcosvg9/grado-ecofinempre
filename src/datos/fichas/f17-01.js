@@ -172,13 +172,13 @@ export default {
             {
               q: "Una operación está exenta de IVA. ¿Qué implica para quien la realiza?",
               opciones: [
-                "Que realiza el hecho imponible, queda dispensado del pago y suele perder el derecho a deducir el IVA soportado",
+                "Que no lo repercute, pero suele perder la deducción",
                 "Que puede optar entre repercutir el impuesto o no hacerlo",
                 "Que tributa a tipo cero, conservando el derecho a deducir",
                 "Que queda fuera del impuesto y sin obligación formal alguna",],
               correcta: 0,
               porque: [
-                "Y por eso la exención puede ser un perjuicio: el impuesto soportado deja de ser un crédito frente a Hacienda y pasa a ser coste, incorporándose al precio.",
+                "Que realiza el hecho imponible, queda dispensado del pago y suele perder el derecho a deducir el IVA soportado. Y por eso la exención puede ser un perjuicio: el impuesto soportado deja de ser un crédito frente a Hacienda y pasa a ser coste, incorporándose al precio.",
                 "La exención no es opcional: viene impuesta por la ley cuando concurre el supuesto.",
                 "El tipo cero conserva el derecho a deducir y es una figura distinta de la exención, aunque el consumidor no note la diferencia.",
                 "Quedar fuera del impuesto es la no sujeción, que es otra cosa: en la exención el hecho sí se realiza.",],
@@ -189,24 +189,24 @@ export default {
                 "Una tasa, por la prestación de un servicio público",
                 "Ninguno: la revalorización no es un hecho imponible",
                 "Un impuesto, porque se ha manifestado capacidad económica",
-                "Una contribución especial, por el aumento de valor derivado de una obra pública",],
+                "Una contribución especial, por la obra pública",],
               correcta: 3,
               porque: [
                 "La tasa exige un servicio o un uso del dominio público solicitado o recibido por el interesado, no una obra que revaloriza su patrimonio.",
                 "Sí lo es, y con figura propia: es el tercer género de tributo junto al impuesto y la tasa.",
                 "El impuesto se caracteriza precisamente por no tener contrapartida individualizable, y aquí la hay.",
-                "Es el supuesto exacto de la contribución especial: beneficio o aumento de valor de los bienes como consecuencia de obras públicas o del establecimiento o ampliación de servicios.",],
+                "Una contribución especial, por el aumento de valor derivado de una obra pública. Es el supuesto exacto de la contribución especial: beneficio o aumento de valor de los bienes como consecuencia de obras públicas o del establecimiento o ampliación de servicios.",],
             },
             {
               q: "¿Qué tipo gobierna los incentivos de un contribuyente que se plantea trabajar unas horas más?",
               opciones: [
-                "El tipo marginal, que es el que se aplicará al euro adicional",
+                "El marginal, el del euro adicional",
                 "El tipo de retención que le aplica su pagador",
                 "El tipo nominal máximo de la escala",
                 "El tipo medio efectivo, que mide su carga real",],
               correcta: 0,
               porque: [
-                "La decisión de ganar un euro más se toma comparando ese euro con lo que se lleva el impuesto de ese euro, no de todos los anteriores.",
+                "El tipo marginal, que es el que se aplicará al euro adicional. La decisión de ganar un euro más se toma comparando ese euro con lo que se lleva el impuesto de ese euro, no de todos los anteriores.",
                 "La retención es un pago a cuenta que se regulariza al declarar: no es el gravamen efectivo del euro adicional.",
                 "El nominal máximo es el del último tramo de la tarifa y casi nadie lo soporta sobre el conjunto de su renta.",
                 "El tipo medio dice cuánto se soporta en conjunto y no describe el efecto de la decisión que se está tomando.",],

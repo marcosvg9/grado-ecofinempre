@@ -234,14 +234,14 @@ export default {
                 "En nada: son instrumentos equivalentes",
                 "En que la cuota genera más pérdida de eficiencia",
                 "En que el arancel protege más la producción nacional",
-                "En quién se queda el equivalente de la recaudación: el Estado con el arancel, quien tenga la licencia con la cuota",
+                "En quién se queda la recaudación o su equivalente",
               ],
               correcta: 3,
               porque: [
                 "Coinciden en precio, producción nacional y pérdida de eficiencia, y por eso parecen intercambiables. La diferencia está en el reparto, que no es poca cosa.",
                 "La pérdida de eficiencia es la misma si el precio resultante es el mismo: viene de la producción ineficiente y del consumo perdido.",
                 "La producción nacional también coincide: es la que responde al precio interno, sea cual sea el instrumento que lo haya elevado.",
-                "Con la cuota esa renta va a quien obtiene el permiso de importación, que puede ser un importador nacional o incluso el exportador extranjero. Y eso convierte la asignación de licencias en un objeto de captura.",
+                "En quién se queda el equivalente de la recaudación: el Estado con el arancel, quien tenga la licencia con la cuota. Con la cuota esa renta va a quien obtiene el permiso de importación, que puede ser un importador nacional o incluso el exportador extranjero. Y eso convierte la asignación de licencias en un objeto de captura.",
               ],
             },
             {
@@ -249,14 +249,14 @@ export default {
               opciones: [
                 "Un 10 %, igual que el arancel nominal",
                 "Ninguna, porque los insumos no están protegidos",
-                "Mucho más: el arancel protege el valor añadido, que aquí es solo el 20 % del precio",
+                "Mucho más: recae sobre un valor añadido pequeño",
                 "Un 8 %, ponderando por el peso de los insumos",
               ],
               correcta: 2,
               porque: [
                 "El arancel nominal dice cuánto sube el precio del producto, no cuánto protege la actividad que se realiza dentro del país.",
                 "Que los insumos entren libres es precisamente lo que amplifica la protección del ensamblaje nacional.",
-                "Si el precio sube 10 y el valor añadido nacional era 20, la protección efectiva sobre ese valor añadido es del 50 %. Juzgar la protección por el arancel nominal la subestima sistemáticamente en las cadenas de valor largas.",
+                "Mucho más: el arancel protege el valor añadido, que aquí es solo el 20 % del precio. Si el precio sube 10 y el valor añadido nacional era 20, la protección efectiva sobre ese valor añadido es del 50 %. Juzgar la protección por el arancel nominal la subestima sistemáticamente en las cadenas de valor largas.",
                 "Ponderar a la baja invierte el efecto: cuanto más pesan los insumos libres, mayor es la protección efectiva, no menor.",
               ],
             },

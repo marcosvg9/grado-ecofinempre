@@ -190,14 +190,14 @@ export default {
             {
               q: "Un impulso de demanda eleva la producción por encima del potencial. ¿Qué pasa a largo plazo?",
               opciones: [
-                "Al revisarse salarios y expectativas, la producción vuelve al potencial y solo quedan precios más altos",
+                "La producción vuelve al potencial, con precios más altos",
                 "La producción se queda en el nuevo nivel superior",
                 "El potencial sube hasta alcanzar el nuevo nivel de producción",
                 "La producción cae por debajo del potencial por sobrerreacción",
               ],
               correcta: 0,
               porque: [
-                "La oferta de corto plazo se desplaza hacia arriba y la economía regresa a su capacidad. A largo plazo la oferta agregada es vertical: la capacidad la fijan capital, trabajo y productividad.",
+                "Al revisarse salarios y expectativas, la producción vuelve al potencial y solo quedan precios más altos. La oferta de corto plazo se desplaza hacia arriba y la economía regresa a su capacidad. A largo plazo la oferta agregada es vertical: la capacidad la fijan capital, trabajo y productividad.",
                 "Se quedaría ahí si la sorpresa durase indefinidamente. Como los contratos se renegocian y las expectativas se ajustan, la ventaja se agota.",
                 "El potencial puede moverse por histéresis o por inversión, pero no lo hace automáticamente por un impulso de demanda.",
                 "No hay sobrerreacción en el modelo estándar: la economía converge al potencial, no lo cruza.",
@@ -207,14 +207,14 @@ export default {
               q: "Suben a la vez los precios y cae la producción. ¿De qué tipo de choque se trata?",
               opciones: [
                 "No se puede saber sin conocer el tipo de interés",
-                "De oferta: si fuera de demanda, precios y producción se moverían en el mismo sentido",
+                "De oferta: precios y producción van en sentido opuesto",
                 "De demanda: los precios señalan exceso de gasto",
                 "De demanda negativa, que reduce producción y precios",
               ],
               correcta: 1,
               porque: [
                 "El tipo de interés ayuda a afinar, pero el diagnóstico básico ya está en el signo conjunto de precios y producción.",
-                "La pista es la producción, no la inflación: un mismo nivel de precios es compatible con una expansión y con una estanflación, y lo que las distingue es hacia dónde va el producto.",
+                "De oferta: si fuera de demanda, precios y producción se moverían en el mismo sentido. La pista es la producción, no la inflación: un mismo nivel de precios es compatible con una expansión y con una estanflación, y lo que las distingue es hacia dónde va el producto.",
                 "Un choque de demanda positivo sube ambas magnitudes y uno negativo baja ambas. En ningún caso las separa.",
                 "Un choque de demanda negativo bajaría también los precios, no los subiría.",
               ],
@@ -222,7 +222,7 @@ export default {
             {
               q: "Ante un choque de oferta adverso, ¿qué puede conseguir la política de demanda?",
               opciones: [
-                "Elegir entre sostener el empleo o contener la inflación, pero no ambas cosas",
+                "Sostener el empleo o contener los precios, no ambos",
                 "Nada: la política de demanda es inoperante en ese caso",
                 "Devolver producción y precios a su punto de partida",
                 "Corregirlo por completo si actúa con rapidez suficiente",

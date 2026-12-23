@@ -199,14 +199,14 @@ export default {
               opciones: [
                 "Abarata la vivienda para todos los que la buscan",
                 "No tiene efecto mientras el tope siga por encima del coste del propietario",
-                "Abarata para quien consigue alquilar y deja fuera al resto, porque cae la cantidad intercambiada",
+                "Abarata para quien consigue alquilar y deja fuera a otros",
                 "Elimina la escasez, que era lo que causaba el precio alto",
               ],
               correcta: 2,
               porque: [
                 "Solo la abarata para quien logra contrato. Al precio topado se quiere alquilar más de lo que se ofrece, así que alguien se queda fuera necesariamente: el conjunto de los que buscan no sale ganando en bloque.",
                 "Un tope solo es efectivo si queda por debajo del equilibrio, y entonces sí tiene efecto. Por encima del equilibrio es el tope el que no hace nada, no al revés.",
-                "El precio deja de racionar y raciona otra cosa: colas, listas de espera, contactos, peor mantenimiento. Casi siempre de forma más arbitraria que el precio, y con menos viviendas alquiladas que antes.",
+                "Abarata para quien consigue alquilar y deja fuera al resto, porque cae la cantidad intercambiada. El precio deja de racionar y raciona otra cosa: colas, listas de espera, contactos, peor mantenimiento. Casi siempre de forma más arbitraria que el precio, y con menos viviendas alquiladas que antes.",
                 "Al revés: la escasez es la diferencia entre lo que se quiere comprar y lo que hay, y prohibir el precio alto elimina la señal, no el desajuste. El exceso de demanda es justamente $Q_d - Q_s$ al precio topado.",
               ],
             },
@@ -214,14 +214,14 @@ export default {
               q: "Suben a la vez la demanda y la oferta de un bien. ¿Qué se puede afirmar del nuevo equilibrio?",
               opciones: [
                 "Que el precio no cambia porque los dos efectos se compensan",
-                "Que sube la cantidad, pero el precio depende de cuál de los dos desplazamientos sea mayor",
+                "Que sube la cantidad y el precio queda indeterminado",
                 "Que sube el precio y la cantidad queda indeterminada",
                 "Que suben el precio y la cantidad",
               ],
               correcta: 1,
               porque: [
                 "Se compensarían solo si los dos desplazamientos fueran de igual tamaño, que es un caso particular y no la regla. Suponerlo equivale a inventarse un dato.",
-                "Los dos desplazamientos actúan en el mismo sentido sobre la cantidad y en sentidos opuestos sobre el precio. La cantidad sube con seguridad; el precio solo se sabe si se conoce la magnitud relativa de cada movimiento.",
+                "Que sube la cantidad, pero el precio depende de cuál de los dos desplazamientos sea mayor. Los dos desplazamientos actúan en el mismo sentido sobre la cantidad y en sentidos opuestos sobre el precio. La cantidad sube con seguridad; el precio solo se sabe si se conoce la magnitud relativa de cada movimiento.",
                 "Es el diagnóstico invertido: lo indeterminado es el precio y lo seguro es la cantidad. Conviene fijarse en qué variable recibe los dos efectos en el mismo sentido.",
                 "Más demanda empuja el precio hacia arriba y más oferta lo empuja hacia abajo. Quedarse con uno solo de los dos efectos es decidir el resultado por adelantado.",
               ],

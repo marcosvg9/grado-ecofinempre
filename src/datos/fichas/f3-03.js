@@ -182,14 +182,14 @@ export default {
             {
               q: "La tasa de paro baja del 10,87 % al 8,89 % sin que se haya creado un solo empleo. ¿Cómo es posible?",
               opciones: [
-                "Por el efecto desánimo: quien deja de buscar sale de la población activa y desaparece del denominador",
+                "Porque hay parados que han dejado de buscar empleo",
                 "Porque el paro registrado y el de la EPA se han acercado",
                 "Es imposible: la tasa solo baja si aumenta la ocupación",
                 "Porque han bajado los salarios y eso reduce el paro medido",
               ],
               correcta: 0,
               porque: [
-                "La tasa se calcula sobre los activos, y quien abandona la búsqueda deja de contar como parado y también como activo. Por eso conviene mirar la tasa de empleo junto a la de paro.",
+                "Por el efecto desánimo: quien deja de buscar sale de la población activa y desaparece del denominador. La tasa se calcula sobre los activos, y quien abandona la búsqueda deja de contar como parado y también como activo. Por eso conviene mirar la tasa de empleo junto a la de paro.",
                 "Son dos estadísticas independientes con metodologías distintas; que converjan no altera el cálculo de ninguna de las dos.",
                 "La tasa es un cociente y puede bajar por el numerador o por el denominador. Suponer que solo se mueve por creación de empleo es leer mal la definición.",
                 "Los salarios no entran en el cálculo de la tasa de paro, que es puramente un recuento de personas.",
@@ -232,14 +232,14 @@ export default {
               opciones: [
                 "Porque los datos se revisan con frecuencia",
                 "Porque depende de qué definición estadística se adopte",
-                "Por la histéresis: un paro cíclico prolongado deteriora la empleabilidad y puede elevar la propia tasa natural",
+                "Porque un paro cíclico prolongado puede volverse estructural",
                 "Porque el paro friccional se cuenta unas veces en un grupo y otras en otro",
               ],
               correcta: 2,
               porque: [
                 "Las revisiones estadísticas afectan a las cifras, no a que una categoría pueda convertirse en la otra.",
                 "La definición influye en la medición, pero el fenómeno es real e independiente de cómo se cuente: la duración del paro cambia lo que una persona puede hacer.",
-                "Y de ahí una consecuencia de política importante: dejar que el paro cíclico se prolongue no es neutral, porque lo vuelve estructural y ya no responde a la demanda.",
+                "Por la histéresis: un paro cíclico prolongado deteriora la empleabilidad y puede elevar la propia tasa natural. Y de ahí una consecuencia de política importante: dejar que el paro cíclico se prolongue no es neutral, porque lo vuelve estructural y ya no responde a la demanda.",
                 "El paro friccional es una categoría estable dentro del estructural; no es donde está la ambigüedad.",
               ],
             },

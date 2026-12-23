@@ -172,13 +172,13 @@ export default {
               q: "Un presupuesto suma 207.000 millones de ingreso y 207.000 de gasto. ¿Qué se deduce?",
               opciones: [
                 "Que está equilibrado y no hay déficit",
-                "Nada sobre el déficit: cuadra por construcción, porque la emisión de deuda figura como ingreso",
+                "Nada sobre el déficit: siempre cuadra",
                 "Que el ahorro bruto es exactamente cero",
                 "Que los capítulos 8 y 9 están a cero en ambos lados",],
               correcta: 1,
               porque: [
                 "El equilibrio del documento es contable, no económico: la emisión se calcula para que cuadre.",
-                "El déficit hay que buscarlo en el saldo de los capítulos 1 a 7, que aquí es de −9.000 millones.",
+                "Nada sobre el déficit: cuadra por construcción, porque la emisión de deuda figura como ingreso. El déficit hay que buscarlo en el saldo de los capítulos 1 a 7, que aquí es de −9.000 millones.",
                 "El ahorro bruto compara ingresos corrientes con gasto corriente y nada tiene que ver con que los totales coincidan.",
                 "Al contrario: si cuadra habiendo déficit es precisamente porque el capítulo 9 de ingresos no está a cero.",],
             },
@@ -187,13 +187,13 @@ export default {
               opciones: [
                 "Lo reduce, porque genera un derecho de cobro futuro",
                 "Lo aumenta en 2.000 millones, porque sale dinero de la caja",
-                "No lo afecta, al ser capítulo 8, salvo que se reclasifique por no ser recuperable",
+                "No lo afecta, salvo que se considere irrecuperable",
                 "Lo aumenta solo en la parte de intereses no percibidos",],
               correcta: 2,
               porque: [
                 "Un activo financiero no reduce el déficit: simplemente cambia la composición del balance.",
                 "La salida de caja no determina el saldo no financiero: el capítulo 8 queda fuera de los capítulos 1 a 7.",
-                "Por eso Eurostat comprueba si es un préstamo verdadero o una transferencia encubierta que debería ir al capítulo 7.",
+                "No lo afecta, al ser capítulo 8, salvo que se reclasifique por no ser recuperable. Por eso Eurostat comprueba si es un préstamo verdadero o una transferencia encubierta que debería ir al capítulo 7.",
                 "Los intereses no percibidos no son el criterio: lo decisivo es si el principal es realmente recuperable.",],
             },
             {
@@ -215,13 +215,13 @@ export default {
               opciones: [
                 "Los gastos de los ministerios, frente a los de los organismos autónomos",
                 "Las operaciones no financieras en su conjunto",
-                "Las operaciones corrientes: personal, bienes y servicios, gastos financieros y transferencias corrientes",
+                "Las operaciones corrientes, como personal y transferencias",
                 "Los programas de gasto social, frente a los de gasto productivo",],
               correcta: 2,
               porque: [
                 "Esa distinción pertenece a la clasificación orgánica, no a la económica.",
                 "Las no financieras son los capítulos 1 a 7: incluyen también las operaciones de capital.",
-                "Son el gasto que se repite cada año, frente a los capítulos 6 y 7, que crean activos.",
+                "Las operaciones corrientes: personal, bienes y servicios, gastos financieros y transferencias corrientes. Son el gasto que se repite cada año, frente a los capítulos 6 y 7, que crean activos.",
                 "Esa agrupación pertenece a la clasificación por programas, que responde al para qué.",],
             },
           ],

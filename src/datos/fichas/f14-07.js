@@ -234,14 +234,14 @@ export default {
               opciones: [
                 "Sí, si ya ha pagado más de la mitad de las cuotas",
                 "Sí, comunicándolo previamente al arrendador",
-                "No: jurídicamente el propietario sigue siendo el arrendador hasta que se ejercita la opción de compra",
+                "No: el arrendador sigue siendo el propietario legal",
                 "Sí: si figura en su balance, es suya a todos los efectos",
               ],
               correcta: 2,
               porque: [
                 "El porcentaje pagado no transfiere la propiedad jurídica antes de ejercitar la opción.",
                 "La comunicación no suple la falta de título: no se puede transmitir lo que no se tiene.",
-                "Es el error simétrico al de no activar el bien: el arrendador puede recuperarlo si no se paga, y en un concurso separarlo de la masa.",
+                "Jurídicamente el propietario sigue siendo el arrendador hasta que se ejercita la opción de compra. Es el error simétrico al de no activar el bien: el arrendador puede recuperarlo si no se paga, y en un concurso separarlo de la masa.",
                 "El balance refleja la propiedad económica —quién asume riesgos y ventajas—, y esa no es la que faculta para vender.",
               ],
             },

@@ -195,14 +195,14 @@ export default {
             {
               q: "Para construir la estructura temporal de tipos, ¿qué tipos hay que usar?",
               opciones: [
-                "Los tipos cupón cero, obtenidos por bootstrapping a partir de los bonos con cupón",
+                "Los tipos cupón cero, deducidos de los bonos con cupón",
                 "Las TIR de los bonos con cupón de cada plazo",
                 "Los tipos oficiales del banco central para cada vencimiento",
                 "La media de las TIR de todos los emisores de cada plazo",
               ],
               correcta: 0,
               porque: [
-                "Solo un tipo cupón cero corresponde a un único flujo en una única fecha, que es lo que hace comparables dos plazos distintos.",
+                "Los tipos cupón cero, obtenidos por bootstrapping a partir de los bonos con cupón. Solo un tipo cupón cero corresponde a un único flujo en una única fecha, que es lo que hace comparables dos plazos distintos.",
                 "La TIR de un bono con cupones es un promedio confuso de los tipos que corresponden a todos sus flujos, y por eso no sirve para leer un plazo concreto.",
                 "El banco central fija un tipo a muy corto plazo; el resto de la curva lo forma el mercado.",
                 "Promediar emisores mezcla además diferenciales de crédito distintos, con lo que el problema empeora.",
@@ -212,7 +212,7 @@ export default {
               q: "El tipo forward implícito a un año dentro de un año es del 3 %. ¿Es esa la previsión del mercado?",
               opciones: [
                 "Sí: los forwards son la expectativa del mercado por construcción",
-                "No: el forward es la expectativa más la prima de plazo, y la prima no es observable",
+                "No: incluye también una prima de plazo que no se observa",
                 "Sí, siempre que la curva tenga pendiente positiva",
                 "No: los forwards solo reflejan el coste de financiar la posición",
               ],
@@ -246,14 +246,14 @@ export default {
                 "Sí: no ha fallado nunca en las últimas décadas",
                 "No: la inversión de la curva no guarda relación con el ciclo",
                 "Sí, y permite además fechar el inicio de la recesión con precisión trimestral",
-                "Como indicador informativo, no como regla mecánica: hay menos de diez recesiones en la muestra, falsos positivos y desfases muy variables",
+                "Como indicador, no como regla: hay pocos casos y desfases variables",
               ],
               correcta: 3,
               porque: [
                 "Ha habido falsos positivos, y aun sin ellos una decena de episodios es una muestra pequeña para sostener una regla.",
                 "Sí la guarda, y bastante estrecha. El problema es el peso que se le puede dar, no la existencia de la relación.",
                 "El desfase entre inversión y recesión ha ido de unos pocos meses a más de dos años: no permite fechar nada.",
-                "Es un indicador que merece atención y no una regla de decisión. Tratarlo como regla confunde una regularidad con una ley.",
+                "Como indicador informativo, no como regla mecánica: hay menos de diez recesiones en la muestra, falsos positivos y desfases muy variables. Es un indicador que merece atención y no una regla de decisión. Tratarlo como regla confunde una regularidad con una ley.",
               ],
             },
           ],

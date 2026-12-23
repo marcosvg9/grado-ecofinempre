@@ -189,14 +189,14 @@ export default {
                 "Sí, si además ninguna es dominante en su mercado",
                 "Sí: el umbral de cuota es el criterio determinante",
                 "No: toda concentración debe notificarse con independencia de su tamaño",
-                "No: los umbrales son alternativos, y también hay que comprobar el de volumen de negocios",
+                "No: también hay que comprobar el umbral de negocio",
               ],
               correcta: 3,
               porque: [
                 "La posición dominante previa no es lo que activa la obligación de notificar.",
                 "Comprobar solo uno de los dos es un error frecuente y caro: ejecutar sin notificar es infracción por sí sola.",
                 "Existen umbrales precisamente para no someter a control operaciones sin relevancia.",
-                "Basta superar uno. El de volumen atrapa operaciones grandes en euros aunque no concentren un mercado; el de cuota atrapa operaciones pequeñas en mercados estrechos.",
+                "Los umbrales son alternativos, y también hay que comprobar el de volumen de negocios. Basta superar uno. El de volumen atrapa operaciones grandes en euros aunque no concentren un mercado; el de cuota atrapa operaciones pequeñas en mercados estrechos.",
               ],
             },
             {
@@ -218,14 +218,14 @@ export default {
             {
               q: "¿Protege una marca la idea que hay detrás de un producto?",
               opciones: [
-                "No: identifica el origen del producto, y no impide a nadie fabricar lo mismo, solo hacerlo pasar por el de otro",
+                "No: identifica su origen, no impide fabricar lo mismo",
                 "Sí, durante los diez años de vigencia del registro",
                 "Sí: impide a terceros comercializar productos equivalentes",
                 "No, salvo que se registre además como marca tridimensional",
               ],
               correcta: 0,
               porque: [
-                "Y por eso puede durar indefinidamente sin coste social: renovarla no priva a nadie de fabricar nada.",
+                "Identifica el origen del producto, y no impide a nadie fabricar lo mismo, solo hacerlo pasar por el de otro. Y por eso puede durar indefinidamente sin coste social: renovarla no priva a nadie de fabricar nada.",
                 "La duración no cambia el alcance de lo protegido: el signo, no la técnica.",
                 "Esa es la función de la patente, que por eso mismo tiene una duración limitada a veinte años.",
                 "La modalidad de marca amplía qué signo se protege, no convierte el signo en una idea.",

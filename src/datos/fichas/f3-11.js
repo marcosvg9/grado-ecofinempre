@@ -203,7 +203,7 @@ export default {
               q: "Un país tiene una deuda del 105 % del PIB que baja y otro del 60 % que sube tres puntos al año. ¿Cuál está en mejor posición?",
               opciones: [
                 "Ambos igual: 60 % es el umbral y ambos lo rebasarán",
-                "El del 105 %, porque lo que ordena es la trayectoria y no el nivel",
+                "El del 105 %: importa la trayectoria, no el nivel",
                 "No se puede comparar sin conocer el saldo primario",
                 "El del 60 %, porque el nivel es lo que cuenta",
               ],
@@ -219,14 +219,14 @@ export default {
               q: "El bono a diez años de un país cotiza al 4 %. ¿Qué tipo hay que usar en la ecuación de la deuda?",
               opciones: [
                 "El tipo real, restando la inflación al 4 %",
-                "El tipo implícito medio de toda la deuda viva, que suele ser bastante distinto",
+                "El tipo implícito medio de toda la deuda viva",
                 "El tipo de las nuevas emisiones ponderado por su volumen",
                 "El 4 %, que es el coste de financiarse hoy",
               ],
               correcta: 1,
               porque: [
                 "Trabajar en reales o en nominales es una elección legítima, pero hay que hacerlo de forma consistente con el crecimiento, y sigue sin resolver qué tipo tomar.",
-                "Se calcula como intereses del año divididos entre la deuda del anterior, y es lo que efectivamente drena recursos. Con deuda de vencimiento largo, tarda años en reflejar los tipos de mercado.",
+                "El tipo implícito medio de toda la deuda viva, que suele ser bastante distinto. Se calcula como intereses del año divididos entre la deuda del anterior, y es lo que efectivamente drena recursos. Con deuda de vencimiento largo, tarda años en reflejar los tipos de mercado.",
                 "Las nuevas emisiones son una fracción del total; ponderarlas entre sí sigue dejando fuera todo el saldo antiguo.",
                 "El 4 % es lo que cuesta el dinero nuevo. La deuda viva se emitió a lo largo de años y paga lo que pactó entonces.",
               ],
@@ -235,14 +235,14 @@ export default {
               q: "En la ecuación $\\Delta b = \\dfrac{r-g}{1+g}b_{-1} - sp$, ¿qué exige la coherencia entre $r$ y $g$?",
               opciones: [
                 "Nada: son magnitudes independientes",
-                "Que ambas sean nominales o ambas reales; emparejarlas mal es el error de signo más frecuente",
+                "Que ambas sean nominales o ambas sean reales",
                 "Que $g$ incluya el deflactor y $r$ no",
                 "Que $r$ sea nominal y $g$ real, porque la deuda se emite en nominal",
               ],
               correcta: 1,
               porque: [
                 "Su diferencia es justo lo que determina si la deuda se dispara o se apaga, así que medirlas en unidades distintas invalida el resultado.",
-                "Un tipo nominal del 3 % con un crecimiento real del 2 % da la impresión de que $r > g$ cuando en nominales puede ocurrir lo contrario. El signo se invierte y con él el diagnóstico.",
+                "Que ambas sean nominales o ambas reales; emparejarlas mal es el error de signo más frecuente. Un tipo nominal del 3 % con un crecimiento real del 2 % da la impresión de que $r > g$ cuando en nominales puede ocurrir lo contrario. El signo se invierte y con él el diagnóstico.",
                 "Es la misma mezcla descrita al revés: la coherencia exige tratar ambas igual.",
                 "Mezclar unidades es exactamente el error que hay que evitar, aunque la deuda se emita en términos nominales.",
               ],

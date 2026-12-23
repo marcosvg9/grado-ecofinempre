@@ -184,14 +184,14 @@ export default {
                 "50 millones: es el valor que arroja el descuento",
                 "50 millones más la tesorería disponible",
                 "50 millones menos el patrimonio neto contable",
-                "50 millones menos la deuda neta: el descuento al WACC da el valor del negocio, no el de los accionistas",
+                "50 millones menos la deuda financiera neta",
               ],
               correcta: 3,
               porque: [
                 "El flujo de caja libre remunera a acreedores y accionistas, y el WACC es la media de lo que exigen ambos: el resultado pertenece a los dos.",
                 "La tesorería forma parte de la deuda neta y ya interviene en ese ajuste; sumarla aparte la contaría dos veces.",
                 "El patrimonio neto contable no interviene en el puente entre valor de empresa y valor de los fondos propios.",
-                "Confundirlos sobrevalora la participación en el importe íntegro de la deuda, que en empresas apalancadas puede ser la mitad del valor.",
+                "50 millones menos la deuda neta: el descuento al WACC da el valor del negocio, no el de los accionistas. Confundirlos sobrevalora la participación en el importe íntegro de la deuda, que en empresas apalancadas puede ser la mitad del valor.",
               ],
             },
             {
@@ -216,14 +216,14 @@ export default {
                 "Recalcular el WACC con datos de mercado actualizados",
                 "Repetir la proyección con un año más de horizonte explícito",
                 "Contrastar el resultado con el patrimonio neto contable",
-                "Mirar qué múltiplo sobre EBITDA implica el valor terminal y compararlo con lo que se paga en el sector",
+                "Ver qué múltiplo de EBITDA implica el valor terminal",
               ],
               correcta: 3,
               porque: [
                 "Recalcular el WACC es útil, pero no revela si la g supuesta ha producido un valor terminal disparatado.",
                 "Alargar el horizonte no comprueba nada: traslada el problema a unos supuestos aún más frágiles.",
                 "El valor contable no es referencia de valoración: omite marca, cartera de clientes y equipo humano, que suelen ser lo que se compra.",
-                "Es la verificación que más errores detecta: si el terminal implica un múltiplo muy por encima del que se paga en el sector, el modelo está diciendo algo que el mercado no respalda.",
+                "Mirar qué múltiplo sobre EBITDA implica el valor terminal y compararlo con lo que se paga en el sector. Es la verificación que más errores detecta: si el terminal implica un múltiplo muy por encima del que se paga en el sector, el modelo está diciendo algo que el mercado no respalda.",
               ],
             },
             {
@@ -231,7 +231,7 @@ export default {
               opciones: [
                 "Por tamaño similar en cifra de negocio",
                 "Por epígrafe de actividad, para asegurar que operan en el mismo sector",
-                "Porque compartan los determinantes del valor: crecimiento, margen, intensidad de capital y riesgo",
+                "Por compartir crecimiento, margen, intensidad de capital y riesgo",
                 "Por cotizar en el mismo mercado y con liquidez parecida",
               ],
               correcta: 2,

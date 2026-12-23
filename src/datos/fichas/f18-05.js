@@ -171,13 +171,13 @@ export default {
               opciones: [
                 "Deciden sus ingresos libremente y su gasto viene fijado por el Estado",
                 "Gastan e ingresan por igual, pero con distinto calendario",
-                "Ejecutan el grueso del gasto social con una capacidad de decisión sobre el ingreso mucho menor",
+                "Ejecutan mucho gasto social y deciden poco sobre sus ingresos",
                 "Ejecutan poco gasto pero recaudan muchos tributos propios",],
               correcta: 2,
               porque: [
                 "Invierte los dos términos: la autonomía amplia es la de gasto, no la de ingreso.",
                 "El calendario es un problema añadido —las entregas a cuenta—, pero no describe la asimetría.",
-                "Por eso, ante un ajuste, el margen está casi todo en el gasto y casi nada en el ingreso.",
+                "Ejecutan el grueso del gasto social con una capacidad de decisión sobre el ingreso mucho menor. Por eso, ante un ajuste, el margen está casi todo en el gasto y casi nada en el ingreso.",
                 "Es al revés: ejecutan alrededor de un tercio del gasto público y sus tributos propios son marginales.",],
             },
             {
@@ -197,13 +197,13 @@ export default {
             {
               q: "¿Por qué el ajuste autonómico tiende a concentrarse en inversión y gasto corriente no sanitario?",
               opciones: [
-                "Porque el resto del gasto es rígido a corto plazo y ahí el recorte produce menos ruido inmediato",
+                "Porque el resto es rígido y ahí el recorte se nota menos",
                 "Porque la ley prohíbe recortar sanidad y educación",
                 "Porque son las únicas partidas de las que la comunidad es competente",
                 "Porque son las partidas mejor evaluadas y por tanto más fáciles de priorizar",],
               correcta: 0,
               porque: [
-                "Y es también donde más deterioro acumula, porque la inversión aplazada vuelve como reposición más cara.",
+                "Porque el resto del gasto es rígido a corto plazo y ahí el recorte produce menos ruido inmediato. Y es también donde más deterioro acumula, porque la inversión aplazada vuelve como reposición más cara.",
                 "No hay prohibición legal: hay rigidez de hecho, sobre todo en el capítulo 1 y en las prestaciones.",
                 "La comunidad es competente sobre todo su presupuesto, incluidos sanidad y educación.",
                 "La evaluación no es lo que guía el recorte; si acaso, la inversión suele estar peor evaluada.",],
@@ -213,13 +213,13 @@ export default {
               opciones: [
                 "Suspender la ejecución del presupuesto hasta su corrección",
                 "Nada, mientras el presupuesto del ejercicio se haya liquidado en equilibrio",
-                "Reaccionar en el ejercicio siguiente reduciendo gastos, concertando crédito o presupuestando con superávit",
+                "Corregirlo al año siguiente con recortes, crédito o superávit",
                 "Devolver al Estado la parte no ejecutada de las transferencias recibidas",],
               correcta: 2,
               porque: [
                 "La ejecución no se suspende: lo que se exige es corregir en el ejercicio siguiente.",
                 "El remanente es acumulado y ajustado por dudoso cobro y financiación afectada: puede ser negativo con una liquidación equilibrada.",
-                "La ley tasa las tres vías, y la elección entre ellas es la única decisión que queda al gobierno local.",
+                "Reaccionar en el ejercicio siguiente reduciendo gastos, concertando crédito o presupuestando con superávit. La ley tasa las tres vías, y la elección entre ellas es la única decisión que queda al gobierno local.",
                 "No hay devolución automática de transferencias por este motivo.",],
             },
           ],

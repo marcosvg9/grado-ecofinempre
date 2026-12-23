@@ -214,14 +214,14 @@ export default {
               opciones: [
                 "No hay comercio posible: Norte no gana nada intercambiando",
                 "Sur exporta ambos, porque su trabajo es más barato",
-                "Comparando dentro de cada país: para Norte un software cuesta medio textil; para Sur, 1,33",
+                "Comparando el coste relativo dentro de cada país",
                 "Norte exporta ambos, porque es más rápido en los dos",
               ],
               correcta: 2,
               porque: [
                 "Norte gana: con la especialización se producen la misma tela y 50 unidades más de vino sin que nadie trabaje una hora más.",
                 "Los salarios se ajustan precisamente para reflejar las productividades. Si Sur exportara todo, su salario subiría hasta que dejara de convenir.",
-                "La pregunta correcta es interna: qué deja de producir cada país por hacer una unidad más. Norte renuncia a menos textil por software, así que se especializa en software y Sur en textil.",
+                "Comparando dentro de cada país: para Norte un software cuesta medio textil; para Sur, 1,33. La pregunta correcta es interna: qué deja de producir cada país por hacer una unidad más. Norte renuncia a menos textil por software, así que se especializa en software y Sur en textil.",
                 "La ventaja absoluta determina el nivel de vida, no el patrón de especialización. Es el error original de esta materia y el más persistente.",
               ],
             },
@@ -230,7 +230,7 @@ export default {
               opciones: [
                 "Alcanzar el nivel de vida de sus socios comerciales",
                 "Nada, porque su productividad no ha cambiado",
-                "Consumir más que en autarquía, aunque siga siendo más pobre que ellos",
+                "Consumir más que en autarquía, sin igualarse a ellos",
                 "Empeorar, porque compite en desventaja",
               ],
               correcta: 2,
@@ -245,14 +245,14 @@ export default {
               q: "Un tratado comercial aumenta el PIB del país. ¿Se sigue que todos ganan?",
               opciones: [
                 "Sí, porque los precios bajan para todos los consumidores",
-                "No: significa que los ganadores podrían compensar a los perdedores, no que lo hagan",
+                "No: los ganadores podrían compensar, no que lo hagan",
                 "Sí, si el efecto agregado es positivo",
                 "No, pero las pérdidas son siempre transitorias",
               ],
               correcta: 1,
               porque: [
                 "Los precios bajan, pero quien pierde el empleo o ve caer su salario puede perder más de lo que gana como consumidor.",
-                "Con más de un factor, Stolper-Samuelson predice que el factor escaso en el país pierde en términos reales. La oposición de los perjudicados no es irracional.",
+                "Significa que los ganadores podrían compensar a los perdedores, no que lo hagan. Con más de un factor, Stolper-Samuelson predice que el factor escaso en el país pierde en términos reales. La oposición de los perjudicados no es irracional.",
                 "El agregado positivo es una suma, y una suma puede ser positiva con sumandos negativos dentro.",
                 "La evidencia sobre choques comerciales concretos muestra ajustes lentos, con efectos que persisten años en las comarcas afectadas.",
               ],
@@ -260,14 +260,14 @@ export default {
             {
               q: "¿Es la ventaja comparativa una característica fija de cada país?",
               opciones: [
-                "No: depende de tecnología, capital humano y dotación de factores, y las tres cambian",
+                "No: cambia con la tecnología y el capital humano",
                 "Sí: depende de su geografía y sus recursos naturales",
                 "No, pero solo cambia con acuerdos comerciales",
                 "Sí, salvo que cambie la población",
               ],
               correcta: 0,
               porque: [
-                "Y de ahí que la política de formación e innovación tenga efectos comerciales: no se limita a explotar una ventaja dada, la construye.",
+                "Depende de tecnología, capital humano y dotación de factores, y las tres cambian. Y de ahí que la política de formación e innovación tenga efectos comerciales: no se limita a explotar una ventaja dada, la construye.",
                 "No es un dato geológico. Países que exportaban materias primas exportan hoy manufacturas y servicios sin que su geografía se haya movido.",
                 "Los acuerdos cambian las condiciones de acceso, no la ventaja comparativa, que depende de los costes internos relativos.",
                 "La población es una parte de la dotación, pero también cambian la tecnología y la cualificación, que suelen pesar más.",

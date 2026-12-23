@@ -188,7 +188,7 @@ export default {
               opciones: [
                 "Sí, porque el perjuicio para el interés público es evidente",
                 "Sí, si el Tribunal de Cuentas lo recoge en su informe de fiscalización",
-                "No: faltan el menoscabo cuantificable y la infracción de norma que la jurisdicción exige",
+                "No: falta un menoscabo cuantificable y una infracción legal",
                 "Solo si el gasto superó el crédito autorizado en el programa",],
               correcta: 2,
               porque: [
@@ -201,13 +201,13 @@ export default {
               q: "¿Qué mecanismo articula la influencia de la AIReF?",
               opciones: [
                 "La aprobación previa de las previsiones macroeconómicas del Gobierno",
-                "El principio de cumplir o explicar: apartarse de sus valoraciones obliga a motivarlo públicamente",
+                "Cumplir o explicar: quien se aparte debe motivarlo en público",
                 "La imposición de sanciones económicas a las administraciones incumplidoras",
                 "La facultad de suspender la tramitación de un presupuesto que considere irreal",],
               correcta: 1,
               porque: [
                 "Avala o cuestiona las previsiones, pero el Gobierno no necesita su aprobación para presentarlas.",
-                "Actúa en el único momento en que una objeción puede cambiar la decisión sin coste: antes de la votación.",
+                "El principio de cumplir o explicar: apartarse de sus valoraciones obliga a motivarlo públicamente. Actúa en el único momento en que una objeción puede cambiar la decisión sin coste: antes de la votación.",
                 "Las medidas coercitivas del marco de estabilidad no las impone la AIReF.",
                 "No tiene facultad de suspensión: su fuerza es reputacional, no coercitiva.",],
             },

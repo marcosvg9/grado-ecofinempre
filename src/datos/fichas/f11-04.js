@@ -200,14 +200,14 @@ export default {
                 "No: el crac fue consecuencia de la Depresión, no su causa",
                 "Sí: la pérdida de riqueza hundió el consumo",
                 "Sí, junto con la especulación con crédito a plazos",
-                "No: las caídas bursátiles son frecuentes y casi nunca producen depresiones; lo decisivo vino después",
+                "No: lo decisivo fue lo que vino después del crac",
               ],
               correcta: 3,
               porque: [
                 "El crac fue anterior a la contracción económica más grave, así que no puede ser su consecuencia.",
                 "El efecto riqueza existió y es de una magnitud muy inferior a la caída que hubo que explicar.",
                 "El crédito para invertir en bolsa agravó el desplome bursátil, no la depresión de la economía real.",
-                "Lo que convirtió una recesión seria en una catástrofe de una década fue el colapso bancario y monetario de los años siguientes.",
+                "Las caídas bursátiles son frecuentes y casi nunca producen depresiones; lo decisivo vino después. Lo que convirtió una recesión seria en una catástrofe de una década fue el colapso bancario y monetario de los años siguientes.",
               ],
             },
             {
@@ -216,14 +216,14 @@ export default {
                 "No: la contracción se debió íntegramente a la caída de la demanda de crédito",
                 "Sí, por obligación del patrón oro",
                 "Sí: aplicó una política deliberadamente restrictiva",
-                "No: fue el multiplicador el que se hundió, al subir a la vez el efectivo que quería el público y las reservas que retenían los bancos",
+                "No: se hundió el multiplicador, al retener efectivo y reservas",
               ],
               correcta: 3,
               porque: [
                 "La demanda de crédito cayó, y el mecanismo dominante fue el pánico bancario.",
                 "El oro limitó la capacidad de reacción, y la caída del dinero vino por la vía del multiplicador.",
                 "No retiró base: la acusación no es de haber contraído sino de no haber compensado el hundimiento del multiplicador.",
-                "Los depositantes querían billetes y los bancos querían reservas, ambos por miedo, y esa doble huida derrumbó el dinero bancario sin que nadie tocara la base.",
+                "Fue el multiplicador el que se hundió, al subir a la vez el efectivo que quería el público y las reservas que retenían los bancos. Los depositantes querían billetes y los bancos querían reservas, ambos por miedo, y esa doble huida derrumbó el dinero bancario sin que nadie tocara la base.",
               ],
             },
             {
@@ -245,14 +245,14 @@ export default {
             {
               q: "¿Qué pesó más en la recuperación estadounidense?",
               opciones: [
-                "Abandonar el oro y devaluar, es decir, recuperar la capacidad de expandir la oferta monetaria",
+                "Abandonar el oro, que permitió expandir el dinero",
                 "El gasto público del New Deal",
                 "El arancel Smoot-Hawley, que protegió a la industria nacional",
                 "La reforma del sistema bancario de 1933",
               ],
               correcta: 0,
               porque: [
-                "Es la lección que más ha marcado la política económica posterior: mientras el compromiso con el oro estuvo vigente, no se podía combatir la deflación.",
+                "Abandonar el oro y devaluar, es decir, recuperar la capacidad de expandir la oferta monetaria. Es la lección que más ha marcado la política económica posterior: mientras el compromiso con el oro estuvo vigente, no se podía combatir la deflación.",
                 "El estímulo fiscal del New Deal fue modesto frente al tamaño de la brecha de producción.",
                 "El arancel agravó la contracción del comercio mundial y provocó represalias; no ayudó a la recuperación.",
                 "La reforma bancaria detuvo los pánicos, que era condición necesaria, y no explica por sí sola el giro de la actividad.",

@@ -204,13 +204,13 @@ export default {
                 "La no sujeta permite deducir el IVA soportado y la exenta nunca lo permite",
                 "La exenta no se declara y la no sujeta sí",
                 "Ninguna en la práctica: en ambos casos no se repercute IVA",
-                "La no sujeta queda fuera del ámbito del impuesto; la exenta entra y la ley la libera del gravamen",],
+                "La no sujeta queda fuera del impuesto; la exenta entra sin pagar",],
               correcta: 3,
               porque: [
                 "Hay exenciones plenas que sí conservan el derecho a deducir, como las exportaciones: el enunciado generaliza mal.",
                 "La obligación de declarar no es el criterio que separa ambas figuras ni funciona en ese sentido.",
                 "Coinciden en que no se repercute, pero divergen en las consecuencias, que es lo que de verdad importa.",
-                "Y esa diferencia decide después el derecho a deducir, que es donde el impuesto se juega su neutralidad.",],
+                "La no sujeta queda fuera del ámbito del impuesto; la exenta entra y la ley la libera del gravamen. Y esa diferencia decide después el derecho a deducir, que es donde el impuesto se juega su neutralidad.",],
             },
             {
               q: "Un producto tiene un precio de 10.000 € y soporta 1.200 € de Impuesto Especial. Al 21 %, ¿sobre qué se calcula el IVA?",

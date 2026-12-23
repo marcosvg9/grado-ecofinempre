@@ -213,13 +213,13 @@ export default {
                 "En proveedores (400), por tratarse de un suministro recurrente",
                 "Depende del importe: proveedores si supera el umbral de relevancia",
                 "En deudores varios (440), al no ser una operación comercial",
-                "En acreedores por prestación de servicios (410): no es del objeto propio de la actividad",],
+                "En acreedores (410): no es del objeto de su actividad",],
               correcta: 3,
               porque: [
                 "La recurrencia no es el criterio: lo decisivo es si el bien o servicio pertenece al objeto de la actividad.",
                 "El importe es irrelevante para esta clasificación.",
                 "Los deudores son cuentas de activo: aquí hay una obligación de pago, no un derecho de cobro.",
-                "El fabricante de muebles compra madera a proveedores; la asesoría es acreedor.",],
+                "En acreedores por prestación de servicios (410): no es del objeto propio de la actividad. El fabricante de muebles compra madera a proveedores; la asesoría es acreedor.",],
             },
             {
               q: "¿Qué magnitud debe usarse para comparar costes laborales entre empresas o países?",

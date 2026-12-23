@@ -324,15 +324,7 @@ p.parrafo, .errorD, .respuesta, .fuente, .destacado .lista li {
 .tarjeta { border: 1px solid var(--linea); border-radius: 3px; background: var(--papel2); padding: 24px 26px 26px; }
 .tarjetaEtiq { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta2); margin: 0 0 14px; }
 .tarjetaQ { font-family: var(--serif); font-size: clamp(18px, 2.6vw, 22px); line-height: 1.45; margin: 0 0 22px; }
-/* Opciones de una tarjeta de test en el repaso. A diferencia de las de la
-   ficha no son botones: aquí quien califica es el que estudia, y mezclar dos
-   formas de responder en la misma sesión confundiría. Neutras hasta revelar. */
-.tarjetaOpciones { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.tarjetaOpciones li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.5; border: 1px solid var(--linea); border-radius: 3px; padding: 9px 12px; }
-.tarjetaOpciones li[data-correcta="true"] { border-color: var(--acento); background: #E4EEEB; }
-.tarjetaOpciones li[data-correcta="true"] .tarjetaLetra { color: var(--acento); }
-.tarjetaOpciones[data-revelado="true"] li:not([data-correcta="true"]) { opacity: .5; }
-.tarjetaLetra { font-family: var(--mono); font-size: 12.5px; color: var(--tinta2); flex: none; }
+.tarjetaOpciones { margin-bottom: 22px; }
 .tarjetaA { font-size: 15.5px; line-height: 1.65; margin: 0 0 16px; padding-top: 16px; border-top: 1px solid var(--linea); }
 .tarjetaOrigen { font-size: 12.5px; color: var(--tinta2); margin: 0 0 20px; }
 .enlaceFicha { font: inherit; color: var(--acento); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }

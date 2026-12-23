@@ -215,13 +215,13 @@ export default {
             {
               q: "Un autónomo tiene tiques de gasoil, una comida con un cliente y un turismo que dice usar solo para trabajar. ¿Qué puede deducir?",
               opciones: [
-                "Nada con tiques, nada de la atención al cliente, y el vehículo al 50 % salvo prueba en contrario",
+                "Solo el vehículo, al 50 % salvo prueba en contrario",
                 "Todo, porque los tres son gastos reales de la actividad",
                 "Los tiques y el vehículo al 100 %, pero no la comida con el cliente",
                 "Nada de lo tres, por tratarse de gastos personales",],
               correcta: 0,
               porque: [
-                "Las tres reglas actúan por vías distintas: forma, exclusión expresa y presunción de afectación con carga de la prueba.",
+                "Nada con tiques, nada de la atención al cliente, y el vehículo al 50 % salvo prueba en contrario. Las tres reglas actúan por vías distintas: forma, exclusión expresa y presunción de afectación con carga de la prueba.",
                 "La realidad del gasto no suple la condición formal ni las exclusiones expresas de la ley.",
                 "El tique no da derecho a deducir y el turismo tiene una presunción legal de afectación del 50 %.",
                 "El gasoil y el vehículo sí son de la actividad: el problema es formal y de grado de afectación, no de naturaleza.",],

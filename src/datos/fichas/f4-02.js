@@ -217,28 +217,28 @@ export default {
               opciones: [
                 "Que hay atípicos que habría que eliminar",
                 "Que la muestra no es representativa",
-                "Que la distribución tiene cola derecha larga y la media no describe al individuo típico",
+                "Que hay una cola derecha larga",
                 "Que la media está mal calculada",
               ],
               correcta: 2,
               porque: [
                 "Los salarios altos son datos reales que forman parte del coste laboral. Borrarlos es peor que el problema que causan.",
                 "Una muestra perfectamente representativa de una distribución asimétrica da exactamente este resultado.",
-                "En renta, salarios, patrimonio o facturación la media va arrastrada por la cola. La mediana responde mucho mejor a «cuánto cobra la gente».",
+                "Que la distribución tiene cola derecha larga y la media no describe al individuo típico. En renta, salarios, patrimonio o facturación la media va arrastrada por la cola. La mediana responde mucho mejor a «cuánto cobra la gente».",
                 "La media puede estar perfectamente calculada y aun así no representar a nadie. Es un problema de elección de estadístico, no de aritmética.",
               ],
             },
             {
               q: "Un dato supera $Q_3 + 1{,}5\\,\\mathrm{IQR}$. ¿Qué hay que hacer con él?",
               opciones: [
-                "Averiguar de dónde sale: puede ser un error de registro o una observación real e importante",
+                "Averiguar si es un error o una observación real",
                 "Eliminarlo: el criterio lo identifica como atípico",
                 "Nada: la regla solo se aplica a distribuciones normales",
                 "Sustituirlo por la mediana",
               ],
               correcta: 0,
               porque: [
-                "Si es un error de registro se corrige; si es un salario real, excluirlo distorsiona el coste laboral que se quería medir. La respuesta depende del origen, no del criterio.",
+                "Averiguar de dónde sale: puede ser un error de registro o una observación real e importante. Si es un error de registro se corrige; si es un salario real, excluirlo distorsiona el coste laboral que se quería medir. La respuesta depende del origen, no del criterio.",
                 "La regla es una convención para **detectar**, no una licencia para borrar. Eliminar lo que molesta produce análisis que confirman lo que ya se creía.",
                 "La regla se usa en cualquier distribución precisamente porque se basa en cuartiles y no en la normalidad.",
                 "Imputar la mediana inventa un dato y reduce artificialmente la dispersión, que es justo lo que se quería describir.",
@@ -263,14 +263,14 @@ export default {
             {
               q: "Un análisis aplica la regla del 68-95-99,7 a una distribución de patrimonios. ¿Qué falla?",
               opciones: [
-                "Que esos porcentajes son propiedades de la normal, y en una distribución asimétrica no se cumplen",
+                "Que esos porcentajes son propios de la normal",
                 "Que la desviación típica no está definida para patrimonios",
                 "Que habría que usar tres desviaciones en vez de dos",
                 "Nada: son propiedades de la desviación típica",
               ],
               correcta: 0,
               porque: [
-                "Con cola larga o colas gruesas, el intervalo de dos desviaciones puede contener muy poco o casi todo. Aplicar la regla a ciegas convierte una propiedad de la normal en una creencia sobre los datos.",
+                "Que esos porcentajes son propiedades de la normal, y en una distribución asimétrica no se cumplen. Con cola larga o colas gruesas, el intervalo de dos desviaciones puede contener muy poco o casi todo. Aplicar la regla a ciegas convierte una propiedad de la normal en una creencia sobre los datos.",
                 "Está perfectamente definida; lo que no vale es la interpretación probabilística.",
                 "Cambiar el número de desviaciones no arregla nada: el problema es que la forma no es normal.",
                 "La desviación típica se define para cualquier distribución con varianza finita; los porcentajes concretos no.",

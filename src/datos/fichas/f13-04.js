@@ -200,14 +200,14 @@ export default {
                 "No: el D.11 recoge el líquido que percibe el trabajador",
                 "Solo la parte correspondiente al tramo estatal",
                 "No: los impuestos se registran únicamente en la cuenta de distribución secundaria",
-                "Sí: los sueldos y salarios se registran en bruto, antes de retenciones y de la cotización del trabajador",
+                "Sí: los sueldos se registran en bruto, antes de retenciones",
               ],
               correcta: 3,
               porque: [
                 "El líquido no aparece como tal en ninguna partida del sistema: es el resultado de restar cosas que se registran por separado.",
                 "El reparto entre tramos es una cuestión de administración tributaria, ajena al registro en cuentas nacionales.",
                 "El impuesto se registra allí, y eso no impide que la renta sobre la que se aplica esté antes en el D.11.",
-                "La retención es un adelanto de un impuesto que el trabajador paga, así que forma parte de su remuneración antes de pagarlo.",
+                "Los sueldos y salarios se registran en bruto, antes de retenciones y de la cotización del trabajador. La retención es un adelanto de un impuesto que el trabajador paga, así que forma parte de su remuneración antes de pagarlo.",
               ],
             },
             {
@@ -216,14 +216,14 @@ export default {
                 "Que uno use datos trimestrales y otro anuales",
                 "Que uno incluya al sector público y otro no",
                 "Que uno mida en términos nominales y otro en volumen",
-                "Que uno divida por el PIB a precios de mercado y otro por el valor añadido a precios básicos",
+                "Que uno divida por el PIB y otro por el VAB",
               ],
               correcta: 3,
               porque: [
                 "La frecuencia de los datos no altera el nivel del ratio anual.",
                 "Excluir el sector público sería una decisión muy visible y poco frecuente; el problema habitual es el denominador.",
                 "La participación salarial es un cociente entre magnitudes nominales en ambos casos.",
-                "El valor añadido a precios básicos excluye los impuestos netos sobre productos, así que el denominador es menor y la participación sale mayor. La diferencia entre ambas medidas es de varios puntos.",
+                "Que uno divida por el PIB a precios de mercado y otro por el valor añadido a precios básicos. El valor añadido a precios básicos excluye los impuestos netos sobre productos, así que el denominador es menor y la participación sale mayor. La diferencia entre ambas medidas es de varios puntos.",
               ],
             },
             {

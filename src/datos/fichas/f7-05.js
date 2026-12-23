@@ -171,14 +171,14 @@ export default {
               opciones: [
                 "No, salvo que se repartan dividendos",
                 "Sí, pero solo en sociedades cotizadas, donde hay precio de mercado",
-                "Sí: tienen coste de oportunidad, el rendimiento que el accionista exige por asumir ese riesgo",
+                "Sí: el rendimiento que el accionista exige por su riesgo",
                 "No: por eso financiarse con capital propio es la opción más barata",
               ],
               correcta: 2,
               porque: [
                 "El dividendo es una forma de retribución, no la medida del coste: una empresa que no reparte nada sigue debiendo rentabilidad a sus accionistas.",
                 "El coste de oportunidad existe igual en una empresa familiar sin cotización; lo que cambia es la dificultad de estimarlo.",
-                "El accionista podría invertir en otra cosa de riesgo parecido. Si la empresa no le da al menos eso, está destruyendo valor aunque presente beneficios.",
+                "Tienen coste de oportunidad, el rendimiento que el accionista exige por asumir ese riesgo. El accionista podría invertir en otra cosa de riesgo parecido. Si la empresa no le da al menos eso, está destruyendo valor aunque presente beneficios.",
                 "Es el error conceptual del que derivan casi todos los demás de esta ficha: confundir «no aparece en la contabilidad» con «no cuesta».",
               ],
             },
@@ -188,7 +188,7 @@ export default {
                 "Con la media de ambos, para moderar la volatilidad bursátil",
                 "Con valores contables corregidos por el fondo de comercio",
                 "Con valores contables, que son los auditados y verificables",
-                "Con valores de mercado: lo que se pondera es el capital realmente en juego",
+                "Con valores de mercado, el capital realmente en juego",
               ],
               correcta: 3,
               porque: [

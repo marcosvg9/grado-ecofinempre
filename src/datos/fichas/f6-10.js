@@ -178,14 +178,14 @@ export default {
             {
               q: "¿Qué determina la obligación de consolidar?",
               opciones: [
-                "El control efectivo, que puede existir con el 40 % si el resto está disperso o hay pactos parasociales",
+                "El control efectivo, incluso con menos del 50 %",
                 "Que la matriz y la filial compartan domicilio fiscal",
                 "Que las sociedades operen en el mismo sector",
                 "Superar el 50 % del capital de otra sociedad",
               ],
               correcta: 0,
               porque: [
-                "Y a la inversa: se puede tener más de la mitad sin controlar, si existen restricciones estatutarias o derechos de veto de terceros.",
+                "El control efectivo, que puede existir con el 40 % si el resto está disperso o hay pactos parasociales. Y a la inversa: se puede tener más de la mitad sin controlar, si existen restricciones estatutarias o derechos de veto de terceros.",
                 "El domicilio fiscal no interviene; de hecho, se consolidan filiales extranjeras.",
                 "El sector es irrelevante: se consolida por control, aunque las actividades no tengan nada que ver.",
                 "El porcentaje es un indicio, no el criterio: la mayoría del capital suele dar control, pero ni es imprescindible ni siempre lo garantiza.",
@@ -212,14 +212,14 @@ export default {
               opciones: [
                 "Fuera del balance, solo mencionados en la memoria",
                 "En el pasivo no corriente, como deuda a largo plazo con terceros",
-                "En el patrimonio neto, en una línea separada: son propietarios de una parte del grupo, no acreedores",
+                "En el patrimonio neto, en una línea separada del resto",
                 "En el activo, como menor valor de la participación",
               ],
               correcta: 2,
               porque: [
                 "Figuran en el propio balance, en el patrimonio neto, con la denominación de participaciones no dominantes.",
                 "No son acreedores: no tienen derecho a cobrar un importe cierto, sino participación en el neto de la filial.",
-                "Colocarlos en el pasivo distorsiona el endeudamiento del grupo y todos los ratios que se construyen sobre él.",
+                "En el patrimonio neto, en una línea separada: son propietarios de una parte del grupo, no acreedores. Colocarlos en el pasivo distorsiona el endeudamiento del grupo y todos los ratios que se construyen sobre él.",
                 "La participación se elimina en la consolidación; los externos aparecen en el neto, no minorando un activo.",
               ],
             },

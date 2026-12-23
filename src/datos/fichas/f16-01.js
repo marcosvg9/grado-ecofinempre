@@ -215,14 +215,14 @@ export default {
                 "El sector de actividad de la cadena",
                 "El número de niveles de la jerarquía, que no puede superar cuatro",
                 "La frecuencia de los datos, diaria o semanal",
-                "El tamaño: son decenas de miles de series, y cualquier método que exija invertir una matriz de esa dimensión resulta impracticable",
+                "El tamaño: con miles de series no se puede invertir la matriz",
               ],
               correcta: 3,
               porque: [
                 "El sector influye en los patrones, no en la viabilidad computacional.",
                 "No hay ningún límite de niveles: lo que crece es el producto de las dimensiones.",
                 "La frecuencia multiplica los datos y el problema de fondo es el número de series.",
-                "Es una restricción práctica que decide antes que cualquier consideración estadística: hay métodos excelentes que no se pueden ejecutar a esa escala.",
+                "El tamaño: son decenas de miles de series, y cualquier método que exija invertir una matriz de esa dimensión resulta impracticable. Es una restricción práctica que decide antes que cualquier consideración estadística: hay métodos excelentes que no se pueden ejecutar a esa escala.",
               ],
             },
             {
@@ -246,14 +246,14 @@ export default {
               opciones: [
                 "Sí, siempre que la matriz de sumas siga siendo invertible",
                 "No, salvo en estructuras agrupadas",
-                "No: bajar de nivel multiplica el número de series y el ruido de cada una, sin que necesariamente aporte detalle útil",
+                "No: multiplica las series y el ruido de cada una",
                 "Sí: más detalle siempre aporta más información",
               ],
               correcta: 2,
               porque: [
                 "La matriz de sumas no se invierte, y su tamaño no es el criterio.",
                 "El argumento vale igual para jerarquías y para estructuras agrupadas.",
-                "El nivel de desagregación debe elegirse por para qué se va a usar la previsión, no por hasta dónde llegan los ficheros.",
+                "Bajar de nivel multiplica el número de series y el ruido de cada una, sin que necesariamente aporte detalle útil. El nivel de desagregación debe elegirse por para qué se va a usar la previsión, no por hasta dónde llegan los ficheros.",
                 "Más detalle también es más ruido: el coeficiente de variación de una serie hoja es mucho mayor que el del agregado.",
               ],
             },

@@ -213,7 +213,7 @@ export default {
               q: "Un contraste da un p-valor de 0,03. ¿Qué significa exactamente?",
               opciones: [
                 "Que el efecto estimado es correcto con un 97 % de confianza",
-                "Que si la nula fuera cierta, habría un 3 % de probabilidad de observar datos al menos tan extremos",
+                "Que, si la nula fuera cierta, datos así saldrían un 3 % de las veces",
                 "Que hay un 97 % de probabilidad de que el efecto exista",
                 "Que hay un 3 % de probabilidad de que la hipótesis nula sea cierta",
               ],
@@ -228,14 +228,14 @@ export default {
             {
               q: "Un estudio no rechaza la hipótesis nula. ¿Qué se concluye?",
               opciones: [
-                "Que los datos son compatibles con ella, lo que puede deberse a que no hay efecto o a que faltó potencia",
+                "Que los datos son compatibles con la nula, sin probarla",
                 "Que hay que repetir el estudio con otra muestra",
                 "Que el efecto es menor que el umbral de significación",
                 "Que la nula es cierta: no hay efecto",
               ],
               correcta: 0,
               porque: [
-                "Y por eso conviene mirar el intervalo de confianza: si es ancho, el estudio no ha descartado efectos grandes y decir «no hay efecto» es engañoso.",
+                "Que los datos son compatibles con ella, lo que puede deberse a que no hay efecto o a que faltó potencia. Y por eso conviene mirar el intervalo de confianza: si es ancho, el estudio no ha descartado efectos grandes y decir «no hay efecto» es engañoso.",
                 "Repetir puede ayudar, pero antes hay que saber si el diseño original tenía potencia para detectar el efecto que interesaba.",
                 "El umbral de significación se aplica al p-valor, no al tamaño del efecto: son escalas distintas.",
                 "No rechazar no es aceptar. Un estudio con muestra insuficiente no rechaza casi nunca, y de ahí no se sigue que nada exista.",
@@ -247,14 +247,14 @@ export default {
                 "Que el efecto es sólido y debe tenerse en cuenta",
                 "Que la muestra es demasiado grande y hay que reducirla",
                 "Que hace falta un p-valor más exigente",
-                "Que la significación estadística no implica relevancia económica: con muestras grandes cualquier diferencia se vuelve significativa",
+                "Que ser significativo no implica ser relevante",
               ],
               correcta: 3,
               porque: [
                 "Sólido en el sentido de difícilmente atribuible al azar, sí. Pero eso no lo hace importante para ninguna decisión.",
                 "Una muestra grande es una ventaja, no un defecto. Lo que hay que hacer es informar del tamaño del efecto además de su significación.",
                 "Endurecer el umbral desplaza el problema: seguiría sin decir nada sobre la magnitud.",
-                "Son dos preguntas distintas: si el efecto existe y si merece la pena. Siete euros al mes puede ser indiscutiblemente real y a la vez irrelevante para cualquier política.",
+                "Que la significación estadística no implica relevancia económica: con muestras grandes cualquier diferencia se vuelve significativa. Son dos preguntas distintas: si el efecto existe y si merece la pena. Siete euros al mes puede ser indiscutiblemente real y a la vez irrelevante para cualquier política.",
               ],
             },
             {

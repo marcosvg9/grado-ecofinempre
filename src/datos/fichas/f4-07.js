@@ -192,14 +192,14 @@ export default {
             {
               q: "¿Resuelve la endogeneidad añadir más variables de control?",
               opciones: [
-                "Solo si la variable contaminante se observa; la capacidad individual o la calidad de la gestión no se observan",
+                "Solo si lo que contamina se puede observar y medir",
                 "No: los controles nunca reducen el sesgo",
                 "Sí, si se añaden suficientes",
                 "Sí, siempre que los controles sean anteriores a la variable de interés",
               ],
               correcta: 0,
               porque: [
-                "Y por eso existen las variables instrumentales: aprovechan una fuente de variación exógena en vez de intentar medir lo inmedible.",
+                "Solo si la variable contaminante se observa; la capacidad individual o la calidad de la gestión no se observan. Y por eso existen las variables instrumentales: aprovechan una fuente de variación exógena en vez de intentar medir lo inmedible.",
                 "Sí lo reducen cuando la variable de confusión es observable: la crítica no es contra los controles sino contra confiar solo en ellos.",
                 "La cantidad no sustituye a lo que falta. Añadir cien controles observables no toca la parte no observada del error.",
                 "La anterioridad evita el problema del control posterior, pero no basta si la variable relevante no se observa.",
@@ -225,14 +225,14 @@ export default {
               q: "Un instrumento tiene una primera etapa muy pequeña pero el estimador «sale». ¿Se puede usar?",
               opciones: [
                 "Sí, ampliando la muestra hasta que la primera etapa sea significativa",
-                "No: el estimador es un cociente y siempre sale; con primera etapa pequeña, cualquier violación mínima de la exclusión se amplifica",
+                "No: con una primera etapa débil se amplifica cualquier sesgo",
                 "Sí, si el coeficiente tiene el signo esperado",
                 "Sí: que salga significa que hay información suficiente",
               ],
               correcta: 1,
               porque: [
                 "Más muestra hace significativa una primera etapa débil sin hacerla fuerte: el problema es la magnitud, no la precisión.",
-                "Con denominador cercano a cero, un sesgo minúsculo en el numerador se convierte en un sesgo enorme en el resultado. Los instrumentos débiles pueden estar más sesgados que el propio MCO.",
+                "El estimador es un cociente y siempre sale; con primera etapa pequeña, cualquier violación mínima de la exclusión se amplifica. Con denominador cercano a cero, un sesgo minúsculo en el numerador se convierte en un sesgo enorme en el resultado. Los instrumentos débiles pueden estar más sesgados que el propio MCO.",
                 "El signo esperado es lo que uno quiere ver, y por eso es el peor criterio para aceptar una estimación frágil.",
                 "Salir un número no es evidencia de nada: la división se puede hacer siempre, por pequeño que sea el denominador.",
               ],
@@ -241,14 +241,14 @@ export default {
               q: "Una reforma que alargó la escolaridad obligatoria se usa como instrumento. ¿Qué efecto se estima?",
               opciones: [
                 "El efecto sobre quienes ya estudiaban de más",
-                "El efecto sobre quienes cambiaron de comportamiento por causa de la reforma",
+                "El efecto sobre quienes cambiaron por la reforma",
                 "El efecto medio de la educación en toda la población",
                 "El efecto medio sobre los tratados por la reforma",
               ],
               correcta: 1,
               porque: [
                 "Justamente sobre esos no informa: su comportamiento no cambió con la reforma.",
-                "Es el efecto local sobre los «cumplidores». Una reforma de escolaridad obligatoria informa sobre quien habría dejado los estudios antes y no lo hizo, no sobre quien pensaba ir a la universidad.",
+                "El efecto sobre quienes cambiaron de comportamiento por causa de la reforma. Es el efecto local sobre los «cumplidores». Una reforma de escolaridad obligatoria informa sobre quien habría dejado los estudios antes y no lo hizo, no sobre quien pensaba ir a la universidad.",
                 "El instrumento solo mueve a una parte de la población, y solo sobre esa parte informa. Extenderlo al conjunto es una extrapolación no justificada.",
                 "«Los tratados» incluye a quienes habrían estudiado igual sin la reforma, sobre los que el instrumento no aporta variación.",
               ],

@@ -166,14 +166,14 @@ export default {
               opciones: [
                 "Nada: son dos nombres de la misma magnitud, calculada de distinta forma",
                 "Las NOF son a corto plazo y el fondo de maniobra a largo",
-                "Las NOF son lo que el negocio necesita; el fondo de maniobra, lo que la estructura financiera proporciona",
+                "Las NOF son lo que el negocio necesita; el fondo, lo que tiene",
                 "Las NOF se calculan a coste y el fondo de maniobra a precio de venta",
               ],
               correcta: 2,
               porque: [
                 "Se calculan con partidas parecidas, y de ahí viene la confusión, pero significan cosas opuestas.",
                 "Ambas se construyen sobre partidas corrientes. Lo que las separa es que una mide necesidad y la otra cobertura.",
-                "Si las NOF superan al fondo de maniobra, la diferencia hay que financiarla con recursos negociados: ese hueco es el problema de tesorería que hay que ver venir.",
+                "Las NOF son lo que el negocio necesita; el fondo de maniobra, lo que la estructura financiera proporciona. Si las NOF superan al fondo de maniobra, la diferencia hay que financiarla con recursos negociados: ese hueco es el problema de tesorería que hay que ver venir.",
                 "La valoración de las partidas es la misma en ambos casos; la diferencia es conceptual, no de criterio de medida.",
               ],
             },
@@ -182,28 +182,28 @@ export default {
               opciones: [
                 "Como activo a corto plazo: cada partida rota en pocos meses",
                 "Como un gasto del ejercicio, ya que se renuevan continuamente",
-                "Como inversión permanente: el nivel agregado no baja mientras el negocio funcione, aunque cada partida concreta rote",
+                "Como inversión permanente: su nivel no baja con la actividad",
                 "Como pasivo, porque su financiación exige recursos ajenos",
               ],
               correcta: 2,
               porque: [
                 "Cada factura de cliente se cobra, sí, pero la sustituye otra: lo que rota son las partidas individuales, no el saldo.",
                 "No son gasto: son dinero inmovilizado que sigue perteneciendo a la empresa y que vuelve al liquidar el negocio.",
-                "Por eso financiarlas con recursos a corto es un desajuste estructural: se está cubriendo una inversión permanente con dinero que puede desaparecer.",
+                "Como inversión permanente: el nivel agregado no baja mientras el negocio funcione, aunque cada partida concreta rote. Por eso financiarlas con recursos a corto es un desajuste estructural: se está cubriendo una inversión permanente con dinero que puede desaparecer.",
                 "Son una inversión, no una fuente. Que haya que financiarlas no las convierte en pasivo.",
               ],
             },
             {
               q: "Un proveedor ofrece un 2 % de descuento por pagar a 10 días en lugar de a 60. ¿Conviene aceptarlo?",
               opciones: [
-                "Sí casi siempre: equivale a un coste anual en torno al 15,7 %, más caro que casi cualquier financiación disponible",
+                "Casi siempre: equivale a un coste anual en torno al 15,7 %",
                 "No: renunciar a 50 días de financiación gratuita por un 2 % no compensa",
                 "Es indiferente: un 2 % es una cifra marginal",
                 "Solo si la empresa tiene exceso de tesorería sin remunerar",
               ],
               correcta: 0,
               porque: [
-                "Un 2 % durante 50 días, capitalizado al año, da alrededor del 15,7 %. Rechazar el descuento es contratar crédito a ese tipo sin darse cuenta.",
+                "Sí casi siempre: equivale a un coste anual en torno al 15,7 %, más caro que casi cualquier financiación disponible. Un 2 % durante 50 días, capitalizado al año, da alrededor del 15,7 %. Rechazar el descuento es contratar crédito a ese tipo sin darse cuenta.",
                 "La financiación no es gratuita: el precio con aplazamiento lleva el coste dentro, solo que no figura como gasto financiero.",
                 "El 2 % es marginal como porcentaje sobre la compra y enorme como tipo anual: lo que engaña es no anualizarlo.",
                 "Conviene aunque haya que pedir prestado para pagar antes, porque el crédito bancario será casi con seguridad más barato que ese 15,7 %.",
@@ -212,14 +212,14 @@ export default {
             {
               q: "Un plan de negocio proyecta duplicar las ventas en tres años. ¿Qué es lo que más se olvida?",
               opciones: [
-                "Proyectar las NOF, que crecen con las ventas y absorben caja en la misma proporción",
+                "Las NOF, que crecen al ritmo de las ventas",
                 "Ajustar los precios por inflación",
                 "Incorporar el efecto fiscal del mayor beneficio",
                 "Revisar la amortización del inmovilizado existente",
               ],
               correcta: 0,
               porque: [
-                "Es el error más caro de los planes de negocio: crecer vendiendo a crédito y con más almacén consume dinero, y el plan enseña beneficios mientras la tesorería se agota.",
+                "Proyectar las NOF, que crecen con las ventas y absorben caja en la misma proporción. Es el error más caro de los planes de negocio: crecer vendiendo a crédito y con más almacén consume dinero, y el plan enseña beneficios mientras la tesorería se agota.",
                 "La inflación suele contemplarse; lo que se omite es una salida de caja mucho mayor.",
                 "El impuesto se calcula casi siempre; lo que no aparece es el circulante que hay que financiar antes de cobrar nada.",
                 "La amortización no mueve caja, así que su revisión no cambia la necesidad de financiación del crecimiento.",

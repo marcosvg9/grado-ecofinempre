@@ -236,7 +236,7 @@ export default {
               opciones: [
                 "No cambia nada, porque ocupación y educación están correlacionadas",
                 "Mejora la estimación: elimina una fuente de variación ajena",
-                "Bloquea parte del efecto: la ocupación es posterior a la educación y uno de sus canales",
+                "Bloquea parte del efecto: la ocupación es uno de sus canales",
                 "Introduce colinealidad y agranda los errores estándar",
               ],
               correcta: 2,
@@ -250,14 +250,14 @@ export default {
             {
               q: "La constante de una regresión salario-educación vale 4,00. ¿Cómo se interpreta?",
               opciones: [
-                "No se interpreta: cero años de estudio queda fuera del rango de los datos",
+                "No se interpreta: cae fuera de los datos",
                 "Como el salario mínimo del sector",
                 "Como el salario de quien no tiene estudios",
                 "Como el efecto de las variables omitidas",
               ],
               correcta: 0,
               porque: [
-                "Extrapolar fuera del rango es suponer que la recta sigue siendo válida donde nadie la ha comprobado. La constante suele ser un artefacto geométrico, no una magnitud con significado.",
+                "No se interpreta: cero años de estudio queda fuera del rango de los datos. Extrapolar fuera del rango es suponer que la recta sigue siendo válida donde nadie la ha comprobado. La constante suele ser un artefacto geométrico, no una magnitud con significado.",
                 "El salario mínimo es una magnitud institucional sin relación con el punto de corte de una recta ajustada.",
                 "Sería su lectura literal, pero la muestra no contiene a nadie con cero años de estudio y la relación estimada solo está respaldada donde hay datos.",
                 "Las variables omitidas afectan a la pendiente, no a la interpretación de la constante.",
@@ -269,14 +269,14 @@ export default {
                 "Que es un buen modelo y sus coeficientes son fiables",
                 "Que la relación es causal en un 80 %",
                 "Que el 80 % de los coeficientes son significativos",
-                "Que explica el 80 % de la variación de la muestra, sin decir nada sobre causalidad ni especificación",
+                "Que explica el 80 % de la variación muestral",
               ],
               correcta: 3,
               porque: [
                 "El $R^2$ sube al añadir cualquier variable, incluso ruido. Un modelo con variables omitidas puede tener un $R^2$ excelente y coeficientes sesgados.",
                 "La causalidad no admite porcentajes de ese tipo: o la identificación es válida o no lo es.",
                 "El $R^2$ no cuenta coeficientes: mide varianza explicada del conjunto.",
-                "Y en ecuaciones de salarios con datos reales lo normal es entre 0,2 y 0,4: un 0,80 es señal de muestra pequeña más que de buen modelo.",
+                "Que explica el 80 % de la variación de la muestra, sin decir nada sobre causalidad ni especificación. Y en ecuaciones de salarios con datos reales lo normal es entre 0,2 y 0,4: un 0,80 es señal de muestra pequeña más que de buen modelo.",
               ],
             },
           ],

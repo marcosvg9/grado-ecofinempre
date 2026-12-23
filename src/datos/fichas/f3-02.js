@@ -177,14 +177,14 @@ export default {
               opciones: [
                 "No, salvo que se traslade a otros productos",
                 "Sí: los precios han subido",
-                "No: es un cambio de precios relativos; inflación es la subida sostenida y generalizada del nivel de precios",
+                "No: es un cambio de precios relativos, no general",
                 "Sí, si el aceite pesa lo suficiente en la cesta del IPC",
               ],
               correcta: 2,
               porque: [
                 "El traslado a otros precios sería un efecto de segunda ronda, que sí puede acabar en inflación. Pero eso es un proceso posterior, no la subida inicial.",
                 "Que suba un producto es la señal con la que funciona el mercado: dice que escasea y llama a producir más. Llamarlo inflación confunde el mecanismo con la enfermedad.",
-                "La distinción importa porque las respuestas de política son opuestas: contra un cambio de precios relativos no se hace política monetaria.",
+                "Es un cambio de precios relativos; inflación es la subida sostenida y generalizada del nivel de precios. La distinción importa porque las respuestas de política son opuestas: contra un cambio de precios relativos no se hace política monetaria.",
                 "Su peso determina cuánto contribuye a la tasa general, pero no convierte una subida aislada en un fenómeno generalizado.",
               ],
             },
@@ -193,14 +193,14 @@ export default {
               opciones: [
                 "Que uno de los dos está mal calculado",
                 "Que la inflación real está entre ambas cifras",
-                "Que miden cestas distintas: el IPC incluye importaciones y el deflactor, exportaciones",
+                "Que miden cestas de bienes distintas",
                 "Que el IPC usa Paasche y el deflactor Laspeyres",
               ],
               correcta: 2,
               porque: [
                 "Ambos están bien calculados y divergen de forma sistemática y por motivos conocidos. Buscar un error es buscar donde no hay nada.",
                 "No hay una «inflación real» oculta: hay dos preguntas distintas con dos respuestas correctas cada una.",
-                "El IPC cubre el consumo de los hogares e incluye lo importado; el deflactor cubre la producción interior e incluye lo exportado. Una subida del petróleo empuja al IPC y no al deflactor.",
+                "Que miden cestas distintas: el IPC incluye importaciones y el deflactor, exportaciones. El IPC cubre el consumo de los hogares e incluye lo importado; el deflactor cubre la producción interior e incluye lo exportado. Una subida del petróleo empuja al IPC y no al deflactor.",
                 "Es al revés: el IPC es un Laspeyres de cesta fija y el deflactor un Paasche implícito.",
               ],
             },
@@ -223,14 +223,14 @@ export default {
             {
               q: "Los tramos del IRPF no se actualizan y los salarios suben igual que los precios. ¿Qué ocurre?",
               opciones: [
-                "El tipo medio sube y se pierde poder adquisitivo neto: es la progresividad en frío",
+                "Sube el tipo medio y se pierde poder adquisitivo",
                 "Nada: el poder adquisitivo se mantiene",
                 "Sube la recaudación, pero el contribuyente queda igual",
                 "Baja la recaudación, porque las rentas reales no crecen",
               ],
               correcta: 0,
               porque: [
-                "Es una subida de impuestos que nadie ha aprobado y que ocurre por omisión. Actualizar los tramos con la inflación es lo que la evita.",
+                "El tipo medio sube y se pierde poder adquisitivo neto: es la progresividad en frío. Es una subida de impuestos que nadie ha aprobado y que ocurre por omisión. Actualizar los tramos con la inflación es lo que la evita.",
                 "El salario bruto sí sigue a los precios, pero el neto no: al pasar a un tramo superior, el impuesto se lleva una proporción mayor de la misma renta real.",
                 "El contribuyente no queda igual: paga un tipo medio mayor sobre la misma capacidad de compra.",
                 "La recaudación sube, no baja: es exactamente el efecto que hace atractivo no actualizar los tramos.",

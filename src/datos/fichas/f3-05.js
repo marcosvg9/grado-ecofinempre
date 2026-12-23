@@ -171,14 +171,14 @@ export default {
             {
               q: "Una expansión fiscal desplaza la IS 150 y la renta de equilibrio sube 100. ¿Por qué difieren?",
               opciones: [
-                "Por el efecto desplazamiento: la subida del tipo de interés recorta parte de la inversión privada",
+                "Porque sube el tipo de interés y cae la inversión",
                 "Porque parte del gasto se filtra en importaciones",
                 "Por un error de cálculo del multiplicador",
                 "Porque el multiplicador tarda en desplegarse por completo",
               ],
               correcta: 0,
               porque: [
-                "Más renta eleva la demanda de dinero y con ella el tipo, y ese tipo mayor desanima inversión. La diferencia de 50 es exactamente lo que se pierde por esa vía.",
+                "Por el efecto desplazamiento: la subida del tipo de interés recorta parte de la inversión privada. Más renta eleva la demanda de dinero y con ella el tipo, y ese tipo mayor desanima inversión. La diferencia de 50 es exactamente lo que se pierde por esa vía.",
                 "Las importaciones ya están dentro del multiplicador que produce el desplazamiento de 150. La brecha restante viene del tipo de interés.",
                 "Ambas cifras son correctas y miden cosas distintas: el multiplicador simple da el desplazamiento horizontal de la IS, no el nuevo equilibrio.",
                 "El modelo es estático y compara equilibrios: el tiempo de despliegue no entra en el cálculo.",
@@ -187,14 +187,14 @@ export default {
             {
               q: "Con el tipo de interés en su límite inferior, ¿qué ocurre con la política monetaria?",
               opciones: [
-                "Pierde eficacia: la LM es casi horizontal y las inyecciones apenas mueven la renta",
+                "Pierde eficacia: la liquidez apenas mueve la renta",
                 "Se vuelve más eficaz, porque el crédito es barato",
                 "Funciona igual: más liquidez siempre eleva la renta",
                 "Deja de existir, porque el banco central no puede actuar",
               ],
               correcta: 0,
               porque: [
-                "Si el tipo no puede bajar más, añadir liquidez no lo mueve y por tanto no estimula la inversión. Es el escenario en que la política fiscal recupera todo su multiplicador.",
+                "Pierde eficacia: la LM es casi horizontal y las inyecciones apenas mueven la renta. Si el tipo no puede bajar más, añadir liquidez no lo mueve y por tanto no estimula la inversión. Es el escenario en que la política fiscal recupera todo su multiplicador.",
                 "El crédito barato ya está descontado: el problema es que no puede abaratarse más.",
                 "La eficacia de cada instrumento depende del régimen, y suponerla constante es lo que lleva a insistir con la herramienta equivocada.",
                 "El banco central puede actuar con instrumentos no convencionales, que es precisamente lo que se desarrolló para ese régimen.",
@@ -219,14 +219,14 @@ export default {
             {
               q: "¿Es el efecto desplazamiento un argumento contra el gasto público?",
               opciones: [
-                "No: es un resultado del modelo que mide cuánto se reduce el efecto, y varía entre cero y el total según la pendiente de la LM",
+                "No: su tamaño va de cero al total según la pendiente de la LM",
                 "No, porque en la práctica nunca se observa",
                 "Sí: demuestra que el gasto público expulsa a la inversión privada",
                 "Sí, salvo que la economía esté en recesión",
               ],
               correcta: 0,
               porque: [
-                "Con LM horizontal el desplazamiento es nulo y el multiplicador actúa entero; con LM vertical se lo lleva todo. Es una magnitud a estimar, no un veredicto.",
+                "Es un resultado del modelo que mide cuánto se reduce el efecto, y varía entre cero y el total según la pendiente de la LM. Con LM horizontal el desplazamiento es nulo y el multiplicador actúa entero; con LM vertical se lo lleva todo. Es una magnitud a estimar, no un veredicto.",
                 "Sí se observa, y su tamaño es una cuestión empírica que depende del régimen monetario vigente.",
                 "Que reduzca el efecto expansivo no lo anula ni lo convierte en indeseable: eso depende de qué se compara y con qué objetivo.",
                 "La recesión suele situar la economía en el tramo donde el desplazamiento es pequeño, pero eso es un caso del mismo resultado, no una excepción a él.",

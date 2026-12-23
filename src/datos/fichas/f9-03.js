@@ -177,14 +177,14 @@ export default {
             {
               q: "Una empresa tiene un servicio de atención al cliente excelente. ¿Es una ventaja competitiva?",
               opciones: [
-                "Solo si es mejor que el de sus competidores, difícil de imitar y se traduce en más margen o más volumen",
+                "Solo si es mejor que la rival y difícil de imitar",
                 "Sí: es claramente una fortaleza de la empresa",
                 "Sí, si los clientes lo valoran en las encuestas",
                 "No: la atención al cliente nunca es fuente de ventaja",
               ],
               correcta: 0,
               porque: [
-                "Una fortaleza es algo que se hace bien; una ventaja competitiva es algo que se hace mejor que los demás y que además se sostiene y se cobra.",
+                "Solo si es mejor que el de sus competidores, difícil de imitar y se traduce en más margen o más volumen. Una fortaleza es algo que se hace bien; una ventaja competitiva es algo que se hace mejor que los demás y que además se sostiene y se cobra.",
                 "Que sea una fortaleza es justamente lo que no basta: si todos los competidores atienden igual de bien, no diferencia nada.",
                 "La valoración de los clientes es necesaria pero no suficiente: falta que los competidores no puedan igualarla y que se traduzca en resultados.",
                 "Puede serlo perfectamente, si cumple las condiciones. Lo que no vale es darla por ventaja sin comprobarlas.",
@@ -228,7 +228,7 @@ export default {
                 "En los activos tecnológicos protegidos por patentes",
                 "En la escala productiva, difícil de replicar por su coste",
                 "En la marca, que exige años de inversión publicitaria",
-                "En lo menos visible: rutinas, relaciones, cultura y conocimiento tácito",
+                "En lo menos visible, como rutinas, cultura y relaciones",
               ],
               correcta: 3,
               porque: [

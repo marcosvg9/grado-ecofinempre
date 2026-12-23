@@ -196,14 +196,14 @@ export default {
               q: "Heterocedasticidad, autocorrelación y multicolinealidad. ¿Qué le hacen a los coeficientes estimados?",
               opciones: [
                 "Los sesgan, y por eso hay que corregirlos",
-                "Nada: $\\hat\\beta$ sigue siendo insesgado y consistente; lo que se rompe es la fórmula de la varianza",
+                "Nada: no los sesgan; lo que falla es la fórmula de la varianza",
                 "Solo la multicolinealidad los sesga",
                 "Los hacen inconsistentes, aunque insesgados en muestras pequeñas",
               ],
               correcta: 1,
               porque: [
                 "Confundirlo lleva a buscar la solución en el sitio equivocado y a ignorar los problemas que sí sesgan, que son los de la ficha 4.07.",
-                "El número está bien y el intervalo, mal. La consecuencia es más sutil y por eso más peligrosa: el coeficiente se puede creer, su significación no.",
+                "Nada: $\\hat\\beta$ sigue siendo insesgado y consistente; lo que se rompe es la fórmula de la varianza. El número está bien y el intervalo, mal. La consecuencia es más sutil y por eso más peligrosa: el coeficiente se puede creer, su significación no.",
                 "La multicolinealidad es la que menos daño hace de las tres: solo agranda los errores estándar.",
                 "Son consistentes también: con más datos convergen al valor verdadero.",
               ],
@@ -211,14 +211,14 @@ export default {
             {
               q: "Un modelo tiene la F conjunta muy significativa y ningún coeficiente individualmente significativo. ¿Qué ocurre?",
               opciones: [
-                "Es la firma de la colinealidad: el conjunto explica, pero los datos no permiten repartir el mérito",
+                "Hay colinealidad: no se puede repartir el mérito",
                 "La muestra es demasiado pequeña para cualquier inferencia",
                 "El modelo está mal especificado y hay que cambiar de variables",
                 "Hay un error en el programa estadístico",
               ],
               correcta: 0,
               porque: [
-                "En el ejemplo la F vale 14,8 frente a un crítico de 4,74, y los p-valores individuales son 0,19 y 0,58. Tras residualizar una variable respecto de la otra apenas queda un 2,7 % de variación con la que estimar.",
+                "Es la firma de la colinealidad: el conjunto explica, pero los datos no permiten repartir el mérito. En el ejemplo la F vale 14,8 frente a un crítico de 4,74, y los p-valores individuales son 0,19 y 0,58. Tras residualizar una variable respecto de la otra apenas queda un 2,7 % de variación con la que estimar.",
                 "El tamaño influye, pero con estas mismas variables una muestra mayor seguiría teniendo el mismo problema si la correlación persiste.",
                 "Las variables pueden ser las correctas: el problema es que se mueven juntas en estos datos, no que sobren.",
                 "No hay ningún error: ambos resultados son correctos y compatibles, y su combinación es informativa.",
@@ -228,7 +228,7 @@ export default {
               q: "Ante colinealidad entre dos variables relevantes, ¿conviene eliminar una?",
               opciones: [
                 "Sí, si su VIF supera 10",
-                "No: introduce sesgo de variable omitida, que es peor que un error estándar grande",
+                "No: introduciría sesgo de variable omitida, que es peor",
                 "Solo si las dos miden aproximadamente lo mismo",
                 "Sí: reduce los errores estándar y el modelo queda más limpio",
               ],
@@ -243,14 +243,14 @@ export default {
             {
               q: "Los residuos de una regresión con datos trimestrales están fuertemente autocorrelados. ¿Cuál es la primera pregunta?",
               opciones: [
-                "Qué la causa: suele indicar que falta una variable, una forma funcional o una dinámica",
+                "Qué la causa: quizá falte una variable o una dinámica",
                 "Qué corrección aplicar: Newey-West o mínimos cuadrados generalizados",
                 "Si conviene pasar a datos anuales para eliminarla",
                 "Si la muestra es lo bastante larga para estimar $\\rho$",
               ],
               correcta: 0,
               porque: [
-                "Unos residuos que predicen a los siguientes casi por completo indican que hay estructura sin modelar. Ajustar los errores estándar es el segundo paso, no el primero.",
+                "Qué la causa: suele indicar que falta una variable, una forma funcional o una dinámica. Unos residuos que predicen a los siguientes casi por completo indican que hay estructura sin modelar. Ajustar los errores estándar es el segundo paso, no el primero.",
                 "Corregir el error estándar acepta el modelo como está. Si el problema es de especificación, se estarían calculando bien los errores de un modelo equivocado.",
                 "Agregar temporalmente esconde el problema en vez de resolverlo, y además tira información.",
                 "Estimar $\\rho$ es parte de la corrección, que es justamente lo que conviene no hacer antes de preguntarse por la causa.",

@@ -213,13 +213,13 @@ export default {
             {
               q: "¿Qué relación hay entre el Impuesto Especial y el IVA sobre un mismo producto?",
               opciones: [
-                "El Impuesto Especial forma parte de la base imponible del IVA, así que la carga conjunta supera la suma de tipos",
+                "El Especial entra en la base del IVA y encarece la carga",
                 "Se aplican sobre la misma base y sus tipos simplemente se suman",
                 "Son alternativos: si se aplica uno no se aplica el otro",
                 "El IVA se aplica primero y el Impuesto Especial sobre el resultado",],
               correcta: 0,
               porque: [
-                "En el ejemplo, 0,105 € de los 0,42 € de IVA se calculan sobre el propio Impuesto Especial.",
+                "El Impuesto Especial forma parte de la base imponible del IVA, así que la carga conjunta supera la suma de tipos. En el ejemplo, 0,105 € de los 0,42 € de IVA se calculan sobre el propio Impuesto Especial.",
                 "No comparten base: la del IVA incluye al Impuesto Especial, de modo que sumar los tipos subestima la carga.",
                 "Se acumulan sobre el mismo consumo porque responden a finalidades distintas: recaudar sin distorsionar y distorsionar a propósito.",
                 "El orden es el contrario, y por eso aparece el efecto compuesto que hace que los tipos no sean aditivos.",],
@@ -229,13 +229,13 @@ export default {
               opciones: [
                 "Negarla: al gravar consumos concretos afectan sobre todo a las rentas altas",
                 "Eliminar el impuesto y sustituirlo por regulación directa de las cantidades",
-                "Mantener el impuesto, que fija el precio del daño, y compensar por el lado del gasto o las transferencias",
+                "Mantenerlo y compensar a los afectados con gasto o ayudas",
                 "Aplicar tipos reducidos a los hogares de renta baja para neutralizarla",],
               correcta: 2,
               porque: [
                 "La regresividad es real: estos consumos pesan más en la renta de los hogares pobres.",
                 "La regulación por cantidades es otra herramienta con sus propios costes, no la respuesta estándar a la regresividad.",
-                "Es la separación de instrumentos: uno corrige la externalidad y otro redistribuye, sin pedirle a ninguno que haga las dos cosas.",
+                "Mantener el impuesto, que fija el precio del daño, y compensar por el lado del gasto o las transferencias. Es la separación de instrumentos: uno corrige la externalidad y otro redistribuye, sin pedirle a ninguno que haga las dos cosas.",
                 "Un tipo diferenciado por renta destruiría la señal de precio, que es justamente lo que hace útil al impuesto.",],
             },
           ],

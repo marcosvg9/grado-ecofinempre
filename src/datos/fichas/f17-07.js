@@ -191,13 +191,13 @@ export default {
                 "España deduce los 3.000 € íntegros y devuelve el exceso sobre la cuota",
                 "El convenio obliga automáticamente al país de la fuente a devolverlo",
                 "Se compensa con otras rentas del ahorro de los cuatro ejercicios siguientes",
-                "La deducción se topa en 1.900 € y los 1.100 € restantes solo se reclaman en el país de la fuente",],
+                "Se deducen 1.900 € y el resto se reclama en el país de origen",],
               correcta: 3,
               porque: [
                 "La deducción nunca excede de lo que esa renta habría pagado en España: ese es el límite del método de imputación.",
                 "El convenio fija el techo, pero la devolución de lo retenido de más exige un procedimiento a instancia del interesado.",
                 "El exceso de impuesto extranjero no genera un crédito compensable en ejercicios posteriores.",
-                "Por eso el certificado de residencia debe entregarse al pagador antes de la retención, y no después.",],
+                "La deducción se topa en 1.900 € y los 1.100 € restantes solo se reclaman en el país de la fuente. Por eso el certificado de residencia debe entregarse al pagador antes de la retención, y no después.",],
             },
             {
               q: "¿Cuál es la diferencia esencial entre tributar con y sin establecimiento permanente?",

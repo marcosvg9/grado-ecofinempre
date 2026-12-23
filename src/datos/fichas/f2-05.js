@@ -225,14 +225,14 @@ export default {
               opciones: [
                 "Significa que hay deseconomías de escala",
                 "Es un error: el marginal nunca supera al medio",
-                "Es normal: el marginal es la derivada del coste total, no el promedio del último lote",
+                "Es normal: el marginal es una derivada, no un promedio",
                 "Significa que la empresa está produciendo por encima de su capacidad",
               ],
               correcta: 2,
               porque: [
                 "Las deseconomías de escala son un fenómeno de largo plazo sobre el tamaño de planta. Aquí estamos en el corto plazo con un coste fijo de 100.",
                 "El marginal supera al medio siempre que el medio esté subiendo, que es lo que ocurre a partir de $q = 44{,}72$ en esta función.",
-                "Son magnitudes de naturaleza distinta: una es el coste de la unidad siguiente y la otra reparte todo el coste —incluidos los 100 fijos— entre las unidades producidas.",
+                "Es normal: el marginal es la derivada del coste total, no el promedio del último lote. Son magnitudes de naturaleza distinta: una es el coste de la unidad siguiente y la otra reparte todo el coste —incluidos los 100 fijos— entre las unidades producidas.",
                 "No hay ninguna capacidad máxima en esta función de costes: es una expresión continua definida para cualquier $q$.",
               ],
             },

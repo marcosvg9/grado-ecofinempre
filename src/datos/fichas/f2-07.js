@@ -206,14 +206,14 @@ export default {
               q: "¿Puede un monopolista fijar el precio que quiera?",
               opciones: [
                 "Sí, mientras cubra sus costes",
-                "No: elige un punto de la curva de demanda, y esta le impone la relación entre precio y cantidad",
+                "No: elige un punto de la curva de demanda, no fuera de ella",
                 "Sí: por eso es monopolista",
                 "No, porque la regulación se lo impide en la mayoría de sectores",
               ],
               correcta: 1,
               porque: [
                 "Cubrir costes es una condición de supervivencia, no el límite de lo que puede cobrar: la demanda le limita mucho antes que los costes.",
-                "Puede elegir precio o cantidad, pero no ambos. Toda su libertad consiste en escoger sobre qué punto de la demanda se sitúa.",
+                "Elige un punto de la curva de demanda, y esta le impone la relación entre precio y cantidad. Puede elegir precio o cantidad, pero no ambos. Toda su libertad consiste en escoger sobre qué punto de la demanda se sitúa.",
                 "Ser el único vendedor no elimina a los compradores. Un precio muy alto deja la cantidad en casi nada, y el beneficio con ella.",
                 "La regulación existe en algunos sectores, pero la restricción de fondo es la demanda y opera esté o no regulado.",
               ],
@@ -254,14 +254,14 @@ export default {
               q: "¿Debe trocearse un monopolio natural en varias empresas?",
               opciones: [
                 "Sí, si el sector es estratégico",
-                "No: por definición una sola produce más barato, así que trocearlo eleva el coste de abastecer el mercado",
+                "No: por definición, una sola empresa produce más barato",
                 "No, porque las economías de escala desaparecerían y subiría el precio",
                 "Sí: más empresas siempre significa más competencia",
               ],
               correcta: 1,
               porque: [
                 "El carácter estratégico puede justificar propiedad pública o regulación, pero no cambia la aritmética de los costes.",
-                "El problema del monopolio natural no se resuelve con estructura sino con regulación del precio o con subastas por el mercado. Partirlo empeora lo que se quería mejorar.",
+                "Por definición una sola produce más barato, así que trocearlo eleva el coste de abastecer el mercado. El problema del monopolio natural no se resuelve con estructura sino con regulación del precio o con subastas por el mercado. Partirlo empeora lo que se quería mejorar.",
                 "El razonamiento apunta en la dirección correcta pero confunde la conclusión: las economías de escala no desaparecen, simplemente dejan de aprovecharse.",
                 "Cuando hay economías de escala en todo el rango relevante, duplicar infraestructuras multiplica el coste sin añadir eficiencia.",
               ],

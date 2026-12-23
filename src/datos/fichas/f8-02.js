@@ -217,14 +217,14 @@ export default {
               q: "«La renta fija no tiene riesgo porque los flujos están pactados de antemano.» ¿Es cierto?",
               opciones: [
                 "Sí, salvo que el emisor impague",
-                "No: los flujos son fijos, el valor no. Un bono largo puede perder un 25 % en un año de subida de tipos",
+                "No: el valor del bono cambia cuando varían los tipos",
                 "Sí, si se compra en emisión y no en mercado secundario",
                 "No, pero solo en bonos sin cupón",
               ],
               correcta: 1,
               porque: [
                 "El impago es un riesgo más, pero incluso con un emisor impecable el precio del bono se mueve.",
-                "El riesgo de tipo de interés es real y proporcional a la duración: el precio es el valor actual de los flujos, y descontarlos a un tipo mayor los hace valer menos.",
+                "Los flujos son fijos, el valor no. Un bono largo puede perder un 25 % en un año de subida de tipos. El riesgo de tipo de interés es real y proporcional a la duración: el precio es el valor actual de los flujos, y descontarlos a un tipo mayor los hace valer menos.",
                 "Comprar en emisión no protege: si los tipos suben, el bono vale menos en el mercado desde ese momento.",
                 "Los cupón cero son precisamente los más sensibles, porque toda su duración se concentra en el vencimiento.",
               ],
@@ -248,14 +248,14 @@ export default {
             {
               q: "Los tipos suben tres puntos de golpe, como en 2022. ¿Basta la duración para estimar la caída del precio?",
               opciones: [
-                "No: es una aproximación lineal y el error crece con el cuadrado de la variación; hay que corregir por convexidad",
+                "No: es una aproximación lineal; hay que corregir por convexidad",
                 "Sí: la duración modificada da la variación exacta del precio",
                 "Sí, si se aplica sobre la duración de Macaulay en lugar de la modificada",
                 "No, porque la duración solo sirve para bajadas de tipos",
               ],
               correcta: 0,
               porque: [
-                "Con medio punto el error es despreciable; con tres puntos la corrección por convexidad deja de ser un refinamiento y pasa a ser necesaria.",
+                "Es una aproximación lineal y el error crece con el cuadrado de la variación; hay que corregir por convexidad. Con medio punto el error es despreciable; con tres puntos la corrección por convexidad deja de ser un refinamiento y pasa a ser necesaria.",
                 "Da una aproximación de primer orden: la relación precio-tipo es una curva, y la duración es solo su tangente.",
                 "Cambiar de versión de la duración no arregla nada: ambas son medidas lineales de una relación que no lo es.",
                 "El error aparece en ambos sentidos. De hecho la convexidad hace que la subida de precio ante una bajada sea mayor que la caída ante una subida igual.",
@@ -266,14 +266,14 @@ export default {
               opciones: [
                 "Sí: la TIR mide la rentabilidad de la inversión",
                 "Sí, si ambos vencen el mismo día",
-                "No necesariamente: la TIR más alta puede estar retribuyendo un mayor riesgo de impago",
+                "No siempre: puede pagar un riesgo mayor de impago",
                 "No: una TIR alta indica siempre un bono sobrevalorado",
               ],
               correcta: 2,
               porque: [
                 "La mide bajo dos supuestos que conviene recordar: mantener hasta vencimiento y reinvertir los cupones a esa misma tasa.",
                 "Coincidir en vencimiento no iguala el riesgo de crédito, que es lo que suele explicar la diferencia.",
-                "La comparación exige separar el tipo sin riesgo del diferencial de crédito. Si no se hace, se confunde una prima de riesgo con una oportunidad.",
+                "La TIR más alta puede estar retribuyendo un mayor riesgo de impago. La comparación exige separar el tipo sin riesgo del diferencial de crédito. Si no se hace, se confunde una prima de riesgo con una oportunidad.",
                 "Una TIR alta significa precio bajo, y el precio bajo puede estar perfectamente justificado por el riesgo del emisor.",
               ],
             },

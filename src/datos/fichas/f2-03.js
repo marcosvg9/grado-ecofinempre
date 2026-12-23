@@ -253,20 +253,20 @@ export default {
                 "Nada: todo bien inferior es Giffen",
                 "Que no tenga sustitutivos cercanos",
                 "Que su elasticidad-renta sea inferior a $-1$",
-                "Que absorba una proporción muy grande del presupuesto, para que el efecto renta venza al de sustitución",
+                "Que absorba gran parte del presupuesto",
               ],
               correcta: 3,
               porque: [
                 "Todos los Giffen son inferiores, pero casi ningún inferior es Giffen. La implicación va en un solo sentido.",
                 "La falta de sustitutivos hace la demanda inelástica, que es otra cosa. Un bien sin sustitutivos puede tener pendiente negativa perfectamente.",
                 "La magnitud de la elasticidad-renta ayuda, pero sin peso presupuestario grande sigue sin bastar: es el producto de ambas cosas lo que decide.",
-                "El término de renta va ponderado por el peso del bien en el gasto. Un bien que supone el 0,5 % del presupuesto tiene efecto renta irrelevante por muy inferior que sea, y por eso los casos documentados son alimentos básicos de poblaciones muy pobres.",
+                "Que absorba una proporción muy grande del presupuesto, para que el efecto renta venza al de sustitución. El término de renta va ponderado por el peso del bien en el gasto. Un bien que supone el 0,5 % del presupuesto tiene efecto renta irrelevante por muy inferior que sea, y por eso los casos documentados son alimentos básicos de poblaciones muy pobres.",
               ],
             },
             {
               q: "¿Por qué el IPC tiene sesgo de sustitución?",
               opciones: [
-                "Porque fijar ponderaciones ignora que la gente se desplaza hacia lo que se abarata",
+                "Porque ignora que la gente se desplaza a lo que se abarata",
                 "Porque el INE tarda en actualizar la cesta y podría hacerlo antes",
                 "Porque incluye bienes importados cuyo precio no controla",
                 "Porque usa la fórmula de Paasche en vez de la de Laspeyres",

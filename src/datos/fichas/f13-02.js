@@ -199,14 +199,14 @@ export default {
             {
               q: "El gasto de los hogares en carburante crece un 20 %. ¿Mide eso la actividad de las refinerías?",
               opciones: [
-                "No: en un litro de gasolina el productor recibe 0,60 € y el consumidor paga 1,54; entre medias hay impuestos y márgenes de otras ramas",
+                "No: el precio pagado incluye impuestos y márgenes de otros",
                 "Sí, una vez descontado el IVA",
                 "Sí: el gasto en un producto mide la producción de quien lo fabrica",
                 "No, pero la diferencia es pequeña en productos industriales",
               ],
               correcta: 0,
               porque: [
-                "El desfase puede ser de más del doble. Quien mira el gasto de los hogares y cree estar midiendo la actividad del sector que fabrica se equivoca por un factor grande.",
+                "En un litro de gasolina el productor recibe 0,60 € y el consumidor paga 1,54; entre medias hay impuestos y márgenes de otras ramas. El desfase puede ser de más del doble. Quien mira el gasto de los hogares y cree estar midiendo la actividad del sector que fabrica se equivoca por un factor grande.",
                 "Descontar el IVA deja fuera todavía el impuesto especial y los márgenes de comercio y transporte.",
                 "Solo coincidirían si no hubiera impuestos, ni transporte, ni comercio por el camino.",
                 "En la gasolina la diferencia es enorme, y en general depende de la carga fiscal y de la longitud del canal.",
@@ -216,14 +216,14 @@ export default {
               q: "¿Qué IVA se registra en las cuentas nacionales?",
               opciones: [
                 "Solo el ingresado efectivamente en Hacienda",
-                "El no deducible: el que soportan las empresas por sus insumos se recupera y no entra",
+                "El no deducible, que nadie puede recuperar",
                 "El repercutido total en todas las fases de la cadena",
                 "El de las operaciones interiores, excluyendo importaciones",
               ],
               correcta: 1,
               porque: [
                 "Lo ingresado en Hacienda se aproxima a lo no deducible, y el criterio conceptual es el otro: qué carga queda sin recuperar.",
-                "Solo se registra el que efectivamente queda, que es el de hogares, administraciones y sectores exentos.",
+                "El no deducible: el que soportan las empresas por sus insumos se recupera y no entra. Solo se registra el que efectivamente queda, que es el de hogares, administraciones y sectores exentos.",
                 "Usar el repercutido total contaría varias veces el impuesto a lo largo de la cadena.",
                 "Las importaciones también soportan IVA y entran cuando no es deducible.",
               ],
@@ -247,14 +247,14 @@ export default {
             {
               q: "¿Cómo se pasa de la suma de los valores añadidos al PIB a precios de mercado?",
               opciones: [
-                "Sumando los impuestos sobre productos y restando las subvenciones sobre productos",
+                "Sumando los impuestos netos sobre los productos",
                 "Sumando los consumos intermedios de todas las ramas",
                 "Sumando las importaciones y restando las exportaciones",
                 "Restando el consumo de capital fijo",
               ],
               correcta: 0,
               porque: [
-                "Los valores añadidos están a precios básicos, que no incluyen esos impuestos; el PIB a precios de mercado sí.",
+                "Sumando los impuestos sobre productos y restando las subvenciones sobre productos. Los valores añadidos están a precios básicos, que no incluyen esos impuestos; el PIB a precios de mercado sí.",
                 "Los consumos intermedios ya se restaron para obtener cada valor añadido: volver a sumarlos duplicaría el valor.",
                 "Ese ajuste pertenece a la óptica del gasto, y con el signo contrario.",
                 "Restar el consumo de capital fijo lleva al producto neto, no al PIB a precios de mercado.",

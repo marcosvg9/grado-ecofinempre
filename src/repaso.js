@@ -86,6 +86,14 @@ export function construirSesion({ preguntas, repaso, estudiados, hoy, maxNuevas 
   };
 }
 
+/* Una pregunta fallada vuelve al final de la misma sesión, marcada como
+   reintento. El reintento sirve para fijarla, no para el calendario: acertar
+   minutos después de leer la respuesta no demuestra que se recuerde, así que
+   la cita de mañana que puso el primer fallo se mantiene. */
+export function reencolar(cola, pregunta) {
+  return [...cola, { ...pregunta, reintento: true }];
+}
+
 /* Resumen para la tarjeta del plan. */
 export function resumen(preguntas, repaso, estudiados, hoy) {
   let vencidas = 0, nuevas = 0, enCurso = 0, dominadas = 0;

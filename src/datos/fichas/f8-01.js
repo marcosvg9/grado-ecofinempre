@@ -191,28 +191,28 @@ export default {
               opciones: [
                 "De solvencia, porque no puede hacer frente a sus obligaciones",
                 "De rentabilidad, porque sus activos no generan lo suficiente",
-                "De liquidez: es solvente, pero sus activos no se convierten en dinero al ritmo que exigen los vencimientos",
+                "De liquidez: es solvente, pero sus activos no son dinero",
                 "De ambos: la iliquidez implica insolvencia",
               ],
               correcta: 2,
               porque: [
                 "La solvencia es tener activos por encima de las deudas, y eso lo cumple. El impago inminente no la contradice.",
                 "La rentabilidad es otra dimensión: una entidad muy rentable puede quedarse sin caja igualmente.",
-                "Son problemas distintos, y confundirlos es el error de fondo de esta ficha. Una entidad solvente puede caer por iliquidez si nadie le presta a tiempo.",
+                "De liquidez: es solvente, pero sus activos no se convierten en dinero al ritmo que exigen los vencimientos. Son problemas distintos, y confundirlos es el error de fondo de esta ficha. Una entidad solvente puede caer por iliquidez si nadie le presta a tiempo.",
                 "No implica insolvencia, aunque puede provocarla: si hay que malvender activos para pagar, la pérdida sí puede acabar comiéndose el patrimonio.",
               ],
             },
             {
               q: "Un banco publica un CET1 del 13 %. ¿Sobre qué está calculado ese porcentaje?",
               opciones: [
-                "Sobre los activos ponderados por riesgo, no sobre el activo total",
+                "Sobre activos ponderados por riesgo",
                 "Sobre el activo total del balance",
                 "Sobre los depósitos de la clientela",
                 "Sobre el volumen de crédito concedido",
               ],
               correcta: 0,
               porque: [
-                "La deuda pública pondera poco y el crédito al consumo mucho, así que un 13 % de CET1 puede corresponder a un porcentaje mucho menor sobre el activo total.",
+                "Sobre los activos ponderados por riesgo, no sobre el activo total. La deuda pública pondera poco y el crédito al consumo mucho, así que un 13 % de CET1 puede corresponder a un porcentaje mucho menor sobre el activo total.",
                 "Leerlo sobre el activo total sobrestima notablemente el colchón real de capital de la entidad.",
                 "Los depósitos son financiación, no la base del ratio: el denominador mide riesgo de los activos.",
                 "El crédito es una parte de los activos ponderados, no el denominador completo.",

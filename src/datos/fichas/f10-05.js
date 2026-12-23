@@ -197,14 +197,14 @@ export default {
               opciones: [
                 "Depende del destino que se dé a la recaudación",
                 "Menos de un euro, por el efecto multiplicador del gasto público",
-                "Más de un euro: hay que sumar el exceso de gravamen, riqueza que no se genera y que no recibe nadie",
+                "Más de un euro: se pierde también el exceso de gravamen",
                 "Un euro: es una transferencia del contribuyente al Estado",
               ],
               correcta: 2,
               porque: [
                 "El destino determina si el gasto merece la pena; el coste de obtener los fondos existe con independencia de en qué se gasten.",
                 "El multiplicador es un efecto del gasto, y la pregunta es por el coste de obtener los fondos.",
-                "Al 40 % de tipo, cada euro recaudado cuesta a la sociedad 1,10 €. Ese coste marginal de los fondos obliga a exigir a un proyecto público una rentabilidad social superior a su presupuesto.",
+                "Más de un euro: hay que sumar el exceso de gravamen, riqueza que no se genera y que no recibe nadie. Al 40 % de tipo, cada euro recaudado cuesta a la sociedad 1,10 €. Ese coste marginal de los fondos obliga a exigir a un proyecto público una rentabilidad social superior a su presupuesto.",
                 "La transferencia es solo una parte. Además de mover dinero, el impuesto impide intercambios que habrían ocurrido.",
               ],
             },
@@ -227,14 +227,14 @@ export default {
             {
               q: "¿Es la sanidad pública un bien público en sentido económico?",
               opciones: [
-                "No: es rival y excluible; se financia públicamente por equidad, externalidades y fallos del mercado de seguros",
+                "No: es rival y excluible, aunque se financie con impuestos",
                 "Solo la atención primaria, que sí es no rival",
                 "Sí: la provee el Estado y beneficia a toda la población",
                 "Sí, porque nadie puede ser excluido de la atención de urgencias",
               ],
               correcta: 0,
               porque: [
-                "Un bien público puro es no rival y no excluible. Una cama de hospital ocupada no la puede ocupar otro, y se puede excluir a quien no esté cubierto.",
+                "Es rival y excluible; se financia públicamente por equidad, externalidades y fallos del mercado de seguros. Un bien público puro es no rival y no excluible. Una cama de hospital ocupada no la puede ocupar otro, y se puede excluir a quien no esté cubierto.",
                 "La atención primaria también es rival: la consulta que atiende a uno no atiende a otro a la vez.",
                 "Que lo provea el Estado no lo convierte en bien público: son dos cosas distintas y confundirlas es el error habitual.",
                 "La no exclusión en urgencias es una decisión de política pública, no una propiedad técnica del bien.",

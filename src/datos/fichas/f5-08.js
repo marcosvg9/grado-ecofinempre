@@ -172,14 +172,14 @@ export default {
             {
               q: "¿En qué se diferencian una provisión y un deterioro?",
               opciones: [
-                "El deterioro corrige a la baja un activo y figura minorándolo; la provisión es un pasivo y va a la derecha del balance",
+                "El deterioro minora un activo; la provisión es un pasivo",
                 "En nada: ambos reducen el resultado por un riesgo",
                 "El deterioro es reversible y la provisión no",
                 "La provisión es fiscalmente deducible y el deterioro no",
               ],
               correcta: 0,
               porque: [
-                "Uno dice «este activo vale menos de lo que pone»; la otra dice «debo algo cuyo importe o vencimiento no sé con certeza». Confundirlos descoloca el balance entero.",
+                "El deterioro corrige a la baja un activo y figura minorándolo; la provisión es un pasivo y va a la derecha del balance. Uno dice «este activo vale menos de lo que pone»; la otra dice «debo algo cuyo importe o vencimiento no sé con certeza». Confundirlos descoloca el balance entero.",
                 "Ambos reducen el resultado, sí, pero se colocan en lados opuestos del balance y responden a hechos distintos.",
                 "Ambas pueden revertir si desaparecen las circunstancias que las motivaron.",
                 "La deducibilidad depende de cada figura concreta y no es lo que las distingue conceptualmente.",
@@ -191,14 +191,14 @@ export default {
                 "Solo si ya ha firmado el contrato de compra",
                 "Sí: el gasto es previsible y cuantificable",
                 "Sí, repartida entre este ejercicio y el siguiente",
-                "No: no existe obligación presente, porque la empresa puede decidir no hacerlo",
+                "No: no hay obligación presente, puede no hacerlo",
               ],
               correcta: 3,
               porque: [
                 "Con el contrato firmado sí habría obligación, pero entonces se registraría como compromiso de compra y no como provisión por gasto futuro.",
                 "Previsible y cuantificable no basta: falta la condición esencial, que es tener ya una obligación frente a un tercero.",
                 "Repartir un gasto que aún no es obligación no lo convierte en provisión.",
-                "Las tres condiciones son obligación presente, salida probable de recursos e importe estimable con fiabilidad. Aquí falla la primera, y por eso los gastos futuros previstos no se provisionan.",
+                "No existe obligación presente, porque la empresa puede decidir no hacerlo. Las tres condiciones son obligación presente, salida probable de recursos e importe estimable con fiabilidad. Aquí falla la primera, y por eso los gastos futuros previstos no se provisionan.",
               ],
             },
             {

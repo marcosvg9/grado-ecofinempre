@@ -208,14 +208,14 @@ export default {
             {
               q: "¿En qué se diferencian la productividad marginal decreciente y los rendimientos decrecientes a escala?",
               opciones: [
-                "La primera es de corto plazo y aumenta un factor con los demás fijos; los segundos son de largo plazo y aumentan todos a la vez",
+                "En la primera varía un solo factor; en los segundos, todos",
                 "La primera es un supuesto y los segundos un resultado empírico",
                 "La primera se refiere al trabajo y los segundos al capital",
                 "En nada: son dos nombres del mismo fenómeno",
               ],
               correcta: 0,
               porque: [
-                "Son fenómenos distintos y ambos aparecen en la misma función. En $Q = 10 K^{0{,}3} L^{0{,}5}$ los exponentes suman 0,8 —decrecientes a escala— y cada factor por separado tiene productividad marginal decreciente.",
+                "La primera es de corto plazo y aumenta un factor con los demás fijos; los segundos son de largo plazo y aumentan todos a la vez. Son fenómenos distintos y ambos aparecen en la misma función. En $Q = 10 K^{0{,}3} L^{0{,}5}$ los exponentes suman 0,8 —decrecientes a escala— y cada factor por separado tiene productividad marginal decreciente.",
                 "Los dos son propiedades de la función de producción que se comprueban derivando, no una mezcla de supuesto y evidencia.",
                 "Ambos conceptos se aplican a cualquier factor. No hay ninguna asignación de uno al trabajo y otro al capital.",
                 "Pueden darse por separado: una función puede tener rendimientos crecientes a escala y a la vez productividad marginal decreciente en cada factor.",
@@ -224,14 +224,14 @@ export default {
             {
               q: "Una empresa produce menos de lo que su función de producción indica para sus factores. ¿Qué mide esa diferencia?",
               opciones: [
-                "La ineficiencia técnica: la función describe la frontera de lo posible, no lo que se obtiene",
+                "La ineficiencia técnica respecto a la frontera",
                 "El efecto de los rendimientos decrecientes",
                 "Un error en la estimación de la función",
                 "La depreciación del capital no contabilizada",
               ],
               correcta: 0,
               porque: [
-                "Medir esa distancia es una rama entera de la economía aplicada, y la diferencia entre frontera y comportamiento es justamente lo que hace informativa la comparación.",
+                "La ineficiencia técnica: la función describe la frontera de lo posible, no lo que se obtiene. Medir esa distancia es una rama entera de la economía aplicada, y la diferencia entre frontera y comportamiento es justamente lo que hace informativa la comparación.",
                 "Los rendimientos decrecientes describen la forma de la frontera, no la distancia a ella. Se puede estar sobre la frontera con cualquier tipo de rendimientos.",
                 "La función puede estar bien estimada y aun así la empresa quedar por debajo. Confundir ambas cosas impide ver que la distancia a la frontera es en sí misma un objeto de estudio.",
                 "La depreciación afecta al stock de capital disponible, que es un dato de entrada, no la brecha entre lo posible y lo obtenido.",
@@ -242,28 +242,28 @@ export default {
               opciones: [
                 "Ninguno: es la especificación estándar para este tipo de análisis",
                 "Que no permite rendimientos crecientes a escala",
-                "Que impone participaciones factoriales constantes por construcción, que es justo lo que se quiere estudiar",
+                "Que impone por construcción una participación constante",
                 "Que exige suponer competencia perfecta en el mercado de productos",
               ],
               correcta: 2,
               porque: [
                 "Es estándar para muchas cosas, pero no para esta. La elección de forma funcional decide el resultado antes de mirar un solo dato.",
                 "Sí los permite: basta con que los exponentes sumen más de uno. La restricción está en la sustitución, no en la escala.",
-                "Su elasticidad de sustitución es unitaria, y de ahí se sigue que las participaciones no se mueven. Preguntarle a esa función si la participación salarial cae es preguntarle algo que su forma ya ha contestado que no.",
+                "Que impone participaciones factoriales constantes por construcción, que es justo lo que se quiere estudiar. Su elasticidad de sustitución es unitaria, y de ahí se sigue que las participaciones no se mueven. Preguntarle a esa función si la participación salarial cae es preguntarle algo que su forma ya ha contestado que no.",
                 "La competencia perfecta se necesita para identificar los exponentes con las participaciones observadas, pero el problema de fondo aquí es la sustitución unitaria.",
               ],
             },
             {
               q: "La contabilidad del crecimiento atribuye a la PTF el residuo no explicado por capital y trabajo. ¿Qué recoge esa magnitud?",
               opciones: [
-                "El progreso técnico y también errores de medición, cambios de calidad y variaciones de utilización de la capacidad",
+                "El progreso técnico y también errores de medición",
                 "El progreso técnico, ni más ni menos",
                 "La inversión en investigación y desarrollo del período",
                 "Solo la mejora en la formación de los trabajadores",
               ],
               correcta: 0,
               porque: [
-                "Todo lo que no se ha medido bien acaba dentro. Por eso una PTF que cae en una recesión no significa que se haya olvidado tecnología: significa que la capacidad está infrautilizada.",
+                "El progreso técnico y también errores de medición, cambios de calidad y variaciones de utilización de la capacidad. Todo lo que no se ha medido bien acaba dentro. Por eso una PTF que cae en una recesión no significa que se haya olvidado tecnología: significa que la capacidad está infrautilizada.",
                 "Llamarla «progreso técnico» a secas convierte un residuo en una explicación. Se la ha llamado «la medida de nuestra ignorancia» con bastante justicia.",
                 "El gasto en I+D es un insumo observable; la PTF es lo que queda sin explicar después de contar los insumos.",
                 "El capital humano suele tratarse aparte, ajustando el factor trabajo por calidad. Si no se hace, va al residuo, pero no es lo único que va.",

@@ -188,13 +188,13 @@ export default {
               opciones: [
                 "Se le aplica una sanción equivalente a la diferencia de tipos",
                 "La filial debe rectificar su declaración local y pagar allí el 15 %",
-                "El Estado de la matriz cobra 900.000 € de impuesto complementario y el grupo paga 1.500.000 € en total",
+                "El Estado de la matriz cobra la diferencia hasta llegar al 15 %",
                 "El grupo queda exento del complemento si la jurisdicción no ha firmado el acuerdo",],
               correcta: 2,
               porque: [
                 "No es una sanción sino un impuesto complementario: la conducta no es ilícita, simplemente se recauda la diferencia.",
                 "La regla no obliga a la jurisdicción de la filial a nada: actúa sobre la matriz, aunque el territorio puede optar por cobrarlo él.",
-                "Y la clave es que el grupo pagaría lo mismo si la jurisdicción cobrara el 15 %: solo cambia quién recauda.",
+                "El Estado de la matriz cobra 900.000 € de impuesto complementario y el grupo paga 1.500.000 € en total. Y la clave es que el grupo pagaría lo mismo si la jurisdicción cobrara el 15 %: solo cambia quién recauda.",
                 "El mecanismo funciona precisamente cuando la jurisdicción de la filial no grava lo suficiente, con independencia de lo que haya firmado.",],
             },
             {

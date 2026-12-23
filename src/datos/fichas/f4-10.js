@@ -188,28 +188,28 @@ export default {
               opciones: [
                 "Un cambio de metodología estadística",
                 "Una recuperación muy intensa",
-                "Sobre todo el calendario: el patrón estacional puede superar con creces la señal económica",
+                "Sobre todo, el patrón estacional",
                 "Un error de medición del instituto",
               ],
               correcta: 2,
               porque: [
                 "Los cambios metodológicos producen saltos de nivel, no oscilaciones que se repiten cada año.",
                 "En el ejemplo la economía crece un 2 % constante cada trimestre y el dato bruto oscila así. La supuesta recuperación no existe.",
-                "Con turismo estacional muy marcado, comentar la variación de un dato bruto entre periodos consecutivos es comentar las vacaciones. Por eso se publican series ajustadas.",
+                "Sobre todo el calendario: el patrón estacional puede superar con creces la señal económica. Con turismo estacional muy marcado, comentar la variación de un dato bruto entre periodos consecutivos es comentar las vacaciones. Por eso se publican series ajustadas.",
                 "No hay error: el dato bruto es correcto y lo que falla es su interpretación.",
               ],
             },
             {
               q: "¿Es la serie desestacionalizada el dato «verdadero»?",
               opciones: [
-                "No: es el resultado de un modelo con supuestos sobre descomposición, atípicos, filtros y calendario",
+                "No: es el resultado de un modelo con supuestos",
                 "Sí, siempre que la haga un instituto oficial",
                 "No, porque siempre pierde información respecto al bruto",
                 "Sí: el bruto está contaminado y el ajustado está limpio",
               ],
               correcta: 0,
               porque: [
-                "Dos programas —o el mismo con otras opciones— dan series distintas a partir del mismo bruto. Por eso los institutos documentan sus especificaciones.",
+                "Es el resultado de un modelo con supuestos sobre descomposición, atípicos, filtros y calendario. Dos programas —o el mismo con otras opciones— dan series distintas a partir del mismo bruto. Por eso los institutos documentan sus especificaciones.",
                 "La autoría no convierte una estimación en observación: los institutos son los primeros en publicar sus supuestos.",
                 "Pierde el componente estacional a propósito, que no es información sobre la coyuntura. El problema es otro: que la separación depende del modelo.",
                 "El bruto es el dato observado; el ajustado es una estimación. Llamarlo «limpio» oculta que se ha tomado media docena de decisiones para producirlo.",
@@ -218,14 +218,14 @@ export default {
             {
               q: "¿Por qué el último dato desestacionalizado de una serie es el menos fiable?",
               opciones: [
-                "Porque en el extremo no hay observaciones a la derecha y el filtro las sustituye por predicciones",
+                "Porque el filtro usa predicciones en lugar de datos futuros",
                 "Porque el ajuste estacional necesita al menos cinco años de datos",
                 "Porque la estacionalidad del último periodo aún no se conoce",
                 "Porque los institutos lo publican con menos verificación",
               ],
               correcta: 0,
               porque: [
-                "Los filtros son simétricos y necesitan datos a ambos lados. En el extremo se completan con previsiones del modelo, y por eso el dato más comentado es justo el que más se revisa después.",
+                "Porque en el extremo no hay observaciones a la derecha y el filtro las sustituye por predicciones. Los filtros son simétricos y necesitan datos a ambos lados. En el extremo se completan con previsiones del modelo, y por eso el dato más comentado es justo el que más se revisa después.",
                 "La longitud de la serie afecta a la calidad general de la estimación, no específicamente al último punto.",
                 "Los factores estacionales se estiman para todo el año, incluido el último trimestre. El problema es la asimetría del filtro, no la falta de factores.",
                 "La verificación es la misma; lo que cambia es la información disponible para el filtro en ese punto.",
@@ -235,14 +235,14 @@ export default {
               q: "¿Se pueden sumar los componentes desestacionalizados para obtener el agregado ajustado?",
               opciones: [
                 "No, salvo que la descomposición sea aditiva",
-                "No: cada componente tiene su propio patrón estacional y la suma de los ajustados no coincide con el agregado ajustado",
+                "No: cada uno tiene su propio patrón estacional",
                 "Sí, si todos se ajustan con el mismo programa",
                 "Sí: el ajuste es una transformación lineal",
               ],
               correcta: 1,
               porque: [
                 "Ni siquiera con descomposición aditiva coinciden, porque los factores se estiman independientemente en cada serie.",
-                "Por eso los institutos publican el agregado ajustado directamente, y advierten de la discrepancia con la suma de sus partes.",
+                "Cada componente tiene su propio patrón estacional y la suma de los ajustados no coincide con el agregado ajustado. Por eso los institutos publican el agregado ajustado directamente, y advierten de la discrepancia con la suma de sus partes.",
                 "Usar el mismo programa no basta: cada serie recibe su propio modelo, sus propios atípicos y sus propios filtros.",
                 "El ajuste no es lineal: los factores estacionales se estiman por separado para cada serie y no se conservan al sumar.",
               ],

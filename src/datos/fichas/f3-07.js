@@ -184,14 +184,14 @@ export default {
               opciones: [
                 "De los depósitos que le han confiado sus clientes",
                 "Del capital aportado por sus accionistas",
-                "El préstamo crea el depósito: el banco anota a la vez un activo y un pasivo",
+                "Lo crea al prestar: anota a la vez activo y pasivo",
                 "De las reservas que le entrega el banco central",
               ],
               correcta: 2,
               porque: [
                 "Es la imagen del banco como intermediario que guarda y presta lo ajeno, y no describe lo que ocurre en el balance cuando se concede un crédito.",
                 "El capital absorbe pérdidas y limita cuánto se puede prestar, pero no es el origen contable del depósito creado.",
-                "El dinero aparece en ese momento. Lo que limita la capacidad de prestar no es el ahorro previo sino el capital regulatorio, la liquidez y, sobre todo, que haya demanda solvente.",
+                "El préstamo crea el depósito: el banco anota a la vez un activo y un pasivo. El dinero aparece en ese momento. Lo que limita la capacidad de prestar no es el ahorro previo sino el capital regulatorio, la liquidez y, sobre todo, que haya demanda solvente.",
                 "Las reservas permiten liquidar pagos entre bancos, pero el banco central las suministra para sostener el tipo, no como materia prima del crédito.",
               ],
             },
@@ -214,14 +214,14 @@ export default {
             {
               q: "El banco central multiplica por cinco la base monetaria y la inflación no se mueve. ¿Cómo se explica?",
               opciones: [
-                "Si las reservas se quedan depositadas en el banco central por falta de demanda solvente, no hay crédito nuevo ni gasto nuevo",
+                "Porque las reservas no se han convertido en crédito ni gasto",
                 "Con retardo: la inflación llegará más tarde",
                 "Porque la velocidad de circulación es constante y compensa",
                 "Porque la base monetaria no forma parte de la oferta monetaria",
               ],
               correcta: 0,
               porque: [
-                "La base solo se convierte en dinero cuando alimenta crédito. Si se queda parada en el balance del banco central, no llega a la economía real.",
+                "Si las reservas se quedan depositadas en el banco central por falta de demanda solvente, no hay crédito nuevo ni gasto nuevo. La base solo se convierte en dinero cuando alimenta crédito. Si se queda parada en el balance del banco central, no llega a la economía real.",
                 "El retardo existe, pero no explica una ausencia de efecto sostenida durante años, que es lo observado tras 2008.",
                 "Es al contrario: la velocidad no es constante y precisamente cae en las crisis, lo que amortigua el efecto de la expansión.",
                 "La base sí forma parte de la oferta monetaria —el efectivo lo está— pero eso no es lo que explica la ausencia de inflación.",

@@ -228,14 +228,14 @@ export default {
               opciones: [
                 "Que el precio se aleje del coste de producción",
                 "Que el Estado tenga que intervenir para corregir el reparto",
-                "Que exista un intercambio mutuamente beneficioso que no llega a realizarse",
+                "Que quede sin realizar un intercambio beneficioso",
                 "Un resultado socialmente indeseable o injusto",
               ],
               correcta: 2,
               porque: [
                 "El precio se aleja del coste marginal en el monopolio, que sí es un fallo, pero también en muchos casos que no lo son. La distancia al coste no es el criterio.",
                 "La intervención es una posible respuesta, no la definición. Y hay fallos de mercado para los que la mejor respuesta es no intervenir.",
-                "Es la definición operativa, y su virtud es que se puede comprobar: hay que señalar qué intercambio no ocurre y por qué. Sin eso, la etiqueta no dice nada.",
+                "Que exista un intercambio mutuamente beneficioso que no llega a realizarse. Es la definición operativa, y su virtud es que se puede comprobar: hay que señalar qué intercambio no ocurre y por qué. Sin eso, la etiqueta no dice nada.",
                 "Que el resultado sea desigual no lo convierte en un fallo: el equilibrio competitivo puede ser eficientísimo y desigualísimo a la vez. Mezclarlo con el reparto vuelve el concepto inservible.",
               ],
             },
@@ -243,14 +243,14 @@ export default {
               q: "Una fábrica genera una externalidad negativa. ¿Cuál es la producción eficiente?",
               opciones: [
                 "Cero: la actividad debe eliminarse",
-                "Aquella donde el beneficio marginal iguala al coste marginal social, que sigue siendo positiva",
+                "La que iguale beneficio marginal y coste marginal social",
                 "La que iguale el daño total al beneficio total",
                 "La misma que sin externalidad, corrigiendo después con indemnizaciones",
               ],
               correcta: 1,
               porque: [
                 "El óptimo casi nunca es cero. En el ejemplo la producción eficiente cae de 80 a 60 unidades: se reduce, no se suprime.",
-                "El daño se internaliza sumándolo al coste privado. La actividad sigue mereciendo la pena mientras lo que aporta supere lo que cuesta a la sociedad entera.",
+                "Aquella donde el beneficio marginal iguala al coste marginal social, que sigue siendo positiva. El daño se internaliza sumándolo al coste privado. La actividad sigue mereciendo la pena mientras lo que aporta supere lo que cuesta a la sociedad entera.",
                 "Igualar totales en vez de marginales es el error de fondo: la decisión se toma en el margen, unidad a unidad.",
                 "Indemnizar después redistribuye el daño pero no corrige el incentivo: la fábrica seguiría produciendo la cantidad que le conviene a ella.",
               ],
@@ -258,14 +258,14 @@ export default {
             {
               q: "El daño externo de una actividad asciende a 1.600 y su pérdida de eficiencia a 200. ¿Por qué difieren tanto?",
               opciones: [
-                "Porque la mayor parte del daño corresponde a producción que sigue siendo eficiente hacer",
+                "Porque casi todo el daño viene de producción eficiente",
                 "Porque el daño se mide en términos brutos y la pérdida en netos",
                 "Porque parte del daño es difícil de valorar",
                 "Porque la pérdida de eficiencia solo cuenta el daño no compensado",
               ],
               correcta: 0,
               porque: [
-                "Solo las 20 unidades que sobran generan daño sin beneficio compensatorio. Las 60 restantes causan daño y aportan más de lo que cuestan: eliminarlas empeoraría el resultado.",
+                "Porque la mayor parte del daño corresponde a producción que sigue siendo eficiente hacer. Solo las 20 unidades que sobran generan daño sin beneficio compensatorio. Las 60 restantes causan daño y aportan más de lo que cuestan: eliminarlas empeoraría el resultado.",
                 "Ambas magnitudes se miden de forma homogénea. La diferencia es conceptual, no de convención contable.",
                 "La dificultad de valoración afectaría a la cifra del daño, no a la relación entre ambas magnitudes.",
                 "La pérdida de eficiencia no depende de que haya compensación: mide intercambios que no deberían ocurrir y ocurren.",
@@ -276,7 +276,7 @@ export default {
               opciones: [
                 "La selección adversa afecta al vendedor y el riesgo moral al comprador",
                 "La selección adversa se corrige con franquicias y el riesgo moral con señales",
-                "La selección adversa es información oculta antes de contratar; el riesgo moral, acción oculta después",
+                "La primera es información oculta al contratar; el segundo, acción posterior",
                 "En nada relevante: ambas son asimetrías de información",
               ],
               correcta: 2,

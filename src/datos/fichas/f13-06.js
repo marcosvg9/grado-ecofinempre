@@ -198,14 +198,14 @@ export default {
             {
               q: "¿Cuándo un pago obligatorio a una administración es la compra de un servicio y no un impuesto?",
               opciones: [
-                "Cuando hay un servicio identificable y proporcional al uso: entonces es P.3 y no un tributo",
+                "Cuando paga un servicio identificable según el uso",
                 "Cuando lo recauda un ayuntamiento en lugar del Estado",
                 "Cuando el pagador puede renunciar a él",
                 "Cuando su importe es reducido",
               ],
               correcta: 0,
               porque: [
-                "Cuando la contraprestación es difusa o el importe no guarda relación con el coste del servicio, vuelve a ser impuesto por mucho que se llame tasa.",
+                "Cuando hay un servicio identificable y proporcional al uso: entonces es P.3 y no un tributo. Cuando la contraprestación es difusa o el importe no guarda relación con el coste del servicio, vuelve a ser impuesto por mucho que se llame tasa.",
                 "La administración recaudadora es indiferente para la clasificación.",
                 "Muchas tasas son inevitables en la práctica y siguen siendo la compra de un servicio.",
                 "La cuantía no decide: hay tasas altas y tributos pequeños.",
@@ -216,14 +216,14 @@ export default {
               opciones: [
                 "Los impuestos sobre productos que no son IVA",
                 "Los impuestos que recaudan las comunidades autónomas",
-                "Los impuestos periódicos sobre el patrimonio y sobre la tenencia de vehículos por los hogares",
+                "Los que gravan el patrimonio y la tenencia",
                 "Los impuestos aplazados o fraccionados",
               ],
               correcta: 2,
               porque: [
                 "Los impuestos sobre productos son D.21 y viven en otra familia por completo.",
                 "El nivel de administración no organiza esta clasificación.",
-                "El D.51 grava la renta —IRPF, sociedades, ganancias de capital— y el D.59 recoge los que gravan periódicamente el patrimonio o su tenencia.",
+                "Los impuestos periódicos sobre el patrimonio y sobre la tenencia de vehículos por los hogares. El D.51 grava la renta —IRPF, sociedades, ganancias de capital— y el D.59 recoge los que gravan periódicamente el patrimonio o su tenencia.",
                 "El fraccionamiento afecta al calendario de cobro, no a la clasificación.",
               ],
             },

@@ -219,14 +219,14 @@ export default {
             {
               q: "¿Cubre la protección de la discrecionalidad empresarial el no haber depositado las cuentas?",
               opciones: [
-                "No: solo ampara decisiones estratégicas y de negocio sujetas a apreciación, no las omisiones formales",
+                "No: solo ampara decisiones de negocio, no omisiones legales",
                 "Sí: es una decisión de gestión como cualquier otra",
                 "No, salvo que la sociedad careciera de medios para elaborarlas",
                 "Sí, si el administrador actuó de buena fe y sin interés personal",
               ],
               correcta: 0,
               porque: [
-                "No convocar la junta, no formular o no depositar las cuentas y no promover la disolución quedan fuera de la protección: no son decisiones, son incumplimientos.",
+                "Solo ampara decisiones estratégicas y de negocio sujetas a apreciación, no las omisiones formales. No convocar la junta, no formular o no depositar las cuentas y no promover la disolución quedan fuera de la protección: no son decisiones, son incumplimientos.",
                 "No es una decisión de negocio: es un deber legal que no admite apreciación sobre si conviene cumplirlo.",
                 "La falta de medios no dispensa de una obligación legal.",
                 "Los cuatro requisitos —buena fe, ausencia de interés personal, información suficiente y procedimiento adecuado— se aplican a decisiones discrecionales, y aquí no hay discrecionalidad alguna.",

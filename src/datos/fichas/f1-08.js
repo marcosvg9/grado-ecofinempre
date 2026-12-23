@@ -181,14 +181,14 @@ export default {
                 "Que faltaría comprobar que el coeficiente es significativo",
                 "Que la muestra podría ser pequeña",
                 "Que la correlación es solo estadística y nunca implica nada",
-                "Que puede haber una variable omitida: las empresas que ya van bien se permiten formar más",
+                "Que las que ya van bien pueden permitirse formar más",
               ],
               correcta: 3,
               porque: [
                 "La significación dice que el patrón difícilmente es fruto del azar muestral. Una relación espuria puede estimarse con enorme precisión y ser significativísima.",
                 "El tamaño afecta a la precisión de la estimación, no a su interpretación. Con un millón de empresas el problema seguiría exactamente igual.",
                 "Las correlaciones sí informan; lo que no hacen es identificar el mecanismo por sí solas. Descartarlas por principio es tan poco útil como aceptarlas sin más.",
-                "Es el caso de manual: un tercer factor —la buena marcha— empuja a la vez la formación y el crecimiento. Y a su lado están la causalidad inversa y el sesgo de selección, que ninguna cantidad de datos descarta por sí sola.",
+                "Que puede haber una variable omitida: las empresas que ya van bien se permiten formar más. Es el caso de manual: un tercer factor —la buena marcha— empuja a la vez la formación y el crecimiento. Y a su lado están la causalidad inversa y el sesgo de selección, que ninguna cantidad de datos descarta por sí sola.",
               ],
             },
             {

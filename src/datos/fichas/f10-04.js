@@ -198,14 +198,14 @@ export default {
                 "No, porque los mercados financieros son demasiado volátiles a treinta años",
                 "Sí: cada generación financia su propia pensión con lo que ha ahorrado",
                 "Sí, si los fondos se invierten en países con demografía más joven",
-                "No: lo que consumen los jubilados de un año lo produce quien trabaja ese año, sea cual sea el sistema",
+                "No: lo que consumen los jubilados lo producen quienes trabajan",
               ],
               correcta: 3,
               porque: [
                 "La volatilidad es un riesgo del sistema, distinto de la restricción demográfica que plantea la pregunta.",
                 "El ahorro acumulado no es un almacén de bienes futuros: son derechos sobre una producción que todavía no existe.",
                 "Invertir fuera mejora la posición negociadora sobre producción ajena, que es un argumento real y parcial, no una solución al problema de fondo.",
-                "Un fondo permite comprar esa producción con mejor posición relativa, pero no crea la producción. El problema es real y ningún mecanismo financiero lo elimina.",
+                "Lo que consumen los jubilados de un año lo produce quien trabaja ese año, sea cual sea el sistema. Un fondo permite comprar esa producción con mejor posición relativa, pero no crea la producción. El problema es real y ningún mecanismo financiero lo elimina.",
               ],
             },
             {

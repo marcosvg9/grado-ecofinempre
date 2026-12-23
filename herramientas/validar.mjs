@@ -58,6 +58,7 @@ const prerreq = {};
 let incidencias = 0;
 let graficos = 0;
 let testItems = 0;
+let correctaMasLarga = 0;
 let formulas = 0;
 const porBloque = {};
 /* Dónde cae la respuesta correcta. Se llegó a tener 297 de 300 preguntas
@@ -139,6 +140,8 @@ for (const archivo of archivos) {
           if ((p.porque || []).length !== n)
             err(`${donde}: ${(p.porque || []).length} explicaciones para ${n} opciones`);
           if (!p.q) err(`${donde}: sin enunciado`);
+          const largos = (p.opciones || []).map((o) => o.length);
+          if (largos[p.correcta] > Math.max(...largos.filter((_, k) => k !== p.correcta))) correctaMasLarga++;
         });
         continue;
       }
@@ -194,6 +197,16 @@ if (testItems > 20) {
   }
 }
 
+/* El otro atajo es la longitud: la correcta tiende a llevar los matices y
+   acaba siendo la más larga. Con cuatro opciones lo esperable es un 25 %.
+   Los matices van en «porque», no en la opción. */
+if (testItems > 20 && correctaMasLarga / testItems > 0.4) {
+  console.log(`  ✗ sesgo de longitud: la correcta es la opción más larga en ${correctaMasLarga} de ` +
+    `${testItems} preguntas (${Math.round((correctaMasLarga / testItems) * 100)} %). ` +
+    `El test se puede aprobar eligiendo la más larga.`);
+  incidencias++;
+}
+
 console.log(
   incidencias === 0
     ? `\nSin incidencias en las ${archivos.length} fichas. Gráficos: ${graficos}. Test: ${testItems}. Fórmulas: ${formulas}`
@@ -201,6 +214,8 @@ console.log(
 );
 if (testItems)
   console.log("Correcta en:", [0, 1, 2, 3].map((k) => `${"abcd"[k]} ${posiciones[k] || 0}`).join("  "));
+if (testItems)
+  console.log(`Correcta más larga: ${correctaMasLarga} de ${testItems} (${Math.round((correctaMasLarga / testItems) * 100)} %)`);
 console.log("Progreso:", archivos.length, "/", Object.keys(temas).length);
 
 /* Los ciclos no son un error: el WACC necesita la beta y la beta necesita el

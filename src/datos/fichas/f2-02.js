@@ -193,14 +193,14 @@ export default {
               q: "¿Por qué la curva de demanda tiene normalmente pendiente negativa?",
               opciones: [
                 "Es un supuesto básico de la teoría del consumidor",
-                "Es un resultado que se deduce de resolver el óptimo a distintos precios, y admite una excepción teórica",
+                "Se deduce de resolver el óptimo a distintos precios",
                 "Es una regularidad empírica sin fundamento teórico",
                 "Se sigue directamente de la utilidad marginal decreciente",
               ],
               correcta: 1,
               porque: [
                 "Presentarlo como axioma oculta el mecanismo: la demanda es el rastro que deja el consumidor óptimo cuando se varía el precio y se vuelve a resolver.",
-                "Se deduce, y la excepción son los bienes Giffen, donde el efecto renta es negativo y supera al de sustitución. Que exista esa excepción confirma que es un resultado y no un supuesto.",
+                "Es un resultado que se deduce de resolver el óptimo a distintos precios, y admite una excepción teórica. Se deduce, y la excepción son los bienes Giffen, donde el efecto renta es negativo y supera al de sustitución. Que exista esa excepción confirma que es un resultado y no un supuesto.",
                 "Tiene fundamento teórico completo: sale de la descomposición en efecto sustitución —siempre negativo— y efecto renta, cuyo signo depende del tipo de bien.",
                 "La utilidad marginal decreciente ni siquiera es invariante ante transformaciones monótonas, así que no puede sostener por sí sola un resultado observable.",
               ],
@@ -225,14 +225,14 @@ export default {
               q: "¿En qué se diferencian la demanda marshalliana y la hicksiana?",
               opciones: [
                 "La marshalliana se usa a corto plazo y la hicksiana a largo",
-                "La marshalliana mantiene la renta constante y es la observable; la hicksiana mantiene la utilidad y es la que sirve para bienestar",
+                "La marshalliana fija la renta y la hicksiana, la utilidad",
                 "En nada sustantivo: son dos nombres para la misma curva",
                 "La hicksiana incluye el efecto renta y la marshalliana no",
               ],
               correcta: 1,
               porque: [
                 "El horizonte temporal no tiene nada que ver. La diferencia está en qué magnitud se mantiene fija al variar el precio.",
-                "Es justo la distinción que hace falta para el análisis de bienestar: medir la variación compensatoria exige mantener constante la utilidad, no la renta.",
+                "La marshalliana mantiene la renta constante y es la observable; la hicksiana mantiene la utilidad y es la que sirve para bienestar. Es justo la distinción que hace falta para el análisis de bienestar: medir la variación compensatoria exige mantener constante la utilidad, no la renta.",
                 "Coinciden solo cuando el efecto renta es nulo, que es un caso particular. En general son curvas distintas y con pendientes distintas.",
                 "Es al revés: la marshalliana recoge sustitución y renta juntas, y la hicksiana aísla solo la sustitución.",
               ],
@@ -240,14 +240,14 @@ export default {
             {
               q: "Un sistema de demanda estimado da elasticidades que no cumplen la agregación de Engel. ¿Qué indica eso?",
               opciones: [
-                "Que hay un error de especificación o de datos: son restricciones que cualquier sistema coherente debe cumplir",
+                "Que hay un error de especificación o de datos",
                 "Que el consumidor no se comporta racionalmente",
                 "Que falta incluir algún bien en el sistema",
                 "Que las preferencias no son Cobb-Douglas",
               ],
               correcta: 0,
               porque: [
-                "$\\sum_i w_i \\eta_i = 1$ y la homogeneidad acotan qué conjuntos de elasticidades son posibles. Son una comprobación de errores gratuita y muy útil.",
+                "Que hay un error de especificación o de datos: son restricciones que cualquier sistema coherente debe cumplir. $\\sum_i w_i \\eta_i = 1$ y la homogeneidad acotan qué conjuntos de elasticidades son posibles. Son una comprobación de errores gratuita y muy útil.",
                 "La irracionalidad del consumidor sería una conclusión desmesurada a partir de un fallo de estimación. Lo primero que hay que revisar es el modelo, no al sujeto.",
                 "Puede ser una de las causas concretas, pero el diagnóstico general es que algo falla en la especificación o en los datos.",
                 "La agregación de Engel vale para cualquier preferencia, no solo para las Cobb-Douglas. Incumplirla no informa sobre la familia funcional.",

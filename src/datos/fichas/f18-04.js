@@ -185,13 +185,13 @@ export default {
               q: "¿Por qué el déficit estructural es difícil de usar como regla operativa?",
               opciones: [
                 "Porque solo puede calcularse al cerrar el ejercicio",
-                "Porque depende del PIB potencial y de la brecha de producción, que no se observan y se revisan mucho",
+                "Porque depende del PIB potencial, que no se observa",
                 "Porque no distingue entre gasto corriente y de capital",
                 "Porque el marco europeo lo eliminó en la reforma de 2024",],
               correcta: 1,
               porque: [
                 "Se estima ex ante y se revisa después: el problema no es el calendario sino la incertidumbre de la estimación.",
-                "Y se revisan a la baja precisamente en las recesiones, reclasificando como estructural lo que parecía cíclico.",
+                "Porque depende del PIB potencial y de la brecha de producción, que no se observan y se revisan mucho. Y se revisan a la baja precisamente en las recesiones, reclasificando como estructural lo que parecía cíclico.",
                 "Esa distinción es otra discusión, la de la regla de oro, y no es el problema del saldo estructural.",
                 "Los valores de referencia siguen en el Tratado; lo que cambió es el indicador operativo de vigilancia.",],
             },

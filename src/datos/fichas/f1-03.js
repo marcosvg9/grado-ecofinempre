@@ -191,7 +191,7 @@ export default {
               q: "¿En qué se diferencian la pendiente de una curva de demanda y su elasticidad?",
               opciones: [
                 "La pendiente se mide en un punto y la elasticidad sobre toda la curva",
-                "La pendiente depende de las unidades de medida y la elasticidad no, porque trabaja con porcentajes",
+                "La pendiente depende de las unidades de medida; la elasticidad, no",
                 "En nada: la elasticidad es otro nombre para la pendiente",
                 "La elasticidad solo existe si la demanda es una recta",
               ],

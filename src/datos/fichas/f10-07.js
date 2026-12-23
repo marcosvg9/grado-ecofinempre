@@ -193,14 +193,14 @@ export default {
             {
               q: "En la identidad del gasto, las importaciones se restan. ¿Significa que importar reduce el PIB?",
               opciones: [
-                "No: se restan porque ya están incluidas dentro del consumo, la inversión y las exportaciones",
+                "No: se restan porque ya están contadas dentro del gasto",
                 "No: se restan por convención estadística, sin contenido económico",
                 "Sí, pero solo si se trata de bienes finales",
                 "Sí: cada euro importado es un euro que no se produce dentro",
               ],
               correcta: 0,
               porque: [
-                "Es una corrección para no contar como producción interior algo producido fuera. La resta deshace una suma anterior, no penaliza nada.",
+                "Se restan porque ya están incluidas dentro del consumo, la inversión y las exportaciones. Es una corrección para no contar como producción interior algo producido fuera. La resta deshace una suma anterior, no penaliza nada.",
                 "Sí tiene contenido: evita atribuir a la producción nacional un valor generado en el extranjero.",
                 "El mecanismo es el mismo con bienes intermedios, que entran en el consumo intermedio de las empresas.",
                 "Un país puede importar mucho y producir mucho: son cosas independientes.",
@@ -211,14 +211,14 @@ export default {
               opciones: [
                 "Sí, si se excluye a las empresas con menos de diez empleados",
                 "Sí: la facturación es la medida natural del tamaño de un sector",
-                "No: incluye consumos intermedios y cuenta muchas veces el mismo valor; hay que usar el valor añadido",
+                "No: contaría varias veces el mismo valor; hay que usar el VAB",
                 "Sí, siempre que se descuente el IVA repercutido",
               ],
               correcta: 2,
               porque: [
                 "El tamaño de las empresas no tiene nada que ver con la duplicación del valor intermedio.",
                 "Es la medida natural del tamaño de una empresa y no del de un sector, porque al sumar se duplica lo que unas se compran a otras.",
-                "En el ejemplo de la ficha, una producción de 1.900 genera un PIB de 1.000: la diferencia son consumos intermedios contados repetidamente.",
+                "Incluye consumos intermedios y cuenta muchas veces el mismo valor; hay que usar el valor añadido. En el ejemplo de la ficha, una producción de 1.900 genera un PIB de 1.000: la diferencia son consumos intermedios contados repetidamente.",
                 "El IVA es un ajuste menor y no resuelve el problema de fondo, que es contar varias veces el mismo valor.",
               ],
             },
@@ -227,14 +227,14 @@ export default {
               opciones: [
                 "Que la economía sumergida es de tamaño despreciable",
                 "Que las estimaciones son de alta calidad",
-                "Nada por sí solo: la coincidencia es una identidad contable impuesta en la conciliación, no un hallazgo",
+                "Nada por sí solo: se concilian para que coincidan",
                 "Que las fuentes estadísticas están bien integradas",
               ],
               correcta: 2,
               porque: [
                 "La economía no observada se estima e imputa, y su tamaño no se deduce de que los tres enfoques cuadren.",
                 "La calidad se juzga por las fuentes y los métodos, no por una coincidencia que se impone al final del proceso.",
-                "Se estiman con fuentes independientes y la diferencia se reparte con criterios explícitos. Leer la coincidencia como comprobación es tomar el resultado del procedimiento por una validación externa.",
+                "Nada por sí solo: la coincidencia es una identidad contable impuesta en la conciliación, no un hallazgo. Se estiman con fuentes independientes y la diferencia se reparte con criterios explícitos. Leer la coincidencia como comprobación es tomar el resultado del procedimiento por una validación externa.",
                 "La integración ayuda, y aun con fuentes excelentes los tres enfoques en bruto no coinciden nunca.",
               ],
             },
@@ -242,14 +242,14 @@ export default {
               q: "¿Por qué se dice que el PIB es bruto?",
               opciones: [
                 "Porque se calcula antes de impuestos",
-                "Porque no descuenta el consumo de capital fijo: una economía que solo repone su capital depreciado aparece produciendo",
+                "Porque no descuenta el consumo de capital fijo",
                 "Porque se mide a precios de mercado y no a precios básicos",
                 "Porque incluye la producción de las administraciones públicas",
               ],
               correcta: 1,
               porque: [
                 "El PIB a precios de mercado incorpora los impuestos sobre productos: lo de «bruto» no se refiere a eso.",
-                "El producto neto es conceptualmente superior como medida de lo que un país puede consumir sin empobrecerse, y se usa menos porque la depreciación es difícil de estimar.",
+                "Porque no descuenta el consumo de capital fijo: una economía que solo repone su capital depreciado aparece produciendo. El producto neto es conceptualmente superior como medida de lo que un país puede consumir sin empobrecerse, y se usa menos porque la depreciación es difícil de estimar.",
                 "La distinción entre precios de mercado y básicos es otra, y también existe para el producto neto.",
                 "La producción pública forma parte del PIB y no es lo que explica el adjetivo.",
               ],

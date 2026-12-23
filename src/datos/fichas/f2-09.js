@@ -207,14 +207,14 @@ export default {
             {
               q: "¿Destruye empleo un salario mínimo?",
               opciones: [
-                "Depende de la estructura del mercado: en monopsonio y por debajo de cierto umbral aumenta salario y empleo a la vez",
+                "Depende: en monopsonio puede incluso aumentarlo",
                 "No: la evidencia empírica lo ha descartado",
                 "Sí siempre: encarece el factor y reduce su demanda",
                 "Solo si supera el salario medio del sector",
               ],
               correcta: 0,
               porque: [
-                "Un monopsonista contrata por debajo del valor del producto marginal para no tener que subir el salario a toda la plantilla. Un mínimo bien situado rompe esa restricción y le hace contratar más.",
+                "Depende de la estructura del mercado: en monopsonio y por debajo de cierto umbral aumenta salario y empleo a la vez. Un monopsonista contrata por debajo del valor del producto marginal para no tener que subir el salario a toda la plantilla. Un mínimo bien situado rompe esa restricción y le hace contratar más.",
                 "La evidencia no ha descartado nada de forma general: encuentra efectos que varían con el nivel del mínimo y con el mercado concreto, que es justo lo que predice la teoría.",
                 "Es correcto en un mercado competitivo, y por eso la respuesta parece obvia. Pero el signo del efecto es una cuestión empírica que depende de qué supuesto se cumple.",
                 "El salario medio no es la referencia relevante. Lo que importa es dónde queda el mínimo respecto al valor del producto marginal y al salario que el monopsonista pagaría.",
@@ -224,14 +224,14 @@ export default {
               q: "Estudiar un año cuesta 4.000 € de matrícula y supone dejar de ingresar 27.000 € de salario. ¿Qué error se comete al evaluar la inversión solo con la matrícula?",
               opciones: [
                 "Se ignora la inflación del período",
-                "Se ignora el coste de oportunidad, que aquí es casi siete veces mayor, e infla enormemente la rentabilidad aparente",
+                "Se ignora el coste de oportunidad, mucho mayor",
                 "Se ignora que el título tiene valor de reventa",
                 "Ninguno: la matrícula es el desembolso real",
               ],
               correcta: 1,
               porque: [
                 "La inflación se corrige deflactando y afecta a todos los términos por igual: no es lo que falta aquí.",
-                "El coste total del año es 31.000 y no 4.000. Ignorar los 27.000 hace parecer rentabilísima cualquier formación, y es el error más frecuente de los cálculos divulgativos sobre estudios.",
+                "Se ignora el coste de oportunidad, que aquí es casi siete veces mayor, e infla enormemente la rentabilidad aparente. El coste total del año es 31.000 y no 4.000. Ignorar los 27.000 hace parecer rentabilísima cualquier formación, y es el error más frecuente de los cálculos divulgativos sobre estudios.",
                 "Un título no se revende. Lo que falta es la renta que se deja de ganar mientras se estudia.",
                 "El desembolso es solo una parte del coste. La renta no percibida es un coste tan real como la factura, aunque no aparezca en ningún recibo.",
               ],
@@ -240,14 +240,14 @@ export default {
               q: "Los titulados universitarios ganan más. ¿Prueba eso que la universidad aumenta la productividad?",
               opciones: [
                 "Sí, siempre que se controle por el sector de actividad",
-                "No: la teoría de la señalización predice la misma correlación sin que la formación añada nada",
+                "No: la teoría de la señalización predice la misma correlación",
                 "No, porque la correlación desaparece al controlar por la renta familiar",
                 "Sí: es una correlación robusta y persistente",
               ],
               correcta: 1,
               porque: [
                 "Controlar por sector no separa señalización de productividad: el mecanismo de la señal opera dentro de cada sector.",
-                "Basta con que el título sea más barato de obtener para quien ya es más productivo: entonces sirve para separar candidatos aunque no enseñe nada. Distinguir ambas hipótesis exige diseños específicos, no más datos observacionales.",
+                "La teoría de la señalización predice la misma correlación sin que la formación añada nada. Basta con que el título sea más barato de obtener para quien ya es más productivo: entonces sirve para separar candidatos aunque no enseñe nada. Distinguir ambas hipótesis exige diseños específicos, no más datos observacionales.",
                 "La renta familiar es otra variable de confusión que conviene controlar, pero la correlación no desaparece y el problema de identificación sigue en pie.",
                 "La robustez de la correlación no distingue entre las dos explicaciones, porque ambas la predicen igual de bien.",
               ],
@@ -255,14 +255,14 @@ export default {
             {
               q: "¿Hace falta un único empleador para que haya monopsonio?",
               opciones: [
-                "No: basta con que el trabajador afronte costes de cambiar, como distancia, especialización o conciliación",
+                "No: basta con que cambiar de empleo resulte costoso",
                 "Sí, esa es la definición",
                 "No, pero sí que haya menos de tres empleadores en la zona",
                 "Sí, salvo que exista un convenio colectivo que fije el salario",
               ],
               correcta: 0,
               porque: [
-                "Cualquiera de esas fricciones hace que subir el salario sea necesario para atraer a un trabajador más, que es exactamente lo que genera la cuña entre salario y valor del producto marginal.",
+                "Basta con que el trabajador afronte costes de cambiar, como distancia, especialización o conciliación. Cualquiera de esas fricciones hace que subir el salario sea necesario para atraer a un trabajador más, que es exactamente lo que genera la cuña entre salario y valor del producto marginal.",
                 "La definición literal es el caso extremo. Lo que produce poder de monopsonio es que la oferta de trabajo que afronta la empresa tenga pendiente positiva, y eso ocurre mucho antes.",
                 "No hay un umbral de empresas. Con muchas empresas pero trabajadores poco móviles puede haber poder de monopsonio considerable.",
                 "Un convenio fija el salario y limita el margen del empleador, que es más bien lo contrario del monopsonio.",

@@ -204,14 +204,14 @@ export default {
               q: "En el dilema del prisionero, ¿qué significa que la casilla de traición mutua sea un equilibrio de Nash?",
               opciones: [
                 "Que ambos jugadores han razonado mal",
-                "Que ninguno gana desviándose por su cuenta, aunque ambos estarían mejor cooperando",
+                "Que ninguno gana desviándose por su cuenta",
                 "Que es el resultado que maximiza el beneficio conjunto",
                 "Que es el mejor resultado alcanzable para ambos",
               ],
               correcta: 1,
               porque: [
                 "Razonan impecablemente: traicionar es la mejor respuesta a cualquier cosa que haga el otro. El problema es estructural, no de razonamiento.",
-                "Cada uno hace lo mejor dado lo que hace el otro, y por eso el resultado se sostiene. Que nadie quiera moverse no significa que a nadie le convenga que ambos se muevan a la vez.",
+                "Que ninguno gana desviándose por su cuenta, aunque ambos estarían mejor cooperando. Cada uno hace lo mejor dado lo que hace el otro, y por eso el resultado se sostiene. Que nadie quiera moverse no significa que a nadie le convenga que ambos se muevan a la vez.",
                 "El beneficio conjunto se maximiza en la casilla de cooperación, que es justamente la que no es estable.",
                 "Nash es un concepto de estabilidad, no de eficiencia. Aquí el equilibrio es peor para los dos que la cooperación, y ese contraste es todo el interés del juego.",
               ],
@@ -219,14 +219,14 @@ export default {
             {
               q: "Cournot predice márgenes positivos con dos empresas y Bertrand predice el resultado competitivo. ¿Se contradicen?",
               opciones: [
-                "No: modelizan compromisos distintos, capacidad en Cournot y precio en Bertrand",
+                "No: en uno se elige capacidad y en otro, precio",
                 "Sí, y por eso se usa el promedio de ambos",
                 "No, porque Bertrand solo se aplica a servicios",
                 "Sí: uno de los dos modelos está mal",
               ],
               correcta: 0,
               porque: [
-                "Cournot describe mercados donde lo que se fija con antelación es la capacidad —cemento, refino—; Bertrand, donde se fija precio y se puede servir toda la demanda. Elegir el modelo es elegir qué es lo rígido.",
+                "Modelizan compromisos distintos, capacidad en Cournot y precio en Bertrand. Cournot describe mercados donde lo que se fija con antelación es la capacidad —cemento, refino—; Bertrand, donde se fija precio y se puede servir toda la demanda. Elegir el modelo es elegir qué es lo rígido.",
                 "Promediar dos modelos con supuestos incompatibles no da un modelo mejor, da uno sin supuestos claros.",
                 "La distinción no es por sector sino por qué variable se compromete antes: hay servicios de capacidad limitada y bienes de precio flexible.",
                 "Ambos son correctos dentro de sus supuestos. La pregunta útil no es cuál es verdadero sino cuál describe el compromiso que las empresas asumen realmente.",
@@ -237,28 +237,28 @@ export default {
               opciones: [
                 "Los contratos firmados entre las empresas",
                 "Que el acuerdo conviene a todos sus miembros",
-                "La amenaza creíble de castigo futuro, porque individualmente conviene desviarse",
+                "La amenaza creíble de castigo a quien se desvíe",
                 "La dificultad técnica de aumentar la producción a corto plazo",
               ],
               correcta: 2,
               porque: [
                 "Los acuerdos de cártel son ilegales y no ejecutables ante un tribunal, que es precisamente por lo que el problema de sostenerlos es interesante.",
                 "Conviene colectivamente y no conviene individualmente: esa es exactamente la definición del problema. Si bastara el interés común, no haría falta nada más.",
-                "Cumplir renta 800 cada período; desviarse renta 900 una vez y 711 para siempre. La colusión solo se sostiene si el futuro pesa lo suficiente, que aquí exige $\\delta \\geq 0{,}53$.",
+                "La amenaza creíble de castigo futuro, porque individualmente conviene desviarse. Cumplir renta 800 cada período; desviarse renta 900 una vez y 711 para siempre. La colusión solo se sostiene si el futuro pesa lo suficiente, que aquí exige $\\delta \\geq 0{,}53$.",
                 "Las restricciones de capacidad ayudan, pero el mecanismo general es la repetición y el castigo, no la imposibilidad física de traicionar.",
               ],
             },
             {
               q: "Dos gasolineras suben el precio el mismo día y en la misma cuantía. ¿Prueba eso un acuerdo?",
               opciones: [
-                "No: con producto homogéneo y costes comunes, moverse a la vez es lo que predice la competencia",
+                "No: con costes comunes, la competencia predice lo mismo",
                 "Sí, si se repite varias veces al año",
                 "No, salvo que ambas pertenezcan al mismo grupo empresarial",
                 "Sí: la coincidencia es demasiado exacta para ser casual",
               ],
               correcta: 0,
               porque: [
-                "Acreditar colusión exige evidencia de comunicación o de conductas que no se explican por la competencia, como precios que no bajan cuando el coste baja.",
+                "Con producto homogéneo y costes comunes, moverse a la vez es lo que predice la competencia. Acreditar colusión exige evidencia de comunicación o de conductas que no se explican por la competencia, como precios que no bajan cuando el coste baja.",
                 "La repetición tampoco distingue: los costes comunes se mueven muchas veces al año y arrastran los precios cada vez.",
                 "La pertenencia al mismo grupo elimina la cuestión —no habría dos competidores— pero no es lo que convierte el paralelismo en prueba.",
                 "Si sube el crudo, sube el coste de las dos a la vez y ambas reaccionan igual. La coincidencia es lo esperable, no lo sospechoso.",

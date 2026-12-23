@@ -205,7 +205,7 @@ export default {
             {
               q: "Resultado antes de impuestos 200.000 €, una multa de 8.000 € y una deducción por I+D de 5.000 €, al 25 %. ¿Cuál es el gasto contable por impuesto?",
               opciones: [
-                "47.000 €, el 25 % del resultado más la permanente, menos la deducción",
+                "47.000 €: el 25 % de 208.000 € menos la deducción",
                 "37.500 €, la cuota líquida del ejercicio",
                 "50.000 €, el 25 % del resultado contable",
                 "45.000 €, el 25 % del resultado menos la deducción",],

@@ -191,7 +191,7 @@ export default {
                 "Cuando la marginal es mínima, la media también lo es",
                 "La media siempre es mayor que la marginal",
                 "Ambas alcanzan su mínimo en la misma cantidad producida",
-                "La media baja cuando la marginal está por debajo y sube cuando está por encima",
+                "La marginal tira de la media hacia arriba o hacia abajo",
               ],
               correcta: 3,
               porque: [

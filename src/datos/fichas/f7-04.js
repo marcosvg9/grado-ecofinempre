@@ -173,14 +173,14 @@ export default {
             {
               q: "Una empresa ha gastado 200.000 € en un estudio de viabilidad. ¿Deben incluirse en los flujos del proyecto?",
               opciones: [
-                "No: son coste hundido, irrecuperable y ajeno a la decisión de acometer o no el proyecto",
+                "No: es un coste hundido, ajeno a la decisión",
                 "No, salvo que el estudio pueda venderse a un tercero",
                 "Sí, repartidos a lo largo de la vida del proyecto",
                 "Sí: son un desembolso real atribuible al proyecto",
               ],
               correcta: 0,
               porque: [
-                "Incluirlo lleva tanto a rechazar proyectos buenos —porque el estudio los hace parecer caros— como a persistir en malos para «no perder lo invertido».",
+                "Son coste hundido, irrecuperable y ajeno a la decisión de acometer o no el proyecto. Incluirlo lleva tanto a rechazar proyectos buenos —porque el estudio los hace parecer caros— como a persistir en malos para «no perder lo invertido».",
                 "Ese es justamente el matiz correcto: si el estudio tiene valor de venta, ese valor es un coste de oportunidad de usarlo, no el importe gastado.",
                 "Repartirlo no lo convierte en incremental: sigue siendo dinero que ya salió pase lo que pase.",
                 "Son reales y ya están gastados: no cambian por decidir en un sentido o en otro, y los flujos relevantes son los incrementales.",
@@ -192,14 +192,14 @@ export default {
                 "Su valor contable neto, repartido entre los años del proyecto",
                 "Ninguno: la nave ya es de la empresa y no supone desembolso",
                 "Su precio de adquisición actualizado por inflación",
-                "El coste de oportunidad: lo que la nave rendiría en su mejor uso alternativo, por ejemplo alquilada",
+                "El de oportunidad: lo que rendiría en su mejor uso",
               ],
               correcta: 3,
               porque: [
                 "El valor contable es un dato histórico que no dice nada sobre lo que la nave puede rendir hoy.",
                 "Usar un activo propio no es gratis: el proyecto consume una capacidad que podría destinarse a otra cosa.",
                 "El precio de compra actualizado tampoco mide el rendimiento alternativo, que es lo único relevante.",
-                "Y no solo con naves: terrenos, marcas y tiempo de directivos son los casos habituales, y todos se olvidan por la misma razón, que no generan factura.",
+                "El coste de oportunidad: lo que la nave rendiría en su mejor uso alternativo, por ejemplo alquilada. Y no solo con naves: terrenos, marcas y tiempo de directivos son los casos habituales, y todos se olvidan por la misma razón, que no generan factura.",
               ],
             },
             {
@@ -208,14 +208,14 @@ export default {
                 "Porque los intereses corresponden a la empresa y no al proyecto",
                 "Porque su importe es imposible de estimar antes de contratar la financiación",
                 "Porque los intereses no son un gasto deducible del proyecto",
-                "Porque el coste de la financiación ya está en la tasa de descuento, y restarlo también del numerador lo cuenta dos veces",
+                "Porque ya están en la tasa de descuento y se contarían dos veces",
               ],
               correcta: 3,
               porque: [
                 "El proyecto se financia como el resto de la empresa; el motivo de excluirlos no es de atribución sino de doble cómputo.",
                 "Suelen ser perfectamente estimables. El problema no es medirlos sino dónde colocarlos.",
                 "Son deducibles fiscalmente, y ese efecto se recoge por otra vía: en la tasa, mediante el WACC después de impuestos.",
-                "Descontar es precisamente la operación que penaliza el flujo por el coste del dinero. Hacerlo dos veces hunde el VAN de forma artificial.",
+                "Porque el coste de la financiación ya está en la tasa de descuento, y restarlo también del numerador lo cuenta dos veces. Descontar es precisamente la operación que penaliza el flujo por el coste del dinero. Hacerlo dos veces hunde el VAN de forma artificial.",
               ],
             },
             {
@@ -223,14 +223,14 @@ export default {
               opciones: [
                 "Nada: es habitual en negocios en crecimiento y confirma su potencial",
                 "Alargar el período explícito hasta que el residual baje del 10 %",
-                "Comprobar los supuestos: la valoración no descansa en los flujos proyectados sino en dos parámetros de una fórmula",
+                "Comprobar los supuestos de crecimiento y tasa que lo generan",
                 "Eliminar el valor residual y quedarse solo con el período explícito",
               ],
               correcta: 2,
               porque: [
                 "Es habitual, y precisamente por eso conviene mirarlo: lo frecuente no es lo mismo que lo fundado.",
                 "Alargar el período explícito solo traslada el problema: los años lejanos se proyectan con supuestos aún más frágiles.",
-                "Todo el peso recae sobre la g de crecimiento perpetuo y la tasa de descuento. Con una g superior al crecimiento nominal de la economía, el negocio acabaría siendo mayor que el PIB.",
+                "Comprobar los supuestos: la valoración no descansa en los flujos proyectados sino en dos parámetros de una fórmula. Todo el peso recae sobre la g de crecimiento perpetuo y la tasa de descuento. Con una g superior al crecimiento nominal de la economía, el negocio acabaría siendo mayor que el PIB.",
                 "Eliminarlo infravalora el negocio: un proyecto no deja de generar flujos al terminar el horizonte de proyección.",
               ],
             },
