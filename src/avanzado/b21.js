@@ -1,4 +1,6 @@
-export default [
+import seminarios from "./seminarios21.js";
+
+const temas = [
 {
   titulo: 'Oferta y demanda de trabajo',
   nucleo: 'Para explicar una subida salarial conviene mirar también qué ha ocurrido con las horas contratadas.',
@@ -240,3 +242,9 @@ export default [
   fuentes: [['OIT · Generative AI and jobs: A 2025 update', 'https://www.ilo.org/publications/generative-ai-and-jobs-2025-update', 'Exposición según tareas y transformación del empleo.']]
 },
 ]
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

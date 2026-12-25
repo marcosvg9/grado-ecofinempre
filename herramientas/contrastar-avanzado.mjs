@@ -32,3 +32,22 @@ for(const c of casos){
 }
 comprobar("python3",["-"],todos.map(t=>"exec("+JSON.stringify(t.descarga.py)+", {})").join("\n"),todos);
 comprobar("Rscript",["--vanilla","-"],todos.map(t=>"local({\n"+t.descarga.R+"\n})").join("\n"),todos);
+
+// El proyecto permite comparar también la interacción, sin redondear las tasas.
+const {replica}=await import("../src/avanzado/replica21.js");
+const cntr=todos.filter(t=>t.id===21);
+for(const [cmd,args,input] of [["python3",["-"],replica.py],["Rscript",["--vanilla","-"],replica.R]]){
+  const res=spawnSync(cmd,args,{input,encoding:"utf8"});
+  assert.equal(res.status,0,res.stderr);
+  const filas=res.stdout.trim().split(/\r?\n/).slice(1);
+  assert.equal(filas.length,22);
+  for(const [i,fila] of filas.entries()){
+    const [periodo,concepto,...v]=fila.trim().split(/\s+/);
+    const [a,b,t]=cntr[i].s.valores;
+    assert.equal(periodo,replica.csv.split("\n")[5+Math.floor(i/2)].split(",")[0]);
+    assert.equal(concepto,i%2?"D.1":"D.11");
+    assert.equal(v.length,4);
+    [a,b,t,t-a-b].forEach((x,j)=>assert.ok(Math.abs(+v[j]-x)<1e-7,fila));
+  }
+  console.log(cmd+" · Proyecto CNTR · 22 filas y 88 cifras coincidentes");
+}

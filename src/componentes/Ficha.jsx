@@ -50,8 +50,14 @@ export default function Ficha({ ficha, rutaPersonal, estudiado, alternar, volver
         {arlanza&&<a href="#/laboratorio/arlanza">Caso Arlanza →</a>}
         {volverRuta&&<a href={"#/ruta/"+rutaPersonal.id}>Mi itinerario →</a>}
       </div>}
+      {ficha.secciones.some(s=>s.atajo) && <nav className="atajosTaller" aria-label="Ir a una sección">
+        {ficha.secciones.map(({atajo},i)=>atajo && <button className="botonMini" key={i}
+          onClick={()=>{const s=document.getElementById("seccion-"+i); s?.focus({preventScroll:true}); s?.scrollIntoView();}}>
+          {atajo}
+        </button>)}
+      </nav>}
       {ficha.secciones.map((sec, i) => (
-        <section className="seccion" key={i}>
+        <section className="seccion" key={ficha.codigo+"-"+i} id={"seccion-"+i} tabIndex={sec.atajo ? -1 : undefined}>
           <div className="seccionCab">
             <span className="seccionNum">{String(i + 1).padStart(2, "0")}</span>
             <h2 className="seccionTit">{sec.titulo}</h2>

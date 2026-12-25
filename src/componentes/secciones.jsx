@@ -1,3 +1,4 @@
+import Seminario, { Replica } from "./Seminario.jsx";
 import React, { useState, useMemo } from "react";
 import { CODIGOS_CON_FICHA } from "../datos/fichas/index.js";
 import { TEMAS } from "../datos/temario.js";
@@ -680,6 +681,8 @@ function Diario({ cuentas, operaciones, cierre }) {
 
 /* --- Despachador --------------------------------------------------- */
 const REGISTRO = {
+  seminario: Seminario,
+  replica: Replica,
   parrafos: Parrafos,
   rejilla: Rejilla,
   pasos: Pasos,

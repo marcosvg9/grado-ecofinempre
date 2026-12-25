@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2252 preguntas de 309 fichas: 1251 abiertas y 1001 de test.
+   2292 preguntas de 309 fichas: 1271 abiertas y 1021 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -16533,6 +16533,24 @@ export default [
   "a": "El efecto renta puede favorecer más ocio y dominar al efecto sustitución."
  },
  {
+  "id": "21.01#2",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "¿Qué predice el modelo si la oferta de horas es vertical y el salario flexible?",
+  "a": "El salario percibido cae en toda la carga. Horas y coste por hora permanecen constantes mientras el equilibrio sea interior."
+ },
+ {
+  "id": "21.01#3",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "¿Por qué puede aumentar el empleo tras una carga que encarece contratar?",
+  "a": "Puede aumentar la demanda de producto a la vez. El efecto de la carga se mide frente al empleo que se habría alcanzado con ese aumento de pedidos y sin la medida."
+ },
+ {
   "id": "21.01#t0",
   "codigo": "21.01",
   "bloque": 21,
@@ -16577,6 +16595,50 @@ export default [
   ]
  },
  {
+  "id": "21.01#t2",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "Una carga de 6 €/h reduce en 2 € el salario percibido. ¿Cómo cambia el coste empresarial por hora?",
+  "a": "**Sube 4 €.** El coste cambia en 6 − 2.",
+  "opciones": [
+   "Sube 6 €",
+   "Cae 2 €",
+   "Sube 4 €",
+   "Sube 8 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ignora el ajuste del salario.",
+   "Solo considera el lado del trabajador.",
+   "El coste cambia en 6 − 2.",
+   "La caída del salario amortigua el incremento."
+  ]
+ },
+ {
+  "id": "21.01#t3",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "Con curvas lineales y sin distorsiones previas, una cuña de 3 €/h reduce las horas de 80 a 76. ¿Qué excedente se pierde?",
+  "a": "**6 €.** El triángulo mide 3 × 4 / 2.",
+  "opciones": [
+   "6 €",
+   "12 € por periodo",
+   "228 €",
+   "240 € antes del ajuste"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El triángulo mide 3 × 4 / 2.",
+   "El rectángulo duplica la pérdida.",
+   "Es la recaudación.",
+   "Valora la carga sobre la base antigua."
+  ]
+ },
+ {
   "id": "21.02#0",
   "codigo": "21.02",
   "bloque": 21,
@@ -16593,6 +16655,24 @@ export default [
   "titulo": "Educación, experiencia y ecuación de Mincer",
   "q": "¿Qué población puede faltar al exigir w positivo?",
   "a": "Personas sin empleo remunerado, cuya selección puede afectar al ajuste."
+ },
+ {
+  "id": "21.02#2",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "¿Cómo estimarías una prima educativa que cambia con la experiencia?",
+  "a": "Añadiría una interacción S × X. Para una experiencia x, la pendiente educativa es b más x veces el coeficiente de interacción. Su incertidumbre incluye la covarianza entre ambos estimadores."
+ },
+ {
+  "id": "21.02#3",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "¿Por qué la prima salarial de los titulados no da directamente la rentabilidad de estudiar?",
+  "a": "Faltan costes directos, ingresos sacrificados, duración de las ganancias y diferencias de empleabilidad. Además, la selección puede explicar parte de la brecha observada."
  },
  {
   "id": "21.02#t0",
@@ -16639,6 +16719,50 @@ export default [
   ]
  },
  {
+  "id": "21.02#t2",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "Si ln(w) incluye 0,06X − 0,002X², ¿cuánto cambia su predicción al pasar de 10 a 11 años de experiencia?",
+  "a": "**0,018.** 0,06 − 0,002 × 21 = 0,018.",
+  "opciones": [
+   "0,020",
+   "0,018",
+   "0,060 unidades logarítmicas",
+   "−0,042"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la derivada en 10.",
+   "0,06 − 0,002 × 21 = 0,018.",
+   "Omite la curvatura.",
+   "Solo mide el término cuadrático."
+  ]
+ },
+ {
+  "id": "21.02#t3",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "Con logaritmos salariales normales y la misma media logarítmica, ¿qué grupo tiene el mayor salario medio en euros?",
+  "a": "**El de mayor varianza.** La corrección exp(σ²/2) aumenta.",
+  "opciones": [
+   "El de menor varianza",
+   "Tienen la misma media en euros",
+   "Falta conocer el tamaño de cada grupo",
+   "El de mayor varianza"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte el efecto de la convexidad.",
+   "Coinciden las geométricas.",
+   "Se comparan medias poblacionales.",
+   "La corrección exp(σ²/2) aumenta."
+  ]
+ },
+ {
   "id": "21.03#0",
   "codigo": "21.03",
   "bloque": 21,
@@ -16655,6 +16779,24 @@ export default [
   "titulo": "Descomposición salarial de Oaxaca-Blinder",
   "q": "¿Qué cambia si se modela ln(w)?",
   "a": "La descomposición se expresa en diferencias de medias logarítmicas."
+ },
+ {
+  "id": "21.03#2",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "¿Qué ocurre al controlar por ocupación si hay barreras de acceso a ciertas profesiones?",
+  "a": "Se compara dentro de ocupaciones y puede quedar fuera la desigualdad que opera mediante el acceso. Presentaría modelos con y sin ese control explicando sus distintas preguntas."
+ },
+ {
+  "id": "21.03#3",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "¿Puede el componente explicado superar la brecha observada?",
+  "a": "Sí. Si las dotaciones aportan 5 € y la brecha es 3 €, los otros componentes suman −2 €. Expresarlo como porcentaje es inestable si la brecha se acerca a cero."
  },
  {
   "id": "21.03#t0",
@@ -16701,6 +16843,50 @@ export default [
   ]
  },
  {
+  "id": "21.03#t2",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "Si las características medias coinciden en ambos grupos, ¿qué piezas se anulan en la descomposición triple?",
+  "a": "**Dotaciones e interacción.** Ambas contienen la diferencia de medias.",
+  "opciones": [
+   "Dotaciones e interacción",
+   "Coeficientes e interacción",
+   "Solo la constante del segundo grupo",
+   "La brecha salarial completa"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Ambas contienen la diferencia de medias.",
+   "Los coeficientes pueden diferir.",
+   "Las constantes pertenecen a los ajustes.",
+   "Con iguales perfiles pueden regir salarios distintos."
+  ]
+ },
+ {
+  "id": "21.03#t3",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "Al valorar las dotaciones con A se obtienen 5 € y con B, 3 €. ¿Cuánto vale la interacción con B como base?",
+  "a": "**2 €.** Se resta 5 − 3.",
+  "opciones": [
+   "8 €",
+   "−2 €",
+   "2 €",
+   "4 € por hora"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Suma las valoraciones.",
+   "Invierte el orden A menos B.",
+   "Se resta 5 − 3.",
+   "Es el promedio de valoraciones."
+  ]
+ },
+ {
   "id": "21.04#0",
   "codigo": "21.04",
   "bloque": 21,
@@ -16717,6 +16903,24 @@ export default [
   "titulo": "Salario medio y efecto composición",
   "q": "¿Por qué puede variar el reparto al invertir el orden?",
   "a": "Los cambios simultáneos de salarios y pesos generan una interacción."
+ },
+ {
+  "id": "21.04#2",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "¿Puede ser cero la composición si han cambiado los pesos?",
+  "a": "Sí. Si todas las ramas tienen el mismo salario de referencia, el salario común multiplica una suma de cambios de peso igual a cero. También pueden compensarse aportaciones de signo contrario."
+ },
+ {
+  "id": "21.04#3",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "¿Qué datos mínimos necesitas para separar composición e incremento interno por ocupación?",
+  "a": "Masa salarial y horas asalariadas por ocupación en ambos periodos, definiciones homogéneas y tratamiento explícito de las celdas que carecen de horas."
  },
  {
   "id": "21.04#t0",
@@ -16763,6 +16967,50 @@ export default [
   ]
  },
  {
+  "id": "21.04#t2",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "La media inicial es 16 €/h y el cambio interno aporta 0,80 €/h. ¿Cuál es su aportación al crecimiento?",
+  "a": "**5 puntos porcentuales.** 100 × 0,8 / 16 = 5.",
+  "opciones": [
+   "0,8 puntos porcentuales",
+   "20 puntos porcentuales",
+   "Depende de la media final",
+   "5 puntos porcentuales"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta dividir por la media inicial.",
+   "Has invertido el cociente.",
+   "La base de crecimiento es la inicial.",
+   "100 × 0,8 / 16 = 5."
+  ]
+ },
+ {
+  "id": "21.04#t3",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "El salario por hora sube un 5 % y las horas por puesto un 2 %. ¿Cuánto sube el salario por puesto?",
+  "a": "**7,1 %.** 1,05 × 1,02 = 1,071.",
+  "opciones": [
+   "7 %",
+   "7,1 %",
+   "3 puntos porcentuales",
+   "10 % interanual"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Falta el producto de las tasas.",
+   "1,05 × 1,02 = 1,071.",
+   "Restar no compone factores.",
+   "Multiplica las cifras sin sus escalas."
+  ]
+ },
+ {
   "id": "21.05#0",
   "codigo": "21.05",
   "bloque": 21,
@@ -16779,6 +17027,24 @@ export default [
   "titulo": "Flujos entre empleo, paro e inactividad",
   "q": "¿Qué contiene la diagonal de la matriz?",
   "a": "Personas en la misma situación en ambas observaciones."
+ },
+ {
+  "id": "21.05#2",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "¿Qué supone utilizar dos veces la misma matriz trimestral para predecir a seis meses?",
+  "a": "Supone estabilidad de las transiciones y que el estado presente contiene la información relevante para el siguiente paso. Puede fallar si la duración en paro altera las salidas."
+ },
+ {
+  "id": "21.05#3",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "¿Cómo investigarías que el saldo de flujos y la diferencia de dos cortes de la EPA discrepen?",
+  "a": "Alinearía universos, tratamiento de entradas y salidas de población, periodos, pesos longitudinales y transversales. Compararía la muestra común con las dos muestras completas."
  },
  {
   "id": "21.05#t0",
@@ -16825,6 +17091,50 @@ export default [
   ]
  },
  {
+  "id": "21.05#t2",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "De 200 parados, 40 encuentran trabajo. Hay 800 ocupados al final. ¿Qué porcentaje de ocupados finales procede del paro?",
+  "a": "**5 %.** 40/800 mide la procedencia.",
+  "opciones": [
+   "20 %",
+   "5 %",
+   "25 % del total",
+   "Faltan los inactivos iniciales"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Usa la fila de origen.",
+   "40/800 mide la procedencia.",
+   "El denominador relevante es 800.",
+   "Se conoce el total de destino."
+  ]
+ },
+ {
+  "id": "21.05#t3",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "Con 90 ocupados y 10 parados, cinco parados pasan a inactivos y nadie más cambia. ¿Qué tasa de paro queda?",
+  "a": "**5,26 %.** Quedan 5 parados de 95 activos.",
+  "opciones": [
+   "5 %",
+   "10 %",
+   "5,56 % de la población activa",
+   "5,26 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Mantiene fija la población activa.",
+   "Es la tasa inicial.",
+   "Divide entre los ocupados.",
+   "Quedan 5 parados de 95 activos."
+  ]
+ },
+ {
   "id": "21.06#0",
   "codigo": "21.06",
   "bloque": 21,
@@ -16841,6 +17151,24 @@ export default [
   "titulo": "Búsqueda de empleo y emparejamiento",
   "q": "¿Qué mide el salario de reserva?",
   "a": "El salario mínimo aceptable dadas las demás condiciones y la alternativa de seguir buscando."
+ },
+ {
+  "id": "21.06#2",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "¿Cómo puede crecer M y reducirse M/V al mismo tiempo?",
+  "a": "Las vacantes crecen proporcionalmente más que los encuentros. Con candidatos y eficiencia fijos, la elasticidad de M ante V está entre cero y uno."
+ },
+ {
+  "id": "21.06#3",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "Si M supera V en datos mensuales, ¿qué definición comprobarías?",
+  "a": "Revisaría si V es una foto inicial y M incluye nuevas vacantes creadas y cubiertas durante el mes. También comprobaría que las contrataciones correspondan al universo de anuncios."
  },
  {
   "id": "21.06#t0",
@@ -16887,6 +17215,50 @@ export default [
   ]
  },
  {
+  "id": "21.06#t2",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "Si α = 0,6 y la eficiencia es constante, ¿cuál es la elasticidad de la tasa de cobertura respecto a V/U?",
+  "a": "**−0,6.** q = Aθ elevado a −α.",
+  "opciones": [
+   "0,4",
+   "−0,4",
+   "−0,6",
+   "0,6 en valor firmado"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la elasticidad de f.",
+   "La cobertura divide M por V.",
+   "q = Aθ elevado a −α.",
+   "Al subir la tensión cae q."
+  ]
+ },
+ {
+  "id": "21.06#t3",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "Una vacante cuesta 30 € por periodo y la contratación vale 150 €. En el modelo simple de entrada libre, ¿qué cobertura equilibra?",
+  "a": "**20 %.** q = 30/150.",
+  "opciones": [
+   "20 %",
+   "80 % por periodo",
+   "5 %",
+   "50 % de las vacantes"
+  ],
+  "correcta": 0,
+  "porque": [
+   "q = 30/150.",
+   "Es la probabilidad de quedar sin cubrir.",
+   "El cociente inverso vale cinco, no cinco por ciento.",
+   "Implicaría un beneficio esperado positivo."
+  ]
+ },
+ {
   "id": "21.07#0",
   "codigo": "21.07",
   "bloque": 21,
@@ -16903,6 +17275,24 @@ export default [
   "titulo": "Curva de Beveridge",
   "q": "¿Qué ocurre si sube s con f constante?",
   "a": "Aumenta la tasa de paro estacionaria."
+ },
+ {
+  "id": "21.07#2",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "¿Puede mantenerse el paro de equilibrio y aumentar la rotación?",
+  "a": "Sí. Multiplicar s y f por un mismo factor positivo, manteniendo probabilidades válidas, deja fijo s/(s+f). En equilibrio crecen ambos flujos si el factor supera uno."
+ },
+ {
+  "id": "21.07#3",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "¿Por qué puede aparecer un bucle en el gráfico de paro y vacantes?",
+  "a": "Las vacantes se ajustan con rapidez y el paro acumula flujos. El desfase entre ambos permite recorrer caminos distintos al entrar y salir de una recesión."
  },
  {
   "id": "21.07#t0",
@@ -16949,6 +17339,50 @@ export default [
   ]
  },
  {
+  "id": "21.07#t2",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "Con 900 ocupados, 100 parados y 45 vacantes, ¿cuántas vacantes hay por 100 activos?",
+  "a": "**4,5.** 45/1.000 × 100.",
+  "opciones": [
+   "4,5",
+   "4,76 por cada 100",
+   "5",
+   "45 por cada 100"
+  ],
+  "correcta": 0,
+  "porque": [
+   "45/1.000 × 100.",
+   "Divide por ocupados más vacantes.",
+   "Usa solo ocupados.",
+   "Mide vacantes por parado."
+  ]
+ },
+ {
+  "id": "21.07#t3",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "Si s = 0,03 y f = 0,27, ¿qué fracción de la distancia al equilibrio queda después de dos periodos?",
+  "a": "**49 %.** 0,7 al cuadrado.",
+  "opciones": [
+   "70 %",
+   "30 % del desnivel inicial",
+   "49 %",
+   "10 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Solo ha pasado un periodo.",
+   "Es la fracción corregida en un periodo.",
+   "0,7 al cuadrado.",
+   "Es la tasa estacionaria de paro."
+  ]
+ },
+ {
   "id": "21.08#0",
   "codigo": "21.08",
   "bloque": 21,
@@ -16965,6 +17399,24 @@ export default [
   "titulo": "Negociación salarial y rigidez nominal",
   "q": "¿Qué índice elegirías para medir poder de compra?",
   "a": "Uno de precios de consumo representativo de la cesta del trabajador."
+ },
+ {
+  "id": "21.08#2",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "¿Puede un acuerdo aumentar el salario y reducir el excedente conjunto?",
+  "a": "Sí. Si mejora b con y y k fijos, aumenta el salario y disminuye y − k − b. Parte del aumento compensa la mejor alternativa."
+ },
+ {
+  "id": "21.08#3",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "¿Qué cambia si existe un salario mínimo entre la solución interior y el máximo viable de la empresa?",
+  "a": "En esta negociación con una única hora y alternativas dadas, el máximo restringido se alcanza en ese mínimo. Si supera y − k no hay acuerdo viable."
  },
  {
   "id": "21.08#t0",
@@ -17011,6 +17463,50 @@ export default [
   ]
  },
  {
+  "id": "21.08#t2",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "Si β = 0,4 y solo aumenta en 5 € la alternativa de la empresa, ¿cómo cambia el salario de Nash en un acuerdo interior?",
+  "a": "**Baja 2 €.** −0,4 × 5 = −2.",
+  "opciones": [
+   "Sube 3 €",
+   "Baja 5 € por hora",
+   "Sube 2 €",
+   "Baja 2 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Sería la respuesta a una mejora de b.",
+   "El cambio de excedente se reparte.",
+   "Invierte el signo.",
+   "−0,4 × 5 = −2."
+  ]
+ },
+ {
+  "id": "21.08#t3",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "Con y = 24, k = 6 y b = 19, ¿qué intervalo salarial deja a ambas partes al menos como en su alternativa?",
+  "a": "**Ninguno.** El excedente es −1.",
+  "opciones": [
+   "Entre 18 y 19 €",
+   "Ninguno",
+   "De 19 hasta 24 €",
+   "Solo el punto medio de 18,50 €"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El trabajador exige 19 y la empresa acepta como máximo 18.",
+   "El excedente es −1.",
+   "Ignora k.",
+   "Las dos partes perderían."
+  ]
+ },
+ {
   "id": "21.09#0",
   "codigo": "21.09",
   "bloque": 21,
@@ -17027,6 +17523,24 @@ export default [
   "titulo": "Participación de las rentas laborales",
   "q": "¿Por qué puede variar la cuota al cambiar de VAB a PIB?",
   "a": "El PIB incorpora impuestos netos de subvenciones sobre los productos."
+ },
+ {
+  "id": "21.09#2",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "¿Por qué una imputación al trabajo por cuenta propia deja inalterado el PIB?",
+  "a": "Reparte renta ya incluida en la producción entre trabajo propio y componente empresarial. Sumarla al PIB volvería a contar parte de la renta."
+ },
+ {
+  "id": "21.09#3",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "¿Qué ocurre con la cuota si se usa un denominador neto y se conserva la renta laboral positiva?",
+  "a": "Al descontar un consumo de capital fijo positivo se reduce el denominador. Si sigue siendo positivo, la cuota aumenta. Hay que declarar la convención bruta o neta."
  },
  {
   "id": "21.09#t0",
@@ -17073,6 +17587,50 @@ export default [
   ]
  },
  {
+  "id": "21.09#t2",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "Si D.1/PIB es 50 %, A/H = 0,2 y r = 0,6, ¿qué cuota ampliada resulta?",
+  "a": "**56 %.** 50 × (1 + 0,6 × 0,2).",
+  "opciones": [
+   "60 %",
+   "56 %",
+   "62 % del PIB",
+   "53 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Supone r = 1.",
+   "50 × (1 + 0,6 × 0,2).",
+   "Suma doce puntos sin aplicar la cuota inicial.",
+   "Reduce a la mitad la imputación."
+  ]
+ },
+ {
+  "id": "21.09#t3",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "La cuota asalariada es 40 % y A/H = 0,25. ¿Qué valor de r eleva la cuota al 48 %?",
+  "a": "**0,80.** 8 puntos entre 10 puntos por unidad.",
+  "opciones": [
+   "1,20",
+   "0,20",
+   "1,00 por hora propia",
+   "0,80"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el factor de aumento de la cuota.",
+   "Falta dividir el cambio relativo por A/H.",
+   "Daría 50 %.",
+   "8 puntos entre 10 puntos por unidad."
+  ]
+ },
+ {
   "id": "21.10#0",
   "codigo": "21.10",
   "bloque": 21,
@@ -17089,6 +17647,24 @@ export default [
   "titulo": "Automatización, inteligencia artificial y empleo",
   "q": "¿Cuándo aumentan las horas pese al ahorro unitario?",
   "a": "Cuando la expansión de la producción compensa con exceso el menor tiempo por unidad."
+ },
+ {
+  "id": "21.10#2",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "¿Qué sesgo introduce medir solo el tiempo de los expedientes aceptados al primer intento?",
+  "a": "Excluye intentos fallidos y su retrabajo. Si las tasas de rechazo cambian, también cambia la selección. Dividiría todas las horas invertidas por los expedientes válidos y seguiría los pendientes."
+ },
+ {
+  "id": "21.10#3",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "¿Por qué asignar la herramienta a equipos completos puede exigir más observaciones?",
+  "a": "Las personas de un equipo comparten prácticas y sus resultados están correlacionados. La información independiente depende en gran medida del número de equipos asignados."
  },
  {
   "id": "21.10#t0",
@@ -17132,6 +17708,50 @@ export default [
    "Es la fracción de horas que queda por unidad.",
    "0,8 × 1,05 = 0,84.",
    "0,8 × 1,25 = 1."
+  ]
+ },
+ {
+  "id": "21.10#t2",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "Un intento dura 6 horas y se acepta con probabilidad 0,8. Si se repite desde cero hasta acertar, ¿cuántas horas se esperan por entrega?",
+  "a": "**7,5 horas.** 6/0,8 = 7,5.",
+  "opciones": [
+   "4,8 horas",
+   "7,2 horas",
+   "7,5 horas",
+   "6 horas por entrega válida"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Multiplicar por la probabilidad infravalora el esfuerzo.",
+   "Solo añade una ronda de posibles rechazos.",
+   "6/0,8 = 7,5.",
+   "Es el coste de un intento."
+  ]
+ },
+ {
+  "id": "21.10#t3",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "Con 1.000 horas disponibles, 100 fijas y 9 por entrega válida, ¿qué producción cabe?",
+  "a": "**100 entregas.** (1.000 − 100)/9.",
+  "opciones": [
+   "100 entregas",
+   "111 entregas completas",
+   "90 informes",
+   "122 informes en total"
+  ],
+  "correcta": 0,
+  "porque": [
+   "(1.000 − 100)/9.",
+   "Olvida la implantación.",
+   "Descuenta dos veces parte de la capacidad.",
+   "Suma las horas fijas a las disponibles."
   ]
  },
  {

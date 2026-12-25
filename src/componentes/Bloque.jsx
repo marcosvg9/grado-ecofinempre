@@ -58,6 +58,7 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
       <h1 className="titular">{bloque.nombre}</h1>
       <p className="nucleo">{bloque.resumen}</p>
 
+      {bloque.id===21 && <a className="abrirPractica" href="#/ficha/21.04"><span>10 seminarios · 30 ejercicios de cálculo</span><b>Proyecto salarial de la CNTR →</b></a>}
       {bloque.area==="avance"&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+id}><span>Datos reales · Ejercicio resuelto · R y Python</span><b>Simular este caso →</b></a>}
       <div className="barraProgreso">
         <span className="cuenta">

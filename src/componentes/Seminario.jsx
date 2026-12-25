@@ -1,0 +1,71 @@
+import React, { useState } from "react";
+import { corregir } from "../avanzado/correccion.js";
+
+const formato = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2, useGrouping: false });
+
+function Intento({ caso }) {
+  const [datos, editar] = useState({});
+  const [revisado, revisar] = useState(false);
+  const [ver, mostrar] = useState(false);
+  const estados = caso.campos.map(([,valor], i) => corregir(datos[i] ?? "", valor));
+  const completo = estados.every(x => x === "acierto");
+  return <>
+    <p className="parrafo">{caso.enunciado}</p>
+    <p className="instruccionTaller">Redondea solo al final a dos decimales. Usa coma o punto, sin unidades ni separador de miles.</p>
+    <form onSubmit={e => { e.preventDefault(); revisar(true); }}>
+      <div className="camposTaller">
+        {caso.campos.map(([nombre,,ayuda],i) =>
+          <label key={i}>{nombre}
+            <input type="text" inputMode={caso.negativos ? "text" : "decimal"} autoComplete="off"
+              aria-invalid={revisado && estados[i] !== "acierto"}
+              value={datos[i] ?? ""} onChange={e => {
+                editar({...datos,[i]:e.target.value});
+                revisar(false);
+              }}/>
+            {revisado && <span className={estados[i]}>{estados[i] === "acierto" ? "Correcto" :
+              estados[i] === "formato" ? "Introduce un número." : ayuda}</span>}
+          </label>)}
+      </div>
+      <div className="accionesTaller">
+        <button className="boton" type="submit">Comprobar cálculos</button>
+        <button className="botonMini" type="button" aria-expanded={ver} onClick={() => mostrar(!ver)}>{ver ? "Ocultar solución" : "Ver solución razonada"}</button>
+      </div>
+      <div role="status">{revisado && (completo ? "Todos los cálculos cuadran. Contrasta tu interpretación con la solución." :
+        "Revisa las indicaciones bajo cada respuesta.")}</div>
+    </form>
+    <details><summary>Pista</summary><p>{caso.pista}</p></details>
+    {ver && <div className="solucionTaller">
+      {caso.campos.map(([nombre,valor]) => <div key={nombre}>{nombre} · <b>{formato.format(valor)}</b></div>)}
+      {caso.solucion.map(p => <p key={p}>{p}</p>)}
+    </div>}
+  </>;
+}
+
+export default function Seminario({ casos, codigo }) {
+  const [indice, elegir] = useState(0);
+  return <div className="seminario">
+    <div className="accionesTaller" role="group" aria-label="Elige un caso">
+      {casos.map(({nombre},i) => <button type="button" className="botonMini" key={nombre}
+        aria-pressed={i===indice} onClick={()=>elegir(i)}>{nombre}</button>)}
+    </div>
+    <Intento key={codigo+"-"+indice} caso={casos[indice]} />
+    <small>Práctica sin nota. Al cambiar de caso se borran las respuestas del ejercicio.</small>
+  </div>;
+}
+
+export function Replica({ archivos }) {
+  return <div className="replicaTaller">
+    <p className="parrafo">Los dos programas incluyen la serie completa. Puedes ejecutarlos sin conexión con Python 3 o R base.</p>
+    <div className="descargasAv">
+      {["py","R","csv"].map(ext=><a key={ext} className="descargaAv" download={"proyecto-cntr."+ext}
+        href={"data:"+(ext==="csv"?"text/csv":"text/plain")+";charset=utf-8,"+encodeURIComponent(archivos[ext])}>
+        {{py:"Python",R:"R",csv:"Datos CSV"}[ext]} ↓</a>)}
+      <a href="#/laboratorio/avanzado/21">Abrir simulador →</a>
+    </div>
+    {["py","R"].map(ext=><details key={ext}>
+      <summary>Ver código en {ext==="py"?"Python":"R"}</summary>
+      <p>Ejecuta <code>{ext==="py"?"python3 proyecto-cntr.py":"Rscript --vanilla proyecto-cntr.R"}</code> en la carpeta de descarga.</p>
+      <pre tabIndex={0}><code>{archivos[ext]}</code></pre>
+    </details>)}
+  </div>;
+}

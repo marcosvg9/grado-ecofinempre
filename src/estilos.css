@@ -334,6 +334,7 @@ p.parrafo, .errorD, .respuesta, .fuente, .destacado .lista li {
 
 /* --- Referencias cruzadas entre fichas --- */
 .refFicha { color: var(--acento); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--acento) 35%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fuente .refFicha { white-space: normal; overflow-wrap: anywhere; }
 .refFicha:hover { border-bottom-color: var(--acento); background: color-mix(in srgb, var(--acento) 9%, transparent); }
 b .refFicha, i .refFicha { color: inherit; border-bottom-color: color-mix(in srgb, currentColor 40%, transparent); }
 b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
@@ -397,3 +398,26 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .rutaAviso { font-size: 15px; line-height: 1.6; color: var(--tinta2); margin: 22px 0; }
 .rutaPie { font-size: 13px; line-height: 1.65; color: var(--tinta2); opacity: .85; margin-top: 34px; border-top: 1px solid var(--linea); padding-top: 14px; }
 .rutaPie b { font-family: var(--mono); font-size: 12px; color: var(--tinta); font-weight: 600; }
+
+/* Seminarios de especialización */
+.atajosTaller,.accionesTaller { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 16px; }
+.atajosTaller .botonMini,.accionesTaller .botonMini { margin:0; padding:9px 12px; font-size:14px; }
+.atajosTaller + .seccion, .atajosTaller ~ .seccion { scroll-margin-top: 85px; }
+.seminario { border:1px solid var(--linea); padding:clamp(14px,3vw,26px); background:var(--papel2); line-height:1.55; }
+.seminario [aria-pressed=true] { border-color:var(--acento); color:var(--acento); font-weight:bold; box-shadow:inset 0 -2px var(--acento); }
+.instruccionTaller,.seminario small { color:var(--tinta2); font-size:14px; }
+.camposTaller { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; margin:18px 0; }
+.camposTaller label { font-size:15px; font-weight:600; }
+.camposTaller input { box-sizing:border-box; display:block; width:100%; font:16px var(--mono); color:var(--tinta); border:1px solid var(--tinta2); padding:10px; margin:6px 0; background:var(--papel2); }
+.camposTaller span,.seminario [role=status] { font-size:14px; font-weight:normal; color:var(--alerta); }
+.camposTaller .acierto,.seminario [role=status],.seminario summary { color:var(--acento); }
+.seminario summary { cursor:pointer; padding:8px 0; font-weight:600; }
+.solucionTaller { margin:10px 0; border-left:3px solid var(--acento); padding:0 0 0 16px; }
+
+
+.replicaTaller { margin:18px 0; padding:16px; background:var(--papel2); border:1px solid var(--linea); }
+.replicaTaller pre { overflow:auto; max-height:380px; font:13px/1.6 var(--mono); }
+.replicaTaller summary { color:var(--acento); cursor:pointer; padding:8px 0; }
+.replicaTaller p { overflow-wrap:anywhere; }
+.replicaTaller .descargasAv { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.replicaTaller a { color:var(--acento); font-weight:600; }
