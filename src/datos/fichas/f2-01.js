@@ -7,7 +7,7 @@ export default {
   bloque: "Microeconomía",
   tiempo: "3 h",
   nucleo:
-    "La utilidad no mide satisfacción: es una representación numérica de un orden de preferencias, única salvo transformación monótona creciente. Todo lo que la teoría del consumidor predice depende de ese orden y de la restricción presupuestaria, no de los números concretos que se le asignen.",
+    "La utilidad no mide satisfacción: es una representación numérica de un orden de preferencias, única salvo transformación estrictamente creciente. Todo lo que la teoría del consumidor predice depende de ese orden y de la restricción presupuestaria, no de los números concretos que se le asignen.",
   requiere: "1.01 Escasez y coste de oportunidad",
   abre: "2.02 Elección del consumidor · 2.03 Slutsky",
   secciones: [
@@ -18,8 +18,8 @@ export default {
           tipo: "parrafos",
           items: [
             "La teoría del consumidor parte de una relación de preferencia sobre cestas de bienes y de unos axiomas que la hacen manejable. **Completitud**: dadas dos cestas, el consumidor sabe cuál prefiere o si le son indiferentes. **Transitividad**: si prefiere A a B y B a C, prefiere A a C. Añadiendo **continuidad**, se demuestra que la relación admite una representación mediante una función de utilidad. Ese es el resultado que legitima todo lo demás.",
-            "El punto que conviene fijar desde el principio, y que evita casi todas las confusiones posteriores, es que **la utilidad es ordinal**. Si U representa unas preferencias y f es una transformación monótona creciente, entonces f∘U representa exactamente las mismas preferencias. Los números no tienen significado propio: solo importa el orden que inducen. Decir que una cesta da 100 «utilidades» y otra 50 no significa que la primera guste el doble; significa únicamente que se prefiere.",
-            "Sobre esa base se añaden dos supuestos con contenido económico. La **monotonía** —más es mejor— implica que las curvas de indiferencia tienen pendiente negativa. La **convexidad** de las preferencias —las cestas equilibradas se prefieren a las extremas— implica que esas curvas son convexas hacia el origen, y es lo que garantiza que el óptimo sea interior y único en los casos habituales.",
+            "El punto que conviene fijar desde el principio, y que evita casi todas las confusiones posteriores, es que **la utilidad es ordinal**. Si U representa unas preferencias y f es una transformación estrictamente creciente, entonces f∘U representa exactamente las mismas preferencias. Los números no tienen significado propio: solo importa el orden que inducen. Decir que una cesta da 100 «utilidades» y otra 50 no significa que la primera guste el doble; significa únicamente que se prefiere.",
+            "Sobre esa base se añaden dos supuestos con contenido económico. La **monotonía** —más es mejor— implica que las curvas de indiferencia tienen pendiente negativa. La **convexidad** de las preferencias —las cestas equilibradas se prefieren a las extremas— implica que esas curvas son convexas hacia el origen, si ambos bienes son deseables. La convexidad estricta asegura unicidad si existe óptimo. Puede haber soluciones de esquina y la tangencia exige interioridad y regularidad.",
             "La pendiente de una curva de indiferencia es la **relación marginal de sustitución**: cuántas unidades del segundo bien compensan exactamente la pérdida de una unidad del primero. Se obtiene diferenciando la utilidad a lo largo de la curva, y resulta ser el cociente de utilidades marginales. **Ese cociente sí es invariante ante transformaciones monótonas**, a diferencia de las utilidades marginales por separado, y por eso es la magnitud con contenido económico.",
             "La **restricción presupuestaria** es el otro elemento y es puramente contable: el gasto no puede superar a la renta. Con dos bienes define una recta cuya pendiente es el cociente de precios cambiado de signo. Ese cociente es un **precio relativo**, y es la información económicamente relevante: multiplicar todos los precios y la renta por la misma constante deja el conjunto presupuestario inalterado. La demanda es homogénea de grado cero en precios y renta, lo que equivale a decir que **el consumidor no sufre ilusión monetaria**.",
           ],
@@ -34,13 +34,13 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Función de utilidad", sub: "Representa un orden, no una magnitud cardinal.", cols: ["$U(x_1, x_2)$ tal que $A \\succeq B \\Leftrightarrow U(A) \\geq U(B)$"] },
-            { nom: "Invarianza ordinal", sub: "f monótona creciente.", cols: ["U y f∘U representan las mismas preferencias"] },
+            { nom: "Invarianza ordinal", sub: "f estrictamente creciente.", cols: ["U y f∘U representan las mismas preferencias"] },
             { nom: "Utilidad marginal", sub: "No es invariante: depende de la representación.", cols: ["$\\mathrm{UMg}_i = \\dfrac{\\partial U}{\\partial x_i}$"] },
             { nom: "Relación marginal de sustitución", sub: "Sí es invariante. Es la pendiente de la indiferencia.", cols: ["$\\mathrm{RMS} = -\\dfrac{dx_2}{dx_1} = \\dfrac{\\mathrm{UMg}_1}{\\mathrm{UMg}_2}$"] },
-            { nom: "Restricción presupuestaria", sub: "Pendiente igual al precio relativo.", cols: ["$p_1 x_1 + p_2 x_2 = m$"] },
+            { nom: "Restricción presupuestaria", sub: "Pendiente igual al precio relativo.", cols: ["$p_1 x_1 + p_2 x_2 \\leq m$ (igualdad con no saciedad local)"] },
             { nom: "Homogeneidad de grado cero", sub: "Ausencia de ilusión monetaria.", cols: ["$x(\\lambda p, \\lambda m) = x(p, m)\\ \\forall \\lambda > 0$"] },
           ],
-          nota: "Comprobación de la invarianza de la RMS: si $V = f(U)$, entonces $\\partial V/\\partial x_i = f'(U)\\,\\partial U/\\partial x_i$, y al calcular el cociente el factor $f'(U)$ **se cancela**. Es la razón formal de que la RMS tenga contenido económico y las utilidades marginales no.",
+          nota: "Comprobación de la invarianza de la RMS: si $V = f(U)$, con f diferenciable, derivada positiva y denominador no nulo, entonces $\\partial V/\\partial x_i = f'(U)\\,\\partial U/\\partial x_i$, y al calcular el cociente el factor $f'(U)$ **se cancela**. Es la razón formal de que la RMS tenga contenido económico y las utilidades marginales no.",
         },
       ],
     },
@@ -65,7 +65,7 @@ export default {
             ["Utilidad alcanzada", "$\\sqrt{15 \\times 10}$", "12,247"],
             ["Comprobación del gasto", "4·15 + 6·10", "120 ✓"],
           ],
-          nota: "Fíjate en el reparto: **60 € en x y 60 € en y**, exactamente la mitad de la renta en cada bien. Es una propiedad general de las preferencias Cobb-Douglas: los exponentes son directamente las **proporciones de gasto**, con independencia de los precios. De ahí que se usen tanto para calibrar modelos con datos de estructura de gasto.",
+          nota: "Fíjate en el reparto: **60 € en x y 60 € en y**, exactamente la mitad de la renta en cada bien. Es una propiedad general de las preferencias Cobb-Douglas: los exponentes divididos por su suma son las **proporciones de gasto**, con independencia de los precios. De ahí que se usen tanto para calibrar modelos con datos de estructura de gasto.",
         },
         {
           tipo: "parrafos",
@@ -81,7 +81,7 @@ export default {
             ["Cobb-Douglas", "$x^a y^b$", "Proporciones de gasto constantes"],
             ["Sustitutivos perfectos", "a·x + b·y", "RMS constante: solución de esquina salvo coincidencia"],
             ["Complementarios perfectos", "mín(a·x, b·y)", "Proporciones fijas: no hay sustitución"],
-            { celdas: ["Cuasilineal", "v(x) + y", "Sin efecto renta sobre x"], clase: "total" },
+            { celdas: ["Cuasilineal", "v(x) + y", "Sin efecto renta sobre x mientras y sea positivo"], clase: "total" },
           ],
           nota: "Las **cuasilineales** son la herramienta habitual cuando se quiere aislar el efecto sustitución del de renta, y aparecerán en el análisis de excedente de la ficha 1.04. Los **complementarios perfectos** son el caso en el que la RMS no está definida en el vértice, lo que obliga a resolver por la restricción de proporciones y no por tangencia.",
         },
@@ -129,7 +129,7 @@ export default {
           lista: [
             "El objetivo teórico de un índice de precios de consumo es el **índice del coste de la vida**: el cociente entre el gasto mínimo necesario para alcanzar un nivel de utilidad dado con los precios nuevos y con los antiguos. Es directamente la función de gasto derivada del problema de esta ficha.",
             "Ese índice **no es observable**, porque exigiría conocer las preferencias. Los índices que se calculan —Laspeyres, Paasche, Fisher— son aproximaciones cuyas propiedades se estudian precisamente en relación con ese ideal teórico.",
-            "La estructura de gasto que **pondera** el IPC procede de la Encuesta de Presupuestos Familiares y clasifica el consumo por finalidad según la **COICOP**. Esas ponderaciones son, en el lenguaje de esta ficha, las proporciones de gasto que en el caso Cobb-Douglas coinciden con los exponentes de la función de utilidad.",
+            "La estructura de gasto que **pondera** el IPC se estima con las cuentas nacionales y fuentes complementarias, como la Encuesta de Presupuestos Familiares y clasifica el consumo por finalidad según la **COICOP**. Esas ponderaciones son, en el lenguaje de esta ficha, las proporciones de gasto que en el caso Cobb-Douglas coinciden con los exponentes normalizados de la función de utilidad.",
             "La **homogeneidad de grado cero** tiene su reflejo directo en la construcción de índices: lo relevante son los precios relativos y el nivel general, y por eso un índice se normaliza a una base sin que ello altere la información que contiene.",
             "Y el **consumo final efectivo de los hogares** amplía el concepto de consumo incorporando las transferencias sociales en especie, reconociendo que el bienestar del hogar depende también de bienes que no compra directamente.",
           ],
@@ -144,7 +144,7 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "U = x·y y V = 3·ln(x·y) + 7. ¿Representan las mismas preferencias?", a: "Sí. V es una transformación monótona creciente de U, así que induce el mismo orden sobre las cestas y da lugar a las mismas elecciones óptimas." },
+            { q: "Para x e y positivos, U = x·y y V = 3·ln(x·y) + 7. ¿Representan las mismas preferencias?", a: "Sí. V es una transformación estrictamente creciente de U, así que induce el mismo orden sobre las cestas y da lugar a las mismas elecciones óptimas." },
             { q: "$U = x^{0{,}3} y^{0{,}7}$, $m = 500$, $p_x = 5$, $p_y = 10$. ¿Cesta óptima?", a: "En Cobb-Douglas los exponentes son las proporciones de gasto: 150 € en x y 350 € en y. Por tanto x = 30 e y = 35." },
             { q: "¿Por qué la RMS tiene contenido económico y la utilidad marginal no?", a: "Porque al aplicar una transformación monótona V = f(U), ambas utilidades marginales se multiplican por f′(U), factor que se cancela en el cociente. La RMS es invariante; los niveles, no." },
             { q: "Todos los precios y la renta se duplican. ¿Qué le pasa a la demanda?", a: "Nada: la demanda es homogénea de grado cero. El conjunto presupuestario es idéntico, porque solo dependen de precios relativos y de renta real. Es la ausencia de ilusión monetaria." },
@@ -169,14 +169,14 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "La utilidad es única salvo transformación monótona creciente, así que lo único invariante —y por tanto lo único con contenido— es qué va antes y qué va después.",
+                "La utilidad es única salvo transformación estrictamente creciente, así que lo único invariante —y por tanto lo único con contenido— es qué va antes y qué va después.",
                 "La utilidad marginal tampoco es invariante: cambia al reescribir la función que representa las mismas preferencias. Lo invariante es su cociente, la relación marginal de sustitución.",
                 "El bienestar no es comparable ni siquiera dentro de la misma persona en esta escala, y mucho menos entre personas distintas.",
                 "Los números no miden satisfacción: representan un orden. Con $V = U^2$ los mismos gustos darían 100 y 400, y nadie diría que ahora gusta cuatro veces más.",
               ],
             },
             {
-              q: "En el óptimo del consumidor la relación marginal de sustitución iguala al cociente de precios. ¿Qué es eso?",
+              q: "En un óptimo interior regular del consumidor la relación marginal de sustitución iguala al cociente de precios. ¿Qué es eso?",
               opciones: [
                 "El resultado de optimizar: iguala gustos y precio relativo",
                 "Un supuesto del modelo, necesario para que haya solución",

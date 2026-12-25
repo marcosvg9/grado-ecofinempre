@@ -44,10 +44,10 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Ventaja competitiva", sub: "Definición económica, no descriptiva.", cols: ["Diferencial = ROIC − WACC > 0"] },
+            { nom: "Ventaja competitiva", sub: "Indicio de creación de valor, a contrastar con rivales y persistencia.", cols: ["Diferencial = ROIC − WACC > 0"] },
             { nom: "Beneficio económico anual", sub: "El EVA de la ficha 7.05.", cols: ["BE = (ROIC − WACC) × Capital invertido"] },
             { nom: "Valor de la ventaja", sub: "Lo que vale que el diferencial persista n años.", cols: ["$V = \\mathrm{BE}\\,\\dfrac{1 - (1+\\mathrm{WACC})^{-n}}{\\mathrm{WACC}}$"] },
-            { nom: "Erosión del diferencial", sub: "La competencia lo reduce a tasa constante.", cols: ["$\\text{Diferencial}_t = \\text{Diferencial}_0 (1-\\delta)^t$"] },
+            { nom: "Erosión del diferencial", sub: "La competencia lo reduce a tasa constante.", cols: ["$\\text{Diferencial}_t = \\text{Diferencial}_1 (1-\\delta)^{t-1}$"] },
             { nom: "Período de ventaja competitiva", sub: "Lo que el mercado descuenta implícitamente.", cols: ["El n que hace que el valor calculado iguale al valor de mercado"] },
             { nom: "Rentabilidad sobre el capital invertido", sub: "Se compara siempre contra el WACC, no contra cero.", cols: ["ROIC = NOPAT / (Fondos propios + Deuda con coste)"] },
           ],
@@ -91,7 +91,7 @@ export default {
             ["8", "2,3 p.p.", "2,3 M€", "11,3 %"],
             { celdas: ["12", "0,9 p.p.", "0,9 M€", "9,9 %"], clase: "total" },
           ],
-          nota: "Al cabo de doce años la empresa apenas cubre su coste de capital, sin haber cometido ningún error: **basta con que la competencia haga su trabajo**. El valor actual de toda la serie es de unos 42 millones, equivalente a mantener el diferencial íntegro durante cinco años. Ese es el orden de magnitud que la evidencia empírica sobre reversión de la rentabilidad respalda para una empresa media.",
+          nota: "Al cabo de doce años la empresa apenas cubre su coste de capital, sin haber cometido ningún error: **basta con que la competencia haga su trabajo**. El primer pago es de 11 M€ al final del año 1. Si la erosión continúa indefinidamente, el valor actual es 11 / (1,09 − 0,80) = **37,93 M€**, inferior a los 42,79 M€ de cinco pagos completos.",
         },
         {
           tipo: "parrafos",
@@ -142,10 +142,10 @@ export default {
             "El SEC 2010 introdujo un cambio importante en el tratamiento de los activos que sostienen las ventajas competitivas.",
           ],
           lista: [
-            "El cambio más relevante respecto al sistema anterior fue **capitalizar la investigación y desarrollo**. La I+D dejó de ser consumo intermedio y pasa a ser formación de capital, dentro de los productos de propiedad intelectual (AN.117). Es inversión, no gasto corriente, y eleva el nivel del PIB.",
+            "El cambio más relevante respecto al sistema anterior fue **capitalizar la investigación y desarrollo**. La I+D que genera beneficios económicos futuros se registra como formación de capital, dentro de los productos de propiedad intelectual (AN.117). Es inversión, no gasto corriente, y eleva el nivel del PIB.",
             "Junto a la I+D, esa categoría incluye la **prospección minera, el software y las bases de datos, y los originales de obras recreativas y literarias**. Son precisamente el tipo de recursos que el marco de esta ficha identifica como fuente de ventaja sostenible.",
             "Sigue habiendo, con todo, una frontera: el **capital organizativo** —rutinas, procesos, conocimiento tácito, cultura— no se reconoce como activo en cuentas nacionales, igual que el PGC no permite activar la marca generada internamente. La literatura sobre **intangibles no medidos** sostiene que esa omisión infravalora la inversión efectiva de las economías avanzadas de forma apreciable.",
-            "El **fondo de comercio adquirido (AN.223)** sí se reconoce, pero solo cuando se materializa en una transacción. Es la misma asimetría de la ficha 5.01: la contabilidad prefiere omitir un valor real antes que registrar uno estimado.",
+            "El **fondo de comercio adquirido (AN.23, junto con los activos de marketing)** sí se reconoce, pero solo cuando se materializa en una transacción. Es la misma asimetría de la ficha 5.01: la contabilidad prefiere omitir un valor real antes que registrar uno estimado.",
             "La consecuencia es que **las diferencias de productividad entre empresas y entre países se explican en parte por activos que ningún sistema contable mide**, y ese es uno de los argumentos habituales en el debate sobre la medición del crecimiento en economías intensivas en intangibles.",
           ],
           cierre:
@@ -162,7 +162,7 @@ export default {
             { q: "Un recurso es valioso y raro pero fácil de imitar. ¿Qué genera?", a: "Una ventaja competitiva temporal, que durará lo que tarden los competidores en replicarlo. No es despreciable, pero no debe valorarse como si fuera permanente." },
             { q: "Capital invertido 50 M€, ROIC 16 %, WACC 10 %. ¿Cuánto vale una ventaja de 8 años?", a: "El diferencial es de 6 puntos, es decir 3 M€ anuales. El valor actual a 10 % durante 8 años es 3 × 5,3349 = 16,0 M€." },
             { q: "¿Por qué las capacidades son mejor fuente de ventaja que los recursos?", a: "Porque los recursos se compran y los competidores también pueden adquirirlos. Las capacidades residen en rutinas organizativas construidas en el tiempo, con ambigüedad causal y complejidad social, lo que las hace mucho más costosas de replicar." },
-            { q: "¿Cómo se comprueba objetivamente si una empresa tiene ventaja competitiva?", a: "Si su ROIC supera de forma persistente a su WACC y a la rentabilidad media de sus competidores del mismo sector. Una rentabilidad alta puntual puede deberse al sector, al ciclo o a la contabilidad." },
+            { q: "¿Qué indicios financieros apoyarían la existencia de una ventaja competitiva?", a: "Si su ROIC supera de forma persistente a su WACC y a la rentabilidad media de sus competidores del mismo sector. Una rentabilidad alta puntual puede deberse al sector, al ciclo o a la contabilidad." },
             { q: "¿Qué cambió el SEC 2010 respecto a la I+D?", a: "Pasó de tratarse como consumo intermedio a capitalizarse como formación de capital, dentro de los productos de propiedad intelectual. Es inversión y eleva el nivel del PIB. El capital organizativo, en cambio, sigue sin reconocerse." },
           ],
         },
@@ -175,7 +175,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una empresa tiene un servicio de atención al cliente excelente. ¿Es una ventaja competitiva?",
+              q: "Una empresa tiene un servicio de atención al cliente excelente. ¿Puede sostener una ventaja competitiva duradera?",
               opciones: [
                 "Solo si es mejor que la rival y difícil de imitar",
                 "Sí: es claramente una fortaleza de la empresa",
@@ -207,7 +207,7 @@ export default {
               ],
             },
             {
-              q: "Una empresa posee una tecnología valiosa, rara e inimitable, y sin embargo no obtiene rentabilidad superior. ¿Qué puede fallar?",
+              q: "Una empresa posee una tecnología valiosa, rara e inimitable, y sin embargo no obtiene rentabilidad superior. ¿Qué dimensión de VRIO queda por comprobar?",
               opciones: [
                 "Que la tecnología no esté patentada",
                 "Que el sector no sea rentable en su conjunto",
@@ -223,7 +223,7 @@ export default {
               ],
             },
             {
-              q: "¿Dónde suelen estar los recursos más difíciles de imitar?",
+              q: "¿Dónde es especialmente probable que opere la ambigüedad causal?",
               opciones: [
                 "En los activos tecnológicos protegidos por patentes",
                 "En la escala productiva, difícil de replicar por su coste",

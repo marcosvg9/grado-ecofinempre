@@ -39,9 +39,9 @@ export default {
             { nom: "Jerarquía", sub: "Estructura estrictamente anidada.", cols: ["Cada serie inferior pertenece a una sola superior: un árbol"] },
             { nom: "Estructura agrupada", sub: "Criterios cruzados.", cols: ["Región × producto: retícula, no árbol"] },
             { nom: "Series hoja", sub: "El nivel más desagregado.", cols: ["Todo lo demás se obtiene sumándolas"] },
-            { nom: "Previsiones base", sub: "El punto de partida.", cols: ["Cada serie prevista por separado: no cuadran entre sí"] },
+            { nom: "Previsiones base", sub: "El punto de partida.", cols: ["Las bases pueden ser incoherentes"] },
             { nom: "Incoherencia", sub: "El problema a resolver.", cols: ["La suma de las previsiones $\\neq$ previsión de la suma"] },
-            { nom: "Ruido y agregación", sub: "Por qué el total se prevé mejor.", cols: ["El coeficiente de variación cae con $1/\\sqrt k$"] },
+            { nom: "Ruido y agregación", sub: "Por qué el total se prevé mejor.", cols: ["Con hojas incorreladas de igual media positiva y varianza, CV(total) = CV(hoja) / √k"] },
             { nom: "Detalle y agregación", sub: "Por qué las hojas también importan.", cols: ["Un cambio de composición deja el total quieto"] },
             { nom: "Estructura declarada", sub: "Puede no ser la real.", cols: ["Choques comunes correlacionan ramas nominalmente separadas"] },
           ],
@@ -194,7 +194,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un servicio de estudios publica su previsión del PIB y, en el mismo documento, previsiones de consumo, inversión y sector exterior. ¿Qué hay que comprobar?",
+              q: "En previsiones a precios corrientes del PIB y la demanda, con importaciones restadas, ¿qué identidad se comprueba?",
               opciones: [
                 "Que todas usen el mismo horizonte temporal",
                 "Que cada una venga con su intervalo de confianza",
@@ -215,14 +215,14 @@ export default {
                 "El sector de actividad de la cadena",
                 "El número de niveles de la jerarquía, que no puede superar cuatro",
                 "La frecuencia de los datos, diaria o semanal",
-                "El tamaño: con miles de series no se puede invertir la matriz",
+                "El coste de estimar y utilizar una covarianza de gran dimensión",
               ],
               correcta: 3,
               porque: [
                 "El sector influye en los patrones, no en la viabilidad computacional.",
                 "No hay ningún límite de niveles: lo que crece es el producto de las dimensiones.",
                 "La frecuencia multiplica los datos y el problema de fondo es el número de series.",
-                "El tamaño: son decenas de miles de series, y cualquier método que exija invertir una matriz de esa dimensión resulta impracticable. Es una restricción práctica que decide antes que cualquier consideración estadística: hay métodos excelentes que no se pueden ejecutar a esa escala.",
+                "Hasta 25.000 combinaciones tienda-producto más los agregados exigen considerar costes de cálculo, regularización y métodos dispersos. La dimensión no prueba por sí sola la singularidad.",
               ],
             },
             {

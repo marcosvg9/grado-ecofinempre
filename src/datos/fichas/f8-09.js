@@ -18,10 +18,10 @@ export default {
           tipo: "parrafos",
           items: [
             "Una **opción de compra** da derecho, no obligación, a comprar un activo a un precio fijado. Una **opción de venta** da el derecho a venderlo. Esa asimetría entre derecho y obligación es lo que las distingue de los futuros y lo que hace que tengan precio: quien la compra paga una prima por poder elegir después, y quien la vende cobra esa prima a cambio de quedar sujeto a la decisión ajena.",
-            "El valor de una opción se descompone en dos partes. El **valor intrínseco** es lo que se obtendría ejerciéndola ahora, nunca negativo porque nadie ejerce en su contra. El **valor temporal** es lo que se paga por la posibilidad de que la situación mejore antes del vencimiento, y depende sobre todo de cuánto tiempo queda y de cuánto se mueve el subyacente. Una opción muy fuera de dinero tiene valor intrínseco cero y aun así cotiza a un precio positivo.",
+            "El valor de una opción se descompone en dos partes. El **valor intrínseco** es lo que se obtendría ejerciéndola ahora, nunca negativo porque nadie ejerce en su contra. El **valor temporal** es la prima menos el valor intrínseco. Puede ser negativo para una opción europea de venta muy dentro del dinero si los tipos son positivos, pues no cabe ejercerla de inmediato. Una opción muy fuera de dinero tiene valor intrínseco cero y aun así cotiza a un precio positivo.",
             "El resultado central de la teoría, y el que le valió el Nobel a Merton y Scholes, es que **el pago de una opción se puede replicar** con una cartera de subyacente y deuda que se reajusta continuamente. Si esa réplica existe, el precio de la opción tiene que ser el coste de construirla, porque en caso contrario habría arbitraje. Y de ese argumento sale una consecuencia contraria a la intuición: **la rentabilidad esperada del subyacente no aparece en la fórmula**. Dos inversores con opiniones opuestas sobre si la acción subirá deben coincidir en el precio de la opción.",
             "Lo que sí aparece es la **volatilidad**, y es el único parámetro no observable de la fórmula. De ahí que en la práctica se invierta el uso del modelo: en lugar de introducir una volatilidad para obtener un precio, se toma el precio de mercado y se despeja la **volatilidad implícita**. Black-Scholes funciona así menos como modelo de valoración y más como **lenguaje común de cotización**, igual que la TIR en renta fija.",
-            "El modelo descansa en supuestos que no se cumplen: volatilidad constante, rentabilidades con distribución lognormal, negociación continua sin costes y ausencia de saltos. La prueba más visible de que fallan es la **sonrisa de volatilidad**: si el modelo fuera correcto, todas las opciones sobre el mismo subyacente y vencimiento tendrían la misma volatilidad implícita, y en la práctica las de precio de ejercicio bajo cotizan con volatilidad implícita mayor. El mercado está cobrando más por la protección frente a caídas de lo que un modelo de distribución normal justificaría, porque sabe que las caídas bruscas son más frecuentes de lo que esa distribución predice.",
+            "El modelo descansa en supuestos que no se cumplen: volatilidad constante, precios lognormales y rentabilidades logarítmicas normales, negociación continua sin costes y ausencia de saltos. La prueba más visible de que fallan es la **sonrisa de volatilidad**: si el modelo fuera correcto, todas las opciones sobre el mismo subyacente y vencimiento tendrían la misma volatilidad implícita, y en la práctica las de precio de ejercicio bajo cotizan con volatilidad implícita mayor. El mercado está cobrando más por la protección frente a caídas de lo que un modelo de distribución normal justificaría, porque sabe que las caídas bruscas son más frecuentes de lo que esa distribución predice.",
           ],
         },
       ],
@@ -41,7 +41,7 @@ export default {
             { nom: "Delta", sub: "Cuántas unidades de subyacente replican la opción.", cols: ["$\\Delta = N(d_1)$ para la compra"] },
             { nom: "Vega", sub: "Sensibilidad a la volatilidad, siempre positiva.", cols: ["$\\dfrac{\\partial C}{\\partial \\sigma} > 0$ para compras y ventas"] },
           ],
-          nota: "La **paridad put-call** no depende de ningún modelo: se deduce solo de ausencia de arbitraje. Por eso es la primera comprobación de cualquier precio de opciones, y basta con valorar una de las dos para obtener la otra.",
+          nota: "La **paridad put-call** se deduce de la ausencia de arbitraje. Aquí se aplica a opciones europeas sin dividendos y con el mismo subyacente, ejercicio y vencimiento. El tipo se expresa en capitalización continua. Por eso es la primera comprobación de cualquier precio de opciones, y basta con valorar una de las dos para obtener la otra.",
         },
       ],
     },
@@ -67,7 +67,7 @@ export default {
             ["Precio de la opción de venta (paridad)", "11,84 − 100 + 96,08", "7,92 €"],
             ["Delta de la compra", "$N(d_1)$", "0,612"],
           ],
-          nota: "La opción está **en dinero** —el precio de ejercicio iguala al de la acción— así que su valor intrínseco es cero y los 11,84 € son **íntegramente valor temporal**. La delta de 0,612 indica que replicar la opción exige mantener 0,612 acciones financiadas con deuda, y que un movimiento de un euro en la acción mueve la opción unos 61 céntimos.",
+          nota: "La opción está **a dinero (ATM)** —el precio de ejercicio iguala al de la acción— así que su valor intrínseco es cero y los 11,84 € son **íntegramente valor temporal**. La delta de 0,612 indica que replicar la opción exige mantener 0,612 acciones financiadas con deuda, y que un movimiento de un euro en la acción mueve la opción unos 61 céntimos.",
         },
         {
           tipo: "parrafos",
@@ -102,18 +102,18 @@ export default {
           puntos: [
             { x: 100, y: 11.84, etiqueta: "hoy: 11,84 €", guias: false },
           ],
-          nota: "La línea quebrada es el **valor intrínseco**: lo que valdría la opción si venciera ahora mismo, cero por debajo de 100 y la diferencia por encima. La curva suave es lo que **vale hoy**, con un año por delante. La distancia vertical entre ambas es el **valor temporal**, y su forma explica casi todo lo que hay que saber sobre opciones. Es máxima justo en el precio de ejercicio, donde la incertidumbre sobre si acabará dentro o fuera del dinero es mayor —**11,84 € de puro valor temporal**— y se desvanece en los dos extremos, donde el desenlace ya está prácticamente decidido. Obsérvese además que la curva **nunca baja de cero** por muy lejos que caiga la acción: esa asimetría entre pérdida limitada y ganancia abierta es la razón de que **más volatilidad siempre encarezca la opción**, como muestra la tabla siguiente.",
+          nota: "La línea quebrada es el **valor intrínseco**: lo que valdría la opción si venciera ahora mismo, cero por debajo de 100 y la diferencia por encima. La curva suave es lo que **vale hoy**, con un año por delante. La distancia vertical entre ambas es el **valor temporal**, y su forma explica casi todo lo que hay que saber sobre opciones. Es máxima justo en el precio de ejercicio, donde la incertidumbre sobre si acabará dentro o fuera del dinero es mayor —**11,84 € de puro valor temporal**— y tiende a cero al caer el precio a cero. Si la acción sube mucho, la diferencia tiende al ahorro financiero por aplazar el ejercicio, 100 − 96,08 = 3,92 €. Obsérvese además que la curva **nunca baja de cero** por muy lejos que caiga la acción: esa asimetría entre pérdida limitada y ganancia abierta es la razón de que **más volatilidad siempre encarezca la opción**, como muestra la tabla siguiente.",
         },
         {
           tipo: "tabla",
-          cabecera: ["Volatilidad", "Opción de compra", "Opción de venta", "Variación"],
+          cabecera: ["Volatilidad", "Opción de compra", "Opción de venta", "Variación de la compra"],
           filas: [
-            ["15 %", "8,60 €", "4,68 €", "−27 %"],
+            ["15 %", "8,03 €", "4,11 €", "−32 %"],
             ["25 %", "11,84 €", "7,92 €", "referencia"],
             ["35 %", "15,67 €", "11,75 €", "+32 %"],
-            { celdas: ["45 %", "19,55 €", "15,63 €", "+65 %"], clase: "total" },
+            { celdas: ["45 %", "19,48 €", "15,56 €", "+65 %"], clase: "total" },
           ],
-          nota: "Subir la volatilidad de un 25 % a un 35 % encarece la opción un **32 %**, y encarece igual la de compra y la de venta. Eso desconcierta al principio y tiene sentido: **más volatilidad significa más probabilidad de movimientos grandes en ambas direcciones**, y como la pérdida del comprador está limitada a la prima, solo se beneficia del lado favorable. La asimetría del pago convierte la incertidumbre en valor.",
+          nota: "Subir la volatilidad de un 25 % a un 35 % encarece la opción de compra un **32 %**. El aumento absoluto de 3,83 € es igual para ambas, un 48 % para la de venta. Eso desconcierta al principio y tiene sentido: **más volatilidad significa más probabilidad de movimientos grandes en ambas direcciones**, y como la pérdida del comprador está limitada a la prima, solo se beneficia del lado favorable. La asimetría del pago convierte la incertidumbre en valor.",
         },
         {
           tipo: "parrafos",
@@ -129,7 +129,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "En la práctica nadie usa Black-Scholes para decidir cuánto vale una opción. Se observa el precio al que cotiza y se despeja qué volatilidad lo haría consistente con el modelo. Esa **volatilidad implícita** es lo que realmente se negocia, y se ha convertido en un indicador por derecho propio: los índices de volatilidad que publican los mercados —el más conocido sobre el índice estadounidense— son medias de volatilidades implícitas y se citan como termómetro de la tensión financiera.",
+            "Una aplicación de Black-Scholes consiste en invertir la fórmula. Se observa el precio al que cotiza y se despeja qué volatilidad lo haría consistente con el modelo. Esa **volatilidad implícita** es lo que realmente se negocia, y se ha convertido en un indicador por derecho propio: el VIX, por ejemplo, estima la volatilidad a 30 días a partir de precios de opciones sobre el S&P 500 con distintos ejercicios.",
             "**La sonrisa de volatilidad** es la anomalía que revela los límites del modelo. Si los supuestos se cumplieran, todas las opciones sobre el mismo subyacente y vencimiento arrojarían la misma volatilidad implícita. Lo observado es distinto: las opciones con precio de ejercicio bajo —las que protegen de caídas— cotizan con volatilidad implícita sistemáticamente superior. En renta variable la curva no es simétrica sino descendente, y por eso se habla de sesgo más que de sonrisa.",
             "**Qué significa.** El mercado cobra más por la protección frente a caídas de lo que una distribución lognormal justificaría, porque las caídas bruscas y correlacionadas son más frecuentes de lo que ese supuesto predice. Es la misma observación de la ficha 8.05 sobre correlaciones que se disparan en las crisis, vista desde el precio de los seguros. **El fenómeno se documentó de forma generalizada a partir del desplome bursátil de 1987**, que fue un movimiento de una magnitud a la que el modelo asignaba una probabilidad prácticamente nula.",
             "**La consecuencia práctica** es doble. Primero, que usar una única volatilidad para valorar una cartera de opciones con distintos precios de ejercicio introduce errores sistemáticos. Segundo, y más importante, que **la protección frente a caídas es cara precisamente porque es valiosa**: comprar opciones de venta como seguro de cartera funciona, y su coste sostenido a lo largo de los años suele superar al de las pérdidas que evita, salvo que se acierte con el momento.",
@@ -145,7 +145,7 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Buscar la rentabilidad esperada del subyacente en la fórmula", d: "No aparece, y no es un olvido. El argumento de réplica hace que el precio dependa solo de lo que cuesta construir la cartera equivalente. Dos inversores con expectativas opuestas sobre la acción deben coincidir en el precio de la opción." },
-            { t: "Creer que más volatilidad perjudica al comprador de opciones", d: "Beneficia tanto al comprador de compras como al de ventas. La pérdida está limitada a la prima y la ganancia no, así que más dispersión de resultados aumenta el valor esperado del pago. La asimetría convierte incertidumbre en valor." },
+            { t: "Creer que más volatilidad perjudica al comprador de opciones", d: "Beneficia tanto al comprador de compras como al de ventas. La convexidad del pago explica que, a igualdad de los demás parámetros, más volatilidad aumente el valor esperado del pago. La asimetría convierte incertidumbre en valor." },
             { t: "Usar una única volatilidad para toda la cartera", d: "La sonrisa —o el sesgo— implica volatilidades implícitas distintas según el precio de ejercicio. Aplicar una sola introduce errores sistemáticos, y en particular infravalora las opciones de protección frente a caídas." },
             { t: "Confiar en la delta sin considerar la gamma", d: "La delta cambia cuando se mueve el subyacente, y esa variación la mide la gamma. Una cobertura ajustada por delta se desajusta con cada movimiento, y en movimientos bruscos el desajuste puede ser mayor que la protección que ofrecía." },
             { t: "Vender opciones sin dimensionar la pérdida máxima", d: "El vendedor cobra una prima limitada y asume un riesgo que puede ser muy grande, ilimitado en el caso de una opción de compra descubierta. El perfil produce beneficios pequeños y regulares hasta que produce una pérdida que borra años de ingresos." },
@@ -165,7 +165,7 @@ export default {
           ],
           lista: [
             "La categoría AF.7 se subdivide en **derivados financieros (AF.71)** y **opciones de compra de acciones de los asalariados (AF.72)**. Que estas últimas tengan epígrafe propio indica la importancia que se les concede como forma de remuneración.",
-            "El tratamiento es explícito: las opciones concedidas a empleados se registran como **remuneración de asalariados (D.11)**, valoradas a valor razonable en el momento de la concesión y, si es posible, distribuidas a lo largo del período en que se prestan los servicios.",
+            "El tratamiento es explícito: las opciones concedidas a empleados se registran como **remuneración de asalariados (D.11)**, con contrapartida F.72. El valor se distribuye desde la concesión hasta la consolidación del derecho y, si faltan datos, se registra al consolidarse (SEC 5.222).",
             "Esto tiene una consecuencia relevante para la medición: **la retribución en opciones es coste laboral y forma parte del valor añadido distribuido al trabajo**, aunque no suponga salida de caja para la empresa. Si no se registrara, el excedente de explotación de los sectores intensivos en este tipo de retribución aparecería inflado.",
             "La valoración exige un modelo, y en la práctica se recurre a Black-Scholes o a variantes suyas. Es uno de los pocos lugares donde una fórmula de valoración de derivados entra directamente en la construcción de un agregado macroeconómico.",
             "Los **derivados en general (AF.71)** no generan renta de la propiedad, como se vio en la ficha anterior: sus liquidaciones son operaciones financieras y sus cambios de valor, revalorizaciones.",
@@ -183,9 +183,9 @@ export default {
           items: [
             { q: "Una acción cotiza a 45 € y una opción de compra con ejercicio 40 € vale 7 €. ¿Cuánto es valor temporal?", a: "El valor intrínseco es 5 € y el temporal, 2 €. Ese exceso es lo que se paga por la posibilidad de que la acción siga subiendo antes del vencimiento." },
             { q: "¿Por qué no aparece la rentabilidad esperada del subyacente en Black-Scholes?", a: "Porque el pago de la opción se replica con una cartera de subyacente y deuda, y el precio debe ser el coste de esa réplica. Si dependiera de las expectativas, existiría arbitraje entre inversores con opiniones distintas." },
-            { q: "Sube la volatilidad. ¿Qué le pasa a la opción de venta?", a: "Se encarece, igual que la de compra. Más dispersión aumenta el valor esperado del pago porque la pérdida del comprador está limitada a la prima y la ganancia no lo está." },
-            { q: "C = 8 €, S = 100 €, K = 95 €, valor actual del ejercicio 92 €. ¿Cuánto vale la opción de venta?", a: "Por paridad: $P = C - S + K e^{-rT} = 8 - 100 + 92 = 0$ €. Un resultado nulo indica que los datos son inconsistentes o que la opción de venta está en el límite; la paridad es una relación de arbitraje que no depende de ningún modelo." },
-            { q: "¿Cómo registra el SEC 2010 las opciones concedidas a empleados?", a: "Como remuneración de asalariados D.11, valoradas a valor razonable en la concesión. Son coste laboral y forman parte del valor añadido distribuido al trabajo, aunque no supongan salida de caja para la empresa." },
+            { q: "Sube la volatilidad. ¿Qué le pasa a la opción de venta?", a: "Se encarece, igual que la de compra. Más dispersión aumenta el valor esperado del pago porque el pago es convexo. En una opción de venta sobre una acción el pago máximo es el precio de ejercicio." },
+            { q: "C = 8 €, S = 100 €, K = 95 €, valor actual del ejercicio 92 €. ¿Cuánto vale la opción de venta?", a: "Por paridad: $P = C - S + K e^{-rT} = 8 - 100 + 92 = 0$ €. Para opciones europeas sin dividendos, la compra está justo en su cota inferior. Con tiempo y volatilidad positivos en Black-Scholes, una put con esos datos tendría valor positivo; la paridad es una relación de arbitraje que no depende de ningún modelo." },
+            { q: "¿Cómo registra el SEC 2010 las opciones concedidas a empleados?", a: "Como remuneración de asalariados D.11, distribuidas entre concesión y consolidación o, si faltan datos, al consolidarse. Son coste laboral y forman parte del valor añadido distribuido al trabajo, aunque no supongan salida de caja para la empresa." },
           ],
         },
       ],
@@ -213,7 +213,7 @@ export default {
               ],
             },
             {
-              q: "Sube la volatilidad esperada del subyacente. ¿A quién beneficia?",
+              q: "Sube la volatilidad implícita, sin otros cambios. ¿A quién beneficia en posiciones ya abiertas?",
               opciones: [
                 "Al comprador de opciones de compra y perjudica al de opciones de venta",
                 "Al vendedor de opciones, que cobra más prima",
@@ -224,7 +224,7 @@ export default {
               porque: [
                 "Beneficia a los compradores de ambos tipos: el efecto no depende de la dirección esperada.",
                 "El vendedor cobra más prima porque el riesgo que asume es mayor; no sale ganando por ello.",
-                "La pérdida del comprador está limitada a la prima y la ganancia no, así que más dispersión de resultados aumenta el valor de la opción.",
+                "Ambos pagos son convexos y tienen vega positiva en este modelo. La put tiene un pago máximo igual al ejercicio.",
                 "Es uno de los parámetros que más pesan: de hecho es el único que no se observa directamente y hay que estimar.",
               ],
             },
@@ -257,7 +257,7 @@ export default {
                 "El nombre es engañoso: lo implícito es lo que hace cuadrar el precio, y en ese precio hay más cosas que una previsión.",
                 "La implícita se extrae de los precios de las opciones, mirando hacia adelante; la histórica se calcula sobre el pasado.",
                 "Tomar las opciones a dinero reduce el efecto de la sonrisa, pero no elimina la prima de riesgo.",
-                "Incorpora la expectativa más una prima de riesgo, y ha superado sistemáticamente a la volatilidad realizada. Quien vende volatilidad exige ser compensado por asumirla, y esa compensación es la brecha persistente entre implícita y realizada.",
+                "Puede reflejar una prima de riesgo y diferencias de modelo. La volatilidad realizada puede superar a la implícita en un período concreto.",
               ],
             },
           ],

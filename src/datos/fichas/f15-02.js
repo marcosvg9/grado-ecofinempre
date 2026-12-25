@@ -23,7 +23,7 @@ export default {
             "La extensión merece detenerse. Los filtros de promedios móviles necesitan datos a ambos lados; en el extremo de la serie no existen, y sin previsiones habría que usar filtros asimétricos, mucho peores. Al extender la serie un año o dos con el modelo, se puede aplicar el filtro simétrico hasta el final. **El precio es que los últimos datos ajustados dependen de una predicción**, y por eso son los que más se revisan cuando llega información nueva. Esto explica, mejor que ninguna otra cosa, por qué el dato de coyuntura del último trimestre es el menos fiable de la serie.",
             "La primera decisión del pre-ajuste es la **transformación**: trabajar con la serie en niveles o en logaritmos. No es una preferencia estética. Si la amplitud de las oscilaciones estacionales **crece con el nivel** de la serie —lo habitual en variables económicas—, la descomposición apropiada es multiplicativa, y tomar logaritmos la convierte en aditiva, que es la que el modelo sabe tratar. Si la amplitud es constante, el nivel es lo correcto. La elección se toma comparando el ajuste de ambas versiones mediante un criterio de información, no a ojo, aunque mirar el gráfico casi siempre anticipa el resultado.",
             "La segunda es la **especificación ARIMA**. El caballo de batalla es el llamado **modelo aerolínea**, un (0,1,1)(0,1,1) con la periodicidad de la serie, que se ha ganado su posición por una razón empírica sencilla: ajusta razonablemente bien una proporción enorme de series económicas reales. Las herramientas modernas hacen identificación automática y prueban varias alternativas, pero el aerolínea sigue siendo la referencia por defecto y lo que se usa cuando la identificación automática no encuentra nada mejor.",
-            "Conviene una advertencia sobre la **longitud de la serie**, porque es donde más se peca. Las diferencias que aplica el modelo consumen observaciones: una diferencia regular y otra estacional se llevan, en datos trimestrales, cinco observaciones. Con doce trimestres quedan siete para estimar dos parámetros, además del calendario y los atípicos. Las directrices europeas recomiendan **al menos cinco años** de datos, y por debajo de tres el ajuste no debería publicarse. La serie de ejemplo del bloque, con tres años, está exactamente en el límite de lo defendible, y se usa por claridad expositiva, no como modelo de buena práctica.",
+            "**Longitud de la serie.** Una diferencia regular y otra estacional dejan siete valores diferenciados de doce trimestres. La estimación exacta puede tratar de otro modo las condiciones iniciales. Con tan poca historia es difícil distinguir estacionalidad, calendario e intervenciones.",
           ],
         },
       ],
@@ -42,9 +42,9 @@ export default {
             { nom: "Modelo aerolínea", sub: "La especificación por defecto.", cols: ["(0,1,1)(0,1,1)s: dos parámetros, $\\theta$ y $\\Theta$"] },
             { nom: "Coste de las diferencias", sub: "Por qué la serie corta no sirve.", cols: ["(1−B)(1−Bs) consume 1 + s observaciones"] },
             { nom: "Elección de transformación", sub: "Multiplicativa o aditiva.", cols: ["Logaritmo si la amplitud crece con el nivel"] },
-            { nom: "Criterio de selección", sub: "Cómo se decide, no a ojo.", cols: ["Comparación por criterio de información entre ambas versiones"] },
+            { nom: "Criterio de selección", sub: "Cómo se decide, no a ojo.", cols: ["Comparar criterios en la misma escala, con corrección por el jacobiano de la transformación cuando proceda"] },
             { nom: "Extensión con predicciones", sub: "Para poder usar filtros simétricos al final.", cols: ["Uno o dos años hacia adelante y hacia atrás"] },
-            { nom: "Longitud mínima", sub: "Recomendación de las directrices europeas.", cols: ["Cinco años deseable · tres el mínimo publicable"] },
+            { nom: "Longitud mínima", sub: "Recomendación de las directrices europeas.", cols: ["Menos de tres años es una serie muy corta para métodos estándar. Entre tres y siete conviene limitar la complejidad y vigilar las revisiones."] },
           ],
         },
       ],
@@ -92,7 +92,7 @@ export default {
               puntos: [[5, 0], [5, 36]],
             },
           ],
-          nota: "La recta empieza en un valor muy bajo y crece despacio: **el coste fijo de las diferencias no desaparece nunca**, simplemente pesa menos. Con dos años quedan tres observaciones efectivas, cifra con la que no se puede estimar nada. La línea vertical marca los cinco años que recomiendan las directrices europeas, donde ya hay quince.",
+          nota: "Para datos trimestrales, la longitud tras diferenciar es 4 × años − 5. Con cinco años quedan quince datos diferenciados. La línea de cinco años es ilustrativa, sin garantía de calidad.",
         },
         {
           tipo: "parrafos",
@@ -126,7 +126,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Ajustar una serie demasiado corta", d: "Las diferencias del modelo consumen 1 + s observaciones, así que con tres años trimestrales quedan siete efectivas para estimar dos parámetros más el calendario y los atípicos. Las directrices europeas piden cinco años y consideran tres el mínimo publicable. Por debajo, el ajuste existe pero no significa nada estable." },
+            { t: "Ajustar una serie demasiado corta", d: "El modelo aerolínea deja siete diferencias a partir de doce trimestres. Conviene comprobar la estabilidad con modelos simples y estudiar la historia de la serie." },
             { t: "Elegir la transformación a ojo", d: "La decisión entre niveles y logaritmos determina si la descomposición es aditiva o multiplicativa, y se toma comparando el ajuste de ambas versiones con un criterio de información. Mirar el gráfico ayuda a anticipar el resultado, pero no sustituye al contraste, sobre todo en series donde la amplitud crece poco." },
             { t: "Aplicar logaritmos a series con ceros o negativos", d: "No está definido. Saldos, variaciones de existencias y capacidad o necesidad de financiación cambian de signo, así que la descomposición multiplicativa queda descartada y hay que trabajar en niveles. Es uno de los motivos por los que las cuentas de acumulación son especialmente difíciles de ajustar." },
             { t: "Tratar el pre-ajuste como un trámite previo", d: "En el enfoque basado en modelos, la descomposición se deriva del ARIMA estimado aquí, así que un pre-ajuste mal especificado no se corrige después: se propaga. Y en el enfoque de promedios móviles, las predicciones que alimentan los filtros salen también de este modelo." },
@@ -168,7 +168,7 @@ export default {
           items: [
             {
               q: "¿Cuántas observaciones efectivas quedan al aplicar un modelo aerolínea a una serie trimestral de cinco años?",
-              a: "Quince. Cinco años trimestrales son veinte observaciones, y las diferencias $(1-B)(1-B^4)$ consumen $1 + 4 = 5$. Con tres años quedarían solo siete, y con dos, tres. Ese coste fijo es la razón de que las directrices europeas pidan cinco años de datos y consideren tres el mínimo publicable.",
+              a: "Veinte trimestres menos cinco dejan quince diferencias. Con tres años quedan siete. Es la longitud de la serie diferenciada, distinta de los grados de libertad residuales del modelo.",
             },
             {
               q: "¿Por qué se extiende la serie con predicciones antes de aplicar los filtros?",
@@ -176,11 +176,11 @@ export default {
             },
             {
               q: "¿Cómo se decide entre trabajar en niveles o en logaritmos?",
-              a: "Comparando el ajuste de ambas versiones con un criterio de información. Conceptualmente, si la amplitud de las oscilaciones estacionales crece con el nivel de la serie, la descomposición apropiada es multiplicativa y el logaritmo la convierte en aditiva; si la amplitud es constante, se trabaja en niveles. La restricción práctica es que el logaritmo no admite ceros ni valores negativos.",
+              a: "Hay que comparar ajustes en una escala común, corrigiendo la verosimilitud por el jacobiano cuando proceda. Una amplitud proporcional al nivel sugiere logaritmos si los valores son positivos.",
             },
             {
               q: "Una serie de capacidad o necesidad de financiación pasa de positiva a negativa. ¿Qué implica para el ajuste?",
-              a: "Que no se puede usar descomposición multiplicativa, porque el logaritmo no está definido para valores negativos ni cero. Hay que ajustarla en niveles con descomposición aditiva, aunque la amplitud parezca crecer con el nivel. Es una limitación de origen que afecta a todos los saldos contables del sistema, y explica por qué las cuentas de acumulación son especialmente incómodas de ajustar.",
+              a: "Los ceros y los negativos impiden tomar el logaritmo ordinario de toda la serie. Un ajuste aditivo en niveles es una alternativa. También puede estudiarse la desagregación de un saldo en flujos positivos.",
             },
             {
               q: "El dato bruto de un trimestre no se ha revisado, pero el ajustado ha cambiado. ¿Es posible?",
@@ -198,7 +198,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Por qué el pre-ajuste no es un trámite previo que pueda corregirse después?",
+              q: "En TRAMO-SEATS, ¿por qué revisar el preajuste antes de interpretar los componentes?",
               opciones: [
                 "Porque la descomposición se deriva del modelo estimado ahí",
                 "Porque los regresores de calendario son obligatorios por reglamento europeo",
@@ -217,14 +217,14 @@ export default {
               q: "¿Por qué el modelo RegARIMA estima conjuntamente los efectos de calendario y la parte ARIMA?",
               opciones: [
                 "Porque el reglamento europeo exige un único modelo",
-                "Porque por separado los errores saldrían mal",
+                "Para tener en cuenta la autocorrelación al estimar y contrastar el calendario",
                 "Porque así se reduce el tiempo de cálculo",
                 "Porque de otro modo no se podrían incluir atípicos",
               ],
               correcta: 1,
               porque: [
                 "El reglamento recoge la buena práctica; la razón de fondo es estadística.",
-                "Porque estimar el calendario primero por regresión ordinaria sobre residuos autocorrelacionados da errores estándar mal calculados. Los residuos de una serie económica están autocorrelacionados, y la regresión ordinaria supone lo contrario: los contrastes sobre la significación de los regresores dejan de ser fiables.",
+                "Si los errores están autocorrelacionados, los errores estándar clásicos de mínimos cuadrados ordinarios pueden ser incorrectos. RegARIMA modela conjuntamente la regresión y esa dependencia.",
                 "El coste de cálculo es irrelevante frente a la calidad de la estimación.",
                 "Los atípicos pueden incluirse en ambos planteamientos: el problema es la fiabilidad de la estimación conjunta.",
               ],
@@ -257,7 +257,7 @@ export default {
               porque: [
                 "La transformación logarítmica es una decisión previa y no afecta a la fiabilidad de la identificación.",
                 "En series cortas, muy irregulares o con cambios de nivel, donde conviene revisar la especificación elegida. En esos casos el criterio de información puede elegir una especificación que ajusta bien la muestra y describe mal el proceso.",
-                "Por debajo de tres años la serie no es publicable en absoluto, así que la cuestión ni se plantea.",
+                "El riesgo tampoco desaparece al cumplir tres años. Depende de la señal y de la complejidad del ajuste.",
                 "Funciona bien en la mayoría de las series: rechazarla por sistema sería desaprovechar una herramienta buena.",
               ],
             },

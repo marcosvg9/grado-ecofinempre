@@ -7,7 +7,7 @@ export default {
   bloque: "Contabilidad de gestión y análisis",
   tiempo: "3 h",
   nucleo:
-    "Cuanto mayor es el peso de los costes fijos, más ventas hacen falta para empezar a ganar dinero y más amplifica el beneficio cualquier variación de esas ventas. Riesgo y potencial son la misma propiedad de la estructura de costes vista en dos direcciones.",
+    "A igualdad de margen unitario positivo y de ventas por encima del umbral, mayores costes fijos elevan el punto muerto y amplifican la variación porcentual del beneficio ante cambios de volumen. Riesgo y potencial son la misma propiedad de la estructura de costes vista en dos direcciones.",
   requiere: "6.01 Coste completo y variable",
   abre: "7.06 Estructura de capital · 9.04 Estrategias competitivas",
   secciones: [
@@ -18,8 +18,8 @@ export default {
           tipo: "parrafos",
           items: [
             "El **punto muerto** o umbral de rentabilidad es el volumen de actividad en el que los ingresos igualan a los costes totales y el resultado de explotación es cero. Su lógica es directa: cada unidad vendida aporta un margen de contribución, y hacen falta tantas unidades como para que la suma de esos márgenes cubra los costes fijos.",
-            "Lo que hace útil el concepto no es el número en sí, sino lo que revela sobre la **estructura de costes**. Dos empresas con las mismas ventas y el mismo beneficio pueden tener puntos muertos completamente distintos: una con costes mayoritariamente variables opera cerca de su umbral y su resultado se mueve poco; otra con costes mayoritariamente fijos necesita mucho volumen para llegar, pero a partir de ahí cada venta adicional cae casi entera al resultado.",
-            "Esa amplificación se mide con el **grado de apalancamiento operativo**: el cociente entre la variación porcentual del resultado de explotación y la variación porcentual de las ventas. Un apalancamiento de 5 significa que una subida de ventas del 10 % produce una subida del beneficio del 50 %. Y también, inevitablemente, que una caída del 10 % lo hunde un 50 %. **No es una virtud ni un defecto: es una exposición**, y su signo depende de en qué fase del ciclo se encuentre la empresa.",
+            "Lo que hace útil el concepto no es el número en sí, sino lo que revela sobre la **estructura de costes**. Dos empresas con las mismas ventas y el mismo beneficio pueden tener puntos muertos completamente distintos: una con costes mayoritariamente variables opera más lejos de su umbral y su resultado se mueve poco; otra con costes mayoritariamente fijos necesita mucho volumen para llegar, pero a partir de ahí cada venta adicional cae casi entera al resultado.",
+            "Esa amplificación se mide con el **grado de apalancamiento operativo**: el cociente entre la variación porcentual del resultado de explotación y la variación porcentual de las ventas. Un apalancamiento de 5 significa que una subida de ventas del 10 % produce una subida del beneficio del 50 %. Y también, inevitablemente, que una caída del 10 % lo hunde un 50 %. **No es una virtud ni un defecto: es una exposición**, y con margen positivo su signo depende de si se opera por encima o por debajo del umbral.",
             "El apalancamiento operativo no es constante: **crece cuanto más cerca se está del punto muerto**. Una empresa que apenas cubre sus costes fijos tiene un apalancamiento enorme, porque su beneficio, muy pequeño, se multiplica o desaparece con cualquier movimiento. A medida que las ventas se alejan del umbral, el apalancamiento tiende a uno.",
             "Todo el análisis descansa en un supuesto que conviene tener presente: que los costes se dividen limpiamente en fijos y variables y que el precio no cambia con el volumen. En la realidad hay **costes semifijos** que escalan a saltos —una segunda línea de producción, un turno adicional—, y vender más suele exigir bajar precios. El punto muerto es una herramienta de rango corto, válida en el entorno de la actividad actual, no una función que pueda extrapolarse al infinito.",
           ],
@@ -33,7 +33,7 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Punto muerto en unidades", sub: "Cuántas unidades cubren los costes fijos.", cols: ["$Q^* = \\dfrac{\\mathrm{CF}}{p - cv}$"] },
+            { nom: "Punto muerto en unidades", sub: "Requiere p > cv. Redondear al alza para unidades indivisibles.", cols: ["$Q^* = \\dfrac{\\mathrm{CF}}{p - cv}$"] },
             { nom: "Punto muerto en euros", sub: "Útil cuando hay varios productos.", cols: ["V* = CF / ratio de margen de contribución"] },
             { nom: "Ratio de margen de contribución", sub: "Qué proporción de cada euro vendido queda tras el coste variable.", cols: ["$\\mathrm{rmc} = \\dfrac{p - cv}{p}$"] },
             { nom: "Margen de seguridad", sub: "Cuánto pueden caer las ventas antes de entrar en pérdidas.", cols: ["MS = (Ventas − V*) / Ventas"] },
@@ -81,8 +81,8 @@ export default {
           marcasX: [0, 2000, 4000, 6000, 8000, 10000],
           marcasY: [0, 85000, 163462, 250000],
           areas: [
-            { puntos: [[6538, 163450], [10000, 250000], [10000, 205000]], color: "acento" },
-            { puntos: [[0, 85000], [6538, 163450], [0, 0]], color: "alerta" },
+            { puntos: [[85000 / 13, 2125000 / 13], [10000, 250000], [10000, 205000]], color: "acento" },
+            { puntos: [[0, 85000], [85000 / 13, 2125000 / 13], [0, 0]], color: "alerta" },
           ],
           series: [
             {
@@ -109,10 +109,10 @@ export default {
             },
           ],
           puntos: [
-            { x: 6538, y: 163450, etiqueta: "punto muerto", guias: true },
+            { x: 85000 / 13, y: 2125000 / 13, etiqueta: "punto muerto", guias: true },
             { x: 8000, y: 200000, etiqueta: "ventas actuales", guias: false },
           ],
-          nota: "El **ángulo** que forman las dos rectas es el margen de contribución de 13 € por unidad, y lo que hace peligrosa a esta empresa es que sea un ángulo **estrecho respecto a la altura del arranque**: los 85.000 € de costes fijos obligan a vender 6.539 unidades solo para llegar al cruce. Entre el punto muerto y las ventas actuales media apenas un **18,3 %**, y ese es el margen de seguridad. La razón del apalancamiento de 5,47 se ve directamente: como los costes apenas responden al volumen, **casi todo lo que se mueve en la recta de ingresos cae íntegro al resultado**, en los dos sentidos. Desplazarse a la izquierda del cruce entra en la zona naranja tan deprisa como se sale hacia la verde.",
+          nota: "La diferencia entre las pendientes, 25 − 12 = 13 € por unidad, mide el margen de contribución. Las rectas se cruzan en 6.538,46 unidades y 163.461,54 €. Para cubrir los costes con unidades enteras hacen falta 6.539. Cada euro adicional de ventas aumenta el resultado en 0,52 €. El GAO de 5,47 es el inverso del margen de seguridad expresado como fracción.",
         },
         {
           tipo: "tabla",
@@ -149,8 +149,8 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Calcular el punto muerto con el margen bruto", d: "Hay que usar el margen de **contribución**, que descuenta solo costes variables. El margen bruto incluye costes fijos de producción imputados a las unidades vendidas, con lo que la fórmula descuenta dos veces parte de los fijos y da un punto muerto artificialmente bajo." },
-            { t: "Tratar el apalancamiento operativo como una constante de la empresa", d: "Depende del nivel de actividad y crece al acercarse al punto muerto. Un GAO calculado en un año de ventas altas no sirve para predecir el comportamiento en un año malo: precisamente cuando las ventas caen, el apalancamiento aumenta." },
+            { t: "Calcular el punto muerto con el margen bruto", d: "Hay que usar el margen de **contribución**, que descuenta solo costes variables. El margen bruto incluye costes fijos de producción imputados a las unidades vendidas, con lo que la fórmula descuenta dos veces parte de los fijos y, si el margen bruto sigue siendo positivo, da un punto muerto artificialmente alto." },
+            { t: "Tratar el apalancamiento operativo como una constante de la empresa", d: "Depende del nivel de actividad y crece al acercarse al punto muerto. El GAO de las ventas altas permite calcular la caída desde esa base si se conserva el modelo lineal. Para simular nuevos cambios desde un nivel inferior hay que recalcularlo." },
             { t: "Extrapolar el modelo fuera del rango relevante", d: "Los costes fijos lo son dentro de un intervalo de capacidad. Duplicar las ventas suele exigir una segunda línea, otro turno o más nave, y entonces los «fijos» dan un salto. El punto muerto es válido en el entorno de la actividad actual." },
             { t: "Suponer precio constante al aumentar el volumen", d: "Vender un 30 % más casi siempre exige descuentos, entrar en canales menos rentables o clientes peores. Si el precio cae, el margen de contribución unitario cae con él y el modelo lineal sobreestima el beneficio adicional." },
             { t: "Aplicar el punto muerto unitario en empresas multiproducto", d: "Con varios productos de márgenes distintos, el punto muerto en unidades no tiene sentido: depende de la mezcla. Hay que trabajar en euros con el ratio de margen de contribución medio ponderado, y recalcularlo si la mezcla cambia." },
@@ -169,12 +169,12 @@ export default {
           ],
           lista: [
             "La **remuneración de asalariados (D.1)** se comporta a corto plazo como un coste mayoritariamente fijo: el empleo y los salarios se ajustan con retardo y con fricciones respecto de la actividad.",
-            "El **excedente bruto de explotación (B.2)** es el saldo residual, y por tanto absorbe la mayor parte del ajuste cíclico. Su volatilidad es sistemáticamente superior a la del valor añadido bruto.",
-            "De ahí una regularidad empírica bien documentada: la **participación de las rentas del trabajo en el VAB es contracíclica**. Sube en las recesiones, no porque los salarios crezcan, sino porque el excedente cae más deprisa que el valor añadido.",
+            "El **excedente bruto de explotación (B.2g)** es el saldo residual, y por tanto absorbe la mayor parte del ajuste cíclico. Su volatilidad puede ser superior a la del valor añadido bruto.",
+            "De ahí una regularidad empírica bien documentada: la **participación de las rentas del trabajo en el VAB puede ser contracíclica**. Sube en las recesiones, no porque los salarios crezcan, sino porque el excedente cae más deprisa que el valor añadido.",
             "En economías con mayor rigidez del empleo el efecto es más pronunciado; donde el ajuste se hace vía cantidades y con rapidez, el excedente queda más protegido y la participación salarial se mueve menos.",
           ],
           cierre:
-            "Es literalmente el mismo mecanismo de la fórmula GAO = MC / BAII, con la remuneración de asalariados en el papel de los costes fijos y el excedente en el del beneficio. Ver la analogía ayuda a leer la descomposición del VAB por rentas como algo más que una identidad contable.",
+            "Es una analogía con el mecanismo de la fórmula GAO = MC / BAII, con la remuneración de asalariados en el papel de los costes fijos y el excedente en el del beneficio. Ver la analogía ayuda a leer la descomposición del VAB por rentas como algo más que una identidad contable.",
         },
       ],
     },
@@ -186,9 +186,9 @@ export default {
           items: [
             { q: "Precio 40 €, coste variable 25 €, costes fijos 120.000 €. ¿Punto muerto?", a: "8.000 unidades. El margen de contribución unitario es de 15 € y 120.000 / 15 = 8.000. En euros: 320.000 €, o bien 120.000 / 0,375." },
             { q: "El margen de contribución total es 90.000 € y el resultado de explotación 15.000 €. ¿Cuánto sube el beneficio si las ventas crecen un 8 %?", a: "Un 48 %. El GAO es 90.000 / 15.000 = 6, y 6 × 8 % = 48 %. El beneficio pasaría de 15.000 € a 22.200 €." },
-            { q: "¿Qué le ocurre al apalancamiento operativo cuando las ventas se acercan al punto muerto?", a: "Aumenta, y tiende a infinito justo en el umbral, porque el denominador —el resultado— tiende a cero. Es la razón de que las empresas en dificultades presenten oscilaciones de beneficio desproporcionadas." },
-            { q: "Una empresa decide subcontratar su producción. ¿Qué le pasa a su punto muerto y a su riesgo?", a: "Ambos bajan: convierte costes fijos en variables, reduce el margen de contribución unitario pero también los costes fijos que hay que cubrir. Gana estabilidad frente al ciclo y renuncia a parte del beneficio en las fases buenas." },
-            { q: "¿Por qué la participación salarial en el VAB sube en las recesiones?", a: "Porque la remuneración de asalariados se ajusta con retardo y actúa como coste cuasi fijo, mientras que el excedente de explotación es el residuo que absorbe la caída. Es apalancamiento operativo a escala agregada." },
+            { q: "¿Qué le ocurre al apalancamiento operativo cuando las ventas se acercan al punto muerto?", a: "Con margen unitario positivo tiende a +∞ desde beneficios y a −∞ desde pérdidas. En el umbral no está definido, pues el resultado es cero. Es la razón de que las empresas en dificultades presenten oscilaciones de beneficio desproporcionadas." },
+            { q: "Una empresa decide subcontratar su producción. ¿Qué le pasa a su punto muerto y a su riesgo?", a: "Depende. El umbral baja si los costes fijos disminuyen proporcionalmente más que el margen unitario. A igual volumen rentable, un umbral más bajo reduce el GAO. No basta con saber que hay subcontratación." },
+            { q: "¿Por qué la participación salarial en el VAB puede subir en las recesiones?", a: "Porque la remuneración de asalariados se ajusta con retardo y actúa como coste cuasi fijo, mientras que el excedente de explotación es el residuo que absorbe la caída. Es apalancamiento operativo a escala agregada." },
           ],
         },
       ],
@@ -209,14 +209,14 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "El punto muerto pregunta cuántas unidades hacen falta para cubrir los fijos, y para eso el numerador tiene que estar limpio de fijos.",
+                "El punto muerto pregunta cuántas unidades hacen falta para cubrir los fijos, y para eso el denominador tiene que estar limpio de fijos.",
                 "No son intercambiables: solo uno separa correctamente lo que varía de lo que no.",
                 "El margen bruto ya lleva incorporados costes fijos de producción imputados a las unidades vendidas, así que los descontaría dos veces.",
                 "El margen neto descuenta todo, incluidos los fijos que precisamente se quieren cubrir: el cálculo no tendría sentido.",
               ],
             },
             {
-              q: "El grado de apalancamiento operativo de una empresa se calculó en un año de ventas altas. ¿Sirve para predecir el comportamiento en un año flojo?",
+              q: "El grado de apalancamiento operativo de una empresa se calculó en un año de ventas altas. ¿Sirve ese mismo GAO para calcular la sensibilidad desde unas ventas ahora menores, todavía sobre el umbral?",
               opciones: [
                 "Sí: el GAO es una característica estructural de la empresa",
                 "Sí, corrigiéndolo por la inflación del período",

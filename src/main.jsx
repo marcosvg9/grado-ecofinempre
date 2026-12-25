@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import "./estilos.css";
 import "./laboratorio.css";
 import "./actualidad.css";
+import "./evaluacion.css";
 
 createRoot(document.getElementById("raiz")).render(
   <React.StrictMode>

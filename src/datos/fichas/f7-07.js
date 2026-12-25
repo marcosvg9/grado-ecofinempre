@@ -36,7 +36,7 @@ export default {
           filas: [
             { nom: "Ratio de reparto (pay-out)", sub: "Qué proporción del beneficio se distribuye.", cols: ["p = Dividendos / Resultado neto"] },
             { nom: "Rentabilidad por dividendo", sub: "No es rendimiento añadido: el precio cae al repartir.", cols: ["y = Dividendo por acción / Precio"] },
-            { nom: "Cobertura del dividendo por caja", sub: "El indicador que más informa sobre su sostenibilidad.", cols: ["c = Flujo de caja libre / Dividendos"] },
+            { nom: "Cobertura del dividendo por caja", sub: "El indicador que más informa sobre su sostenibilidad.", cols: ["c = FCFE / Dividendos"] },
             { nom: "Crecimiento sostenible", sub: "Cuánto puede crecer sin ampliar capital ni endeudarse más.", cols: ["$g = \\mathrm{ROE}\\,(1-p)$"] },
             { nom: "Precio tras el dividendo", sub: "La caída teórica en la fecha de descuento.", cols: ["$P_{\\text{ex}} \\approx P_{\\text{cum}} - D$"] },
             { nom: "Efecto de una recompra", sub: "El precio no cae: se reduce el número de acciones.", cols: ["$N' = N - \\dfrac{\\text{Importe}}{P}$"] },
@@ -51,7 +51,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Una empresa tiene **1.000.000 de acciones** cotizando a **20 €**, es decir 20 millones de valor, e incluye entre sus activos **2 millones de caja excedente** que quiere devolver. Un accionista posee **100 acciones**. Tipo de tributación del ahorro: **19 %**.",
+            "Una empresa tiene **1.000.000 de acciones** cotizando a **20 €**, es decir 20 millones de valor, e incluye entre sus activos **2 millones de caja excedente** que quiere devolver. Un accionista posee **100 acciones**. Supuesto ilustrativo de retención del **19 %** y ausencia de otros movimientos de precio o costes. El cálculo mide el patrimonio inmediato, antes de liquidar las posibles plusvalías latentes.",
           ],
         },
         {
@@ -71,7 +71,7 @@ export default {
           filas: [
             ["Acciones recompradas", "2.000.000 / 20", "100.000"],
             ["Acciones en circulación", "1.000.000 − 100.000", "900.000"],
-            ["Valor de la empresa tras la recompra", "20.000.000 − 2.000.000", "18.000.000 €"],
+            ["Valor bursátil tras la recompra", "20.000.000 − 2.000.000", "18.000.000 €"],
             ["Precio por acción", "18.000.000 / 900.000", "20 €"],
             ["Impuesto pagado por quien no vende", "—", "0 €"],
             { celdas: ["Patrimonio total del inversor", "100 × 20", "2.000 €"], clase: "total" },
@@ -81,7 +81,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El caso de **Arlanza**, la empresa que venimos siguiendo desde la ficha 6.06, ilustra el otro lado del problema. Repartió **30.000 €** de dividendo sobre un resultado de 60.000 €: un pay-out del 50 %, aparentemente prudente. Pero su flujo de caja libre fue de **−23.000 €**, de modo que la cobertura por caja es negativa y el dividendo se pagó con deuda nueva. El ratio de reparto sobre beneficio parecía razonable y el indicador relevante decía lo contrario.",
+            "Arlanza pagó 30.000 € sobre los 60.000 € de resultado anterior, un 50 %. Su FCFE del año del pago fue −23.000 − 12.000 × 0,75 + 32.000 = 0 €. La deuda nueva cubrió el déficit tras invertir. Los dividendos explican la caída de caja de 60.000 a 30.000 €.",
           ],
         },
       ],
@@ -93,7 +93,7 @@ export default {
           tipo: "parrafos",
           items: [
             "Una empresa lleva doce años subiendo el dividendo. El ejercicio ha sido malo, el flujo de caja libre no cubre el reparto y el consejo debate tres opciones: mantenerlo endeudándose, recortarlo o sustituirlo por una recompra menor.",
-            "**Mantenerlo endeudándose** preserva la señal a corto plazo y traslada el problema al balance. Es defendible si la caída es transitoria y la posición financiera lo soporta, y es exactamente lo que hizo Arlanza a pequeña escala. Es insostenible si se repite: el dividendo pasa a financiarse con deuda de forma estructural y la empresa se descapitaliza mientras aparenta normalidad.",
+            "**Mantenerlo endeudándose** preserva la señal a corto plazo y traslada el problema al balance. Es defendible si la caída es transitoria y la posición financiera lo soporta, aunque la tesorería y la nueva financiación deben analizarse en conjunto. Es insostenible si se repite: el dividendo pasa a financiarse con deuda de forma estructural y la empresa se descapitaliza mientras aparenta normalidad.",
             "**Recortarlo** es lo correcto si la caída es estructural, y es lo que casi nadie hace a tiempo. La evidencia sobre la reacción del mercado es contundente: los recortes se castigan con caídas muy superiores al importe ahorrado, porque el mercado los lee como información sobre el futuro y no como una decisión de tesorería. Ese castigo es precisamente lo que hace creíble la señal, y por tanto no es una anomalía a corregir sino el mecanismo funcionando.",
             "**Sustituirlo por una recompra** es la vía intermedia y explica buena parte del desplazamiento observado en los mercados desarrollados. Una recompra no genera expectativa de repetición: se anuncia un programa, se ejecuta y se acaba. Esa **flexibilidad** es su principal ventaja sobre el dividendo, más incluso que la fiscal. El coste es que la señal también es más débil, justamente porque no compromete a nada.",
             "**Las dos preguntas previas a cualquier reparto.** Primera: ¿hay proyectos con VAN positivo sin financiar? Si los hay, repartir destruye valor, y esa es la respuesta directa aunque incómoda. Segunda: ¿cubre el flujo de caja libre el reparto de forma recurrente? Si no lo cubre, el dividendo no es sostenible por mucho que el pay-out sobre beneficio parezca conservador. **El beneficio no paga dividendos; la caja sí.**",
@@ -107,7 +107,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Tratar la rentabilidad por dividendo como rendimiento añadido", d: "El precio cae aproximadamente en el importe repartido el día que la acción cotiza sin derecho a él. El dividendo transforma valor de acción en efectivo, no lo crea. Sumar la rentabilidad por dividendo a la revalorización del precio ya descontado del dividendo lo cuenta dos veces." },
+            { t: "Tratar la rentabilidad por dividendo como rendimiento añadido", d: "La rentabilidad total sí suma dividendo y variación de precio. El precio cae aproximadamente en el importe repartido el día que la acción cotiza sin derecho a él. El dividendo transforma valor de acción en efectivo, no lo crea. Sumar la rentabilidad por dividendo a la revalorización del precio ya descontado del dividendo lo cuenta dos veces." },
             { t: "Evaluar la sostenibilidad por el pay-out sobre beneficio", d: "El beneficio incorpora amortizaciones y estimaciones; el dividendo se paga con caja. Una empresa con pay-out del 50 % sobre beneficio puede estar financiando el reparto con deuda si su flujo de caja libre es negativo. El indicador es la cobertura por flujo libre." },
             { t: "Buscar rentabilidad por dividendo alta sin más", d: "Un dividendo elevado sobre un precio que ha caído produce una rentabilidad aparente atractiva que a menudo anticipa un recorte. La rentabilidad por dividendo alta es tan frecuentemente señal de problema como de oportunidad." },
             { t: "Interpretar toda recompra como creación de valor", d: "Recomprar acciones sobrevaloradas destruye valor para quien se queda, igual que comprar caro cualquier otro activo. Y recomprar para compensar la dilución de la retribución en acciones de los directivos no devuelve nada al accionista: solo mantiene el número de títulos." },
@@ -127,13 +127,13 @@ export default {
             "El SEC 2010 tiene una regla sobre dividendos que resuelve exactamente el problema del caso práctico y que tiene consecuencias directas sobre el déficit público.",
           ],
           lista: [
-            "Los **dividendos (D.42)** son renta de la propiedad: un empleo de la sociedad que los paga y un recurso del propietario. Se registran en el momento en que la acción cotiza sin derecho a ellos.",
-            "La regla clave es la de los **superdividendos**. Un dividendo que excede de forma manifiesta la renta empresarial del período —porque se paga con reservas acumuladas o con el producto de la venta de activos— **no se registra como renta de la propiedad**, sino como **retirada de capital**, es decir, una operación financiera (F.5).",
+            "Los **dividendos (D.421)** son renta de la propiedad: un empleo de la sociedad que los paga y un recurso del propietario. Se registran en el momento en que la acción cotiza sin derecho a ellos.",
+            "Los **superdividendos** se identifican comparando el reparto con la renta distribuible y la pauta reciente. La parte extraordinaria atribuible a reservas acumuladas o venta de activos se registra como retirada de capital (F.5).",
             "La consecuencia práctica es sustancial: cuando una administración pública recibe un dividendo extraordinario de una empresa pública, ese ingreso **no reduce el déficit** si se clasifica como retirada de capital. La regla existe precisamente para impedir que se maquille el déficit vaciando las reservas de las sociedades públicas.",
             "La contrapartida conceptual es notable: el SEC aplica de forma sistemática la distinción que el caso práctico de esta ficha plantea, entre repartir renta generada en el período y repartir capital acumulado. La contabilidad de empresa no obliga a esa distinción, y por eso hace falta mirar el flujo de caja libre para detectarla.",
           ],
           cierre:
-            "El paralelismo se puede formular así: lo que en cuentas nacionales es la regla del superdividendo, en análisis de empresa es el dividendo con cobertura de caja negativa. Ambas identifican el mismo hecho —se está repartiendo algo que no se ha generado— y solo una de las dos lo hace de forma automática.",
+            "La cobertura de caja negativa puede deberse a nuevas inversiones y no basta para clasificar el reparto como retirada de capital en el SEC.",
         },
       ],
     },
@@ -146,8 +146,8 @@ export default {
             { q: "Una acción cotiza a 30 € y reparte 1,50 € de dividendo. ¿A cuánto cotiza al día siguiente, sin otras noticias?", a: "A unos 28,50 €. El dividendo no añade valor: transforma en efectivo una parte del que ya estaba en la acción. Por eso la rentabilidad por dividendo no es un rendimiento adicional al del precio." },
             { q: "ROE 15 % y pay-out del 40 %. ¿Cuál es el crecimiento sostenible?", a: "g = 15 % × 0,60 = 9 %. Es lo que puede crecer reinvirtiendo su beneficio sin ampliar capital ni aumentar el apalancamiento. Crecer más exigiría financiación externa." },
             { q: "¿Por qué una recompra es fiscalmente más eficiente que un dividendo?", a: "Porque quien no vende no tributa: la plusvalía queda diferida hasta que el accionista decida realizarla. El dividendo obliga a tributar en el ejercicio, quiera o no el accionista recibir liquidez." },
-            { q: "Arlanza reparte 30.000 € con un pay-out del 50 %. ¿Es sostenible?", a: "No, con la información disponible. Su flujo de caja libre fue de −23.000 €, así que el dividendo se financió con deuda nueva. El pay-out sobre beneficio parecía prudente y el indicador relevante —la cobertura por caja— decía lo contrario." },
-            { q: "¿Qué es un superdividendo en el SEC 2010 y por qué importa?", a: "Un reparto que excede claramente la renta empresarial del período, pagado con reservas o con la venta de activos. Se clasifica como retirada de capital, no como renta de la propiedad, y por tanto no reduce el déficit de la administración que lo cobra." },
+            { q: "Arlanza reparte 30.000 € con un pay-out del 50 %. ¿Es sostenible?", a: "En el año del pago el flujo al accionista fue cero tras captar 32.000 € de deuda neta. Los 30.000 € salieron del saldo de caja. Para evaluar sostenibilidad hacen falta proyecciones." },
+            { q: "¿Qué es un superdividendo en el SEC 2010 y por qué importa?", a: "La parte extraordinaria que supera lo justificado por la renta distribuible y la pauta de reparto se registra como retirada de capital. Esa parte no reduce el déficit de la administración que la cobra." },
           ],
         },
       ],
@@ -159,7 +159,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una acción reparte un dividendo del 5 % sobre su cotización. ¿Es un rendimiento que se añade al del precio?",
+              q: "Una acción reparte un dividendo del 5 % sobre su cotización. Sin impuestos ni otras noticias, ¿aumenta por sí solo un 5 % la riqueza del accionista?",
               opciones: [
                 "No: el precio cae más o menos lo repartido",
                 "No, porque el dividendo tributa y reduce la rentabilidad neta",
@@ -168,7 +168,7 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "El precio cae aproximadamente en el importe repartido el día que la acción cotiza sin derecho a él. El dividendo transforma valor de acción en efectivo, no lo crea. Es el mismo bolsillo con el dinero cambiado de sitio.",
+                "La rentabilidad total sí suma dividendo y variación de precio. El precio cae aproximadamente en el importe repartido el día que la acción cotiza sin derecho a él. El dividendo transforma valor de acción en efectivo, no lo crea. Es el mismo bolsillo con el dinero cambiado de sitio.",
                 "La fiscalidad reduce la rentabilidad neta, sí, pero el problema de fondo es anterior y no depende de los impuestos.",
                 "El nivel de beneficio no altera el mecanismo: el día del descuento el precio se ajusta igualmente.",
                 "Conserva la acción, pero una acción que vale menos: el dinero ha salido de la empresa y ya no respalda su precio.",
@@ -207,7 +207,7 @@ export default {
               ],
             },
             {
-              q: "Una empresa tiene proyectos con VAN positivo sin financiar y decide repartir dividendo. ¿Qué ocurre?",
+              q: "Una empresa renuncia a proyectos viables con VAN positivo porque destina la financiación disponible al dividendo y no consigue más recursos. ¿Qué ocurre?",
               opciones: [
                 "Se crea valor, porque el reparto disciplina a los directivos",
                 "Depende de si el dividendo es en efectivo o en acciones",

@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Sea una economía con demanda agregada **Y = 3.000 − 10·P**, oferta de corto plazo **Y = 1.000 + 10·P** y producto potencial de **2.000**. El equilibrio inicial está en **P = 100 e Y = 2.000**, es decir, justo en el potencial y con la brecha cerrada.",
+            "Sea una economía con demanda agregada **Y = 3.000 − 10·P**, oferta de corto plazo **Y = 1.000 + 10·P** y producto potencial de **2.000**. El equilibrio inicial está en **P = 100 e Y = 2.000**, es decir, justo en el potencial y con la brecha cerrada. El impulso de demanda cambia su ecuación a Y = 3.300 − 10·P. Tras el ajuste, la oferta de corto plazo pasa a Y = 700 + 10·P. El choque de oferta de la última fila se estudia por separado, con esa misma oferta desplazada y la demanda inicial.",
           ],
         },
         {
@@ -67,7 +67,7 @@ export default {
             { nombre: "OA largo plazo", color: "tinta", puntos: [[2000, 72], [2000, 148]], etiquetaEn: [2000, 148] },
             { nombre: "OA corto plazo", color: "acento", puntos: [[1750, 75], [2250, 125]], etiquetaEn: [2200, 122] },
             { nombre: "OA tras el ajuste", color: "alerta", trazo: "discontinuo", puntos: [[1800, 110], [2150, 145]], etiquetaEn: [2090, 143] },
-            { nombre: "DA inicial", color: "tinta2", puntos: [[1700, 130], [2350, 65]], etiquetaEn: [1730, 132] },
+            { nombre: "DA inicial", color: "tinta2", puntos: [[1700, 130], [2300, 70]], etiquetaEn: [1730, 132] },
             { nombre: "DA tras el impulso", color: "n3", trazo: "discontinuo", puntos: [[1900, 140], [2400, 90]], etiquetaEn: [2250, 105] },
           ],
           puntos: [
@@ -160,7 +160,7 @@ export default {
             { q: "Un impulso de demanda lleva la producción de 2.000 a 2.150. ¿Qué queda a largo plazo?", a: "Solo el nivel de precios más alto: 130 frente a 100. La producción vuelve a 2.000 porque la economía estaba ya en su potencial, y la tensión resultante hace que se revisen salarios y expectativas, desplazando la oferta de corto plazo hasta cerrar la brecha." },
             { q: "Los precios suben a 115. ¿Fue un choque de demanda o de oferta?", a: "No puede saberse con ese dato. En el ejemplo, un choque de demanda lleva a 115 con una producción de 2.150 y uno de oferta lleva al mismo 115 con 1.850. La variable que los distingue es la producción: sube en el primer caso y cae en el segundo." },
             { q: "¿Por qué la política de demanda no resuelve un choque de oferta?", a: "Porque el choque empeora las condiciones de producción, no la demanda. Expandir devuelve producción a costa de más inflación y contraer contiene precios a costa de más caída. La economía se ha empobrecido realmente, y lo único que se decide es cómo y en cuánto tiempo se reparte esa pérdida." },
-            { q: "¿Por qué un tope generalizado al precio de la energía es peor que una ayuda por renta?", a: "Porque anula la señal de precio que induce a consumir menos del bien que se ha vuelto escaso, sosteniendo su demanda. Una transferencia dirigida compensa la pérdida de renta sin tocar el precio relativo, protegiendo a quien lo necesita y conservando el incentivo al ahorro energético." },
+            { q: "¿Por qué puede reducir menos el consumo de energía un tope generalizado que una ayuda por renta de importe fijo?", a: "Porque atenúa la señal de precio que induce a consumir menos del bien que se ha vuelto escaso, sosteniendo su demanda. Una transferencia dirigida compensa la pérdida de renta sin tocar el precio relativo, protegiendo a quien lo necesita y conservando el incentivo al ahorro energético." },
           ],
         },
       ],
@@ -172,7 +172,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Por qué cae la demanda agregada cuando sube el nivel de precios?",
+              q: "Con oferta monetaria nominal, tipo de cambio y precios externos dados, ¿por qué cae la cantidad demandada agregada cuando sube el nivel de precios?",
               opciones: [
                 "Porque los bienes se encarecen frente a otros, como en cualquier demanda de mercado",
                 "Por tres mecanismos distintos: saldos reales, tipo de interés y comercio exterior",
@@ -204,7 +204,7 @@ export default {
               ],
             },
             {
-              q: "Suben a la vez los precios y cae la producción. ¿De qué tipo de choque se trata?",
+              q: "En el modelo con una sola curva desplazada, suben los precios y cae la producción. ¿De qué tipo de choque se trata?",
               opciones: [
                 "No se puede saber sin conocer el tipo de interés",
                 "De oferta: precios y producción van en sentido opuesto",

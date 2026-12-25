@@ -7,7 +7,7 @@ export default {
   bloque: "Series temporales jerárquicas",
   tiempo: "5 h",
   nucleo:
-    "La reconciliación óptima necesita una matriz que casi nunca se puede estimar: con diez años de datos mensuales solo caben quince series. Toda la práctica del método consiste en elegir bien qué aproximación usar en su lugar.",
+    "Una matriz simétrica de n series tiene n(n+1)/2 entradas distintas. Para estudiar su rango cuenta el número de vectores de error observados. Con 120 vectores centrados el rango máximo es 119.",
   requiere: "16.04 Combinación óptima y MinT · 4.06 Diagnóstico de la regresión · 4.03 Probabilidad e inferencia",
   abre: "16.07 Reconciliación probabilística · 16.08 Evaluación de previsiones · 16.10 Herramientas y práctica",
 
@@ -19,9 +19,9 @@ export default {
           tipo: "parrafos",
           items: [
             "La ficha anterior terminaba con una promesa incumplida: MinT es óptimo si se conoce la matriz de covarianzas de los errores de previsión, y esa matriz no se conoce. Esta ficha trata de qué se hace en su lugar, y conviene decir desde el principio que **no hay una respuesta buena, solo un catálogo de aproximaciones con distintos compromisos**. Es el punto donde el método pasa de ser un resultado teórico a ser un oficio.",
-            "El problema es de recuento. Una matriz de covarianzas para **n** series tiene **n(n+1)/2** entradas distintas, un número que crece con el cuadrado. Con siete series son 28 parámetros, perfectamente estimables. Con cincuenta, 1.275. Con doscientas, 20.100. Y las observaciones disponibles para estimarlos son los residuos históricos, es decir, unas pocas decenas o centenas. **La matriz muestral no solo es imprecisa: por encima de cierto tamaño es singular**, y su inversa —que es lo que el método necesita— no existe.",
-            "La primera aproximación, y la más conservadora, es **ignorar la matriz**: usar la identidad, que equivale a la proyección ortogonal de la ficha 16.04. No supone nada sobre fiabilidades ni correlaciones, y por eso nunca se equivoca mucho aunque tampoco aproveche información. Es el punto de partida razonable y el que conviene tener siempre como referencia para comprobar si las alternativas mejoran.",
-            "La segunda es suponer la matriz **diagonal**, es decir, admitir que las previsiones tienen fiabilidades distintas pero errores independientes. Eso reduce el número de parámetros de n(n+1)/2 a n, que sí es estimable. Hay dos formas habituales de rellenar esa diagonal: con las **varianzas de los residuos** de cada modelo, que es información real y disponible; o con una **regla estructural** —varianza proporcional al número de hojas que agrega la serie—, que no exige estimar nada, solo contar, y captura la intuición de que los agregados varían relativamente menos.",
+            "Con **T observaciones vectoriales** formamos una matriz E de T filas y n columnas, restando a cada columna su media. Su covarianza muestral es E′E/(T − 1). El centrado hace que las filas sumen el vector cero. Por tanto, rango(E′E) ≤ min(n, T − 1). Aun con rango completo, estimar muchas covarianzas con poca historia puede producir gran inestabilidad.",
+            "La identidad representa la referencia de mínimos cuadrados ordinarios. Da el mismo peso a todos los errores y omite sus correlaciones. Se compara con alternativas fuera de muestra.",
+            "**Aproximación diagonal.** Se estiman n varianzas, una por serie, y se fijan en cero las covarianzas entre errores distintos. Se pueden usar varianzas residuales o una escala basada en el número de hojas. Incorporar diferentes varianzas no requiere suponer independencia estadística.",
             "La tercera, y la que suele funcionar mejor cuando hay datos suficientes, es la **contracción**: estimar la matriz muestral completa y mezclarla con una versión diagonal, con un peso que depende de cuánta información haya. Cuando los datos abundan, domina la muestral; cuando escasean, domina la diagonal, que es estable aunque sea incorrecta. El resultado siempre es invertible y suele batir a ambos extremos, y es la razón de que la contracción se haya convertido en la opción por defecto de las implementaciones.",
             "Lo que conviene retener es que **esta elección importa tanto como la elección del método**. Un MinT con una matriz mal estimada puede rendir peor que una proyección ortogonal que no supone nada, y esa es una situación frecuente en jerarquías grandes. La comparación honesta no es «MinT contra bottom-up» sino «MinT con esta aproximación de la matriz contra bottom-up», y sin especificar la aproximación la comparación no significa mucho.",
           ],
@@ -36,7 +36,7 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "El problema de recuento", sub: "Por qué no se puede estimar.", cols: ["n(n+1)/2 parámetros frente a unas decenas de residuos"] },
+            { nom: "Recuento", sub: "Cantidad de entradas distintas.", cols: ["n(n+1)/2 parámetros frente a T vectores de longitud n"] },
             { nom: "Singularidad", sub: "El límite duro.", cols: ["Con $T \\leq n$ la matriz muestral no es invertible"] },
             { nom: "Identidad", sub: "No suponer nada.", cols: ["Equivale a la proyección ortogonal"] },
             { nom: "Diagonal por varianzas", sub: "Información real disponible.", cols: ["Varianza de los residuos de cada modelo"] },
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El recuento es directo y su resultado es más restrictivo de lo que casi nadie espera. Una matriz de covarianzas de **n** series tiene n(n+1)/2 entradas distintas —la diagonal más el triángulo superior, ya que es simétrica—. Diez años de datos mensuales dan **120 observaciones**. Igualando ambas cantidades se obtiene el tamaño máximo de jerarquía para el que hay tantas observaciones como parámetros.",
+            "Con diez años de errores mensuales completos se tienen 120 vectores, cada uno de dimensión n. El gráfico compara el número de entradas distintas con el de fechas. Su cruce es descriptivo. La condición de rango se deduce de la matriz de errores centrados.",
           ],
         },
         {
@@ -81,16 +81,16 @@ export default {
           ],
           puntos: [{ x: 15, y: 120, guias: true }],
           notas: [{ x: 13, y: 430, texto: "n = 15", ancla: "end" }],
-          nota: "El cruce cae exactamente en **quince series**: 15 · 16 / 2 = 120, el mismo número que observaciones hay. A partir de ahí hay más parámetros que datos, y la matriz muestral deja de ser invertible. Con cincuenta series los parámetros son 1.275 y las observaciones siguen siendo 120: **más de diez parámetros por dato**. La curva es cuadrática y la recta es plana, así que el problema no se arregla esperando a tener más historia.",
+          nota: "Para **15 series** hay 120 entradas distintas, tantas como meses, pero cada mes aporta 15 valores. El cruce no implica singularidad. Una covarianza de 50 series aún puede tener rango completo. Con 120 o más series la covarianza muestral centrada es necesariamente singular.",
         },
         {
           tipo: "tabla",
           cabecera: ["Series", "Parámetros de la matriz", "Con 120 observaciones", "Situación"],
           filas: [
-            ["7", "28", "0,2 por dato", "Estimable sin dificultad"],
-            ["15", "120", "1,0 por dato", "El límite exacto"],
-            ["50", "1.275", "10,6 por dato", "Matriz singular"],
-            { celdas: ["200", "20.100", "167,5 por dato", "Sin sentido"], clase: "total" },
+            ["7","28","0,2 por mes","Rango máximo 7"],
+            ["15","120","1,0 por mes","Rango máximo 15"],
+            ["50","1.275","10,6 por mes","Rango máximo 50"],
+            { celdas: ["200","20.100","167,5 por mes","Rango máximo 119, singular"], clase: "total" },
           ],
           nota: "La jerarquía de siete series del bloque está cómodamente dentro de lo estimable, y por eso el ejemplo funciona. Pero **una jerarquía real de cuentas nacionales o de un catálogo comercial tiene centenares o miles de series**, y ahí la matriz completa no es una opción difícil: es una imposibilidad aritmética. De ahí que todo el trabajo práctico consista en elegir qué aproximación usar.",
         },
@@ -98,7 +98,7 @@ export default {
           tipo: "parrafos",
           items: [
             "Merece la pena ver qué se pierde exactamente al diagonalizar, porque no es poco. La diagonal recoge **cuánto se equivoca cada previsión**; lo que se tira son las covarianzas, es decir, **cómo se equivocan juntas**. Y esa era precisamente la información más valiosa: si dos ramas fallan siempre en el mismo sentido porque comparten un choque común, la reconciliación podría aprovecharlo, y con una matriz diagonal no puede.",
-            "La ficha 16.01 ya señalaba este punto al hablar de estructuras declaradas frente a reales. Un árbol dice que dos ramas son independientes; la matriz de covarianzas de los errores puede decir que no lo son. **Diagonalizar equivale a creerse el árbol**, lo que es coherente pero renuncia a la única vía que había para descubrir que el árbol miente.",
+            "La estructura de sumas no impone independencia. Dos ramas diferentes pueden verse afectadas por el mismo choque. La diagonal ignora ese comovimiento incluso cuando es importante para las previsiones.",
             "La contracción es un compromiso deliberado ante esa tensión. Estima la matriz completa —con toda su imprecisión— y la mezcla con una diagonal estable, dando más peso a la primera cuanto más datos haya. El resultado conserva parte de la información de correlación sin heredar la inestabilidad de una matriz muestral casi singular. No es óptimo en ningún sentido teórico limpio, y funciona bien en la práctica, que es un tipo de argumento perfectamente respetable en este terreno.",
           ],
         },
@@ -127,7 +127,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Intentar estimar la matriz completa en una jerarquía grande", d: "Con $n$ series hacen falta $n(n+1)/2$ parámetros y con $T$ observaciones la matriz muestral es singular en cuanto $T \\leq n$. Con diez años mensuales el límite exacto son quince series. Por encima, la inversa que el método necesita sencillamente no existe, y el programa fallará o devolverá basura numérica." },
+            { t: "Intentar estimar la matriz completa en una jerarquía grande", d: "Con T fechas y n series el rango de la matriz muestral centrada no supera min(n, T − 1). Con 120 meses, 119 series es el máximo teórico para la invertibilidad, no una recomendación práctica." },
             { t: "Usar MinT sin decir con qué aproximación de la matriz", d: "El rendimiento del método depende tanto de la aproximación como de la idea. Un MinT con matriz mal estimada puede ser peor que una proyección ortogonal que no supone nada. Comparar «MinT contra bottom-up» sin especificar la aproximación no significa gran cosa." },
             { t: "Suponer que más sofisticación es mejor", d: "La ganancia de refinar la matriz es real pero modesta, y la pérdida por refinarla mal puede ser grande. La disciplina correcta es empezar por la proyección ortogonal y exigir a cada alternativa que demuestre mejora fuera de muestra antes de adoptarla." },
             { t: "Olvidar qué se pierde al diagonalizar", d: "La diagonal recoge cuánto se equivoca cada previsión; las covarianzas recogen cómo se equivocan juntas, que es la información más valiosa. Diagonalizar equivale a creerse el árbol declarado y renuncia a la única vía disponible para descubrir que no describe la dependencia real." },
@@ -168,8 +168,8 @@ export default {
           tipo: "preguntas",
           items: [
             {
-              q: "¿Cuántas series admite una matriz de covarianzas completa estimada con diez años de datos mensuales?",
-              a: "Quince exactamente. Una matriz de n series tiene n(n+1)/2 entradas distintas, y diez años mensuales dan 120 observaciones: 15 · 16 / 2 = 120. A partir de ahí hay más parámetros que datos y la matriz muestral deja de ser invertible. Como los parámetros crecen con el cuadrado y las observaciones linealmente, el problema no se resuelve esperando a tener más historia.",
+              q: "Con 120 vectores mensuales completos y centrado muestral, ¿cuántas series admiten como máximo una covarianza muestral invertible?",
+              a: "Hasta 119 en ausencia de dependencias lineales adicionales. Al restar la media se pierde una dimensión. Se puede necesitar regularización con muchas menos series.",
             },
             {
               q: "¿Qué se pierde al suponer la matriz diagonal?",
@@ -199,19 +199,19 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una jerarquía se estima con diez años de datos mensuales. ¿Cuántas series admite como máximo una matriz de covarianzas completa?",
+              q: "Disponemos de 120 vectores mensuales completos de errores. Tras restar la media muestral, ¿cuál es el máximo teórico de series para que la covarianza muestral pueda ser invertible?",
               opciones: [
                 "No hay límite: basta con esperar a acumular más historia",
-                "Quince, porque 15 · 16 / 2 = 120 y hay 120 observaciones",
+                "119, porque el centrado limita el rango a 120 − 1",
                 "Diez, una por cada año de historia disponible",
                 "Ciento veinte, una por cada observación de la muestra",
               ],
               correcta: 1,
               porque: [
-                "Los parámetros crecen con el cuadrado del número de series y las observaciones solo linealmente con el tiempo, así que esperar no cierra la brecha: la agranda si la jerarquía crece a la vez.",
-                "Una matriz de n series tiene n(n+1)/2 entradas distintas. Con n = 15 salen 120, exactamente las observaciones disponibles; a partir de ahí hay más parámetros que datos y la matriz muestral deja de ser invertible.",
-                "Los años de historia no acotan nada por sí solos: lo que cuenta son las observaciones totales, 120 en diez años mensuales, frente a los parámetros que hay que estimar.",
-                "Confunde el número de observaciones con el número de series. Con 120 series harían falta 7.260 parámetros y solo habría 120 datos.",
+                "Con 120 fechas el rango de la matriz centrada tiene una cota fija.",
+                "La suma de las filas centradas es cero, así que hay a lo sumo 119 direcciones independientes. Tener 15 series y 120 entradas distintas de covarianza no impone un límite de rango.",
+                "Se usan vectores mensuales, no un solo vector por año.",
+                "Con 120 columnas, las 120 filas centradas ya son linealmente dependientes.",
               ],
             },
             {
@@ -231,17 +231,19 @@ export default {
               ],
             },
             {
-              q: "Al construir la matriz, ¿sobre qué hay que calcular las covarianzas?",
+              q: "Para reconciliar previsiones mediante MinT, ¿qué covarianzas se necesitan a un horizonte dado?",
               opciones: [
-                "Sobre los errores de previsión de cada serie",
+                "Las de los errores de las previsiones base de cada serie para ese horizonte",
                 "Sobre las series de la jerarquía, que es lo que se está prediciendo",
                 "Sobre las series ya reconciliadas, para incorporar la coherencia",
+                "Las de los valores absolutos de los errores de cada serie",
               ],
               correcta: 0,
               porque: [
-                "El método pondera según cuánto y cómo se equivoca cada previsión, así que la materia prima son los errores, no los niveles. Es lo único que distingue una rama bien modelada de otra que no lo está.",
+                "A cada fecha de origen le corresponde un vector de errores de las previsiones base al mismo horizonte. Sus covarianzas recogen tanto la incertidumbre de cada previsión como los errores que comparten.",
                 "Es el error más frecuente. Las series de una jerarquía están correlacionadísimas por construcción, porque unas son literalmente sumas de otras; esa correlación es aritmética, no informativa, y no dice nada sobre la fiabilidad relativa de cada previsión.",
                 "Usar las series reconciliadas mete la conclusión en la premisa: la coherencia ya la impone la proyección, y calcular sobre ellas solo reproduce la estructura que se acaba de imponer.",
+                "Los errores absolutos pierden el signo. Dos modelos que se desvían en sentidos opuestos y otros que lo hacen en el mismo sentido pueden dar errores absolutos idénticos.",
               ],
             },
             {

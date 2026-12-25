@@ -41,7 +41,7 @@ export default {
             { nom: "Poskeynesiana", sub: "Qué explica bien: la fragilidad endógena.", cols: ["Incertidumbre fuerte · dinero endógeno · Minsky"] },
             { nom: "Marxista", sub: "Qué explica bien: el conflicto distributivo.", cols: ["Reparto como poder relativo · crisis como tendencia interna"] },
             { nom: "Institucionalista", sub: "Qué explica bien: las reglas previas al mercado.", cols: ["Derechos de propiedad · costes de transacción · comunes (Ostrom)"] },
-            { nom: "Postura cubierta", sub: "Minsky: el flujo cubre intereses y principal.", cols: ["Flujo de caja > intereses + amortización"] },
+            { nom: "Postura cubierta", sub: "Minsky: el flujo cubre intereses y principal.", cols: ["Flujo de caja ≥ intereses + amortización exigible"] },
             { nom: "Postura especulativa", sub: "Cubre intereses, no principal.", cols: ["Debe refinanciar el principal al vencimiento"] },
             { nom: "Postura Ponzi", sub: "No cubre ni los intereses.", cols: ["Se endeuda para pagarlos: la deuda crece sola"] },
             { nom: "Tesis de Minsky", sub: "El resultado que da nombre a la hipótesis.", cols: ["La calma prolongada desplaza al sistema de cubierta a Ponzi"] },
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La hipótesis de inestabilidad financiera admite una formulación aritmética muy simple, y esa es su fuerza. Tres empresas con **el mismo flujo de caja anual de 100** y el mismo tipo de interés del **6 %**, que se diferencian únicamente en cuánta deuda arrastran. Nadie ha cambiado de tecnología ni de mercado: solo de balance.",
+            "La hipótesis de inestabilidad financiera admite una formulación aritmética muy simple, y esa es su fuerza. Tres empresas con **el mismo flujo de caja anual de 100** y el mismo tipo de interés del **6 %**, que se diferencian únicamente en cuánta deuda arrastran. Se destinan hasta 100 anuales al servicio de la deuda. Suponemos una cuota exigible de 100 para la primera y vencimientos de principal que requieren refinanciación en las otras dos. El calendario de pagos importa para la clasificación.",
           ],
         },
         {
@@ -64,10 +64,10 @@ export default {
           cabecera: ["Postura", "Deuda", "Intereses del año", "Queda para amortizar", "Situación"],
           filas: [
             ["Cubierta", "800", "48", "52", "Reduce deuda cada año"],
-            ["Especulativa", "1.667", "100", "0", "Paga intereses, refinancia el principal"],
+            ["Especulativa", "1.666,67 (aprox.)", "100", "0", "Paga intereses, refinancia el principal"],
             { celdas: ["Ponzi", "2.000", "120", "−20", "Se endeuda para pagar intereses"], clase: "total" },
           ],
-          nota: "El umbral que separa la segunda de la tercera es exacto: con un flujo de 100 y un tipo del 6 %, la deuda que absorbe justo todo el flujo en intereses es $100/0{,}06 = 1.666{,}7$. Por debajo se amortiza; por encima, la deuda crece sola. Lo decisivo es que **ninguna de las tres empresas ha hecho nada distinto**: la postura la determina el balance, y el balance lo va cambiando el propio ciclo.",
+          nota: "El umbral que separa la segunda de la tercera es exacto: con un flujo de 100 y un tipo del 6 %, la deuda que absorbe justo todo el flujo en intereses es $100/0{,}06 \\approx 1.666{,}7$. Por debajo se amortiza; por encima, la deuda crece sola. Lo decisivo es que **ninguna de las tres empresas ha hecho nada distinto**: la postura la determina el balance, y el balance lo va cambiando el propio ciclo.",
         },
         {
           tipo: "grafico",
@@ -87,7 +87,7 @@ export default {
               color: "n2",
               trazo: "discontinuo",
               etiquetaEn: [0.5, 1800],
-              puntos: [[0, 1667], [10, 1667]],
+              puntos: [[0, 1666.6667], [10, 1666.6667]],
             },
             {
               nombre: "Cubierta",
@@ -96,7 +96,7 @@ export default {
               puntos: [[0, 800], [1, 748], [2, 692.9], [3, 634.5], [4, 572.5], [5, 506.9], [6, 437.3], [7, 363.5], [8, 285.3], [9, 202.5], [10, 114.6]],
             },
           ],
-          nota: "Las tres líneas salen del mismo flujo de caja y divergen sin que ocurra nada externo. La empresa cubierta **liquida su deuda en once años**; la especulativa queda clavada, dependiendo de poder refinanciar cada vencimiento; la Ponzi crece despacio pero sin freno. **La fragilidad no está en el flujo sino en el balance**, y por eso una subida de tipos o un cierre del crédito golpea a las tres de forma completamente distinta.",
+          nota: "Las tres líneas salen del mismo flujo de caja y divergen sin que ocurra nada externo. La empresa cubierta **liquida su deuda en el año doce**. Tras diez pagos quedan 114,60 y tras once, unos 21,47; la especulativa queda clavada, dependiendo de poder refinanciar cada vencimiento; la Ponzi crece despacio pero sin freno. **La fragilidad no está en el flujo sino en el balance**, y por eso una subida de tipos o un cierre del crédito golpea a las tres de forma completamente distinta.",
         },
         {
           tipo: "parrafos",
@@ -154,7 +154,7 @@ export default {
           ],
           lista: [
             "La **frontera de la producción** decide qué existe económicamente. El trabajo doméstico no remunerado queda fuera, mientras que el mismo servicio comprado en el mercado entra: la economía «crece» al mercantilizar una actividad que ya se hacía. Es la objeción más antigua de la economía feminista, y es una crítica a una convención explícita del sistema, no un error de medición.",
-            "La objeción **schumpeteriana** tiene una localización exacta. La obsolescencia por innovación —capital que pierde valor porque ha aparecido algo mejor— es el corazón de la destrucción creativa, y el sistema la reparte entre el **consumo de capital fijo (K.1)** cuando es previsible y las **otras variaciones del volumen de activos (B.10.2)** cuando no lo es, según la ficha 13.10. Es decir: **el mecanismo central del crecimiento aparece en las cuentas como una minoración patrimonial**, nunca como el proceso productivo que Schumpeter describía.",
+            "La objeción **schumpeteriana** tiene una localización exacta. La obsolescencia por innovación —capital que pierde valor porque ha aparecido algo mejor— es el corazón de la destrucción creativa, y el sistema la reparte entre el **consumo de capital fijo (P.51c)** cuando es previsible y las **otras variaciones del volumen de activos (K.5, SEC 2010 §6.13)** cuando no lo es, según la ficha 13.10. Es decir: **el mecanismo central del crecimiento aparece en las cuentas como una minoración patrimonial**, nunca como el proceso productivo que Schumpeter describía.",
             "La objeción **poskeynesiana** encuentra en cambio su mejor aliado en el sistema. Las posturas de Minsky son magnitudes de balance, y las **cuentas financieras** con la posición deudora por sector de la ficha 12.09 permiten seguirlas: comparar la carga de intereses con el excedente de explotación (**B.2**) de un sector es exactamente la operación de la tabla anterior. La supervisión macroprudencial usa esos datos, aunque el marco conceptual del SEC no fue diseñado para eso.",
             "La objeción **austriaca** es la que peor encaja. Su tesis sobre la estructura temporal del capital exige distinguir etapas de producción con distinta distancia al consumo, y el sistema agrega el capital en un stock valorado a precios de mercado. Los balances de la ficha 13.10 clasifican por **tipo de activo**, no por posición en el tiempo, así que la magnitud que la teoría austriaca considera decisiva sencillamente no se publica.",
             "Y una objeción compartida por casi todas: el sistema registra el **consumo de capital fijo de los activos producidos** pero no el agotamiento del capital natural con el mismo criterio, salvo en el tratamiento limitado de los activos no producidos de la ficha 13.09. Una economía puede aumentar su PIB liquidando recursos sin que la contabilidad principal lo registre como desacumulación. De ahí las cuentas satélite ambientales, que existen precisamente porque el marco central no lo recoge.",
@@ -173,7 +173,7 @@ export default {
           items: [
             {
               q: "Una empresa tiene un flujo de caja de 100 y paga un 6 % de interés. ¿A partir de qué nivel de deuda entra en postura Ponzi?",
-              a: "A partir de 1.666,7, que es $100/0{,}06$. En ese punto los intereses absorben exactamente todo el flujo de caja y no queda nada para amortizar: es la frontera de la postura especulativa. Por encima, los intereses superan al flujo y la empresa debe endeudarse para pagarlos, de modo que la deuda crece sin que ocurra nada externo.",
+              a: "Cuando la deuda supera $100/0{,}06$, unos 1.666,67. En ese punto los intereses absorben exactamente todo el flujo de caja y no queda nada para amortizar: es la frontera de la postura especulativa. Por encima, los intereses superan al flujo y la empresa debe endeudarse para pagarlos, de modo que la deuda crece sin que ocurra nada externo.",
             },
             {
               q: "¿Por qué dice Minsky que la estabilidad es desestabilizadora?",
@@ -189,7 +189,7 @@ export default {
             },
             {
               q: "¿Dónde aparece en las cuentas nacionales la destrucción creativa de Schumpeter?",
-              a: "Como minoración del patrimonio, no como proceso productivo. La obsolescencia previsible entra en el consumo de capital fijo (K.1) y la imprevisible en las otras variaciones del volumen de activos (B.10.2). Es un buen ejemplo de que el sistema no es neutral: el mecanismo que una tradición considera el motor del crecimiento aparece contabilizado como una pérdida de valor.",
+              a: "Como minoración del patrimonio, no como proceso productivo. La obsolescencia previsible entra en el consumo de capital fijo (P.51c) y la imprevisible en las otras variaciones del volumen de activos (K.5, SEC 2010 §6.13). Es un buen ejemplo de que el sistema no es neutral: el mecanismo que una tradición considera el motor del crecimiento aparece contabilizado como una pérdida de valor.",
             },
           ],
         },
@@ -206,7 +206,7 @@ export default {
               q: "¿Es «la heterodoxia» un bloque con una posición común?",
               opciones: [
                 "Sí, en lo esencial, aunque difieran en los detalles",
-                "No: sus miembros discrepan entre sí más que con la corriente principal",
+                "No. Sus tradiciones discrepan en los mecanismos y las recomendaciones",
                 "Sí: comparten el rechazo al equilibrio y a la formalización",
                 "Solo desde los años setenta, cuando se articularon como alternativa",
               ],
@@ -219,7 +219,7 @@ export default {
               ],
             },
             {
-              q: "Una empresa se endeuda para pagar los intereses de su deuda. ¿En qué postura de Minsky está?",
+              q: "Una empresa carece de flujo de caja suficiente y se endeuda para pagar los intereses de su deuda. ¿En qué postura de Minsky está?",
               opciones: [
                 "Especulativa: puede pagar intereses pero refinancia el principal",
                 "Depende de si el acreedor acepta la refinanciación",

@@ -7,7 +7,7 @@ export default {
   bloque: "Mercados financieros e inversión",
   tiempo: "5 h",
   nucleo:
-    "El riesgo de un activo dentro de una cartera no es su volatilidad individual sino su covarianza con el resto. De ahí se deduce que combinar activos imperfectamente correlacionados reduce el riesgo sin sacrificar rentabilidad, y que una parte del riesgo desaparece gratis mientras otra es irreducible.",
+    "La contribución al riesgo de una cartera depende del peso de cada activo y de su covarianza con la cartera. La diversificación puede reducir la volatilidad respecto de la media ponderada individual. No garantiza superar la rentabilidad de cada activo por separado.",
   requiere: "4.02 Estadística descriptiva · 8.01 Sistema financiero",
   abre: "8.06 CAPM y beta · 8.11 Fondos de inversión · 8.10 Gestión de riesgos",
   secciones: [
@@ -18,7 +18,7 @@ export default {
           tipo: "parrafos",
           items: [
             "Markowitz formalizó en 1952 una intuición antigua —no poner todos los huevos en la misma cesta— y al hacerlo cambió la pregunta. Antes, seleccionar inversiones consistía en elegir los mejores activos uno a uno. Después, consiste en elegir la mejor **combinación**, porque las propiedades de una cartera no son la suma de las propiedades de sus componentes.",
-            "La rentabilidad esperada sí es aditiva: la de una cartera es la media ponderada de las de sus activos. El riesgo, medido como varianza, **no lo es**. Depende también de cómo se mueven los activos entre sí, es decir, de sus covarianzas. Y como las covarianzas son menores que las varianzas siempre que la correlación sea inferior a uno, la volatilidad de una cartera es menor que la media ponderada de las volatilidades individuales.",
+            "La rentabilidad esperada sí es aditiva: la de una cartera es la media ponderada de las de sus activos. El riesgo, medido como varianza, **no lo es**. Depende también de cómo se mueven los activos entre sí, es decir, de sus covarianzas. La covarianza es la correlación por el producto de las desviaciones típicas. Con pesos positivos y volatilidades no nulas, si algún par tiene correlación menor que uno, la volatilidad conjunta queda por debajo de la media ponderada de las individuales.",
             "De ahí la afirmación central de la ficha: **lo que un activo aporta al riesgo de una cartera no es su varianza, sino su covarianza con lo que ya se tiene**. Un activo muy volátil pero que se mueve al revés que el resto reduce el riesgo total. Un activo poco volátil pero perfectamente correlacionado con la cartera no aporta ninguna diversificación. Esa idea es el puente hacia el CAPM de la ficha siguiente, donde se convierte en la beta.",
             "El resultado gráfico es la **frontera eficiente**: el conjunto de carteras que ofrecen la máxima rentabilidad para cada nivel de riesgo. Cualquier cartera por debajo de ella es subóptima, porque existe otra con igual riesgo y más rentabilidad. Un caso notable es la **cartera de mínima varianza**, que en muchas combinaciones tiene menos riesgo **y** más rentabilidad que el activo más conservador tomado por separado.",
             "La diversificación tiene un límite y conviene conocerlo. Al añadir activos, el peso de las varianzas individuales se diluye a razón de uno partido por el número de activos, pero el peso de las covarianzas no desaparece. En el límite, **la varianza de una cartera muy diversificada tiende a la covarianza media entre sus componentes**. Eso separa el riesgo en dos partes: el **específico o diversificable**, que se elimina gratis, y el **sistemático o de mercado**, que permanece por muchos activos que se añadan. Solo el segundo puede aspirar a ser remunerado, porque el primero se puede eliminar sin coste y nadie paga por asumir un riesgo evitable.",
@@ -131,13 +131,13 @@ export default {
           cabecera: ["Número de activos", "Volatilidad de la cartera", "Riesgo eliminado"],
           filas: [
             ["1", "30,0 %", "0 %"],
-            ["5", "19,7 %", "76 %"],
-            ["10", "18,1 %", "88 %"],
-            ["20", "17,2 %", "94 %"],
-            ["50", "16,7 %", "98 %"],
+            ["5", "19,9 %", "80 %"],
+            ["10", "18,2 %", "90 %"],
+            ["20", "17,4 %", "95 %"],
+            ["50", "16,8 %", "98 %"],
             { celdas: ["Infinitos", "16,4 %", "100 % del diversificable"], clase: "total" },
           ],
-          nota: "Con **veinte activos** ya se ha eliminado el 94 % del riesgo diversificable. Pasar de veinte a cincuenta apenas aporta, y de cincuenta a infinitos, nada apreciable. El 16,4 % que queda es **riesgo sistemático** y no se elimina con más activos: es el que el mercado remunera y el que la ficha 8.06 traduce en beta.",
+          nota: "Con **veinte activos**, la varianza específica restante es el 5 % de la inicial. La volatilidad total aún es del 17,36 % y tiende al 16,43 %. Identificar la covarianza común con riesgo de mercado requiere un modelo adicional.",
         },
       ],
     },
@@ -200,8 +200,8 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "Dos activos con volatilidad del 20 % cada uno y correlación 0,5, al 50 %. ¿Volatilidad de la cartera?", a: "$\\sigma^2 = 0{,}25 \\times 0{,}04 + 0{,}25 \\times 0{,}04 + 2 \\times 0{,}25 \\times 0{,}5 \\times 0{,}04 = 0{,}03$. $\\sigma = 17{,}3\\ \\%$, por debajo del 20 % de cada uno por separado." },
-            { q: "¿Por qué un activo muy volátil puede reducir el riesgo de una cartera?", a: "Porque lo que aporta al riesgo total es su covarianza con el resto, no su varianza. Si se mueve en sentido contrario a la cartera existente, compensa oscilaciones y reduce la volatilidad conjunta pese a ser individualmente volátil." },
-            { q: "¿Cuántos activos hacen falta para diversificar?", a: "Con unos veinte se elimina en torno al 94 % del riesgo diversificable, y a partir de ahí el beneficio marginal es pequeño. Pero el número importa menos que la estructura: veinte valores del mismo sector diversifican mucho menos que quince repartidos entre mercados." },
+            { q: "¿Por qué un activo muy volátil puede reducir el riesgo de una cartera?", a: "Influyen su peso y su covarianza con la cartera. Si una pequeña inversión sustituye proporcionalmente a posiciones existentes y su covarianza con la cartera inicial es inferior a la varianza de esta, la volatilidad disminuye." },
+            { q: "¿Cuántos activos hacen falta para diversificar?", a: "No hay una cifra universal. En el ejemplo equiponderado, veinte activos eliminan el 95 % de la varianza diversificable porque se conserva la fracción 1/20." },
             { q: "¿Qué parte del riesgo remunera el mercado?", a: "Solo la sistemática. El riesgo específico se elimina sin coste diversificando, y nadie paga prima por asumir un riesgo evitable. Esa distinción es la base del CAPM de la ficha siguiente." },
             { q: "¿Por qué falla la diversificación en las crisis?", a: "Porque las correlaciones aumentan: las ventas forzadas, los movimientos de aversión al riesgo y la percepción de un choque común hacen que activos habitualmente independientes caigan a la vez. Las correlaciones estimadas en calma subestiman el riesgo de cola." },
           ],

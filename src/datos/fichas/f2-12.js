@@ -7,7 +7,7 @@ export default {
   bloque: "Microeconomía",
   tiempo: "5 h",
   nucleo:
-    "Un arancel reparte antes que proteger: el consumidor pierde más de lo que ganan el productor y el Estado juntos, y la diferencia no se la queda nadie. Esa pérdida sin destinatario es pequeña en el papel y enorme como argumento, porque es lo único que separa una transferencia de un despilfarro.",
+    "En un país pequeño competitivo con un arancel no prohibitivo, el consumidor pierde más de lo que ganan el productor y el Estado juntos, y la diferencia no se la queda nadie. Esa pérdida sin destinatario es pequeña en el papel y enorme como argumento, porque es lo único que separa una transferencia de un despilfarro.",
   requiere: "2.11 Ventaja comparativa · 1.04 Excedente y bienestar · 1.03 Elasticidades",
   abre: "3.10 Economía abierta · 11.07 La segunda globalización · 10.03 Sistema fiscal español",
 
@@ -19,7 +19,7 @@ export default {
           tipo: "parrafos",
           items: [
             "La ficha 2.11 mostró que el comercio genera una ganancia agregada y perdedores concentrados. La política comercial es lo que se hace con ese reparto, y el instrumento clásico es el **arancel**: un impuesto sobre el bien importado. Su análisis es la aplicación más limpia que existe del excedente del consumidor y del productor de la ficha 1.04, y conviene hacerla con cuidado porque el resultado es cuantitativo, no retórico.",
-            "El punto de partida es un **país pequeño**, en el sentido preciso de que su demanda no mueve el precio mundial. Puede comprar toda la cantidad que quiera al precio internacional. Al imponer un arancel, el precio interno sube exactamente en la cuantía del arancel —el mundo no rebaja su precio para compensar—, y ese aumento se propaga a cuatro sitios a la vez: los consumidores pagan más y compran menos, los productores nacionales reciben más y producen más, el Estado recauda sobre lo que se sigue importando, y la importación se contrae.",
+            "El punto de partida es un **país pequeño**, en el sentido preciso de que su demanda no mueve el precio mundial. Puede comprar toda la cantidad que quiera al precio internacional. Con producto homogéneo y competencia, si el arancel no elimina las importaciones, el precio interno sube exactamente en la cuantía del arancel —el mundo no rebaja su precio para compensar—, y ese aumento se propaga a cuatro sitios a la vez: los consumidores pagan más y compran menos, los productores nacionales reciben más y producen más, el Estado recauda sobre lo que se sigue importando, y la importación se contrae.",
             "Sumando esos cuatro efectos aparece el resultado central: **la pérdida de los consumidores es mayor que la ganancia de los productores más la recaudación**. La diferencia no aparece en el bolsillo de nadie. Se llama **pérdida de eficiencia** y tiene dos componentes con significados distintos. Uno es la **distorsión de producción**: unidades que ahora se fabrican dentro a un coste superior al precio mundial, es decir, recursos empleados en hacer caro lo que se podía comprar barato. El otro es la **distorsión de consumo**: unidades que dejan de consumirse pese a valer para el comprador más que su coste real para la economía. El primero desperdicia recursos; el segundo destruye intercambios que convenían.",
             "Que la transferencia sea grande y la pérdida pequeña explica la política del asunto. En el ejemplo numérico, el arancel mueve 650 unidades de excedente de los consumidores y solo destruye 100. Los consumidores son muchos y pierden poco cada uno; los productores protegidos son pocos y ganan mucho. Con esos incentivos, la presión organizada va siempre en la misma dirección, y el argumento de eficiencia —que es correcto— pierde sistemáticamente frente al de reparto. Esa asimetría explica la persistencia del **proteccionismo** mejor que cualquier apelación a la irracionalidad de los votantes.",
             "El arancel no es el único instrumento y no todos son equivalentes. Una **cuota** que limite la importación a la misma cantidad produce idéntico precio interno, idéntica producción nacional e idéntica pérdida de eficiencia, con una diferencia decisiva: **el equivalente de la recaudación no va al Estado sino a quien tenga la licencia** de importación. Si las licencias se reparten administrativamente, esa renta se convierte en el objeto de una competencia por conseguirlas que consume recursos adicionales. Y si las licencias acaban en manos de exportadores extranjeros, la renta sale del país y la pérdida nacional se multiplica. Las **barreras no arancelarias** —normas técnicas, sanitarias, trámites aduaneros— actúan igual sin necesidad de anunciarse, y son hoy el grueso de la protección efectiva.",
@@ -147,7 +147,7 @@ export default {
             "Los aranceles no son una anécdota fiscal en las cuentas: tienen código propio, destinatario y un efecto sobre el PIB que conviene no leer al revés.",
           ],
           lista: [
-            "Los derechos de aduana son **impuestos sobre las importaciones**, una subclase de los impuestos sobre la producción y las importaciones (**D.2**) que analiza la ficha 13.05. Se registran en el momento del devengo y forman parte de la diferencia entre la valoración a precios básicos y a precios de adquisición que recorre la ficha 12.02.",
+            "Los derechos de aduana (D.2121) son **impuestos sobre las importaciones**, una subclase de los impuestos sobre la producción y las importaciones (**D.2**) que analiza la ficha 13.05. Se registran en el momento del devengo y forman parte de la diferencia entre la valoración a precios básicos y a precios de adquisición que recorre la ficha 12.02.",
             "En la Unión Europea tienen una particularidad de sectorización: los derechos de aduana son **recurso propio tradicional del presupuesto comunitario**, de modo que su receptor final no es la administración pública nacional sino las **instituciones de la Unión Europea**, unidades del resto del mundo (**S.2**) según la ficha 12.10. El Estado recauda y retiene solo un porcentaje en concepto de gastos de recaudación. Por eso en las cuentas españolas la recaudación arancelaria no engrosa los ingresos de S.13 como lo haría el IVA.",
             "El efecto del arancel sobre el **PIB medido por el gasto** se presta a un malentendido. Al reducir las importaciones, que entran restando, parece que el arancel «aumenta el PIB». Pero la caída de importaciones va acompañada de menor consumo y de una producción nacional más cara: lo que sube es el componente nacional, no el bienestar. La pérdida de eficiencia de 100 del ejemplo **no aparece en ninguna partida del PIB**, porque el PIB mide producción, no excedente.",
             "Ese es un límite general del sistema que conviene tener presente: la contabilidad nacional registra flujos observables y no mide excedente del consumidor ni pérdidas de eficiencia. Un país puede empeorar en bienestar con un PIB que sube. Es la misma advertencia que la ficha 2.11 hacía con la relación real de intercambio, y la razón de que exista la renta interior bruta real.",
@@ -197,7 +197,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un país pequeño impone un arancel del 20 %. ¿Quién lo paga?",
+              q: "En competencia, un país pequeño impone un arancel del 20 % y continúa importando. ¿Quién soporta el aumento del precio?",
               opciones: [
                 "Se reparte entre ambos según sus elasticidades",
                 "El exportador extranjero, que baja su precio para no perder el mercado",
@@ -245,7 +245,7 @@ export default {
               ],
             },
             {
-              q: "Un producto tiene un arancel nominal del 10 % y sus insumos importados entran libres de derechos y suponen el 80 % del coste. ¿Qué protección real recibe?",
+              q: "Un producto tiene un arancel nominal del 10 % y sus insumos importados entran libres de derechos y suponen el 80 % del precio mundial del producto final. ¿Qué protección real recibe?",
               opciones: [
                 "Un 10 %, igual que el arancel nominal",
                 "Ninguna, porque los insumos no están protegidos",

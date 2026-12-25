@@ -36,9 +36,9 @@ export default {
           filas: [
             { nom: "Ingreso marginal", sub: "El segundo término es la pérdida sobre las unidades previas.", cols: ["$\\mathrm{IMg} = P + q\\,\\dfrac{dP}{dq} < P$"] },
             { nom: "Ingreso marginal con demanda lineal", sub: "El doble de pendiente, misma ordenada en el origen.", cols: ["Si $P = a - bq$, entonces $\\mathrm{IMg} = a - 2bq$"] },
-            { nom: "Condición de óptimo", sub: "La misma que en competencia; lo que cambia es el IMg.", cols: ["$\\mathrm{IMg}(q) = \\mathrm{CMg}(q)$"] },
-            { nom: "Índice de Lerner", sub: "Mide el poder de mercado en el óptimo.", cols: ["$L = \\dfrac{P - \\mathrm{CMg}}{P} = \\dfrac{1}{|\\varepsilon|}$"] },
-            { nom: "Regla del precio", sub: "El margen sobre coste sale de la elasticidad.", cols: ["$P = \\mathrm{CMg}\\,\\dfrac{|\\varepsilon|}{|\\varepsilon| - 1}$"] },
+            { nom: "Condición de óptimo", sub: "Condición necesaria en un óptimo interior diferenciable.", cols: ["$\\mathrm{IMg}(q) = \\mathrm{CMg}(q)$"] },
+            { nom: "Índice de Lerner", sub: "Monopolio de precio único con óptimo interior.", cols: ["$L = \\dfrac{P - \\mathrm{CMg}}{P} = \\dfrac{1}{|\\varepsilon|}$"] },
+            { nom: "Regla del precio", sub: "Con coste marginal positivo y elasticidad en valor absoluto mayor que uno.", cols: ["$P = \\mathrm{CMg}\\,\\dfrac{|\\varepsilon|}{|\\varepsilon| - 1}$"] },
             { nom: "Corolario", sub: "Con demanda inelástica siempre conviene subir el precio.", cols: ["El monopolista nunca opera donde $|\\varepsilon| < 1$"] },
             { nom: "Pérdida irrecuperable", sub: "Las unidades que no se producen, con demanda y coste lineales.", cols: ["$\\mathrm{PIM} = \\tfrac12 (P - \\mathrm{CMg})(q_{\\text{comp}} - q_{\\text{mon}})$"] },
             { nom: "Discriminación de tercer grado", sub: "Un Lerner por mercado; más caro donde menos elástica.", cols: ["$\\mathrm{IMg}_A = \\mathrm{IMg}_B = \\mathrm{CMg}$"] },
@@ -107,7 +107,7 @@ export default {
             ["Excedente del consumidor", "1.600", "1.200", "−400"],
             { celdas: ["Excedente total", "3.733", "3.600", "−133"], clase: "total" },
           ],
-          nota: "Obsérvese la tercera fila: **la cantidad total no cambia**. Con demandas lineales es un resultado general, y tiene una consecuencia importante: si el total producido es el mismo pero el bienestar cae en 133, lo que ha empeorado es **el reparto de esas unidades entre compradores**. Se venden menos unidades a quien más las valora y más a quien menos. Y nótese que el grupo B **paga menos** que con precio único: la discriminación no perjudica a todo el mundo, y por eso la valoración no es automática. Cuando la discriminación permite atender a un grupo que con precio único no sería atendido en absoluto, el bienestar puede incluso aumentar.",
+          nota: "Obsérvese la tercera fila: **la cantidad total no cambia**. Con demandas lineales, coste marginal común constante y ambos mercados atendidos en los dos regímenes se cumple esta igualdad, y tiene una consecuencia importante: si el total producido es el mismo pero el bienestar cae en 133, lo que ha empeorado es **el reparto de esas unidades entre compradores**. Se venden menos unidades a quien más las valora y más a quien menos. Y nótese que el grupo B **paga menos** que con precio único: la discriminación no perjudica a todo el mundo, y por eso la valoración no es automática. Cuando la discriminación permite atender a un grupo que con precio único no sería atendido en absoluto, el bienestar puede incluso aumentar.",
         },
         {
           tipo: "parrafos",
@@ -123,7 +123,7 @@ export default {
             ["Precio = coste marginal", "20,00", "80,0", "−900", "Eficiente, pero exige subvencionar el déficit"],
             { celdas: ["Precio = coste medio", "33,54", "66,5", "0", "Viable sin subvención; segundo óptimo"], clase: "total" },
           ],
-          nota: "La segunda fila es el ideal de eficiencia y **pierde exactamente el coste fijo**, 900, porque el precio solo cubre el coste marginal. Alguien tiene que poner ese dinero, y hacerlo exige impuestos que distorsionan en otra parte. La tercera es la solución de compromiso que se aplica en la práctica: la empresa cubre todos sus costes incluida la retribución normal del capital —beneficio económico nulo, en el sentido de la ficha 2.05— y se renuncia a una parte de la eficiencia. **No hay una cuarta opción sin coste.**",
+          nota: "La segunda fila es el ideal de eficiencia y **pierde exactamente el coste fijo**, 900, porque el precio solo cubre el coste marginal. Alguien tiene que poner ese dinero, y una subvención financiada con impuestos distorsionantes puede generar costes adicionales. La tercera es el equilibrio de mayor producción entre los dos que cubren costes (Q ≈ 66,46 y Q ≈ 13,54): la empresa cubre todos sus costes incluida la retribución normal del capital —beneficio económico nulo, en el sentido de la ficha 2.05— y se renuncia a una parte de la eficiencia. **No hay una cuarta opción sin coste.**",
         },
       ],
     },
@@ -203,7 +203,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Puede un monopolista fijar el precio que quiera?",
+              q: "¿Puede un monopolista elegir libremente y a la vez el precio y la cantidad vendida?",
               opciones: [
                 "Sí, mientras cubra sus costes",
                 "No: elige un punto de la curva de demanda, no fuera de ella",
@@ -219,7 +219,7 @@ export default {
               ],
             },
             {
-              q: "Un monopolio reduce el excedente del consumidor en 2.400 y obtiene un beneficio de 1.600. ¿Cuánto cuesta en eficiencia?",
+              q: "Un monopolio reduce el excedente del consumidor en 2.400 y aumenta el beneficio del productor en 1.600. ¿Cuánto cuesta en eficiencia?",
               opciones: [
                 "800: lo que desaparece y no aparece como beneficio de nadie",
                 "4.000, sumando pérdida del consumidor y beneficio del monopolista",
@@ -235,7 +235,7 @@ export default {
               ],
             },
             {
-              q: "¿Por qué un monopolista nunca produce en el tramo inelástico de la demanda?",
+              q: "Con coste marginal positivo y precio único, ¿por qué un monopolista evita el tramo inelástico en un óptimo interior?",
               opciones: [
                 "Porque ahí el beneficio sería negativo",
                 "Porque subir el precio aumentaría el ingreso y reduciría el coste a la vez",
@@ -251,7 +251,7 @@ export default {
               ],
             },
             {
-              q: "¿Debe trocearse un monopolio natural en varias empresas?",
+              q: "Para minimizar el coste total de producir una cantidad dada, ¿debe dividirse un monopolio natural en varias empresas?",
               opciones: [
                 "Sí, si el sector es estratégico",
                 "No: por definición, una sola empresa produce más barato",

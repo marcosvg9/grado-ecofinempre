@@ -21,7 +21,7 @@ export default {
             "**Ese paso tiene tres vías, y solo la primera tiene que ver con la actividad económica.** La **variación del patrimonio neto debida al ahorro y a las transferencias de capital (B.10.1)** es la que viene de las cuentas de la ficha 12.09: lo que la unidad ha ganado y no ha consumido. Las **otras variaciones del volumen de activos (B.10.2)** recogen apariciones y desapariciones que no son operaciones: el descubrimiento de un yacimiento, la destrucción por una catástrofe, una expropiación sin compensación, un cambio de clasificación. Y la **variación por revalorización (B.10.3)** recoge el efecto de que los precios de lo que ya se tenía hayan cambiado. La identidad es exacta: **patrimonio de cierre = patrimonio de apertura + B.10.1 + B.10.2 + B.10.3**.",
             "**La revalorización, código K.7, es la más importante de las tres para entender la economía real y la más ignorada en la conversación pública.** Son las **ganancias y pérdidas por tenencia**: si un piso comprado por 200.000 € vale 210.000 € al final del año, su propietario es 10.000 € más rico y **nadie ha producido nada**. No hay contrapartida en la renta de nadie, no aparece en el PIB y no se puede consumir sin vender el activo. El sistema lo registra en una cuenta separada precisamente para que esa distinción no se pierda.",
             "**Conviene además distinguir dentro de la revalorización, porque no toda ganancia nominal es una ganancia real.** Si todos los precios de la economía suben un 3 % y un activo sube exactamente un 3 %, su propietario no se ha enriquecido en términos reales: mantiene el mismo poder de compra. El sistema separa por eso la **ganancia neutral** —la que se limita a seguir al nivel general de precios— de la **ganancia real**, que es la que refleja un cambio del precio relativo del activo. En períodos de inflación alta, ignorar esa descomposición hace parecer enriquecimiento lo que solo es actualización nominal, y la ficha 11.03 mostró lo lejos que eso puede llegar.",
-            "**En el lado de los activos no financieros el flujo que más pesa es el consumo de capital fijo (K.1), y merece atención porque casi nadie lo entiende como lo define el sistema.** No es la amortización contable ni la fiscal, que responden a criterios jurídicos y a incentivos tributarios. Es una estimación económica del **desgaste real** del stock de capital: se calcula a **precio de reposición corriente**, no a coste histórico, y se aplica a todo el capital fijo, incluidas las infraestructuras públicas y ahora también la I+D capitalizada. Es la magnitud que separa cualquier agregado bruto de su versión neta, y en una economía madura vale del orden de una quinta parte del PIB.",
+            "El **consumo de capital fijo (P.51c)** estima, a precios corrientes, la pérdida por uso normal, obsolescencia prevista y daños accidentales ordinarios. No se identifica automáticamente con la amortización contable o fiscal. La obsolescencia imprevista se registra en K.5 (SEC 6.13), una catástrofe en K.3 y los cambios de precio en K.7. K.1 identifica la aparición económica de activos.",
             "**Del lado financiero, el sistema cierra con la cuenta financiera, que registra las operaciones F**: quién ha adquirido qué activos financieros y quién ha contraído qué pasivos. Su saldo es la **capacidad o necesidad de financiación medida por el lado financiero (B.9F)**, y **debe coincidir con el B.9 que salía de la cuenta de capital**, calculado por el lado no financiero. En la práctica nunca coinciden exactamente, y la diferencia se publica como **discrepancia estadística**: es una de las mejores medidas de la calidad de un sistema de cuentas, porque mide el desajuste entre dos estimaciones independientes de la misma magnitud.",
             "**Y ahí está la razón última por la que esta ficha cierra el bloque.** Los balances son lo que permite ver una **burbuja** mientras ocurre. Durante un auge inmobiliario, el patrimonio de los hogares crece mucho más deprisa que su ahorro, porque la mayor parte del aumento es K.7 y no B.10.1. Los flujos —renta, consumo, PIB— pueden parecer sanos mientras el balance se está inflando por una vía que no produce nada. Quien mire solo las cuentas de flujos no verá venir nada; quien mire los balances verá exactamente qué proporción del enriquecimiento aparente descansa en precios que pueden bajar.",
           ],
@@ -41,8 +41,8 @@ export default {
             { nom: "Otras variaciones del volumen", sub: "Aparecen o desaparecen activos.", cols: ["B.10.2 — hallazgos, catástrofes, reclasificaciones"] },
             { nom: "Por revalorización", sub: "Cambian los precios de lo que ya se tenía.", cols: ["B.10.3 — ganancias y pérdidas por tenencia (K.7)"] },
             { nom: "Dentro de la revalorización", sub: "No toda ganancia nominal es real.", cols: ["neutral sigue al nivel general · real cambia el precio relativo"] },
-            { nom: "Consumo de capital fijo", sub: "Ni amortización contable ni fiscal.", cols: ["K.1 — desgaste real a precio de reposición"] },
-            { nom: "Su papel", sub: "Del orden de un quinto del PIB.", cols: ["separa toda magnitud bruta de la neta"] },
+            { nom: "Consumo de capital fijo", sub: "Ni amortización contable ni fiscal.", cols: ["P.51c — desgaste real a precio de reposición"] },
+            { nom: "Su papel", sub: "Permite pasar de bruto a neto.", cols: ["separa toda magnitud bruta de la neta"] },
             { nom: "Los ocho activos financieros", sub: "De oro monetario a otras cuentas.", cols: ["AF.1 a AF.8"] },
             { nom: "La doble estimación del saldo", sub: "Su diferencia mide la calidad del sistema.", cols: ["B.9 no financiero $\\approx$ B.9F financiero"] },
           ],
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La ficha 12.09 seguía a un hogar que ahorraba 10.000 € y compraba una vivienda de 200.000 €, financiándose por 190.000 €. Lo retomamos justo después de la compra y lo seguimos un año, con dos supuestos: el precio de la vivienda sube un 5 % y el hogar vuelve a ahorrar 10.000 €, que dedica a amortizar 7.000 € de hipoteca y a aumentar 3.000 € sus depósitos. La vivienda se deprecia al 1 % anual sobre la parte construida, que son 160.000 € de los 200.000; los otros 40.000 son el terreno, que no se deprecia.",
+            "Ejemplo independiente del de 12.09. El hogar parte de una vivienda de 200.000 €, depósitos de 5.000 € y deuda hipotecaria pendiente de 190.000 €. Ahorra 10.000 € brutos y reduce el préstamo en 7.000 € y aumenta los depósitos en 3.000 €. Se supone una revalorización del 5 % del valor inicial y un consumo de capital fijo del 1 % sobre los 160.000 € de construcción. Los 40.000 € de terreno no se deprecian por uso.",
           ],
         },
         {
@@ -74,12 +74,12 @@ export default {
           cabecera: ["Vía de variación", "Código", "Importe", "¿Lo ha producido alguien?"],
           filas: [
             ["Ahorro bruto del hogar", "B.8g", "10.000 €", "Sí: es renta que no ha consumido"],
-            ["− Consumo de capital fijo de la vivienda", "K.1", "−1.600 €", "Es desgaste: reduce el ahorro neto"],
+            ["− Consumo de capital fijo de la vivienda", "P.51c", "−1.600 €", "Es desgaste: reduce el ahorro neto"],
             ["= Variación por ahorro y transferencias", "B.10.1", "8.400 €", "Sí"],
             ["Revalorización de la vivienda (5 %)", "B.10.3 (K.7)", "10.000 €", "No: nadie ha producido nada"],
             { celdas: ["= Variación total del patrimonio neto", "—", "18.400 €", "—"], clase: "total" },
           ],
-          nota: "Este es el resultado que da sentido a toda la ficha. De los 18.400 € que ha ganado el hogar, **solo 8.400 € proceden de su esfuerzo de ahorro; los otros 10.000 € han aparecido porque subió un precio**. La revalorización es **mayor que el ahorro neto**, y no está en el PIB, ni en la renta disponible del hogar, ni en la renta de nadie. Obsérvese además el papel del K.1: el hogar ahorró 10.000 € brutos pero solo 8.400 € netos, porque 1.600 € se fueron en compensar el desgaste del inmueble. Es la diferencia entre bruto y neto de la ficha 13.01, aplicada a un caso concreto.",
+          nota: "Este es el resultado que da sentido a toda la ficha. De los 18.400 € que ha ganado el hogar, **solo 8.400 € proceden de su esfuerzo de ahorro; los otros 10.000 € han aparecido porque subió un precio**. La revalorización es **mayor que el ahorro neto**, y no está en el PIB, ni en la renta disponible del hogar, ni en la renta de nadie. Obsérvese además el papel de P.51c: el hogar ahorró 10.000 € brutos pero solo 8.400 € netos, porque 1.600 € se fueron en compensar el desgaste del inmueble. Es la diferencia entre bruto y neto de la ficha 13.01, aplicada a un caso concreto.",
         },
         {
           tipo: "grafico",
@@ -118,7 +118,7 @@ export default {
             "El ejemplo anterior es un hogar. Multiplíquese por millones y se obtiene el perfil de un auge inmobiliario, con el patrón que las cuentas de patrimonio hacen visible y las de flujos no.",
             "**Durante un auge de precios de activos, las cuentas de flujos pueden verse perfectamente sanas.** El PIB crece, la renta disponible crece, el consumo crece y la tasa de ahorro puede incluso mantenerse. Nada en la cuenta de utilización de la renta advierte de un problema. Mientras tanto, en los balances está ocurriendo algo muy distinto: **el patrimonio neto de los hogares crece a un ritmo que sus flujos no explican**, porque la mayor parte del aumento es K.7 y no B.10.1.",
             "**El indicador que revela el desajuste es la proporción entre ambas vías.** Cuando la revalorización aporta más al patrimonio que el ahorro neto —como en el ejemplo, 10.000 frente a 8.400— el enriquecimiento descansa sobre precios y no sobre producción. Y los precios pueden bajar; el ahorro acumulado, no. Un sistema de cuentas completo permite calcular esa proporción año a año, y su deterioro es una señal que ninguna magnitud de flujo proporciona.",
-            "**Hay un segundo elemento que solo el balance muestra: la estructura del pasivo.** El patrimonio neto es la diferencia entre activos y deudas, así que dos hogares con el mismo patrimonio neto pueden estar en situaciones opuestas. Uno con 208.400 € de activos y 183.000 € de deuda y otro con 33.400 € de activos y ninguna deuda tienen el mismo B.90, y una caída del 15 % en el precio de la vivienda arruina al primero y no toca al segundo. **El apalancamiento no aparece en el patrimonio neto**: hay que mirar el balance bruto, activo por activo y pasivo por pasivo.",
+            "**Apalancamiento.** El hogar posee 208.400 € de vivienda y 8.000 € de depósitos frente a una hipoteca de 183.000 €. Su patrimonio es 33.400 €, igual al de otro hogar con esa suma en depósitos y sin deuda. Si la vivienda cae un 15 %, pierde 31.260 € y su patrimonio se reduce a 2.140 €. El segundo hogar no tiene exposición inmobiliaria directa.",
             "**Y el tercero es la asimetría del efecto riqueza.** Cuando los precios suben, el efecto sobre el consumo es gradual y moderado; cuando bajan y además hay deuda, el ajuste es brusco, porque los hogares muy apalancados recortan el gasto para reconstruir su patrimonio. Ese proceso —el desapalancamiento— explica por qué las recesiones que siguen a una crisis de balance son más largas y más profundas que las recesiones ordinarias, y por qué la política monetaria pierde tracción durante ellas.",
             "**La conclusión metodológica cierra el bloque entero.** Las cuentas de flujos y las de patrimonio no son dos versiones de lo mismo: responden a preguntas distintas y la mayoría de las crisis financieras solo son legibles en las segundas. Que España publique cuentas financieras trimestrales por sectores desde hace décadas, y que hoy existan además balances no financieros, es lo que permite mirar hacia atrás y ver con precisión cómo se formó y cómo se deshizo el ciclo. La ficha 11.08 cuenta esa historia; esta explica con qué instrumentos se lee.",
           ],
@@ -132,9 +132,9 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Interpretar el aumento del patrimonio como ahorro", d: "En el ejemplo el patrimonio sube 18.400 € y solo 8.400 € vienen del ahorro; los otros 10.000 € han aparecido porque subió un precio. La revalorización no está en el PIB ni en la renta de nadie, no la ha producido nadie y es reversible: si el precio vuelve atrás, el patrimonio se deshace igual de rápido." },
-            { t: "Confundir el consumo de capital fijo con la amortización contable o fiscal", d: "El K.1 es una estimación económica del desgaste real, calculada a precio de reposición corriente y aplicada a todo el capital fijo, incluidas las infraestructuras públicas y la I+D capitalizada. La amortización contable responde a criterios jurídicos y la fiscal a incentivos tributarios, y ninguna de las dos coincide con el desgaste." },
+            { t: "Confundir el consumo de capital fijo con la amortización contable o fiscal", d: "P.51c mide consumo de capital fijo a precios corrientes. La amortización contable y la fiscal dependen de reglas de valoración que pueden diferir." },
             { t: "Tomar toda ganancia nominal por enriquecimiento", d: "Si todos los precios suben un 3 % y un activo sube un 3 %, su propietario mantiene el mismo poder de compra. El sistema separa la ganancia neutral, que solo sigue al nivel general, de la real, que refleja un cambio de precio relativo. En inflación alta, olvidar esa descomposición convierte la actualización nominal en riqueza aparente." },
-            { t: "Juzgar la solidez de un sector por su patrimonio neto", d: "Dos unidades con el mismo B.90 pueden estar en situaciones opuestas según su apalancamiento: 208.400 € de activos con 183.000 € de deuda no es lo mismo que 33.400 € de activos sin deuda, aunque el neto coincida. Una caída del precio arruina a la primera y no toca a la segunda. Hay que mirar el balance bruto." },
+            { t: "Juzgar la solidez de un sector por su patrimonio neto", d: "La vivienda y los depósitos suman 216.400 €. Restar 183.000 € de hipoteca deja 33.400 €. Una caída del 15 % de la vivienda reduce el neto a 2.140 €." },
             { t: "Buscar en las cuentas de flujos una crisis de balance", d: "Durante un auge de precios de activos el PIB, la renta y el consumo pueden crecer con normalidad mientras el patrimonio se infla por una vía que no produce nada. La señal está en la proporción entre revalorización y ahorro neto, y solo aparece si se miran las cuentas de patrimonio." },
             { t: "Ignorar la discrepancia estadística entre B.9 y B.9F", d: "Son dos estimaciones independientes de la misma magnitud, una por el lado no financiero y otra por el financiero, y su diferencia es una de las mejores medidas de la calidad de un sistema de cuentas. Darla por cero, o no comprobarla, desperdicia la información más honesta que publica un instituto de estadística." },
           ],
@@ -169,9 +169,9 @@ export default {
           items: [
             { q: "¿Cuáles son las tres vías por las que cambia el patrimonio neto?", a: "El ahorro y las transferencias de capital (B.10.1), que es la única que procede de la actividad económica; las otras variaciones del volumen de activos (B.10.2), como hallazgos, catástrofes o reclasificaciones; y la revalorización (B.10.3), el efecto de que cambien los precios de lo que ya se tenía. La identidad es exacta y el sistema exige explicar el paso entero." },
             { q: "El patrimonio del hogar sube 18.400 € en un año. ¿Cuánto ha ahorrado realmente?", a: "8.400 €, que es su ahorro bruto de 10.000 € menos 1.600 € de consumo de capital fijo por el desgaste de la vivienda. Los otros 10.000 € son revalorización: han aparecido porque subió un precio, no están en el PIB ni en la renta de nadie y son reversibles." },
-            { q: "¿En qué se diferencia el consumo de capital fijo de la amortización contable?", a: "El K.1 es una estimación económica del desgaste real, calculada a precio de reposición corriente y aplicada a todo el capital fijo, incluidas las infraestructuras públicas y la I+D capitalizada. La amortización contable sigue criterios jurídicos y la fiscal responde a incentivos tributarios; ninguna mide el desgaste." },
+            { q: "¿En qué se diferencia el consumo de capital fijo de la amortización contable?", a: "P.51c refleja la pérdida económica por uso normal y obsolescencia prevista a precios corrientes. La amortización contable responde a los criterios de valoración de las cuentas empresariales." },
             { q: "¿Qué distingue una ganancia por tenencia neutral de una real?", a: "La neutral se limita a seguir al nivel general de precios, de modo que el propietario mantiene el mismo poder de compra y no se ha enriquecido en términos reales. La real refleja un cambio del precio relativo del activo. En períodos de inflación alta, no separarlas convierte la actualización nominal en riqueza aparente." },
-            { q: "¿Por qué dos unidades con el mismo patrimonio neto pueden estar en situaciones opuestas?", a: "Porque el neto no dice nada del apalancamiento. Un hogar con 208.400 € de activos y 183.000 € de deuda y otro con 33.400 € de activos y ninguna deuda tienen el mismo B.90, y una caída del 15 % en el precio de la vivienda arruina al primero y no toca al segundo. Hay que mirar el balance bruto." },
+            { q: "¿Por qué dos unidades con el mismo patrimonio neto pueden estar en situaciones opuestas?", a: "El primer hogar tiene 216.400 € de activo, de los que 208.400 € son vivienda, y debe 183.000 €. El segundo tiene 33.400 € en depósitos y no debe nada. Una caída de la vivienda del 15 % deja el patrimonio del primero en 2.140 € y no afecta directamente al segundo." },
             { q: "¿Por qué las cuentas de flujos no advierten de una burbuja y los balances sí?", a: "Porque durante un auge de precios de activos el PIB, la renta y el consumo pueden crecer con normalidad mientras el patrimonio se infla por revalorización, que no produce nada. La señal es la proporción entre K.7 y ahorro neto: cuando la revalorización aporta más que el ahorro, el enriquecimiento descansa sobre precios que pueden bajar." },
           ],
         },
@@ -184,19 +184,19 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un incendio destruye una fábrica. ¿Por qué vía recoge el sistema esa pérdida de patrimonio?",
+              q: "Un incendio catastrófico de gran alcance destruye una fábrica. ¿Por qué vía recoge el sistema esa pérdida de patrimonio?",
               opciones: [
                 "Como una revalorización negativa (B.10.3)",
                 "Por otras variaciones del volumen de activos (B.10.2)",
                 "Como formación de capital fijo negativa en la cuenta de capital",
-                "Como consumo de capital fijo del ejercicio (K.1)",
+                "Como consumo de capital fijo del ejercicio (P.51c)",
               ],
               correcta: 1,
               porque: [
                 "La revalorización recoge cambios de precio de activos que siguen existiendo.",
                 "Por otras variaciones del volumen de activos (B.10.2), junto a hallazgos, catástrofes y reclasificaciones. Es la vía que recoge lo que cambia el patrimonio sin ser ni ahorro ni cambio de precio: el activo sencillamente deja de existir.",
                 "La cuenta de capital registra operaciones entre unidades, y un incendio no es un acuerdo con nadie.",
-                "El K.1 mide el desgaste normal por el uso productivo, no la destrucción súbita por un siniestro.",
+                "P.51c recoge el desgaste normal y las pérdidas accidentales ordinarias. Una destrucción catastrófica se clasifica en K.3.",
               ],
             },
             {
@@ -261,7 +261,7 @@ export default {
           items: [
             { ref: "SEC 2010, capítulo 6 — otras variaciones de los activos (K.1 a K.7)", nota: "las tres vías de variación del patrimonio y la separación entre ganancia neutral y real." },
             { ref: "SEC 2010, capítulo 7 — balances y clasificación de activos", nota: "la estructura del balance y el catálogo de AF.1 a AF.8." },
-            { ref: "SEC 2010, capítulo 13 — cuentas por sectores y su integración", nota: "cómo encajan flujos, otras variaciones y balances en un sistema único." },
+            { ref: "SEC 2010, capítulo 8 — cuentas por sectores y su integración", nota: "cómo encajan flujos, otras variaciones y balances en un sistema único." },
             { ref: "Banco de España, Cuentas Financieras de la Economía Española", nota: "la fuente del lado financiero, con series largas por sector; imprescindible para comparar B.9 y B.9F." },
             { ref: "INE, cuentas de patrimonio de los sectores institucionales", nota: "los balances no financieros españoles, donde se puede reproducir el ejercicio de esta ficha con datos reales." },
           ],

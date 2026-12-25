@@ -17,14 +17,14 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El **grupo 4** del Plan General de Contabilidad es el menos vistoso y el que más asientos concentra. Recoge las relaciones con terceros que no son financieras: **clientes y deudores** en el lado del activo, **proveedores y acreedores** en el pasivo, más las cuentas con **el personal** y con **las administraciones públicas**. En una empresa mediana no financiera, esas partidas son la mayor parte del balance, y su rotación determina la tesorería mucho más que cualquier decisión de inversión.",
+            "El **grupo 4** del Plan General de Contabilidad es el menos vistoso y el que más asientos concentra. Recoge operaciones de tráfico, incluidos créditos y débitos comerciales que son instrumentos financieros: **clientes y deudores** en el lado del activo, **proveedores y acreedores** en el pasivo, más las cuentas con **el personal** y con **las administraciones públicas**. En una empresa mediana no financiera, esas partidas son la mayor parte del balance, y su rotación determina la tesorería mucho más que cualquier decisión de inversión.",
             "La primera distinción que hay que interiorizar es entre **proveedores (subgrupo 40)** y **acreedores por prestación de servicios (subgrupo 41)**, y su criterio no es el importe ni el plazo sino **la relación con la actividad**. Es proveedor quien suministra bienes o servicios que forman parte del **objeto propio** de la empresa: la materia prima de un fabricante, la mercadería de un comerciante. Es acreedor quien suministra lo demás: la asesoría, el suministro eléctrico, el alquiler. **La misma factura de un mismo importe va a una cuenta o a otra según qué haga la empresa que la recibe.**",
-            "La simetría se repite en el activo: **clientes (subgrupo 43)** son quienes deben por operaciones de la actividad propia y **deudores varios (subgrupo 44)** los demás. Y hay una regla de presentación que se incumple con frecuencia: **los saldos deudores y acreedores con un mismo tercero no se compensan** salvo que exista derecho legal de compensación. Netear un cliente que también es proveedor reduce artificialmente el activo y el pasivo a la vez, y oculta la magnitud real de las dos posiciones.",
+            "La simetría se repite en el activo: **clientes (subgrupo 43)** son quienes deben por operaciones de la actividad propia y **deudores varios (subgrupo 44)** los demás. Y hay una regla de presentación que se incumple con frecuencia: **los saldos deudores y acreedores con un mismo tercero no se compensan** salvo que exista derecho exigible de compensación e intención de liquidar en neto o simultáneamente. Netear un cliente que también es proveedor reduce artificialmente el activo y el pasivo a la vez, y oculta la magnitud real de las dos posiciones.",
             "Los **efectos comerciales** merecen atención porque esconden el error conceptual más caro del grupo. Cuando una empresa **descuenta** efectos en el banco recibe dinero antes del vencimiento, y la tentación es registrarlo como un cobro. **No lo es.** El descuento es una **financiación con recurso**: si el cliente no paga al vencimiento, el banco devuelve el efecto y la empresa responde. Por eso el PGC obliga a mantener el derecho en la cuenta **4311, efectos comerciales descontados**, y a reconocer una deuda en la **5208, deudas por efectos descontados**, hasta que el efecto venza y se cobre.",
-            "**Contabilizar un descuento como cobro hace desaparecer del balance un riesgo que sigue vivo**, y simultáneamente infla la tesorería y reduce el endeudamiento aparente. Es el mismo principio que gobierna la baja de activos financieros: solo se da de baja un derecho cuando **se transfieren sustancialmente los riesgos y beneficios**, y en el descuento comercial no se transfieren, porque el riesgo de impago se queda en casa.",
-            "El **deterioro de créditos comerciales** aplica a las cuentas a cobrar la lógica general del deterioro: cuando el cobro deja de ser razonablemente seguro, se reconoce la pérdida **antes** de que se materialice. Se dota mediante la cuenta **694** contra la **490**, y se revierte por la **794** si el riesgo desaparece. La discrecionalidad es evidente y por eso importa: **estimar a la baja el deterioro es la manera más sencilla y menos visible de inflar un resultado**, y es una de las áreas donde más se concentra el trabajo de auditoría.",
+            "**Contabilizar un descuento como cobro hace desaparecer del balance un riesgo que sigue vivo**, y reduce el endeudamiento aparente aunque el efectivo recibido es el mismo. Es el mismo principio que gobierna la baja de activos financieros: solo se da de baja un derecho cuando **se transfieren sustancialmente los riesgos y beneficios**, y en el descuento comercial no se transfieren, porque el riesgo de impago se queda en casa.",
+            "El **deterioro de créditos comerciales** aplica a las cuentas a cobrar la lógica general del deterioro: cuando existe evidencia objetiva de deterioro que reduce o retrasa los flujos previstos, se reconoce la pérdida **antes** de que se materialice. Se dota mediante la cuenta **694** contra la **490**, y se revierte por la **794** si el riesgo desaparece. La discrecionalidad es evidente y por eso importa: **estimar a la baja el deterioro es la manera más sencilla y menos visible de inflar un resultado**, y es una de las áreas donde más se concentra el trabajo de auditoría.",
             "**Las cuentas de personal son las que mejor resumen la ficha.** Un recibo de salarios genera tres obligaciones distintas con tres acreedores distintos: con el **trabajador**, por el líquido a percibir; con **Hacienda**, por las retenciones de IRPF practicadas, cuenta **4751**; y con la **Seguridad Social**, por las cotizaciones, cuenta **476**, que incluyen tanto la parte descontada al trabajador como la que corresponde a la empresa. El gasto son las cuentas **640, sueldos y salarios**, y **642, seguridad social a cargo de la empresa**.",
-            "**De ahí sale la distinción entre tres cifras que casi nadie separa bien: coste de empresa, salario bruto y líquido percibido.** El gasto contable es el coste total; el bruto es lo que figura en el contrato; el líquido es lo que llega a la cuenta del trabajador. Entre el primero y el tercero hay una diferencia grande que **no pasa por las manos de ninguno de los dos**: la empresa la ingresa directamente en Hacienda y en la Seguridad Social. Es la **cuña fiscal**, y su invisibilidad es la misma ilusión fiscal que la ficha 18.07 describe a propósito del IBI, funcionando aquí en sentido contrario: **lo que no se ve, no se percibe como propio**.",
+            "**De ahí sale la distinción entre tres cifras que casi nadie separa bien: coste de empresa, salario bruto y líquido percibido.** El gasto contable es el coste total; el bruto es lo que figura en el contrato; el líquido es lo que llega a la cuenta del trabajador. Entre el primero y el tercero hay una diferencia grande que **no pasa por las manos de ninguno de los dos**: la empresa la ingresa directamente en Hacienda y en la Seguridad Social. Es una aproximación a la **cuña fiscal** si la retención coincide con el IRPF definitivo y no hay prestaciones monetarias ni otros conceptos.",
           ],
         },
         {
@@ -51,8 +51,8 @@ export default {
           filas: [
             { nom: "Líquido a percibir", sub: "Lo que llega a la cuenta del trabajador.", cols: ["$L = B - \\mathrm{IRPF} - SS_{trab}$"] },
             { nom: "Coste de empresa", sub: "El gasto contable real.", cols: ["$C = B + SS_{emp}$"] },
-            { nom: "Cuña fiscal", sub: "Lo que no pasa por manos de nadie.", cols: ["$W = C - L$"] },
-            { nom: "Cuña en porcentaje del coste", sub: "La medida comparable entre países.", cols: ["$w = \\dfrac{C - L}{C}$"] },
+            { nom: "Cuña fiscal", sub: "Diferencia entre coste y líquido en este supuesto.", cols: ["$W = C - L$"] },
+            { nom: "Cuña en porcentaje del coste", sub: "Para comparar, hay que homogeneizar hogares, rentas e impuestos efectivos.", cols: ["$w = \\dfrac{C - L}{C}$"] },
             { nom: "Cuadre del asiento", sub: "Un gasto, tres acreedores.", cols: ["$B + SS_{emp} = \\mathrm{IRPF} + (SS_{trab} + SS_{emp}) + L$"] },
             { nom: "Efecto descontado", sub: "No se da de baja el derecho.", cols: ["$4311 \\ne$ cobro; nace la deuda $5208$"] },
           ],
@@ -88,15 +88,15 @@ export default {
             ["Coste de empresa", "2.630 €", "La empresa, en su cuenta de resultados"],
             ["Salario bruto", "2.000 €", "El contrato y la nómina"],
             ["Líquido percibido", "1.570 €", "El trabajador, en su cuenta"],
-            { celdas: ["Cuña fiscal", "2.630 − 1.570 = 1.060 €", "40,3 % del coste, y no la ve nadie"], clase: "total" },
+            { celdas: ["Cuña fiscal", "2.630 − 1.570 = 1.060 €", "40,3 % del coste"], clase: "total" },
           ],
         },
         {
           tipo: "parrafos",
           items: [
             "**La cuenta 476 recoge 760 €, no 130 €**, y ese es el detalle que más se falla. Junta la cotización del trabajador, que la empresa le ha descontado y va a ingresar por él, con la cotización patronal, que es gasto propio. Son dos conceptos de naturaleza distinta con el mismo acreedor, y por eso comparten cuenta. **La empresa actúa aquí exactamente como en el IVA de la ficha 5.11: recauda por cuenta ajena una parte y soporta otra.**",
-            "**Las tres cifras del segundo cuadro describen el mismo sueldo y ninguna es incorrecta**, pero se usan indistintamente en discusiones donde el número importa. Un debate sobre costes laborales que cite 2.000 € y otro sobre poder adquisitivo que cite 1.570 € están hablando de la misma persona con una diferencia de 1.060 €. **El 40,3 % del coste laboral no pasa por las manos de la empresa ni del trabajador**: va directamente de la nómina a Hacienda y a la Seguridad Social.",
-            "**Y esa invisibilidad tiene consecuencias que exceden a la contabilidad.** La ficha 18.07 explicaba por qué el IBI genera más rechazo que impuestos mayores: porque se ve. Aquí opera el mecanismo inverso. **La cotización patronal es probablemente la mayor carga fiscal asociada a un trabajador y prácticamente nadie la percibe como propia**, porque nunca aparece en su nómina como algo que haya cobrado y perdido. Es el caso más limpio de ilusión fiscal del sistema español, y la razón de que la OCDE mida y compare la cuña fiscal en porcentaje del coste total y no del bruto.",
+            "**Las tres cifras del segundo cuadro describen el mismo sueldo y ninguna es incorrecta**, pero se usan indistintamente en discusiones donde el número importa. Entre 2.000 € brutos y 1.570 € líquidos median 430 €. Solo al incluir los 630 € de cotización empresarial se llega a los 1.060 € de diferencia entre coste y líquido, el 40,3 % del coste.",
+            "Las aportaciones empresariales figuran en el recibo de salarios aunque no se descuentan del bruto. Para comparar la cuña con la de la OCDE hay que calcular la carga fiscal efectiva y considerar las prestaciones monetarias familiares aplicables.",
           ],
         },
       ],
@@ -108,8 +108,8 @@ export default {
           tipo: "parrafos",
           items: [
             "Una empresa tiene **100.000 €** en efectos comerciales a 90 días y necesita liquidez. Los **descuenta** en el banco, que le anticipa **97.000 €** reteniendo 3.000 € de intereses y comisiones. El contable registra un cobro: da de baja los clientes por 100.000 €, carga bancos por 97.000 € y lleva 3.000 € a gastos financieros. **El balance queda impecable y profundamente engañoso.**",
-            "**El error es dar de baja un derecho cuyo riesgo no se ha transferido.** El descuento comercial es financiación **con recurso**: si al vencimiento el cliente no paga, el banco carga el efecto de vuelta y la empresa responde con su propio dinero. La empresa no ha vendido el crédito, lo ha pignorado. Y la norma es clara: un activo financiero solo se da de baja cuando **se transfieren sustancialmente los riesgos y beneficios**, cosa que aquí no ocurre.",
-            "**El asiento correcto mantiene las dos posiciones abiertas**: el derecho pasa a la cuenta **4311, efectos comerciales descontados**, y nace una deuda en la **5208, deudas por efectos descontados**, por el nominal anticipado. Al vencimiento, si el cliente paga, se cancelan ambas. Si no paga, el efecto se devuelve y el derecho vuelve a clientes, ahora **de dudoso cobro**. La empresa lleva así en su balance lo que realmente tiene: **un cobro pendiente y una deuda con el banco**.",
+            "**El error es dar de baja un derecho cuyo riesgo no se ha transferido.** El descuento comercial es financiación **con recurso**: si al vencimiento el cliente no paga, el banco carga el efecto de vuelta y la empresa responde con su propio dinero. La empresa conserva el riesgo de crédito. Y la norma es clara: un activo financiero solo se da de baja cuando **se transfieren sustancialmente los riesgos y beneficios**, cosa que aquí no ocurre.",
+            "**El asiento correcto mantiene las dos posiciones abiertas**: el derecho pasa a la cuenta **4311, efectos comerciales descontados**, y nace una deuda en la **5208, deudas por efectos descontados**, inicialmente por 97.000 € si los 3.000 son costes integrados en el tipo efectivo. La deuda llega a 100.000 € al devengarse esos costes. Al vencimiento, si el cliente paga, se cancelan ambas. Si no paga, el efecto se devuelve y se registra el efecto impagado y se evalúa si procede tratarlo como dudoso. La empresa lleva así en su balance lo que realmente tiene: **un cobro pendiente y una deuda con el banco**.",
             "**La diferencia entre ambos tratamientos es toda la información relevante.** Con el asiento erróneo, el balance muestra menos clientes, menos endeudamiento y una tesorería sana; un analista concluiría que la empresa cobra bien y no depende del banco. Con el correcto, se ve que **financia su circulante descontando papel y que conserva el riesgo de impago de sus clientes**. Las dos versiones tienen el mismo importe de tesorería y cuentan historias opuestas sobre la solidez de la empresa, que es exactamente lo que las normas de baja de activos financieros existen para impedir.",
           ],
         },
@@ -125,7 +125,7 @@ export default {
             { t: "Confundir proveedores con acreedores", d: "El criterio no es el importe ni el plazo sino la relación con la actividad: es proveedor quien suministra bienes o servicios del objeto propio de la empresa, y acreedor quien suministra lo demás. La misma factura va a una cuenta o a otra según qué haga quien la recibe." },
             { t: "Llevar solo la cuota del trabajador a la cuenta 476", d: "Recoge las dos: la descontada al trabajador y la patronal. En el ejemplo son 760 €, no 130 €. Es el fallo más común del asiento de nómina, y suele venir acompañado de olvidar la cuenta 642 en el debe." },
             { t: "Tratar las retenciones de IRPF como gasto de la empresa", d: "Son dinero del trabajador que la empresa ingresa por él en Hacienda, cuenta 4751. El gasto de la empresa es el salario bruto más la cotización patronal, no lo que retiene por cuenta ajena." },
-            { t: "Compensar saldos deudores y acreedores del mismo tercero", d: "No procede salvo que exista derecho legal de compensación. Netear un cliente que también es proveedor reduce a la vez activo y pasivo, y oculta la magnitud real de ambas posiciones." },
+            { t: "Compensar saldos deudores y acreedores del mismo tercero", d: "No procede salvo que exista derecho exigible de compensación e intención de liquidar en neto o simultáneamente. Netear un cliente que también es proveedor reduce a la vez activo y pasivo, y oculta la magnitud real de ambas posiciones." },
             { t: "Estimar a la baja el deterioro de créditos comerciales", d: "Es la manera más sencilla y menos visible de inflar un resultado, porque la estimación es discrecional y su efecto pasa por la cuenta 694. Por eso es una de las áreas donde más se concentra el trabajo de auditoría." },
             { t: "Usar el salario bruto para comparar costes laborales", d: "El coste de empresa incluye la cotización patronal: 2.630 € frente a 2.000 € en el ejemplo. Comparar brutos entre países o entre empresas ignora justamente la parte que más varía según el sistema de cotización." },
           ],
@@ -154,12 +154,12 @@ export default {
               a: "Al debe, 640 por 2.000 € y 642 por 630 €. Al haber, 4751 por 300 €, 476 por 760 € —las dos cotizaciones juntas— y bancos por 1.570 €. Cuadra en 2.630 €, que es el coste de empresa.",
             },
             {
-              q: "¿Cuánto vale la cuña fiscal en ese caso y por qué importa que sea invisible?",
-              a: "1.060 €, el 40,3 % del coste de empresa. No pasa por las manos de la empresa ni del trabajador: va de la nómina directamente a Hacienda y a la Seguridad Social. La cotización patronal es probablemente la mayor carga asociada a un trabajador y casi nadie la percibe como propia, porque nunca aparece como algo que haya cobrado y perdido.",
+              q: "¿Cuánto vale la cuña aproximada en ese caso y qué limitación tiene?",
+              a: "La diferencia asciende a 1.060 €, el 40,3 % del coste. Es una aproximación porque se parte de retenciones y no se consideran prestaciones ni la liquidación anual del IRPF.",
             },
             {
-              q: "Una empresa descuenta 100.000 € en efectos y recibe 97.000 €. ¿Puede dar de baja los clientes?",
-              a: "No. El descuento es financiación con recurso: si el cliente no paga, el banco devuelve el efecto. El derecho pasa a la cuenta 4311 y nace una deuda en la 5208 por el nominal anticipado. Darlo de baja borraría del balance un riesgo vivo y reduciría el endeudamiento aparente.",
+              q: "Una empresa descuenta con recurso 100.000 € en efectos y recibe 97.000 €. ¿Puede dar de baja los clientes?",
+              a: "No. El descuento es financiación con recurso: si el cliente no paga, el banco devuelve el efecto. El derecho pasa a la cuenta 4311 y nace una deuda en la 5208 que alcanzará el nominal al vencimiento. Darlo de baja borraría del balance un riesgo vivo y reduciría el endeudamiento aparente.",
             },
             {
               q: "¿Qué distingue a un proveedor de un acreedor por prestación de servicios?",
@@ -194,7 +194,7 @@ export default {
                 "Son dos conceptos de naturaleza distinta con el mismo acreedor, y por eso comparten cuenta.",],
             },
             {
-              q: "Una empresa descuenta efectos por 100.000 € y recibe 97.000 €. ¿Cómo se registra?",
+              q: "Una empresa descuenta con recurso efectos por 100.000 € y recibe 97.000 €. ¿Cómo se registra?",
               opciones: [
                 "Como cobro: baja de clientes por 100.000 € y 3.000 € a gastos financieros",
                 "Manteniendo el derecho en la cuenta 4311 y reconociendo una deuda en la 5208",
@@ -247,7 +247,7 @@ export default {
           tipo: "fuentes",
           items: [
             { t: "PGC, grupos 4 y 64 y norma de registro y valoración 9.ª", d: "Las cuentas de acreedores y deudores, las de personal y la regla de baja de activos financieros que decide el tratamiento del descuento de efectos." },
-            { t: "Consultas del ICAC sobre descuento comercial y factoring", d: "La frontera entre financiación con recurso y sin recurso, que es la que determina si el crédito se da de baja. El factoring sin recurso sí permite la baja, y compararlos aclara el criterio." },
+            { t: "Consultas del ICAC sobre descuento comercial y factoring", d: "La frontera entre financiación con recurso y sin recurso, que es la que determina si el crédito se da de baja. El factoring sin recurso puede permitir la baja si se transfieren sustancialmente riesgos y beneficios, y compararlos aclara el criterio." },
             { t: "OCDE, Taxing Wages", d: "Mide y compara la cuña fiscal en porcentaje del coste laboral total para distintos tipos de hogar. Es la fuente que hace comparables internacionalmente las cifras del ejemplo numérico." },
             { t: "Omeñaca, Contabilidad general, capítulos de operaciones con clientes y personal", d: "El tratamiento práctico con casos resueltos, incluido el circuito completo de efectos: aceptación, descuento, vencimiento, impago y renegociación." },
           ],

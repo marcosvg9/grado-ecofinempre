@@ -18,9 +18,9 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El VAN es una fórmula sencilla aplicada a unos flujos que casi nunca lo son. En la práctica, el 90 % del error de una valoración o de un análisis de inversión está en el numerador, no en la tasa de descuento. Y sin embargo la discusión suele concentrarse en el denominador, que es más fácil de discutir porque cabe en un solo número.",
+            "El VAN es una fórmula sencilla aplicada a unos flujos que casi nunca lo son. Omitir flujos relevantes puede alterar el VAN tanto como una mala estimación de la tasa. Y sin embargo la discusión suele concentrarse en el denominador, que es más fácil de discutir porque cabe en un solo número.",
             "La regla fundamental es la de los **flujos incrementales**: solo cuenta lo que cambia por hacer el proyecto respecto de no hacerlo. De ahí se deducen las tres consecuencias que más cuesta aplicar. Los **costes hundidos** quedan fuera: el estudio de mercado ya pagado se pagó igual, se acometa o no el proyecto, y por tanto es irrelevante para la decisión, por mucho que duela. Los **costes de oportunidad** entran, aunque no impliquen desembolso: usar una nave vacía que se podría alquilar tiene el coste del alquiler no percibido. Y la **canibalización** entra con signo negativo: si el producto nuevo se come ventas del antiguo, esa pérdida es un flujo del proyecto.",
-            "La segunda regla es que los flujos van **después de impuestos**. Los impuestos son una salida de caja real y su cuantía depende de la fiscalidad concreta, no de la contable. Ahí aparece el **escudo fiscal de la amortización**: no es caja, pero reduce la base imponible y por tanto ahorra impuestos. Un activo amortizable genera un ahorro fiscal igual a la amortización multiplicada por el tipo impositivo, y ese ahorro sí es dinero.",
+            "La segunda regla es que los flujos van **después de impuestos**. Los impuestos son una salida de caja real y su cuantía depende de la fiscalidad concreta, no de la contable. Ahí aparece el **escudo fiscal de la amortización**: no es caja, pero reduce la base imponible y por tanto ahorra impuestos. La fórmula simplificada supone amortización contable igual a la fiscal y suficiente base imponible para aprovechar la deducción en el ejercicio.",
             "La tercera regla, la que más se incumple: **los flujos van antes de intereses**. El coste de la financiación está en la tasa de descuento; restarlo también del flujo lo cuenta dos veces. De ahí que el flujo de caja libre parta del BAII y no del resultado neto. Cuando se quiere valorar específicamente lo que llega al accionista se usa otro flujo distinto, el flujo de caja para el accionista, y entonces sí se restan intereses y se suma la variación de deuda, pero con una tasa de descuento también distinta.",
             "La cuarta regla es que **el circulante cuenta**. Un proyecto que crece exige financiar existencias y saldos de clientes, y ese dinero está inmovilizado hasta el final. Es la partida que más se olvida en las hojas de cálculo, y es exactamente el fenómeno que las fichas 6.06 y 6.08 mostraban en Arlanza. Al terminar el proyecto, el circulante se recupera y entra como flujo positivo del último año.",
           ],
@@ -39,7 +39,7 @@ export default {
             { nom: "Flujo para el accionista (FCFE)", sub: "Se descuenta al coste de los fondos propios, no al WACC.", cols: ["$\\mathrm{FCFE} = \\mathrm{FCF} - \\text{Intereses}(1-t) + \\Delta\\text{Deuda}$"] },
             { nom: "Necesidades operativas de fondos", sub: "Se recuperan al liquidar el proyecto.", cols: ["NOF = Existencias + Clientes − Proveedores"] },
             { nom: "Valor residual por perpetuidad", sub: "Gordon aplicado al último flujo proyectado.", cols: ["$\\mathrm{VR} = \\dfrac{\\mathrm{FCF}_{n+1}}{k - g}$"] },
-            { nom: "Flujo de liquidación de un activo", sub: "El impuesto se calcula sobre la plusvalía contable.", cols: ["FC = Precio de venta − t × (Precio − Valor contable)"] },
+            { nom: "Flujo de liquidación de un activo", sub: "El impuesto se calcula sobre la plusvalía contable.", cols: ["FC = Precio de venta − t × (Precio − Base fiscal pendiente)"] },
           ],
           nota: "El **valor residual** suele representar entre la mitad y dos tercios del valor total en una valoración a cinco años. Es decir: la mayor parte del resultado descansa en una fórmula con dos parámetros estimados, no en los flujos que se han proyectado con detalle.",
         },
@@ -70,7 +70,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "En la ficha 6.08 obtuvimos un flujo de caja libre de −32.000 €, partiendo del flujo de explotación de 40.000 € menos los 72.000 € de inversión. Ahora sale −23.000 €. **La diferencia de 9.000 € no es un error**: es la distinta manera de tratar la financiación, y conciliarla es un ejercicio que aclara más que cualquier explicación.",
+            "En la ficha 6.08 obtuvimos una caja tras inversión de −32.000 €, partiendo del flujo de explotación de 40.000 € menos los 72.000 € de inversión. Ahora sale −23.000 €. **La diferencia de 9.000 € no es un error**: es la distinta manera de tratar la financiación, y conciliarla es un ejercicio que aclara más que cualquier explicación.",
           ],
         },
         {
@@ -139,10 +139,10 @@ export default {
             "Los componentes del flujo de caja libre tienen todos su análogo agregado, y uno de los problemas de estimación es literalmente el mismo.",
           ],
           lista: [
-            "El **CAPEX** corresponde a la formación bruta de capital fijo (P.51g), y la **variación de NOF** a la variación de existencias (P.52) junto con el crédito comercial (AF.81).",
+            "La inversión en activos fijos se aproxima a P.51g. Para el circulante, P.52 registra variación de existencias y F.81 operaciones de crédito comercial y anticipos. AF.81 identifica los saldos.",
             "El **NOPAT** guarda relación con el excedente neto de explotación una vez descontados los impuestos sobre la renta, aunque las definiciones no son directamente equiparables.",
-            "El problema de separar **inversión de mantenimiento e inversión de expansión** —que en el caso práctico de la ficha 6.08 quedó como pregunta abierta— es exactamente el problema de estimar el consumo de capital fijo. En cuentas nacionales se resuelve estadísticamente con el método del inventario permanente; en una empresa concreta, muchas veces no se resuelve en absoluto y se estima que la inversión de mantenimiento equivale a la amortización, lo cual es una aproximación tosca.",
-            "La **capacidad o necesidad de financiación (B.9)** es el análogo sectorial del flujo de caja libre: lo que queda tras invertir, positivo o negativo.",
+            "El consumo de capital fijo mide la pérdida de valor por desgaste y obsolescencia normal. Las inversiones de reposición pueden diferir de él tanto por importe como por calendario.",
+            "La **capacidad o necesidad de financiación (B.9)** se obtiene por devengo en la cuenta de capital. El crédito comercial pertenece a la cuenta financiera. B.9 no es el flujo libre para el conjunto de financiadores.",
           ],
           cierre:
             "La diferencia de finalidad se mantiene: el flujo de caja libre se estima **hacia adelante** para decidir, y las cuentas nacionales miden **hacia atrás** para describir. Pero los conceptos y las dificultades de medición son los mismos, y la práctica habitual en valoración —igualar inversión de mantenimiento y amortización— es mucho menos rigurosa que lo que hace un instituto de estadística con la misma pregunta.",
@@ -157,9 +157,9 @@ export default {
           items: [
             { q: "BAII 200.000 €, amortización 60.000 €, CAPEX 90.000 €, aumento de NOF 25.000 €, tipo 25 %. ¿FCF?", a: "NOPAT = 150.000 €. FCF = 150.000 + 60.000 − 25.000 − 90.000 = 95.000 €." },
             { q: "La empresa gastó 40.000 € en un estudio de viabilidad. ¿Entra en el análisis?", a: "No. Es un coste hundido: ya se pagó y no cambia por acometer o no el proyecto. Solo cuentan los flujos incrementales, los que difieren entre hacer y no hacer." },
-            { q: "El proyecto ocupará una nave propia actualmente alquilada por 30.000 € al año. ¿Cómo se trata?", a: "Como coste de oportunidad: 30.000 € anuales de flujo negativo del proyecto. Que no haya desembolso no significa que sea gratis; se deja de percibir el alquiler." },
+            { q: "El proyecto ocupará una nave propia actualmente alquilada por 30.000 € al año. ¿Cómo se trata?", a: "Como coste de oportunidad. Se pierden 30.000 € brutos anuales, que se ajustarán por gastos evitados e impuestos. Que no haya desembolso no significa que sea gratis; se deja de percibir el alquiler." },
             { q: "¿Por qué se suma la amortización después de haber restado el impuesto?", a: "Porque la amortización no es salida de caja pero sí reduce la base imponible. Se resta para calcular el impuesto —generando el escudo fiscal— y después se devuelve, ya que nunca salió dinero." },
-            { q: "¿Por qué el FCF de Arlanza (−23.000 €) difiere del calculado en la ficha 6.08 (−32.000 €)?", a: "Porque el estado de flujos parte del resultado ya apalancado, con intereses pagados y su escudo fiscal incorporado. El FCF los excluye: 12.000 € de intereses menos 3.000 € de ahorro fiscal explican los 9.000 € de diferencia." },
+            { q: "¿Por qué el FCF de Arlanza (−23.000 €) difiere de la caja tras inversión de la ficha 6.08 (−32.000 €)?", a: "Porque el estado de flujos parte del resultado ya apalancado, con intereses pagados y su escudo fiscal incorporado. El FCF los excluye: 12.000 € de intereses menos 3.000 € de ahorro fiscal explican los 9.000 € de diferencia." },
           ],
         },
       ],

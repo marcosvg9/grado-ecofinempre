@@ -42,9 +42,9 @@ export default {
             { nom: "Coherencia", sub: "La definición operativa.", cols: ["$y$ es coherente si y solo si $y = Sb$ para algún $b$"] },
             { nom: "Subespacio coherente", sub: "La reformulación geométrica.", cols: ["El espacio generado por las columnas de S"] },
             { nom: "Dimensiones", sub: "Cuántos grados de libertad hay.", cols: ["n series · m hojas · n − m restricciones"] },
-            { nom: "Forma general", sub: "Todos los métodos son este.", cols: ["$\\tilde y = S P \\hat y$, y solo cambia $P$"] },
+            { nom: "Forma general", sub: "Todos los métodos son este.", cols: ["Para una reconciliación lineal, ŷ reconciliada = S P ŷ base"] },
             { nom: "Condición de invariancia", sub: "No tocar lo que ya cuadra.", cols: ["$PS = I$: preserva la insesgadez"] },
-            { nom: "Reconciliar", sub: "Qué es realmente.", cols: ["Proyectar el punto base sobre el subespacio coherente"] },
+            { nom: "Reconciliar", sub: "Qué es realmente.", cols: ["Si P S = I, la aplicación S P es una proyección sobre el subespacio coherente"] },
           ],
         },
       ],
@@ -186,7 +186,7 @@ export default {
             },
             {
               q: "Las previsiones base son 132 para el total, 57,5 y 76 para las ramas, y 32, 24,5, 55 y 22 para las hojas. ¿Dónde falla la coherencia?",
-              a: "En las tres restricciones. Hostelería más transporte dan 56,5 frente a 57,5 de turismo: sobra 1,0. Manufactura más energía dan 77,0 frente a 76,0 de industria: falta 1,0. Y turismo más industria dan 133,5 frente a 132,0 del total: sobran 1,5. Las siete cifras son individualmente razonables y conjuntamente imposibles.",
+              a: "Con la convención suma de hijos menos padre, turismo da 56,5 − 57,5 = −1, industria 77 − 76 = +1 y el total 133,5 − 132 = +1,5.",
             },
             {
               q: "¿Qué exige la condición de invariancia y por qué importa?",
@@ -208,7 +208,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Qué contiene la matriz de sumas?",
+              q: "¿Qué entradas tiene la matriz de sumas del árbol aditivo del ejemplo?",
               opciones: [
                 "Los datos históricos de cada serie de la jerarquía",
                 "Solo ceros y unos que describen qué suma qué",
@@ -256,7 +256,7 @@ export default {
               ],
             },
             {
-              q: "¿Puede reconciliarse directamente una jerarquía de tasas de variación?",
+              q: "¿Se puede aplicar sin cambios la matriz de sumas de niveles a tasas de variación de las ramas?",
               opciones: [
                 "No: las tasas no son aditivas como los niveles",
                 "Sí, ponderando cada tasa por el peso de su serie",
@@ -265,7 +265,7 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "Toda la construcción supone que los agregados son sumas de las hojas, y las tasas, ratios e índices no son aditivos. Es la misma razón por la que no se puede reconciliar directamente sobre volúmenes encadenados. Hay que trabajar sobre magnitudes aditivas y derivar después las tasas.",
+                "La tasa del total es una media ponderada si existen bases comparables. Las tasas no se suman directamente. Se pueden reconciliar niveles aditivos y calcular después las tasas.",
                 "Ponderar es la forma correcta de agregar tasas y no las convierte en aditivas para esta construcción, que exige sumas puras.",
                 "Las tasas no suman: la tasa del total no es la suma de las tasas de sus partes.",
                 "La base común no convierte una tasa en una magnitud aditiva.",

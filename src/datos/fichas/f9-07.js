@@ -35,13 +35,13 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Valor del ciclo de vida del cliente", sub: "Con retención constante y descuento.", cols: ["$\\mathrm{CLV} = \\dfrac{m\\,r}{1 + d - r}$"] },
-            { nom: "Coste de adquisición", sub: "Todo el gasto comercial, no solo la publicidad.", cols: ["CAC = Gasto de captación / Clientes nuevos"] },
-            { nom: "Regla de viabilidad", sub: "El umbral que se usa habitualmente.", cols: ["CLV / CAC > 3"] },
+            { nom: "Coste de adquisición", sub: "Gasto atribuible a captar a los nuevos clientes de la cohorte.", cols: ["CAC = Gasto de captación / Clientes nuevos"] },
+            { nom: "Referencia comercial orientativa", sub: "El umbral que se usa habitualmente.", cols: ["CLV / CAC > 3 como referencia, sin garantía de rentabilidad"] },
             { nom: "Plazo de recuperación del CAC", sub: "Determina la caja que consume crecer.", cols: ["Meses = CAC / margen mensual por cliente"] },
             { nom: "Vida media del cliente", sub: "Con tasa de abandono constante.", cols: ["Vida $= \\dfrac{1}{\\text{tasa de abandono}}$"] },
-            { nom: "Potencial de un segmento", sub: "Antes de decidir si atenderlo.", cols: ["Potencial = Nº de clientes × CLV medio × cuota alcanzable"] },
+            { nom: "Potencial de un segmento", sub: "Antes de decidir si atenderlo.", cols: ["Potencial = Nº de clientes potenciales × CLV medio × cuota alcanzable"] },
           ],
-          nota: "En la fórmula del CLV, **m** es el margen anual por cliente, **r** la tasa de retención anual y **d** la tasa de descuento. La expresión es una perpetuidad con abandono: la ficha 7.02 aplicada a una relación comercial.",
+          nota: "En la fórmula del CLV, **m** es el margen anual por cliente, **r** la tasa de retención anual y **d** la tasa de descuento. Se supone retención constante y que el primer margen futuro se cobra al final del año 1 solo si el cliente continúa. Por eso se descuenta m × r el primer año, m × r² el segundo y así sucesivamente. El CLV excluye el margen inicial y el CAC. La vida media sí cuenta el período inicial y el plazo simple de recuperación supone que el cliente sigue activo.",
         },
       ],
     },
@@ -66,12 +66,12 @@ export default {
             ["Coste de adquisición", "150 €", "150 €"],
             { celdas: ["Ratio CLV / CAC", "3,6", "1,6"], clase: "total" },
           ],
-          nota: "Con **idéntico margen anual e idéntico coste de captación**, un segmento vale más del doble que el otro. Una cuenta de resultados anual los presentaría como equivalentes: ambos aportan 200 € de margen por cliente. La diferencia solo aparece al mirar la relación completa, y es la razón de que la retención sea, en muchos negocios, una palanca más rentable que la captación.",
+          nota: "Con **idéntico margen anual e idéntico coste de captación**, un segmento vale más del doble que el otro. Una cuenta de resultados anual los presentaría como equivalentes: ambos aportan 200 € de margen por cliente activo en el período. La diferencia solo aparece al mirar la relación completa, y es la razón de que la retención sea, en muchos negocios, una palanca más rentable que la captación.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**La implicación de gestión es concreta.** Con un ratio de 1,6, el segmento B apenas cubre el coste de captarlo tras descontar. Las opciones son tres: reducir su CAC con canales más baratos, subir su retención —y entonces su CLV se dispara, porque la relación es muy sensible— o dejar de invertir en captarlo y concentrar el presupuesto en A.",
+            "**El segmento B** genera 240 − 150 = 90 € de valor futuro neto de captación por cliente, antes de costes fijos y sin contar el margen inicial. En A son 383,33 €. Para decidir cuánto invertir hay que comparar también el coste de mejorar la retención y el de captar clientes adicionales.",
             "**La sensibilidad a la retención** merece verse por separado, porque es el parámetro con más apalancamiento de todo el modelo:",
           ],
         },
@@ -98,7 +98,7 @@ export default {
             "Una empresa de material de oficina segmenta su mercado por **tamaño de empresa cliente**: grandes, medianas y pequeñas. Es la variable que su sistema comercial registra desde siempre y sobre la que se organizan el equipo de ventas y el catálogo. El problema es que no explica el comportamiento de compra.",
             "Al analizar los datos aparece otra estructura. Hay clientes que compran por **precio**, comparan cada pedido y cambian de proveedor sin coste emocional alguno; los hay que compran por **conveniencia**, valoran plazo de entrega y facilidad de pedido y aceptan pagar más por ello; y los hay que compran por **relación**, mantienen un interlocutor y consolidan volumen con un solo proveedor a cambio de servicio. Esos tres grupos **atraviesan todos los tamaños**: hay grandes empresas que compran por precio y pequeñas que compran por relación.",
             "**Qué cambia al segmentar así.** Los clientes de precio deben atenderse con canal digital, catálogo corto y coste comercial mínimo; dedicarles visitas comerciales destruye margen. Los de conveniencia justifican inversión en logística y plazo, y pagan por ella. Los de relación justifican un comercial asignado, y son los que aportan mayor CLV porque su retención es alta. La empresa estaba dando el mismo trato a los tres, lo que significaba **sobreservir a los de precio y subservir a los de relación**.",
-            "**La comprobación empírica** es la que valida la segmentación: si los grupos propuestos no muestran diferencias medibles en retención, en margen o en respuesta a las acciones comerciales, la segmentación es una descripción bonita sin consecuencias. La prueba consiste en calcular CLV y CAC por segmento y ver si difieren de forma significativa. Si no difieren, hay que buscar otra base.",
+            "**Comprobación empírica.** Comparemos retención, margen, CLV y CAC por grupo y la respuesta a acciones comerciales. Dos grupos con igual CLV pueden responder de forma distinta a una campaña. Interesa comprobar si adaptar la estrategia mejora el resultado neto.",
             "**Y el posicionamiento se sigue de la elección.** Si la empresa elige el segmento de relación, su promesa debe ser específica y creíble: un interlocutor único, plazos garantizados, gestión del stock del cliente. No puede ser simultáneamente la más barata, porque servir así cuesta dinero. **Elegir segmento es renunciar a otros**, y una empresa que dice servir bien a los tres suele no servir bien a ninguno, que es el «atrapado en el medio» de la ficha 9.04 visto desde el lado del cliente.",
           ],
         },
@@ -111,7 +111,7 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Segmentar por variables fáciles de medir", d: "Edad, tamaño o geografía se registran sin esfuerzo y a menudo no explican el comportamiento de compra. La segmentación útil se basa en el beneficio buscado o en el comportamiento observado, aunque cueste más obtenerla." },
-            { t: "No validar la segmentación con datos", d: "Si los segmentos propuestos no muestran diferencias medibles en retención, margen o respuesta comercial, no son segmentos: son categorías descriptivas. La prueba es calcular CLV y CAC por grupo y comprobar que difieren." },
+            { t: "No validar la segmentación con datos", d: "Si los segmentos propuestos no muestran diferencias medibles en retención, margen o respuesta comercial, no son segmentos: son categorías descriptivas. Conviene comparar también la respuesta a las campañas, aunque coincidan CLV y CAC." },
             { t: "Crear segmentos demasiado pequeños", d: "Atenderlos por separado exige producto, canal o comunicación diferenciados, y eso tiene coste. Un segmento solo compensa si su potencial supera el coste de la diferenciación que requiere." },
             { t: "Evaluar clientes por su margen anual", d: "Dos clientes con idéntico margen anual pueden valer el doble uno que otro según su retención. La cuenta de resultados anual los presenta como equivalentes; solo el valor del ciclo de vida revela la diferencia." },
             { t: "Invertir todo en captación y nada en retención", d: "Subir la retención del 60 % al 80 % multiplica el valor del cliente por 2,2 sin captar a nadie. En negocios con abandono alto, retener suele tener mucho mejor retorno que captar, y recibe una fracción del presupuesto." },
@@ -132,7 +132,7 @@ export default {
           lista: [
             "El **gasto en consumo final de los hogares** se clasifica por finalidad según la **COICOP**, que agrupa el gasto en grandes funciones: alimentación, vivienda, transporte, ocio, sanidad. Es una segmentación por necesidad atendida, conceptualmente próxima a la segmentación por beneficio buscado.",
             "La **Encuesta de Presupuestos Familiares** proporciona la estructura de gasto por características del hogar —renta, tamaño, edad del sustentador, comunidad autónoma—, y es la fuente que permite estudiar cómo varía el consumo entre grupos de población.",
-            "Esa misma estructura de gasto es la que **pondera el IPC**, de modo que la cesta de la compra que determina la inflación medida es una media ponderada de patrones de consumo muy distintos entre segmentos de población.",
+            "El INE actualiza anualmente las **ponderaciones del IPC** con la Contabilidad Nacional como fuente principal, complementada con la EPF y otras fuentes. Los pesos agregados pueden diferir de los de cada hogar.",
             "De ahí surge el concepto de **inflación diferencial por grupos**: los hogares de renta baja destinan una proporción mayor a alimentación y energía, así que un episodio inflacionista concentrado en esas partidas les afecta más que lo que refleja el índice general.",
             "Y la **demografía empresarial** del DIRCE, junto con las estadísticas estructurales, permite estimar tamaños de segmento en mercados entre empresas, que es información difícil de obtener por otras vías.",
           ],
@@ -147,7 +147,7 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "Margen anual 300 €, retención 75 %, descuento 10 %. ¿CLV?", a: "300 × 0,75 / (1 + 0,10 − 0,75) = 225 / 0,35 = 643 €. Con un coste de adquisición de 200 €, el ratio sería de 3,2, dentro del umbral habitual de viabilidad." },
+            { q: "Margen anual 300 €, retención 75 %, descuento 10 %. ¿CLV?", a: "300 × 0,75 / (1 + 0,10 − 0,75) = 225 / 0,35 = 643 €. Con un coste de adquisición de 200 €, el ratio sería de 3,2, por encima de la referencia orientativa de 3. Faltan costes fijos y datos de caja para juzgar la viabilidad." },
             { q: "¿Por qué dos clientes con el mismo margen anual pueden valer muy distinto?", a: "Porque su retención difiere. Con un 80 % de retención el cliente permanece cinco años de media y con un 60 %, dos años y medio. La cuenta de resultados anual los presenta como equivalentes." },
             { q: "¿Qué cuatro condiciones debe cumplir un segmento útil?", a: "Homogeneidad interna y diferencia externa en lo que afecta a la compra, medibilidad, accesibilidad por algún canal a coste razonable, y tamaño suficiente para compensar el coste de atenderlo de forma diferenciada." },
             { q: "¿Cómo se valida una segmentación?", a: "Comprobando que los grupos difieren de forma medible en retención, margen o respuesta a las acciones comerciales. Si no difieren, es una descripción sin consecuencias de gestión y hay que buscar otra base." },
@@ -184,7 +184,7 @@ export default {
                 "Preguntando a los clientes en qué grupo se reconocen",
                 "Comprobando que los grupos son de tamaño similar",
                 "Verificando que la fuerza comercial los distingue con facilidad",
-                "Calculando CLV y CAC por grupo y viendo si difieren de forma significativa",
+                "Contrastando diferencias relevantes de margen, retención o respuesta comercial entre grupos",
               ],
               correcta: 3,
               porque: [
@@ -220,7 +220,7 @@ export default {
               ],
               correcta: 2,
               porque: [
-                "Aunque las demostrara, el cliente no puede retener cuatro promesas: recordará una o ninguna.",
+                "Demostrar los atributos aporta credibilidad, pero el cliente puede tener dificultades para identificar la ventaja principal.",
                 "El coste es un problema menor comparado con el de no ocupar ningún lugar reconocible frente a las alternativas.",
                 "Un posicionamiento eficaz dice una cosa, es creíble y resulta relevante para el segmento elegido. Decirlo todo equivale a no decir nada.",
                 "No hay tal prohibición; el problema es de eficacia, no legal.",

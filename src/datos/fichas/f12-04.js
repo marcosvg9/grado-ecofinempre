@@ -19,7 +19,7 @@ export default {
           items: [
             "La **cuenta de asignación de la renta primaria** hace un giro que conviene señalar porque cambia el punto de vista de todo el sistema. Hasta aquí las unidades aparecían como **productoras**: generaban valor añadido y lo repartían entre los factores que emplearon. A partir de ahora aparecen como **perceptoras**: reciben rentas por ser propietarias de activos, con independencia de dónde se haya producido el valor. Esa distinción entre producir y percibir es la que separa el PIB de la renta nacional.",
             "**Las rentas de la propiedad (D.4) son la contrapartida por ceder un activo financiero o un recurso natural a otro**, y el SEC las desglosa en cinco familias que merece la pena conocer una a una. Los **intereses (D.41)** remuneran depósitos, préstamos y valores de renta fija. Las **rentas distribuidas de las sociedades (D.42)** incluyen los **dividendos (D.421)** y las **rentas retiradas de las cuasisociedades (D.422)**, que es lo que el propietario de una sucursal extranjera saca del negocio. Los **beneficios reinvertidos de la inversión extranjera directa (D.43)** son la partida más contraintuitiva y la explicaremos aparte. Las **rentas de la inversión atribuidas (D.44)** son las que generan las reservas de seguros, los fondos de pensiones y los fondos de inversión, y que el sistema atribuye a los asegurados y partícipes aunque no las cobren. Y las **rentas de la tierra (D.45)** remuneran el uso de recursos naturales.",
-            "**Los beneficios reinvertidos merecen un párrafo propio porque no se pagan y aun así se registran.** Si una empresa española tiene una filial en México que gana 100 y reparte 40 en dividendos, los otros 60 se quedan en México. El SEC hace una doble ficción: **imputa que la filial los distribuye a la matriz** —y por tanto son renta primaria española— **y que la matriz los reinvierte inmediatamente** en la filial, apareciendo como una inversión en la cuenta financiera. El motivo es económico y sólido: **la decisión de no repartir es de la matriz**, y si no se imputara, un grupo podría reducir a voluntad la renta nacional de su país sin más que dejar de repartir dividendos.",
+            "**Los beneficios reinvertidos merecen un párrafo propio porque no se pagan y aun así se registran.** Si una empresa española tiene una filial de su exclusiva propiedad en México que gana 100 y reparte 40 en dividendos, los otros 60 se quedan en México. El SEC hace una doble ficción: **imputa que la filial los distribuye a la matriz** —y por tanto son renta primaria española— **y que la matriz los reinvierte inmediatamente** en la filial, apareciendo como una inversión en la cuenta financiera. El motivo es económico y sólido: **la decisión de no repartir es de la matriz**, y si no se imputara, un grupo podría reducir a voluntad la renta nacional de su país sin más que dejar de repartir dividendos.",
             "**El saldo de esta cuenta es el saldo de rentas primarias (B.5)**, y su agregado tiene un nombre que ya conocemos. Sumando el saldo de rentas primarias de todos los sectores residentes se obtiene exactamente **la renta nacional bruta**, la RNB de la ficha 10.06. Dicho de otro modo: la renta nacional no es un agregado independiente, es **la suma de los saldos de una cuenta sectorial**, y esa es una de esas relaciones que ordena el sistema entero en cuanto se ve.",
             "**Y de aquí sale la trampa clásica del bloque, que conviene resolver despacio.** ¿Es el saldo de rentas primarias de un sector siempre mayor que su valor añadido? **No.** Lo será para un sector que cobre más rentas de las que paga —los hogares, típicamente, porque son propietarios últimos de casi todo—, pero **será menor para un sector endeudado que pague más intereses de los que cobra**, que es la situación normal de las sociedades no financieras. Un sector puede generar mucho valor añadido y quedarse con poca renta primaria si buena parte se le va en intereses y dividendos hacia otros.",
             "**Hay dos ajustes que atraviesan esta cuenta y conviene anunciarlos.** El primero son los **SIFMI**: los intereses que aquí se registran **no son los efectivamente pagados**, sino los efectivamente pagados corregidos del margen que cobra el intermediario, y la ficha 12.05 explica el mecanismo entero. El segundo es que las **rentas de inversión atribuidas a los asegurados (D.44)** se registran como si la aseguradora las pagara a sus clientes, aunque el cliente no vea ese dinero: es la contrapartida de que las reservas técnicas se consideran propiedad del asegurado y no de la compañía.",
@@ -36,7 +36,7 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Cambio de perspectiva", sub: "De productor a perceptor de renta.", cols: ["quién genera $\\neq$ quién percibe"] },
-            { nom: "Saldo de rentas primarias", sub: "El saldo de esta cuenta.", cols: ["B.5 = B.2/B.3 + D.1r + D.4r − D.4p"] },
+            { nom: "Saldo de rentas primarias", sub: "El saldo de esta cuenta.", cols: ["B.5 = B.2 + B.3 + D.1r + D.2r − D.3p + D.4r − D.4p"] },
             { nom: "Renta nacional bruta", sub: "No es un agregado aparte: es una suma sectorial.", cols: ["RNB $= \\sum$ B.5g de los sectores residentes"] },
             { nom: "Intereses", sub: "Ajustados por SIFMI, no los efectivos.", cols: ["D.41"] },
             { nom: "Rentas distribuidas", sub: "Dividendos y retiradas de cuasisociedades.", cols: ["D.42 = D.421 + D.422"] },
@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La economía de la ficha 10.06 tenía un PIB de **1.000** y una renta nacional bruta de **980**, con unas rentas de la propiedad netas de **−20** frente al exterior. Abrimos ahora ese −20 y vemos de qué está hecho.",
+            "La economía de la ficha 10.06 tenía un PIB de **1.000** y una renta nacional bruta de **980**, con unas rentas de la propiedad netas de **−20** frente al exterior. Se suponen nulos los saldos exteriores de remuneración de asalariados e impuestos netos sobre producción e importaciones. Abrimos ahora ese −20 y vemos de qué está hecho.",
           ],
         },
         {
@@ -70,7 +70,7 @@ export default {
             { celdas: ["Total rentas de la propiedad", "D.4", "87", "107", "−20"], clase: "total" },
             ["PIB → Renta nacional bruta", "B.5g", "1.000", "—", "980"],
           ],
-          nota: "Los **−24 de intereses** son la firma de una economía con posición deudora frente al exterior: se paga más por lo que se debe que lo que se cobra por lo que se presta. Los **+8 de beneficios reinvertidos** son la partida que nadie ve, porque no hay ningún flujo de dinero: son beneficios que las filiales exteriores de empresas residentes han decidido no repartir, y que el sistema imputa igualmente como renta nacional. Y el resultado es el que ya conocíamos: **el PIB mide lo producido en el territorio, 1.000, y la renta nacional lo que se quedan los residentes, 980**. La diferencia es esa renta que se va fuera.",
+          nota: "Los intereses netos de −24 indican que se devengan más pagos que cobros. El signo de la posición patrimonial no se deduce solo de ese flujo, pues los tipos pueden diferir. El saldo D.43 de +8 se imputa aunque no se repartan los beneficios. En total, 87 − 107 = −20 y la RNB es 980.",
         },
         {
           tipo: "parrafos",
@@ -109,7 +109,7 @@ export default {
             ["Intereses pagados", "6,2 %", "16,3 %"],
             { celdas: ["Dividendos cobrados", "40,7 %", "24,1 %"], clase: "total" },
           ],
-          nota: "Porcentajes sobre el total de cada flujo en la economía española, según el curso de cuentas nacionales del INE. La lectura es la que cabía esperar: **los hogares pagan más intereses de los que cobran** —el peso de las hipotecas—, mientras que **las sociedades cobran casi el doble de intereses de los que pagan**, lo que refleja tanto su tesorería como los préstamos dentro de los grupos empresariales. Y la fila de dividendos recuerda algo del bloque anterior: buena parte de los dividendos que pagan unas sociedades los cobran otras sociedades, no las familias, porque las cadenas de participación empresarial son largas.",
+          nota: "Ejemplo de porcentajes sobre el total de cada flujo. El 19,8 % de los cobros y el 6,2 % de los pagos tienen denominadores distintos. Para comparar importes y saber si el sector es acreedor neto por intereses hacen falta los respectivos totales. Una empresa también puede cobrar dividendos de otras.",
         },
       ],
     },
@@ -122,7 +122,7 @@ export default {
             "En la mayoría de los países la diferencia entre el PIB y la renta nacional bruta es pequeña y nadie le presta atención. En algunos es enorme, y entender por qué enseña más sobre esta cuenta que cualquier definición.",
             "**El mecanismo es siempre el mismo: rentas de la propiedad que cruzan la frontera.** Un país donde una parte grande del capital productivo es propiedad de no residentes genera mucho valor añadido en su territorio y ve salir buena parte en dividendos, intereses y beneficios reinvertidos. Su **PIB es alto y su renta nacional, bastante menor**. Es la situación de las economías con mucha inversión extranjera directa acumulada.",
             "**El caso contrario también existe y produce cifras espectaculares.** Un país que aloja sedes de multinacionales, filiales financieras o activos intangibles registrados por motivos fiscales puede ver su PIB inflado por producción que se le atribuye contablemente sin corresponder a actividad real en su territorio, y a la vez tener una renta nacional muy distinta según a quién pertenezcan esos beneficios. Las revisiones de PIB de dos cifras que se han visto en algún país europeo por reubicación de activos intangibles son de esta naturaleza, y la ficha 11.07 lo mencionaba a propósito de los precios de transferencia.",
-            "**Para España el efecto es moderado y sistemáticamente negativo**, y su composición es instructiva. Se pagan al exterior más intereses de los que se cobran —posición deudora externa acumulada— y más dividendos de los que se reciben, y en sentido contrario juegan los beneficios reinvertidos de las filiales exteriores de empresas españolas, que han crecido con la internacionalización. El resultado neto es que **la renta nacional bruta queda algo por debajo del PIB**, con una brecha que se mueve con los tipos de interés y con los beneficios de las multinacionales.",
+            "Para estudiar la brecha española en un período concreto hay que consultar el saldo exterior de remuneración de asalariados, impuestos y subvenciones a la producción e importaciones y rentas de la propiedad. Los tipos y los beneficios de las multinacionales pueden cambiar tanto la magnitud como el signo del saldo.",
             "**La consecuencia práctica es cuál de los dos indicadores usar.** Para medir **actividad económica en un territorio** —empleo, capacidad productiva, recaudación potencial— el PIB es el indicador correcto. Para medir **cuánta renta se quedan los residentes** —bienestar material, capacidad de consumo y ahorro del país— lo correcto es la renta nacional. La costumbre de usar el PIB para todo es un atajo que en la mayoría de países no hace daño y en algunos produce afirmaciones sencillamente falsas.",
             "**Y un matiz final que conviene tener presente.** Ni siquiera la renta nacional bruta mide lo que se puede gastar, porque todavía faltan las transferencias corrientes de la ficha 12.07 para llegar a la **renta disponible**. La secuencia entera —PIB, renta nacional, renta disponible— existe precisamente porque cada paso responde a una pregunta distinta, y confundir los tres es el error que la ficha 10.06 pedía evitar leyendo los agregados como eslabones de una cadena y no como cifras sueltas.",
           ],
@@ -138,7 +138,7 @@ export default {
             { t: "Creer que el saldo de rentas primarias supera siempre al valor añadido", d: "Depende de si el sector es acreedor o deudor neto. Un sector endeudado que paga más intereses y dividendos de los que cobra tiene un saldo de rentas primarias inferior a su valor añadido, que es la situación normal de las sociedades no financieras. Es la pregunta trampa clásica del bloque." },
             { t: "Buscar la renta nacional como un agregado independiente", d: "Es la suma de los saldos de rentas primarias de todos los sectores residentes. No se calcula aparte: emerge de sumar el saldo de una cuenta sectorial. Verlo así ordena el sistema, porque convierte un agregado aparentemente arbitrario en el resultado de una cuenta." },
             { t: "Ignorar los beneficios reinvertidos porque no se pagan", d: "El SEC imputa que la filial los distribuye a la matriz y que esta los reinvierte de inmediato. Si no lo hiciera, un grupo podría reducir a voluntad la renta nacional de su país sin más que dejar de repartir dividendos. La decisión de no repartir es de la matriz, y por eso la renta se le atribuye." },
-            { t: "Tomar los intereses de esta cuenta como los efectivamente pagados", d: "Están ajustados por SIFMI: se les ha quitado el margen que cobra el intermediario financiero, que se registra como producción de servicios y no como renta. Los intereses del banco y los intereses del SEC no coinciden, y la ficha 12.05 explica el mecanismo completo." },
+            { t: "Tomar los intereses de esta cuenta como los efectivamente pagados", d: "En operaciones sujetas a SIFMI se resta el margen al interés de préstamos y se suma al de depósitos. Se registran por devengo." },
             { t: "Usar el PIB para hablar de la renta de los residentes", d: "El PIB mide producción en el territorio y la renta nacional mide lo que se quedan los residentes. En países con mucho capital extranjero o con sedes de multinacionales la diferencia es grande, y usar uno por otro produce afirmaciones falsas sobre el bienestar material del país." },
             { t: "Suponer que las rentas atribuidas a los asegurados se cobran", d: "D.44 registra las rentas que generan las reservas de seguros y fondos como si la entidad las pagara a sus clientes, porque esas reservas se consideran propiedad del asegurado y no de la compañía. El cliente no ve ese dinero, y aun así es renta primaria suya." },
             { t: "Fiarse igual de todas las partidas de la cuenta", d: "Los intereses se estiman con los balances financieros del banco central y son relativamente sólidos; los dividendos, en buena parte por diferencia; y las rentas de la tierra apenas cuentan con información directa. La fiabilidad dentro de una misma cuenta es muy desigual y rara vez se advierte." },
@@ -205,7 +205,7 @@ export default {
               ],
             },
             {
-              q: "Los intereses de esta cuenta no coinciden con los que aparecen en los contratos. ¿Por qué?",
+              q: "En un préstamo bancario con margen positivo, ¿por qué D.41 es inferior al interés contractual devengado?",
               opciones: [
                 "Porque se expresan en términos reales, descontada la inflación",
                 "Porque se netean los cobrados contra los pagados",
@@ -216,7 +216,7 @@ export default {
               porque: [
                 "Las cuentas nacionales no deflactan los intereses en esta cuenta.",
                 "Se registran por separado los cobrados y los pagados; el neteo no es la razón de la discrepancia.",
-                "Porque están ajustados por SIFMI: se les ha quitado el margen del intermediario financiero, que es producción de servicios y no renta. El banco cobra al prestatario más de lo que paga al depositante, y esa diferencia retribuye un servicio. El SEC la saca de aquí y la lleva a producción.",
+                "La parte del interés del préstamo asociada al servicio implícito se registra como producción del intermediario.",
                 "El devengo afecta al momento de registro, no a la cuantía del interés.",
               ],
             },

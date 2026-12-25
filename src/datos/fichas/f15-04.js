@@ -7,7 +7,7 @@ export default {
   bloque: "Ajuste estacional y series oficiales",
   tiempo: "4 h",
   nucleo:
-    "Clasificar un dato raro como impulso o como escalón decide si la serie olvida el episodio al mes siguiente o lo recuerda para siempre. El contraste estadístico rara vez resuelve la duda, así que es una decisión de juicio con consecuencias permanentes sobre el dato publicado.",
+    "Un impulso, un cambio transitorio y un escalón representan trayectorias diferentes. Su clasificación importa para el ajuste y la previsión. En la última observación los tres perfiles coinciden.",
   requiere: "15.02 Pre-ajuste RegARIMA · 15.03 Efectos de calendario · 4.06 Diagnóstico de la regresión",
   abre: "15.05 X-11 frente a SEATS · 15.07 Diagnósticos de calidad · 15.08 Política de revisiones",
 
@@ -22,7 +22,7 @@ export default {
             "Por eso el pre-ajuste de la ficha 15.02 los detecta y los retira antes de descomponer. Pero retirarlos exige antes clasificarlos, y ahí está la dificultad del tema: **no todos los atípicos son iguales, y el tipo que se elija cambia la serie publicada de forma permanente**. Los tres tipos habituales son el impulso, el escalón y el cambio transitorio, y se distinguen por cuánto dura su efecto.",
             "El **impulso** —outlier aditivo, AO— afecta a una sola observación y desaparece. Es la huelga de un día, el error de registro, la entrega excepcional que se contabilizó en un mes y no en otro. La serie vuelve inmediatamente a donde estaba. El **escalón** —level shift, LS— desplaza el nivel de la serie de forma permanente: el cierre definitivo de una planta, un cambio de perímetro estadístico, una reforma que altera la base. Después del escalón la serie continúa, pero en otro nivel. El **cambio transitorio** —TC— es el intermedio: un salto que se absorbe gradualmente, con un decaimiento geométrico gobernado por un parámetro que por convención vale 0,7.",
             "La clasificación es donde el procedimiento deja de ser mecánico. Los programas detectan atípicos automáticamente comparando el estadístico t de cada candidato con un umbral crítico, y proponen un tipo. Pero **al final de la serie la distinción entre impulso y escalón es estadísticamente casi imposible**: cuando solo hay una observación después del episodio, un impulso y un escalón son indistinguibles en los datos, y solo el conocimiento del fenómeno permite decidir. Un analista que sepa que la fábrica ha cerrado definitivamente pondrá un escalón; otro que no lo sepa pondrá un impulso, y ambos ajustes pasarán todos los contrastes.",
-            "Las consecuencias de equivocarse son asimétricas y conviene tenerlas claras. **Poner un impulso donde había un escalón** deja que el cambio de nivel se filtre a la tendencia poco a poco: la serie ajustada mostrará una caída suave y prolongada que no ocurrió así. **Poner un escalón donde había un impulso** hace que la serie olvide un episodio que sí era transitorio, y crea un desnivel artificial que arrastrará para siempre. Ninguno de los dos errores se detecta a simple vista en el gráfico final, y ese es el problema.",
+            "**Separar antes de filtrar no significa borrar el episodio.** Un AO económico puede reincorporarse al irregular y un LS a la tendencia-ciclo. Confundirlos modifica la estimación y las previsiones. Un error confirmado de la fuente se corrige en origen.",
             "Hay un criterio de prudencia ampliamente aceptado: **los escalones al final de la serie se tratan con especial cautela**, porque son los que peor se identifican y los que más daño hacen si se equivocan. Muchos institutos revisan manualmente los atípicos del último año y los fijan con criterio experto en lugar de dejarlos a la detección automática, precisamente porque la automática cambia de opinión con cada dato nuevo y eso genera revisiones que no vienen de la economía. La ficha 15.08 desarrolla esa tensión.",
           ],
         },
@@ -38,7 +38,7 @@ export default {
           filas: [
             { nom: "Impulso (AO)", sub: "Afecta a un solo periodo.", cols: ["Perfil 1, 0, 0, 0, … · huelga de un día, error de registro"] },
             { nom: "Escalón (LS)", sub: "Desplaza el nivel para siempre.", cols: ["Perfil 1, 1, 1, 1, … · cierre de planta, cambio de perímetro"] },
-            { nom: "Cambio transitorio (TC)", sub: "Se absorbe gradualmente.", cols: ["Perfil $1, \\alpha, \\alpha^2, \\alpha^3, \\ldots$ con $\\alpha = 0{,}7$ por convención"] },
+            { nom: "Cambio transitorio (TC)", sub: "Se absorbe gradualmente.", cols: ["Perfil $1, \\alpha, \\alpha^2, \\alpha^3, \\ldots$ con $\\alpha = 0{,}7$ por período en este ejemplo"] },
             { nom: "Atípico estacional (SO)", sub: "Menos frecuente, más traicionero.", cols: ["Cambia el patrón estacional de un periodo concreto"] },
             { nom: "Vida del cambio transitorio", sub: "Cuánto tarda en desvanecerse.", cols: ["Bajo el 10 % del impacto inicial en t+7"] },
             { nom: "Efecto acumulado del TC", sub: "Suma geométrica.", cols: ["1 / (1 − $\\alpha$) = 3,33 veces el impacto inicial"] },
@@ -136,7 +136,7 @@ export default {
             { t: "Dejar un atípico sin tratar", d: "Si entra sin corregir en el cálculo de los factores estacionales, contamina el factor de ese periodo para todos los años, porque el factor se obtiene promediando el mismo trimestre a lo largo de la serie. Una huelga en un mayo concreto acaba convertida en una característica permanente de todos los mayos." },
             { t: "Aceptar sin revisar la clasificación automática del último año", d: "Al final de la serie, impulso y escalón son estadísticamente casi indistinguibles porque hay muy pocas observaciones posteriores. El programa elegirá uno y cambiará de opinión cuando llegue el dato siguiente, generando revisiones que el usuario no puede distinguir de correcciones de datos." },
             { t: "Confundir eliminar el atípico con corregir el dato bruto", d: "El dato bruto publicado no cambia: es lo que se midió, con el episodio incluido. Lo que se modifica es la serie ajustada, que es sobre la que se comenta y se decide. Ambas versiones son oficiales y ambas son correctas dentro de su supuesto." },
-            { t: "Poner un escalón donde había un impulso", d: "Hace que la serie ajustada olvide un episodio que sí era transitorio y crea un desnivel artificial que se arrastra indefinidamente. Como el escalón acumula sin límite frente al 3,33 del cambio transitorio, el error no se diluye con el tiempo: crece." },
+            { t: "Poner un escalón donde había un impulso", d: "El regresor LS prolonga el efecto, a diferencia del AO. La consecuencia sobre la serie ajustada depende de la asignación y reincorporación del efecto." },
             { t: "Poner un impulso donde había un escalón", d: "El cambio de nivel real se filtra poco a poco hacia la tendencia, y la serie ajustada muestra un descenso suave y prolongado que no ocurrió así. Es el error más difícil de detectar a posteriori, porque el resultado tiene buen aspecto en el gráfico." },
             { t: "Tratar una interrupción prolongada como un único impulso", d: "Cuando el episodio afecta a varios periodos —una catástrofe, un confinamiento— la clasificación correcta suele combinar tipos: escalón de caída y escalón de recuperación, o cambio transitorio si la vuelta es gradual. Forzar un impulso único niega que hubo varios periodos afectados." },
             { t: "Olvidar el atípico estacional", d: "Cuando lo que cambia es el patrón intraanual y no el nivel, ni el impulso ni el escalón arreglan nada, porque el problema está en el componente estacional. Se manifiesta como estacionalidad residual en los diagnósticos y exige un regresor específico o acortar la ventana de estimación de los factores." },
@@ -205,18 +205,18 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un episodio transitorio se clasifica como escalón en lugar de como impulso. ¿Qué efecto tiene?",
+              q: "Si se modela un impulso aislado mediante un LS con coeficiente no nulo, ¿qué ocurre con el efecto determinista en la previsión?",
               opciones: [
-                "Arrastra indefinidamente un desnivel que nunca existió",
+                "Se prolonga el cambio de nivel en los períodos futuros",
                 "La serie ajustada muestra un descenso suave y prolongado que no ocurrió",
                 "El atípico deja de detectarse en revisiones posteriores",
                 "Ninguno relevante: ambos retiran el dato anómalo",
               ],
               correcta: 0,
               porque: [
-                "La serie ajustada olvida un episodio que sí era transitorio y arrastra un desnivel artificial indefinidamente. El escalón desplaza todo lo posterior, así que un episodio de un mes queda incorporado a la serie como si el nivel hubiera cambiado de verdad.",
-                "Ese es el efecto del error contrario: poner un impulso donde había un escalón.",
-                "La detección no depende de la clasificación elegida.",
+                "El LS mantiene el valor 1 desde el episodio, mientras que el AO vale cero a partir del período siguiente. Esto describe el regresor, sin implicar un salto obligatorio en la serie ajustada publicada.",
+                "Un descenso gradual se aproximaría mediante un cambio transitorio.",
+                "La detección en revisiones futuras depende de los nuevos datos y la reestimación.",
                 "Retiran cosas muy distintas: uno un punto, el otro un nivel para siempre.",
               ],
             },
@@ -241,14 +241,14 @@ export default {
               opciones: [
                 "No, salvo que el atípico se deba a un error de registro",
                 "Sí: la corrección se aplica a la serie original y se propaga a la ajustada",
-                "No: el bruto es lo que se midió; cambia la serie ajustada",
+                "No por modelarlo. Cambia la estimación de los componentes",
                 "Sí, pero solo en las revisiones anuales",
               ],
               correcta: 2,
               porque: [
                 "Un error de registro se corrige por otra vía, revisando el dato, y eso es distinto de tratarlo como atípico.",
                 "El bruto no se toca: es la observación.",
-                "El dato bruto es lo que se midió, con el episodio incluido; lo que se modifica es la serie ajustada. Son dos series distintas, y la ajustada es sobre la que se comentan las variaciones. Confundir ambas cosas hace pensar que el instituto ha borrado un dato incómodo.",
+                "La intervención es parte del modelo. El hecho económico puede conservarse en la serie ajustada y la observación original permanece en la bruta, salvo una revisión de la fuente.",
                 "Tampoco en las revisiones anuales: lo que se revisa es la estimación, no la medición.",
               ],
             },

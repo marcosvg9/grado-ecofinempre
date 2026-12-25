@@ -7,7 +7,7 @@ export default {
   bloque: "Contabilidad de gestión y análisis",
   tiempo: "5 h",
   nucleo:
-    "Una desviación global no informa de nada hasta que se descompone en efecto precio y efecto cantidad. Esa descomposición es lo que permite atribuir responsabilidad, y es también la que revela que muchas desviaciones favorables son la causa de otras desfavorables.",
+    "Una desviación global puede ocultar efectos contrapuestos hasta que se descompone en efecto precio y efecto cantidad. Esa descomposición orienta la investigación. Para atribuir responsabilidades hace falta contrastar los estándares, la calidad de los materiales y las decisiones de cada centro.",
   requiere: "6.02 Sistemas de costes",
   abre: "9.05 Diseño organizativo · 6.07 Análisis de rentabilidad",
   secciones: [
@@ -51,9 +51,9 @@ export default {
             { nom: "Desviación en precio", sub: "Valorada a la cantidad real.", cols: ["$D_p = (p_r - p_e)\\,Q_r$"] },
             { nom: "Desviación en cantidad", sub: "Valorada al precio estándar.", cols: ["$D_c = (Q_r - Q_e)\\,p_e$"] },
             { nom: "Comprobación", sub: "La suma debe cerrar exactamente.", cols: ["$D_p + D_c = \\mathrm{DT}$"] },
-            { nom: "Desviación en volumen de indirectos", sub: "Mide capacidad ociosa, no eficiencia.", cols: ["Dv = (Actividad presupuestada − Actividad real) × tasa fija"] },
+            { nom: "Desviación en volumen de indirectos", sub: "Mide capacidad ociosa, no eficiencia.", cols: ["Dv = (Actividad presupuestada − Actividad estándar de la producción real) × tasa fija"] },
           ],
-          nota: "La asimetría de la valoración —el precio a cantidades reales, la cantidad a precios estándar— deja fuera un término cruzado, (pr − pe) × (Qr − Qe), que en el modelo de dos desviaciones queda absorbido dentro de la desviación de precio. Algunos textos lo aíslan como tercera desviación mixta.",
+          nota: "La asimetría de la valoración —el precio a cantidades reales, la cantidad a precios estándar— no muestra por separado un término cruzado, (pr − pe) × (Qr − Qe), que en el modelo de dos desviaciones queda absorbido dentro de la desviación de precio. Algunos textos lo aíslan como tercera desviación mixta.",
         },
       ],
     },
@@ -101,7 +101,7 @@ export default {
           tipo: "parrafos",
           items: [
             "En el ejemplo anterior, el jefe de compras presenta su desviación favorable de 1.280 € como un logro del ejercicio. El jefe de producción explica su desviación desfavorable de 2.000 € señalando que el material recibido tenía una calidad inferior y generó mermas superiores a las normales. Ambos tienen razón en su cifra, y el resultado conjunto es una pérdida de 720 €.",
-            "Este patrón —desviación favorable de precio acompañada de desfavorable de cantidad— es tan frecuente que funciona como diagnóstico automático. Aparece siempre que se optimiza una variable ignorando sus efectos sobre otra: comprar más barato a costa de la calidad, contratar categorías más bajas a costa de la productividad, alargar los plazos de pago a costa de las condiciones comerciales.",
+            "Este patrón —desviación favorable de precio acompañada de desfavorable de cantidad— es una pista, no una prueba causal. Conviene verificar precios, calidad, mermas y vigencia del estándar. Aparece siempre que se optimiza una variable ignorando sus efectos sobre otra: comprar más barato a costa de la calidad, contratar categorías más bajas a costa de la productividad, alargar los plazos de pago a costa de las condiciones comerciales.",
             "El origen del problema no es contable sino organizativo: **cada responsable optimiza el indicador por el que se le evalúa**. Si el jefe de compras cobra por ahorro en precio, comprará barato aunque la fábrica lo pague después. La contabilidad de gestión revela el conflicto, pero no lo resuelve; resolverlo exige rediseñar los incentivos, por ejemplo evaluando a compras por coste total entregado, incluidas las mermas atribuibles a la calidad del suministro.",
             "**Dos cautelas al usar el sistema.** La primera: un estándar mal fijado convierte todo el ejercicio en ruido. Si el consumo estándar de 3 kg era irreal, las desviaciones de cantidad medirán el error del estándar, no la gestión. Los estándares hay que revisarlos periódicamente, y su antigüedad es el primer dato a comprobar. La segunda: el control por desviaciones mira siempre hacia atrás y hacia dentro. Puede certificar que una fábrica cumple sus estándares con precisión mientras el producto pierde cuota porque el mercado se ha movido. Es un instrumento de eficiencia, no de estrategia.",
           ],
@@ -138,7 +138,7 @@ export default {
             "Valorar la desviación de **precio a cantidades reales** es la lógica de un índice de precios de tipo **Paasche**: se mide el cambio de precios con las ponderaciones del período corriente.",
             "Y el **término cruzado** que el modelo de dos desviaciones absorbe en la de precio es el mismo residuo que aparece en la descomposición de una variación de valor en variación de precio por variación de cantidad. En cuentas nacionales, el residuo es lo que impide que un índice de precios y uno de volumen multipliquen exactamente el índice de valor salvo con fórmulas concretas.",
             "El **encadenamiento** de índices resuelve el problema de los estándares desactualizados por la misma vía: actualizar las ponderaciones cada período en lugar de arrastrar una base antigua. La contabilidad de gestión hace lo propio revisando estándares.",
-            "Y la **pérdida de aditividad** de los índices encadenados tiene su reflejo en que las desviaciones parciales no siempre suman la total cuando se introducen desgloses adicionales.",
+            "La pérdida de aditividad de series encadenadas es una cuestión distinta. Las desviaciones de este modelo deben sumar exactamente la total.",
           ],
           cierre:
             "Si vienes de trabajar con volumen y precio en cuentas trimestrales, esta ficha no te enseña un concepto nuevo: te lo muestra aplicado a una fábrica y con otro vocabulario. La intuición sobre la elección de ponderaciones es transferible en ambas direcciones.",
@@ -152,9 +152,9 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "Estándar: 2 h a 20 €/h por unidad. Se producen 500 unidades con 1.050 horas a 19 €/h. ¿Desviaciones?", a: "Coste estándar: 500 × 2 × 20 = 20.000 €. Coste real: 1.050 × 19 = 19.950 €. Total: 50 € favorable. Tarifa: (19 − 20) × 1.050 = 1.050 € favorable. Eficiencia: (1.050 − 1.000) × 20 = 1.000 € desfavorable. Suma: 50 € favorable." },
-            { q: "¿Por qué la desviación de cantidad se valora al precio estándar y no al real?", a: "Para aislar la responsabilidad. El consumo lo controla producción; el precio, compras. Valorarlo al precio real contaminaría la evaluación de producción con una variable que no gestiona." },
+            { q: "¿Por qué la desviación de cantidad se valora al precio estándar y no al real?", a: "Para aislar el efecto del consumo. Compras puede influir también en el rendimiento a través de la calidad. Valorarlo al precio real contaminaría la evaluación de producción con una variable que no gestiona." },
             { q: "La desviación total es de 100 € desfavorable y parece irrelevante. ¿Basta con ese dato?", a: "No. Las componentes pueden ser de magnitud muy superior y de signo opuesto, compensándose. Un ahorro de 5.000 € en precio con un despilfarro de 5.100 € en consumo produce esa misma cifra global." },
-            { q: "¿Qué sugiere una desviación favorable de precio junto a una desfavorable de cantidad?", a: "Que se compró más barato a costa de la calidad, y que el material peor generó mermas o retrabajo. Es el patrón clásico de optimización local de una variable con efectos negativos sobre otra." },
+            { q: "¿Qué sugiere una desviación favorable de precio junto a una desfavorable de cantidad?", a: "Una hipótesis es que se compró más barato a costa de la calidad, y que el material peor generó mermas o retrabajo. Es el patrón clásico de optimización local de una variable con efectos negativos sobre otra." },
             { q: "¿Con qué fórmula de número índice se corresponde valorar el efecto cantidad a precios estándar?", a: "Con un índice de volumen de Laspeyres: mide la variación real manteniendo fijos los precios de la base. La desviación de precio a cantidades reales se corresponde con un índice de precios de Paasche." },
           ],
         },
@@ -199,7 +199,7 @@ export default {
               ],
             },
             {
-              q: "¿A qué precio debe valorarse la desviación en cantidad de materiales?",
+              q: "En el convenio de esta ficha, ¿a qué precio debe valorarse la desviación en cantidad de materiales?",
               opciones: [
                 "Al precio estándar, para no mezclarla con las compras",
                 "Al precio real de compra, que es el desembolso efectivo",
@@ -219,7 +219,7 @@ export default {
               opciones: [
                 "Como un error de imputación, ya que el mantenimiento no admite estándar",
                 "Como algo por investigar: quizá el mantenimiento no se hizo",
-                "Como un indicio de que el estándar estaba mal calculado",
+                "Como prueba concluyente de que el estándar estaba mal calculado",
                 "Como una buena noticia: se ha gastado menos de lo previsto",
               ],
               correcta: 1,

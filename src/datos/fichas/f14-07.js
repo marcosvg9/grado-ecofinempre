@@ -18,8 +18,8 @@ export default {
           tipo: "parrafos",
           items: [
             "**Los contratos mercantiles no son una categoría cerrada sino los contratos ordinarios adaptados al tráfico de empresa**, y esa adaptación sigue siempre la misma dirección: **más rapidez, más certeza y menos protección del deudor**. La compraventa mercantil tiene plazos de denuncia de defectos mucho más cortos que la civil; la solidaridad de los codeudores se presume en lugar de tener que pactarse; y los usos del comercio de la ficha 14.01 completan lo que las partes no dijeron. Todo apunta a que la operación se cierre y no vuelva a discutirse.",
-            "**Hay un grupo de contratos de colaboración que conviene distinguir porque se confunden a diario y su régimen es muy distinto.** En la **comisión** el comisionista actúa por cuenta del comitente en operaciones concretas. En la **agencia** el agente promueve de forma **estable** operaciones ajenas sin asumir el riesgo, y por eso la ley le concede protección: preaviso para terminar el contrato y, sobre todo, una **indemnización por clientela** cuando su actividad ha generado una cartera que el empresario seguirá aprovechando. En la **distribución** el distribuidor compra para revender **en nombre y por cuenta propios**, asumiendo el riesgo, y carece de un régimen legal específico. Y en la **franquicia** se cede además el uso de una marca y de un método de negocio a cambio de cánones.",
-            "**La diferencia entre agencia y distribución es la que más litigios genera y el criterio es económico, no nominal.** Lo decisivo no es cómo se titule el contrato sino **quién asume el riesgo de la operación**: si el intermediario compra la mercancía y la revende por su cuenta, es distribuidor; si solo promueve ventas ajenas cobrando comisión, es agente, y entonces tiene derecho a indemnización por clientela aunque el contrato lo llame de otro modo. Es un primer aviso del criterio que domina toda la ficha: **la calificación sigue a la sustancia económica, no a la etiqueta**.",
+            "**Hay un grupo de contratos de colaboración que conviene distinguir porque se confunden a diario y su régimen es muy distinto.** En la **comisión** el comisionista actúa por cuenta del comitente en operaciones concretas. En la **agencia** el agente promueve de forma **estable** operaciones ajenas sin asumir normalmente el riesgo, salvo pacto, y por eso la ley le concede protección: preaviso para terminar el contrato y, sobre todo, una posible **indemnización por clientela** si aporta clientes nuevos o incrementa sensiblemente operaciones, cabe esperar ventajas sustanciales para el empresario, resulta equitativa y no hay exclusiones (arts. 28 y 30). En la **distribución** el distribuidor compra para revender **en nombre y por cuenta propios**, asumiendo el riesgo, y carece de un régimen legal específico. Y en la **franquicia** se cede además el uso de una marca y de un método de negocio a cambio de cánones.",
+            "**La diferencia entre agencia y distribución es la que más litigios genera y el criterio es económico, no nominal.** Lo decisivo no es cómo se titule el contrato sino **quién asume el riesgo de la operación**: si el intermediario compra la mercancía y la revende por su cuenta, es distribuidor; si solo promueve ventas ajenas cobrando comisión, es agente, y entonces puede tener derecho a indemnización por clientela aunque el contrato lo llame de otro modo. Es un primer aviso del criterio que domina toda la ficha: **la calificación sigue a la sustancia económica, no a la etiqueta**.",
             "**Las garantías son el otro gran instrumento del tráfico y se dividen en dos familias con lógicas opuestas.** Las **personales** añaden un patrimonio: la **fianza** y, sobre todo, el **aval a primer requerimiento**, que obliga a pagar sin poder discutir la relación subyacente y que es el que exigen los bancos. Las **reales** afectan un bien concreto: **hipoteca** sobre inmuebles, **prenda** sobre muebles, y la **reserva de dominio**, que permite al vendedor a plazos seguir siendo propietario hasta el último pago. La diferencia práctica es enorme: la garantía personal solo vale lo que valga el patrimonio del garante y compite con sus demás acreedores; la real otorga **preferencia de cobro** sobre un bien determinado, y en el concurso de la ficha 14.09 esa preferencia lo cambia todo.",
             "**Y llegamos al arrendamiento financiero, que es el mejor ejemplo posible de la disociación entre propiedad jurídica y económica.** Una entidad compra el bien que el usuario ha elegido y se lo cede en uso durante un plazo, a cambio de cuotas, con una **opción de compra** final por un valor pequeño. Jurídicamente el arrendador **es y sigue siendo el propietario** hasta que se ejercita la opción: puede recuperar el bien si no se paga, y en un concurso del usuario reclama la cosa como suya.",
             "**Y sin embargo el usuario soporta todo lo que económicamente define a un propietario.** Elige el bien, lo mantiene, asegura su pérdida, soporta la obsolescencia, no puede devolverlo sin coste y **ejercitará la opción con práctica certeza** porque su precio está muy por debajo del valor residual. Por eso la contabilidad decide lo contrario que el derecho: cuando de las condiciones se deduce que se transfieren sustancialmente los riesgos y beneficios de la propiedad, el **arrendatario activa el bien y reconoce una deuda** por el valor razonable, y desglosa cada cuota en amortización de deuda y gasto financiero.",
@@ -36,7 +36,7 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Dirección de la especialidad mercantil", sub: "Todo apunta a cerrar la operación.", cols: ["más rapidez y certeza · menos tutela del deudor"] },
-            { nom: "Agencia", sub: "Promueve sin asumir el riesgo.", cols: ["estable · con indemnización por clientela"] },
+            { nom: "Agencia", sub: "Promueve sin asumir el riesgo.", cols: ["estable · con posible indemnización por clientela"] },
             { nom: "Distribución", sub: "Compra y revende por su cuenta.", cols: ["asume el riesgo · sin régimen legal propio"] },
             { nom: "El criterio que los separa", sub: "No el nombre del contrato.", cols: ["quién asume el riesgo de la operación"] },
             { nom: "Garantías personales", sub: "Añaden un patrimonio.", cols: ["fianza · aval a primer requerimiento"] },
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Una empresa necesita una máquina cuyo valor razonable es de **100.000 €**. La financia mediante arrendamiento financiero a **cinco años**, con cuotas anuales de **22.000 €** y una opción de compra final de **5.000 €**, muy por debajo del valor que tendrá la máquina, de modo que no hay duda razonable de que se ejercitará.",
+            "Una empresa necesita una máquina cuyo valor razonable es de **100.000 €**. La financia mediante arrendamiento financiero a **cinco años**, con cuotas anuales vencidas de **22.000 €** y una opción de compra final de **5.000 €**, muy por debajo del valor que tendrá la máquina, de modo que no hay duda razonable de que se ejercitará.",
           ],
         },
         {
@@ -87,20 +87,20 @@ export default {
             { puntos: [[2.6, 18960], [2.6, 22000], [3.4, 22000], [3.4, 18960]], color: "alerta" },
             { puntos: [[3.6, 0], [3.6, 19852], [4.4, 19852], [4.4, 0]], color: "acento" },
             { puntos: [[3.6, 19852], [3.6, 22000], [4.4, 22000], [4.4, 19852]], color: "alerta" },
-            { puntos: [[4.6, 0], [4.6, 20787], [5.4, 20787], [5.4, 0]], color: "acento" },
-            { puntos: [[4.6, 20787], [4.6, 22000], [5.4, 22000], [5.4, 20787]], color: "alerta" },
+            { puntos: [[4.6, 0], [4.6, 20786], [5.4, 20786], [5.4, 0]], color: "acento" },
+            { puntos: [[4.6, 20786], [4.6, 22000], [5.4, 22000], [5.4, 20786]], color: "alerta" },
           ],
           notas: [
             { x: 1, y: 19300, texto: "4.706", ancla: "middle" },
             { x: 2, y: 19750, texto: "3.892", ancla: "middle" },
             { x: 3, y: 20200, texto: "3.040", ancla: "middle" },
             { x: 4, y: 20650, texto: "2.148", ancla: "middle" },
-            { x: 5, y: 21150, texto: "1.213", ancla: "middle" },
+            { x: 5, y: 21150, texto: "1.214", ancla: "middle" },
             { x: 1, y: 8300, texto: "17.294", ancla: "middle" },
-            { x: 5, y: 9800, texto: "20.787", ancla: "middle" },
+            { x: 5, y: 9800, texto: "20.786", ancla: "middle" },
             { x: 0.25, y: 24600, texto: "Cada cuota de 22.000 €: amortización abajo, interés arriba", ancla: "start" },
           ],
-          nota: "La cuota es siempre la misma y **su composición cambia**: el interés cae de 4.706 € a 1.213 € y la amortización sube en la misma medida, exactamente igual que en el préstamo francés de la ficha 7.02. Sumados, los cinco intereses dan **14.999 €**, que son los 15.000 € de carga financiera; y la deuda que queda tras la quinta cuota es **4.999 €**, que es justo la opción de compra. Que las dos cifras cuadren al euro es la comprobación de que el tipo implícito del 4,706 % está bien calculado: **el leasing es un préstamo, y su cuadro de amortización lo demuestra**.",
+          nota: "Con un tipo implícito de aproximadamente 4,7061818 %, el interés del quinto año es 1.213,56 €. Las etiquetas redondean cada importe al euro. Sin redondeos intermedios los intereses suman 15.000 € y tras la quinta cuota quedan exactamente 5.000 € para ejercer la opción.",
         },
         {
           tipo: "tabla",
@@ -145,7 +145,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Calificar un contrato de colaboración por su título", d: "Lo decisivo es quién asume el riesgo de la operación. Si el intermediario compra y revende por su cuenta es distribuidor; si solo promueve ventas ajenas cobrando comisión es agente, y tiene derecho a indemnización por clientela aunque el contrato se llame de distribución. La sustancia económica manda sobre la etiqueta." },
+            { t: "Calificar un contrato de colaboración por su título", d: "Lo decisivo es quién asume el riesgo de la operación. Si el intermediario compra y revende por su cuenta es distribuidor; si solo promueve ventas ajenas cobrando comisión es agente, y puede tener derecho a indemnización por clientela aunque el contrato se llame de distribución. La sustancia económica manda sobre la etiqueta." },
             { t: "Tratar las garantías personales y las reales como equivalentes", d: "La personal añade un patrimonio que compite con los demás acreedores de ese garante; la real otorga preferencia de cobro sobre un bien determinado. En un concurso esa diferencia lo decide casi todo: el acreedor con privilegio especial cobra del bien y los ordinarios se reparten lo que quede." },
             { t: "Creer que en un leasing la máquina no debe figurar en el balance del usuario", d: "Si se transfieren sustancialmente los riesgos y beneficios de la propiedad, el arrendatario activa el bien por su valor razonable y reconoce una deuda por el mismo importe. La contabilidad sigue la propiedad económica, no la jurídica, y el SEC hace exactamente lo mismo." },
             { t: "Suponer entonces que el arrendatario puede disponer del bien", d: "Es el error simétrico. Jurídicamente el propietario sigue siendo el arrendador hasta que se ejercita la opción: puede recuperar el bien si no se paga y en un concurso lo reclama como suyo. Que figure en el activo del usuario no le da facultades de dueño." },
@@ -181,7 +181,7 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿Qué separa un contrato de agencia de uno de distribución?", a: "Quién asume el riesgo de la operación, no el título del contrato. El agente promueve de forma estable operaciones ajenas cobrando comisión, y por eso la ley le concede preaviso e indemnización por clientela. El distribuidor compra para revender en nombre y por cuenta propios, asume el riesgo y carece de régimen legal específico." },
+            { q: "¿Qué separa un contrato de agencia de uno de distribución?", a: "Quién asume el riesgo de la operación, no el título del contrato. El agente promueve de forma estable operaciones ajenas cobrando comisión, y por eso la ley regula el preaviso y la posible indemnización por clientela. El distribuidor compra para revender en nombre y por cuenta propios, asume el riesgo y carece de régimen legal específico." },
             { q: "¿Por qué en un concurso importa tanto si la garantía es personal o real?", a: "Porque la personal solo añade un patrimonio, que compite con los demás acreedores de ese garante, mientras que la real otorga preferencia de cobro sobre un bien determinado. El acreedor con privilegio especial cobra del bien afecto y los ordinarios se reparten lo que quede, que suele ser muy poco." },
             { q: "En un leasing, ¿quién es el propietario de la máquina?", a: "Depende de la pregunta. Jurídicamente el arrendador, hasta que se ejercita la opción: puede recuperarla si no se paga y la reclama en un concurso. Económicamente el arrendatario, que la elige, la mantiene, la asegura, soporta su obsolescencia y ejercitará la opción con práctica certeza. La contabilidad y el SEC siguen la segunda respuesta." },
             { q: "Máquina de 100.000 €, cinco cuotas de 22.000 € y opción de 5.000 €. ¿Qué son los 15.000 € de diferencia?", a: "Intereses, no mayor coste del bien. Equivalen a un tipo implícito del 4,706 % anual, que es el que iguala el valor actual de las cinco cuotas más la opción a los 100.000 € de hoy. Sin ese cálculo el leasing no es comparable con ninguna otra forma de financiación." },
@@ -198,7 +198,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una empresa rescinde el contrato de su agente comercial, que durante años le ha creado una cartera de clientes. ¿Le debe algo por ello?",
+              q: "Extinguida la agencia, los nuevos clientes seguirán aportando ventajas sustanciales al empresario. Si es equitativo y no hay causa legal de exclusión, ¿procede indemnización?",
               opciones: [
                 "Sí, pero únicamente si la rescisión carece de causa",
                 "Sí: la indemnización por clientela, propia del contrato de agencia",
@@ -208,7 +208,7 @@ export default {
               correcta: 1,
               porque: [
                 "Puede haber causa justificada y seguir debiéndose, porque lo que compensa es el valor aportado, no la forma de terminar.",
-                "Es el rasgo característico de la agencia: el agente ha construido una clientela que sigue produciendo ingresos a quien le encargó promoverla.",
+                "Se cumplen los requisitos de los artículos 28 y 30 de la Ley del Contrato de Agencia.",
                 "No hace falta pacto: es un efecto legal del tipo contractual, que además es de difícil renuncia anticipada.",
                 "El preaviso evita el incumplimiento y no compensa el valor que queda en manos del principal.",
               ],

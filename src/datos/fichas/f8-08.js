@@ -19,8 +19,8 @@ export default {
           items: [
             "Un **forward** es un contrato bilateral por el que dos partes acuerdan intercambiar un activo en una fecha futura a un precio fijado hoy. Es a medida, se negocia fuera de mercados organizados y, precisamente por eso, cada parte asume el **riesgo de que la otra no cumpla**. Un **futuro** es el mismo contrato estandarizado y negociado en un mercado organizado, con dos diferencias que lo cambian todo: se interpone una **cámara de contrapartida** que se convierte en contraparte de ambos lados, y las pérdidas y ganancias se **liquidan diariamente**.",
             "Esa liquidación diaria es el mecanismo que hace viable el sistema. Cada día se calcula la variación de valor de la posición y se abona o se carga en la cuenta de garantías. Si el saldo cae por debajo de un nivel de mantenimiento, se produce una **llamada de margen** y hay que reponer o la posición se cierra. El resultado es que la exposición al incumplimiento nunca se acumula: se salda cada jornada.",
-            "El precio del futuro se determina por **arbitraje**, no por expectativas. Quien quiera tener el activo dentro de seis meses tiene dos rutas: comprarlo hoy y financiarlo, o comprar un futuro y conservar el dinero. Si las dos rutas no cuestan lo mismo, existe una operación con beneficio seguro y el mercado la elimina. De ahí sale la relación de **coste de acarreo**: el precio del futuro es el contado capitalizado al tipo de interés, más los costes de mantener el activo y menos las rentas que genere.",
-            "Esa es la idea que más cuesta aceptar: **el futuro del petróleo a un año no dice lo que el mercado cree que valdrá el petróleo dentro de un año**. Dice cuánto cuesta comprarlo hoy, almacenarlo y financiarlo. Las expectativas influyen, sí, pero a través del precio de contado, no directamente del diferencial.",
+            "El **arbitraje** fija el precio forward de un activo replicable en mercados sin fricciones. Con tipos deterministas coincide con el precio del futuro. Quien quiera tener el activo dentro de seis meses tiene dos rutas: comprarlo hoy y financiarlo, o comprar un futuro y conservar el dinero. Si las dos rutas no cuestan lo mismo, existe una operación con beneficio seguro y el mercado la elimina. De ahí sale la relación de **coste de acarreo**: el precio del futuro es el contado capitalizado al tipo de interés, más los costes de mantener el activo y menos las rentas que genere.",
+            "Esa es la idea que más cuesta aceptar: **el futuro del petróleo a un año no dice lo que el mercado cree que valdrá el petróleo dentro de un año**. El diferencial refleja financiación, almacenamiento y la ventaja de disponer físicamente del producto, llamada rendimiento de conveniencia. Las restricciones de almacenamiento o de venta en corto pueden limitar el arbitraje.",
             "La utilidad práctica es la **cobertura**. Un productor que venderá su cosecha dentro de seis meses puede fijar hoy el precio vendiendo futuros: lo que pierda en el mercado físico si el precio cae lo ganará en la posición de futuros. La cobertura no es gratis ni perfecta: elimina el riesgo de precio y a cambio renuncia a la subida, e introduce el **riesgo de base**, que es la posibilidad de que el precio del futuro y el del activo que realmente se posee no se muevan exactamente igual.",
           ],
         },
@@ -48,11 +48,11 @@ export default {
             { nom: "Con rentas conocidas", sub: "Los dividendos o cupones que se dejan de cobrar.", cols: ["$F = [S - \\mathrm{VA}(\\text{rentas})](1+r)^T$"] },
             { nom: "Con coste de almacenamiento", sub: "Materias primas físicas.", cols: ["$F = [S + \\mathrm{VA}(\\text{almacenaje})](1+r)^T$"] },
             { nom: "Base", sub: "Converge a cero en el vencimiento.", cols: ["Base $= S - F$"] },
-            { nom: "Resultado de una cobertura", sub: "El riesgo de precio se sustituye por riesgo de base.", cols: ["$\\text{Resultado} = S_T - F_0 \\pm \\text{Base final}$"] },
+            { nom: "Resultado de una cobertura", sub: "Venta física y un futuro corto por unidad, sin costes.", cols: ["$S_T + (F_0-F_T) = F_0 + (S_T-F_T)$"] },
             { nom: "Ratio de cobertura óptimo", sub: "Cuando el activo cubierto no coincide con el subyacente.", cols: ["$h^* = \\rho\\,\\dfrac{\\sigma_S}{\\sigma_F}$"] },
             { nom: "Número de contratos", sub: "Redondeado al entero más próximo.", cols: ["$N = \\dfrac{h^* Q}{\\text{tamaño del contrato}}$"] },
           ],
-          nota: "La **base converge a cero** en el vencimiento por pura ausencia de arbitraje: el día que el futuro vence, comprarlo equivale a comprar el activo. Esa convergencia es lo que hace funcionar la cobertura.",
+          nota: "Para el mismo activo entregable, calidad y lugar, la **base converge a cero** en el vencimiento por pura ausencia de arbitraje: el día que el futuro vence, comprarlo equivale a comprar el activo. Esa convergencia es lo que hace funcionar la cobertura.",
         },
       ],
     },
@@ -77,7 +77,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**El arbitraje, paso a paso.** Supongamos que el futuro sin dividendos cotiza a **52 €** en lugar de a 50,99 €. La operación con beneficio seguro es:",
+            "**El arbitraje, paso a paso.** Supongamos que el futuro sin dividendos cotiza a **52 €** en lugar de a 50,99 €. Para aislar el arbitraje utilizamos un forward al mismo precio, sin costes y con financiación disponible. Así evitamos los flujos intermedios del futuro.",
           ],
         },
         {
@@ -85,7 +85,7 @@ export default {
           items: [
             ["Hoy: pedir prestados 50 €", "Al 4 % anual durante seis meses. Deberá devolverse 50,99 €."],
             ["Hoy: comprar la acción por 50 €", "Con el dinero prestado. Ninguna aportación propia."],
-            ["Hoy: vender un futuro a 52 €", "Compromiso de entregar la acción dentro de seis meses a ese precio."],
+            ["Hoy: vender a plazo a 52 €", "Compromiso de entregar la acción dentro de seis meses a ese precio."],
             ["Dentro de seis meses: entregar la acción y cobrar 52 €", "El compromiso se cumple con la acción que ya se posee."],
             ["Devolver el préstamo: 50,99 €", "Queda un beneficio de 1,01 € sin haber puesto capital ni asumido riesgo."],
           ],
@@ -94,7 +94,7 @@ export default {
           tipo: "parrafos",
           items: [
             "Como cualquiera puede hacerlo, la presión vendedora sobre el futuro y compradora sobre el contado devuelve el precio a la relación de arbitraje. **Ese es el mecanismo que fija el precio**, y por eso no hace falta ninguna opinión sobre el futuro de la acción para calcularlo.",
-            "**Y ahora una cobertura con riesgo de base.** Una empresa necesita cubrir **10.000 toneladas** de una materia prima para la que no existe futuro específico, pero sí uno sobre un producto relacionado, con contratos de **50 toneladas**. La volatilidad del precio que la empresa soporta es del **12 %**, la del futuro del **10 %**, y la correlación entre ambos del **0,8**.",
+            "**Y ahora una cobertura con riesgo de base.** Una empresa necesita cubrir **10.000 toneladas** de una materia prima para la que no existe futuro específico, pero sí uno sobre un producto relacionado, con contratos de **50 toneladas**. Suponemos precios iniciales iguales por tonelada para convertir las volatilidades relativas en variaciones monetarias comparables. La volatilidad del precio que la empresa soporta es del **12 %**, la del futuro del **10 %**, y la correlación entre ambos del **0,8**.",
           ],
         },
         {
@@ -153,9 +153,9 @@ export default {
           lista: [
             "Los **derivados financieros (AF.71)** son activos y pasivos financieros por derecho propio, valorados a valor razonable en los balances financieros de cada sector.",
             "La regla clave: **los flujos de liquidación de un derivado son operaciones financieras, no rentas de la propiedad**. No son intereses ni ingresos, sino movimientos de la cuenta financiera.",
-            "La consecuencia para las cuentas públicas es directa: si una administración contrata una permuta de tipos de interés, **los pagos y cobros de esa permuta no alteran su gasto por intereses D.41 ni, por tanto, su déficit**. Solo modifican su posición financiera neta.",
+            "La consecuencia para las cuentas públicas es directa: si una administración contrata una permuta de tipos de interés, **los pagos y cobros de esa permuta no alteran su gasto por intereses D.41 ni, por tanto, su déficit**. La liquidación compensa efectivo y derivado. Una permuta fuera de mercado puede incluir un préstamo con intereses.",
             "Esa regla se estableció precisamente porque las permutas se habían utilizado para reducir artificialmente el gasto por intereses declarado, cobrando por anticipado una prima a cambio de pagos futuros mayores. Es la misma lógica que la regla de los superdividendos de la ficha 7.07: impedir que una operación financiera se presente como renta.",
-            "Los **márgenes de garantía** depositados se registran como depósitos o como otras cuentas pendientes según su carácter reembolsable, no como pago del derivado.",
+            "El SEC 2010 (5.220) clasifica los pagos de **márgenes reembolsables** como otros depósitos (F.29) o préstamos (F.4) según las unidades institucionales implicadas. Los márgenes no reembolsables que liquidan total o parcialmente la posición se registran como operaciones en derivados (F.71).",
           ],
           cierre:
             "Para quien trabaja con cuentas de las administraciones públicas, esta es una de las reglas de clasificación con más consecuencias prácticas, y el motivo por el que las operaciones con derivados de las administraciones se vigilan de forma específica.",
@@ -170,9 +170,9 @@ export default {
           items: [
             { q: "Acción a 80 €, tipo del 5 %, futuro a un año, sin dividendos. ¿Precio teórico?", a: "80 × 1,05 = 84 €. Si cotizara a 86 €, se compraría la acción financiándose y se vendería el futuro, obteniendo 2 € seguros por acción." },
             { q: "¿Por qué un futuro puede cotizar por debajo del contado?", a: "Porque el activo paga rentas —dividendos o cupones— que quien compra a plazo no percibe. Si esas rentas superan al coste de financiación, el precio del futuro queda por debajo sin que el mercado espere ninguna caída." },
-            { q: "Se cubren 20.000 unidades con una correlación de 0,7 y volatilidades del 15 % y del 12 %. ¿Ratio y cobertura?", a: "$h = 0{,}7 \\times 0{,}15 / 0{,}12 = 0{,}875$. Equivale a cubrir 17.500 unidades. Y solo se elimina el 49 % de la varianza, porque la reducción es $\\rho^2$." },
+            { q: "Se cubren 20.000 unidades, con precios iniciales iguales por unidad, una correlación de 0,7 y volatilidades del 15 % y del 12 %. ¿Ratio y cobertura?", a: "$h = 0{,}7 \\times 0{,}15 / 0{,}12 = 0{,}875$. Equivale a cubrir 17.500 unidades. Y solo se elimina el 49 % de la varianza, porque la reducción es $\\rho^2$." },
             { q: "¿Qué riesgo nuevo introduce cubrirse con futuros en lugar de forwards?", a: "El de liquidez: la liquidación diaria exige aportar garantías en efectivo cuando la posición va en contra, aunque la compensación económica llegue meses después. Es lo que afectó a las energéticas europeas en 2022." },
-            { q: "Una administración pública contrata una permuta de tipos. ¿Afecta a su déficit?", a: "No. Los flujos de liquidación de derivados son operaciones financieras, no rentas de la propiedad, y por tanto no alteran el gasto por intereses D.41 ni el déficit. Solo cambian la posición financiera neta." },
+            { q: "Una administración pública contrata una permuta de tipos a condiciones de mercado, sin financiación encubierta. ¿Afecta a su déficit?", a: "No. Los flujos de liquidación de derivados son operaciones financieras, no rentas de la propiedad, y por tanto no alteran el gasto por intereses D.41 ni el déficit. Se intercambia efectivo por la cancelación de un derecho u obligación." },
           ],
         },
       ],
@@ -232,7 +232,7 @@ export default {
               ],
             },
             {
-              q: "Una empresa vende futuros sobre un activo que no produce ni posee. ¿Es una cobertura?",
+              q: "Una empresa vende futuros sin exposición actual ni prevista al activo ni a productos relacionados. ¿Es una cobertura?",
               opciones: [
                 "Sí, si la intención declarada es reducir riesgo",
                 "Sí: vender futuros es siempre una posición defensiva",

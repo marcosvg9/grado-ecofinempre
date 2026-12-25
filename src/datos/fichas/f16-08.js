@@ -20,7 +20,7 @@ export default {
           items: [
             "Todo lo anterior afirma que unos métodos son mejores que otros, y esa afirmación exige poder medirlo. La evaluación de previsiones jerárquicas tiene dos dificultades propias que no aparecen cuando se evalúa una serie aislada, y ambas producen conclusiones equivocadas con facilidad.",
             "La primera es la **diferencia de escala**. En la jerarquía del bloque, el total vale 132 y energía vale 22: un factor seis. Si todas las series se equivocan en el mismo porcentaje, sus errores absolutos son proporcionales al nivel, así que promediar errores absolutos sin escalar da un número dominado por las series grandes. El ejemplo numérico lo cuantifica: **el total acapara un tercio del error medio siendo una de siete series**. Comparar métodos con esa medida es comparar cómo lo hacen en el nivel agregado, disfrazado de evaluación global.",
-            "La segunda es más sutil y produce comparaciones directamente tramposas. **Cada método clásico es exacto por construcción en un nivel**: bottom-up reproduce sin error las previsiones base de las hojas y top-down las del total. Si la evaluación se hace únicamente en las hojas, bottom-up gana automáticamente sin que eso diga nada; si se hace en el total, gana top-down. La comparación honesta exige **evaluar en todos los niveles a la vez**, y la forma de agregar esa evaluación es precisamente el problema de escala anterior.",
+            "**Conservar una previsión no implica acertar.** Bottom-up conserva las previsiones de las hojas y top-down la del total. Sus errores se calculan contra observaciones posteriores, no contra las previsiones base. Si interesa toda la jerarquía, se presentan resultados por nivel.",
             "La salida habitual son las **medidas escaladas**, que dividen el error por una referencia de la propia serie. La más usada compara el error con el que habría cometido una previsión ingenua sobre los datos históricos de esa misma serie, lo que produce un número adimensional comparable entre series de cualquier tamaño. Su virtud es que se puede promediar sin que las series grandes dominen; su límite es que depende de qué previsión ingenua se elija como referencia.",
             "Conviene además **evaluar por niveles y presentarlo por separado**, no solo agregado. Un método puede mejorar mucho en las hojas y empeorar ligeramente en el total, y esa información se pierde en cualquier resumen escalar. La presentación estándar es una tabla con una fila por nivel de agregación y una columna por método, más una fila de resumen; sin la primera parte, el resumen no se puede interpretar.",
             "Por último, una cuestión que se olvida sistemáticamente: **la evaluación debe ser fuera de muestra y con origen móvil**. Reconciliar sobre los mismos datos con los que se estimó la matriz de covarianzas y evaluar ahí produce resultados optimistas. El procedimiento correcto es reproducir la situación real —estimar con la información disponible hasta cada fecha, prever, reconciliar, comparar con lo que ocurrió— y repetirlo desplazando el origen. Es costoso y es lo único que da una medida creíble.",
@@ -36,9 +36,9 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Problema de escala", sub: "El primero y el más común.", cols: ["Los errores absolutos son proporcionales al nivel"] },
+            { nom: "Problema de escala", sub: "El primero y el más común.", cols: ["Con idéntico error relativo, el absoluto crece con el nivel"] },
             { nom: "Consecuencia", sub: "Qué mide realmente un error medio.", cols: ["Sobre todo el nivel más agregado"] },
-            { nom: "Exactitud por construcción", sub: "La trampa de comparar en un nivel.", cols: ["Bottom-up acierta en las hojas · top-down en el total"] },
+            { nom: "Previsiones conservadas", sub: "No garantizan exactitud.", cols: ["Hojas en bottom-up y total en top-down"] },
             { nom: "Medidas escaladas", sub: "La salida habitual.", cols: ["Error dividido por el de una previsión ingenua de la serie"] },
             { nom: "Ventaja", sub: "Por qué funcionan.", cols: ["Adimensionales: se pueden promediar entre series"] },
             { nom: "Límite", sub: "De qué dependen.", cols: ["De qué previsión ingenua se tome como referencia"] },
@@ -98,7 +98,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La corrección es dividir cada error por una referencia propia de la serie, de modo que el resultado sea adimensional. La opción habitual toma como referencia el error medio que habría cometido una previsión ingenua —el último valor observado, o el del mismo periodo del año anterior si hay estacionalidad— sobre el histórico de esa serie. Un valor por debajo de uno indica que el método bate a la previsión ingenua.",
+            "Para MASE, divide el error absoluto medio de evaluación por el promedio de |yₜ − yₜ₋ₘ| en entrenamiento. Usa m = 1 para la referencia ingenua simple, o el período estacional para la estacional. Si la escala es cero, el cociente no está definido.",
             "Esa medida se puede promediar entre series sin que las grandes dominen, y además tiene una lectura inmediata. Pero conviene ser consciente de su dependencia: **la referencia ingenua define la escala**, y una serie muy predecible tendrá un denominador pequeño que hará parecer mediocre a un método bueno. Por eso los resultados se presentan siempre por nivel además de agregados, y por eso conviene comparar métodos entre sí y no contra un umbral absoluto.",
             "Un aviso adicional sobre significación. Las diferencias entre métodos de reconciliación suelen ser modestas —del orden de unos pocos puntos porcentuales de error—, y con un número limitado de orígenes de previsión pueden no ser distinguibles del ruido. Concluir que un método es superior a partir de una diferencia pequeña sobre veinte evaluaciones es exactamente el error que la ficha 4.04 advierte. Los contrastes de igualdad de exactitud predictiva existen precisamente para esto y deberían acompañar a cualquier comparación.",
           ],
@@ -129,7 +129,7 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Promediar errores absolutos sin escalar", d: "Los errores absolutos son proporcionales al nivel, así que el promedio queda dominado por las series grandes. Con todas las series fallando lo mismo en términos relativos, el total aporta el 33,1 % del error medio siendo una de siete. Esa medida compara cómo lo hacen los métodos en el nivel agregado, disfrazado de evaluación global." },
-            { t: "Evaluar en un solo nivel", d: "Bottom-up reproduce sin error las previsiones base de las hojas y top-down las del total: cada uno es exacto por construcción en un nivel. Medir solo ahí garantiza que gane el método que lo respeta, sin que eso diga nada sobre su calidad. Hay que evaluar en todos los niveles y presentarlos por separado." },
+            { t: "Evaluar en un solo nivel", d: "El resultado del total no informa de los errores de detalle. En cada nivel se compara la previsión con el dato observado, nunca con la propia base como si fuese el dato real." },
             { t: "Estimar y evaluar sobre los mismos datos", d: "Reconciliar con una matriz de covarianzas calculada sobre el periodo en el que después se mide produce resultados optimistas que no se reproducen en producción. La evaluación tiene que ser fuera de muestra y con origen móvil, reproduciendo la información realmente disponible en cada fecha." },
             { t: "Prescindir de referencias", d: "Sin evaluar también las previsiones base sin reconciliar y la proyección ortogonal, una mejora observada no se puede atribuir. Las primeras dicen cuánto aporta reconciliar y la segunda cuánto aporta ponderar; sin ellas solo se sabe que un método salió mejor que otro." },
             { t: "Concluir superioridad de una diferencia pequeña", d: "Las diferencias entre métodos de reconciliación suelen ser de unos pocos puntos porcentuales, y con pocos orígenes de evaluación pueden no ser distinguibles del ruido. Los contrastes de igualdad de exactitud predictiva existen para esto y deberían acompañar a cualquier comparación." },
@@ -173,8 +173,8 @@ export default {
               a: "El 33,1 %, siendo una de siete series. La cuota equitativa sería del 14,29 %, así que pesa 2,32 veces lo que le corresponde. Las cuatro hojas juntas aportan el 33,5 %, prácticamente lo mismo que el total por sí solo. Como los errores absolutos son proporcionales al nivel, promediarlos sin escalar mide sobre todo el nivel más agregado.",
             },
             {
-              q: "¿Por qué es tramposo comparar bottom-up y top-down midiendo solo en las hojas?",
-              a: "Porque bottom-up reproduce sin error las previsiones base de las hojas: es exacto ahí por construcción. Top-down lo es en el total. Medir en un solo nivel garantiza que gane el método que lo respeta, sin decir nada sobre su calidad global. La comparación honesta exige evaluar en todos los niveles y presentar los resultados por separado.",
+              q: "Si interesan todos los niveles, ¿qué se omite al comparar solo en las hojas?",
+              a: "Se pierde la precisión de las ramas y del total. Bottom-up conserva las bases de las hojas, pero sus errores frente a los datos observados pueden ser grandes.",
             },
             {
               q: "¿Qué corrige una medida escalada y de qué depende?",
@@ -205,7 +205,7 @@ export default {
                 "Nada: usar todos los datos disponibles es lo correcto",
                 "El método pierde la propiedad de invariancia",
                 "La matriz queda mal condicionada y no se puede invertir",
-                "El resultado sale optimista y no se reproduce fuera de muestra",
+                "Existe riesgo de optimismo. Debe validarse con orígenes posteriores no usados en el ajuste",
               ],
               correcta: 3,
               porque: [
@@ -232,7 +232,7 @@ export default {
               ],
             },
             {
-              q: "¿De qué depende la escala de una medida de error escalada?",
+              q: "¿Qué fija el denominador del MASE en una serie y muestra de entrenamiento dadas?",
               opciones: [
                 "Del número de series de la jerarquía",
                 "Del error ingenuo en la propia serie",
@@ -244,7 +244,7 @@ export default {
                 "El número de series afecta a cómo se promedia, no a la escala de cada medida.",
                 "Del error de una previsión ingenua sobre el histórico de la propia serie. Una serie muy predecible tiene un denominador pequeño, así que su medida escalada sale grande aunque el error absoluto sea diminuto. Conviene saberlo al leer la tabla.",
                 "Dividir por el nivel corregiría la escala y no tendría en cuenta lo predecible que es la serie.",
-                "El horizonte cambia el error y también el de la referencia ingenua.",
+                "El horizonte puede afectar al error de evaluación. El denominador del MASE estándar se calcula con las diferencias históricas de entrenamiento.",
               ],
             },
             {

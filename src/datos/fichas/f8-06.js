@@ -19,9 +19,9 @@ export default {
           tipo: "parrafos",
           items: [
             "La ficha anterior terminó con una conclusión que exige consecuencias: el riesgo específico se elimina sin coste diversificando, así que nadie debería pagar prima por asumirlo. Si eso es cierto, la rentabilidad esperada de un activo solo puede depender de su **contribución al riesgo de una cartera bien diversificada**, no de su volatilidad individual.",
-            "El razonamiento se completa añadiendo un activo sin riesgo a la frontera eficiente de Markowitz. Al hacerlo, todas las carteras óptimas resultan ser combinaciones del activo sin riesgo y de una **única cartera de activos con riesgo**, la misma para todos los inversores. Ese es el **teorema de separación**: la decisión de qué comprar se separa de la de cuánto riesgo asumir. Y si todos los inversores mantienen la misma cartera de riesgo, en equilibrio esa cartera tiene que ser el **mercado** entero.",
+            "El razonamiento se completa añadiendo un activo sin riesgo a la frontera eficiente de Markowitz. Con expectativas homogéneas, inversores de media y varianza y préstamo y endeudamiento libres al mismo tipo, todas las carteras óptimas resultan ser combinaciones del activo sin riesgo y de una **única cartera de activos con riesgo**, la misma para todos los inversores. Ese es el **teorema de separación**: la decisión de qué comprar se separa de la de cuánto riesgo asumir. Y si todos los inversores mantienen la misma cartera de riesgo, en equilibrio esa cartera tiene que ser el **mercado** entero.",
             "De ahí sale la **beta** como medida natural de riesgo: la covarianza de un activo con el mercado, dividida por la varianza del mercado. Interpretada como pendiente, dice cuánto se mueve el activo cuando el mercado se mueve un uno por ciento. Una beta de 1,4 amplifica en ambas direcciones; una de 0,6 amortigua. Y la relación del **CAPM** es tan simple que se escribe en una línea: la rentabilidad exigida es el tipo sin riesgo más la beta multiplicada por la prima de riesgo del mercado.",
-            "La beta se estima en la práctica por **regresión** de las rentabilidades del activo sobre las del mercado. Esa regresión ofrece un subproducto valioso: el $R^2$ indica qué proporción de la varianza del activo es sistemática y qué proporción es específica y diversificable. Para una acción individual el $R^2$ típico ronda el 20 % o el 30 %, lo que significa que la mayor parte de su volatilidad desaparece al meterla en una cartera.",
+            "La beta se estima por **regresión** de los excesos de rentabilidad del activo sobre los del mercado, con constante. Esa regresión ofrece un subproducto valioso: el $R^2$ indica qué proporción de la varianza del activo es sistemática y qué proporción es específica y diversificable. El residuo puede contener otros factores comunes omitidos. Solo la parte genuinamente específica se diluye en carteras amplias.",
             "**Las críticas son serias y conviene conocerlas.** Roll señaló que la cartera de mercado verdadera —que incluiría inmuebles, capital humano y activos no cotizados— es inobservable, de modo que cualquier contraste del modelo es en realidad un contraste conjunto del CAPM y del índice usado como aproximación. Empíricamente, la relación entre beta y rentabilidad es **más plana** de lo que el modelo predice, y aparecen regularidades que la beta no explica: las empresas pequeñas y las de valor contable alto respecto al precio han rendido históricamente más de lo que su beta justificaría. **Fama y French** propusieron añadir factores de tamaño y de valor, y después otros de rentabilidad e inversión; Carhart añadió el momento. Esos modelos ajustan mejor los datos a costa de perder el fundamento teórico limpio del CAPM, y sigue abierto si los factores compensan riesgos reales o recogen anomalías de comportamiento.",
           ],
         },
@@ -36,10 +36,10 @@ export default {
           filas: [
             { nom: "Beta de un activo", sub: "Contribución al riesgo de la cartera de mercado.", cols: ["$\\beta = \\dfrac{\\mathrm{Cov}(R_i, R_m)}{\\mathrm{Var}(R_m)}$"] },
             { nom: "Relación del CAPM", sub: "La línea del mercado de títulos.", cols: ["$E(R_i) = R_f + \\beta_i [E(R_m) - R_f]$"] },
-            { nom: "Descomposición de la varianza", sub: "Sistemática más específica.", cols: ["$\\sigma_i^2 = \\beta_i^2 \\sigma_m^2 + \\sigma_\\varepsilon^2$"] },
+            { nom: "Descomposición de la varianza", sub: "Con residuo ortogonal al mercado.", cols: ["$\\sigma_i^2 = \\beta_i^2 \\sigma_m^2 + \\sigma_\\varepsilon^2$"] },
             { nom: "Proporción sistemática", sub: "Es el $R^2$ de la regresión.", cols: ["$R^2 = \\dfrac{\\beta_i^2 \\sigma_m^2}{\\sigma_i^2}$"] },
             { nom: "Beta de una cartera", sub: "Aditiva, como la duración de la ficha 8.02.", cols: ["$\\beta_p = \\sum_i w_i \\beta_i$"] },
-            { nom: "Desapalancar la beta (Hamada)", sub: "Aísla el riesgo del negocio del financiero.", cols: ["$\\beta_U = \\dfrac{\\beta_L}{1 + (1-t)\\,D/E}$"] },
+            { nom: "Desapalancar la beta (Hamada)", sub: "Supone beta de deuda nula y escudo fiscal aprovechable.", cols: ["$\\beta_U = \\dfrac{\\beta_L}{1 + (1-t)\\,D/E}$"] },
             { nom: "Alfa de Jensen", sub: "Rendimiento no explicado por el riesgo asumido.", cols: ["$\\alpha = \\bar R_i - [R_f + \\beta(\\bar R_m - R_f)]$"] },
           ],
         },
@@ -84,9 +84,9 @@ export default {
           filas: [
             ["Beta", "$0{,}0264 / 0{,}15^2$", "1,173"],
             ["Varianza total del activo", "$0{,}25^2$", "0,0625"],
-            ["Varianza sistemática", "$1{,}173^2 \\times 0{,}0225$", "0,0310"],
+            ["Varianza sistemática", "$(0{,}0264/0{,}0225)^2 \\times 0{,}0225$", "0,0310"],
             ["Varianza específica", "0,0625 − 0,0310", "0,0315"],
-            ["Proporción sistemática ($R^2$)", "0,0310 / 0,0625", "49,5 %"],
+            ["Proporción sistemática ($R^2$)", "0,030976 / 0,0625", "49,56 %"],
             { celdas: ["Rentabilidad exigida", "3 % + 1,173 × 6 %", "10,04 %"], clase: "total" },
           ],
           nota: "La mitad de la varianza de esta acción **desaparece** al integrarla en una cartera diversificada. Solo la otra mitad se remunera. Por eso comparar la volatilidad individual de dos activos no dice nada sobre cuál exigirá más rentabilidad: lo que importa es la parte sistemática.",
@@ -94,7 +94,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Y ahora una corrección sobre Arlanza.** En la ficha 7.05 usamos una beta de 1,1 «estimada por comparables», sin desarrollar el cálculo. Hagámoslo bien. Supongamos una empresa cotizada de distribución con beta observada de **1,35** y una relación deuda sobre fondos propios de **0,5**. Arlanza tiene una relación de 272.000 / 408.000 = **0,667**.",
+            "**Un escenario alternativo para Arlanza.** En la ficha 7.05 usamos una beta de 1,1 «estimada por comparables», sin desarrollar el cálculo. Usamos un tipo fiscal del 25 %, deuda de beta nula y saldos contables como aproximación al valor de mercado de Arlanza. Supongamos una empresa cotizada de distribución con beta observada de **1,35** y una relación deuda sobre fondos propios de **0,5**. Arlanza tiene una relación de 272.000 / 408.000 = **0,667**.",
           ],
         },
         {
@@ -106,14 +106,14 @@ export default {
             ["Reapalancar con el D/E de Arlanza", "0,982 × [1 + 0,75 × 0,667]", "1,473"],
             ["Coste de fondos propios", "3 % + 1,473 × 6 %", "11,84 %"],
             ["ROE de Arlanza (ficha 6.07)", "—", "11,76 %"],
-            { celdas: ["Diferencial", "11,76 % − 11,84 %", "−0,08 p.p."], clase: "total" },
+            { celdas: ["Diferencial", "11,7647 % − 11,8364 %", "−0,072 p.p."], clase: "total" },
           ],
-          nota: "**La conclusión de la ficha 7.05 no sobrevive.** Con una beta correctamente desapalancada y reapalancada, el coste de los fondos propios sube del 9,60 % al 11,84 % y el diferencial pasa de +2,16 puntos a **−0,08**. Recalculando el WACC —0,6 × 11,84 % + 0,4 × 3,31 %— sale un **8,43 %** frente a un ROIC del 8,38 %: el valor económico añadido es de unos **−340 €**, es decir, prácticamente cero.",
+          nota: "**Con esta comparable cambia el signo del diferencial.** Sin redondeos intermedios, el WACC es (408.000 × 0,118363636… + 9.000) / 680.000 = **8,4253 %**, frente al ROIC del 8,3824 %. El EVA es 57.000 − 48.292,36 − 9.000 = **−292,36 €**.",
         },
         {
           tipo: "parrafos",
           items: [
-            "Esto no es una contradicción del material anterior, es exactamente lo que la ficha 7.05 anticipaba al señalar que con una beta de 1,46 el diferencial desaparecería. **La estimación cuidadosa aterriza justo en ese umbral.** El diagnóstico correcto de Arlanza es que no crea ni destruye valor: opera a su coste de capital. Y la lección metodológica pesa más que la cifra: cuando una conclusión depende de un parámetro estimado con un margen de más de tres décimas, la conclusión hay que presentarla como lo que es, un rango que cruza el cero.",
+            "El umbral de beta en 7.05 era aproximadamente 1,46. Dos hipótesis defendibles dejan el EVA a ambos lados de cero. No hay precisión suficiente para concluir que la empresa opera exactamente a su coste de capital.",
           ],
         },
       ],
@@ -165,7 +165,7 @@ export default {
             "Las primas de riesgo históricas de los mercados de acciones han sido durante largos períodos **superiores** a lo que ese rendimiento del capital físico y los modelos de consumo permitirían justificar. Es el llamado enigma de la prima de riesgo, planteado por Mehra y Prescott.",
             "Parte de la explicación es de medición: el rendimiento bursátil incorpora revalorizaciones que dependen de cambios en las tasas de descuento, mientras que el excedente de explotación mide el flujo generado por el capital productivo. **Son magnitudes que no se pueden comparar sin ajustes.**",
             "Además, el capital que miden las cuentas nacionales incluye activos de sectores enteros que no cotizan —vivienda, administraciones públicas, empresas familiares— con perfiles de rentabilidad muy distintos a los del índice bursátil.",
-            "Es también la crítica de Roll vista desde el otro lado: la **cartera de mercado verdadera** se parecería mucho más al stock de capital que miden las cuentas nacionales que a un índice bursátil, y ese stock incluye capital humano, vivienda y activos no negociados.",
+            "El balance del SEC incluye vivienda y otros activos no cotizados, pero excluye el capital humano (SEC 7.19). Tampoco reproduce la cartera teórica de la crítica de Roll.",
           ],
           cierre:
             "La lectura útil es que el índice bursátil es una muestra sesgada del capital de una economía, y que la prima de riesgo estimada sobre él no describe el rendimiento del capital en general. Conviene tenerlo presente al usar una prima de mercado para descontar los flujos de una empresa no cotizada.",
@@ -179,9 +179,9 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "Tipo sin riesgo 3 %, prima de mercado 5,5 %, beta 0,8. ¿Rentabilidad exigida?", a: "3 % + 0,8 × 5,5 % = 7,4 %. Con beta inferior a uno el activo amortigua los movimientos del mercado y sus accionistas exigen menos que la media." },
-            { q: "Una acción tiene volatilidad del 40 % y un $R^2$ del 20 %. ¿Cuánto de su riesgo se remunera?", a: "Solo el 20 % de su varianza es sistemática; el 80 % restante desaparece al diversificar. Su volatilidad individual, muy alta, dice poco sobre la rentabilidad que exigirá el mercado." },
+            { q: "Una acción tiene volatilidad del 40 % y un $R^2$ del 20 %. ¿Qué indica el ajuste?", a: "El índice explica el 20 % de su varianza. El signo de la beta y la prima esperada no se deducen del R². El residuo puede incluir otros factores comunes." },
             { q: "Una comparable tiene beta 1,2 con D/E de 0,4 y el tipo impositivo es del 25 %. ¿Beta desapalancada?", a: "1,2 / [1 + 0,75 × 0,4] = 1,2 / 1,3 = 0,923. Es el riesgo del negocio sin el efecto de su endeudamiento, y es lo que hay que reapalancar con la estructura objetivo." },
-            { q: "¿Por qué cambió la conclusión sobre Arlanza en esta ficha?", a: "Porque la beta de 1,1 usada en 7.05 era una simplificación. Al desapalancar y reapalancar correctamente sale 1,47, con lo que el coste de fondos propios sube al 11,84 % y el diferencial frente al ROE del 11,76 % desaparece. La empresa opera exactamente a su coste de capital." },
+            { q: "¿Por qué cambió la conclusión sobre Arlanza en esta ficha?", a: "Se cambió el supuesto de beta de 1,1 a 1,473. El coste propio llega al 11,84 % y supera por unos 0,072 puntos el ROE. Es un análisis de sensibilidad." },
             { q: "¿Qué señala la crítica de Roll?", a: "Que la cartera de mercado verdadera es inobservable, porque incluiría inmuebles, capital humano y activos no cotizados. Todo contraste del CAPM es en realidad un contraste conjunto del modelo y del índice usado como aproximación." },
           ],
         },
@@ -194,7 +194,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Qué parte del riesgo de un activo remunera el mercado?",
+              q: "Según el CAPM, ¿qué parte del riesgo de un activo remunera el mercado?",
               opciones: [
                 "Solo la sistemática, la que no se diversifica",
                 "La volatilidad total del activo",
@@ -203,14 +203,14 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "Solo la sistemática: nadie paga prima por asumir un riesgo que se puede eliminar diversificando. En el ejemplo de la ficha, la mitad de la volatilidad de la acción es específica y no recibe compensación alguna.",
+                "Solo la sistemática: nadie paga prima por asumir un riesgo que se puede eliminar diversificando. En el ejemplo de la ficha, aproximadamente la mitad de la varianza de la acción es específica y no recibe compensación alguna.",
                 "Usar la volatilidad total como medida del riesgo remunerado atribuye prima a algo que el inversor puede quitarse gratis.",
                 "El riesgo específico es justamente el que desaparece al diversificar, y por eso no se paga por soportarlo.",
                 "No es una cuestión de cuál domine: la parte específica no se remunera nunca, sea grande o pequeña.",
               ],
             },
             {
-              q: "Dos analistas estiman la beta de la misma acción y obtienen 0,8 y 1,3. ¿Cómo puede ser?",
+              q: "Dos analistas estiman correctamente la beta de la misma acción por regresión simple y obtienen 0,8 y 1,3. ¿Cómo puede ser?",
               opciones: [
                 "Uno de los dos ha cometido un error de cálculo",
                 "Han usado distinto período, frecuencia o índice",
@@ -220,7 +220,7 @@ export default {
               correcta: 1,
               porque: [
                 "Ambas pueden estar bien calculadas. La discrepancia nace de decisiones metodológicas, no de errores.",
-                "La beta no es una característica objetiva: depende del período, la frecuencia, el índice y si se ajusta. Dos estimaciones igualmente defendibles pueden diferir en varias décimas, y esa diferencia se traslada entera al coste de capital.",
+                "La beta no es una característica objetiva: depende del período, la frecuencia, el índice y si se ajusta. Dos estimaciones igualmente defendibles pueden diferir en varias décimas, y esa diferencia se multiplica por la prima de mercado para calcular el cambio del coste propio.",
                 "El modelo teórico es el mismo; lo que cambia son los datos y el procedimiento con que se estima el parámetro.",
                 "No es observable: se estima por regresión sobre una muestra concreta, y la muestra es una elección.",
               ],
@@ -235,7 +235,7 @@ export default {
               ],
               correcta: 2,
               porque: [
-                "La significación estadística dice que el exceso no es ruido, no que provenga de habilidad.",
+                "Un contraste puede rechazar alfa nula bajo ciertos supuestos. Sigue habiendo riesgo de falso positivo y de factores omitidos.",
                 "Es el exceso no explicado por ese modelo concreto. Si el modelo omite factores, el alfa recoge lo que el modelo no sabe ver.",
                 "Puede reflejar exposición a factores que un modelo de un solo índice no recoge. Tamaño, valor, momento y calidad explican buena parte de lo que durante décadas se atribuyó a talento: era exposición sistemática con otro nombre.",
                 "Es perfectamente posible; la cuestión es a qué se debe, y ahí es donde entran los factores.",
@@ -252,7 +252,7 @@ export default {
               correcta: 1,
               porque: [
                 "La cantidad de datos engaña: la volatilidad anual de las bolsas es tan alta que el error estándar de la media sigue siendo enorme.",
-                "Con cautela: incluso con un siglo de datos el intervalo de confianza abarca varios puntos porcentuales. Y eso importa porque esos puntos se trasladan íntegros al coste de capital y de ahí a cualquier valoración que se apoye en él.",
+                "Con cautela: incluso con un siglo de datos el intervalo de confianza abarca varios puntos porcentuales. Y eso importa porque esos puntos se multiplican por la beta al calcular el coste propio y de ahí a cualquier valoración que se apoye en él.",
                 "El mercado de opciones informa sobre volatilidad implícita, no da directamente la prima de riesgo esperada.",
                 "La elección entre media geométrica y aritmética cambia la cifra, pero no reduce la incertidumbre de la estimación.",
               ],

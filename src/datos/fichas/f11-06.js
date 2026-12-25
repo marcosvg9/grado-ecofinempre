@@ -7,7 +7,7 @@ export default {
   bloque: "Historia económica",
   tiempo: "4 h",
   nucleo:
-    "Un choque de oferta produce a la vez más inflación y más paro, algo que el marco keynesiano de posguerra no podía explicar ni combatir. La estanflación no derrotó a una política económica: derrotó a una teoría, y la que ocupó su lugar sigue siendo el marco de los bancos centrales.",
+    "Un choque adverso de oferta puede elevar la inflación y el paro simultáneamente. La experiencia de los años setenta cuestionó el uso de una curva de Phillips fija para elegir entre ambos.",
   requiere: "11.05 Bretton Woods · 3.03 Desempleo e inflación · 3.06 Oferta y demanda agregadas",
   abre: "11.08 Crisis financieras · 3.08 Política monetaria · 11.09 España",
   secciones: [
@@ -17,12 +17,12 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "En 1973 los países exportadores de petróleo cuadruplicaron el precio del crudo, y en 1979 volvió a multiplicarse casi por tres. Para economías que habían construido su industria, su transporte y su urbanismo sobre la hipótesis de energía barata, aquello no fue un encarecimiento más: fue **un desplazamiento de la curva de oferta agregada** con consecuencias que el instrumental de la época no sabía manejar.",
+            "Entre 1973 y 1974 el precio del crudo se cuadruplicó. Entre 1978 y 1980 volvió a dispararse. Para economías que habían construido su industria, su transporte y su urbanismo sobre la hipótesis de energía barata, aquello no fue un encarecimiento más: fue **un desplazamiento de la curva de oferta agregada** con consecuencias que el instrumental de la época no sabía manejar.",
             "**La novedad analítica fue que subieron a la vez la inflación y el paro.** El marco keynesiano de posguerra pensaba en términos de demanda: si sobraba demanda había inflación, si faltaba había paro, y la política económica consistía en administrar el acelerador. La **curva de Phillips** de la ficha 3.03 recogía esa idea como una relación estable entre ambas variables, y llegó a usarse como un menú de opciones sobre el que un gobierno elegía punto. La estanflación mostró que ese menú no existía: **un choque de oferta empeora las dos cosas simultáneamente**, y ninguna dosis de demanda arregla ambas.",
             "**La explicación teórica llegó antes que el episodio, y eso reforzó su autoridad.** Friedman y Phelps habían argumentado a finales de los sesenta que la relación entre paro e inflación depende de **las expectativas**: si los trabajadores esperan un 2 % de inflación y hay un 4 %, sus salarios reales caen sin que lo hayan aceptado y el empleo sube temporalmente. Pero en cuanto ajustan sus expectativas, exigen más salario y el empleo vuelve a su nivel anterior con una inflación más alta. La conclusión es demoledora: **a largo plazo no hay disyuntiva**, solo existe la tasa natural, y comprar empleo con inflación funciona una vez y deja el problema para después.",
             "**De ahí sale un mecanismo que explica los años setenta enteros.** Si las expectativas se forman mirando la inflación pasada, cada intento de estimular la economía eleva la inflación, esa inflación se incorpora a las expectativas del año siguiente, y hace falta más inflación todavía para conseguir el mismo efecto. Es la **espiral acelerativa**, y su versión práctica fueron las cláusulas de revisión salarial automática y la indiciación generalizada de contratos, que convirtieron cualquier choque puntual en inflación persistente. La ficha 3.03 desarrolla la aritmética.",
             "**El giro de política llegó con Volcker en 1979 y fue deliberadamente brutal.** La Reserva Federal elevó los tipos de interés a niveles sin precedentes —por encima del 19 % en 1981— con el objetivo explícito de romper las expectativas, aun sabiendo que provocaría una recesión severa. La provocó: el paro estadounidense superó el 10 %, la industria pesada del medio oeste quedó devastada y hubo una crisis de deuda en América Latina alimentada por los tipos en dólares. Pero **la inflación se rompió**, y la credibilidad ganada entonces es la que sostiene el marco monetario actual.",
-            "**El coste de esa operación tiene nombre y se mide: el ratio de sacrificio.** Es cuántos puntos de producto hay que perder, acumulados, por cada punto de inflación que se reduce. Las estimaciones para la desinflación de Volcker se sitúan en torno a **1,5 y 2**, lo que significa que bajar la inflación diez puntos costó entre quince y veinte puntos de producto acumulado. Ese número es el argumento central a favor de que un banco central mantenga la credibilidad: **si nadie duda de que actuará, las expectativas no se desanclan y no hay que pagar el ratio de sacrificio**.",
+            "**El coste de esa operación tiene nombre y se mide: el ratio de sacrificio.** Es cuántos puntos de producto hay que perder, acumulados, por cada punto de inflación que se reduce. Las estimaciones para la desinflación de Volcker se sitúan en torno a **1,5 y 2**, lo que significa que bajar la inflación diez puntos costó entre quince y veinte puntos de producto acumulado. Ese número es el argumento central a favor de que un banco central mantenga la credibilidad: si las expectativas se ajustan pronto, la desinflación puede resultar menos costosa.",
             "**Y de aquí sale el marco institucional que rige hoy.** Bancos centrales independientes del gobierno, con mandato de estabilidad de precios y objetivo explícito, porque un político con elecciones cada cuatro años tiene siempre la tentación de estimular ahora y pagar después. Es el problema de la **inconsistencia temporal** de Kydland y Prescott. Conviene, eso sí, no leer el episodio como una simple victoria: el giro de los ochenta trajo también desregulación financiera, debilitamiento sindical y un aumento de la desigualdad, y separar lo que fue necesario para domar la inflación de lo que fue una agenda política distinta es una discusión que sigue abierta.",
           ],
         },
@@ -36,8 +36,8 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Choque de oferta", sub: "Empeora producto y precios a la vez.", cols: ["↓OA $\\Rightarrow$ ↑$P$ y ↓$Y$ simultáneamente"] },
-            { nom: "Phillips con expectativas", sub: "El menú de opciones no existe.", cols: ["$\\pi = \\pi^e - a(u - u_n)$"] },
-            { nom: "Tasa natural", sub: "A largo plazo el paro no depende de la inflación.", cols: ["$\\pi = \\pi^e \\Rightarrow u = u_n$"] },
+            { nom: "Phillips con expectativas", sub: "a > 0 y s es un choque de oferta.", cols: ["$\\pi = \\pi^e - a(u - u_n) + s$"] },
+            { nom: "Tasa natural", sub: "Con expectativas acertadas y sin choque de oferta (s = 0).", cols: ["$\\pi = \\pi^e \\Rightarrow u = u_n$"] },
             { nom: "Expectativas adaptativas", sub: "De ahí la espiral acelerativa.", cols: ["$\\pi^e_t = \\pi_{t-1}$"] },
             { nom: "Indiciación", sub: "Convierte un choque puntual en persistente.", cols: ["salarios ligados a la inflación pasada"] },
             { nom: "Ratio de sacrificio", sub: "El precio de desinflar sin credibilidad.", cols: ["$\\dfrac{\\text{puntos de producto perdidos}}{\\text{puntos de inflación reducidos}}$"] },
@@ -54,7 +54,7 @@ export default {
           tipo: "parrafos",
           items: [
             "**Primero, la magnitud del choque.** El precio del crudo pasó de unos 3 dólares por barril a unos 12 entre 1973 y 1974, y de ahí a unos 35 hacia 1980. Son multiplicaciones por **cuatro** y por **casi tres** en apenas seis años, sobre un insumo que entra en el coste de prácticamente todo lo que se produce y se transporta.",
-            "**Segundo, lo que exigía combatirlo.** Aplicando la regla de Taylor de la ficha 3.08 a una inflación del 13,5 % con objetivo del 2 % y sin brecha de producción, el tipo de interés recomendado sale por encima del **21 %**. No es una exageración retórica: es lo que hacía falta para que el tipo **real** fuera claramente positivo, y explica por qué Volcker llevó el tipo nominal por encima del 19 % y por qué la recesión resultante fue tan profunda.",
+            "**Segundo, lo que exigía combatirlo.** La regla de Taylor, formulada en 1993, permite un cálculo retrospectivo. Con tipo real de equilibrio del 2 %, inflación del 13,5 %, objetivo del 2 % y brecha nula resulta 2 + 13,5 + 0,5 × (13,5 − 2) = **21,25 %**. Esta simulación no describe una regla aplicada por Volcker.",
           ],
         },
         {
@@ -78,31 +78,31 @@ export default {
               color: "acento",
               grosor: 2.4,
               etiquetaEn: [4.2, 6.5],
-              puntos: [[4.5, 1.7], [3.8, 3], [3.6, 4.3], [4.9, 5.9], [5.9, 4.3], [5.6, 3.3], [4.9, 6.2], [5.6, 11]],
+              puntos: [[4.5, 1.7], [3.8, 3], [3.6, 4.3], [4.9, 5.9], [5.9, 4.3], [5.6, 3.3], [4.9, 6.2]],
             },
             {
               nombre: "1974-82",
               color: "alerta",
               grosor: 2.4,
               etiquetaEn: [10.5, 6],
-              puntos: [[5.6, 11], [8.5, 9.1], [7.7, 5.8], [7.1, 6.5], [6.1, 7.6], [5.8, 11.3], [7.2, 13.5], [7.6, 10.3], [9.7, 6.2], [10.5, 3.2]],
+              puntos: [[5.6, 11], [8.5, 9.1], [7.7, 5.8], [7.1, 6.5], [6.1, 7.6], [5.8, 11.3], [7.2, 13.5], [7.6, 10.3], [9.7, 6.2]],
             },
           ],
           puntos: [
             { x: 7.2, y: 13.5, etiqueta: "1980", guias: false },
-            { x: 10.5, y: 3.2, etiqueta: "1982", guias: false },
+            { x: 9.7, y: 6.2, etiqueta: "1982", guias: false },
           ],
-          nota: "Las series son estilizadas y lo que importa es la **forma**. Hasta principios de los setenta las observaciones se acomodan razonablemente a una curva descendente, y de ahí que se creyera en un menú estable: más inflación a cambio de menos paro. Después, la nube **se desplaza hacia arriba y hacia la derecha**: paro alto **con** inflación alta, la combinación que el marco anterior declaraba imposible. Y el tramo final es la desinflación de Volcker, un recorrido hacia abajo pagado con un paro superior al 10 %. Lo que el gráfico enseña es que **no hay una curva, hay una familia de curvas**, y cada una corresponde a un nivel de expectativas de inflación distinto.",
+          nota: "Las series son estilizadas y lo que importa es la **forma**. Hasta principios de los setenta las observaciones se acomodan razonablemente a una curva descendente, y de ahí que se creyera en un menú estable: más inflación a cambio de menos paro. Después, la nube **se desplaza hacia arriba y hacia la derecha**: paro alto **con** inflación alta, la combinación que el marco anterior declaraba imposible. Y el tramo final es la desinflación de Volcker, un recorrido hacia abajo pagado con un paro medio del 9,7 % en 1982, con algunos meses por encima del 10 %. Lo que el gráfico enseña es que **no hay una curva, hay una familia de curvas**, y cada una corresponde a una combinación de expectativas y perturbaciones de oferta.",
         },
         {
           tipo: "tabla",
-          cabecera: ["Ratio de sacrificio", "Desinflar 10 puntos cuesta", "Equivale a"],
+          cabecera: ["Ratio de sacrificio", "Desinflar 10 puntos cuesta", "Ejemplo de brecha anual durante 5 años"],
           filas: [
-            ["1,5", "15 pp de producto acumulado", "5 años de crecimiento potencial"],
-            { celdas: ["2,0 — estimación habitual para Volcker", "20 pp de producto acumulado", "6,7 años de crecimiento potencial"], clase: "total" },
-            ["3,0", "30 pp de producto acumulado", "10 años de crecimiento potencial"],
+            ["1,5", "15 pp de producto acumulado", "−3 % cada año"],
+            { celdas: ["2,0 — estimación habitual para Volcker", "20 pp de producto acumulado", "−4 % cada año"], clase: "total" },
+            ["3,0", "30 pp de producto acumulado", "−6 % cada año"],
           ],
-          nota: "Con un crecimiento potencial del 3 % anual, perder veinte puntos de producto acumulado equivale a **borrar casi siete años de crecimiento**. Esa cifra es el argumento central a favor de la independencia de los bancos centrales, y conviene entender por qué: el ratio de sacrificio **no es una constante de la naturaleza**, sino que depende de cuánto tarden las expectativas en ajustarse. Si nadie duda de que el banco central actuará, las expectativas bajan casi de inmediato y la desinflación sale barata; si la credibilidad hay que ganársela peleando, se paga entera. **La credibilidad no es un adorno reputacional: es la diferencia entre pagar veinte puntos de producto o casi ninguno.**",
+          nota: "Una ratio de 2 implica que bajar la inflación diez puntos cuesta el equivalente al 20 % del PIB potencial de un año. Una posibilidad es una brecha negativa del 4 % durante cinco años. La pérdida acumulada no mide cuántos años de crecimiento se han perdido.",
         },
       ],
     },
@@ -112,7 +112,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El encarecimiento energético que siguió a 2021 fue, en magnitud, comparable a los choques de los setenta, y sin embargo no produjo una estanflación de una década. Comparar ambos episodios es la mejor forma de comprobar si lo que aprendimos era cierto.",
+            "El encarecimiento energético que siguió a 2021 fue, en magnitud, comparable a los choques de los setenta, pero la trayectoria inicial de la inflación fue distinta. Comparar ambos episodios es la mejor forma de comprobar si lo que aprendimos era cierto.",
             "**La diferencia decisiva fue el anclaje de expectativas.** En los setenta, la inflación pasada determinaba las expectativas y estas se trasladaban a los salarios, de modo que un choque puntual se convertía en inflación permanente. En 2022, pese a registros de inflación que no se veían en cuarenta años, **las expectativas a medio plazo apenas se movieron**: los mercados y los hogares siguieron esperando que la inflación volviera al objetivo. Ese anclaje es el capital acumulado desde Volcker, y es lo que permitió que el choque se absorbiera sin espiral.",
             "**La segunda diferencia fue la indiciación.** En los setenta buena parte de los convenios incorporaba cláusulas de revisión automática ligadas al índice de precios, lo que garantizaba matemáticamente que cualquier subida de precios se convirtiera en subida de salarios y de nuevo en precios. Esas cláusulas se han ido reduciendo, y su ausencia rompe el mecanismo de realimentación. En España la discusión sobre el pacto de rentas de aquellos años fue exactamente sobre esto: **quién absorbe la pérdida de renta real que un choque de oferta impone al conjunto del país**, porque alguien tiene que hacerlo.",
             "**La tercera es la intensidad energética.** Las economías avanzadas consumen hoy bastante menos energía por unidad de producto que en 1973, en parte por eficiencia y en parte por el desplazamiento hacia los servicios. El mismo encarecimiento del crudo golpea por tanto menos fuerte, aunque sigue golpeando y de forma muy desigual entre sectores y entre hogares, según el peso de la energía en su presupuesto.",
@@ -165,11 +165,11 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿Por qué la estanflación era imposible en el marco keynesiano de posguerra?", a: "Porque ese marco razonaba en términos de demanda: sobra demanda y hay inflación, falta y hay paro. Un choque de oferta desplaza la curva de oferta agregada y empeora ambas cosas a la vez, de modo que ninguna dosis de demanda las arregla: estimular alimenta la inflación y contraer agrava el paro." },
+            { q: "¿Por qué la estanflación cuestionaba una curva de Phillips fija basada solo en la demanda?", a: "Porque ese marco razonaba en términos de demanda: sobra demanda y hay inflación, falta y hay paro. Un choque de oferta desplaza la curva de oferta agregada y empeora ambas cosas a la vez, de modo que ninguna dosis de demanda las arregla: estimular alimenta la inflación y contraer agrava el paro." },
             { q: "¿Qué añade la formulación de Friedman y Phelps a la curva de Phillips?", a: "Las expectativas. Si los trabajadores esperan un 2 % y hay un 4 %, sus salarios reales caen sin haberlo aceptado y el empleo sube temporalmente; en cuanto ajustan expectativas, exigen más salario y el empleo vuelve a la tasa natural con inflación más alta. A largo plazo no hay disyuntiva, y comprar empleo con inflación funciona una vez." },
-            { q: "¿Qué es el ratio de sacrificio y por qué justifica la independencia del banco central?", a: "Los puntos de producto que hay que perder, acumulados, por cada punto de inflación reducido. En la desinflación de Volcker se estima en torno a 1,5-2, es decir, entre quince y veinte puntos de producto por bajar diez de inflación. Pero depende de la velocidad de ajuste de las expectativas: con credibilidad, desinflar sale casi gratis, y esa diferencia es lo que se protege haciendo independiente al banco central." },
-            { q: "Con inflación del 13,5 % y objetivo del 2 %, ¿qué tipo pedía la regla de Taylor?", a: "Más del 21 %. No es una exageración retórica: era lo necesario para que el tipo real fuera claramente positivo, y explica que Volcker llevara el tipo nominal por encima del 19 % en 1981 y que la recesión resultante fuera tan profunda, con paro superior al 10 % y una crisis de deuda en América Latina alimentada por los tipos en dólares." },
-            { q: "¿Por qué el choque energético de 2022 no produjo una estanflación de una década?", a: "Sobre todo porque las expectativas a medio plazo permanecieron ancladas, que es el capital acumulado desde Volcker. A eso se suma la práctica desaparición de las cláusulas de revisión salarial automática, que en los setenta convertían matemáticamente cualquier choque en inflación persistente, y una intensidad energética mucho menor." },
+            { q: "¿Qué es el ratio de sacrificio y por qué justifica la independencia del banco central?", a: "Los puntos de producto que hay que perder, acumulados, por cada punto de inflación reducido. En la desinflación de Volcker se estima en torno a 1,5-2, es decir, entre quince y veinte puntos de producto por bajar diez de inflación. Pero depende de la velocidad de ajuste de las expectativas: la independencia puede reforzar la credibilidad y reducir el coste, aunque persistan rigideces nominales." },
+            { q: "Con inflación del 13,5 %, objetivo y tipo real neutral del 2 % y brecha nula, ¿qué tipo da la regla de Taylor?", a: "El 21,25 % al sumar 2 + 13,5 + 0,5 × 11,5. Es una aplicación retrospectiva." },
+            { q: "¿Qué factores pudieron limitar la persistencia del choque energético de 2022?", a: "Sobre todo porque las expectativas a medio plazo permanecieron ancladas, que es el capital acumulado desde Volcker. A eso se suma la práctica desaparición de las cláusulas de revisión salarial automática, que en los setenta convertían matemáticamente cualquier choque en inflación persistente, y una intensidad energética mucho menor." },
             { q: "¿Puede la política monetaria resolver un choque de oferta?", a: "No. Subir tipos no produce ni un barril más de petróleo. Lo único que puede hacer es impedir que el encarecimiento se traslade a las expectativas y se vuelva permanente, y lo hace a costa de demanda. La pérdida de renta real que impone un insumo importado más caro es inevitable, y la única discusión posible es cómo se reparte." },
           ],
         },
@@ -200,7 +200,7 @@ export default {
             {
               q: "Un choque de oferta eleva a la vez la inflación y el paro. ¿Qué puede hacer la política de demanda?",
               opciones: [
-                "No puede con las dos: aliviar una agrava siempre la otra",
+                "En el modelo estático, aliviar una agrava la otra",
                 "Estimular, que es lo que corresponde ante un aumento del paro",
                 "Aplicar ambas de forma alterna para suavizar el ciclo",
                 "Contraer, que es lo que corresponde ante un aumento de la inflación",
@@ -214,7 +214,7 @@ export default {
               ],
             },
             {
-              q: "¿De qué depende el ratio de sacrificio, es decir, cuánto desempleo cuesta bajar un punto la inflación?",
+              q: "¿Qué factor monetario puede reducir la pérdida acumulada de producto por punto de desinflación al acelerar el ajuste de las expectativas?",
               opciones: [
                 "De la credibilidad del banco central",
                 "Del nivel de partida de la inflación",
@@ -232,7 +232,7 @@ export default {
             {
               q: "¿Puede la política monetaria resolver un encarecimiento del petróleo?",
               opciones: [
-                "No: solo impedir que contagie las expectativas",
+                "No. Puede limitar su propagación a otros precios y a las expectativas",
                 "No, y por eso conviene recurrir a controles de precios",
                 "Sí: subir tipos contiene la inflación resultante",
                 "Sí, bajando tipos para compensar la caída de la actividad",

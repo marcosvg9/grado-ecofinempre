@@ -36,7 +36,7 @@ export default {
           filas: [
             { nom: "Modelo", sub: "Su valor está en lo que omite.", cols: ["Simplificación que aísla un mecanismo"] },
             { nom: "Ceteris paribus", sub: "Sustituye al laboratorio, y de forma imperfecta.", cols: ["Aislar un efecto manteniendo lo demás fijo"] },
-            { nom: "Variable omitida", sub: "La causa común que explica ambas cosas.", cols: ["$Z \\to X$ y $Z \\to Y$ produce $\\mathrm{corr}(X,Y) \\neq 0$"] },
+            { nom: "Variable omitida", sub: "La causa común que explica ambas cosas.", cols: ["$Z \\to X$ y $Z \\to Y$ puede inducir $\\mathrm{corr}(X,Y) \\neq 0$"] },
             { nom: "Causalidad inversa", sub: "El efecto tomado por causa.", cols: ["Y → X en lugar de X → Y"] },
             { nom: "Sesgo de selección", sub: "La muestra observada no representa a la población.", cols: ["Observar solo casos no aleatorios"] },
             { nom: "Sesgo de supervivencia", sub: "Estudiar solo a los que quedan.", cols: ["Los fracasos no están en la muestra"] },
@@ -65,7 +65,7 @@ export default {
             ["Pacientes graves", "711 de 900", "79,0 %", "78 de 100", "78,0 %"],
             { celdas: ["Total", "810 de 1.000", "81,0 %", "951 de 1.000", "95,1 %"], clase: "total" },
           ],
-          nota: "**El hospital A es mejor con los leves y mejor con los graves, y aun así peor en el total.** No hay ningún error de cálculo: es la paradoja de Simpson. La explicación está en la composición, no en la calidad: A recibe el 90 % de los casos graves —probablemente porque es el centro de referencia— y B, el 90 % de los leves. La gravedad es una **variable omitida** que afecta a la vez a dónde va el paciente y a su probabilidad de sobrevivir. Quien compare hospitales por su tasa bruta llegará exactamente a la conclusión contraria a la verdadera.",
+          nota: "**El hospital A registra mayor supervivencia con los leves y mejor con los graves, y aun así peor en el total.** No hay ningún error de cálculo: es la paradoja de Simpson. La explicación está en la composición, no en la calidad: A recibe el 90 % de los casos graves —probablemente porque es el centro de referencia— y B, el 90 % de los leves. La gravedad es una **variable omitida** que afecta a la vez a dónde va el paciente y a su probabilidad de sobrevivir. Quien compare hospitales por su tasa bruta llegará exactamente a la conclusión contraria a la verdadera.",
         },
         {
           tipo: "grafico",
@@ -76,14 +76,14 @@ export default {
           series: [
             { nombre: "Grupo A", color: "acento", puntos: [[1, 5], [2, 5.7], [3, 6.4], [4, 7.1]] },
             { nombre: "Grupo B", color: "n3", puntos: [[6, 2], [7, 2.7], [8, 3.4], [9, 4.1]] },
-            { nombre: "Tendencia conjunta", color: "alerta", trazo: "discontinuo", puntos: [[1, 6.6], [9, 2.6]] },
+            { nombre: "Tendencia conjunta", color: "alerta", trazo: "discontinuo", puntos: [[1, 6.0833], [9, 3.0167]] },
           ],
-          nota: "La misma paradoja en forma de gráfico, y quizá más clara. **Dentro de cada grupo la relación es positiva**; al juntar los datos sin distinguir grupos, la recta que resulta tiene pendiente **negativa**. La causa es que el grupo B tiene valores altos de la variable observada y resultados bajos por motivos que nada tienen que ver con ella. Una regresión sin controlar por grupo estimaría con toda precisión un efecto con el signo cambiado, y el error no se detecta mirando el coeficiente ni su significación.",
+          nota: "Otro ejemplo de la paradoja, con ocho observaciones. **Dentro de cada grupo la relación es positiva**; al juntar los datos sin distinguir grupos, la recta que resulta tiene pendiente **negativa**. La causa es que el grupo B tiene valores altos de la variable observada y resultados bajos por motivos que nada tienen que ver con ella. Una regresión sin controlar por grupo daría una asociación de −0,383 por unidad frente a +0,7 dentro de cada grupo. Ninguna de las dos pendientes identifica por sí sola el efecto causal, y el error no se detecta mirando el coeficiente ni su significación.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Las cuatro trampas, en la misma tabla.** Conviene tener presentes los cuatro motivos por los que dos series pueden moverse juntas sin relación causal, porque en la práctica se presentan disfrazados de evidencia.",
+            "**Las cinco trampas, en la misma tabla.** Conviene tener presentes los cuatro motivos por los que dos series pueden moverse juntas sin relación causal, porque en la práctica se presentan disfrazados de evidencia.",
           ],
         },
         {
@@ -94,7 +94,7 @@ export default {
             ["Causalidad inversa", "Las empresas rentables invierten más en formación", "Puede ser que formar rentabilice, o que sobre dinero"],
             ["Sesgo de selección", "Quien va a un programa de empleo encuentra trabajo antes", "Se apunta quien ya estaba más motivado"],
             ["Sesgo de supervivencia", "Las empresas longevas comparten cierta estrategia", "Las que la aplicaron y quebraron no están en la muestra"],
-            { celdas: ["Casualidad", "Dos series que coinciden veinte años", "Con muchas búsquedas, algo coincide siempre"], clase: "total" },
+            { celdas: ["Casualidad", "Dos series que coinciden veinte años", "Muchas búsquedas elevan el riesgo de coincidencia"], clase: "total" },
           ],
           nota: "Ninguna de las cinco se descarta mirando la magnitud del coeficiente ni su significación estadística: **un dato espurio puede ser grandísimo y estar medido con enorme precisión**. Se descartan con el **diseño** —qué se compara con qué— y esa es la razón de ser de las técnicas de la ficha 4.07.",
         },
@@ -161,8 +161,8 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "¿Es una crítica válida decir que un modelo es poco realista?", a: "Por sí sola, no: todos los modelos lo son y ahí está su utilidad. La crítica válida es específica: señalar qué supuesto concreto no se cumple en el caso analizado y por qué eso altera el mecanismo que el modelo pretende describir." },
-            { q: "El hospital A es mejor con leves y con graves, y peor en total. ¿Cómo puede ser?", a: "Es la paradoja de Simpson. A atiende el 90 % de los casos graves y B el 90 % de los leves, así que la composición de pacientes domina la comparación agregada. La gravedad es una variable omitida que afecta tanto al hospital de destino como a la supervivencia." },
-            { q: "Un estudio encuentra una correlación fuerte y muy significativa. ¿Prueba causalidad?", a: "No. La significación indica que el patrón difícilmente se debe al azar muestral, no por qué existe. Puede haber una variable omitida, causalidad inversa o sesgo de selección, y ninguna de esas se descarta con estadística: se descarta con el diseño de la comparación." },
+            { q: "El hospital A registra mayor supervivencia con leves y con graves, y peor en total. ¿Cómo puede ser?", a: "Es la paradoja de Simpson. A atiende el 90 % de los casos graves y B el 90 % de los leves, así que la composición de pacientes domina la comparación agregada. La gravedad es una variable omitida que afecta tanto al hospital de destino como a la supervivencia." },
+            { q: "Un estudio encuentra una correlación fuerte y muy significativa. ¿Prueba causalidad?", a: "No. Bajo la hipótesis nula y los supuestos del contraste, un estadístico tan extremo o más sería poco probable. Puede haber una variable omitida, causalidad inversa o sesgo de selección, y ninguna de esas se descarta con estadística: se descarta con el diseño de la comparación." },
             { q: "¿Por qué no basta comparar participantes y no participantes de un programa voluntario?", a: "Porque quien se apunta no es comparable con quien no lo hace: suele diferir en motivación, información y perspectivas. La diferencia observada mezcla el efecto del programa con el de esas características previas, y el sesgo puede ir en cualquiera de los dos sentidos." },
             { q: "¿Por qué una teoría no se abandona tras un único contraste fallido?", a: "Por el problema de Duhem-Quine: nunca se contrasta una hipótesis aislada, sino junto con supuestos auxiliares, datos y método. Un fallo indica que algo del conjunto está mal, no qué. Lo sospechoso no es sobrevivir a un contraste, sino sobrevivir añadiendo excepciones cada vez." },
           ],
@@ -208,7 +208,7 @@ export default {
               ],
             },
             {
-              q: "Un estudio busca qué tienen en común las empresas que llevan más de treinta años funcionando. ¿Qué problema tiene?",
+              q: "Para identificar las causas de la longevidad empresarial, un estudio observa solo las empresas que llevan más de treinta años funcionando. ¿Qué problema tiene?",
               opciones: [
                 "Sesgo de supervivencia: los rasgos hallados pueden estar también en las que quebraron",
                 "Que la muestra estará dominada por sectores maduros",

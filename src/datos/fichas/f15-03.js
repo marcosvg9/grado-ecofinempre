@@ -7,7 +7,7 @@ export default {
   bloque: "Ajuste estacional y series oficiales",
   tiempo: "4 h",
   nucleo:
-    "Un trimestre con dos días laborables más produce más sin que la economía haya mejorado. Corregirlo no es cosmética: en la serie del bloque el efecto llega a un punto porcentual, más que el crecimiento subyacente de todo un año.",
+    "El efecto de un día hábil adicional depende de la actividad. El calendario puede alterar una tasa intertrimestral incluso cuando la evolución subyacente es estable.",
   requiere: "15.02 Pre-ajuste RegARIMA · 15.01 El flujo del ajuste estacional · 4.05 Regresión por MCO",
   abre: "15.04 Valores atípicos · 15.07 Diagnósticos de calidad · 15.11 Agregación directa e indirecta",
 
@@ -36,12 +36,12 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Estacionalidad", sub: "Se repite igual todos los años.", cols: ["El patrón intraanual: vacaciones, campañas, cosechas"] },
+            { nom: "Estacionalidad", sub: "Patrón recurrente que puede evolucionar.", cols: ["El patrón intraanual: vacaciones, campañas, cosechas"] },
             { nom: "Efecto de calendario", sub: "Cambia de un año a otro.", cols: ["Depende de cómo cayó el calendario ese año concreto"] },
             { nom: "Corrección proporcional", sub: "La versión simple.", cols: ["$X_{\\text{corr}} = X \\cdot \\dfrac{\\text{días medios del periodo}}{\\text{días reales}}$"] },
             { nom: "Regresor de días hábiles", sub: "La versión estándar.", cols: ["Un coeficiente estimado dentro del RegARIMA"] },
             { nom: "Especificación por día", sub: "Cuando el día de la semana importa.", cols: ["Seis regresores, con el domingo como categoría de referencia"] },
-            { nom: "Año bisiesto", sub: "Efecto pequeño pero sistemático.", cols: ["+3,57 % en febrero · +1,11 % sobre el trimestre"] },
+            { nom: "Año bisiesto", sub: "Efecto pequeño pero sistemático.", cols: ["Duración natural de febrero +3,57 % y de T1 +1,11 %. La producción puede reaccionar de otra manera."] },
             { nom: "Semana Santa", sub: "Fiesta móvil: marzo, abril o partida.", cols: ["Regresor sobre una ventana de días previos a la Pascua"] },
             { nom: "Orden de las correcciones", sub: "Por qué se hace antes de descomponer.", cols: ["Calendario en el pre-ajuste · estacionalidad después"] },
             { nom: "Dos series distintas", sub: "Y no intercambiables.", cols: ["Ajustada de estacionalidad $\\neq$ ajustada también de calendario"] },
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Sobre la serie trimestral del bloque, con los días laborables reales de cada trimestre. La media de cada trimestre a lo largo de los tres años es la referencia: **63,67** días en el primero, **61,33** en el segundo, **66** en el tercero y **62,33** en el cuarto. La corrección proporcional multiplica cada observación por la razón entre su media y sus días reales.",
+            "Sobre la serie trimestral del bloque, con recuentos de días hábiles simulados para el ejercicio. La media de cada trimestre a lo largo de los tres años es la referencia: **63,67** días en el primero, **61,33** en el segundo, **66** en el tercero y **62,33** en el cuarto. La corrección proporcional multiplica cada observación por la razón entre su media y sus días reales.",
           ],
         },
         {
@@ -90,9 +90,9 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La magnitud importa más de lo que parece. La corrección máxima es de **1,08 puntos porcentuales**, mientras que el crecimiento subyacente de la serie ronda el **0,5 % trimestral** según la ficha 15.01. Es decir: **el efecto de calendario de un trimestre puede ser el doble que el crecimiento real de ese trimestre**. Ignorarlo no produce un error de segundo orden, produce un error mayor que la señal que se quiere medir.",
-            "Un caso concreto para verlo. Entre 2024 T4 y 2025 T1 la serie bruta cae de 114,3 a 101,0. Corregida de calendario, cae de **113,09 a 102,07**. La caída bruta es del 11,6 % y la corregida del 9,7 %: casi dos puntos de diferencia que no proceden de la economía sino de que el cuarto trimestre de 2024 tuvo un día hábil de más y el primero de 2025 uno de menos. Sobre esa serie corregida se aplicará después el ajuste estacional, que es el que convierte esa caída en el +0,5 % que realmente ocurrió.",
-            "Sobre la Semana Santa, un aviso práctico. En datos trimestrales españoles el efecto solo aparece cuando la fiesta cruza de marzo a abril, lo que sucede con irregularidad. Cuando ocurre, desplaza actividad del segundo trimestre al primero o al revés, y en ramas como hostelería, transporte o comercio el desplazamiento es grande. **El error clásico es corregir la Semana Santa en el agregado sin comprobar si la rama la tiene**: aplicarla donde no existe introduce ruido, y omitirla donde sí existe deja un residuo que los diagnósticos de la ficha 15.07 detectan como estacionalidad residual.",
+            "El ajuste del nivel llega al 1,08 % en valor absoluto. El efecto sobre una tasa consecutiva depende del cociente de los dos factores de corrección.",
+            "Entre 2024 T4 y 2025 T1 la serie pasa de 114,3 a 101,0. Aplicando las medias exactas 187/3 y 191/3, pasa de **113,09 a 102,07**. Las caídas son del 11,6 % y el 9,7 %. En ambos trimestres hay 63 días, con desviaciones de dos tercios de día respecto a las medias respectivas. Ambas cifras conservan estacionalidad.",
+            "La ventana asociada a la Semana Santa puede caer en marzo, abril o repartirse entre ambos. En datos trimestrales interesa cuánto cambia la fracción de actividad entre T1 y T2. Se debe justificar la ventana y comprobar su relevancia en cada rama.",
           ],
         },
       ],
@@ -170,7 +170,7 @@ export default {
             },
             {
               q: "¿Cuánto añade un año bisiesto a un primer trimestre, y por qué se corrige pese a ser poco?",
-              a: "Un 1,11 %: el trimestre pasa de 90 a 91 días. En datos mensuales el efecto sobre febrero es del 3,57 %. Se corrige porque es sistemático y aparece cada cuatro años, y esa regularidad es precisamente el peligro: un filtro estacional podría interpretarlo como un componente cíclico espurio de periodo cuatro en lugar de como un artefacto del calendario.",
+              a: "El número de días naturales sube un 1,11 % al pasar de 90 a 91 en T1 y un 3,57 % de 28 a 29 en febrero. El efecto sobre el nivel solo coincide con esas cifras si el flujo es uniforme por día.",
             },
             {
               q: "La serie bruta cae un 11,6 % entre 2024 T4 y 2025 T1, y la corregida de calendario un 9,7 %. ¿Cuál se publica como dato de crecimiento?",
@@ -192,17 +192,17 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "El INE publica una serie ajustada de estacionalidad y otra ajustada también de calendario. ¿Cuál hay que usar?",
+              q: "Una fuente ofrece una serie ajustada solo de estacionalidad y otra también de calendario. ¿Cómo elegir entre ellas?",
               opciones: [
-                "Depende de si interesa lo producido o lo comparable",
+                "Depende de si se desea conservar el efecto de calendario o eliminarlo",
                 "Siempre la primera, que es la oficial a efectos europeos",
                 "Siempre la segunda, que está más corregida",
                 "Es indiferente: las diferencias son inferiores a una décima",
               ],
               correcta: 0,
               porque: [
-                "Depende de la pregunta: una dice cuánto se produjo realmente y la otra cuánto se habría producido con un calendario medio. Lo que no vale es mezclarlas: comparar un trimestre de una con otro de la otra produce una diferencia que es puro artefacto.",
-                "Ambas son oficiales y ambas se publican; la elección es del analista.",
+                "Las dos han retirado la estacionalidad. La segunda retira además el calendario estimado. Si interesa el nivel observado sin correcciones, se consulta la serie bruta.",
+                "La prioridad depende del análisis y de la definición concreta de cada serie.",
                 "Más correcciones no significa más adecuada: cada serie responde a una pregunta distinta.",
                 "Pueden diferir en bastante más: en el ejemplo del bloque, casi dos puntos entre la caída bruta y la corregida.",
               ],

@@ -22,7 +22,7 @@ export default {
             "Aquí aparece la distinción que más confusión genera. La **productividad marginal decreciente** es una propiedad de **corto plazo**: si se aumenta un factor manteniendo fijos los demás, su aportación marginal acaba decreciendo. Los **rendimientos a escala** son de **largo plazo**: describen qué ocurre al multiplicar **todos** los factores por la misma constante. Son conceptos independientes, y una tecnología puede tener productividad marginal decreciente en cada factor y rendimientos crecientes a escala al mismo tiempo.",
             "Los rendimientos a escala se clasifican comparando el aumento del producto con el de los factores. **Constantes** si el producto se multiplica por la misma constante —la tecnología es replicable, y es el supuesto por defecto en muchos modelos porque siempre se puede duplicar una planta—. **Crecientes** si aumenta más que proporcionalmente, por indivisibilidades, especialización o efectos de red. **Decrecientes** si aumenta menos, típicamente porque algún factor no se está replicando de verdad, como la capacidad de dirección o un recurso natural.",
             "La familia **Cobb-Douglas** hace todo esto especialmente transparente: sus exponentes son directamente las elasticidades del producto respecto a cada factor, y su suma determina los rendimientos a escala. Es una tecnología homogénea, lo que simplifica el álgebra a costa de imponer una **elasticidad de sustitución igual a uno**. Cuando ese supuesto importa —y en el análisis del reparto entre trabajo y capital importa mucho— se recurre a la familia **CES**, que deja la elasticidad de sustitución como parámetro libre.",
-            "La razón por la que esa elasticidad importa es directa: **determina cómo se reparte el valor añadido entre factores cuando cambian sus precios relativos**. Con elasticidad unitaria, las participaciones son constantes; con elasticidad mayor que uno, un factor que se abarata gana participación; con elasticidad menor, la pierde. Toda la discusión sobre la evolución de la participación salarial pasa por ese parámetro.",
+            "La razón por la que esa elasticidad importa es directa: **determina cómo se reparte el valor añadido entre factores cuando cambian sus precios relativos**. En el modelo de dos factores con minimización de costes interior y remuneración competitiva, con elasticidad unitaria las participaciones son constantes; con elasticidad mayor que uno, un factor que se abarata gana participación; con elasticidad menor, la pierde. Toda la discusión sobre la evolución de la participación salarial pasa por ese parámetro.",
           ],
         },
       ],
@@ -69,21 +69,21 @@ export default {
               color: "tinta2",
               grosor: 2,
               etiquetaEn: [120, 7.32],
-              puntos: [[20, 145.04], [25, 100], [30, 73.79], [40, 45.69], [50, 31.5], [60, 23.24], [75, 16.02], [90, 11.83], [105, 9.15], [120, 7.32]],
+              puntos: [[20, 145.05], [25, 100], [30, 73.80], [40, 45.69], [50, 31.5], [60, 23.24], [75, 16.02], [90, 11.83], [105, 9.15], [120, 7.32]],
             },
             {
               nombre: "Q = 347",
               color: "acento",
               grosor: 2,
               etiquetaEn: [120, 46.49],
-              puntos: [[40, 290.09], [50, 200], [60, 147.59], [75, 101.75], [90, 75.09], [105, 58.07], [120, 46.49]],
+              puntos: [[40, 290.10], [50, 200], [60, 147.59], [75, 101.75], [90, 75.09], [105, 58.08], [120, 46.49]],
             },
             {
               nombre: "Q = 479",
               color: "alerta",
               grosor: 2,
-              etiquetaEn: [120, 136.85],
-              puntos: [[75, 299.53], [90, 221.04], [105, 170.96], [120, 136.85]],
+              etiquetaEn: [120, 137.06],
+              puntos: [[75, 300], [90, 221.39], [105, 171.23], [120, 137.06]],
             },
             {
               nombre: "Escala",
@@ -99,7 +99,7 @@ export default {
             { x: 50, y: 200, etiqueta: "×2 factores", guias: false },
             { x: 75, y: 300, etiqueta: "×3 factores", guias: false },
           ],
-          nota: "Cada curva reúne las combinaciones de capital y trabajo que producen la misma cantidad, y su **pendiente es la relación marginal de sustitución técnica**: cuántas unidades de capital sustituyen a una de trabajo sin perder producto. Son convexas porque **cuanto más escaso se vuelve un factor, más caro resulta sustituirlo**. La recta punteada es la senda de escala, y sobre ella están los tres puntos de la tabla. Ahí se ve el resultado que importa: al **duplicar ambos factores** se pasa de 199 a 347, no a 398, y al triplicarlos se llega a 479 y no a 597. Las isocuantas se van **separando** al alejarse del origen, que es el aspecto visual de los **rendimientos decrecientes a escala** que impone $\\alpha$ + $\\beta$ = 0,8 < 1.",
+          nota: "Cada curva reúne las combinaciones de capital y trabajo que producen la misma cantidad, y el **valor absoluto de su pendiente es la relación marginal de sustitución técnica**: cuántas unidades de capital sustituyen a una de trabajo sin perder producto. Son convexas porque **cuanto más escaso se vuelve un factor, más caro resulta sustituirlo**. La recta punteada es la senda de escala, y sobre ella están los tres puntos de la tabla. Ahí se ve el resultado que importa: al **duplicar ambos factores** se pasa de 199 a 347, no a 398, y al triplicarlos se llega a 479 y no a 597. Aquí los puntos de escala son equidistantes y el aumento del producto se reduce de unas 148 a unas 133 unidades. Se observan **rendimientos decrecientes a escala**.",
         },
         {
           tipo: "tabla",
@@ -119,7 +119,7 @@ export default {
           filas: [
             ["Original", "100", "25", "199,05", "—"],
             ["Duplicar ambos factores", "200", "50", "346,57", "×1,741"],
-            ["Triplicar ambos factores", "300", "75", "479,14", "×2,408"],
+            ["Triplicar ambos factores", "300", "75", "479,37", "×2,408"],
             { celdas: ["Duplicar solo el trabajo", "100", "50", "281,50", "×1,414"], clase: "total" },
           ],
           nota: "Como $\\alpha + \\beta = 0{,}8 < 1$, hay **rendimientos decrecientes a escala**: duplicar todos los factores multiplica el producto por $2^{0{,}8} = 1{,}741$, un 74 % más y no un 100 %. Y la última fila muestra el otro concepto: duplicar solo el trabajo multiplica el producto por $2^{0{,}5} = 1{,}414$, porque el capital permanece fijo. **Son dos fenómenos distintos y ambos aparecen en la misma función.**",
@@ -156,7 +156,7 @@ export default {
           items: [
             { t: "Confundir productividad marginal decreciente con rendimientos decrecientes a escala", d: "La primera es de corto plazo y se refiere a aumentar un factor manteniendo los demás fijos. Los segundos son de largo plazo y se refieren a aumentar todos a la vez. Una tecnología puede tener lo primero y rendimientos crecientes a escala simultáneamente." },
             { t: "Leer la función de producción como descripción del comportamiento", d: "Describe la frontera de lo técnicamente posible, no lo que una empresa concreta obtiene. La diferencia entre ambas cosas es la ineficiencia técnica, y medirla es un objeto de estudio por derecho propio." },
-            { t: "Usar Cobb-Douglas sin advertir que impone elasticidad de sustitución unitaria", d: "Ese supuesto implica participaciones factoriales constantes por construcción. Si lo que se quiere estudiar es precisamente cómo evoluciona la participación salarial, la Cobb-Douglas responde la pregunta antes de mirar los datos." },
+            { t: "Usar Cobb-Douglas sin advertir que impone elasticidad de sustitución unitaria", d: "Con exponentes fijos y retribución competitiva según productividad marginal, implica participaciones factoriales constantes. Si lo que se quiere estudiar es precisamente cómo evoluciona la participación salarial, la Cobb-Douglas responde la pregunta antes de mirar los datos." },
             { t: "Interpretar la PTF como progreso técnico sin más", d: "Es un residuo que absorbe también errores de medición, cambios de calidad no capturados, variaciones de utilización de la capacidad y desviaciones de los supuestos del modelo. Llamarla progreso técnico es una interpretación, no una medición." },
             { t: "Agregar capitales heterogéneos sin cautela", d: "Sumar en una sola magnitud activos con vidas útiles y productividades muy distintas plantea problemas conocidos. El enfoque de servicios del capital, que pondera por coste de uso, es una respuesta parcial y no elimina la dificultad conceptual." },
             { t: "Suponer rendimientos constantes por comodidad", d: "Es un supuesto conveniente —permite el teorema de Euler y la identificación de participaciones con exponentes— y no es inocuo. Con rendimientos crecientes, la competencia perfecta es incompatible con la retribución marginal de los factores." },
@@ -174,7 +174,7 @@ export default {
           ],
           lista: [
             "La **cuenta de producción** del SEC 2010 registra producción y consumos intermedios, y su saldo es el **valor añadido bruto**. Es la contrapartida contable de la función de producción, con la diferencia de que mide lo realizado y no la frontera de lo posible.",
-            "Las **participaciones factoriales** que la contabilidad del crecimiento usa como ponderaciones proceden de la descomposición del VAB entre remuneración de asalariados (D.1) y excedente bruto de explotación (B.2). Bajo los supuestos del modelo, coinciden con los exponentes de la función.",
+            "Las **participaciones factoriales** que la contabilidad del crecimiento usa como ponderaciones proceden de la remuneración de asalariados (D.1) y el excedente bruto de explotación (B.2g), ajustando la renta mixta y los otros impuestos netos sobre la producción. Bajo los supuestos del modelo, coinciden con los exponentes de la función.",
             "El **stock de capital** se estima con el método del inventario permanente, acumulando series de formación bruta de capital fijo con funciones de supervivencia. Es la misma estimación que sostiene el consumo de capital fijo de la ficha 5.06.",
             "El paso del stock a los **servicios del capital** pondera los distintos activos por su coste de uso, reconociendo que un euro en equipo informático y un euro en construcción no prestan el mismo flujo de servicios productivos. Es el enfoque de las bases de datos de productividad multifactorial.",
             "Y la **renta mixta (B.3)** complica el cálculo de las participaciones: recoge conjuntamente la retribución del trabajo y del capital de los empresarios individuales, y hay que repartirla con algún criterio antes de calcular la participación salarial. La elección de ese criterio afecta apreciablemente al resultado.",
@@ -238,7 +238,7 @@ export default {
               ],
             },
             {
-              q: "Un estudio quiere analizar cómo ha evolucionado la participación salarial y usa una Cobb-Douglas. ¿Qué problema tiene?",
+              q: "Un estudio quiere analizar cómo ha evolucionado la participación salarial y usa una Cobb-Douglas de exponentes fijos con remuneración según productividad marginal. ¿Qué problema tiene?",
               opciones: [
                 "Ninguno: es la especificación estándar para este tipo de análisis",
                 "Que no permite rendimientos crecientes a escala",

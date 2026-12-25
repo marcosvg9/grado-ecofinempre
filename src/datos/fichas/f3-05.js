@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Seguimos con la economía de la ficha anterior —$C = 100 + 0{,}8\\,Y_d$, impuesto del 25 %, $G = 300$— pero ahora la inversión responde al tipo: $I = 320 - 20i$. De ahí sale la curva **IS**: $Y = 1.800 - 50i$. La demanda de dinero es $M/P = 0{,}5Y - 50i$, y con una oferta monetaria real de **750** resulta la curva **LM**: $Y = 1.500 + 100i$. El cruce está en $i = 2\\ \\%$ y $Y = 1.700$.",
+            "Seguimos con la economía de la ficha anterior —$C = 100 + 0{,}8\\,Y_d$, impuesto del 25 %, $G = 300$— pero ahora la inversión responde al tipo i, expresado en puntos porcentuales y con inflación esperada constante. Su función es $I = 320 - 20i$. De ahí sale la curva **IS**: $Y = 1.800 - 50i$. La demanda de dinero es $M/P = 0{,}5Y - 50i$, y con una oferta monetaria real de **750** resulta la curva **LM**: $Y = 1.500 + 100i$. El cruce está en $i = 2\\ \\%$ y $Y = 1.700$.",
           ],
         },
         {
@@ -137,7 +137,7 @@ export default {
           ],
           lista: [
             "La curva IS es, en el fondo, la condición **ahorro igual a inversión** de la ficha 1.06. En las cuentas, esa relación aparece como el saldo de la **cuenta de capital**: la capacidad o necesidad de financiación (B.9) de cada sector, que la **cuenta financiera** explica detallando con qué instrumentos se financia.",
-            "La **inversión** del modelo es la formación bruta de capital fijo (P.51g) más la variación de existencias (P.52). Esta última es pequeña en niveles y muy volátil, y en las recesiones explica una parte apreciable de la caída del PIB, algo que el modelo agregado no distingue.",
+            "El modelo aproxima la **inversión** por la formación bruta de capital fijo (P.51g) más la variación de existencias (P.52). Se omiten las adquisiciones menos cesiones de objetos valiosos (P.53). La variación de existencias es pequeña en niveles y muy volátil, y en las recesiones explica una parte apreciable de la caída del PIB, algo que el modelo agregado no distingue.",
             "La **oferta monetaria** no está en las cuentas nacionales sino en las **estadísticas monetarias y financieras** del banco central, con los agregados M1, M2 y M3 que define la ficha 3.07. Son marcos estadísticos distintos que se cruzan en las cuentas financieras.",
             "El **tipo de interés** relevante para la inversión no es el de intervención sino el que efectivamente pagan empresas y hogares, que incorpora primas de riesgo y márgenes bancarios. La distancia entre uno y otro es lo que la ficha 3.08 llama transmisión, y se mide con las estadísticas de tipos de las nuevas operaciones de crédito.",
             "Y el **saldo estructural** de las administraciones públicas es el indicador con el que se mide el impulso fiscal en la práctica, separando lo que se debe a decisiones discrecionales de lo que se debe al ciclo. Depende de la brecha de producción estimada, con la incertidumbre que señalaba la ficha 3.01.",
@@ -185,7 +185,7 @@ export default {
               ],
             },
             {
-              q: "Con el tipo de interés en su límite inferior, ¿qué ocurre con la política monetaria?",
+              q: "En el IS-LM con LM horizontal en su límite inferior, ¿qué ocurre con una inyección de liquidez convencional?",
               opciones: [
                 "Pierde eficacia: la liquidez apenas mueve la renta",
                 "Se vuelve más eficaz, porque el crédito es barato",
@@ -201,9 +201,9 @@ export default {
               ],
             },
             {
-              q: "El banco central emite dinero y los precios acaban subiendo en la misma proporción. ¿Se desplaza la LM?",
+              q: "El banco central emite dinero y los precios suben de inmediato en la misma proporción, sin que cambie la función de demanda real de dinero. ¿Se desplaza la LM?",
               opciones: [
-                "No, porque la emisión no afecta a la demanda de dinero",
+                "No, porque la demanda nominal de dinero nunca varía con los precios",
                 "Sí: la oferta monetaria ha aumentado",
                 "Sí, pero solo temporalmente",
                 "No: la LM está en términos reales y $M/P$ no ha cambiado",

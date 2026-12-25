@@ -20,10 +20,10 @@ export default {
             "**El derecho concursal resuelve un problema de coordinación, no de justicia individual.** Cuando un deudor no puede pagar a todos, la ejecución individual produce un resultado malo para el conjunto: el acreedor más rápido embarga la maquinaria, la empresa deja de funcionar, y lo que era un negocio viable en dificultades se convierte en chatarra. El concurso **suspende esa carrera** y sustituye la ejecución individual por un procedimiento colectivo que ordena el cobro y decide si la empresa continúa o se liquida.",
             "**El presupuesto objetivo es la insolvencia, y la ley distingue tres grados que activan cosas distintas.** La **insolvencia actual** es no poder cumplir regularmente las obligaciones exigibles, y obliga al deudor a solicitar el concurso en el plazo de dos meses desde que la conoció o debió conocerla. La **insolvencia inminente** es prever que no se podrá cumplir en los tres meses siguientes, y permite solicitarlo voluntariamente. Y la **probabilidad de insolvencia** —la categoría que introdujo la reforma que traspuso la directiva europea— es prever que no se podrá cumplir en dos años, y **da acceso a las herramientas preconcursales** sin necesidad de estar todavía en concurso.",
             "**Esa tercera categoría es la clave del sistema actual, porque desplaza el momento de la intervención.** El diagnóstico compartido en Europa era que los concursos llegaban demasiado tarde: cuando se abrían, el valor ya se había destruido y solo quedaba liquidar. La respuesta fue crear un espacio previo donde reestructurar mientras la empresa vale algo, y dotarlo de dos instrumentos.",
-            "**El primero es la comunicación de apertura de negociaciones, el llamado preconcurso.** El deudor comunica al juzgado que está negociando y obtiene una **protección temporal**: se suspenden las ejecuciones sobre bienes necesarios para la actividad, se paraliza el deber de solicitar el concurso y se gana tiempo para cerrar un acuerdo. Es un paraguas de duración limitada, prorrogable, y su función es evitar que la negociación se rompa porque un acreedor se adelante.",
+            "**El primero es la comunicación de apertura de negociaciones, el llamado preconcurso.** El deudor comunica al juzgado que está negociando y obtiene una **protección temporal**: con las excepciones legales, incluidas las de créditos públicos, se suspenden determinadas ejecuciones sobre bienes necesarios para la actividad, se paraliza el deber de solicitar el concurso y se gana tiempo para cerrar un acuerdo. Es un paraguas de duración limitada, prorrogable, y su función es evitar que la negociación se rompa porque un acreedor se adelante.",
             "**El segundo son los planes de reestructuración**, que sustituyeron a los antiguos acuerdos de refinanciación y que son el instrumento más potente del sistema. Un plan puede modificar el pasivo —quitas, esperas, conversión de deuda en capital— y también la estructura de la empresa. Se vota por **clases de acreedores** agrupadas por intereses homogéneos, y una vez alcanzadas las mayorías, la **homologación judicial** lo hace vinculante **incluso para los acreedores que votaron en contra**, e incluso, bajo condiciones estrictas, para clases enteras disidentes y para los socios. Esa posibilidad de arrastre es lo que impide que una minoría bloquee una reestructuración viable para extraer un rescate.",
-            "**Si nada de eso funciona, se abre el concurso, y entonces todo gira en torno a la clasificación de los créditos.** Fuera de la masa pasiva quedan los **créditos contra la masa** —los gastos del propio procedimiento y las obligaciones nacidas tras la declaración—, que se pagan a su vencimiento y antes que nadie. Dentro, hay **privilegio especial** para los créditos con garantía real, que cobran del bien afecto; **privilegio general** para determinados créditos laborales, tributarios y otros, hasta ciertos límites; **ordinarios**, que es la categoría común y la que se lleva lo que sobra; y **subordinados**, que cobran los últimos y suelen no cobrar: intereses, sanciones y, muy señaladamente, **los créditos de personas especialmente relacionadas con el deudor**, entre ellas los socios significativos.",
-            "**El concurso termina en convenio o en liquidación, y hay una fase adicional que decide responsabilidades: la calificación.** El concurso puede declararse **fortuito** o **culpable**. Es culpable cuando la insolvencia se generó o agravó por dolo o culpa grave del deudor o de sus administradores, con presunciones legales que conviene conocer porque son las que se aplican: **incumplir el deber de llevar contabilidad**, cometer irregularidades relevantes en ella, **no depositar las cuentas anuales**, o alzarse con los bienes. La calificación culpable puede acarrear inhabilitación, pérdida de derechos y **condena a cubrir total o parcialmente el déficit concursal** con el patrimonio personal.",
+            "**Si nada de eso funciona, se abre el concurso, y entonces todo gira en torno a la clasificación de los créditos.** Fuera de la masa pasiva quedan los **créditos contra la masa** —los previstos en el artículo 242 TRLC—, que normalmente se satisfacen al vencimiento con bienes libres, con reglas especiales si hay insuficiencia de masa. Dentro, hay **privilegio especial** para los créditos con garantía real, que cobran del bien afecto; **privilegio general** para determinados créditos laborales, tributarios y otros, hasta ciertos límites; **ordinarios**, que es la categoría común y la que se lleva lo que sobra; y **subordinados**, que cobran los últimos y suelen no cobrar: intereses, sanciones y, muy señaladamente, **los créditos de personas especialmente relacionadas con el deudor**, entre ellas los socios significativos.",
+            "**La calificación puede ser fortuita o culpable.** El artículo 443 TRLC incluye supuestos de culpabilidad como el incumplimiento sustancial del deber de contabilidad. El artículo 444 establece presunciones que admiten prueba en contrario, entre ellas no depositar cuentas aprobadas en alguno de los tres últimos ejercicios anteriores a la declaración. La cobertura del déficit tiene requisitos adicionales.",
             "**Y para las personas físicas existe la exoneración del pasivo insatisfecho, la llamada segunda oportunidad.** Permite al deudor de buena fe quedar liberado de las deudas que no pudo pagar, con exclusiones —singularmente parte del crédito público y las deudas por alimentos— y por dos vías: con liquidación de su patrimonio o sujetándose a un **plan de pagos** que le permite conservar bienes, incluida en su caso la vivienda. Su fundamento económico es explícito: **un deudor honesto condenado a arrastrar deudas impagables de por vida no vuelve a producir ni a consumir formalmente**, y el sistema pierde más manteniéndolo fuera que perdonándole.",
           ],
         },
@@ -42,7 +42,7 @@ export default {
             { nom: "Probabilidad de insolvencia", sub: "La categoría que cambió el sistema.", cols: ["dos años · abre las herramientas preconcursales"] },
             { nom: "Preconcurso", sub: "Un paraguas para negociar.", cols: ["suspende ejecuciones y el deber de solicitar"] },
             { nom: "Plan de reestructuración", sub: "El instrumento más potente.", cols: ["vota por clases · homologación · arrastre de disidentes"] },
-            { nom: "Orden de cobro", sub: "Todo el concurso gira en torno a esto.", cols: ["contra la masa → especial → general → ordinario → subordinado"] },
+            { nom: "Orden de cobro", sub: "Todo el concurso gira en torno a esto.", cols: ["garantía sobre bien afecto · resto según prelación"] },
             { nom: "Quién queda subordinado", sub: "El dato que sorprende.", cols: ["intereses, sanciones y socios significativos"] },
             { nom: "Presunciones de concurso culpable", sub: "Enlazan con la ficha 14.06.", cols: ["no llevar contabilidad · no depositar cuentas"] },
             { nom: "Segunda oportunidad", sub: "Con liquidación o con plan de pagos.", cols: ["exoneración al deudor persona física de buena fe"] },
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Una sociedad entra en concurso y se liquida. La **masa activa realizada asciende a 400.000 €** y el pasivo total a **un millón**. Entre los créditos hay uno hipotecario de 300.000 € sobre un inmueble que finalmente se vende por 250.000 €.",
+            "Una sociedad entra en concurso y se liquida. La **masa activa realizada asciende a 400.000 €** y el pasivo total a **un millón**. Entre los créditos hay uno hipotecario de 300.000 € sobre un inmueble que finalmente se vende por 250.000 €. Los 60.000 € contra la masa se pagan con los 150.000 € libres. El importe hipotecario descubierto es ordinario en este supuesto. La tabla incluye los créditos contra la masa en el millón total.",
           ],
         },
         {
@@ -128,9 +128,9 @@ export default {
           items: [
             { t: "Confundir el deber de solicitar el concurso con la responsabilidad por deudas", d: "Son obligaciones distintas con plazos distintos. La causa de disolución por pérdidas obliga a convocar junta en dos meses y activa el artículo 367 de la ficha 14.05; la insolvencia actual obliga a solicitar el concurso en dos meses. Se pueden incumplir las dos a la vez y responder por ambas vías." },
             { t: "Creer que una garantía real cubre siempre todo el crédito", d: "El privilegio especial alcanza solo hasta el valor del bien afecto. En el ejemplo, de un crédito hipotecario de 300.000 € sobre un inmueble vendido por 250.000 €, los 50.000 € restantes bajan a ordinario y compiten con los demás, recuperando el 1,82 %." },
-            { t: "Prestar dinero a la propia sociedad sin saber que quedará subordinado", d: "Los créditos de personas especialmente relacionadas con el deudor, incluidos los socios significativos, son subordinados y cobran los últimos, que en la práctica es nunca. Quien financió la empresa como socio y como prestamista pierde por partida doble." },
+            { t: "Prestar dinero a la propia sociedad sin saber que quedará subordinado", d: "El préstamo ordinario de un socio especialmente relacionado suele ser subordinado. En una SL se comprueba, entre otros supuestos, que al nacer el crédito alcanzaba el 10 % del capital." },
             { t: "Retrasar el concurso confiando en que mejore la situación", d: "Cada mes de retraso destruye valor: se pierden proveedores, clientes, trabajadores clave y financiación. Lo que llega tarde al juzgado no es una empresa en dificultades sino su residuo, y sobre un residuo no se negocia un convenio: se liquida. Además agrava el riesgo de calificación culpable." },
-            { t: "Ignorar que no depositar las cuentas es presunción de concurso culpable", d: "Lo es, igual que no llevar contabilidad o cometer irregularidades relevantes en ella. La calificación culpable puede acarrear inhabilitación y condena a cubrir el déficit concursal con el patrimonio personal, de modo que el incumplimiento de la ficha 14.06 se paga aquí." },
+            { t: "Ignorar que no depositar las cuentas es presunción de concurso culpable", d: "La falta de depósito de cuentas aprobadas en alguno de los tres últimos ejercicios anteriores a la declaración admite prueba en contrario (art. 444). El incumplimiento contable sustancial encaja en el artículo 443." },
             { t: "Pensar que un acreedor puede bloquear siempre un plan de reestructuración", d: "La homologación judicial permite arrastrar a acreedores e incluso a clases enteras disidentes, siempre que el plan respete garantías como que el disidente no reciba menos de lo que obtendría en la liquidación. La regla elimina el poder de veto de quien bloqueaba para extraer un rescate." },
           ],
         },
@@ -179,7 +179,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un socio presta dinero a su propia sociedad, que después entra en concurso. ¿Dónde cobra?",
+              q: "Un socio con el 20 % de una SL le concede un préstamo ordinario sin garantía ni protección especial. ¿En qué categoría cobra en concurso?",
               opciones: [
                 "El último: los créditos de socios significativos quedan subordinados",
                 "Antes que los ordinarios, si el préstamo se documentó en escritura pública",
@@ -188,7 +188,7 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "Y cobrar el último, con los porcentajes habituales de recuperación en el concurso español, significa casi siempre no cobrar. Conviene saberlo antes de firmar, no después.",
+                "Tenía al menos el 10 % de una sociedad no cotizada al nacer el crédito y se trata de un préstamo (arts. 281 y 283 TRLC).",
                 "La forma del documento no altera la clasificación del crédito.",
                 "No hay privilegio por haber ayudado: la relación con el deudor opera en sentido contrario.",
                 "El ordenamiento no lo trata como a un tercero: es una persona especialmente relacionada con el deudor.",
@@ -197,7 +197,7 @@ export default {
             {
               q: "Una empresa en dificultades retrasa la solicitud de concurso esperando que mejore el negocio. ¿Qué efecto tiene la espera?",
               opciones: [
-                "Destruye valor cada mes: se pierden proveedores, clientes, trabajadores clave y financiación",
+                "Puede destruir valor por pérdida de proveedores, clientes, trabajadores clave y financiación",
                 "Mejora las opciones de convenio, al reducirse el pasivo con los pagos realizados",
                 "Ninguno relevante: el concurso ordena la situación igual de bien más tarde",
                 "Es neutral, siempre que se mantenga al corriente con Hacienda y la Seguridad Social",
@@ -211,17 +211,17 @@ export default {
               ],
             },
             {
-              q: "¿Qué relación hay entre no depositar las cuentas anuales y la calificación del concurso?",
+              q: "¿Qué consecuencia puede tener no depositar cuentas aprobadas en alguno de los tres ejercicios anteriores al concurso?",
               opciones: [
                 "Solo agrava la sanción administrativa del Registro Mercantil",
-                "Hace presumir que el concurso es culpable, con sus sanciones",
+                "Hace presumir la culpabilidad, salvo prueba en contrario",
                 "Impide solicitar el concurso hasta regularizar la situación registral",
                 "Ninguna: son obligaciones de ámbitos distintos",
               ],
               correcta: 1,
               porque: [
                 "La sanción registral existe y es lo de menos en este escenario.",
-                "Es una presunción de concurso culpable, con posible inhabilitación y condena a cubrir el déficit. Lo es igual que no llevar contabilidad o cometer irregularidades relevantes en ella. La consecuencia puede alcanzar al patrimonio personal del administrador.",
+                "El artículo 444 establece una presunción que se puede desvirtuar. El incumplimiento sustancial de la contabilidad es un supuesto diferente del artículo 443.",
                 "No impide solicitarlo: el concurso se tramita igual, con la calificación en contra.",
                 "Están conectadas de forma directa, y esa conexión es una de las razones económicas de peso para depositar.",
               ],

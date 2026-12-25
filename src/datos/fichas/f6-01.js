@@ -7,7 +7,7 @@ export default {
   bloque: "Contabilidad de gestión y análisis",
   tiempo: "4 h",
   nucleo:
-    "Los dos métodos parten de los mismos costes y llegan a resultados distintos, y la diferencia es siempre la misma cifra: los costes fijos de producción incorporados a las existencias que no se han vendido. Si el almacén no varía, ambos coinciden exactamente.",
+    "El resultado por absorción menos el resultado por coste variable equivale al coste fijo industrial incorporado a las existencias finales menos el de las iniciales. Si la carga fija por unidad es constante y no varía la cantidad almacenada, ambos coinciden.",
   requiere: "5.05 Existencias y coste de ventas",
   abre: "6.04 Punto muerto · 6.02 Sistemas de costes",
   secciones: [
@@ -19,9 +19,9 @@ export default {
           items: [
             "La pregunta de fondo es engañosamente sencilla: cuando una fábrica produce una unidad, ¿cuánto cuesta? Los materiales y la mano de obra directa no ofrecen duda. El problema son los costes fijos de producción —el alquiler de la nave, la amortización de la maquinaria, el sueldo del jefe de planta—, que existen produzca lo que produzca.",
             "El **coste completo** o de absorción reparte esos costes fijos entre las unidades producidas y los incorpora al valor de las existencias. Una unidad que se queda en el almacén se lleva consigo su parte de alquiler, que se convertirá en gasto el día que se venda. El **coste variable** o *direct costing* sostiene lo contrario: los costes fijos son del período, no del producto, y deben imputarse íntegramente al ejercicio en que se incurren.",
-            "La consecuencia práctica es limpia. Cuando la producción supera a las ventas, el coste completo **retiene** en el balance una parte de los costes fijos y muestra un resultado mayor. Cuando las ventas superan a la producción, ocurre lo contrario: salen del almacén costes fijos de años anteriores y el resultado es menor. Solo cuando las existencias no varían los dos métodos dan la misma cifra.",
+            "Supongamos un solo producto, sin deterioro y con coste fijo imputado por unidad constante entre lotes. Cuando la producción supera a las ventas, el coste completo **retiene** en el balance una parte de los costes fijos y muestra un resultado mayor. Cuando las ventas superan a la producción, ocurre lo contrario: salen del almacén costes fijos de años anteriores y el resultado es menor. Solo cuando las existencias no varían los dos métodos dan la misma cifra.",
             "Aquí hay una restricción normativa que conviene tener clara desde el principio: **para las cuentas anuales el PGC obliga al coste completo**. El coste de producción de las existencias incluye los costes indirectos que corresponden al período de fabricación, con el matiz de que solo se imputa la parte correspondiente al nivel normal de utilización de la capacidad; la subactividad es gasto del ejercicio, no mayor valor del almacén. El coste variable es una herramienta **exclusivamente interna**, útil para decidir, no para informar a terceros.",
-            "El coste variable trae consigo un concepto que vale por sí solo: el **margen de contribución**, la diferencia entre el precio de venta y el coste variable unitario. Es lo que cada unidad vendida aporta a cubrir los costes fijos y, una vez cubiertos, a generar beneficio. Casi todas las decisiones de corto plazo —aceptar un pedido especial, eliminar una línea, subcontratar— se resuelven mirando el margen de contribución, no el coste completo.",
+            "El coste variable trae consigo un concepto que vale por sí solo: el **margen de contribución**, la diferencia entre el precio de venta y el coste variable unitario. Es lo que cada unidad vendida aporta a cubrir los costes fijos y, una vez cubiertos, a generar beneficio. Para un pedido especial, una retirada o una subcontratación hay que añadir al análisis los costes fijos evitables, los incrementales y el coste de oportunidad.",
           ],
         },
         {
@@ -32,7 +32,7 @@ export default {
             { nom: "Valor de las existencias", sub: "Consecuencia directa de lo anterior", cols: ["Mayor", "Menor"] },
             { nom: "Saldo intermedio", sub: "Cómo se estructura la cuenta", cols: ["Margen bruto", "Margen de contribución"] },
             { nom: "Uso admitido", sub: "Restricción normativa", cols: ["Cuentas anuales y gestión", "Solo gestión interna"] },
-            { nom: "Utilidad para decidir", sub: "Corto plazo", cols: ["Engañosa: mezcla fijo y variable", "Directa: aísla lo evitable"] },
+            { nom: "Utilidad para decidir", sub: "Corto plazo", cols: ["Engañosa: mezcla fijo y variable", "Distingue variables de fijos"] },
           ],
         },
       ],
@@ -44,12 +44,12 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Coste unitario completo", sub: "El reparto depende del volumen producido, no del vendido.", cols: ["cc = cv + CF producción / Unidades producidas"] },
+            { nom: "Coste unitario completo", sub: "Caso de actividad normal, sin costes de subactividad.", cols: ["cc = cv + CF producción / Unidades producidas"] },
             { nom: "Margen de contribución unitario", sub: "El concepto clave del coste variable.", cols: ["mc = p − cv"] },
             { nom: "Resultado por coste completo", sub: "Solo lo vendido lleva coste fijo incorporado.", cols: ["R = Ventas − (Q vendida × cc) − Gastos de estructura"] },
             { nom: "Resultado por coste variable", sub: "Todos los fijos se restan del período.", cols: ["R = Q vendida × mc − CF producción − Gastos de estructura"] },
-            { nom: "Diferencia entre ambos", sub: "La identidad que hay que poder escribir de memoria.", cols: ["$\\Delta$ = (Q producida − Q vendida) × CF unitario"] },
-            { nom: "Coste de subactividad", sub: "No se activa: va directo a resultados.", cols: ["Subactividad = CF × (1 − Actividad real / Actividad normal)"] },
+            { nom: "Diferencia entre ambos", sub: "Completo menos variable, con carga fija unitaria constante.", cols: ["$\\Delta$ = (Q producida − Q vendida) × CF unitario"] },
+            { nom: "Coste de subactividad", sub: "No se activa: va directo a resultados.", cols: ["Subactividad = CF × máx(0, 1 − Actividad real / Actividad normal)"] },
           ],
         },
       ],
@@ -88,7 +88,7 @@ export default {
             { celdas: ["Resultado", "—", "19.000 €"], clase: "total" },
             ["Existencias finales en balance", "2.000 × 12", "24.000 €"],
           ],
-          nota: "Diferencia de resultado: **12.000 €**. Diferencia de existencias: **12.000 €**. Y ambas coinciden con 2.000 unidades no vendidas × 6 € de coste fijo unitario. No es casualidad: es la identidad de la sección anterior. El coste completo no ha creado beneficio, lo ha **trasladado** al ejercicio siguiente dejándolo aparcado en el almacén.",
+          nota: "Diferencia de resultado: **12.000 €**. Diferencia de existencias: **12.000 €**. Y ambas coinciden con 2.000 unidades no vendidas × 6 € de coste fijo unitario. No es casualidad: es la identidad de la sección anterior. La absorción ha anticipado 12.000 € de beneficio al diferir ese mismo importe de coste hasta que se venda el inventario.",
         },
         {
           tipo: "parrafos",
@@ -104,7 +104,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El director de una planta cobra un bonus ligado al resultado de explotación. La demanda ha caído y las ventas del año serán de 8.000 unidades hagan lo que hagan. Puede producir 8.000 y ajustar turnos, o producir 12.000 y llenar el almacén.",
+            "El director de una planta cobra un bonus ligado al resultado de explotación. La demanda ha caído y las ventas del año serán de 8.000 unidades hagan lo que hagan. Puede mantener la producción prevista de 10.000 o producir 12.000 y llenar el almacén.",
             "Con coste completo, producir 12.000 baja el coste unitario a 12 + 60.000/12.000 = 17 €, y el coste de las ventas a 8.000 × 17 = 136.000 €. El resultado sube de 31.000 € a **39.000 €** sin haber vendido ni una unidad más. Los 8.000 € adicionales son costes fijos aparcados en un almacén que quizá no se venda nunca, y que además consume caja en materiales y mano de obra.",
             "Con coste variable el incentivo desaparece: el resultado es 19.000 € produzca lo que produzca, porque los costes fijos van íntegros al período. Por eso muchas empresas llevan una contabilidad interna por coste variable aunque estén obligadas a formular las cuentas anuales por coste completo.",
             "**Qué mirar al analizar:** si las existencias de productos terminados crecen a un ritmo muy superior al de las ventas durante varios ejercicios, hay que preguntarse si el margen declarado es real o es coste fijo diferido. Es una de las señales de alerta que se cruzan con el estado de flujos de efectivo: el beneficio sube y el flujo de explotación no lo acompaña, porque la caja se ha ido al almacén.",
@@ -134,13 +134,13 @@ export default {
         {
           tipo: "destacado",
           parrafos: [
-            "El SEC 2010 resuelve esta misma disyuntiva, y se sitúa del lado del coste completo.",
+            "El SEC 2010 también registra la producción aún no vendida, pero con otras bases de valoración.",
           ],
           lista: [
             "La producción se registra **cuando se produce**, no cuando se vende. Lo fabricado y no vendido entra en la producción del período como variación de existencias (P.52).",
-            "Las existencias de productos terminados y trabajos en curso se valoran a **coste de producción**, que incluye los costes indirectos: es, conceptualmente, coste completo.",
+            "Los productos terminados que el productor incorpora al almacén se valoran a precios básicos corrientes. En trabajos en curso se estima el valor de lo ejecutado.",
             "Por eso una economía cuyas empresas acumulan almacén registra ese esfuerzo productivo en el PIB del período, aunque ninguna de esas unidades haya encontrado comprador todavía.",
-            "El matiz importante es la **valoración a precios del momento en que se produce el movimiento**, para excluir las ganancias de posesión. El almacén se valora por lo que costó fabricarlo, no por lo que valdría venderlo.",
+            "El matiz importante es la **valoración a precios del momento en que se produce el movimiento**, para excluir las ganancias de posesión. El valor a precios básicos puede incluir margen, a diferencia del coste de producción contable.",
           ],
           cierre:
             "Consecuencia interpretativa: una contribución positiva de la variación de existencias al crecimiento trimestral no siempre es buena noticia. Puede reflejar producción anticipada a una demanda que no llegó, exactamente el mismo fenómeno del caso práctico visto a escala agregada.",
@@ -153,9 +153,9 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "Se producen 5.000 unidades y se venden 5.000. ¿Qué método da mayor resultado?", a: "Ninguno: coinciden exactamente. La diferencia entre ambos es (producidas − vendidas) × coste fijo unitario, y aquí ese factor es cero." },
+            { q: "Con carga fija unitaria constante, se producen 5.000 unidades y se venden 5.000. ¿Qué método da mayor resultado?", a: "Ninguno: coinciden exactamente. La diferencia entre ambos es (producidas − vendidas) × coste fijo unitario, y aquí ese factor es cero." },
             { q: "Coste variable 12 €, fijos de producción 60.000 €, producción 10.000 uds. Llega un pedido puntual de 500 uds a 15 €. ¿Se acepta?", a: "Sí, si hay capacidad ociosa y no canibaliza ventas a precio normal. Cada unidad aporta 3 € de contribución, es decir 1.500 € que van directos al resultado. El coste completo de 18 € es irrelevante porque los fijos no cambian." },
-            { q: "Las existencias caen de 3.000 a 1.000 unidades. ¿Qué método muestra mayor resultado este año?", a: "El coste variable. Con coste completo salen del almacén costes fijos de ejercicios anteriores incorporados a esas 2.000 unidades, lo que aumenta el coste de las ventas y deprime el resultado." },
+            { q: "Con carga fija unitaria positiva y constante, las existencias caen de 3.000 a 1.000 unidades. ¿Qué método muestra mayor resultado este año?", a: "El coste variable. Con coste completo salen del almacén costes fijos de ejercicios anteriores incorporados a esas 2.000 unidades, lo que aumenta el coste de las ventas y deprime el resultado." },
             { q: "¿Por qué el PGC no admite el coste variable para las cuentas anuales?", a: "Porque exige que el coste de producción de las existencias incluya los costes indirectos correspondientes al período de fabricación. Valorar el almacén solo a coste variable lo infravaloraría respecto del criterio normativo." },
             { q: "Una fábrica trabaja al 60 % de su capacidad normal. ¿Qué pasa con el 40 % de costes fijos restante?", a: "Es coste de subactividad y va directo a la cuenta de resultados. No puede incorporarse al valor de las existencias, porque no corresponde a un consumo productivo sino a capacidad ociosa." },
           ],
@@ -169,7 +169,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Sobra capacidad en la fábrica. Llega un pedido especial a 15 € la unidad, y el coste completo unitario es de 18 €. ¿Conviene aceptarlo?",
+              q: "Sobra capacidad y el pedido no desplaza ventas ni genera otros costes. Llega un pedido especial a 15 € la unidad, y el coste completo unitario es de 18 €. ¿Conviene aceptarlo?",
               opciones: [
                 "No: se vendería por debajo de coste y cada unidad daría 3 € de pérdida",
                 "Sí, si el coste variable unitario es inferior a 15 €",
@@ -228,7 +228,7 @@ export default {
               porque: [
                 "No existe tal ajuste. La reversión ocurre por la vía natural de vender lo almacenado.",
                 "El coste completo no crea beneficio, lo desplaza en el tiempo activando fijos en existencias no vendidas.",
-                "Se invierte: el año en que se vacíe ese almacén, el coste completo dará un resultado deprimido en la misma cuantía. Por eso la diferencia entre ambos métodos es siempre (Q producida − Q vendida) × CF unitario, con el signo que corresponda: acumular almacén adelanta resultado y vaciarlo lo devuelve.",
+                "Se invierte: el año en que se vacíe ese almacén, el coste completo dará un resultado deprimido en la misma cuantía. Por eso la diferencia entre ambos métodos con carga fija unitaria constante es (Q producida − Q vendida) × CF unitario, con el signo que corresponda: acumular almacén adelanta resultado y vaciarlo lo devuelve.",
                 "No hay ninguna reserva: la diferencia vive en la valoración de las existencias y se deshace cuando se venden.",
               ],
             },

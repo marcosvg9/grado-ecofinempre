@@ -3,7 +3,7 @@
 
        node herramientas/indice-preguntas.mjs
 
-   El índice se carga aparte del temario, solo al entrar en el repaso.
+   El índice se carga aparte del temario, en segundo plano tras el primer renderizado.
 
    Recoge las dos clases de pregunta que hay en el temario:
 
@@ -69,6 +69,7 @@ for (const archivo of archivos) {
           a: `**${correcta}.** ${porque}`,
           opciones: item.opciones,
           correcta: item.correcta,
+          porque: item.porque,
         });
         t += 1;
         nTest += 1;
@@ -99,3 +100,11 @@ fs.writeFileSync(destino, cabecera + "export default " + JSON.stringify(salida, 
 
 const kb = (fs.statSync(destino).size / 1024).toFixed(0);
 console.log(`${salida.length} preguntas (${nAbiertas} abiertas · ${nTest} de test) · ${archivos.length} fichas · ${kb} KB`);
+
+// Permite verificar los intentos guardados sin cargar el texto de las preguntas al arrancar.
+const estructura = {};
+for (const p of salida) if (p.opciones) {
+  (estructura[p.codigo] ??= []).push(p.opciones.length);
+}
+fs.writeFileSync(path.join(raiz, "src", "datos", "estructuraTest.js"),
+  "// Generado por indice-preguntas.mjs\nexport default " + JSON.stringify(estructura) + ";\n");

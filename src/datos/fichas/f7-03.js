@@ -79,23 +79,23 @@ export default {
           tipo: "grafico",
           alto: 380,
           ejes: { x: "Coste capital", y: "VAN (miles)" },
-          dominio: { x: [0, 0.3], y: [-14, 62] },
+          dominio: { x: [0, 0.3], y: [-20, 62] },
           marcasX: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3],
-          marcasY: [0, 20, 40, 60],
+          marcasY: [-15, 0, 20, 40, 60],
           series: [
             {
               nombre: "Proyecto A",
               color: "acento",
               grosor: 2.4,
               etiquetaEn: [0.3, -1.5],
-              puntos: [[0, 50], [0.03, 41.99], [0.06, 34.69], [0.09, 28.02], [0.1061, 24.67], [0.13, 19.98], [0.16, 14.51], [0.19, 9.47], [0.2115, 6.16], [0.2535, 0], [0.28, -3.53], [0.3, -6.07]],
+              puntos: [[0, 50], [0.03, 41.98789], [0.06, 34.68837], [0.09, 28.01721], [0.1, 25.92036], [0.1061072252245131, 24.66909], [0.13, 19.97669], [0.16, 14.50859], [0.19, 9.46504], [0.2114968251804877, 6.08722], [0.24, 1.8848], [0.25347420917516594, 0], [0.28, -3.53394], [0.3, -6.05371]],
             },
             {
               nombre: "Proyecto B",
               color: "alerta",
               grosor: 2.4,
               etiquetaEn: [0.3, -15.5],
-              puntos: [[0, 60], [0.03, 48.64], [0.06, 38.43], [0.09, 29.23], [0.1061, 24.67], [0.13, 18.33], [0.16, 11.03], [0.19, 4.39], [0.2115, 0], [0.24, -5.41], [0.28, -12.28], [0.3, -14.8]],
+              puntos: [[0, 60], [0.03, 48.63548], [0.06, 38.42971], [0.09, 29.23417], [0.1, 26.37115], [0.1061072252245131, 24.66909], [0.13, 18.33], [0.16, 11.03366], [0.19, 4.3949], [0.2114968251804877, 0], [0.24, -5.40767], [0.25347420917516594, -7.81061], [0.28, -12.27722], [0.3, -15.43013]],
             },
             {
               nombre: "",
@@ -105,11 +105,11 @@ export default {
             },
           ],
           puntos: [
-            { x: 0.1061, y: 24.67, etiqueta: "corte 10,61 %", guias: false },
-            { x: 0.2115, y: 0, etiqueta: "TIR B", guias: false },
-            { x: 0.2535, y: 0, etiqueta: "TIR A", guias: false },
+            { x: 0.1061072252245131, y: 24.66909, etiqueta: "corte 10,61 %", guias: false },
+            { x: 0.2114968251804877, y: 0, etiqueta: "TIR B", guias: false },
+            { x: 0.25347420917516594, y: 0, etiqueta: "TIR A", guias: false },
           ],
-          nota: "Este gráfico resuelve la contradicción de un vistazo. **La TIR es solo el punto donde cada curva cruza el cero**, y como la de A está más a la derecha, A gana ese criterio siempre, sea cual sea el coste de capital. Pero lo que interesa es la **altura de la curva a la tasa relevante**, y ahí las dos se cruzan en el **10,61 %**: a la izquierda de ese punto B está por encima y a la derecha, A. Con un coste de capital del 10 % estamos justo a la izquierda, y por eso gana B. La razón geométrica es que **la curva de B es más inclinada** —sus flujos llegan tarde y por tanto el descuento los castiga más—, y una curva más inclinada acaba siempre por debajo si se descuenta lo suficiente.",
+          nota: "Este gráfico resuelve la contradicción de un vistazo. **La TIR es solo el punto donde cada curva cruza el cero**, y como la de A está más a la derecha, A gana ese criterio siempre, sea cual sea el coste de capital. Pero lo que interesa es la **altura de la curva a la tasa relevante**, y ahí las dos se cruzan en el **10,61 %**: a la izquierda de ese punto B está por encima y a la derecha, A. Con un coste de capital del 10 % estamos justo a la izquierda, y por eso gana B. La razón geométrica es que **la curva de B es más inclinada** —sus flujos llegan tarde y por tanto el descuento los castiga más—, y los primeros cobros de A son mayores. Por encima de la TIR de A, ambos VAN son negativos y conviene rechazar los dos si se puede.",
         },
         {
           tipo: "tabla",
@@ -172,7 +172,7 @@ export default {
             "El análisis de inversiones tiene una versión pública en la que la lógica es idéntica y los parámetros son distintos.",
           ],
           lista: [
-            "El **análisis coste-beneficio** de proyectos cofinanciados con fondos europeos aplica exactamente el VAN, con una **tasa social de descuento** fijada por la Comisión en lugar de un coste de capital de mercado.",
+            "El **análisis coste-beneficio** de proyectos cofinanciados con fondos europeos aplica exactamente el VAN, con una **tasa social de descuento** según el marco de evaluación aplicable en lugar de un coste de capital de mercado.",
             "La diferencia sustantiva está en los flujos: se incorporan **externalidades** —emisiones evitadas, tiempo de viaje ahorrado, siniestralidad— valoradas con precios sombra, porque el objetivo no es el beneficio del promotor sino el bienestar social.",
             "La elección de la tasa social de descuento tiene consecuencias enormes en proyectos de horizonte muy largo. Con una tasa del 5 %, un beneficio dentro de cien años vale menos del 1 % de su importe; con una del 1,4 %, vale la cuarta parte. Ese es el núcleo del debate sobre la evaluación económica del cambio climático.",
             "En el SEC 2010, el resultado de estas decisiones aparece después como **formación bruta de capital fijo (P.51g)** de las administraciones públicas, sin que la contabilidad nacional registre nada sobre la calidad de la decisión que llevó a ella.",

@@ -1,6 +1,7 @@
 /* Persistencia del progreso en el navegador.
    Una sola clave con todo el estado, para evitar escrituras dispersas. */
 
+import {validarExamenes} from "./evaluacion.js";
 import {TALLER} from "./coyuntura.js";
 import {esEscenario} from "./arlanza.js";
 import {porItinerario} from "./itinerarios.js";
@@ -14,6 +15,11 @@ export function leerProgreso() {
     const base = { estudiados: {}, notas: {}, repaso: {} };
     if(!bruto)return base;
     const estado={ ...base, ...JSON.parse(bruto) };
+    if("examenes" in estado){
+      const {validos}=validarExamenes(estado.examenes);
+      if(validos.length)estado.examenes=validos;
+      else delete estado.examenes;
+    }
     // Las decisiones pueden haber quedado a medio guardar en una versión anterior.
     if("empresa" in estado || "perfil" in estado || "talleres" in estado){
       const leidos=validarProgreso(bruto).estado;
@@ -120,6 +126,11 @@ export function validarProgreso(bruto) {
     practicas[codigo]={intentos,aciertos,ultima,inicio,resultado};
   }
   const extras={};
+  if ("examenes" in datos) {
+    const revision=validarExamenes(datos.examenes);
+    descartados+=revision.descartados;
+    if(revision.validos.length)extras.examenes=revision.validos;
+  }
   if ("talleres" in datos) {
     const talleres={};
     if(!esObjeto(datos.talleres))descartados++;
@@ -161,7 +172,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.examenes) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

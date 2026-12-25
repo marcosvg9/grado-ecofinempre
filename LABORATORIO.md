@@ -8,6 +8,14 @@ Abre **Plan → Prueba de nivel e itinerarios** o entra en **Ruta**. Elige micro
 
 Cada itinerario evalúa tres temas con dos preguntas por tema. La etiqueta de nivel es orientativa. Con menos de tres aciertos se recomiendan fundamentos, con tres o cuatro aplicación y con cinco o seis profundización. El orden depende de los errores por tema, de las lecturas completadas y de la práctica. La prueba no cambia el progreso de las fichas ni el calendario del repaso. El resumen más reciente de cada itinerario se conserva. La corrección detallada está disponible durante la sesión. Puedes repetir una prueba o activar otro itinerario.
 
+## Exámenes y progreso
+
+En **Exámenes** puedes elegir un bloque o una prueba general de 19, 38, 57 o 95 preguntas. La prueba general reparte las preguntas por igual entre los 19 bloques. Dentro de cada bloque se alternan los temas antes de repetirlos.
+
+El tiempo elegido por pregunta se suma en un reloj común que sigue corriendo aunque cierres la página. También puedes hacerlo sin límite. Puedes marcar dudas y volver a ellas antes de entregar. La nota es diez veces la proporción de aciertos. Los errores y los blancos valen cero. Tras entregar puedes consultar las explicaciones, abrir la ficha y practicar los fallos y los blancos sin límite de tiempo.
+
+**Progreso** cuenta la última respuesta a cada pregunta distinta de examen e incluye los blancos. A partir de cinco preguntas distintas en una materia, un resultado inferior al 60 % indica que conviene reforzarla. Desde el 60 % hasta menos del 80 % aparece «En progreso» y desde el 80 %, «Fortaleza». Los reintentos de fallos quedan fuera del diagnóstico. El navegador conserva los 60 intentos más recientes, incluidos los reintentos. Las notas se calculan con las soluciones de la edición instalada.
+
 ## Datos reales
 
 Entra en **Laboratorio → Datos reales**. Elige un caso y abre «Fuentes, fechas y descargas» debajo de la tabla. La edición del 23 de diciembre de 2026 conserva las cifras de cada publicación para que el ejercicio se pueda repetir sin conexión. No se actualizan automáticamente. Consulta [las fuentes y los filtros](practicas/datos/Fuentes.md) para identificar las series y las fechas de referencia.
@@ -84,7 +92,7 @@ Puedes pasar como argumentos rutas a tus propios CSV descargados desde estos die
 
 ## Conservar el progreso
 
-El navegador mantiene el avance para cada ubicación. Antes de pasar de la edición publicada al HTML local, elige Plan → Exportar progreso en la web. En el HTML elige Plan → Importar progreso. La importación sustituye el estado de destino tras confirmarlo. Guarda una copia de cada avance antes de cambiar de ubicación. El archivo incluye las prácticas, las puntuaciones de los casos con datos reales, las decisiones de Arlanza y los diagnósticos. Admite copias anteriores. Si importas una copia antigua, el estado del destino queda sustituido y los apartados ausentes comienzan vacíos.
+El navegador mantiene el avance para cada ubicación. Antes de pasar de la edición publicada al HTML local, elige Plan → Exportar progreso en la web. En el HTML elige Plan → Importar progreso. La importación sustituye el estado de destino tras confirmarlo. Guarda una copia de cada avance antes de cambiar de ubicación. El archivo incluye los exámenes, las prácticas, las puntuaciones de los casos con datos reales, las decisiones de Arlanza y los diagnósticos. Admite copias anteriores. Si importas una copia antigua, el estado del destino queda sustituido y los apartados ausentes comienzan vacíos.
 
 ## Referencias de los modelos
 
@@ -109,4 +117,4 @@ npm run portatil
 
 El último comando crea la versión autónoma en dist. Para desarrollo interactivo usa npm run dev. El despliegue existente de GitHub Pages utiliza npm run build. No hace falta publicar la edición autónoma junto al sitio.
 
-Las pruebas comprueban las fórmulas, el grafo, la integridad de las fichas, el cálculo de escenarios, la lectura del progreso, las exportaciones CSV y el renderizado estático. Incluyen 729 combinaciones de decisiones y tasas en Arlanza y 616 selecciones en los casos con datos reales. Si incorporas otra edición de los datos, revisa las fechas, los casos y las pruebas y usa `node herramientas/datos-reales.mjs` para regenerar los CSV y sus fuentes. Si modificas de forma deliberada los valores iniciales, regenera los ejemplos con `GENERAR_EJEMPLOS=1 node --test pruebas/vistas.test.mjs` desde la raíz del proyecto y comprueba los resultados en R y Python. La revisión académica fue selectiva. Antes de publicar, comprueba el recorrido en móvil y escritorio, incluida la descarga de CSV, la entrega de la prueba y la restauración de una copia de avance.
+Las pruebas comprueban las fórmulas, el grafo, la integridad de las fichas, el cálculo de escenarios, la lectura del progreso, las exportaciones CSV y el renderizado estático. Incluyen 729 combinaciones de decisiones y tasas en Arlanza y 616 selecciones en los casos con datos reales. Si incorporas otra edición de los datos, revisa las fechas, los casos y las pruebas y usa `node herramientas/datos-reales.mjs` para regenerar los CSV y sus fuentes. Si modificas de forma deliberada los valores iniciales, regenera los ejemplos con `GENERAR_EJEMPLOS=1 node --test pruebas/vistas.test.mjs` desde la raíz del proyecto y comprueba los resultados en R y Python. Consulta el [registro de revisión de las 193 fichas](revision/README.md) para ver las comprobaciones y sus límites. Antes de publicar, comprueba el recorrido en móvil y escritorio, incluida la descarga de CSV, la entrega de la prueba y la restauración de una copia de avance.

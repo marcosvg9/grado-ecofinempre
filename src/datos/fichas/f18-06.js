@@ -7,7 +7,7 @@ export default {
   bloque: "Presupuesto y financiación pública",
   tiempo: "5 h",
   nucleo:
-    "Tributos cedidos, un fondo de nivelación y varios fondos añadidos que ya nadie sabe justificar por separado. Su complejidad no es un defecto técnico: es el rastro de que cada reforma tuvo que comprar el acuerdo de todas las partes, y de ahí sale el problema que define al sistema, que la nivelación acabe alterando el orden de recursos entre territorios.",
+    "El sistema de régimen común combina tributos cedidos, garantía de servicios fundamentales, suficiencia y convergencia. Para saber si cambia el orden relativo entre comunidades hay que comparar capacidad fiscal y financiación homogénea por habitante ajustado.",
   requiere: "18.05 Presupuestos autonómicos y locales · 17.09 Imposición autonómica y local",
   abre: "18.08 Control y fiscalización",
   secciones: [
@@ -17,28 +17,28 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Todo sistema de financiación territorial tiene que conciliar tres objetivos que **no son simultáneamente satisfacibles**: **autonomía**, para que cada gobierno decida y responda; **suficiencia**, para que todos puedan prestar los servicios que tienen encomendados; y **equidad**, para que un ciudadano reciba prestaciones comparables viva donde viva. Cuanta más nivelación se busque, menos margen queda para que la capacidad fiscal propia se traduzca en recursos, y por tanto menos autonomía real. **El sistema español es un punto concreto de ese triángulo, elegido en negociaciones sucesivas.**",
-            "La estructura vigente, de la Ley 22/2009, se construye en capas. La primera es la **capacidad tributaria**: los tributos cedidos totalmente —Patrimonio, Sucesiones y Donaciones, Transmisiones Patrimoniales y Actos Jurídicos Documentados, juego— y los cedidos parcialmente: el **50 % del IRPF**, el **50 % del IVA** y el **58 % de los Impuestos Especiales** de fabricación. Como explica la ficha 17.09, solo en el primer grupo y en el IRPF hay competencias normativas; en el resto se cede recaudación sin poder de decisión.",
-            "Sobre esa capacidad opera el **Fondo de Garantía de Servicios Públicos Fundamentales**, que es el mecanismo de nivelación propiamente dicho y el que mejor justificación técnica tiene. Cada comunidad aporta el **75 % de su capacidad tributaria** a una bolsa común, a la que el Estado añade recursos, y el total se reparte según la **población ajustada**. El resultado es que **tres cuartas partes de los recursos se distribuyen por necesidad y una cuarta parte queda ligada a la capacidad fiscal de cada territorio**, lo que preserva un incentivo a recaudar.",
-            "La **población ajustada** es la variable clave y merece explicarse porque suele malinterpretarse. No es la población empadronada sino una **población corregida por los factores que hacen más caro prestar los servicios**: la estructura de edad, ponderada según el gasto sanitario por tramo, que es muy superior en mayores; la población en edad escolar; la superficie; la dispersión de los núcleos; y la insularidad. **No es un truco para favorecer a nadie: es el reconocimiento de que atender a mil personas mayores dispersas cuesta más que atender a mil jóvenes concentrados.** Que sus ponderaciones concretas sean discutibles es otra cosa, y es el núcleo de casi todas las propuestas de reforma.",
-            "A partir de ahí el sistema añade capas cuya justificación técnica se debilita. El **Fondo de Suficiencia Global** cierra el sistema para cada comunidad y arrastra el llamado **statu quo**: la garantía, incorporada en cada reforma, de que **ninguna comunidad pierda recursos respecto de la situación anterior**. Y los **Fondos de Convergencia** —competitividad y cooperación— se crearon en 2009 con recursos adicionales del Estado para cerrar el acuerdo. Cada uno responde a una razón atendible; **sumados, producen un resultado que ya no obedece a ningún criterio único**.",
+            "La financiación autonómica busca conciliar **autonomía** para decidir y responder ante los ciudadanos, **suficiencia** para financiar las competencias asumidas y **equidad** en la prestación de servicios. El peso de cada objetivo influye en el reparto. Para analizarlo conviene distinguir capacidad fiscal, recaudación efectiva y necesidades de gasto.",
+            "En el régimen común de la Ley 22/2009 se cede, entre otros rendimientos, el **50 % del IRPF y del IVA** y el **58 %** de impuestos como cerveza y labores del tabaco. En hidrocarburos corresponden el 58 % del tipo estatal general y el 100 % del especial. En electricidad, el 100 %. Son porcentajes del rendimiento atribuido según los puntos de conexión de cada impuesto, con las particularidades territoriales aplicables. La cesión de ingresos y las competencias normativas se regulan por separado.",
+            "Cada comunidad aporta al **Fondo de Garantía de Servicios Públicos Fundamentales** el **75 % de sus recursos tributarios en términos normativos**, no de lo recaudado efectivamente tras sus decisiones fiscales. El Estado añade una aportación. La participación bruta se calcula por población ajustada y la **transferencia neta** es esa participación menos lo aportado por la comunidad. Puede ser positiva o negativa.",
+            "La **población ajustada** del art. 9 combina las cuotas territoriales de siete variables. La población protegida equivalente, ponderada por siete tramos de edad, pesa el 38 %. La población total pesa el 30 %, la de 0 a 16 años el 20,5 %, la mayor de 65 años el 8,5 %, la superficie el 1,8 %, la dispersión el 0,6 % y la insularidad el 0,6 %. Los pesos suman el 100 %. Si una comunidad concentra el 10 % de la superficie, esa variable aporta 0,18 puntos porcentuales a su cuota del fondo.",
+            "El **Fondo de Suficiencia Global** cubre en el año base la diferencia entre necesidades globales de financiación y la suma de capacidad tributaria y transferencia neta de garantía. Puede tener signo negativo. Su evolución se vincula a los ingresos tributarios del Estado con los ajustes legales. El **Fondo de Competitividad** busca aproximar la financiación homogénea por habitante ajustado y el **Fondo de Cooperación** promueve la convergencia regional atendiendo a renta, densidad y dinámica demográfica.",
             "**El efecto agregado es el problema de la ordinalidad**, y conviene enunciarlo con precisión. Tras aplicar todas las capas, **una comunidad con mayor capacidad fiscal por habitante ajustado puede acabar con menos recursos por habitante ajustado que otra con menor capacidad**. Es decir, la nivelación no solo aproxima: **reordena**. El Fondo de Garantía por sí solo no produce ese efecto —preserva el orden por construcción, al dejar sin nivelar un 25 %—; lo producen los fondos añadidos y el statu quo heredado.",
-            "**Que eso sea o no un defecto depende de qué se considere justo, y ahí hay dos posiciones legítimas.** Quien defiende el **principio de ordinalidad** sostiene que la solidaridad puede acercar pero no invertir: si un territorio hace un esfuerzo fiscal mayor y acaba con menos recursos, el incentivo a recaudar se destruye y la corresponsabilidad se vuelve retórica. Quien lo relativiza responde que el objetivo del sistema es garantizar servicios equivalentes a los ciudadanos, no ordenar territorios, y que la capacidad fiscal refleja en parte ventajas de localización que no son mérito de nadie. **Es una discusión sobre qué se está nivelando: personas o territorios.**",
-            "Dos elementos más completan el cuadro. Los **regímenes forales** de País Vasco y Navarra quedan fuera del sistema común: recaudan casi todos los impuestos y pagan al Estado un **cupo o aportación** por las competencias no asumidas, cuyo cálculo es objeto de discusión permanente. Y el **sistema de entregas a cuenta y liquidación** hace que los recursos de un año se anticipen sobre previsiones y se liquiden **dos años después**, con el efecto desestabilizador que describe la ficha 18.05. El modelo, previsto para revisarse cada cinco años, **lleva sin reformarse desde 2009**, y esa caducidad no resuelta es hoy su rasgo más comentado.",
+            "Para interpretar la **ordinalidad** se comparan territorios con las mismas competencias y a igual esfuerzo fiscal. Una comunidad con bases tributarias más amplias puede tener mayor capacidad fiscal aunque aplique tipos más bajos. Una inversión del orden en los niveles de financiación tampoco permite deducir cuánto conservaría una comunidad de cada euro adicional recaudado.",
+            "En el País Vasco, las haciendas forales de los territorios históricos recaudan tributos concertados y el País Vasco satisface el **cupo**. Navarra recauda los tributos convenidos y abona la **aportación**. Ambos mecanismos contribuyen a las cargas estatales no asumidas. En el régimen común, varios recursos se anticipan mediante **entregas a cuenta** y se liquidan habitualmente dos ejercicios después.",
           ],
         },
         {
           tipo: "rejilla",
           cabecera: ["Pieza", "Qué reparte", "Con qué criterio"],
           filas: [
-            { nom: "Tributos cedidos", sub: "Total o parcialmente.", cols: ["Capacidad fiscal propia", "Dónde se genera el hecho imponible"] },
+            { nom: "Tributos cedidos", sub: "Total o parcialmente.", cols: ["Rendimientos atribuidos", "Puntos de conexión e índices de consumo según el tributo"] },
             { nom: "Fondo de Garantía", sub: "El 75 % de la capacidad, más aportación estatal.", cols: ["La nivelación propiamente dicha", "Población ajustada por necesidad"] },
             { nom: "Población ajustada", sub: "La variable que define la necesidad.", cols: ["No reparte: pondera", "Edad, superficie, dispersión, insularidad"] },
-            { nom: "Fondo de Suficiencia", sub: "Cierra el sistema comunidad a comunidad.", cols: ["El resto hasta el statu quo", "Que nadie pierda respecto del modelo anterior"] },
-            { nom: "Fondos de Convergencia", sub: "Competitividad y cooperación.", cols: ["Recursos adicionales del Estado", "Los que hicieron falta para cerrar el acuerdo"] },
+            { nom: "Fondo de Suficiencia Global", sub: "Cierra el sistema comunidad a comunidad.", cols: ["Diferencia positiva o negativa en el año base", "Necesidades globales menos recursos tributarios y transferencia de garantía"] },
+            { nom: "Fondos de Convergencia", sub: "Competitividad y cooperación.", cols: ["Recursos adicionales del Estado", "Financiación homogénea, renta y variables demográficas"] },
             { nom: "Regímenes forales", sub: "Fuera del sistema común.", cols: ["Casi toda la recaudación", "Cupo o aportación por lo no asumido"] },
           ],
-          nota: "Las tres primeras filas tienen una justificación técnica clara y defendible; las dos siguientes son **el precio del acuerdo político** que hizo posible cada reforma. Distinguir unas de otras es lo que permite discutir el sistema sin confundir su lógica con su historia.",
+          nota: "El reparto bruto del Fondo de Garantía y la transferencia neta son magnitudes distintas. Al partir de toda la capacidad tributaria solo se suma la transferencia neta.",
         },
       ],
     },
@@ -49,14 +49,14 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Aportación al Fondo de Garantía", sub: "Tres cuartas partes de la capacidad.", cols: ["$A_i = 0{,}75\\,C_i$"] },
-            { nom: "Reparto del Fondo", sub: "Por necesidad, no por capacidad.", cols: ["$R_i = \\dfrac{p_i}{\\sum_j p_j}\\left(\\sum_j A_j + E\\right)$"] },
+            { nom: "Aportación al Fondo de Garantía", sub: "Capacidad tributaria normativa total de la comunidad i.", cols: ["$A_i = 0{,}75\\,C_i$"] },
+            { nom: "Reparto del Fondo", sub: "p indica población ajustada y E, aportación estatal.", cols: ["$R_i = \\dfrac{p_i}{\\sum_j p_j}\\left(\\sum_j A_j + E\\right)$"] },
             { nom: "Recursos tras la nivelación", sub: "Queda sin nivelar la cuarta parte.", cols: ["$F_i = C_i - A_i + R_i$"] },
-            { nom: "Recursos finales", sub: "Tras suficiencia y convergencia.", cols: ["$F_i^{*} = F_i + S_i + V_i$"] },
-            { nom: "Ordinalidad", sub: "La condición que el sistema no garantiza.", cols: ["$C_i > C_j \\Rightarrow F_i^{*} > F_j^{*}$"] },
-            { nom: "Grado de nivelación", sub: "Cuánto se reduce la dispersión.", cols: ["$\\nu = 1 - \\dfrac{\\sigma(F^{*})}{\\sigma(C)}$"] },
+            { nom: "Recursos finales", sub: "S representa suficiencia y V, convergencia. Se comparan competencias homogéneas.", cols: ["$F_i^{*} = F_i + S_i + V_i$"] },
+            { nom: "Ordinalidad estricta", sub: "Se comparan cocientes por habitante ajustado.", cols: ["$c_i > c_j \\Rightarrow f_i^* > f_j^*$"] },
+            { nom: "Reducción de la dispersión", sub: "Desviaciones típicas con la misma ponderación y dispersión inicial positiva.", cols: ["$\\nu = 1 - \\dfrac{\\sigma(f^{*})}{\\sigma(c)}$"] },
           ],
-          nota: "La quinta línea es una **implicación que el sistema español no cumple**, y ese incumplimiento es el problema de la ordinalidad. Nótese que la tercera línea sí la respeta: es al añadir las capas de la cuarta cuando el orden puede invertirse.",
+          nota: "Las cuatro primeras líneas utilizan importes totales. En las dos últimas, $c_i=C_i/p_i$ y $f_i^*=F_i^*/p_i$. Tras la garantía, $F_i/p_i=0{,}25c_i+(\\sum_j A_j+E)/\\sum_j p_j$. El segundo término es común, de modo que se conserva el orden por habitante ajustado. Los fondos posteriores pueden invertirlo.",
         },
       ],
     },
@@ -66,7 +66,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Dos comunidades con la **misma población ajustada** tienen capacidades fiscales por habitante ajustado de **1.200** y **800** unidades. Aplicamos primero el Fondo de Garantía y después las capas adicionales.",
+            "Dos comunidades con **igual población ajustada** tienen capacidades fiscales por habitante ajustado de **1.200 y 800** unidades. Todas las cifras de la tabla son por habitante ajustado. Suponemos que solo existen estas dos comunidades y que la aportación estatal al Fondo de Garantía es cero para aislar la redistribución horizontal. Los saldos de los demás fondos son hipotéticos.",
           ],
         },
         {
@@ -84,23 +84,23 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**El Fondo de Garantía hace exactamente lo que debe.** Reduce la diferencia de 400 unidades a 100, acercando a las dos comunidades sin igualarlas, y **conserva el orden**: A sigue por encima de B. Ese resultado no es casual sino estructural: al dejar sin nivelar el 25 % de la capacidad, la comunidad con más capacidad conserva necesariamente una ventaja. **Mientras el sistema fuera solo esto, el problema de la ordinalidad no existiría.**",
-            "**Lo que invierte el orden son las capas siguientes.** Los fondos de suficiencia y convergencia, que responden al statu quo heredado y a los acuerdos que cerraron la reforma de 2009, quitan 100 a A y dan 150 a B. El resultado final es que **la comunidad con un 50 % más de capacidad fiscal acaba con un 14 % menos de recursos**. Quien recaude más obtiene menos, y ese es el resultado que ninguna de las dos posiciones del debate defiende como objetivo: unos lo consideran un defecto que corregir y otros un efecto colateral tolerable de garantizar servicios, pero nadie lo diseñó a propósito.",
-            "**Conviene resistir la tentación de leer esto como un fraude.** Cada capa se introdujo con una justificación atendible en su momento: garantizar que nadie perdiera respecto del modelo anterior evitó vetos que habrían impedido cualquier reforma. El problema es **acumulativo**: al superponer cláusulas de statu quo reforma tras reforma, el resultado conserva la memoria de decisiones tomadas hace décadas y **deja de responder a ningún criterio explicable hoy**. Por eso casi todas las propuestas de reforma coinciden en simplificar el número de fondos, aunque discrepen en todo lo demás.",
+            "Las participaciones brutas son de 750 por habitante ajustado porque (900 + 600)/2 = 750. Las **transferencias netas** son −150 para A y +150 para B. Al sumarlas a sus capacidades resultan 1.050 y 950. La diferencia se reduce de 400 a 100 y se conserva el orden.",
+            "Los fondos posteriores reducen en 100 los recursos de A y aumentan en 150 los de B. El saldo conjunto añade 50 en las unidades de la tabla. A partía con **un 50 % más de capacidad** que B y termina con **un 13,64 % menos de financiación** respecto a B, pues (1.100 − 950)/1.100 = 0,13636…",
+            "**Orden y dispersión miden cosas distintas.** La desviación típica poblacional inicial es 200. Tras la garantía baja a 50 y al final queda en 75. La reducción final de dispersión es 1 − 75/200 = **62,5 %**, pese a que se ha invertido el orden. Es un ejemplo aritmético y no una liquidación real.",
           ],
         },
       ],
     },
     {
-      titulo: "Caso práctico: por qué un sistema que caducó en 2014 sigue vigente",
+      titulo: "Caso práctico: qué implica la revisión quinquenal",
       contenido: [
         {
           tipo: "parrafos",
           items: [
-            "La Ley 22/2009 previó su propia **revisión quinquenal**. La primera debía producirse en 2014 y no se ha producido. Un sistema pensado para actualizarse lleva más de una década funcionando con parámetros de una economía anterior a la crisis, con una demografía distinta y con unas necesidades de gasto sanitario que han cambiado de forma sustancial. **La pregunta interesante no es por qué caducó, sino por qué nadie la reforma.**",
-            "**La respuesta está en la regla de decisión.** Una reforma se negocia en el Consejo de Política Fiscal y Financiera y, aunque formalmente no exige unanimidad, políticamente ningún gobierno aprueba un modelo con varias comunidades en contra. Y como el volumen total de recursos está acotado, **la negociación es de suma cero**: lo que gana una, lo pierde otra. La única salida practicada históricamente ha sido **añadir dinero nuevo del Estado** para que nadie pierda en términos absolutos, y esa vía requiere margen fiscal que no siempre existe.",
-            "**A eso se suma que no hay acuerdo sobre el criterio, ni siquiera en abstracto.** Las comunidades con población dispersa y envejecida defienden reforzar los factores de coste de la población ajustada; las densamente pobladas y con más capacidad fiscal defienden la ordinalidad; las que dependen más de las transferencias defienden mantener el statu quo. **Cada posición es coherente con un principio distinto del triángulo del primer párrafo**, y como los tres principios están reconocidos en el sistema, todas pueden invocar un fundamento legítimo.",
-            "**La lección de economía política que conviene extraer excede a este caso.** Un mecanismo de reparto con cláusula de statu quo es fácil de aprobar y muy difícil de reformar, porque **convierte cada revisión en una negociación donde alguien tiene que perder y todos tienen capacidad de bloqueo**. Los sistemas que se revisan con normalidad suelen tener reglas de actualización automáticas —parámetros que se recalculan solos con datos objetivos— en lugar de renegociaciones periódicas. El coste de no haberlas incorporado se paga en forma de un modelo que sobrevive mucho más allá de la realidad que pretendía describir.",
+            "La disposición adicional séptima de la Ley 22/2009 encarga al Comité Técnico Permanente de Evaluación valorar cada cinco años los aspectos estructurales del sistema e informar sobre posibles modificaciones al Consejo de Política Fiscal y Financiera. **La revisión no implica caducidad automática** ni obliga a sustituir la ley al cumplirse cinco años.",
+            "Imagina que dos comunidades reciben 600 y 400 millones y una reforma propone cuotas del 55 % y el 45 %. Con una dotación fija de 1.000 millones, recibirían 550 y 450. Mantener el **statu quo** como suelo de financiación impediría que la primera perdiera 50.",
+            "Si se mantienen las nuevas cuotas y ambas comunidades deben conservar como mínimo sus recursos anteriores, el fondo debe alcanzar al menos el mayor de 600/0,55 y 400/0,45. Redondeado al alza a centésimas de millón, hacen falta **1.090,91 millones**. La aportación adicional necesaria para respetar las cuotas supera los 50 que perdía la primera.",
+            "Otra opción es compensar transitoriamente a la primera con 50 millones sin modificar el reparto básico. El coste total baja a 1.050 millones, pero las cuotas efectivas pasan a ser 600/1.050 y 450/1.050. La negociación puede centrarse en la duración de esa compensación y en quién la financia.",
           ],
         },
       ],
@@ -111,13 +111,13 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Confundir población empadronada con población ajustada", d: "La ajustada pondera por los factores que encarecen prestar los servicios: estructura de edad según el gasto sanitario por tramo, población escolar, superficie, dispersión e insularidad. Comparar recursos por habitante sin ajustar no mide equidad sino demografía." },
+            { t: "Confundir población empadronada con población ajustada", d: "La población total solo aporta el 30 % del indicador. El resto recoge variables demográficas, sanitarias y territoriales." },
             { t: "Atribuir el problema de la ordinalidad al Fondo de Garantía", d: "El Fondo preserva el orden por construcción, porque deja sin nivelar el 25 % de la capacidad. Lo que puede invertirlo son los fondos de suficiencia y convergencia y las cláusulas de statu quo acumuladas." },
-            { t: "Creer que ceder recaudación equivale a ceder poder de decisión", d: "En IVA e Impuestos Especiales se cede un porcentaje de la recaudación sin ninguna competencia normativa, porque están armonizados en la Unión Europea. Solo en los cedidos totalmente y en el IRPF hay capacidad para fijar tipos y beneficios." },
+            { t: "Creer que ceder recaudación equivale a ceder poder de decisión", d: "La cesión del IVA no permite fijar su tipo. En el IRPF la comunidad sí puede regular la escala autonómica en los términos previstos por la ley." },
             { t: "Comparar comunidades de régimen común con las forales sin matizar", d: "País Vasco y Navarra están fuera del sistema: recaudan casi todos los impuestos y pagan un cupo o aportación por lo no asumido. Cualquier comparación de recursos por habitante que las mezcle sin explicar el modelo induce a error." },
-            { t: "Tratar las cláusulas de statu quo como una anomalía", d: "Fueron el precio de cerrar cada reforma: sin ellas habría habido vetos y no habría habido acuerdo. El problema no es su existencia puntual sino su acumulación, que hace que el resultado conserve decisiones de hace décadas." },
-            { t: "Olvidar el desfase de dos años entre entregas a cuenta y liquidación", d: "Los recursos se anticipan sobre previsiones y se liquidan dos ejercicios después. Una liquidación negativa obliga a ajustar hoy por una previsión errónea de hace dos años, y esa inestabilidad no depende de la gestión autonómica." },
-            { t: "Suponer que existe un reparto técnicamente correcto", d: "El sistema persigue autonomía, suficiencia y equidad, y los tres objetivos son incompatibles entre sí más allá de cierto punto. Cualquier reparto es una elección entre principios legítimos, no la solución de un problema con respuesta única." },
+            { t: "Interpretar el statu quo como garantía anual incondicionada", d: "La financiación de partida interviene en las necesidades del año base. La evolución posterior depende de las reglas de actualización y liquidación." },
+            { t: "Olvidar el desfase de dos años entre entregas a cuenta y liquidación", d: "Las entregas se basan en previsiones. Si superan el resultado definitivo, procede regularizar el exceso según el calendario aplicable." },
+            { t: "Suponer que existe un reparto técnicamente correcto", d: "Cambiar el peso de una variable altera las cuotas relativas. La elección depende del objetivo que se pretende medir y de la evidencia sobre el coste de los servicios." },
           ],
         },
       ],
@@ -127,9 +127,9 @@ export default {
       contenido: [
         {
           tipo: "destacado",
-          titulo: "Las entregas a cuenta desplazan el déficit entre subsectores sin cambiar el del conjunto",
+          titulo: "Qué cambia el déficit y qué cambia la liquidez",
           texto:
-            "En el SEC, las entregas a cuenta y sus liquidaciones son **transferencias entre subsectores de S.13**, y por eso el conjunto consolidado no las ve: son gasto del Estado e ingreso de la comunidad y se eliminan al consolidar. Pero **sí determinan en qué subsector aparece el déficit**, y con dos matices que conviene conocer. El primero: la contabilidad nacional imputa los recursos del sistema **al ejercicio al que corresponden**, no a aquel en que se pagan, de modo que una liquidación negativa de hace dos años se registra en su año y no en el del cobro. El segundo: cuando el Estado adelanta liquidez mediante mecanismos extraordinarios, esa operación es **financiera** —capítulo 8 y adquisición de activos— y **no reduce el déficit de quien la recibe**, aunque resuelva su tesorería. De ahí la advertencia práctica de la ficha 18.05: atribuir un desvío a «las comunidades» o «al Estado» mirando su saldo aislado suele describir un calendario de transferencias antes que una decisión de gasto.",
+            "Una transferencia corriente entre administraciones reduce el saldo del pagador y aumenta el del receptor por el mismo importe. Se elimina al consolidar. En el sistema de financiación conviene separar las transferencias de los rendimientos tributarios cedidos y distinguir el año de referencia de la liquidación del momento en que se registra. **Un préstamo estatal** de 100 millones, en cambio, genera un activo financiero para el Estado y un pasivo para la comunidad. La entrada de tesorería no mejora por sí sola el saldo no financiero de la receptora. El gasto que se pague con ella se contabiliza según su naturaleza.",
         },
       ],
     },
@@ -140,8 +140,8 @@ export default {
           tipo: "preguntas",
           items: [
             {
-              q: "Dos comunidades con igual población ajustada tienen capacidades de 1.200 y 800. ¿Qué recursos les deja el Fondo de Garantía?",
-              a: "1.050 y 950. Cada una aporta el 75 % de su capacidad (900 y 600), la bolsa de 1.500 se reparte por población ajustada (750 cada una) y se suma al 25 % no aportado. La diferencia se reduce de 400 a 100 y el orden se conserva, porque el 25 % sin nivelar preserva la ventaja de quien más capacidad tiene.",
+              q: "En el ejemplo de dos comunidades con igual población ajustada y sin aportación estatal al Fondo de Garantía, ¿qué recursos por habitante ajustado resultan de capacidades de 1.200 y 800?",
+              a: "Las aportaciones por habitante ajustado son 900 y 600. El reparto bruto es (900 + 600)/2 = 750 por habitante ajustado. Tras sumar las transferencias netas de −150 y +150 resultan 1.050 y 950.",
             },
             {
               q: "¿Qué es el problema de la ordinalidad y qué lo provoca?",
@@ -152,12 +152,12 @@ export default {
               a: "Es la población corregida por los factores que encarecen prestar los servicios: estructura de edad ponderada por el gasto sanitario de cada tramo, población escolar, superficie, dispersión e insularidad. Reconoce que atender a mil personas mayores dispersas cuesta más que a mil jóvenes concentrados.",
             },
             {
-              q: "¿Por qué un sistema que debía revisarse en 2014 sigue vigente?",
-              a: "Porque el volumen de recursos está acotado y la negociación es de suma cero, así que reformarlo exige que alguien pierda, y ninguna comunidad lo acepta. La única vía practicada ha sido añadir dinero nuevo del Estado, que requiere margen fiscal. Además no hay acuerdo sobre el criterio: cada posición invoca un principio distinto y todos están reconocidos en el sistema.",
+              q: "¿La revisión quinquenal exige reemplazar la Ley 22/2009 al cabo de cinco años?",
+              a: "No. La disposición adicional séptima prevé una evaluación técnica para informar sobre posibles cambios. La ley no establece una fecha de caducidad por esa causa.",
             },
             {
-              q: "¿Reduce el déficit de una comunidad recibir liquidez de un mecanismo extraordinario del Estado?",
-              a: "No. Es una operación financiera, capítulo 8, que resuelve la tesorería pero no altera el saldo no financiero. Y en contabilidad nacional los recursos del sistema se imputan al ejercicio al que corresponden, no a aquel en que se cobran.",
+              q: "¿Reduce el déficit de una comunidad recibir un préstamo estatal de liquidez?",
+              a: "No. El Estado adquiere un activo financiero (capítulo 8 de gastos) y la comunidad contrae un pasivo financiero (capítulo 9 de ingresos). La operación aporta liquidez sin mejorar por sí misma la capacidad de financiación.",
             },
           ],
         },
@@ -170,7 +170,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Qué porcentaje de su capacidad tributaria aporta cada comunidad al Fondo de Garantía?",
+              q: "¿Qué porcentaje de sus recursos tributarios en términos normativos aporta cada comunidad de régimen común al Fondo de Garantía?",
               opciones: [
                 "El 50 %, en simetría con la cesión del IRPF y del IVA",
                 "Un porcentaje variable negociado cada año en el Consejo de Política Fiscal y Financiera",
@@ -181,19 +181,19 @@ export default {
                 "La cesión del 50 % se refiere a la recaudación de esos impuestos, no a la aportación al Fondo.",
                 "El porcentaje está fijado en la ley, no se negocia anualmente.",
                 "Ese 25 % sin nivelar es lo que hace que el Fondo preserve el orden entre territorios.",
-                "Nivelar el 100 % eliminaría todo incentivo a recaudar y toda relación entre capacidad y recursos.",],
+                "Con el 100 % de la capacidad normativa, el reparto por habitante ajustado sería idéntico tras el fondo. La ley fija la aportación en el 75 %.",],
             },
             {
-              q: "Tras el Fondo de Garantía, A tiene 1.050 y B 950; tras los demás fondos, A tiene 950 y B 1.100. ¿Qué ilustra?",
+              q: "A y B tienen igual población ajustada y capacidades de 1.200 y 800 por habitante ajustado. Tras la garantía quedan 1.050 y 950 y tras los demás fondos, 950 y 1.100. ¿Qué ilustra?",
               opciones: [
                 "Que la comunidad B tiene mayor población ajustada que A",
-                "El problema de la ordinalidad, provocado por los fondos añadidos y el statu quo",
+                "Una inversión del orden inicial por efecto de los fondos posteriores",
                 "Un error de cálculo, porque la nivelación no puede invertir el orden",
                 "El funcionamiento normal del Fondo de Garantía, que iguala recursos",],
               correcta: 1,
               porque: [
                 "El enunciado parte de igual población ajustada en ambas: la diferencia viene de los fondos.",
-                "Son las capas posteriores, que responden a acuerdos históricos, las que reordenan.",
+                "La ventaja de A de 100 tras la garantía pasa a ser una desventaja de 150 tras los demás fondos.",
                 "No hay error: el sistema no garantiza la ordinalidad, y por eso el resultado es posible.",
                 "El Fondo de Garantía acerca sin igualar y conserva el orden: 1.050 frente a 950.",],
             },
@@ -217,16 +217,16 @@ export default {
                 "Porque impiden que el Estado aporte recursos adicionales al modelo",
                 "Porque están recogidas en la Constitución y requieren reforma constitucional",
                 "Porque exigen unanimidad formal en el Consejo de Política Fiscal y Financiera",
-                "Porque garantizan que nadie pierda aunque falten recursos",],
+                "Porque mantener los recursos previos de cada territorio limita la redistribución con un presupuesto fijo",],
               correcta: 3,
               porque: [
                 "El Estado sí puede aportar recursos nuevos, y de hecho ha sido la vía practicada para cerrar acuerdos.",
                 "Están en la ley del sistema, no en la Constitución.",
                 "La unanimidad no se exige formalmente; el bloqueo es político, no jurídico.",
-                "Porque garantizan que nadie pierda, y con recursos acotados eso convierte cada revisión en suma cero. Y como también arrastran decisiones de reformas anteriores, el resultado deja de responder a un criterio explicable.",],
+                "Si se mantienen los recursos totales y ninguna comunidad puede perder, ninguna puede ganar. Con financiación adicional o compensaciones transitorias cambian las opciones.",],
             },
           ],
-          nota: "Ninguna opción falsa es relleno: cada una recoge un error documentado en «Errores típicos». Si alguna te ha parecido plausible, ese es el apartado al que volver.",
+          nota: "Revisa si has distinguido capacidad normativa, participación bruta, transferencia neta y financiación final.",
         },
       ],
     },
@@ -236,9 +236,9 @@ export default {
         {
           tipo: "fuentes",
           items: [
-            { t: "Ley 22/2009 de financiación de las Comunidades Autónomas", d: "La estructura completa: tributos cedidos, Fondo de Garantía, Fondo de Suficiencia y Fondos de Convergencia. Sus artículos sobre la población ajustada son los que concentran hoy la discusión de reforma." },
-            { t: "Comité de expertos para la revisión del sistema de financiación autonómica, informe de 2017", d: "El diagnóstico técnico más completo disponible, con propuestas concretas sobre población ajustada, ordinalidad y simplificación de fondos. Sigue siendo el punto de partida de cualquier debate serio." },
-            { t: "AIReF, informes y observatorio de financiación autonómica", d: "Datos homogéneos de recursos por habitante ajustado y descomposición del efecto de cada fondo. Es donde comprobar con cifras reales el ejemplo numérico de esta ficha." },
+            { t: "Ley 22/2009, arts. 8 a 10, 19 a 24 y disposición adicional séptima", d: "Capacidad tributaria, garantía, suficiencia, convergencia y evaluación quinquenal. Los arts. 30 y siguientes detallan las cesiones." },
+            { t: "Informe de la Comisión de Expertos para la revisión del modelo de financiación autonómica (2017)", d: "Análisis de los criterios de necesidad, la nivelación y las alternativas de reforma." },
+            { t: "Ley Orgánica 8/1980, de Financiación de las Comunidades Autónomas", d: "Marco de los recursos autonómicos, los tributos cedidos y la garantía de servicios fundamentales." },
             { t: "Ministerio de Hacienda, liquidación anual del sistema de financiación", d: "Publica comunidad a comunidad la capacidad tributaria, las transferencias de cada fondo y el resultado final. La fuente primaria para ver cuánto aporta y recibe cada territorio en cada capa." },
           ],
         },

@@ -18,10 +18,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La desigualdad no es una magnitud que se observe: es el resultado de un procedimiento de medida, y el procedimiento incorpora decisiones que cambian el resultado más que cualquier reforma. La primera es **qué renta**. La **renta de mercado** —salarios, rentas de la propiedad y beneficios— refleja lo que reparte la economía antes de que el Estado intervenga. La **renta bruta** le suma las prestaciones monetarias. La **renta disponible** resta además impuestos directos y cotizaciones, y es la que se puede gastar. Y la **renta disponible ajustada** añade el valor de los servicios públicos recibidos en especie, sanidad y educación sobre todo. Cada escalón reduce la desigualdad medida, y comparar dos países usando escalones distintos no informa de nada.",
-            "La segunda decisión es **entre quiénes**. La renta se percibe por individuos pero se comparte en el hogar, así que medir por persona ignora que quien convive reparte, y medir por hogar ignora que un hogar de cuatro necesita más que uno de uno. La solución convencional son las **escalas de equivalencia**: se divide la renta del hogar entre un número que crece con el tamaño pero menos que proporcionalmente, reconociendo economías de escala domésticas —una vivienda o una factura de calefacción no se duplican al duplicarse los ocupantes—. La escala usada cambia el resultado de forma apreciable, y es una convención, no un hallazgo.",
+            "La desigualdad no es una magnitud que se observe: es el resultado de un procedimiento de medida, y el procedimiento incorpora decisiones que cambian el resultado más que cualquier reforma. La primera es **qué renta**. La **renta de mercado** —salarios, rentas de la propiedad y beneficios— refleja lo que reparte la economía antes de que el Estado intervenga. La **renta bruta** le suma las prestaciones monetarias. La **renta disponible** resta además impuestos directos y cotizaciones, y es la que se puede gastar. Y la **renta disponible ajustada** añade el valor de los servicios públicos recibidos en especie, sanidad y educación sobre todo. Cada escalón puede reducir la desigualdad medida, y comparar dos países usando escalones distintos no informa de nada.",
+            "La segunda decisión es **entre quiénes**. La renta se percibe por individuos pero se comparte en el hogar, así que medir por persona ignora que quien convive reparte, y medir por hogar ignora que un hogar de cuatro necesita más que uno de uno. La solución convencional son las **escalas de equivalencia**: se divide la renta del hogar entre un número que crece con el tamaño pero menos que proporcionalmente, reconociendo economías de escala domésticas —una vivienda o una factura de calefacción no se duplican al duplicarse los ocupantes—. En la escala OCDE modificada se asigna 1 al primer adulto, 0,5 a cada persona adicional de 14 o más años y 0,3 a cada menor de 14. Dos adultos y dos menores de 14 suman 2,1 unidades. Se asigna a cada persona la renta equivalente de su hogar.",
             "La tercera es **en qué momento**. La desigualdad anual mezcla a quien está temporalmente abajo —un estudiante, alguien entre dos empleos— con quien lo está de forma permanente. La desigualdad de **renta permanente** o de trayectoria vital es menor que la anual, porque promedia esas oscilaciones. Y la desigualdad de **riqueza** es siempre mucho mayor que la de renta, porque la riqueza acumula décadas de diferencias de renta y de herencia. Confundir las tres es el error más frecuente del debate público.",
-            "Con esas decisiones tomadas, la representación estándar es la **curva de Lorenz**: en el eje horizontal la población ordenada de menor a mayor renta, en el vertical la proporción acumulada de renta que recibe. La diagonal es la igualdad perfecta —el 20 % más pobre recibe el 20 % de la renta—; cuanto más se hunde la curva bajo la diagonal, mayor la desigualdad. El **índice de Gini** resume esa distancia en un número entre 0 y 1: es el doble del área entre la diagonal y la curva.",
+            "Con esas decisiones tomadas, la representación estándar es la **curva de Lorenz**: en el eje horizontal la población ordenada de menor a mayor renta, en el vertical la proporción acumulada de renta que recibe. La diagonal es la igualdad perfecta —el 20 % más pobre recibe el 20 % de la renta—; cuanto más se hunde la curva bajo la diagonal, mayor la desigualdad. El **índice de Gini** resume esa distancia en un número entre 0 y 1 con rentas no negativas y media positiva: es el doble del área entre la diagonal y la curva.",
             "El Gini tiene una virtud y un defecto, y ambos son la misma cosa. La virtud es que **resume toda la distribución en un escalar comparable**. El defecto es que dos distribuciones muy distintas pueden dar el mismo Gini, porque es más sensible a lo que ocurre en el centro que en los extremos. Por eso rara vez se usa solo: se acompaña de **ratios entre percentiles** como el S80/S20 —lo que recibe el quintil más rico dividido entre lo del más pobre—, que capturan mejor las colas, y de la **participación del percentil superior**, que es lo que ha centrado la investigación reciente porque el Gini es especialmente ciego a lo que ocurre en la cúspide.",
             "El interés económico del asunto no es solo distributivo. La desigualdad interactúa con el crecimiento por varios canales, y no todos apuntan en la misma dirección: cierta desigualdad retribuye el esfuerzo y la asunción de riesgo, mientras que una desigualdad alta y persistente reduce la **movilidad intergeneracional**, desaprovecha talento por falta de acceso a la educación, y puede erosionar la confianza institucional. La regularidad empírica más robusta es la relación negativa entre desigualdad y movilidad: donde la distancia entre escalones es mayor, es también más difícil subirlos.",
           ],
@@ -41,10 +41,10 @@ export default {
             { nom: "Renta disponible ajustada", sub: "Incluye lo que se recibe sin pagarlo.", cols: ["Disponible + transferencias sociales en especie (D.63)"] },
             { nom: "Escala de equivalencia", sub: "Reconoce economías de escala en el hogar.", cols: ["Renta equivalente $= \\dfrac{\\text{renta del hogar}}{\\text{tamaño equivalente}}$"] },
             { nom: "Curva de Lorenz", sub: "La representación completa.", cols: ["% acumulado de renta frente a % acumulado de población"] },
-            { nom: "Índice de Gini", sub: "Resumen escalar de la curva.", cols: ["Doble del área entre la diagonal y la curva · entre 0 y 1"] },
+            { nom: "Índice de Gini", sub: "Resumen escalar de la curva.", cols: ["Doble del área entre la diagonal y la curva · entre 0 y 1 con rentas no negativas y media positiva"] },
             { nom: "Cálculo por trapecios", sub: "Con datos agrupados en tramos.", cols: ["$G = 1 - \\sum_i (X_i - X_{i-1})(Y_i + Y_{i-1})$"] },
             { nom: "Ratio S80/S20", sub: "Sensible a las colas, que es donde el Gini falla.", cols: ["$\\dfrac{\\text{Renta del quintil superior}}{\\text{renta del quintil inferior}}$"] },
-            { nom: "Capacidad redistributiva", sub: "Lo que hace el Estado, medido.", cols: ["Gini de mercado − Gini disponible"] },
+            { nom: "Capacidad redistributiva", sub: "Diferencia contable, sin identificar causalidad.", cols: ["Gini de mercado − Gini disponible"] },
           ],
         },
       ],
@@ -137,7 +137,7 @@ export default {
             "Las cuentas nacionales describen exactamente el proceso que la desigualdad mide, pero con una limitación de origen: dan los totales de cada etapa, no su reparto entre personas.",
           ],
           lista: [
-            "Los tres escalones de renta no son una invención de los estudios de desigualdad: son **las etapas de la secuencia de cuentas** del SEC. La renta de mercado se corresponde con el saldo de rentas primarias (**B.5**) que cierra la cuenta de la ficha 12.04; la renta disponible es el **B.6** que resulta tras la distribución secundaria de la ficha 12.06, donde entran los impuestos corrientes (**D.5**) y las prestaciones y cotizaciones (**D.6**); y la renta disponible ajustada es el **B.7**, que añade las transferencias sociales en especie (**D.63**) de la ficha 12.08.",
+            "La renta de mercado de los estudios distributivos se aproxima al saldo de rentas primarias B.5, pero su definición depende del tratamiento de pensiones y rentas imputadas. B.6 recoge la renta disponible y B.7 la ajustada por transferencias en especie.",
             "La limitación es estructural: el sistema publica esos saldos **agregados por sector institucional**, no por hogar. Sabe cuánta renta disponible tienen todos los hogares (S.14) en conjunto, y no cómo se reparte entre ellos. La distribución hay que traerla de fuera, de encuestas como la de condiciones de vida o de registros fiscales.",
             "De ahí el trabajo de **cuentas nacionales distributivas**, que reparte los agregados del SEC entre grupos de renta imponiendo que la suma cuadre con el total contable. Su virtud es precisamente esa restricción: las encuestas por sí solas no suman el total de renta que registran las cuentas —falta sobre todo renta del capital y beneficios no distribuidos—, y esa diferencia se concentra arriba. Al obligar a cuadrar, aflora parte de la desigualdad que la encuesta no veía.",
             "Un componente que casi ningún indicador recoge y que las cuentas sí registran: los **alquileres imputados** de la vivienda en propiedad, que el SEC contabiliza como producción y como renta del hogar propietario según la ficha 13.02. En un país con alta tasa de propiedad como España, incluirlos o no cambia el reparto medido, y beneficia a los hogares mayores, que son los propietarios.",
@@ -173,7 +173,7 @@ export default {
             },
             {
               q: "¿Por qué las cuentas nacionales no bastan para medir la desigualdad?",
-              a: "Porque publican saldos agregados por sector institucional: dan la renta disponible de todos los hogares (S.14) en conjunto, no su reparto entre ellos. Definen bien las etapas —B.5 de mercado, B.6 disponible, B.7 ajustada— pero la distribución hay que traerla de encuestas o de registros fiscales. Las cuentas distributivas intentan repartir los agregados del SEC imponiendo que la suma cuadre con el total contable.",
+              a: "Porque publican saldos agregados por sector institucional: dan la renta disponible de todos los hogares (S.14) en conjunto, no su reparto entre ellos. Definen bien las etapas —B.5 de rentas primarias, B.6 disponible, B.7 ajustada— pero la distribución hay que traerla de encuestas o de registros fiscales. Las cuentas distributivas intentan repartir los agregados del SEC imponiendo que la suma cuadre con el total contable.",
             },
           ],
         },
@@ -219,19 +219,19 @@ export default {
               ],
             },
             {
-              q: "Al medir la desigualdad se ignoran la sanidad y la educación públicas. ¿Qué efecto tiene?",
+              q: "En una población de rentas monetarias positivas y desiguales se imputa el mismo valor de servicios públicos por persona. ¿Qué ocurre si se omite esa imputación al comparar los Gini?",
               opciones: [
                 "Ninguno: no son renta monetaria del hogar",
-                "La exagera: son renta real repartida de forma más igualitaria",
+                "Se sobrestima el Gini respecto al que incluye los servicios",
                 "La subestima, porque los hogares de renta alta usan más la sanidad privada",
                 "Depende del método de imputación empleado",
               ],
               correcta: 1,
               porque: [
                 "No son monetarias y sí son renta: el hogar recibe un servicio que de otro modo tendría que pagar.",
-                "Exagera la desigualdad: son renta real que el hogar no cobra pero disfruta, y su reparto es más igualitario que el monetario. Al repartirse de forma más igualitaria que el dinero, incluirlas comprime la distribución. Dejarlas fuera hace parecer más desigual de lo que es a la economía.",
+                "Sumar a todos la misma cantidad positiva eleva la media sin cambiar las diferencias absolutas entre pares. El Gini disminuye. Al omitirla se obtiene el Gini mayor.",
                 "El uso de la privada por parte de las rentas altas no invierte el signo del efecto.",
-                "El método afecta a la magnitud del ajuste, no a su dirección.",
+                "El enunciado ya fija una imputación uniforme. Con otras reglas sí habría que calcular el efecto.",
               ],
             },
             {

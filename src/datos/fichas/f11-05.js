@@ -18,10 +18,10 @@ export default {
           tipo: "parrafos",
           items: [
             "El sistema acordado en Bretton Woods en 1944 se diseñó explícitamente para **no repetir el periodo de entreguerras**. Sus arquitectos tenían delante dos fracasos que evitar: la rigidez del patrón oro restaurado, que había impedido combatir la Depresión, y las **devaluaciones competitivas** y el proteccionismo de los años treinta, en los que cada país intentaba exportar su desempleo al vecino. El resultado fue un compromiso deliberado entre estabilidad y margen de maniobra.",
-            "**El diseño tiene tres piezas y conviene verlas juntas.** Las monedas se fijaban al **dólar** y el dólar al **oro a 35 dólares la onza**, con lo que había tipos fijos pero **ajustables**: un país con un desequilibrio fundamental podía devaluar, con autorización del Fondo Monetario Internacional. Los **movimientos de capital estaban restringidos**, lo que era una novedad radical frente a 1913. Y se crearon instituciones para gestionar el sistema: el FMI para los desequilibrios de balanza de pagos y el Banco Mundial para la reconstrucción.",
+            "**El diseño tiene tres piezas y conviene verlas juntas.** Las monedas se fijaban al **dólar** y el dólar al **oro a 35 dólares por onza troy para las autoridades monetarias extranjeras**, con lo que había tipos fijos pero **ajustables**: un país con un desequilibrio fundamental podía devaluar, previa consulta con el FMI y, cuando procediera, con su conformidad. Los **movimientos de capital estaban restringidos**, lo que era una novedad radical frente a 1913. Y se crearon instituciones para gestionar el sistema: el FMI para los desequilibrios de balanza de pagos y el Banco Mundial para la reconstrucción.",
             "**Esa combinación es una respuesta concreta al trilema de la ficha 3.10, y es la que explica todo lo demás.** Al restringir la movilidad de capitales se libera el vértice que el patrón oro había sacrificado: **se pueden tener tipos fijos y política monetaria propia a la vez**. Los gobiernos podían por tanto perseguir el pleno empleo sin que una salida de capitales les forzara la mano. La contrapartida —hoy poco intuitiva— era un mundo con controles de cambios, autorizaciones para invertir fuera y límites a lo que un turista podía sacar del país.",
             "**Los resultados fueron extraordinarios y conviene no atribuirlos solo al sistema monetario.** Europa occidental creció alrededor de un 4 % anual per cápita entre 1950 y 1973, Japón cerca del 8 %, y el desempleo se mantuvo en niveles que hoy parecen inverosímiles. Pero buena parte de ese crecimiento fue **convergencia**: reconstruir capital destruido, absorber la tecnología estadounidense acumulada durante décadas y trasladar mano de obra de la agricultura a la industria dan tasas altas que no pueden mantenerse indefinidamente. Es el mecanismo de convergencia condicional de la ficha 3.09, y explica por qué el crecimiento se desacelera al agotarse la brecha, no porque algo se rompiera.",
-            "**El sistema tenía sin embargo una contradicción interna que se señaló muy pronto.** El **dilema de Triffin** dice lo siguiente: el mundo necesitaba dólares para comerciar y para acumular reservas, y la única forma de proporcionarlos era que Estados Unidos tuviera déficit exterior. Pero cuantos más dólares circulaban fuera frente a un stock de oro que crecía muy despacio, **menos creíble era la promesa de convertirlos a 35 dólares la onza**. La liquidez del sistema y su credibilidad eran objetivos incompatibles, y no había forma de tener las dos.",
+            "**El sistema tenía sin embargo una contradicción interna que se señaló muy pronto.** El **dilema de Triffin** dice lo siguiente: el mundo necesitaba dólares para comerciar y para acumular reservas, y su provisión elevaba los pasivos líquidos de Estados Unidos frente al exterior. Podían crecer por salidas de capital aun con superávit por cuenta corriente. Pero cuantos más dólares circulaban fuera frente a un stock de oro que crecía muy despacio, **menos creíble era la promesa de convertirlos a 35 dólares la onza**. La liquidez del sistema y su credibilidad eran objetivos incompatibles, y no había forma de tener las dos.",
             "**El desenlace siguió esa lógica.** Los gastos de la guerra de Vietnam y los programas sociales de los años sesenta aceleraron la emisión estadounidense, la inflación empezó a subir y varios países —Francia de forma notoria— comenzaron a pedir oro a cambio de sus dólares. En **agosto de 1971** Estados Unidos suspendió la convertibilidad, y tras un intento fallido de reajustar las paridades, en **1973** las principales monedas pasaron a flotar. El sistema no fue derrotado por una crisis externa: **murió de su propia contradicción**, tal como se había previsto.",
             "**Lo que vino después reorganizó el trilema otra vez.** Con tipos flotantes se puede tener movilidad de capitales y política monetaria propia, que es la combinación dominante desde entonces. La zona euro eligió lo contrario para sus miembros —tipo irrevocablemente fijo y capitales libres, luego sin política monetaria nacional—, que es la posición del patrón oro con otro nombre y con las consecuencias que estudia la ficha 10.09. Conviene retener que **ninguna de las tres combinaciones es superior en abstracto**: cada una sacrifica algo, y la historia del siglo XX es en buena medida la de países cambiando de vértice cuando el sacrificio se vuelve insoportable.",
           ],
@@ -38,9 +38,9 @@ export default {
             { nom: "Arquitectura del sistema", sub: "Doble anclaje: monedas al dólar, dólar al oro.", cols: ["moneda → dólar → oro a 35 $/onza"] },
             { nom: "Fijo pero ajustable", sub: "La diferencia clave con el patrón oro.", cols: ["devaluación permitida ante desequilibrio fundamental"] },
             { nom: "Solución del trilema", sub: "Se sacrifica la movilidad de capitales.", cols: ["tipo fijo $+$ política monetaria propia $\\Rightarrow$ control de capitales"] },
-            { nom: "Dilema de Triffin", sub: "Liquidez y credibilidad son incompatibles.", cols: ["dar liquidez exige déficit; el déficit mina la convertibilidad"] },
+            { nom: "Dilema de Triffin", sub: "Liquidez y credibilidad son incompatibles.", cols: ["más pasivos en dólares frente al mismo oro reducen la cobertura"] },
             { nom: "Cobertura de la promesa", sub: "Se degrada sola si los dólares crecen.", cols: ["$\\dfrac{\\text{oro}}{\\text{dólares en manos extranjeras}}$ ↓"] },
-            { nom: "Convergencia condicional", sub: "Por qué crecer es más fácil desde atrás.", cols: ["cuanto mayor la brecha con el líder, mayor g"] },
+            { nom: "Convergencia condicional", sub: "Por qué crecer es más fácil desde atrás.", cols: ["a igual estado estacionario, mayor distancia inicial puede implicar mayor crecimiento"] },
             { nom: "Aritmética del alcance", sub: "Cuánto tarda un país en acercarse.", cols: ["$\\text{ratio}_t = \\text{ratio}_0 \\left(\\dfrac{1+g}{1+g^*}\\right)^t$"] },
           ],
         },
@@ -67,8 +67,8 @@ export default {
               nombre: "Seguidor al 4 %",
               color: "acento",
               grosor: 2.6,
-              etiquetaEn: [40, 87.4],
-              puntos: [[0, 40], [5, 44.1], [10, 48.6], [15, 53.5], [20, 59], [23, 62.5], [25, 65.1], [30, 71.6], [35, 79], [40, 87.4]],
+              etiquetaEn: [40, 87],
+              puntos: [[0, 40], [5, 44.1], [10, 48.6], [15, 53.5], [20, 59], [23, 62.5], [25, 65], [30, 71.6], [35, 78.9], [40, 87]],
             },
             {
               nombre: "El líder",
@@ -97,7 +97,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Segundo, la trampa de Triffin en aritmética.** Estados Unidos debía suministrar dólares al resto del mundo, y solo podía hacerlo teniendo déficit exterior. Supongamos que los dólares en manos extranjeras crecen a un ritmo modesto del **5 % anual** mientras el stock de oro permanece prácticamente constante. La promesa de convertir a 35 dólares la onza se va vaciando de contenido sola.",
+            "**Segundo, la trampa de Triffin en aritmética.** Estados Unidos debía suministrar dólares al resto del mundo, lo que aumentaba sus pasivos líquidos exteriores. Supongamos que los dólares en manos extranjeras crecen a un ritmo modesto del **5 % anual** mientras el stock de oro permanece prácticamente constante. La promesa de convertir a 35 dólares la onza se va vaciando de contenido sola.",
           ],
         },
         {
@@ -110,7 +110,7 @@ export default {
             ["15", "48 %"],
             { celdas: ["20", "38 %"], clase: "total" },
           ],
-          nota: "En veinte años la cobertura cae al **38 %** de la inicial **sin que nadie haga nada mal**: basta con que el sistema funcione según su diseño. Ahí está la contradicción que Triffin señaló ya en 1960: **si Estados Unidos deja de tener déficit, el mundo se queda sin liquidez; si lo mantiene, la convertibilidad deja de ser creíble**. No hay una política intermedia que resuelva ambas cosas, porque son incompatibles por construcción. Cuando la aritmética se volvió evidente y varios países empezaron a pedir oro, el desenlace de 1971 solo era cuestión de fecha.",
+          nota: "En veinte años la cobertura cae al **38 %** de la inicial **sin que nadie haga nada mal**: basta con que el sistema funcione según su diseño. El ejemplo ilustra el dilema de Triffin. La demanda mundial de reservas favorecía la acumulación de pasivos en dólares, pero una cobertura decreciente debilitaba la confianza en la conversión al oro.",
         },
       ],
     },
@@ -139,7 +139,7 @@ export default {
             { t: "Creer que Bretton Woods era un patrón oro", d: "Se le parecía en el anclaje último, pero tenía dos diferencias decisivas: las paridades eran ajustables ante un desequilibrio fundamental, y los movimientos de capital estaban restringidos. Eso último es lo que liberaba la política monetaria nacional, que es justo lo que el patrón oro impedía." },
             { t: "Atribuir el crecimiento de la edad de oro solo al sistema monetario", d: "Buena parte fue convergencia tecnológica y reasignación de trabajadores de la agricultura a la industria, más energía barata y demografía favorable. El marco monetario ayudó, pero un país que parte muy por detrás crece deprisa por razones que se agotan solas al estrecharse la brecha." },
             { t: "Interpretar la desaceleración posterior a 1973 como un fracaso", d: "Al reducirse la brecha con el líder, el mecanismo de convergencia se agota por construcción y las tasas caen sin que nada se haya roto. Distinguir la parte de la desaceleración que es agotamiento de la convergencia de la que sí requiere explicación es el primer paso de cualquier diagnóstico serio del periodo." },
-            { t: "Pensar que el sistema cayó por una crisis externa", d: "Murió de una contradicción interna señalada por Triffin en 1960: dar liquidez al mundo exigía déficit estadounidense, y el déficit vaciaba de credibilidad la convertibilidad a 35 dólares la onza. No hay política intermedia que resuelva ambas cosas, porque son incompatibles por diseño." },
+            { t: "Pensar que el sistema cayó por una crisis externa", d: "Murió de una contradicción interna señalada por Triffin en 1960: el crecimiento de los pasivos exteriores en dólares frente a un volumen de oro casi fijo vaciaba de credibilidad la convertibilidad a 35 dólares la onza. No hay política intermedia que resuelva ambas cosas, porque son incompatibles por diseño." },
             { t: "Olvidar que los controles de capital eran la pieza central", d: "Sin ellos, tipo fijo y política monetaria propia son incompatibles, que es el trilema. Un mundo con autorizaciones para invertir fuera y límites a la divisa que podía sacar un turista resulta hoy inimaginable, y era la condición técnica de todo lo demás." },
             { t: "Invocar la edad de oro como receta de política", d: "Varias de sus causas eran irrepetibles: la brecha tecnológica que se cerró, el petróleo barato, la demografía favorable y la demanda embalsada tras quince años de depresión y guerra. Repetir las políticas sin las condiciones no reproduce los resultados." },
             { t: "Suponer que existe una solución óptima del trilema", d: "Cada vértice sacrifica algo: Bretton Woods la libertad de capitales, el patrón oro y el euro la política monetaria nacional, la flotación la estabilidad del tipo de cambio. La historia monetaria del siglo XX es la de países cambiando de vértice cuando el sacrificio se vuelve insoportable, no la de un régimen superior a los demás." },
@@ -157,10 +157,10 @@ export default {
           ],
           lista: [
             "El primer **Sistema de Cuentas Nacionales** de Naciones Unidas se publica en 1953 y establece la armonización internacional que después heredarán el SNA de 1968 y 1993 y el **SEC 2010** de la ficha 10.06. La motivación fue práctica: el FMI necesitaba comparar balanzas de pagos y el Plan Marshall exigía repartir ayuda según necesidades medibles.",
-            "La **balanza de pagos** adquiere su forma actual precisamente porque el sistema de Bretton Woods obligaba a vigilarla: un desequilibrio fundamental era la condición para autorizar una devaluación, y había que poder demostrarlo con cifras. La estructura de cuenta corriente, capital y financiera de la ficha 3.10 responde a esa exigencia institucional.",
+            "Los manuales de **balanza de pagos** del FMI facilitaron la comparación de desequilibrios exteriores. La presentación moderna en tres cuentas es posterior.",
             "Las **reservas internacionales** pasan a ser una partida vigilada y publicada, y su composición —oro frente a divisas— es exactamente el objeto del dilema de Triffin. Hoy figuran en las cuentas financieras del banco central con la lógica de sectores de la ficha 10.06.",
             "Las **comparaciones internacionales de renta** se sistematizan en este periodo con los primeros programas de paridad de poder adquisitivo, sin los cuales la afirmación «Europa está al 40 % del nivel estadounidense» no significaría nada. Es el problema que la ficha 10.07 señala para las comparaciones de nivel, abordado por primera vez de forma organizada.",
-            "Y los **controles de capital** dejan una huella estadística curiosa: mientras existieron, las cuentas financieras eran mucho más fáciles de cuadrar, porque casi todos los flujos pasaban por canales autorizados y registrados. La discrepancia entre la cuenta de capital y la financiera que la ficha 10.06 mencionaba creció al liberalizarse los movimientos.",
+            "Los **controles de capital** ayudaban a registrar las operaciones autorizadas, aunque podían incentivar la evasión. En balanza de pagos, los errores y omisiones concilian el saldo financiero con la suma de las cuentas corriente y de capital.",
           ],
           cierre:
             "El hilo con la ficha anterior es directo: si la Depresión creó la contabilidad nacional, **Bretton Woods la internacionalizó**. Que hoy se puedan comparar las cuentas de España y de Alemania es consecuencia de que en 1944 alguien necesitó comparar desequilibrios exteriores para decidir quién podía devaluar.",
@@ -173,10 +173,10 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿En qué se diferenciaba Bretton Woods del patrón oro?", a: "En dos cosas decisivas. Las paridades eran ajustables ante un desequilibrio fundamental, con autorización del FMI, en lugar de irrevocables. Y los movimientos de capital estaban restringidos, lo que liberaba el vértice del trilema que el patrón oro sacrificaba: permitía tener tipo fijo y política monetaria propia al mismo tiempo." },
-            { q: "Un país al 40 % del líder crece al 4 % y el líder al 2 %. ¿Dónde está tras 23 años?", a: "Al 62,5 % del nivel del líder. Dos puntos de crecimiento diferencial sostenidos durante una generación explican por sí solos el acercamiento de Europa occidental a Estados Unidos entre 1950 y 1973. No hace falta invocar nada milagroso: es aritmética de crecimiento compuesto." },
+            { q: "¿En qué se diferenciaba Bretton Woods del patrón oro?", a: "En dos cosas decisivas. Las paridades eran ajustables ante un desequilibrio fundamental, previa consulta con el FMI y, cuando procediera, con su conformidad, en lugar de irrevocables. Y los movimientos de capital estaban restringidos, lo que liberaba el vértice del trilema que el patrón oro sacrificaba: permitía tener tipo fijo y política monetaria propia al mismo tiempo." },
+            { q: "Un país al 40 % del líder crece al 4 % y el líder al 2 %. ¿Dónde está tras 23 años?", a: "Al 62,5 % del nivel del líder. El cálculo reproduce un caso hipotético con tasas constantes. No hace falta invocar nada milagroso: es aritmética de crecimiento compuesto." },
             { q: "¿Por qué la desaceleración posterior a 1973 no prueba que algo se rompiera?", a: "Porque buena parte del crecimiento anterior era convergencia: adoptar tecnología ya inventada y trasladar trabajadores de la agricultura a la industria. Ambos mecanismos se agotan solos al estrecharse la brecha y al vaciarse el campo. Una desaceleración es la predicción del propio modelo, no un síntoma de fracaso." },
-            { q: "¿En qué consiste el dilema de Triffin?", a: "El mundo necesitaba dólares para comerciar y acumular reservas, y solo podía obtenerlos si Estados Unidos tenía déficit exterior. Pero cuantos más dólares circulaban frente a un stock de oro casi fijo, menos creíble era convertirlos a 35 dólares la onza. Con los dólares exteriores creciendo un 5 % anual, la cobertura cae al 38 % en veinte años sin que nadie haga nada mal." },
+            { q: "¿En qué consiste el dilema de Triffin?", a: "El mundo necesitaba dólares para comerciar y acumular reservas, lo que incrementaba los pasivos líquidos estadounidenses en el exterior. Pero cuantos más dólares circulaban frente a un stock de oro casi fijo, menos creíble era convertirlos a 35 dólares la onza. Con los dólares exteriores creciendo un 5 % anual, la cobertura cae al 38 % en veinte años sin que nadie haga nada mal." },
             { q: "¿Qué papel jugaban los controles de capital?", a: "Eran la pieza técnica que hacía posible el resto. Sin ellos, tipo fijo y política monetaria propia son incompatibles por el trilema. Con ellos, los gobiernos podían perseguir el pleno empleo sin que una salida de capitales les forzara la mano, a costa de un mundo con autorizaciones para invertir fuera y límites a la divisa de los viajeros." },
             { q: "¿Sirve la edad de oro como receta de política económica?", a: "Solo en parte. Varias de sus causas eran irrepetibles: la brecha tecnológica que se cerró, el trasvase de la agricultura a la industria, la energía barata, la demografía favorable y la demanda embalsada tras quince años de depresión y guerra. El marco institucional sí fue una elección, y esa parte es discutible; el resto no se puede convocar por decreto." },
           ],
@@ -234,7 +234,7 @@ export default {
                 "Las tensiones cambiarias existieron y son un síntoma del problema de fondo, no su origen.",
                 "El oro no se agotó: lo que se agotó fue la credibilidad de convertir dólares en oro a la paridad pactada.",
                 "El choque del petróleo llegó después de la suspensión de la convertibilidad, no antes.",
-                "Por una contradicción interna: dar liquidez al mundo exigía déficit estadounidense, y ese déficit vaciaba de credibilidad la convertibilidad del dólar. Triffin lo señaló en 1960, más de una década antes del colapso: el sistema necesitaba para funcionar justamente lo que lo destruía.",
+                "Por una contradicción interna: el crecimiento de los pasivos exteriores frente a un volumen de oro casi fijo vaciaba de credibilidad la convertibilidad del dólar. Triffin lo señaló en 1960, más de una década antes del colapso: el sistema necesitaba para funcionar justamente lo que lo destruía.",
               ],
             },
             {
@@ -243,7 +243,7 @@ export default {
                 "Sí, pero solo para economías grandes y diversificadas",
                 "No, porque el trilema solo se aplica a economías emergentes",
                 "Sí: la flotación con capitales libres, que es la combinación dominante",
-                "No: cada opción sacrifica algo, y elegir depende de qué",
+                "No. La elección depende del objetivo que se prefiera sacrificar",
               ],
               correcta: 3,
               porque: [

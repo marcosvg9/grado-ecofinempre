@@ -35,16 +35,16 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Incidencia legal", sub: "Lo único que decide la ley.", cols: ["quién ingresa el tributo"] },
+            { nom: "Incidencia legal", sub: "Obligación formal de ingreso.", cols: ["quién ingresa el tributo"] },
             { nom: "Incidencia económica", sub: "Soporta la carga quien menos puede escapar.", cols: ["$\\dfrac{\\text{carga sobre demanda}}{\\text{carga sobre oferta}} = \\dfrac{\\varepsilon_s}{\\varepsilon_d}$"] },
             { nom: "Cuña fiscal", sub: "La distancia entre coste y salario neto.", cols: ["$\\dfrac{\\text{coste empresarial} - \\text{salario neto}}{\\text{coste empresarial}}$"] },
             { nom: "Tipo marginal", sub: "Gobierna los incentivos.", cols: ["impuesto sobre el último euro"] },
             { nom: "Tipo medio efectivo", sub: "Gobierna la carga real.", cols: ["$\\dfrac{\\text{cuota}}{\\text{base}}$"] },
             { nom: "Progresividad", sub: "El tipo medio crece con la base.", cols: ["$\\dfrac{d(\\text{tipo medio})}{d(\\text{base})} > 0$"] },
-            { nom: "IVA sobre renta", sub: "Regresivo sobre renta anual.", cols: ["$\\dfrac{\\text{cuota}}{\\text{renta}}$ decrece al subir la renta"] },
+            { nom: "IVA sobre renta", sub: "En el ejemplo, donde cae la propensión media a consumir.", cols: ["$\\dfrac{\\text{cuota}}{\\text{renta}}$ decrece al subir la renta"] },
             { nom: "IVA sobre consumo", sub: "Proporcional dentro de cada tipo.", cols: ["$\\dfrac{\\text{cuota}}{\\text{consumo}}$ constante"] },
-            { nom: "Presión fiscal", sub: "Mide ingresos, no esfuerzo ni tipos.", cols: ["$\\dfrac{\\text{Ingresos públicos}}{\\mathrm{PIB}}$"] },
-            { nom: "Esfuerzo fiscal", sub: "Corrige por el nivel de renta del país.", cols: ["$\\dfrac{\\text{presión fiscal}}{\\text{PIB per cápita relativo}}$"] },
+            { nom: "Presión fiscal", sub: "Mide ingresos, no esfuerzo ni tipos.", cols: ["$\\dfrac{\\text{Impuestos y cotizaciones obligatorias}}{\\mathrm{PIB}}$"] },
+            { nom: "Esfuerzo fiscal", sub: "Índice ilustrativo sensible al denominador y a la referencia elegida.", cols: ["$\\dfrac{\\text{presión fiscal}}{\\text{PIB per cápita relativo}}$"] },
           ],
         },
       ],
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Primero, la cuña.** Un trabajador cuesta a su empresa **40.000 € al año**. Seguimos el dinero hasta su cuenta corriente con una cotización empresarial del 30 %, una del trabajador del 6,35 % y un tipo medio efectivo de IRPF del 15 %.",
+            "**Primero, la cuña.** Un trabajador cuesta a su empresa **40.000 € al año**. Seguimos el dinero hasta su cuenta corriente con una cotización empresarial del 30 %, una del trabajador del 6,35 % y un tipo medio efectivo de IRPF del 15 %. Los tipos son supuestos y la base del impuesto se simplifica. Se calcula sin redondear hasta el final.",
           ],
         },
         {
@@ -167,9 +167,9 @@ export default {
           ],
           lista: [
             "Los **impuestos sobre productos** —IVA e impuestos especiales— son la diferencia entre valorar la producción a **precios básicos** y a **precios de mercado**. Por eso el PIB a precios de mercado supera al valor añadido a precios básicos, y por eso la ficha 10.07 los suma explícitamente al pasar de uno a otro. Es la cuña de la ficha 1.03 incorporada al sistema contable.",
-            "Las **cotizaciones sociales** forman parte de la **remuneración de asalariados** en la cuenta de explotación, incluidas las llamadas a cargo de la empresa. Es decir, la contabilidad nacional las trata como parte del coste del trabajo y no como un impuesto separado, lo cual es coherente con el análisis de incidencia de esta ficha.",
+            "En la cuenta de explotación, la remuneración de asalariados comprende los sueldos y salarios brutos (D.11), incluidas las cuotas retenidas al trabajador, y las cotizaciones sociales a cargo del empleador (D.12). En la distribución secundaria se registran las cotizaciones sociales netas (D.61).",
             "Los **impuestos corrientes sobre la renta y el patrimonio** aparecen en la **cuenta de distribución secundaria de la renta** —ficha 10.06—, que es donde se pasa de la renta primaria a la renta disponible. Ahí es donde la contabilidad nacional registra la redistribución, y donde se ve el efecto conjunto de impuestos directos y prestaciones.",
-            "La **presión fiscal** que se cita en los debates es el cociente entre los ingresos públicos del SEC y el PIB, y su comparabilidad internacional depende de convenciones: cómo se traten las cotizaciones a sistemas obligatorios privados, o si las prestaciones se pagan brutas y luego se gravan, altera el numerador varios puntos sin que cambie nada real.",
+            "La **presión fiscal** relaciona los impuestos y cotizaciones obligatorias con el PIB. No incluye todos los ingresos públicos. Al comparar fuentes conviene comprobar en particular cómo tratan las cotizaciones imputadas.",
             "Y la **economía no observada** se estima e incorpora al PIB según obliga el SEC 2010, lo que produce una consecuencia que sorprende: **incluirla eleva el denominador de la presión fiscal y por tanto la reduce**, aunque no genere recaudación. Parte de la brecha de presión fiscal española frente a sus vecinos es atribuible a ese efecto.",
           ],
           cierre:
@@ -216,7 +216,7 @@ export default {
               ],
             },
             {
-              q: "Se discute la carga fiscal sobre el trabajo hablando del IRPF. ¿Qué se deja fuera?",
+              q: "En la nómina del ejemplo, ¿qué parte de la cuña se omite si solo se considera el IRPF?",
               opciones: [
                 "El IVA que el trabajador paga después al consumir su salario",
                 "Nada relevante: el IRPF es el impuesto que grava el salario",
@@ -227,12 +227,12 @@ export default {
               porque: [
                 "El IVA es un impuesto sobre el consumo posterior, no parte de la cuña sobre el trabajo.",
                 "El IRPF grava el salario, y no es lo único que separa el coste del trabajador de lo que llega a su bolsillo.",
-                "Las cotizaciones sociales, que en el ejemplo aportan el 72 % de la cuña frente al 28 % del IRPF. El debate público invierte las proporciones, en parte porque la cotización empresarial no aparece en la nómina y por tanto es invisible para quien la soporta.",
+                "En este ejercicio las cotizaciones suman 11.184,62 €, en torno al 72 % de la cuña. El reparto depende del salario y de los tipos.",
                 "El tramo autonómico ya forma parte del IRPF: no es una figura distinta.",
               ],
             },
             {
-              q: "«El IVA es regresivo.» ¿Es cierto?",
+              q: "Con el tipo uniforme y los consumos del ejemplo, ¿es regresivo el IVA?",
               opciones: [
                 "No: los tipos reducidos sobre alimentos lo hacen progresivo",
                 "Sí, sin matices: todos pagan el mismo tipo con independencia de su renta",
@@ -248,17 +248,17 @@ export default {
               ],
             },
             {
-              q: "¿Es un tipo reducido de IVA un buen instrumento redistributivo?",
+              q: "¿Qué límite tiene bajar el IVA como ayuda focalizada si se traslada íntegramente a precios y se mantienen las compras?",
               opciones: [
-                "Sí: abarata bienes básicos que pesan más en el presupuesto de los hogares pobres",
-                "Sí, siempre que se apliquen solo a alimentos y medicamentos",
-                "No: benefician más en euros a quien más consume, que suele ser quien más renta tiene",
-                "Es indiferente: el IVA no admite finalidad redistributiva",
+                "Que los hogares de menor renta nunca compran bienes básicos",
+                "Que el ahorro en euros es idéntico para todos los hogares",
+                "Que ahorra más euros quien más gasta en los productos afectados",
+                "Es indiferente: el IVA nunca altera la distribución de la renta",
               ],
               correcta: 2,
               porque: [
-                "Pesan más en proporción, sí, y la transferencia en euros va mayoritariamente a los hogares que más gastan.",
-                "Restringir la lista no cambia el mecanismo: quien más compra, más se ahorra.",
+                "Los bienes básicos pueden pesar mucho en presupuestos bajos.",
+                "El ahorro depende del importe de las compras afectadas.",
                 "En el ejemplo de la ficha, el hogar de 120.000 € paga cuatro veces más IVA que el de renta baja: un tipo reducido le ahorra a él cuatro veces más dinero.",
                 "Admite finalidad redistributiva; lo que ocurre es que la persigue mal comparado con una transferencia directa.",
               ],

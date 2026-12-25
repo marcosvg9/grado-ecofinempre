@@ -5,7 +5,7 @@ export default leccion("19.03", {
   requiere: "19.01 Huellas digitales · 19.02 Firma digital", abre: "14.10 Protección de datos · 10.10 Revisiones",
   texto: [
     "El **cifrado simétrico** permite a quienes comparten una clave proteger y recuperar un mensaje. Un esquema de cifrado autenticado como AES-GCM incorpora una etiqueta de autenticación. La aplicación solo debe entregar el contenido cuando la comprobación final haya tenido éxito.",
-    "Cada operación de cifrado con una misma clave exige un vector de inicialización (IV) único. Se guarda junto al resultado para poder descifrarlo. La clave sí debe permanecer protegida y accesible únicamente para los participantes autorizados.",
+    "Cada cifrado con una misma clave exige un vector de inicialización (IV) único. El IV puede guardarse junto al resultado. La clave debe mantenerse protegida y accesible solo a participantes autorizados. Para reproducir la apertura hay que conservar también la etiqueta y los bytes exactos de los datos adicionales.",
     "Hay metadatos que interesa autenticar aunque se transmitan en claro. Por ejemplo, el período y la edición de un informe se pueden vincular al mensaje como **datos adicionales autenticados**. Si el lector utiliza una edición diferente a la asociada al enviar, la operación de apertura falla. Para controlar la vigencia, el destinatario también debe saber qué edición esperaba recibir.",
     "Cualquier participante con la clave compartida podría generar un mensaje válido. Si hace falta atribuir el documento a un editor concreto, combina este mecanismo con la firma de 19.02 y con una gestión adecuada de identidades."
   ],
@@ -18,7 +18,7 @@ export default leccion("19.03", {
   puente: "Antes de difundir una estimación trimestral, limita el acceso a los agregados en preparación. Después de la difusión, conserva la versión publicada y documenta cada revisión. El cifrado del envío y la evaluación del secreto estadístico del contenido resuelven problemas diferentes.",
   preguntas: [["¿Qué debe conservar el receptor para abrir el ejemplo?", "La clave autorizada, el IV, el texto cifrado con su etiqueta y los mismos datos adicionales autenticados."],["¿Qué información podría permanecer visible?", "Por ejemplo, el período asociado como dato adicional. El sistema protege su integridad sin ocultarlo."],["¿Qué hacer si falla la autenticación?", "Interrumpir la entrega y revisar con el emisor autorizado la versión, el contexto y las credenciales aplicables."]],
   test: [
-    ["¿Qué protege la confidencialidad de un informe durante una entrega?",1,
+    ["¿Qué medida protege la confidencialidad del contenido del informe durante la entrega?",1,
       ["Una huella publicada junto al documento","La huella permite contrastar los bytes."],["Cifrarlo con la clave protegida","Solo quien tenga acceso autorizado a la clave podrá recuperar el contenido."],["Una firma digital sobre el texto en claro","La firma deja el contenido legible."],["Especificar la fecha de publicación","La fecha no restringe la lectura."]],
     ["El trimestre se incluye como dato adicional autenticado. ¿Qué ocurre si el receptor proporciona otro trimestre?",3,
       ["Se recupera una versión histórica","El cifrado no archiva ediciones."],["Se actualiza la etiqueta automáticamente","La apertura comprueba la etiqueta recibida."],["Se obtiene el informe con la fecha nueva","El contexto tiene que coincidir."],["Falla la autenticación","Los datos adicionales forman parte de la comprobación."]],

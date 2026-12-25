@@ -21,7 +21,7 @@ export default {
             "De ahí sale la primera consecuencia. Si la demanda de la empresa es horizontal al precio de mercado, cada unidad adicional aporta exactamente ese precio, de modo que **el ingreso marginal coincide con el precio**. Y como el beneficio se maximiza donde el ingreso marginal iguala al coste marginal, la condición de la empresa competitiva es **P = CMg**. Esto no se supone en ninguna parte: se deduce. Es la diferencia con el monopolio de la ficha siguiente, donde el ingreso marginal está por debajo del precio y la igualdad se rompe.",
             "La **curva de oferta de la empresa** es entonces su curva de coste marginal, pero solo en el tramo creciente y solo por encima del mínimo del coste variable medio: por debajo de ese punto la respuesta óptima es no producir, según la condición de cierre de la ficha 2.05. La **oferta de la industria a corto plazo** se obtiene sumando **horizontalmente** —cantidades, no precios— las ofertas de un número de empresas que está fijo, y su cruce con la demanda de mercado determina el precio.",
             "El **largo plazo** cambia el problema, porque el número de empresas deja de estar dado. Si al precio vigente hay beneficio económico positivo, entran empresas; la oferta se desplaza a la derecha y el precio cae. Si hay pérdidas, salen; la oferta se contrae y el precio sube. El proceso solo se detiene cuando el beneficio económico es nulo, y eso ocurre exactamente cuando el precio iguala al **mínimo del coste medio**. Como además sigue cumpliéndose P = CMg, en el largo plazo se satisface la doble condición **P = CMg = mín CMe**, y de ella se sigue un resultado notable: **cada empresa acaba produciendo a su escala eficiente**, aquella en la que el coste medio es el más bajo posible. Nadie lo ha planificado.",
-            "Eso permite dibujar la **curva de oferta de la industria a largo plazo**, y su forma sorprende la primera vez. Si los precios de los factores no cambian al crecer el sector —lo que se llama una **industria de costes constantes**—, la curva es **horizontal** al nivel del mínimo coste medio. Un aumento permanente de la demanda no altera el precio de largo plazo: altera el **número de empresas**. Toda la subida de precio es un fenómeno transitorio de corto plazo que la entrada deshace. Si en cambio la expansión del sector encarece algún factor específico, la industria es de **costes crecientes** y la curva de largo plazo tiene pendiente positiva, aunque siempre más plana que la de corto plazo.",
+            "Eso permite dibujar la **curva de oferta de la industria a largo plazo**, y su forma sorprende la primera vez. Si los precios de los factores no cambian al crecer el sector —lo que se llama una **industria de costes constantes**—, la curva es **horizontal** al nivel del mínimo coste medio. Un aumento permanente de la demanda no altera el precio de largo plazo: altera el **número de empresas**. Toda la subida de precio es un fenómeno transitorio de corto plazo que la entrada deshace. Si en cambio la expansión del sector encarece algún factor específico, la industria es de **costes crecientes** y la curva de largo plazo tiene pendiente positiva, a menudo más plana que la de corto plazo.",
             "Y queda el juicio de valor. En el equilibrio competitivo el precio iguala al coste marginal, lo que significa que **se produce toda unidad que un comprador valora por encima de lo que cuesta fabricarla, y ninguna más**: el excedente total es máximo, en el sentido de la ficha 1.04. Es un resultado potente y por eso el modelo se usa como vara de medir. Pero conviene retener sus dos límites. El primero: **eficiencia no es equidad**, porque el reparto del excedente depende de la distribución inicial y el modelo no dice nada de eso. El segundo, más incómodo: en competencia perfecta **nadie tiene incentivo ni margen para innovar**, porque el beneficio extraordinario es cero por construcción y la información es completa. La innovación de la ficha 9.10 necesita precisamente las imperfecciones que este modelo elimina.",
           ],
         },
@@ -36,7 +36,7 @@ export default {
           filas: [
             { nom: "Demanda que afronta la empresa", sub: "Horizontal: elasticidad infinita al precio de mercado.", cols: ["P = P* para cualquier q"] },
             { nom: "Ingreso marginal", sub: "Solo en competencia coincide con el precio.", cols: ["$\\mathrm{IMg} = \\dfrac{d(Pq)}{dq} = P$"] },
-            { nom: "Condición de óptimo de la empresa", sub: "Con el coste marginal en su tramo creciente.", cols: ["P = CMg(q)"] },
+            { nom: "Condición de óptimo de la empresa", sub: "Con el coste marginal en su tramo creciente.", cols: ["P = CMg(q) en un óptimo interior del tramo creciente"] },
             { nom: "Curva de oferta de la empresa", sub: "El coste marginal truncado por la condición de cierre.", cols: ["$q(P)$ tal que $P = \\mathrm{CMg}$, si $P \\geq \\min \\mathrm{CVMe}$"] },
             { nom: "Oferta de la industria a corto plazo", sub: "Suma horizontal con n dado.", cols: ["$Q(P) = n\\,q(P)$"] },
             { nom: "Beneficio económico", sub: "Distancia vertical entre precio y coste medio.", cols: ["$B = (P - \\mathrm{CMe})\\,q$"] },
@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Retomamos la función de costes de la ficha anterior, $\\mathrm{CT}(q) = 100 + 2q + 0{,}05q^2$, y suponemos que todas las empresas del sector son idénticas. De ahí, $\\mathrm{CMg} = 2 + 0{,}1q$, y despejando se obtiene la oferta individual: $q = 10(P - 2)$. El coste medio alcanza su mínimo de **6,47** en $q = 44{,}72$, como se calculó en la ficha 2.05.",
+            "Retomamos la función de costes de la ficha anterior, $\\mathrm{CT}(q) = 100 + 2q + 0{,}05q^2$, y suponemos que todas las empresas del sector son idénticas. De ahí, $\\mathrm{CMg} = 2 + 0{,}1q$, y despejando se obtiene la oferta individual: $q = \\max\\{0,10(P - 2)\\}$. El coste medio alcanza su mínimo de **6,47** en $q = 44{,}72$, como se calculó en la ficha 2.05.",
           ],
         },
         {
@@ -122,7 +122,7 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Fase", "Empresas", "Precio", "Cantidad total", "Por empresa", "Beneficio unitario"],
+          cabecera: ["Fase", "Empresas", "Precio", "Cantidad total", "Por empresa", "Beneficio por empresa"],
           filas: [
             ["1. Punto de partida (corto plazo)", "80", "6,60", "3.680", "46,0", "5,8"],
             ["2. Después de la entrada (largo plazo)", "82", "6,51", "3.698", "45,1", "1,7"],
@@ -147,10 +147,10 @@ export default {
           tipo: "parrafos",
           items: [
             "Pocos mercados reales se parecen tanto al modelo de esta ficha como el mercado mayorista eléctrico, y ninguno genera tanto malentendido público. Merece la pena recorrerlo con las herramientas que acabamos de montar.",
-            "**El producto es genuinamente homogéneo.** Un megavatio-hora es indistinguible de otro, no admite marca ni diferenciación, y el comprador es indiferente a quién lo generó. Ese supuesto, que en casi cualquier otro sector es una idealización, aquí se cumple casi literalmente.",
-            "**La casación es marginalista por diseño.** Las ofertas de venta se ordenan de menor a mayor precio y se van aceptando hasta cubrir la demanda prevista; **la última oferta aceptada fija el precio que cobran todas**. Como a cada tecnología le conviene ofertar en torno a su coste variable —por debajo perdería dinero produciendo, por encima se arriesga a no ser despachada—, el resultado es que el precio tiende a igualar el **coste marginal de la última tecnología necesaria**. Es la condición P = CMg de esta ficha, implementada como regla de subasta.",
+            "**El producto es genuinamente homogéneo.** Dentro de la misma zona y periodo de entrega, un megavatio-hora es indistinguible de otro, no admite marca ni diferenciación, y el comprador es indiferente a quién lo generó. Ese supuesto, que en casi cualquier otro sector es una idealización, aquí se cumple casi literalmente.",
+            "**La casación diaria es marginalista.** En el ejemplo simplificado con ofertas divisibles, las curvas agregadas de compra y venta determinan el precio para cada zona y periodo de entrega. Con empresas precio-aceptantes y sin restricciones adicionales, la oferta marginal puede reflejar el coste incremental, incluido el de oportunidad. En la práctica, el acoplamiento europeo incorpora límites de interconexión y ofertas complejas.",
             "**De ahí nacen las rentas infra-marginales**, y aquí está el nudo del debate. Una tecnología con coste variable muy bajo cobra el mismo precio que la marginal, y la diferencia es grande. Suele describirse como beneficio caído del cielo, pero el análisis de la ficha obliga a matizar: ese diferencial **retribuye unos costes fijos de inversión enormes** que no aparecen en el coste variable. La pregunta económicamente pertinente no es si el precio supera el coste variable —debe superarlo, o no se recuperaría ninguna inversión—, sino si el ingreso a lo largo de la vida del activo supera el **coste medio total**, que es la condición de largo plazo de esta ficha. Y esa es una pregunta empírica que se responde tecnología por tecnología, no una que se conteste mirando el precio de un día.",
-            "**Dónde el modelo deja de servir.** La entrada libre existe, pero tarda años y llega a saltos grandes: una central no se construye en cantidades infinitesimales, así que el ajuste al equilibrio de largo plazo es lento y oscilante en lugar de suave. La demanda es muy poco elástica a corto plazo, lo que amplifica cualquier estrechez de capacidad hasta convertirla en un salto de precio como el de la fase 3 del ejemplo. Y el almacenamiento es limitado, de modo que cada hora es en la práctica un mercado distinto que no puede arbitrarse con el siguiente.",
+            "**Dónde el modelo deja de servir.** La entrada libre existe, pero tarda años y llega a saltos grandes: una central no se construye en cantidades infinitesimales, así que el ajuste al equilibrio de largo plazo es lento y oscilante en lugar de suave. La demanda es muy poco elástica a corto plazo, lo que amplifica cualquier estrechez de capacidad hasta convertirla en un salto de precio como el de la fase 3 del ejemplo. Y el almacenamiento es limitado, de modo que el arbitraje entre periodos es imperfecto. Desde el 1 de octubre de 2025, el mercado diario ibérico admite entregas en intervalos de quince minutos.",
             "**La lección que traslada a cualquier otro sector** es la de la fase 3, y es general: un margen alto observado en un momento dado admite dos lecturas incompatibles —poder de mercado o escasez transitoria de capacidad—, y **distinguirlas exige mirar si la entrada es libre y cuánto tarda**, no mirar el margen. Es la pregunta que abre la ficha 2.07 sobre el monopolio y la 9.02 sobre estructura competitiva.",
           ],
         },
@@ -216,7 +216,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Qué exige realmente la competencia perfecta?",
+              q: "¿Qué caracteriza al modelo de competencia perfecta con libre entrada a largo plazo?",
               opciones: [
                 "Que ninguna empresa supere el 10 % de cuota de mercado",
                 "Que el producto sea homogéneo y el precio esté regulado",

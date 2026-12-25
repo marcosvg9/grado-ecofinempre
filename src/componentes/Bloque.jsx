@@ -73,6 +73,8 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
         </span>
       </div>
 
+      <div className="accesosEx"><a href={"#/examen/"+id}>Examen del bloque {id} →</a><a href="#/progreso">Ver mi progreso →</a></div>
+
       <ol className="indiceBloque">
         {temas.map((tm) => {
           const tieneFicha = !!FICHAS[tm.codigo];

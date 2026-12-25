@@ -17,9 +17,9 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La hipótesis de eficiencia sostiene que los precios reflejan la información disponible, de modo que no se puede obtener rentabilidad extraordinaria de forma sistemática usando esa información. Fama la formuló en tres grados. La forma **débil** afirma que los precios ya incorporan toda la información contenida en los precios pasados, lo que invalida el análisis técnico. La **semifuerte** añade toda la información pública, lo que invalida el análisis fundamental basado en datos publicados. Y la **fuerte** incluye la información privada, lo que implicaría que ni siquiera los iniciados obtienen ventaja; esta última se rechaza sin dificultad, y de hecho el uso de información privilegiada es delito precisamente porque funciona.",
-            "Hay un problema metodológico que conviene entender antes de mirar la evidencia. Para afirmar que un mercado es ineficiente hace falta comparar la rentabilidad observada con la que correspondería al riesgo asumido, y eso exige un modelo de valoración de activos. Si se encuentra una anomalía, no se sabe si el mercado es ineficiente o si el modelo de riesgo está mal. Es la **hipótesis conjunta**, y hace que la eficiencia sea estrictamente inconstrastable.",
-            "Con esa cautela, la evidencia dibuja un cuadro matizado. Los **estudios de acontecimientos** muestran que los precios reaccionan a la información nueva en minutos, lo que respalda la forma semifuerte. Pero se han documentado **regularidades persistentes**: el momento, por el cual los valores que han subido tienden a seguir subiendo a corto plazo; el efecto valor y el efecto tamaño; y la deriva posterior al anuncio de resultados, por la cual el precio sigue ajustándose durante semanas después de la publicación. Ninguna de ellas debería existir en un mercado eficiente.",
+            "La hipótesis de eficiencia sostiene que los precios reflejan la información disponible, de modo que no se puede obtener rentabilidad extraordinaria de forma sistemática usando esa información. Fama la formuló en tres grados. La forma **débil** afirma que los precios ya incorporan toda la información contenida en los precios pasados, lo que impide obtener con esos datos un exceso sistemático ajustado por riesgo y costes. La **semifuerte** añade toda la información pública, lo que limita la obtención de excesos sistemáticos con datos publicados. Y la **fuerte** incluye la información privada, lo que implicaría que ni siquiera los iniciados obtienen ventaja; esta última se rechaza sin dificultad, y el abuso de información privilegiada está prohibido, aunque no toda infracción constituye delito.",
+            "Hay un problema metodológico que conviene entender antes de mirar la evidencia. Para afirmar que un mercado es ineficiente hace falta comparar la rentabilidad observada con la que correspondería al riesgo asumido, y eso exige un modelo de valoración de activos. Si se encuentra una anomalía, no se sabe si el mercado es ineficiente o si el modelo de riesgo está mal. Es la **hipótesis conjunta**, y impide contrastar de forma aislada la eficiencia.",
+            "Con esa cautela, la evidencia dibuja un cuadro matizado. Los **estudios de acontecimientos** muestran que los precios reaccionan a la información nueva en minutos, lo que respalda la forma semifuerte. Pero se han documentado **regularidades persistentes**: el momento, por el cual los valores que han subido tienden a seguir subiendo a corto plazo; el efecto valor y el efecto tamaño; y la deriva posterior al anuncio de resultados, por la cual el precio sigue ajustándose durante semanas después de la publicación. Para evaluar esas regularidades hay que descontar los costes y ajustar por el riesgo.",
             "Las **finanzas conductuales** aportan explicaciones desde la psicología. La teoría prospectiva de Kahneman y Tversky documenta que las pérdidas duelen más de lo que gustan las ganancias equivalentes, lo que genera el **efecto disposición**: los inversores venden lo que sube y retienen lo que baja, exactamente al revés de lo racional desde el punto de vista fiscal. El **exceso de confianza** produce sobrenegociación y carteras insuficientemente diversificadas. El **anclaje** hace que el precio de compra condicione decisiones posteriores pese a ser irrelevante. Y el **comportamiento de rebaño** amplifica movimientos hasta separar los precios de cualquier fundamento.",
             "La pregunta obvia es por qué esas desviaciones no las corrigen los inversores racionales. La respuesta son los **límites al arbitraje**: corregir un precio equivocado exige capital, exige aguantar mientras el error se agranda y exige responder ante clientes que retiran fondos justo cuando la posición va en contra. Un gestor puede tener razón y quebrar antes de que el mercado se lo reconozca. Por eso las ineficiencias pueden persistir durante años sin que exista beneficio seguro que las elimine.",
           ],
@@ -40,7 +40,7 @@ export default {
             { nom: "Aritmética de la gestión activa", sub: "Resultado de Sharpe: es una identidad, no una teoría.", cols: ["$\\bar R_{\\text{activo}}^{\\text{bruto}} = \\bar R_{\\text{mercado}} \\Rightarrow \\bar R_{\\text{activo}}^{\\text{neto}} < \\bar R_{\\text{mercado}}$"] },
             { nom: "Efecto de los costes a largo plazo", sub: "Lo que decide el resultado de un ahorrador.", cols: ["$\\mathrm{VF} = C(1 + r - c)^n$"] },
           ],
-          nota: "La **aritmética de la gestión activa** es el argumento más sólido de todos y no depende de que el mercado sea eficiente: como el conjunto de los inversores activos posee el mercado, su rentabilidad bruta media es la del mercado, y tras descontar comisiones su rentabilidad neta media es necesariamente inferior. Es una identidad contable.",
+          nota: "La **aritmética de la gestión activa** es el argumento más sólido de todos y no depende de que el mercado sea eficiente: si los pasivos replican exactamente la cartera de mercado, los activos en conjunto poseen el resto en las mismas proporciones, su rentabilidad bruta media ponderada por patrimonio es la del mercado, y tras descontar comisiones su rentabilidad neta media es necesariamente inferior. Es una identidad contable.",
         },
       ],
     },
@@ -60,12 +60,12 @@ export default {
             ["Rentabilidad bruta", "7,00 %", "7,00 %"],
             ["Coste anual", "0,15 %", "1,50 %"],
             ["Rentabilidad neta", "6,85 %", "5,50 %"],
-            ["Capital a 10 años", "193.700 €", "170.800 €"],
-            ["Capital a 20 años", "375.200 €", "291.800 €"],
-            { celdas: ["Capital a 30 años", "729.900 €", "498.400 €"], clase: "total" },
-            ["Diferencia acumulada", "—", "−231.500 €"],
+            ["Capital a 10 años", "193.975 €", "170.814 €"],
+            ["Capital a 20 años", "376.262 €", "291.776 €"],
+            { celdas: ["Capital a 30 años", "729.854 €", "498.395 €"], clase: "total" },
+            ["Diferencia acumulada", "—", "−231.459 €"],
           ],
-          nota: "**231.500 € de diferencia**, un 32 % menos de capital final, por 1,35 puntos anuales de comisión. Y sin suponer que el gestor lo haga mal: el ejemplo le concede que iguale al mercado antes de costes. La diferencia procede íntegramente de que el coste se compone igual que la rentabilidad, durante treinta años.",
+          nota: "**231.459 € de diferencia**, un 32 % menos de capital final, por 1,35 puntos anuales de comisión. Y sin suponer que el gestor lo haga mal: el ejemplo le concede que iguale al mercado antes de costes. La diferencia procede íntegramente de que el coste se compone igual que la rentabilidad, durante treinta años.",
         },
         {
           tipo: "parrafos",
@@ -86,7 +86,7 @@ export default {
             "**Las anomalías tienden a encogerse una vez publicadas.** Varios de los efectos documentados en la literatura académica han reducido su magnitud o desaparecido después de hacerse conocidos, lo que es coherente con un mercado que aprende. Otros persisten, y sobre esos hay dos lecturas: que compensan un riesgo que no medimos bien, o que responden a sesgos de comportamiento demasiado arraigados para corregirse.",
             "**El sesgo de supervivencia contamina toda la evidencia informal.** Los fondos que lo hacen mal se cierran o se fusionan, y las series históricas de rentabilidad de la industria solo recogen a los que sobrevivieron. Lo mismo ocurre con los gestores célebres: en una población de miles, algunos acumularán rachas extraordinarias por puro azar, y serán exactamente esos de los que se escriban libros.",
             "**Las implicaciones prácticas** que se derivan de todo esto son bastante consensuadas incluso entre quienes discrepan sobre la eficiencia. Minimizar costes, porque es la única variable bajo control del inversor y su efecto está garantizado. Diversificar ampliamente, por lo visto en la ficha 8.05. Reducir la rotación, porque cada operación tiene coste y fiscalidad. Y sobre todo, **protegerse de uno mismo**: automatizar aportaciones, fijar una política de asignación de activos por escrito y no revisarla en momentos de tensión. Los sesgos conductuales no se eliminan conociéndolos; se contienen con procedimientos.",
-            "**Y una observación sobre la brecha entre rentabilidad del fondo y del partícipe.** Los estudios que comparan la rentabilidad publicada de los fondos con la que efectivamente obtienen sus partícipes encuentran de forma consistente que la segunda es inferior, porque el dinero entra después de las subidas y sale después de las caídas. Esa diferencia no la causa el mercado ni el gestor: la causa el comportamiento, y es probablemente el coste más alto que paga un ahorrador medio.",
+            "**Rentabilidad del fondo y del partícipe.** La rentabilidad ponderada por dinero depende de la fecha y el importe de los flujos. Si las aportaciones se concentran antes de las caídas, puede ser inferior a la rentabilidad ponderada por tiempo. También puede ocurrir lo contrario.",
           ],
         },
       ],
@@ -119,7 +119,7 @@ export default {
           lista: [
             "Una subida de precios de activos ya existentes —bolsa o vivienda— **no es producción ni renta**. Se registra íntegramente como revalorización, fuera de las operaciones, en la cuenta de revalorización.",
             "La consecuencia es que durante una burbuja la **riqueza** de los hogares puede dispararse sin que la **renta disponible** ni el **ahorro** se muevan de forma equivalente. Y en la corrección ocurre lo contrario: la riqueza se desploma sin que aparezca desahorro alguno.",
-            "Lo que sí computa como producción es la actividad asociada: la construcción de vivienda nueva es formación de capital, y los servicios de intermediación —comisiones inmobiliarias, financieras y notariales— son producción del período. Por eso una burbuja **sí** infla el PIB, pero por la vía de la actividad que genera, no por la revalorización en sí.",
+            "Lo que sí computa como producción es la actividad asociada: la construcción de vivienda nueva es formación de capital, y los servicios de intermediación —comisiones inmobiliarias, financieras y notariales— son producción del período. Por eso una burbuja **puede** elevar el PIB, pero por la vía de la actividad que genera, no por la revalorización en sí.",
             "Esa distinción es la que explica el patrón español entre 2000 y 2012: el peso de la construcción en el PIB, no el precio de los inmuebles, es lo que entró en las cuentas de producción y lo que se desplomó después.",
           ],
           cierre:
@@ -133,10 +133,10 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿Qué implica que se cumpla la forma débil de eficiencia?", a: "Que los precios pasados no contienen información explotable, lo que invalida el análisis técnico. No dice nada sobre si el análisis fundamental funciona: eso lo aborda la forma semifuerte." },
+            { q: "¿Qué implica que se cumpla la forma débil de eficiencia?", a: "Que los precios pasados no contienen información explotable, lo que impide obtener con esos datos un exceso sistemático ajustado por riesgo y costes. No dice nada sobre si el análisis fundamental funciona: eso lo aborda la forma semifuerte." },
             { q: "¿Por qué la eficiencia no es contrastable de forma aislada?", a: "Por la hipótesis conjunta: medir rentabilidad extraordinaria exige un modelo de riesgo, así que una anomalía puede indicar ineficiencia o un modelo mal especificado, y no hay forma de separar ambas explicaciones." },
-            { q: "¿Por qué la gestión activa media rinde menos que el mercado?", a: "Por aritmética, no por falta de habilidad. Los inversores activos poseen en conjunto el mercado, así que su rentabilidad bruta media es la del mercado; al descontar comisiones mayores, su rentabilidad neta media es necesariamente inferior." },
-            { q: "1,35 puntos anuales de comisión durante 30 años sobre 100.000 €. ¿Cuánto cuestan?", a: "Unos 231.500 €, un 32 % del capital final, suponiendo que el gestor iguale al mercado antes de costes. El coste se compone igual que la rentabilidad." },
+            { q: "¿Por qué la gestión activa media rinde menos que el mercado?", a: "Por aritmética, no por falta de habilidad. Los inversores activos poseen en conjunto el mercado, así que su rentabilidad bruta media ponderada por patrimonio es la del mercado; al descontar comisiones mayores, su rentabilidad neta media es necesariamente inferior." },
+            { q: "Al 7 % bruto, con costes del 1,5 % frente al 0,15 % anual, ¿cuánto se deja de acumular en 30 años sobre 100.000 €?", a: "Unos 231.459 €, un 32 % del capital final, suponiendo que el gestor iguale al mercado antes de costes. El coste se compone igual que la rentabilidad." },
             { q: "La bolsa sube un 30 % en un año. ¿Aumenta el PIB por ello?", a: "No directamente: la revalorización de activos existentes no es producción ni renta, se registra en la cuenta de revalorización. Sí computa la actividad asociada —comisiones, intermediación— como producción del período." },
           ],
         },
@@ -181,7 +181,7 @@ export default {
               ],
             },
             {
-              q: "Una estadística muestra que los fondos de renta variable han rendido de media un 9 % anual en veinte años. ¿Qué falta comprobar?",
+              q: "Una estadística muestra que los fondos de renta variable han rendido de media un 9 % anual en veinte años. ¿Qué hay que comprobar para detectar sesgo de supervivencia?",
               opciones: [
                 "Si la cifra es nominal o real",
                 "Si incluye los fondos que cerraron",
@@ -197,7 +197,7 @@ export default {
               ],
             },
             {
-              q: "Si los mercados fueran perfectamente eficientes, ¿tendría sentido analizar empresas?",
+              q: "Si la información es costosa, ¿qué paradoja plantean Grossman y Stiglitz sobre la eficiencia perfecta?",
               opciones: [
                 "No: sería un gasto sin contrapartida",
                 "Sí, pero solo para inversores institucionales",

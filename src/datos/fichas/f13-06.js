@@ -23,7 +23,7 @@ export default {
             "**La frontera de arriba es con los impuestos de capital (D.91)**, y es la que más deforma los análisis cuando se cruza mal. El impuesto sobre sucesiones y donaciones y cualquier gravamen extraordinario sobre el patrimonio son **transferencias de capital**: entran en la cuenta de la ficha 12.09 y **no reducen la renta disponible ni el ahorro** de quien los paga, solo su patrimonio neto. Recibir una herencia y pagar por ella no altera la renta de un hogar en ninguna dirección, por grande que sea el importe.",
             "**La frontera de abajo es con los impuestos sobre productos**, y también se cruza con frecuencia. El impuesto de matriculación al comprar un coche o el impuesto sobre transmisiones patrimoniales al comprar un piso usado **no son D.5**: son **D.214**, impuestos sobre los productos, y están dentro del precio de adquisición del bien. No reducen la renta disponible del comprador; se la gasta comprando algo más caro, que no es lo mismo.",
             "**Hay además una frontera con lo que no es impuesto en absoluto.** Un pago obligatorio a las administraciones a cambio de un servicio identificable y proporcional al uso no es un impuesto sino la **compra de un servicio (P.3)**. Es lo que separa una tasa de un tributo, y es de las distinciones que más discusión generan: cuando la contraprestación es difusa o el importe no guarda relación con el coste del servicio, la operación vuelve a ser impuesto. Y las **multas y sanciones**, que son obligatorias y sin contrapartida pero no gravan ni renta, ni patrimonio, ni producción, quedan fuera de todo esto: son transferencias corrientes diversas **(D.75)**, como vio la ficha 12.07.",
-            "**Cierra la ficha una advertencia sobre el momento del registro, porque en este impuesto el desfase es grande.** Las cuentas nacionales registran en **devengo**: imputan a cada ejercicio los impuestos que corresponden a la renta de ese ejercicio, no los que se ingresan en él. Con un impuesto que se retiene mensualmente y se liquida al año siguiente, la diferencia entre caja y devengo puede ser de miles de millones, y es una de las razones por las que el déficit público publicado no coincide con el saldo de tesorería del Estado.",
+            "El SEC aplica el devengo. Para ciertos impuestos sobre la renta admite flexibilidad cuando la deuda se determina posteriormente. El registro puede partir de declaraciones o liquidaciones ajustadas por importes incobrables, o de caja ajustada temporalmente (SEC 4.82).",
           ],
         },
       ],
@@ -64,13 +64,13 @@ export default {
             ["IRPF del ejercicio", "4.500 €", "D.51", "Distribución secundaria", "Sí"],
             ["Impuesto sobre el patrimonio", "300 €", "D.59", "Distribución secundaria", "Sí"],
             ["Impuesto sobre vehículos de tracción mecánica", "120 €", "D.59", "Distribución secundaria", "Sí"],
-            ["IBI de su vivienda habitual", "450 €", "D.29", "Explotación (es productor)", "No: reduce su excedente"],
+            ["IBI de su vivienda habitual", "450 €", "D.29", "Explotación (es productor)", "No directamente. Reduce antes el excedente"],
             ["Matriculación del coche nuevo", "900 €", "D.214", "Ya dentro del precio pagado", "No: es gasto, no impuesto directo"],
             ["IVA de todas sus compras del año", "3.100 €", "D.211", "Ya dentro del precio pagado", "No: es gasto, no impuesto directo"],
             ["Impuesto de sucesiones por la herencia recibida", "12.000 €", "D.91", "Cuenta de capital", "No: reduce su patrimonio neto"],
             { celdas: ["Multa de tráfico", "200 €", "D.75", "Distribución secundaria", "Sí, pero no es un impuesto"], clase: "total" },
           ],
-          nota: "De los **21.570 € que este hogar entrega a las administraciones**, solo **5.120 € reducen su renta disponible** por la vía del D.5 y el D.75. Los 12.000 € de sucesiones son los que más sorprenden: **no aparecen en ninguna medida de presión fiscal sobre la renta ni reducen el ahorro del hogar**, porque son una transferencia de capital que se lleva parte del patrimonio recibido. Y los 4.000 € de IVA y matriculación tampoco reducen su renta: se los gasta comprando cosas más caras, que contablemente no es lo mismo aunque en la cartera lo parezca.",
+          nota: "Los pagos suman 21.570 €, incluida una multa de 200 € que no es impuesto. De ellos, 4.920 € de D.5 y 200 € de D.75 se restan en la distribución secundaria. Los 450 € de IBI reducen el excedente en una cuenta previa. Los 4.000 € de IVA y matriculación forman parte del precio de compra. El impuesto sucesorio se registra en la cuenta de capital.",
         },
         {
           tipo: "grafico",
@@ -99,7 +99,7 @@ export default {
             { x: 3.9, y: -900, texto: "Reduce su", ancla: "middle" },
             { x: 3.9, y: -1750, texto: "patrimonio neto  D.91", ancla: "middle" },
           ],
-          nota: "Los mismos 21.570 € que este hogar entrega a las administraciones, ordenados por lo único que importa contablemente: **qué saldo tocan**. La barra más alta con diferencia es la que **no reduce ni su renta ni su ahorro** —el impuesto de sucesiones, que se lleva parte de un patrimonio recién recibido— y la que casi todo el mundo situaría primera es la más pequeña. Si se preguntase a este hogar cuánto paga de impuestos diría 21.570 €; si se le preguntase al sistema cuánto le reducen la renta disponible, diría 5.120 €. Ninguna de las dos respuestas es falsa, y por eso hay que decir siempre cuál se está usando.",
+          nota: "Las cuatro barras suman 5.120 + 4.000 + 450 + 12.000 = 21.570 €. Las dos que afectan a los saldos de renta lo hacen en etapas distintas. Los 450 € de D.29 ya se han descontado al obtener las rentas primarias del ejemplo siguiente.",
         },
         {
           tipo: "parrafos",
@@ -128,8 +128,8 @@ export default {
           tipo: "parrafos",
           items: [
             "Cada mes el Ministerio de Hacienda publica cuánto ha ingresado y cuánto ha pagado el Estado, y cada trimestre la IGAE publica el déficit en términos de contabilidad nacional. Los dos números no coinciden nunca, y el D.51 es una de las razones principales.",
-            "**El mecanismo es el siguiente.** El impuesto sobre la renta se recauda a lo largo del año mediante **retenciones y pagos a cuenta**, y se **liquida** en la declaración del año siguiente, donde una parte se devuelve y otra se complementa. En términos de caja, el Estado ingresa retenciones en un ejercicio y hace devoluciones en el siguiente. En términos de **devengo**, todo el impuesto que corresponde a la renta de un año se imputa a ese año, con independencia de cuándo entre o salga el dinero.",
-            "**La consecuencia es que un mismo hecho económico aparece en años distintos según el criterio.** Si en un ejercicio suben mucho las rentas, las retenciones de ese año se quedan cortas y la liquidación del siguiente traerá una recaudación extraordinaria. El saldo de caja mostrará un año malo y otro bueno; el déficit en contabilidad nacional imputará ambos importes al año en que se generó la renta, y mostrará una evolución más suave y más informativa.",
+            "Las retenciones durante el año y la liquidación posterior del IRPF originan cobros y devoluciones en fechas distintas. El período fiscal, la determinación de la obligación y el ingreso efectivo no tienen por qué coincidir.",
+            "La regla de devengo no obliga a trasladar toda liquidación al año de obtención de la renta. El SEC 4.82 admite tratar de forma específica las retenciones y las cantidades determinadas después. Para conciliar cifras se necesita la metodología aplicada a cada impuesto.",
             "**Lo mismo ocurre, con signo contrario, en el gasto.** Una obra ejecutada en diciembre y pagada en marzo es gasto del año en que se ejecutó, no del año en que se pagó. Y aquí está la razón profunda de la regla: **si el déficit se midiera en caja, retrasar pagos lo mejoraría**. Con el criterio de devengo, aplazar una factura no cambia el déficit ni un euro; solo aumenta la deuda comercial. Es la misma defensa que la ficha anterior encontraba en el registro de los derechos de emisión.",
             "**Hay un tercer ajuste, específico de España y de tamaño considerable: el sistema de financiación autonómica.** Las comunidades reciben entregas a cuenta durante el año y la liquidación definitiva dos años después. La ficha 12.07 lo explicaba desde el lado de las transferencias; aquí importa porque los impuestos cedidos siguen el mismo desfase, y por eso los ingresos registrados en las cuentas de una comunidad pueden diferir apreciablemente de los que han entrado en su tesorería.",
             "**La lección general es la que conviene retener para todo el bloque.** Las cuentas nacionales no describen movimientos de dinero: describen **hechos económicos**, y los sitúan en el momento en que ocurren. Es una decisión deliberada, tomada para que las cifras no se puedan manipular con el calendario, y explica buena parte de las discrepancias entre lo que dice un ministerio de hacienda y lo que dice un instituto de estadística sobre el mismo ejercicio.",
@@ -244,7 +244,7 @@ export default {
               ],
             },
             {
-              q: "Un hogar paga a lo largo del año IRPF, IVA en sus compras, el IBI de su vivienda y un impuesto de sucesiones. ¿Cuántos de ellos reducen su renta disponible?",
+              q: "Un hogar paga a lo largo del año IRPF, IVA en sus compras, el IBI de su vivienda y un impuesto de sucesiones. ¿Cuántos de ellos se deducen como D.5 en la distribución secundaria?",
               opciones: [
                 "Tres: todos menos el IVA",
                 "Los cuatro: todos son pagos obligatorios sin contrapartida",
@@ -272,7 +272,7 @@ export default {
           tipo: "fuentes",
           items: [
             { ref: "SEC 2010, capítulo 4 — impuestos corrientes sobre la renta y el patrimonio (D.5)", nota: "el desglose entre D.51 y D.59 y la frontera con los impuestos de capital." },
-            { ref: "SEC 2010, capítulo 6 — impuestos sobre el capital (D.91)", nota: "el otro lado de la frontera; conviene leer los dos capítulos seguidos para fijarla." },
+            { ref: "SEC 2010, capítulo 4 — impuestos sobre el capital (D.91)", nota: "el otro lado de la frontera; conviene leer los dos apartados seguidos para fijarla." },
             { ref: "Eurostat, Manual on Government Deficit and Debt — registro de impuestos", nota: "las reglas de devengo y los métodos admitidos para pasar de caja a devengo." },
             { ref: "IGAE, cuentas de las administraciones públicas y conciliación con el déficit de caja", nota: "los ajustes concretos que separan ambas cifras en el caso español." },
             { ref: "Stiglitz, La economía del sector público", nota: "el marco teórico sobre incidencia y eficiencia que la contabilidad nacional no proporciona." },

@@ -7,7 +7,7 @@ export default {
   bloque: "Cuentas de los sectores institucionales",
   tiempo: "4 h",
   nucleo:
-    "Antes de registrar una sola operación hay que decidir quién es quién. Dos preguntas lo resuelven casi todo: si la unidad es residente, y si cubre con sus ventas al menos la mitad de sus costes. De la segunda depende que la deuda de una empresa pública sea deuda pública.",
+    "La residencia delimita la economía. Para sectorizar una unidad hay que identificar su actividad, quién la controla y cómo vende. En determinados productores, el SEC añade una prueba plurianual de cobertura de costes.",
   requiere: "10.06 SEC 2010: sectores y secuencia de cuentas",
   abre: "12.02 La cuenta de producción · 12.10 El resto del mundo · 10.06 SEC 2010",
   secciones: [
@@ -19,11 +19,11 @@ export default {
           items: [
             "El SEC 2010 empieza por donde hay que empezar: **definiendo la unidad que va a llevar cuentas**. Una **unidad institucional** es un centro de decisión económica que goza de **autonomía de decisión** en el ejercicio de su función principal y dispone de un **conjunto completo de cuentas**, o podría elaborarlo si se le exigiera. Las dos condiciones importan: sin autonomía no hay decisiones propias que registrar, y sin contabilidad no hay nada que consolidar.",
             "**Hay una excepción deliberada y conviene fijarla desde el principio: los hogares.** Un hogar no lleva contabilidad y aun así **se considera siempre unidad institucional**, porque el sistema no puede prescindir de él. El SEC lo resuelve declarando que los hogares gozan siempre de autonomía de decisión en su función principal aunque no dispongan de un conjunto completo de cuentas. Es una convención necesaria, y es la respuesta a una pregunta de examen clásica.",
-            "**La otra figura que hay que conocer es la cuasisociedad.** Una entidad sin personalidad jurídica propia pero que lleva un conjunto completo de cuentas y se comporta con autonomía frente a su propietario **se trata como si fuera una sociedad**, y se separa contablemente de él. El caso típico es la sucursal de una empresa extranjera que opera de forma estable en el país. La consecuencia práctica es grande: **si un negocio se trata como cuasisociedad sale del sector hogares y entra en sociedades**, con lo que su renta deja de ser renta mixta y pasa a ser excedente de explotación y dividendos.",
+            "**La otra figura que hay que conocer es la cuasisociedad.** Una entidad sin personalidad jurídica propia pero que lleva un conjunto completo de cuentas y se comporta con autonomía frente a su propietario **se trata como si fuera una sociedad**, y se separa contablemente de él. El caso típico es la sucursal de una empresa extranjera que opera de forma estable en el país. La consecuencia práctica es grande: **si un negocio se trata como cuasisociedad sale del sector hogares y entra en sociedades**, con lo que su renta deja de ser renta mixta y pasa a ser excedente de explotación y, cuando se retiran beneficios, rentas de cuasisociedades (D.422).",
             "**El primer criterio de clasificación es la residencia, y no es la nacionalidad.** Una unidad es residente cuando tiene su **centro de interés económico predominante** en el territorio económico del país, es decir, cuando desarrolla actividades económicas de forma duradera —el SEC toma como referencia un año— desde una ubicación dentro de él. De ahí se sigue algo que confunde a mucha gente: **la filial española de una empresa alemana es residente en España**, y una empresa de capital español que produce en Francia es no residente. El criterio es dónde se produce, no de quién es el capital.",
-            "**El segundo criterio, y el más consecuente, distingue productores de mercado de productores de no mercado.** La producción es de **no mercado** cuando se suministra gratuitamente o a **precios económicamente no significativos**, entendiendo por significativos aquellos que influyen de verdad en la cantidad que el productor ofrece y en la que el comprador demanda. Como ese criterio es cualitativo y hay que aplicarlo a miles de entidades, el SEC añade una prueba cuantitativa: la **regla del 50 %**. Una unidad es productora de mercado si **cubre con sus ventas al menos la mitad de sus costes de producción, de forma continuada a lo largo de varios años**.",
-            "**Esa regla decide fronteras con consecuencias de miles de millones.** Una entidad pública que no llega al 50 % se clasifica dentro de las **administraciones públicas**, y entonces su deuda es deuda pública a efectos del procedimiento de déficit excesivo. Si lo supera, es una **sociedad no financiera pública** y su deuda queda fuera. La exigencia de continuidad —varios años, no uno— está precisamente para evitar que una entidad entre y salga del perímetro según le vaya el ejercicio, y el criterio de **control** completa el cuadro: es la capacidad de definir la política general de la entidad, y determina si una sociedad de mercado es pública o privada.",
-            "**Con esas dos preguntas resueltas, la sectorización es casi mecánica.** Producen bienes y servicios **no financieros** para el mercado: sociedades no financieras, **S.11**. Producen servicios **financieros** para el mercado: instituciones financieras, **S.12**. Son productores **públicos** de no mercado: administraciones públicas, **S.13**. Son individuos, consumidores y empresarios sin personalidad jurídica: hogares, **S.14**. Son productores **privados** de no mercado al servicio de los hogares: **S.15**. Y todo lo no residente que opere con residentes forma el **S.2**, que como verá la ficha 12.10 no es un sector propiamente dicho sino la pieza que cierra el sistema.",
+            "**El segundo criterio, y el más consecuente, distingue productores de mercado de productores de no mercado.** La producción es de **no mercado** cuando se suministra gratuitamente o a **precios económicamente no significativos**, entendiendo por significativos aquellos que influyen de verdad en la cantidad que el productor ofrece y en la que el comprador demanda. Como ese criterio es cualitativo y hay que aplicarlo a miles de entidades, el SEC añade una prueba cuantitativa: la **regla del 50 %**. Cuando la prueba es aplicable, se exige que el productor **cubra con sus ventas al menos la mitad de sus costes de producción, de forma continuada a lo largo de varios años**.",
+            "**Control y mercado son dimensiones distintas.** El control es la capacidad de fijar la política general. Una unidad pública no financiera de mercado se integra normalmente en S.11, y una de no mercado en S.13. Hay que examinar también los compradores y la competencia efectiva. Superar la prueba numérica por sí solo no garantiza salir de S.13. En la deuda del procedimiento de déficit excesivo (PDE) solo computan el efectivo y los depósitos, los valores representativos de deuda y los préstamos de S.13, por su nominal y tras consolidar posiciones internas.",
+            "**Esquema de sectores.** Producen bienes y servicios **no financieros** para el mercado: sociedades no financieras, **S.11**. Producen servicios **financieros** para el mercado: instituciones financieras, **S.12**. Son productores **públicos** de no mercado: administraciones públicas, **S.13**. Son individuos, consumidores y empresarios individuales salvo cuasisociedades: hogares, **S.14**. Son productores **privados** de no mercado al servicio de los hogares: **S.15**. Y todo lo no residente que opere con residentes forma el **S.2**, que como verá la ficha 12.10 no es un sector propiamente dicho sino la pieza que cierra el sistema.",
           ],
         },
       ],
@@ -38,7 +38,7 @@ export default {
             { nom: "Unidad institucional", sub: "Las dos condiciones, salvo los hogares.", cols: ["autonomía de decisión + conjunto completo de cuentas"] },
             { nom: "Excepción de los hogares", sub: "Convención necesaria del sistema.", cols: ["siempre unidad, aunque no lleven cuentas"] },
             { nom: "Cuasisociedad", sub: "Se separa contablemente de su propietario.", cols: ["sin personalidad jurídica, con cuentas completas y autonomía"] },
-            { nom: "Residencia", sub: "Territorio, no nacionalidad.", cols: ["centro de interés económico predominante ($\\geq$ 1 año)"] },
+            { nom: "Residencia", sub: "Territorio, no nacionalidad.", cols: ["centro de interés económico predominante (un año como referencia)"] },
             { nom: "Precio económicamente significativo", sub: "Criterio cualitativo del SEC.", cols: ["influye en la oferta y en la demanda"] },
             { nom: "Regla del 50 %", sub: "Prueba cuantitativa, con exigencia de continuidad.", cols: ["$\\dfrac{\\text{ventas}}{\\text{costes de producción}} \\geq 50\\ \\%$ varios años"] },
             { nom: "Control", sub: "Decide si una sociedad de mercado es pública.", cols: ["capacidad de definir la política general"] },
@@ -53,7 +53,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Seis entidades con sus ventas y sus costes de producción anuales, en millones. La pregunta en cada caso es la misma: **¿cubre con sus ventas al menos la mitad de sus costes?**",
+            "Seis unidades institucionales ficticias, con cifras anuales en millones representativas de varios ejercicios. Suponemos que procede aplicar la prueba, que los productores que la superan compiten a precios significativos y que, salvo la asociación privada sin fines de lucro al servicio de hogares, todos están bajo control público. Los importes se han ajustado según el SEC.",
           ],
         },
         {
@@ -88,7 +88,7 @@ export default {
             { x: 4.5, y: -9, texto: "Puerto", ancla: "middle" },
             { x: 5.5, y: -9, texto: "Eléctrica", ancla: "middle" },
           ],
-          nota: "La línea del **50 %** es la frontera del sistema entero. Por debajo, la entidad es **productora de no mercado** y va a S.13 si es pública o a S.15 si es privada al servicio de los hogares; por encima, es productora de mercado y va a S.11 o S.12. Fíjese en la cuarta barra: un ente que cubre el **48 %** queda dentro de las administraciones públicas y su deuda computa como deuda pública, mientras que otro idéntico al **52 %** quedaría fuera. Ese escalón sobre una realidad continua es un incentivo evidente, y explica que el SEC exija que la condición se cumpla **de forma continuada durante varios años** y no en un ejercicio suelto.",
+          nota: "El **50 %** es el umbral cuantitativo. El ente que cubre el 48 % queda dos puntos por debajo. Si llegase al 52 % de forma sostenida, habría superado esa prueba, pero todavía habría que verificar las condiciones cualitativas.",
         },
         {
           tipo: "tabla",
@@ -101,7 +101,7 @@ export default {
             ["Autoridad portuaria", "260", "400", "65 %", "S.11 — sociedad no financiera pública"],
             { celdas: ["Eléctrica participada por el Estado", "920", "1.000", "92 %", "S.11 — pública pero de mercado"], clase: "total" },
           ],
-          nota: "Obsérvese lo que **no** decide la clasificación. No la decide la propiedad: la eléctrica es pública y va a S.11, y la asociación es privada y va a S.15. No la decide facturar: la empresa de transporte cobra 120 millones en billetes y sigue siendo administración pública, porque el billete no cubre ni un tercio del coste y por tanto **no es un precio económicamente significativo**: no hay ánimo de ajustar la oferta para cubrir costes. Y no la decide la forma jurídica. Lo único que decide es **qué produce, para quién y a qué precio**.",
+          nota: "El transporte factura 120 sobre 400 de costes. La cobertura del 30 % es insuficiente en el supuesto descrito. La eléctrica supera la prueba y opera en condiciones de mercado, por lo que pertenece a S.11 pese al control público.",
         },
         {
           tipo: "parrafos",
@@ -128,12 +128,12 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La regla del 50 % parece un tecnicismo y decide si la deuda de decenas de entidades computa o no en la cifra que evalúa Bruselas. Vale la pena ver cómo funciona en la práctica y por qué genera tanto conflicto.",
-            "**El procedimiento es el que sigue.** El instituto de estadística revisa periódicamente las cuentas de las entidades públicas y comprueba, para cada una, la relación entre ventas y costes de producción a lo largo de varios ejercicios. Si una entidad clasificada como sociedad de mercado deja de cubrir el 50 %, **se reclasifica dentro de las administraciones públicas**, y su deuda pasa a computar. Y lo hace **con efecto retroactivo**: se revisan también los años anteriores, de modo que la serie histórica de deuda pública cambia hacia atrás.",
-            "**El detalle que provoca las discusiones es qué cuenta como venta.** Una transferencia del presupuesto público que financie la actividad de la entidad **no es una venta**: es una transferencia, y por tanto va al denominador de los costes pero no al numerador. Si un ente ingresa 300 de tarifas y 500 de aportación presupuestaria, su cobertura es 300 sobre el coste total, no 800. Ese tratamiento es lo que reclasifica a la mayoría de las entidades públicas que se reclasifican, y es también lo que hace inútil el intento de arreglar la ratio metiendo dinero público en la entidad.",
-            "**El mismo criterio se aplica a las colaboraciones público-privadas**, con una lógica paralela. Una infraestructura construida por un socio privado queda fuera del balance público solo si el privado asume de verdad el riesgo de construcción y además el de demanda o el de disponibilidad. Si el contrato garantiza ingresos mínimos al concesionario, **el riesgo lo sigue soportando el Estado** y la operación se consolida. Varios países han visto reclasificar autopistas y hospitales años después de inaugurarlos.",
+            "El perímetro de S.13 puede cambiar cuando se revisa el carácter de mercado de sus productores.",
+            "Hay que distinguir dos situaciones. Si cambia el comportamiento de la unidad, se registra el cambio de sector desde la fecha pertinente. Si se descubre una clasificación previa errónea, pueden revisarse ejercicios anteriores. Una reclasificación de pasivos ya existentes puede alterar la deuda sin generar déficit por su importe.",
+            "**¿Qué cuenta como venta?** Una aportación de 500 para cubrir pérdidas globales no es una venta ni un coste añadido. Con 300 de tarifas y costes computables de 800, la cobertura es 300/800 = 37,5 %. Sí pueden computar pagos públicos vinculados al volumen o valor de la producción y accesibles a cualquier productor de esa actividad. El denominador suma consumos intermedios, remuneración de asalariados, consumo de capital fijo, otros impuestos sobre la producción e intereses netos, con los ajustes por producción imputada del SEC 20.31. Las subvenciones a la producción no se restan.",
+            "**En una asociación público-privada se examina la propiedad económica del activo.** Además del reparto de riesgos de construcción, disponibilidad y demanda, se estudian la financiación, las garantías, la terminación anticipada y los beneficios que conserva cada parte. Una garantía de ingresos puede trasladar riesgo a la Administración. Se evalúa el contrato en su conjunto.",
             "**Y de ahí sale un fenómeno que conviene reconocer: la ingeniería de perímetro.** Existe un incentivo permanente a diseñar entidades y contratos que queden justo al otro lado de la frontera, y existe también una autoridad estadística que revisa esas decisiones a posteriori. Eurostat publica un manual de casos precisamente porque la casuística es infinita y la interpretación, discutible. **La regla es clara y su aplicación no lo es**, y esa brecha es donde se juega buena parte del debate técnico sobre déficit y deuda.",
-            "**La conclusión práctica para leer cualquier cifra.** Preguntar siempre cuál es el **perímetro de consolidación**, es decir, qué entidades están dentro de S.13 en esa publicación concreta. Recordar que las reclasificaciones son **retroactivas**, de modo que la cifra de deuda de hace cinco años no es la que se publicó entonces —el problema de los datos en tiempo real de la ficha 10.10—. Y desconfiar de operaciones cuyo principal atractivo sea que no computan: si mejoran la cifra sin mejorar la posición económica, el sistema acaba corrigiéndolas.",
+            "Para interpretar la serie de deuda hay que identificar las unidades incluidas en S.13, los instrumentos computables, las posiciones que se consolidan y el período afectado por las revisiones.",
           ],
         },
       ],
@@ -146,11 +146,11 @@ export default {
           items: [
             { t: "Clasificar por propiedad en lugar de por comportamiento", d: "Una eléctrica participada por el Estado que cubre el 92 % de sus costes con ventas es una sociedad no financiera (S.11); una asociación privada que se financia con donaciones es un productor de no mercado (S.15). Lo que decide es qué produce y a qué precio, no de quién es el capital." },
             { t: "Confundir residencia con nacionalidad", d: "La filial española de una multinacional alemana es residente en España y su producción entra en el PIB español; una empresa de capital español que produce en Francia no lo es. El criterio es el centro de interés económico predominante, es decir, dónde se desarrolla la actividad de forma duradera." },
-            { t: "Contar las transferencias públicas como ventas al aplicar la regla del 50 %", d: "Una aportación presupuestaria no es una venta: va al denominador de los costes y no al numerador. Por eso inyectar dinero público en una entidad no mejora su ratio de cobertura, y por eso se reclasifican la mayoría de las entidades que acaban dentro del perímetro." },
+            { t: "Contar las transferencias públicas como ventas al aplicar la regla del 50 %", d: "La cobertura global de pérdidas no entra por sí misma ni en ventas ni en costes. Ciertos pagos ligados a la producción y disponibles para todos los productores de la actividad sí pueden incluirse en las ventas." },
             { t: "Aplicar la regla del 50 % a un solo ejercicio", d: "El SEC exige que la condición se cumpla de forma continuada durante varios años, precisamente para evitar que una entidad entre y salga del perímetro según le vaya el año. Un ejercicio malo no reclasifica, y un ejercicio bueno tampoco rescata." },
-            { t: "Creer que facturar convierte a una entidad en productor de mercado", d: "Una empresa pública de transporte que ingresa 120 millones en billetes con 400 de costes sigue siendo administración pública, porque el billete no es un precio económicamente significativo: no refleja ánimo de cubrir costes ni condiciona la oferta. Vender no basta; hay que vender a precios que signifiquen algo." },
+            { t: "Creer que facturar convierte a una entidad en productor de mercado", d: "En el ejemplo, la entidad pública cubre de forma sostenida el 30 % de sus costes computables. En estas condiciones es productora de no mercado." },
             { t: "Olvidar que los hogares son siempre unidad institucional", d: "No llevan un conjunto completo de cuentas y aun así lo son, porque el sistema no puede prescindir de ellos. El SEC lo resuelve declarando que gozan siempre de autonomía de decisión en su función principal. Es una convención deliberada y una pregunta de examen recurrente." },
-            { t: "Meter en el sector hogares lo que es una cuasisociedad", d: "Un negocio sin personalidad jurídica pero con contabilidad completa y autonomía frente a su propietario se trata como sociedad y se separa de él. La consecuencia es que su renta deja de ser renta mixta del hogar y pasa a ser excedente de explotación y dividendos, que se registran en cuentas distintas." },
+            { t: "Meter en el sector hogares lo que es una cuasisociedad", d: "Un negocio sin personalidad jurídica pero con contabilidad completa y autonomía frente a su propietario se trata como sociedad y se separa de él. La consecuencia es que su renta deja de ser renta mixta del hogar y pasa a ser excedente de explotación y, cuando se retiran beneficios, rentas de cuasisociedades (D.422), que se registran en cuentas distintas." },
             { t: "Tratar el S.2 como un sector institucional más", d: "No lo es: agrupa unidades no residentes de naturaleza completamente heterogénea y no forma parte de la economía nacional. Se le asigna una secuencia de cuentas propia porque es el artefacto que cierra el sistema, no porque comparta un comportamiento común. La ficha 12.10 desarrolla la consecuencia de signo." },
           ],
         },
@@ -165,14 +165,14 @@ export default {
             "Esta ficha es la puerta del bloque, así que el puente señala hacia dónde propaga cada decisión de sectorización.",
           ],
           lista: [
-            "La clasificación determina **cómo se calcula la producción** de cada unidad. Un productor de mercado la valora por sus ventas; uno de no mercado, por la **suma de sus costes**, con la consecuencia sobre el excedente que estudia la ficha 12.02. Es la misma unidad y dos cifras de producción distintas según en qué sector caiga.",
-            "La sectorización decide qué es **deuda pública** a efectos del protocolo de déficit excesivo, y por tanto qué cifra se compara con los umbrales europeos. La ficha 10.06 señalaba que las reclasificaciones son retroactivas y que el perímetro es una decisión técnica revisable.",
+            "La clasificación determina **cómo se calcula la producción** de cada unidad. Un productor de mercado la valora a precios básicos, incluyendo la variación de existencias correspondiente; uno de no mercado, por la **suma de sus costes**, con la consecuencia sobre el excedente que estudia la ficha 12.02. Es la misma unidad y dos cifras de producción distintas según en qué sector caiga.",
+            "La sectorización decide qué es **deuda pública** a efectos del protocolo de déficit excesivo, y por tanto qué cifra se compara con los umbrales europeos. La ficha 10.06 señalaba que pueden revisarse series anteriores y que el perímetro es una decisión técnica revisable.",
             "El criterio de **residencia** es lo que separa el PIB de la renta nacional bruta: el primero mide producción en el territorio y la segunda, renta de los residentes. La ficha 10.07 recorre esa distinción y la 12.04 la formaliza con el saldo de rentas primarias.",
-            "La distinción entre **hogares y cuasisociedades** determina si la renta de un negocio es **renta mixta** —donde trabajo y capital van juntos— o excedente de explotación más dividendos. Eso afecta directamente a la participación salarial en el PIB que la ficha 10.02 discutía, y a las correcciones que se le aplican.",
+            "La distinción entre **hogares y cuasisociedades** determina si la renta de un negocio es **renta mixta** —donde trabajo y capital van juntos— o excedente de explotación con posibles retiradas de renta (D.422). Eso afecta directamente a la participación salarial en el PIB que la ficha 10.02 discutía, y a las correcciones que se le aplican.",
             "Y las **fuentes** son distintas para cada sector: la IGAE elabora las cuentas de S.13, el Banco de España y la Dirección General de Seguros alimentan S.12, el DIRCE y la Agencia Tributaria sirven para delimitar S.15, y las encuestas estructurales y los registros de compraventa sostienen S.11 y S.14. Quién compila cada pieza explica su calendario y su margen de revisión.",
           ],
           cierre:
-            "Lo que conviene retener es que **la sectorización no es un paso previo neutral**: es la decisión que determina cómo se mide todo lo demás. Dos entidades idénticas en un lado y otro de la frontera del 50 % generan cifras de producción, excedente y deuda completamente distintas.",
+            "La sectorización modifica la medición de la producción, el excedente y la deuda. Para justificar el resultado hay que documentar tanto los criterios cualitativos como el cálculo de la cobertura cuando proceda.",
         },
       ],
     },
@@ -183,11 +183,11 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "¿Es un hogar una unidad institucional si no lleva contabilidad?", a: "Sí. Es la excepción deliberada del sistema: el SEC declara que los hogares gozan siempre de autonomía de decisión en el ejercicio de su función principal y se consideran unidades institucionales aunque no dispongan de un conjunto completo de cuentas. Sin esa convención el sistema no podría registrar al consumidor." },
-            { q: "Una empresa pública de transporte ingresa 120 en billetes y tiene 400 de costes. ¿A qué sector va?", a: "A las administraciones públicas, S.13. Cubre el 30 % de sus costes, por debajo del umbral del 50 %, de modo que el billete no es un precio económicamente significativo: no refleja ánimo de cubrir costes ni condiciona la oferta. Facturar no convierte a una entidad en productor de mercado." },
-            { q: "¿Cuenta una aportación presupuestaria como venta al aplicar la regla del 50 %?", a: "No. Es una transferencia, así que entra en el denominador de los costes y no en el numerador de las ventas. Si un ente ingresa 300 de tarifas y 500 de aportación pública, su cobertura se mide sobre los 300. Por eso inyectar dinero público no mejora la ratio ni evita la reclasificación." },
+            { q: "Una empresa pública de transporte ingresa 120 en billetes y tiene 400 de costes. ¿A qué sector va?", a: "En el supuesto plurianual del ejemplo, S.13. El 30 % no alcanza el umbral cuantitativo. Los datos de un ejercicio aislado serían insuficientes." },
+            { q: "¿Cuenta una aportación presupuestaria como venta al aplicar la regla del 50 %?", a: "Depende de su naturaleza. La compensación de pérdidas globales se excluye de las ventas y no aumenta los costes. Un pago ligado al volumen o valor producido y abierto a todos los productores de esa actividad puede computar como venta." },
             { q: "La filial española de una multinacional alemana, ¿es residente?", a: "Sí, porque su centro de interés económico predominante está en territorio español: produce allí de forma duradera. El criterio es dónde se desarrolla la actividad, no de quién es el capital. Por la misma razón, una sucursal en Londres de un banco español no es residente y sus operaciones van al S.2." },
             { q: "¿Por qué las remesas de un emigrante y el salario de un temporero se registran en cuentas distintas?", a: "Porque el temporero sigue siendo no residente y lo que cobra es remuneración de asalariados con el exterior (D.1), que afecta a la renta nacional. El emigrante de larga duración es residente en el país de destino, de modo que lo que envía a su familia es una transferencia corriente (D.75) y entra más abajo en la secuencia, afectando a la renta disponible y no a la nacional." },
-            { q: "¿Qué es una cuasisociedad y por qué importa?", a: "Una entidad sin personalidad jurídica que lleva un conjunto completo de cuentas y actúa con autonomía frente a su propietario; se trata como una sociedad y se separa contablemente de él. Importa porque saca al negocio del sector hogares: su renta deja de ser renta mixta y pasa a registrarse como excedente de explotación y dividendos." },
+            { q: "¿Qué es una cuasisociedad y por qué importa?", a: "Una entidad sin personalidad jurídica que lleva un conjunto completo de cuentas y actúa con autonomía frente a su propietario; se trata como una sociedad y se separa contablemente de él. Importa porque saca al negocio del sector hogares: su renta deja de ser renta mixta y pasa a registrarse como excedente de explotación y, cuando se retiran beneficios, rentas de cuasisociedades (D.422)." },
           ],
         },
       ],
@@ -199,7 +199,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una eléctrica participada mayoritariamente por el Estado cubre el 92 % de sus costes con ventas. ¿En qué sector la clasifica el SEC?",
+              q: "Una eléctrica participada mayoritariamente por el Estado compite en el mercado a precios significativos y cubre de forma sostenida el 92 % de sus costes con ventas. ¿En qué sector la clasifica el SEC?",
               opciones: [
                 "Depende de si cotiza en bolsa",
                 "En un sector mixto, en proporción a la participación pública",
@@ -210,8 +210,8 @@ export default {
               porque: [
                 "La cotización no interviene en el criterio de sectorización.",
                 "El SEC no reparte una unidad entre sectores: la asigna entera a uno.",
-                "Lo que decide es si cubre con ventas al menos la mitad de sus costes de producción. Con el 92 %, es claramente productor de mercado.",
-                "La propiedad no clasifica: una asociación privada financiada con subvenciones puede ser administración pública, y una empresa pública que vende a precios significativos no lo es.",
+                "Vende en condiciones de mercado y supera la prueba cuantitativa de forma continuada.",
+                "El control público es compatible con ser una sociedad de mercado.",
               ],
             },
             {
@@ -231,23 +231,23 @@ export default {
               ],
             },
             {
-              q: "Al aplicar la regla del 50 %, ¿cómo se tratan las aportaciones presupuestarias que recibe una entidad?",
+              q: "En la prueba del 50 %, ¿cómo se trata una aportación para cubrir pérdidas globales sin vínculo con las unidades producidas?",
               opciones: [
                 "Como ventas, ya que financian la actividad",
-                "Se excluyen del cálculo por completo",
+                "Se resta del coste de producción",
                 "Como ventas, pero ponderadas al 50 %",
-                "Van al denominador, junto a los costes",
+                "No se añade a las ventas ni a los costes",
               ],
               correcta: 3,
               porque: [
                 "Contarlas como ventas invertiría el sentido de la regla, que pretende distinguir a quien se financia vendiendo de quien se financia con presupuesto.",
-                "No se excluyen: forman parte de los recursos con que se cubren los costes.",
+                "Financiar costes no los reduce a efectos del test.",
                 "No hay ninguna ponderación intermedia en la regla.",
-                "Van al denominador, con los costes: una transferencia pública no es una venta. Por eso inyectar dinero público en una entidad no mejora su ratio: lo empeora, y puede acabar sacándola del sector de sociedades y metiendo su deuda en la pública.",
+                "La cobertura de pérdidas globales no es una venta ni un coste adicional. Si los costes y las tarifas permanecen constantes, la ratio no cambia.",
               ],
             },
             {
-              q: "Una empresa pública de transporte ingresa 120 millones en billetes y tiene 400 de costes. ¿Es productor de mercado?",
+              q: "Una empresa pública de transporte ingresa de forma sostenida únicamente 120 millones en billetes y tiene 400 de costes. ¿Es productor de mercado?",
               opciones: [
                 "Depende de si la tarifa la fija la empresa o el regulador",
                 "No: sus ventas no llegan a la mitad de los costes",
@@ -257,7 +257,7 @@ export default {
               correcta: 1,
               porque: [
                 "Quién fija la tarifa es un indicio y no la prueba: la prueba es el porcentaje de costes cubierto de forma continuada.",
-                "Cubre el 30 % de sus costes, así que sigue siendo administración pública. El billete no es un precio económicamente significativo cuando deja tres cuartas partes del coste sin cubrir. Su déficit y su deuda computan como públicos.",
+                "120/400 = 30 %. Queda sin cubrir el 70 %. En las condiciones del ejemplo la unidad pertenece a S.13.",
                 "El canal de venta no interviene en el criterio.",
                 "Facturar no convierte a una entidad en productor de mercado: lo que importa es si el precio cubre razonablemente el coste.",
               ],
@@ -274,7 +274,7 @@ export default {
         {
           tipo: "fuentes",
           items: [
-            { ref: "SEC 2010, capítulos 1 y 2 — Reglamento (UE) 549/2013", nota: "las definiciones de unidad institucional, residencia y sector; es el texto normativo y conviene consultarlo directamente." },
+            { ref: "SEC 2010, anexo A, capítulos 1, 2, 3 y 20 (3.33 y 20.29-20.32) — Reglamento (UE) 549/2013", nota: "las definiciones de unidad institucional, residencia y sector; es el texto normativo y conviene consultarlo directamente." },
             { ref: "Eurostat, Manual on Government Deficit and Debt", nota: "la casuística real de la regla del 50 %, el control y las colaboraciones público-privadas; de aquí salen las reclasificaciones." },
             { ref: "Lequiller y Blades, Understanding National Accounts", nota: "el capítulo sobre sectores explica por qué el sistema está construido así antes de explicar cómo se aplica." },
             { ref: "INE, Cuentas no financieras de los sectores institucionales — notas metodológicas", nota: "qué fuentes alimentan cada sector en España y con qué calendario; útil para entender las revisiones." },

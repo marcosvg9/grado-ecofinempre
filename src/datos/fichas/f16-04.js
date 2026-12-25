@@ -21,7 +21,7 @@ export default {
             "Los métodos clásicos privilegiaban un nivel. La alternativa es no privilegiar ninguno: **tomar las previsiones de todas las series a la vez y encontrar el conjunto coherente más próximo**. Planteado sobre la geometría de la ficha 16.02, se trata de proyectar el punto de las previsiones base sobre el subespacio coherente, y la única decisión que queda es con qué métrica se mide la proximidad.",
             "La versión más simple usa la distancia euclídea ordinaria: la **proyección ortogonal**, que mueve el punto lo menos posible en línea recta. Es fácil de calcular y ya tiene una propiedad valiosa: usa todas las previsiones y cumple la condición de invariancia, así que preserva la insesgadez. Pero trata todas las series por igual, y eso es claramente mejorable: la previsión del total es más fiable que la de una hoja, y debería moverse menos.",
             "De ahí sale la idea de **ponderar**. Si se conoce la fiabilidad relativa de cada previsión, la proyección puede hacerse en una métrica que penalice más mover las cifras fiables y menos las inciertas. Formalmente, se sustituye la distancia euclídea por una distancia ponderada por la inversa de la matriz de covarianzas de los errores de previsión. El resultado es la reconciliación que minimiza la varianza total de los errores del conjunto reconciliado, y de ahí su nombre habitual, **MinT**, por *minimum trace*.",
-            "El resultado central del método, y el que costó más de demostrar, es que **la reconciliación óptima usa la matriz de covarianzas de los errores de las previsiones base**, no la de las series ni la de los residuos de un nivel concreto. Esa matriz recoge dos cosas a la vez: cuánto se equivoca cada previsión y **cómo se equivocan juntas**. Si dos ramas fallan siempre en el mismo sentido, la reconciliación puede aprovecharlo; si una falla cuando la otra acierta, también.",
+            "**MinT** minimiza la traza de la covarianza de los errores reconciliados entre reconciliaciones lineales que conservan las bases coherentes. Si W es la covarianza de los errores base al horizonte considerado, definida positiva, y S tiene rango columna completo, P = (S′W⁻¹S)⁻¹S′W⁻¹. La previsión reconciliada es S P ŷ. Con bases insesgadas, la traza equivale a la suma de errores cuadráticos esperados.",
             "La consecuencia sorprendente es que reconciliar **no es solo un coste que se paga por cuadrar**. La proyección sobre el subespacio coherente elimina la componente del error que apunta fuera de ese subespacio, y esa componente es puro error: ninguna realización posible del sistema puede estar fuera del subespacio, porque los datos observados siempre cuadran. **Reconciliar recorta error garantizado**, y esa es la razón de que en las comparaciones empíricas la reconciliación óptima gane con regularidad a los métodos clásicos incluso en el nivel donde estos son exactos por construcción.",
             "El precio es que hay que conocer la matriz de covarianzas, y no se conoce. Estimarla es el problema difícil del método y ocupa la ficha 16.05 entera: en una jerarquía con muchas series, la matriz tiene más entradas que datos disponibles para estimarlas. Toda la práctica del método consiste en elegir una aproximación razonable, y las opciones habituales van desde suponerla diagonal hasta estimarla con contracción.",
           ],
@@ -107,7 +107,7 @@ export default {
           items: [
             "Comparar las dos reconciliaciones enseña qué hace la ponderación. La proyección ortogonal mueve el total **0,643** y la ponderada lo mueve **1,000**: al declarar que el total tiene mayor varianza de error —porque agrega cuatro hojas—, la ponderación acepta moverlo más y mover menos las hojas. Es exactamente el comportamiento deseado si esa hipótesis sobre las varianzas es correcta, y exactamente el equivocado si no lo es.",
             "Ahí está la tensión del método. **La ponderación es lo que lo hace óptimo y lo que lo hace frágil.** Con la matriz de covarianzas correcta, MinT domina a todo lo demás; con una matriz mal estimada, puede comportarse peor que la proyección ortogonal, que al menos no supone nada. Por eso la aproximación estructural del ejemplo —varianza proporcional al número de hojas agregadas— es tan usada: no requiere estimar nada, solo contar, y captura la intuición básica de que los agregados son menos variables.",
-            "Conviene precisar la afirmación de que reconciliar reduce el error, porque se malinterpreta con facilidad. **No garantiza mejorar cada previsión individual**: en el ejemplo, la previsión de energía pasa de 22,0 a 21,45, y bien puede ser que 22,0 fuera más acertada. Lo que se reduce es el error **del conjunto**, medido como suma de varianzas. La ganancia procede de eliminar la parte del error que era incompatible con la estructura, y esa parte existe siempre que las previsiones base no cuadren.",
+            "**Distingue una realización de una esperanza.** Con bases insesgadas y la covarianza poblacional correcta, MinT no aumenta la varianza teórica de error de cada serie respecto de la base. En una fecha concreta un error individual puede crecer. Además, la ponderación estructural de la tabla es aproximada.",
           ],
         },
       ],
@@ -123,7 +123,7 @@ export default {
             "La respuesta está en la geometría. Los valores que la realidad puede tomar **siempre son coherentes**: cuando llegue el dato, hostelería más transporte sumará turismo, porque así se define turismo. Es decir, **el punto verdadero está siempre dentro del subespacio coherente**, sin excepción. Las previsiones base, en cambio, caen fuera.",
             "Descompóngase entonces el error de las previsiones base en dos partes: la que va **dentro** del subespacio y la que va **perpendicular** a él. La componente perpendicular es error puro, con total seguridad: apunta hacia una región donde la verdad no puede estar. Proyectar elimina esa componente y deja intacta la otra. **Se está quitando algo que era error con certeza y no se está tocando lo demás.**",
             "Formalmente, esto es el teorema de Pitágoras: la distancia al punto verdadero al cuadrado es la suma de los cuadrados de ambas componentes, y al anular una, la distancia solo puede reducirse. La mejora no procede de información adicional sino de **usar una restricción que siempre se cumple** y que las previsiones base estaban violando. Es información que se tenía y no se estaba explotando.",
-            "Ese argumento tiene dos límites que conviene enunciar. Primero, vale para la proyección con la métrica correcta; con una métrica equivocada, la proyección deja de ser ortogonal en el sentido relevante y la garantía se debilita, aunque en la práctica suele seguir mejorando. Segundo, la magnitud de la ganancia depende de **cuánta incoherencia haya**: si las previsiones base casi cuadran, la componente perpendicular es pequeña y hay poco que ganar. Paradójicamente, **cuanto peor cuadren las previsiones, más se gana reconciliándolas**, lo que también significa que una incoherencia grande es una señal de que algo va mal en los modelos base.",
+            "Pitágoras se aplica en la métrica de la proyección. OLS reduce la distancia euclídea al valor coherente. Una proyección ponderada reduce la distancia en su propia métrica, sin asegurar esa reducción en distancia euclídea para cada realización. La optimalidad estadística de MinT depende de la covarianza utilizada.",
           ],
         },
       ],
@@ -137,7 +137,7 @@ export default {
           items: [
             { t: "Creer que la coherencia determina el resultado", d: "Bottom-up, la proyección ortogonal y la ponderada dan tres conjuntos coherentes distintos: 133,50, 132,64 y 133,00 para el mismo total. La restricción confina el resultado a un subespacio de dimensión igual al número de hojas, y dentro de él caben infinitas soluciones. El método elige cuál." },
             { t: "Usar la matriz de covarianzas de las series", d: "La que interviene es la de los errores de previsión base, no la de los niveles ni la de las series. Son cosas distintas: dos series pueden estar muy correlacionadas y tener errores de previsión independientes, o al revés. Confundirlas produce una ponderación que no corresponde a ninguna fiabilidad real." },
-            { t: "Esperar que mejore cada previsión individual", d: "No lo garantiza. En el ejemplo, energía pasa de 22,0 a 21,45 y puede que 22,0 fuera lo acertado. Lo que se reduce es el error del conjunto, medido como suma de varianzas. Evaluar el método serie a serie y concluir que falla es aplicar un criterio que el método nunca prometió cumplir." },
+            { t: "Esperar que mejore cada previsión individual", d: "En un trimestre concreto, energía puede pasar de 22,0 a 21,45 cuando 22,0 era correcto. Esto es compatible con una mejora en esperanza." },
             { t: "Suponer que la ponderación siempre ayuda", d: "Con la matriz correcta, MinT domina; con una mal estimada, puede ser peor que la proyección ortogonal, que no supone nada. La ponderación es a la vez lo que hace óptimo al método y lo que lo hace frágil, y por eso las aproximaciones simples que no exigen estimar nada son tan usadas." },
             { t: "Aplicar MinT sin comprobar la magnitud de la incoherencia", d: "Si las previsiones base están muy lejos de cuadrar, reconciliar ganará mucho, pero esa incoherencia es también una señal de que los modelos base son inconsistentes entre sí. Conviene mirar por qué antes de tapar el problema con una proyección elegante." },
             { t: "Confundir la proyección ortogonal con bottom-up", d: "La ortogonal usa las siete previsiones y las mueve todas; bottom-up usa cuatro y deja las hojas intactas. Que ambas sean coherentes y fáciles de calcular no las hace equivalentes: en el ejemplo dejan el total en 132,64 y en 133,50 respectivamente." },
@@ -207,16 +207,16 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Garantiza la reconciliación MinT que mejore la previsión de cada serie individual?",
+              q: "En un trimestre concreto, ¿garantiza MinT un error absoluto menor en cada serie?",
               opciones: [
-                "No: mejora el conjunto, pero alguna puede empeorar",
+                "No. En una realización alguna serie puede empeorar",
                 "Sí, salvo en las series hoja",
                 "Sí: por eso se llama óptima",
                 "No, pero sí que ninguna empeore respecto a su previsión base",
               ],
               correcta: 0,
               porque: [
-                "Lo que se reduce es el error del conjunto, y una serie concreta puede empeorar. En el ejemplo, energía pasa de 22,0 a 21,45 y puede que 22,0 fuera lo acertado. Se gana en agregado y se puede perder en un punto.",
+                "La optimalidad teórica se refiere a varianzas bajo supuestos. En una fecha concreta el ajuste puede alejar la previsión de una serie del dato observado.",
                 "Las hojas también pueden empeorar: la proyección las mueve como a todas las demás.",
                 "La optimalidad es del conjunto: minimiza la traza de la covarianza de los errores reconciliados, no cada término por separado.",
                 "Alguna puede empeorar: esa es exactamente la advertencia.",
@@ -228,7 +228,7 @@ export default {
                 "No: la ortogonal es preferible por ser insesgada",
                 "Sí, siempre que se disponga de al menos veinte observaciones",
                 "Sí: incorporar información sobre la fiabilidad de cada previsión nunca puede empeorar el resultado",
-                "Con la matriz de covarianzas correcta domina; con una mal estimada puede ser peor que la ortogonal, que no supone nada",
+                "Con la covarianza verdadera minimiza la traza bajo los supuestos. Con una mala estimación puede ser peor que OLS",
               ],
               correcta: 3,
               porque: [

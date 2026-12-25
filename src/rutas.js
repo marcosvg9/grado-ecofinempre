@@ -5,6 +5,10 @@
      #/ficha/5.02      una ficha
      #/repaso          el repaso espaciado
      #/ruta            la ruta de estudio
+     #/progreso        el panel de resultados
+     #/examen          el examen general
+     #/examen/5        el examen del bloque 5
+     #/examen/intento/ID un intento guardado
      #/buscar?consulta la búsqueda
 
    Se separa de App.jsx por una razón concreta: es la única pieza de la
@@ -34,6 +38,11 @@ export function parsearRuta(hash) {
       : { vista: "plan" };
   }
 
+  if (h === "progreso" || h === "examen") return {vista:h};
+  const materia=/^examen\/([1-9]|1\d)$/.exec(h);
+  if(materia)return {vista:"examen",bloque:Number(materia[1])};
+  const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
+  if(intento)return {vista:"examen",intento:Number(intento[1])};
   if (h === "laboratorio") return { vista: "laboratorio" };
   const lab = /^laboratorio\/(examen|arlanza|datos(?:\/[a-z]+)?|\d{1,2}\.\d{2})$/.exec(h);
   if (lab) return { vista: "laboratorio", id: lab[1] };

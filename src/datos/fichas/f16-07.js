@@ -20,7 +20,7 @@ export default {
           items: [
             "Todo lo anterior ha tratado con previsiones puntuales: un número por serie. Pero cualquier previsión seria se publica con una medida de incertidumbre, y ahí aparece un problema nuevo. **La coherencia de los puntos no implica la coherencia de las distribuciones.** Se puede tener un conjunto de previsiones puntuales que cuadra perfectamente y unos intervalos que son mutuamente imposibles.",
             "Conviene precisar qué significa coherencia para una distribución. Una previsión probabilística de una jerarquía es una distribución conjunta sobre todas las series; es **coherente** si asigna probabilidad cero a cualquier combinación que viole las restricciones. Dicho de otro modo, toda la masa de probabilidad debe estar sobre el subespacio coherente de la ficha 16.02. Reconciliar los puntos coloca la media dentro del subespacio; la reconciliación probabilística coloca **toda la distribución**.",
-            "El error más frecuente y más caro es tratar los intervalos como si fueran cantidades que se suman. Si cuatro hojas tienen cada una un intervalo de cierta anchura, la tentación es sumar las cuatro anchuras para obtener la del total. Eso **solo es correcto si las cuatro se equivocan siempre a la vez y en el mismo sentido**, es decir, con correlación perfecta. Con errores independientes, la anchura correcta es la suma en cuadratura, notablemente menor, y el ejemplo numérico muestra que la diferencia es de un factor dos.",
+            "**Los cuantiles marginales no se suman en general.** Aun con cuatro intervalos marginales idénticos, la distribución de la suma depende de la estructura de dependencia. El ejemplo utiliza normalidad conjunta para deducir el intervalo a partir de las covarianzas.",
             "Hay dos familias de métodos para hacerlo bien. La **paramétrica** supone que las previsiones base siguen una distribución conocida, normalmente normal multivariante, y aprovecha que la familia normal se conserva bajo transformaciones lineales: la proyección de una normal es otra normal, cuya media y covarianza se calculan directamente. Es elegante, rápida y depende de un supuesto que en series económicas rara vez se cumple del todo, sobre todo en las colas.",
             "La **no paramétrica** evita ese supuesto. Genera muchas trayectorias futuras simuladas de las series base —por remuestreo de residuos o por simulación del modelo—, **proyecta cada trayectoria sobre el subespacio coherente**, y usa el conjunto de trayectorias proyectadas como distribución reconciliada. Los intervalos se leen entonces como percentiles de esa muestra. Es más costosa, no supone forma funcional y tiene una ventaja adicional importante: **preserva la dependencia entre series y entre horizontes**, que es lo que hace falta para responder preguntas del tipo «¿cuál es la probabilidad de que el total baje dos trimestres seguidos?».",
             "Ese último punto merece subrayarse porque justifica el esfuerzo. Un conjunto de intervalos marginales, uno por serie y por horizonte, no permite responder ninguna pregunta conjunta. Y las preguntas que importan casi siempre son conjuntas: la probabilidad de recesión técnica, la de que una rama caiga mientras otra sube, la de que el déficit supere un umbral. Solo una distribución conjunta coherente las responde, y la reconciliación probabilística es la forma de construirla.",
@@ -39,11 +39,11 @@ export default {
             { nom: "Coherencia probabilística", sub: "La definición.", cols: ["Probabilidad cero fuera del subespacio coherente"] },
             { nom: "Lo que no basta", sub: "El error de partida.", cols: ["Reconciliar los puntos solo coloca la media"] },
             { nom: "Varianza de una suma", sub: "La aritmética que se olvida.", cols: ["$\\mathrm{Var}\\left(\\sum X\\right) = \\sum \\mathrm{Var} + 2\\sum \\text{covarianzas}$"] },
-            { nom: "Suma de intervalos", sub: "Cuándo es correcta.", cols: ["Solo con correlación perfecta entre las partes"] },
-            { nom: "Caso independiente", sub: "El otro extremo.", cols: ["La anchura crece con $\\sqrt n$, no con $n$"] },
+            { nom: "Suma de intervalos", sub: "Cuándo es correcta.", cols: ["En el modelo normal del ejemplo, se suman los semianchos si la correlación es +1"] },
+            { nom: "Caso independiente", sub: "El otro extremo.", cols: ["Con errores normales independientes de igual varianza, el semiancho del total crece con √n"] },
             { nom: "Método paramétrico", sub: "Rápido y con supuesto.", cols: ["La proyección de una normal es normal"] },
             { nom: "Método no paramétrico", sub: "Costoso y general.", cols: ["Simular trayectorias y proyectar cada una"] },
-            { nom: "Ventaja de simular", sub: "Lo que ningún intervalo marginal da.", cols: ["Preserva dependencia entre series y entre horizontes"] },
+            { nom: "Ventaja de simular", sub: "Lo que ningún intervalo marginal da.", cols: ["La simulación conjunta permite modelizar dependencias. La proyección puede cambiar las covarianzas."] },
             { nom: "Preguntas conjuntas", sub: "Por qué compensa el esfuerzo.", cols: ["Probabilidad de recesión, de superar un umbral, etc."] },
           ],
         },
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Cuatro series hoja, cada una con la misma incertidumbre y un intervalo del 90 % de anchura $\\pm 1{,}645\\,\\sigma$, que es el que corresponde a una normal. La pregunta es cuál debe ser el intervalo del total, y la respuesta depende enteramente de **cómo se correlacionen los errores** de las cuatro.",
+            "Supongamos cuatro errores conjuntamente normales con varianza σ² y correlación común ρ. Para el intervalo central del 90 % usamos el cuantil 1,645. El semiancho del total es 1,645σ√(4 + 12ρ). La tabla considera ρ entre 0 y 1.",
           ],
         },
         {
@@ -77,7 +77,7 @@ export default {
               nombre: "Intervalo correcto del total",
               color: "acento",
               etiquetaEn: [0.04, 2.1],
-              puntos: [[0, 3.29], [0.2, 4.162], [0.4, 4.879], [0.6, 5.506], [0.8, 6.066], [1, 6.58]],
+              puntos: [[0, 3.29], [0.2, 4.162], [0.4, 4.880], [0.6, 5.505], [0.8, 6.066], [1, 6.58]],
             },
           ],
           nota: "Las dos líneas **solo se tocan en el extremo derecho**, cuando la correlación es perfecta. Con errores independientes, el intervalo correcto es $\\pm 3{,}29\\,\\sigma$ y la suma ingenua da $\\pm 6{,}58\\,\\sigma$: exactamente el doble. Sumar los intervalos equivale a afirmar que las cuatro hojas se equivocarán siempre a la vez y en el mismo sentido, que es la hipótesis más pesimista posible y casi nunca la cierta.",
@@ -96,7 +96,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Esto explica por qué la matriz de covarianzas de la ficha 16.05 es todavía más crítica aquí. En la reconciliación puntual, diagonalizar la matriz produce un resultado algo peor pero razonable. En la probabilística, **diagonalizar equivale a afirmar que los errores son independientes**, y si no lo son, los intervalos del agregado saldrán sistemáticamente demasiado estrechos. Un intervalo demasiado estrecho es peor que uno demasiado ancho, porque transmite una confianza que no está justificada.",
+            "Una aproximación diagonal descarta covarianzas y puede alterar la dispersión de una suma. Con covarianzas positivas se subestima su varianza si se omiten, mientras que con covarianzas negativas puede ocurrir lo contrario. La incorrelación solo implica independencia bajo supuestos adicionales como la normalidad conjunta.",
             "Hay un caso especialmente traicionero: cuando las series hoja comparten un factor común no modelado. Si un choque de precios de la energía afecta a todas las ramas, sus errores de previsión estarán positivamente correlacionados aunque los modelos individuales sean correctos, y la incertidumbre del total será mucho mayor que la que sugiere la agregación bajo independencia. **Es exactamente la situación en la que un intervalo optimista hace más daño.**",
             "El método de simulación resuelve esto sin necesidad de estimar la correlación explícitamente, siempre que las trayectorias se generen conservando la dependencia. Si se remuestrean **vectores completos de residuos** —todas las series del mismo periodo a la vez— en lugar de residuos serie a serie, la correlación entre errores queda incorporada por construcción, sin haber estimado ninguna matriz. Es un argumento de peso a favor del enfoque no paramétrico en jerarquías donde estimar la matriz sería imposible.",
           ],
@@ -126,9 +126,9 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Sumar los intervalos de las partes para obtener el del total", d: "Solo es correcto con correlación perfecta entre los errores. Con errores independientes, la anchura correcta es la mitad: $\\pm 3{,}29\\,\\sigma$ frente a $\\pm 6{,}58\\,\\sigma$ en el ejemplo de cuatro hojas. Sumar anchuras equivale a suponer el peor caso posible de dependencia, que casi nunca es el real." },
+            { t: "Sumar los intervalos de las partes para obtener el del total", d: "En el ejemplo normal, sumar los semianchos equivale a suponer correlaciones de +1. En general deben obtenerse los cuantiles de la suma." },
             { t: "Creer que reconciliar los puntos basta", d: "Reconciliar coloca la media dentro del subespacio coherente, pero la distribución puede seguir asignando probabilidad a combinaciones imposibles. Un conjunto de previsiones puntuales que cuadra perfectamente puede venir acompañado de intervalos mutuamente incompatibles." },
-            { t: "Diagonalizar la matriz al construir intervalos", d: "En la reconciliación puntual diagonalizar da un resultado algo peor y razonable; en la probabilística equivale a afirmar independencia, y si los errores están correlacionados, los intervalos del agregado saldrán sistemáticamente demasiado estrechos. Un intervalo estrecho de más transmite una confianza injustificada." },
+            { t: "Diagonalizar la matriz al construir intervalos", d: "Una matriz diagonal fija en cero las covarianzas. No demuestra independencia fuera del caso normal conjunto." },
             { t: "Remuestrear residuos serie a serie", d: "Destruye la correlación entre series, que es justo lo que hace falta conservar. Hay que remuestrear vectores completos de residuos, todas las series del mismo periodo a la vez, y así la dependencia queda incorporada sin haber estimado ninguna matriz." },
             { t: "Publicar intervalos marginales y responder preguntas conjuntas", d: "Un intervalo por serie y horizonte no permite calcular la probabilidad de dos trimestres negativos seguidos, ni la de que una rama caiga mientras otra sube. Esas preguntas son funciones de la distribución conjunta, y sin ella no tienen respuesta por mucho que se manipulen los márgenes." },
             { t: "Suponer normalidad sin comprobarla", d: "El método paramétrico aprovecha que la proyección de una normal es normal, lo que es cómodo y rápido. Pero las series económicas rara vez son normales en las colas, que es precisamente la parte que determina los intervalos extremos y las probabilidades de sucesos raros." },
@@ -176,7 +176,7 @@ export default {
             },
             {
               q: "¿Por qué es más grave diagonalizar la matriz de covarianzas al construir intervalos que al reconciliar puntos?",
-              a: "Porque diagonalizar equivale a afirmar que los errores son independientes, y de esa hipótesis depende directamente la anchura del intervalo del agregado. Si los errores están positivamente correlacionados y se supone independencia, los intervalos salen sistemáticamente demasiado estrechos, lo que transmite una confianza injustificada. En la reconciliación puntual el efecto es mucho más leve.",
+              a: "Omitir las covarianzas altera directamente la varianza de la suma. Solo bajo supuestos adicionales como normalidad conjunta se puede deducir independencia de la incorrelación.",
             },
             {
               q: "¿Cómo se conserva la correlación entre series al simular trayectorias?",
@@ -198,18 +198,18 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Cuatro hojas tienen intervalos del 90 % de la misma anchura. ¿Cuál es el intervalo del total?",
+              q: "Con cuatro errores conjuntamente normales de igual varianza, ¿cuándo coincide el semiancho del intervalo del total con la suma de los cuatro semianchos al 90 %?",
               opciones: [
                 "La media de los cuatro",
                 "La suma de los cuatro, en cualquier caso",
-                "La suma, si hay correlación perfecta",
+                "Cuando todas las correlaciones son +1",
                 "El mayor de los cuatro",
               ],
               correcta: 2,
               porque: [
                 "La media no corresponde a ningún supuesto sobre la dependencia.",
                 "Es el error más común y siempre exagera: la varianza de una suma incorpora las covarianzas, y con independencia estas son cero.",
-                "La suma de los cuatro, si los errores están perfectamente correlacionados. Sumarlos supone implícitamente correlación perfecta: que las cuatro se equivoquen a la vez y en el mismo sentido. Con errores independientes la anchura correcta es la mitad.",
+                "La suma de los cuatro semianchos requiere en este modelo correlaciones de +1. Con independencia se obtiene solo la mitad de esa suma.",
                 "El mayor infravalora: hay cuatro fuentes de error, no una.",
               ],
             },
@@ -230,19 +230,19 @@ export default {
               ],
             },
             {
-              q: "¿Por qué es más grave diagonalizar la matriz de covarianzas al construir intervalos que al reconciliar puntos?",
+              q: "¿Qué riesgo tiene diagonalizar la covarianza para construir el intervalo del total?",
               opciones: [
                 "Porque diagonalizar cambia la media de la distribución",
                 "Porque los intervalos se calculan sobre la serie ajustada y los puntos sobre la bruta",
                 "Porque los intervalos exigen invertir la matriz y los puntos no",
-                "Porque equivale a suponer independencia y falsea las anchuras",
+                "Se omiten las covarianzas y puede distorsionarse el semiancho",
               ],
               correcta: 3,
               porque: [
                 "La media no cambia por diagonalizar: lo que cambia es la dispersión estimada.",
                 "Ambos se calculan sobre las mismas series.",
                 "Ambos procedimientos operan con la misma matriz; la diferencia está en qué se pierde al simplificarla.",
-                "Porque en la construcción de intervalos equivale a afirmar independencia entre los errores, y si no la hay las anchuras salen mal. En la reconciliación puntual diagonalizar da un resultado algo peor y razonable; aquí introduce un supuesto fuerte que determina directamente la anchura publicada.",
+                "La varianza del total contiene el doble de la suma de las covarianzas entre pares distintos. Al omitirla se puede exagerar o infravalorar la incertidumbre.",
               ],
             },
             {

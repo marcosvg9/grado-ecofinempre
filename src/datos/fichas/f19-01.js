@@ -12,14 +12,14 @@ export default leccion("19.01", {
   caso: "Tres entregas de una misma serie", tabla: {
     cabecera: ["Fichero", "Última observación", "Frente al original"],
     filas: [["Original", "T4 | 102,0", "Referencia"],["Copia con otro formato", "T4 | 102,00", "Distintos bytes, mismo valor"],["Revisión", "T4 | 102,3", "Cambian bytes y valor"]],
-    nota: "Datos simulados. Al comparar dos ediciones, registra también la fecha de extracción."
+    nota: "Ejemplo simulado. Registra la fecha de extracción, el identificador de edición y el algoritmo empleado. Conserva los bytes originales antes de transformar los datos."
   },
   pasos: [["Predice", "En el laboratorio elige la versión con un cero decimal adicional. Anticipa qué ocurrirá con el valor y con la huella."],["Comprueba", "Calcula las huellas SHA-256. Compara los resúmenes completos y vuelve al original."],["Argumenta", "Escribe qué evidencia te faltaría para atribuir esa entrega al editor."]],
   errores: [["Usar el hash para ocultar el contenido","Una huella comprueba integridad frente a una referencia. Para mantener los datos en secreto se usa cifrado y control de acceso."],["Confundir versión y valor","La misma cifra admite diferentes representaciones, y una publicación puede revisar otra columna."],["Tomar la huella por una clave de anonimización","Aplicar una función determinista a un identificador permite vincular registros repetidos. Los microdatos requieren una evaluación de divulgación específica."]],
   puente: "Para reproducir una revisión de la CNTR de 10.10, guarda el fichero original, su huella, la fecha de extracción y el código de cálculo. Si la huella coincide y el resultado cambia, revisa el tratamiento de los datos, los parámetros y las versiones del software.",
   preguntas: [["¿Cuántos bytes ocupa el resumen binario SHA-256?", "256 bits divididos entre ocho dan 32 bytes. Su representación hexadecimal ocupa 64 dígitos."],["¿Por qué puede cambiar la huella si todos los importes son iguales?", "Puede cambiar la codificación, el formato de los decimales, el orden de las filas o los saltos de línea."],["¿Qué ganas al obtener la referencia de una fuente de confianza?", "Puedes contrastar la descarga con una versión identificada por el editor."]],
   test: [
-    ["Una descarga tiene una huella diferente de la referencia. ¿Qué puedes concluir?",1,
+    ["Al calcular SHA-256 sobre los bytes recibidos, la huella difiere de una referencia SHA-256 fiable de la misma edición. ¿Qué puedes concluir?",1,
       ["Se ha revisado una cifra","Hay cambios de formato que bastan para modificar los bytes."],["Los bytes difieren","La misma entrada siempre da el mismo resultado con SHA-256."],["Ha cambiado el editor","La identidad se comprueba por otros medios."],["La serie contiene errores","La revisión podría ser correcta."]],
     ["¿Qué dato permite comparar de forma directa dos copias binarias?",2,
       ["La fecha de modificación","Dos ficheros distintos pueden tener la misma marca temporal."],["El número de registros","Las mismas filas pueden contener valores diferentes."],["Sus huellas SHA-256","Compara resúmenes calculados con el mismo algoritmo sobre todos los bytes."],["El nombre del documento","El nombre puede conservarse entre ediciones."]],

@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
+import Examen,{verIntento} from "./componentes/Examen.jsx";
+import Progreso from "./componentes/Progreso.jsx";
+import {avanzar,vence} from "./evaluacion.js";
 import Itinerarios from "./componentes/Itinerarios.jsx";
 import {porItinerario} from "./itinerarios.js";
 import Laboratorio from "./componentes/Laboratorio.jsx";
@@ -94,6 +97,35 @@ export default function App() {
     });
   }, []);
 
+  const accionExamen=useCallback(accion=>{
+    const ahora=Date.now();
+    setEstado(prev=>{
+      const examenes=avanzar(prev.examenes,accion,ahora);
+      return examenes===prev.examenes?prev:{...prev,examenes};
+    });
+  },[]);
+  const enCurso=estado.examenes?.[0]?.fin===null?estado.examenes[0]:null;
+  const inicio=enCurso?.inicio;
+  const plazo=enCurso?vence(enCurso):Infinity;
+  useEffect(()=>{
+    if(!Number.isFinite(plazo))return;
+    let id;
+    const comprobar=()=>{
+      clearTimeout(id);
+      const ms=plazo-Date.now();
+      if(ms<=0)accionExamen({tipo:"entregar",inicio});
+      else id=setTimeout(comprobar,Math.min(ms,60000));
+    };
+    comprobar();
+    document.addEventListener("visibilitychange",comprobar);
+    window.addEventListener("focus",comprobar);
+    return ()=>{
+      clearTimeout(id);
+      document.removeEventListener("visibilitychange",comprobar);
+      window.removeEventListener("focus",comprobar);
+    };
+  },[inicio,plazo,accionExamen]);
+
   const anotar = useCallback((id,resultado) => {
     const hoy = fechaLocal();
     setEstado(prev => ({ ...prev, practicas: {
@@ -131,10 +163,11 @@ export default function App() {
       const aviso =
         `El archivo contiene ${plural(estudiados, "ficha estudiada", "fichas estudiadas")} ` +
         `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}. Casos con intentos · ${Object.keys(r.estado.practicas || {}).length}.` +
+        ` Exámenes · ${r.estado.examenes?.length||0}.` +
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tus prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá tus exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -181,6 +214,8 @@ export default function App() {
             Buscar
             <kbd className="navTecla">/</kbd>
           </button>
+          <a className="navEnlace" data-activo={ruta.vista==="progreso"} href="#/progreso">Progreso</a>
+          <a className="navEnlace" data-activo={ruta.vista==="examen"} href="#/examen">Exámenes</a>
           <span className="navDerecha">
             <span className="navEnlace" style={{ cursor: "default" }}>
               {Object.keys(estado.estudiados).length} / {TEMAS.length}
@@ -191,6 +226,13 @@ export default function App() {
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
         El navegador ha bloqueado el guardado. Exporta tu progreso desde Plan antes de cerrar.
       </div>}
+
+      {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
+
+      {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?
+        <div className="envoltorio"><p role="status">Cargando banco de preguntas…</p></div>:
+        ruta.vista==="progreso"?<Progreso banco={preguntas} estado={estado}/>:
+        <Examen key={ruta.intento||ruta.bloque||0} banco={preguntas} lista={estado.examenes} accion={accionExamen} bloque={ruta.bloque} intento={ruta.intento}/>)}
 
       {ruta.vista === "itinerario" && (
         <Itinerarios key={ruta.id} id={ruta.id} {...datosRuta} banco={preguntas}
@@ -206,11 +248,11 @@ export default function App() {
       {ruta.vista === "plan" && (
         <Plan
           {...datosRuta}
-          empresa={estado.empresa} talleres={estado.talleres}
+          empresa={estado.empresa} talleres={estado.talleres} examenes={estado.examenes}
           alternar={alternar}
           irAFicha={irAFicha}
           irABloque={irABloque}
-          reiniciar={() => { if (window.confirm("¿Borrar todo el progreso de lectura, repaso, laboratorio, itinerarios y Arlanza de este navegador?")) setEstado({ estudiados: {}, notas: {}, repaso: {} }); }}
+          reiniciar={() => { if (window.confirm("¿Borrar todo el progreso de lectura, repaso, laboratorio, exámenes, itinerarios y Arlanza de este navegador?")) setEstado({ estudiados: {}, notas: {}, repaso: {} }); }}
           exportar={() => exportarProgreso(estado)}
           importar={importar}
           preguntas={preguntas}

@@ -7,7 +7,7 @@ export default {
   bloque: "Microeconomía",
   tiempo: "4 h",
   nucleo:
-    "Dos países ganan intercambiando aunque uno sea más productivo en todo. Lo que ordena el comercio no es la productividad absoluta sino el coste de oportunidad, y por eso ningún país es «demasiado ineficiente para comerciar»: la ventaja comparativa es relativa por construcción y siempre existe.",
+    "Dos países pueden ganar intercambiando aunque uno sea más productivo en todo. Lo que ordena el comercio no es la productividad absoluta sino el coste de oportunidad, y por eso ningún país es «demasiado ineficiente para comerciar»: cuando los costes relativos coinciden, no hay ventaja comparativa estricta por esta vía.",
   requiere: "1.01 Coste de oportunidad · 1.02 Oferta y demanda · 1.04 Excedente y bienestar",
   abre: "2.12 Política comercial · 3.10 Economía abierta · 11.07 La segunda globalización",
 
@@ -19,7 +19,7 @@ export default {
           tipo: "parrafos",
           items: [
             "El argumento de Ricardo es probablemente el resultado más contraintuitivo de la economía, y sigue siéndolo doscientos años después. Dice que **dos países se benefician de comerciar aunque uno sea más eficiente produciendo absolutamente todo**. La intuición corriente dice lo contrario: si mi vecino hace mejor que yo las dos cosas, no tengo nada que ofrecerle. El error está en comparar productividades entre países cuando lo que decide es el coste de oportunidad **dentro** de cada país.",
-            "La distinción es la siguiente. Hay **ventaja absoluta** en un bien cuando se produce con menos recursos que el otro país. Hay **ventaja comparativa** cuando se produce renunciando a menos cantidad del otro bien. La primera compara entre países; la segunda, dentro de cada uno. Y son independientes: un país puede tener ventaja absoluta en los dos bienes, pero **es imposible que tenga ventaja comparativa en los dos**, porque si renunciar a poco de B para hacer A es su fuerza, entonces renunciar a mucho de A para hacer B es forzosamente su debilidad. Los costes de oportunidad son recíprocos, así que la ventaja comparativa siempre está repartida.",
+            "La distinción es la siguiente. Hay **ventaja absoluta** en un bien cuando se produce con menos recursos que el otro país. Hay **ventaja comparativa** cuando se produce renunciando a menos cantidad del otro bien. La primera compara productividades entre países. La segunda compara entre países los costes de oportunidad calculados dentro de cada uno. Y son independientes: un país puede tener ventaja absoluta en los dos bienes, pero **es imposible que tenga ventaja comparativa en los dos**, porque si renunciar a poco de B para hacer A es su fuerza, entonces renunciar a mucho de A para hacer B es forzosamente su debilidad. Los costes de oportunidad son recíprocos, así que la ventaja comparativa está repartida si difieren los costes relativos.",
             "De ahí sale la conclusión que importa: **todo país tiene ventaja comparativa en algo**, por pobre o improductivo que sea. No hay países «sin nada que aportar». Lo que la ventaja comparativa determina es *en qué* conviene especializarse, no *cuánto* se gana en total, que depende del nivel de productividad. Un país poco productivo se especializará correctamente y seguirá siendo pobre: el comercio mejora su posición respecto a no comerciar, no lo convierte en rico. Confundir esas dos cosas es la fuente de la mitad de los malentendidos del tema.",
             "El mecanismo de la ganancia es sencillo una vez visto. En autarquía, cada país solo puede consumir lo que produce, así que su conjunto de consumo coincide con su frontera de posibilidades de la ficha 1.01. Al abrirse al comercio, produce donde es relativamente bueno y **cambia** parte de esa producción por el otro bien a la relación de intercambio internacional. Si esa relación difiere de su coste de oportunidad interno, el país puede situarse **fuera de su propia frontera**: consumir combinaciones que le eran físicamente imposibles. No ha aumentado su capacidad productiva; ha sustituido una tecnología cara —producir el bien en el que es malo— por otra barata, que es producir el bien en el que es bueno y cambiarlo.",
             "La relación de intercambio, o **relación real de intercambio**, tiene que quedar entre los dos costes de oportunidad para que ambos ganen. Si coincide exactamente con el coste interno de un país, ese país es indiferente y toda la ganancia se la lleva el otro. Cuanto más se aleje la relación internacional del coste de oportunidad propio, mayor es la ganancia. Eso explica por qué los países pequeños suelen ganar proporcionalmente más al abrirse: el precio mundial apenas se mueve por su entrada, así que se enfrentan a una relación muy distinta de la suya, mientras que un país grande arrastra el precio mundial hacia su propio coste interno y captura menos.",
@@ -39,7 +39,7 @@ export default {
             { nom: "Ventaja absoluta", sub: "Compara entre países. Puede acumularse.", cols: ["Producir un bien con menos recursos que el otro país"] },
             { nom: "Ventaja comparativa", sub: "Compara dentro de cada país. Nunca se acumula.", cols: ["Producir un bien renunciando a menos cantidad del otro"] },
             { nom: "Coste de oportunidad", sub: "La magnitud que ordena el comercio.", cols: ["CO de 1 software $= \\dfrac{\\text{horas por software}}{\\text{horas por textil}}$"] },
-            { nom: "Reciprocidad", sub: "Por qué la ventaja comparativa siempre está repartida.", cols: ["Si CO(A) es bajo en un bien, es alto en el otro por construcción"] },
+            { nom: "Reciprocidad", sub: "Por qué la ventaja comparativa está repartida si difieren los costes relativos.", cols: ["Si CO(A) es bajo en un bien, es alto en el otro por construcción"] },
             { nom: "Relación real de intercambio", sub: "El precio internacional relativo.", cols: ["Unidades de textil que se obtienen por 1 de software"] },
             { nom: "Condición de ganancia mutua", sub: "Fuera de este rango, un país no comercia.", cols: ["CO del exportador < relación de intercambio < CO del importador"] },
             { nom: "Ganancia del comercio", sub: "El resultado gráfico central.", cols: ["Consumir fuera de la frontera de posibilidades propia"] },
@@ -86,7 +86,7 @@ export default {
           marcasY: [0, 300, 600, 900, 1200],
           series: [
             {
-              nombre: "Lo que Norte puede consumir comerciando",
+              nombre: "Presupuesto teórico al precio 1:1",
               color: "acento",
               etiquetaEn: [120, 1120],
               puntos: [[0, 1200], [1200, 0]],
@@ -104,7 +104,7 @@ export default {
             { x: 850, y: 350, etiqueta: "C  consumo con comercio", guias: true },
             { x: 1200, y: 0, etiqueta: "P", guias: false },
           ],
-          nota: "**P** es la producción, toda ella software. El punto **C está fuera de la frontera discontinua**: Norte consume una combinación que le era físicamente imposible producir. No ha mejorado su tecnología ni ha trabajado más horas. Ha dejado de fabricar textil —donde renunciaba a 2 software por unidad— y lo compra a 1, que es la relación internacional. **La recta de comercio es más tendida que la frontera, y esa diferencia de pendiente es toda la ganancia.**",
+          nota: "**P** es la producción, toda ella software. La recta de consumo representa el presupuesto de Norte al precio 1 a 1. Sur solo produce 960 textiles, por lo que la parte por encima de 960 no puede materializarse en esta economía de dos países. El punto **C está fuera de la frontera discontinua**: Norte consume una combinación que le era físicamente imposible producir. No ha mejorado su tecnología ni ha trabajado más horas. Ha dejado de fabricar textil —donde renunciaba a 2 software por unidad— y lo compra a 1, que es la relación internacional. **La recta de comercio es más inclinada que la frontera. Sus pendientes son −1 y −0,5, respectivamente.**",
         },
         {
           tipo: "parrafos",
@@ -142,7 +142,7 @@ export default {
             { t: "Comparar productividades entre países en lugar de dentro de cada uno", d: "Mirar «Norte tarda 2 h y Sur 8 h» compara entre países y solo informa de la ventaja absoluta. La pregunta correcta es interna: cuando Norte fabrica un software, ¿a cuánto textil renuncia? Esa comparación —0,5 frente a 1,6— es la que decide quién exporta qué." },
             { t: "Confundir ganar con el comercio con hacerse rico", d: "El comercio mejora la posición de un país respecto a la autarquía, no respecto a los demás. Un país poco productivo que se especializa correctamente consume más que encerrado y sigue siendo pobre, porque su nivel de vida lo fija su productividad absoluta. Esperar que la apertura por sí sola cierre la brecha de renta es pedirle algo que el modelo nunca prometió." },
             { t: "Tratar la relación de intercambio como un dato irrelevante", d: "No lo es: decide el reparto de la ganancia. Si coincide con el coste de oportunidad de un país, ese país es exactamente indiferente entre comerciar y no hacerlo, y toda la ganancia se la lleva el socio. Fuera del rango entre ambos costes, sencillamente no hay comercio voluntario." },
-            { t: "Suponer que el país gana implica que todos ganan", d: "El agregado positivo significa que los ganadores podrían compensar a los perdedores, no que lo hagan. Con más de un factor, Stolper-Samuelson predice que el factor escaso pierde en términos reales de forma permanente. Ignorar ese reparto convierte cualquier discusión sobre comercio en un diálogo de sordos." },
+            { t: "Suponer que el país gana implica que todos ganan", d: "El agregado positivo significa que los ganadores podrían compensar a los perdedores, no que lo hagan. En el modelo de dos bienes y dos factores con diversificación y demás hipótesis de Stolper-Samuelson, al aumentar el precio relativo del bien intensivo en el factor abundante disminuye la remuneración real del escaso. Ignorar ese reparto convierte cualquier discusión sobre comercio en un diálogo de sordos." },
             { t: "Dar por buena la movilidad instantánea de los factores", d: "El modelo supone que el trabajo se mueve del sector que se contrae al que se expande sin coste ni demora. La evidencia sobre choques comerciales concretos muestra ajustes que duran más de una década, con caídas persistentes de empleo y salario en las regiones expuestas. La hipótesis que hace indoloro el ajuste es justamente la que falla." },
             { t: "Pensar que la ventaja comparativa es fija", d: "No es un dato geológico. Depende de la tecnología, del capital humano y de la dotación de factores, y las tres cambian. Países que exportaban materias primas exportan hoy manufacturas y servicios. Eso también significa que la especialización presente no es un destino, y es el argumento serio —no el proteccionista— a favor de la política industrial." },
             { t: "Aplicar el razonamiento solo a bienes", d: "El argumento no distingue entre bienes y servicios, ni entre productos y tareas. La segunda globalización fragmentó la producción y llevó la ventaja comparativa al nivel de la tarea dentro de un mismo producto, que es lo que estudia la ficha 11.07. La lógica es idéntica; cambia la unidad a la que se aplica." },
@@ -219,7 +219,7 @@ export default {
               ],
               correcta: 2,
               porque: [
-                "Norte gana: con la especialización se producen la misma tela y 50 unidades más de vino sin que nadie trabaje una hora más.",
+                "Norte puede ganar si por un software obtiene más de 0,5 textiles y Sur entrega menos de 8/6. A una relación de uno por uno, ambos mejoran respecto a producir el bien importado.",
                 "Los salarios se ajustan precisamente para reflejar las productividades. Si Sur exportara todo, su salario subiría hasta que dejara de convenir.",
                 "Comparando dentro de cada país: para Norte un software cuesta medio textil; para Sur, 1,33. La pregunta correcta es interna: qué deja de producir cada país por hacer una unidad más. Norte renuncia a menos textil por software, así que se especializa en software y Sur en textil.",
                 "La ventaja absoluta determina el nivel de vida, no el patrón de especialización. Es el error original de esta materia y el más persistente.",
@@ -242,7 +242,7 @@ export default {
               ],
             },
             {
-              q: "Un tratado comercial aumenta el PIB del país. ¿Se sigue que todos ganan?",
+              q: "Un tratado comercial aumenta el excedente agregado del país. ¿Se sigue que todos ganan?",
               opciones: [
                 "Sí, porque los precios bajan para todos los consumidores",
                 "No: los ganadores podrían compensar, no que lo hagan",

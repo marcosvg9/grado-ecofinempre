@@ -17,13 +17,13 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El empleo en España cae todos los años en enero y sube todos los veranos. La construcción se frena en invierno. El comercio dispara sus ventas en diciembre. Nada de eso informa sobre el estado de la economía: **es el calendario**. Si se quiere saber si la situación mejora o empeora hay que separar la parte del movimiento que se repite cada año de la que no, y ese es el objeto de la desestacionalización. La operación parece técnica y **tiene consecuencias inmediatas sobre lo que se puede afirmar**: casi todos los titulares económicos comentan una cifra que ha pasado por este filtro.",
+            "El empleo en España suele bajar en enero y aumentar al acercarse el verano. La construcción se frena en invierno. El comercio dispara sus ventas en diciembre. Nada de eso informa sobre el estado de la economía: **es el calendario**. Si se quiere saber si la situación mejora o empeora hay que separar la parte del movimiento que se repite cada año de la que no, y ese es el objeto de la desestacionalización. La operación parece técnica y **tiene consecuencias inmediatas sobre lo que se puede afirmar**: casi todos los titulares económicos comentan una cifra que ha pasado por este filtro.",
             "**El punto de partida es una descomposición que hay que asumir, no descubrir.** Se supone que la serie observada es el resultado de combinar una **tendencia-ciclo**, un componente **estacional** que se repite con periodicidad fija y un **irregular** impredecible. La combinación puede ser **aditiva** —los componentes se suman, apropiado cuando la amplitud estacional no depende del nivel— o **multiplicativa** —se multiplican, apropiado cuando la oscilación crece proporcionalmente al nivel, que es lo habitual en economía—. Trabajar en logaritmos convierte una en otra, con el mismo argumento de escala multiplicativa de la ficha 4.02. **La descomposición no es un hecho observable: es un modelo**, y sus tres componentes no existen fuera de él.",
-            "**El principio de estimación es sencillo y conviene entenderlo antes que los programas.** Una media móvil que abarque exactamente un año promedia todos los meses o trimestres, con lo que **la estacionalidad se cancela** y queda una aproximación de la tendencia. Dividiendo la serie original por esa tendencia se obtienen los factores estacionales de cada periodo, que se promedian entre años y se normalizan para que su suma sea el número de periodos. Dividir la serie por su factor da la **serie desestacionalizada**. Los programas reales son mucho más sofisticados, pero hacen esencialmente esto en varias iteraciones.",
-            "**Los dos programas de referencia son X-13ARIMA-SEATS y TRAMO/SEATS**, y su diferencia de filosofía es relevante. El primero, de la oficina del censo estadounidense, es **empírico**: aplica una batería de medias móviles calibradas durante décadas. El segundo, desarrollado en el Banco de España, es **basado en modelo**: identifica un ARIMA para la serie y deriva de él los filtros óptimos, lo que tiene la ventaja de que los supuestos quedan explícitos y de que se pueden calcular errores estándar de los componentes. Ambos comparten una primera fase de **preajuste**: corregir valores atípicos, cambios de nivel y efectos de calendario antes de descomponer.",
+            "**El principio de estimación es sencillo y conviene entenderlo antes que los programas.** Una media móvil que abarque exactamente un año promedia todos los meses o trimestres, con lo que **la estacionalidad se atenúa** y queda una aproximación de la tendencia. Dividiendo la serie original por esa tendencia se obtienen los factores estacionales de cada periodo, que se promedian entre años y se normalizan para que su suma sea el número de periodos. Dividir la serie por su factor da la **serie desestacionalizada**. Los programas reales son mucho más sofisticados, pero hacen esencialmente esto en varias iteraciones.",
+            "**Los dos programas de referencia son X-13ARIMA-SEATS y TRAMO/SEATS**, y su diferencia de filosofía es relevante. El primero, de la oficina del censo estadounidense, permite elegir entre X-11, basado en medias móviles, y SEATS, basado en modelos ARIMA. El segundo, desarrollado en el Banco de España, es **basado en modelo**: identifica un ARIMA para la serie y deriva de él los filtros óptimos, lo que tiene la ventaja de que los supuestos quedan explícitos y de que se pueden calcular errores estándar de los componentes. Ambos comparten una primera fase de **preajuste**: corregir valores atípicos, cambios de nivel y efectos de calendario antes de descomponer.",
             "**El ajuste de calendario merece mención aparte porque en España pesa mucho.** Un trimestre con más días laborables produce más, sin que nada haya mejorado. Los años bisiestos añaden un día. Y la **Semana Santa** cae unas veces en marzo y otras en abril, desplazando actividad entre trimestres de forma que ninguna pauta estacional fija puede capturar: para eso se estima un efecto propio mediante una regresión previa. En un país con el peso turístico del nuestro, ese efecto no es marginal, y es la razón de que se publiquen series **corregidas de efectos estacionales y de calendario**, dos correcciones distintas que suelen citarse como una.",
             "**El problema serio, y el que hay que conocer, es el de los extremos de la serie.** Una media móvil centrada necesita datos a ambos lados, y en el último periodo **no existen los de la derecha**. Los programas los sustituyen por predicciones del modelo ARIMA, lo que significa que **el dato desestacionalizado más reciente —justo el que se comenta— es el menos fiable de todos**. Y cuando llegan las observaciones siguientes, el filtro se recalcula y **el dato del pasado cambia**, aunque el dato bruto no se haya tocado. Buena parte de las revisiones que tanto irritan no vienen de nueva información sobre el periodo, sino de esto.",
-            "**Dos consecuencias prácticas cierran la ficha.** La primera: la serie desestacionalizada **no es aditiva**. La suma de los componentes desestacionalizados no coincide con el agregado desestacionalizado, porque cada uno tiene su propio patrón estacional; por eso los institutos publican el agregado ajustado por separado en lugar de sumar. La segunda: el filtro **puede inducir ciclos que no estaban en los datos** —el efecto Slutsky-Yule— y suaviza los puntos de giro, con lo que un cambio de tendencia tarda en verse. De ahí que la recomendación prudente sea mirar a la vez la **tasa intertrimestral desestacionalizada**, sensible pero ruidosa, y la **interanual del dato bruto**, robusta al ajuste pero lenta, y desconfiar cuando ambas discrepan.",
+            "**Dos consecuencias prácticas cierran la ficha.** El ajuste directo del agregado puede diferir de la suma de las series ajustadas por separado. Cuando los datos originales son aditivos, el ajuste indirecto define el agregado como esa suma y preserva la aditividad. La segunda: el filtro **puede inducir ciclos que no estaban en los datos** —el efecto Slutsky-Yule— y suaviza los puntos de giro, con lo que un cambio de tendencia tarda en verse. De ahí que la recomendación prudente sea mirar a la vez la **tasa intertrimestral desestacionalizada**, sensible pero ruidosa, y la **interanual del dato bruto**, robusta al ajuste pero lenta, y desconfiar cuando ambas discrepan.",
           ],
         },
       ],
@@ -81,7 +81,7 @@ export default {
               puntos: [[1, 102.1], [2, 104.3], [3, 105.9], [4, 107.7], [5, 110.1], [6, 112.3], [7, 113.9], [8, 115.7], [9, 118.1], [10, 120.3], [11, 121.9], [12, 123.7]],
             },
           ],
-          nota: "La serie bruta sube y baja violentamente doce veces; la desestacionalizada es **una recta creciente**. Las dos contienen exactamente la misma información. Lo notable es que la línea recta no se ha impuesto: **se ha recuperado de los datos** sin saber cuál era la tendencia verdadera, aplicando una media móvil centrada de cuatro trimestres y estimando los factores a partir de las razones resultantes. La comparación con los valores verdaderos —102, 104, 106, …— muestra un error inferior a la décima en todos los puntos.",
+          nota: "La serie bruta muestra tres ciclos anuales. La ajustada se acerca a la tendencia lineal, aunque se desvía hasta unas 0,30 unidades en el trimestre 12. Los factores se estiman con las razones respecto a la media móvil centrada, disponibles para los trimestres 3 a 10.",
         },
         {
           tipo: "tabla",
@@ -98,12 +98,12 @@ export default {
           tipo: "tabla",
           cabecera: ["Comparación", "Variación", "Qué está midiendo"],
           filas: [
-            ["Trimestre 5 sobre trimestre 4, dato bruto", "−4,14 %", "Calendario, casi por completo"],
-            ["Trimestre 6 sobre trimestre 5, dato bruto", "+27,27 %", "Calendario, casi por completo"],
-            ["Trimestre 6 sobre trimestre 5, desestacionalizado", "+1,99 %", "El crecimiento real de la economía"],
+            ["Trimestre 5 sobre trimestre 4, dato bruto", "−4,14 %", "Predomina la estacionalidad"],
+            ["Trimestre 6 sobre trimestre 5, dato bruto", "+27,27 %", "Predomina la estacionalidad"],
+            ["Trimestre 6 sobre trimestre 5, desestacionalizado", "+1,99 %", "Variación ajustada estimada"],
             { celdas: ["Trimestre 5 sobre trimestre 1, interanual bruto", "+7,84 %", "Correcto: compara trimestres homólogos"], clase: "total" },
           ],
-          nota: "Aquí está el titular equivocado. Con el dato bruto, la economía se **hunde un 4 %** un trimestre y **se dispara un 27 %** al siguiente. No ha pasado nada: la tendencia crece un **2 % cada trimestre**, invariablemente, y eso es lo que recupera el dato desestacionalizado. La última fila muestra la alternativa robusta: comparar con el **mismo trimestre del año anterior** cancela la estacionalidad sin necesidad de ningún filtro, a cambio de mezclar cuatro trimestres de información y reaccionar tarde a los cambios. **Ninguna de las dos comparaciones es superior en abstracto**: la intertrimestral desestacionalizada es sensible y frágil, la interanual bruta es robusta y lenta, y lo sensato es mirar las dos.",
+          nota: "Aquí está el titular equivocado. Con el dato bruto, la economía se **hunde un 4 %** un trimestre y **se dispara un 27 %** al siguiente. La tendencia aumenta **dos unidades cada trimestre**. Del quinto al sexto el crecimiento tendencial es 112/110 − 1 = 1,82 %. La estimación ajustada es del 1,99 % por el pequeño error en los factores. La última fila muestra la alternativa robusta: comparar con el **mismo trimestre del año anterior** cancela la estacionalidad sin necesidad de ningún filtro, a cambio de mezclar cuatro trimestres de información y reaccionar tarde a los cambios. **Ninguna de las dos comparaciones es superior en abstracto**: la intertrimestral desestacionalizada es sensible y frágil, la interanual bruta es robusta y lenta, y lo sensato es mirar las dos.",
         },
       ],
     },
@@ -114,7 +114,7 @@ export default {
           tipo: "parrafos",
           items: [
             "En España hay dos rituales estadísticos mensuales que ilustran todo lo anterior mejor que cualquier ejercicio: el paro registrado y la afiliación a la Seguridad Social. Cada mes se comentan cifras brutas con una intensidad inversamente proporcional a su contenido informativo.",
-            "**El patrón estacional del empleo español es de los más marcados de Europa**, y la razón es estructural: el peso del turismo, la hostelería, la construcción y la agricultura, más el calendario escolar, que concentra altas en junio y bajas en septiembre. Enero destruye empleo todos los años sin excepción tras la campaña navideña; julio lo crea. **Que ocurra no informa de nada; lo informativo es cuánto, comparado con lo que suele ocurrir en ese mes.**",
+            "**El patrón estacional del empleo español es de los más marcados de Europa**, y la razón es estructural: el peso del turismo, la hostelería, la construcción y la agricultura, más el calendario escolar, que concentra altas en junio y bajas en septiembre. El empleo suele descender en enero tras la campaña navideña; julio lo crea. **Que ocurra no informa de nada; lo informativo es cuánto, comparado con lo que suele ocurrir en ese mes.**",
             "**De ahí nace el vicio del comentario mensual.** Un titular que anuncia que enero destruyó cien mil empleos describe el calendario, no la economía. La comparación pertinente es con **el enero medio de los últimos años** o, mejor, con el dato desestacionalizado, que puede perfectamente mostrar creación de empleo el mismo mes en que la cifra bruta cae. Que ambas lecturas coexistan y sean correctas es lo que permite que dos comentaristas con datos oficiales digan cosas opuestas sin faltar a la verdad, con el mismo mecanismo que la ficha 4.02 describía para los tres salarios del INE.",
             "**Hay además dos fuentes que miden cosas distintas, y conviene no mezclarlas.** El **paro registrado** cuenta inscripciones en las oficinas de empleo y depende de incentivos administrativos: quien no espera prestación ni oferta puede no inscribirse. La **EPA** es una encuesta con definición internacional de desempleo, comparable entre países y sujeta al error muestral de la ficha 4.03. La **afiliación** es un registro censal, sin error de muestreo, pero cuenta **relaciones laborales y no personas**: quien tiene dos contratos cuenta dos veces. Las tres son correctas y responden a preguntas diferentes; la ficha 10.02 desarrolla el asunto.",
             "**El efecto de calendario aparece aquí con toda su fuerza.** La Semana Santa desplaza actividad turística entre marzo y abril según el año, de modo que comparar marzos consecutivos puede ser comparar un mes con Semana Santa y otro sin ella. Es un caso donde **la corrección de calendario importa más que la estacional**, y donde publicar solo el dato bruto invita al error. Lo mismo vale para el número de días laborables de cada trimestre, que en un país con muchos festivos autonómicos varía de forma apreciable.",
@@ -129,9 +129,9 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Comentar la variación de un dato bruto entre periodos consecutivos", d: "Es comentar el calendario. En el ejemplo la economía crece un 2 % cada trimestre y el dato bruto pasa de caer un 4 % a subir un 27 %. En España, con su patrón estacional del empleo, el titular de enero o el de julio describen la estación del año y no el estado de la economía." },
+            { t: "Comentar la variación de un dato bruto entre periodos consecutivos", d: "Es comentar el calendario. En el ejemplo la economía crece dos unidades cada trimestre y el dato bruto pasa de caer un 4 % a subir un 27 %. En España, con su patrón estacional del empleo, el titular de enero o el de julio describen la estación del año y no el estado de la economía." },
             { t: "Creer que la serie desestacionalizada es el dato «verdadero»", d: "Es el resultado de un modelo con supuestos: forma de la descomposición, tratamiento de atípicos, longitud de los filtros, corrección de calendario. Distintos programas dan resultados algo distintos sobre los mismos datos brutos. Lo observable es la serie bruta; la tendencia-ciclo se estima." },
-            { t: "Sumar componentes desestacionalizados para obtener el agregado", d: "No es aditivo: cada componente tiene su propio patrón estacional, y la suma de los ajustados no coincide con el agregado ajustado. Por eso los institutos ajustan el agregado por separado y lo publican como tal. Es el mismo tipo de problema que la falta de aditividad de los índices encadenados de la ficha 10.08." },
+            { t: "Sumar componentes desestacionalizados para obtener el agregado", d: "El ajuste directo del agregado puede diferir de la suma de los ajustes individuales. Con ajuste indirecto el total se construye por suma. Por eso los institutos ajustan el agregado por separado y lo publican como tal. Es el mismo tipo de problema que la falta de aditividad de los índices encadenados de la ficha 10.08." },
             { t: "Confiar en el último dato desestacionalizado como si fuera definitivo", d: "En el extremo de la serie no hay observaciones a la derecha y el filtro las sustituye por predicciones del modelo. El dato más reciente, que es el que se comenta, es el menos fiable, y se revisará al llegar los siguientes aunque el dato bruto no se toque. Buena parte de las revisiones vienen de aquí y no de nueva información." },
             { t: "Confundir corrección estacional con corrección de calendario", d: "Son dos ajustes distintos. El estacional elimina la pauta que se repite cada año; el de calendario corrige días laborables, bisiestos y la posición móvil de la Semana Santa, que ninguna pauta fija puede capturar. En España el segundo pesa mucho, y las series se publican con ambos aplicados." },
             { t: "Suponer que el patrón estacional es fijo", d: "Los hábitos cambian: el turismo se desestacionaliza, el comercio adelanta campañas, el calendario escolar se modifica. Los programas estiman factores móviles precisamente por eso. Aplicar factores calculados hace diez años introduce un error sistemático que se acumula en la misma dirección." },
@@ -167,11 +167,11 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "El dato bruto sube un 27 % en un trimestre. ¿Qué ha pasado en la economía?", a: "Nada especial: la tendencia crece un 2 % por trimestre, invariablemente. El 27 % es el paso de un trimestre con factor 0,80 a otro con factor 1,00 sobre una tendencia creciente. Comentar variaciones intertrimestrales de datos brutos es comentar el calendario, y en España, con su estacionalidad del empleo, es un vicio constante." },
-            { q: "¿Cómo se recupera la tendencia sin saber cuál era?", a: "Con una media móvil centrada que abarque exactamente un año, porque al promediar los cuatro trimestres la estacionalidad se cancela. Dividiendo la serie por esa media se obtienen razones que, promediadas por trimestre y normalizadas para sumar 4, dan los factores estacionales. En el ejemplo se recuperan con un error inferior a tres milésimas." },
+            { q: "El dato bruto sube un 27 % en un trimestre. ¿Qué ha pasado en la economía?", a: "Nada especial: la tendencia crece dos unidades por trimestre. El 27 % es el paso de un trimestre con factor 0,80 a otro con factor 1,00 sobre una tendencia creciente. Comentar variaciones intertrimestrales de datos brutos es comentar el calendario, y en España, con su estacionalidad del empleo, es un vicio constante." },
+            { q: "¿Cómo se recupera la tendencia sin saber cuál era?", a: "Con una media móvil centrada que abarque exactamente un año, porque al promediar los cuatro trimestres la estacionalidad se atenúa. Dividiendo la serie por esa media se obtienen razones que, promediadas por trimestre y normalizadas para sumar 4, dan los factores estacionales. En el ejemplo se recuperan con un error inferior a tres milésimas." },
             { q: "¿Por qué el dato desestacionalizado más reciente es el menos fiable?", a: "Porque la media móvil centrada necesita observaciones a ambos lados y en el extremo no existen las de la derecha; el programa las sustituye por predicciones del modelo ARIMA. Al llegar los datos siguientes, el filtro se recalcula y el dato del pasado cambia aunque el bruto no se haya tocado. Muchas revisiones vienen de ahí." },
             { q: "¿Qué ventaja tiene comparar con el mismo trimestre del año anterior?", a: "Que cancela la estacionalidad sin aplicar ningún filtro, de modo que no depende de supuestos ni se revisa. El coste es que mezcla cuatro trimestres de información y reacciona tarde a los cambios de tendencia. Ninguna comparación es superior en abstracto: la intertrimestral ajustada es sensible y frágil, la interanual bruta es robusta y lenta." },
-            { q: "¿Por qué no se puede sumar el empleo desestacionalizado de cada sector para obtener el total?", a: "Porque cada sector tiene su propio patrón estacional y su propio filtro, y la suma de series ajustadas no coincide con el ajuste de la suma. Por eso los institutos desestacionalizan el agregado por separado. La discrepancia que encuentra quien suma no es un error de los datos, sino una propiedad del procedimiento." },
+            { q: "¿Por qué puede no coincidir la suma del empleo desestacionalizado de cada sector con el total ajustado directamente?", a: "Porque cada sector tiene su propio patrón estacional y su propio filtro, y la suma de series ajustadas no coincide con el ajuste de la suma. Por eso los institutos desestacionalizan el agregado por separado. La discrepancia que encuentra quien suma no es un error de los datos, sino una propiedad del procedimiento." },
             { q: "¿En qué se diferencian la corrección estacional y la de calendario?", a: "La estacional elimina la pauta que se repite en el mismo periodo cada año. La de calendario corrige el número de días laborables, los años bisiestos y la posición móvil de la Semana Santa, que se desplaza entre marzo y abril y por tanto ninguna pauta fija puede capturar. En España la segunda pesa bastante por el peso del turismo." },
           ],
         },
@@ -184,7 +184,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "El dato bruto del PIB pasa de caer un 4 % a subir un 27 % entre trimestres. ¿Qué informa eso?",
+              q: "En el ejemplo construido, el dato bruto pasa de caer un 4 % a subir un 27 % entre trimestres. ¿Qué informa eso?",
               opciones: [
                 "Un cambio de metodología estadística",
                 "Una recuperación muy intensa",
@@ -194,7 +194,7 @@ export default {
               correcta: 2,
               porque: [
                 "Los cambios metodológicos producen saltos de nivel, no oscilaciones que se repiten cada año.",
-                "En el ejemplo la economía crece un 2 % constante cada trimestre y el dato bruto oscila así. La supuesta recuperación no existe.",
+                "En el ejemplo la economía crece dos unidades cada trimestre y el dato bruto oscila así. La supuesta recuperación no existe.",
                 "Sobre todo el calendario: el patrón estacional puede superar con creces la señal económica. Con turismo estacional muy marcado, comentar la variación de un dato bruto entre periodos consecutivos es comentar las vacaciones. Por eso se publican series ajustadas.",
                 "No hay error: el dato bruto es correcto y lo que falla es su interpretación.",
               ],
@@ -216,7 +216,7 @@ export default {
               ],
             },
             {
-              q: "¿Por qué el último dato desestacionalizado de una serie es el menos fiable?",
+              q: "¿Por qué el último dato ajustado con un filtro centrado y predicciones está especialmente expuesto a revisiones?",
               opciones: [
                 "Porque el filtro usa predicciones en lugar de datos futuros",
                 "Porque el ajuste estacional necesita al menos cinco años de datos",
@@ -232,16 +232,16 @@ export default {
               ],
             },
             {
-              q: "¿Se pueden sumar los componentes desestacionalizados para obtener el agregado ajustado?",
+              q: "¿Está garantizado que la suma de componentes ajustados por separado coincida con el agregado ajustado directamente?",
               opciones: [
                 "No, salvo que la descomposición sea aditiva",
-                "No: cada uno tiene su propio patrón estacional",
+                "No. Puede haber filtros y modelos distintos en cada ajuste",
                 "Sí, si todos se ajustan con el mismo programa",
                 "Sí: el ajuste es una transformación lineal",
               ],
               correcta: 1,
               porque: [
-                "Ni siquiera con descomposición aditiva coinciden, porque los factores se estiman independientemente en cada serie.",
+                "Ni siquiera con descomposición aditiva tienen por qué coincidir, porque los factores se estiman independientemente en cada serie.",
                 "Cada componente tiene su propio patrón estacional y la suma de los ajustados no coincide con el agregado ajustado. Por eso los institutos publican el agregado ajustado directamente, y advierten de la discrepancia con la suma de sus partes.",
                 "Usar el mismo programa no basta: cada serie recibe su propio modelo, sus propios atípicos y sus propios filtros.",
                 "El ajuste no es lineal: los factores estacionales se estiman por separado para cada serie y no se conservan al sumar.",

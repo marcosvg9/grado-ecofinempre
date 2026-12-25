@@ -7,7 +7,7 @@ export default {
   bloque: "Ajuste estacional y series oficiales",
   tiempo: "4 h",
   nucleo:
-    "Un ajuste malo no lo parece: los filtros suavizan por construcción y el resultado siempre sale creíble en el gráfico. Los contrastes existen precisamente por eso, y el primero que hay que mirar es si queda estacionalidad en lo que debería estar limpio.",
+    "Los diagnósticos detectan síntomas de un ajuste deficiente. Una gráfica suave o un contraste que no rechaza pueden ocultar problemas en series cortas.",
   requiere: "15.05 X-11 frente a SEATS · 15.06 JDemetra+ · 4.06 Diagnóstico de la regresión",
   abre: "15.08 Política de revisiones · 15.11 Agregación directa e indirecta · 15.12 Nowcasting",
 
@@ -19,8 +19,8 @@ export default {
           tipo: "parrafos",
           items: [
             "El problema de fondo de esta etapa es que **no existe el dato verdadero contra el que comparar**. La estacionalidad no se observa: es un componente inventado por el procedimiento, así que no se puede medir el error de estimación como se haría con una predicción. Los diagnósticos no comprueban que el resultado sea correcto —eso es imposible—, sino que **no presenta síntomas de estar mal**. Es un criterio más débil y es el único disponible.",
-            "El diagnóstico más importante es la **estacionalidad residual**: si la serie ajustada todavía muestra un patrón intraanual, el filtro no ha hecho su trabajo. La forma más directa de detectarlo es el **espectro**. Una serie con estacionalidad trimestral tiene concentrada mucha varianza en la frecuencia correspondiente al periodo de cuatro trimestres y en su armónico de periodo dos; si esos picos siguen ahí después de ajustar, queda estacionalidad. Un espectro plano en las frecuencias estacionales es la firma de un ajuste que funciona.",
-            "Conviene aplicar el contraste a **dos series distintas**, y la diferencia importa. Sobre la **serie ajustada** detecta si el filtro dejó estacionalidad sin retirar. Sobre el **componente irregular** detecta algo más sutil: si el irregular tiene estructura estacional, es que la estacionalidad no es estable y el filtro está persiguiendo un patrón cambiante. Lo primero se arregla ajustando mejor; lo segundo puede requerir acortar la ventana de estimación de los factores o revisar si hubo un cambio estructural.",
+            "**Estacionalidad residual.** En series trimestrales se examinan las frecuencias de 0,25 y 0,5 ciclos por trimestre. Un pico justifica investigar estacionalidad residual. La inspección gráfica por sí sola no prueba su presencia ni su ausencia.",
+            "Examina tanto la ajustada como el irregular. Una señal en el irregular puede resultar de estacionalidad cambiante, de un efecto de calendario mal identificado o del propio modelo. Conviene estudiar las causas antes de modificar los filtros.",
             "La tradición X-11 aporta un conjunto de once medidas resumidas, las llamadas **M**, que evalúan aspectos distintos: cuánto pesa el irregular frente a la tendencia, si los factores estacionales son estables, si hay movimientos abruptos de mes a mes. Se combinan en un estadístico global, la **Q**, con el convenio de que valores por debajo de uno son aceptables y por encima señalan problemas. Es una herramienta útil y muy usada, con la limitación de que sus umbrales son convencionales y calibrados sobre series mensuales.",
             "El segundo bloque de diagnósticos mide **estabilidad**, y la idea es elegante: si el ajuste es bueno, no debería depender mucho de qué tramo de datos se use. Los **sliding spans** rehacen el ajuste sobre varios subperiodos solapados y comparan los resultados; si el factor estacional de un mismo trimestre cambia mucho según el tramo, el ajuste es frágil. El **historial de revisiones** hace lo análogo en el tiempo: recalcula el ajuste como si solo se dispusiera de los datos hasta cada fecha pasada y mide cuánto cambiaron después los valores publicados. Es el tema de la ficha 15.08.",
             "Un aviso de método que conviene repetir. Los contrastes de estacionalidad, como cualquier contraste, dependen del tamaño muestral: en series cortas tienen poca potencia y **no rechazar no es lo mismo que no haber estacionalidad residual**. Y al ejecutarse decenas de contrastes sobre cientos de series, algunos rechazarán por azar. Los diagnósticos son un sistema de alarmas para dirigir la atención humana, no un veredicto automático, y ese es exactamente el uso que les da un instituto: revisar a mano las series que encienden alguna luz.",
@@ -39,7 +39,7 @@ export default {
             { nom: "El problema de fondo", sub: "Por qué no hay validación directa.", cols: ["La estacionalidad no se observa: no hay dato verdadero"] },
             { nom: "Frecuencias estacionales", sub: "Dónde mirar en el espectro.", cols: ["Trimestral: periodo 4 y su armónico de periodo 2"] },
             { nom: "Estacionalidad residual", sub: "El síntoma principal.", cols: ["Pico en frecuencia estacional en la serie ya ajustada"] },
-            { nom: "Sobre el irregular", sub: "Detecta algo distinto.", cols: ["Estructura estacional en el irregular: patrón inestable"] },
+            { nom: "Sobre el irregular", sub: "Detecta algo distinto.", cols: ["Señal estacional que exige revisar la especificación"] },
             { nom: "Estadísticos M y Q", sub: "El resumen de la tradición X-11.", cols: ["Once medidas combinadas · convenio Q < 1 aceptable"] },
             { nom: "Sliding spans", sub: "Estabilidad frente al tramo usado.", cols: ["Rehacer el ajuste en subperiodos solapados y comparar"] },
             { nom: "Historial de revisiones", sub: "Estabilidad en el tiempo.", cols: ["Recalcular con la información de cada fecha pasada"] },
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Sobre la serie del bloque, calculando el periodograma de la serie bruta y de la ajustada tras eliminar de ambas su tendencia lineal. Con doce observaciones trimestrales hay seis frecuencias, y las relevantes son la de **periodo 4** —la estacionalidad anual— y la de **periodo 2**, su armónico. La escala es logarítmica porque los valores abarcan cinco órdenes de magnitud.",
+            "Se utilizan las doce observaciones de 15.01 sin redondear los factores. Tras retirar una recta por mínimos cuadrados, el periodograma se calcula como módulo al cuadrado de la transformada discreta dividido por doce, sin duplicar frecuencias. Se representan los logaritmos decimales de sus seis valores positivos en frecuencia.",
           ],
         },
         {
@@ -76,19 +76,20 @@ export default {
               nombre: "Serie ajustada",
               color: "acento",
               etiquetaEn: [0.088, -0.55],
-              puntos: [[0.0833, -1.1], [0.1667, -1.46], [0.25, -1.7], [0.3333, -1.54], [0.4167, -1.3], [0.5, -1.64]],
+              puntos: [[0.0833, -1.10], [0.1667, -1.44], [0.25, -1.68], [0.3333, -1.52], [0.4167, -1.30], [0.5, -1.64]],
             },
           ],
-          nota: "La serie bruta tiene **dos picos enormes** exactamente en las frecuencias estacionales: 0,25 (periodo 4) y 0,5 (periodo 2). En el resto del espectro se queda por debajo de 0,5 en escala logarítmica. La serie ajustada es **plana**: oscila entre −1,7 y −1,1 sin ningún pico, y en particular su valor en la frecuencia estacional es el más bajo de los seis. Así se ve un ajuste que funciona.",
+          nota: "Los dos picos de la serie bruta en 0,25 y 0,5 se reducen considerablemente. Con doce observaciones la resolución es escasa y hacen falta diagnósticos complementarios.",
         },
         {
           tipo: "tabla",
           cabecera: ["Frecuencia", "Periodo", "Periodograma bruta", "Periodograma ajustada", "Reducción"],
           filas: [
-            ["0,0833", "12", "2,89", "0,079", "97,3 %"],
-            ["0,1667", "6", "1,08", "0,035", "96,8 %"],
-            ["0,25", "4 · estacional", "110,23", "0,020", "99,98 %"],
-            ["0,3333", "3", "0,18", "0,029", "83,9 %"],
+            ["0,0833", "12", "2,89", "0,080", "97,2 %"],
+            ["0,1667", "6", "1,08", "0,036", "96,7 %"],
+            ["0,25", "4 · estacional", "110,23", "0,021", "99,98 %"],
+            ["0,3333", "3", "0,18", "0,030", "83,4 %"],
+            ["0,4167", "2,4", "0,34", "0,051", "85,2 %"],
             { celdas: ["0,5", "2 · armónico estacional", "774,10", "0,023", "99,997 %"], clase: "total" },
           ],
           nota: "Nótese que **el pico dominante no es el de periodo 4 sino el de periodo 2**, con 774 frente a 110. Es el armónico: el patrón de la serie alterna con fuerza entre trimestres bajos y altos —T3 hunde, T4 dispara—, y esa alternancia produce un componente de periodo dos muy potente. Un diagnóstico que solo mirase la frecuencia anual se perdería lo más grande.",
@@ -214,17 +215,17 @@ export default {
               ],
             },
             {
-              q: "Un analista baja el umbral de detección de atípicos y todos los diagnósticos mejoran. ¿Qué ha ocurrido?",
+              q: "Un analista baja el umbral de detección de atípicos y mejoran los diagnósticos. ¿Qué riesgo debe investigar?",
               opciones: [
-                "Ha retirado como atípico comportamiento legítimo",
-                "Ha mejorado la especificación del modelo",
+                "Que esté absorbiendo como atípico comportamiento legítimo",
+                "Que la especificación haya mejorado necesariamente",
                 "Nada relevante: los diagnósticos no dependen del umbral",
-                "Ha encontrado atípicos reales que antes pasaban desapercibidos",
+                "Que todos los nuevos atípicos sean necesariamente reales",
               ],
               correcta: 0,
               porque: [
                 "Ha retirado como atípicos partes del comportamiento legítimo de la serie, dejando un irregular artificialmente pequeño. Todos los indicadores mejoran porque se ha vaciado de contenido justo lo que miden. Es el caso en que los diagnósticos engañan de la forma más limpia.",
-                "El modelo no ha mejorado: se le ha quitado a la serie lo que le costaba explicar.",
+                "La mejora de los diagnósticos no garantiza una mejor especificación.",
                 "Dependen mucho: capturar más atípicos reduce el irregular y con él casi todos los estadísticos.",
                 "Un umbral laxo detecta atípicos donde solo hay ruido: no todo lo que supera el corte es un episodio real.",
               ],
@@ -251,7 +252,7 @@ export default {
                 "Que la descomposición obtenida es la correcta",
                 "Que el modelo elegido es el que genera los datos",
                 "Que los componentes estimados coinciden con los verdaderos",
-                "Que no hay síntomas, no que el resultado sea correcto",
+                "Pueden alertar de síntomas, sin garantizar que el ajuste sea correcto",
               ],
               correcta: 3,
               porque: [

@@ -42,9 +42,9 @@ export default {
             { nom: "Pesos negativos", sub: "Rasgo del Henderson, no defecto.", cols: ["Permiten salirse del rango y seguir los giros"] },
             { nom: "Filtros estacionales", sub: "Cuántos años pesan en cada factor.", cols: ["3×3 reacciona rápido · 3×9 es estable y lento"] },
             { nom: "Descomposición canónica", sub: "Cómo resuelve SEATS la indeterminación.", cols: ["Toda la varianza posible al irregular"] },
-            { nom: "Modelo no admisible", sub: "El punto débil de SEATS.", cols: ["Algunos ARIMA no admiten descomposición: hay que sustituirlos"] },
+            { nom: "Modelo no admisible", sub: "El punto débil de SEATS.", cols: ["Si el modelo no es admisible puede buscarse una aproximación o reespecificarlo"] },
             { nom: "Dónde difieren", sub: "No en la media, sino en lo difícil.", cols: ["Extremos · cambios de patrón · series cortas"] },
-            { nom: "Ventaja de SEATS", sub: "Lo que X-11 no puede dar.", cols: ["Errores estándar de cada componente estimado"] },
+            { nom: "Ventaja de SEATS", sub: "Lo que X-11 no puede dar.", cols: ["Errores de estimación condicionados al modelo y a los parámetros adoptados"] },
           ],
         },
       ],
@@ -231,7 +231,7 @@ export default {
               ],
             },
             {
-              q: "El ARIMA estimado no admite descomposición en componentes con varianzas no negativas. ¿Qué hace el programa?",
+              q: "El ARIMA no admite una descomposición válida. ¿Qué puede hacer SEATS si está habilitada la aproximación?",
               opciones: [
                 "Reparte la varianza negativa entre los demás componentes",
                 "Sustituye el modelo por uno próximo que sí admita descomposición",
@@ -241,7 +241,7 @@ export default {
               correcta: 1,
               porque: [
                 "Una varianza negativa no tiene sentido y no puede repartirse: hay que evitar que aparezca.",
-                "Es una decisión relevante que ocurre de forma silenciosa: el modelo con el que finalmente se descompone no es el que se estimó.",
+                "Se puede buscar un modelo admisible próximo. Hay que comprobar el resultado y los avisos. Si falla la aproximación, se revisa el modelo.",
                 "El cambio de método sería una decisión del productor, no una sustitución automática.",
                 "Detenerse dejaría sin ajustar series perfectamente publicables.",
               ],
@@ -250,14 +250,14 @@ export default {
               q: "Una serie ajustada tiene un aspecto suave y creíble en el gráfico. ¿Es señal de que el ajuste es bueno?",
               opciones: [
                 "No, pero es el mejor indicio disponible a falta de contrastes formales",
-                "No: los filtros suavizan siempre, también cuando el ajuste es malo",
+                "No. Hay que comprobar estacionalidad residual y estabilidad",
                 "Sí, si además no quedan picos en los mismos trimestres de cada año",
                 "Sí: la suavidad indica que la estacionalidad se ha extraído bien",
               ],
               correcta: 1,
               porque: [
                 "Sí hay contrastes formales, y son precisamente la etapa de diagnóstico del procedimiento.",
-                "Los filtros suavizan por construcción, así que cualquier ajuste, bueno o malo, produce una serie de aspecto creíble. Por eso existen los contrastes de estacionalidad residual, de estabilidad y de revisiones: para juzgar con algo que no sea la vista.",
+                "Un aspecto suave no demuestra que haya desaparecido la estacionalidad. La serie ajustada contiene el irregular y puede ser volátil incluso con un ajuste adecuado.",
                 "La ausencia de picos evidentes es necesaria y muy insuficiente: hay estacionalidad residual que no se ve a simple vista.",
                 "La suavidad la produce el filtro, no la calidad de la descomposición.",
               ],

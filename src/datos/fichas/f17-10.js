@@ -7,7 +7,7 @@ export default {
   bloque: "Fiscalidad española",
   tiempo: "5 h",
   nucleo:
-    "La imposición indirecta está armonizada y la directa casi nada, y esa asimetría no responde a razones técnicas sino a una regla de procedimiento: la fiscalidad exige unanimidad en el Consejo. El IVA se armonizó porque sin ello no había mercado interior; Sociedades no, porque para algunos Estados la competencia fiscal es el modelo de país.",
+    "La Unión Europea ha armonizado en mayor medida el IVA que la imposición sobre la renta. Los artículos 113 y 115 TFUE requieren unanimidad en el Consejo. En Sociedades, el Pilar Dos introduce un mínimo efectivo para determinados grupos.",
   requiere: "17.04 Impuesto sobre Sociedades · 17.06 IVA II · 17.07 No residentes",
   abre: "18.04 Reglas fiscales · 18.06 Financiación autonómica",
   secciones: [
@@ -17,14 +17,14 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La Unión Europea no tiene poder tributario propio: **no puede crear impuestos**. Lo que puede hacer es obligar a los Estados a aproximar sus legislaciones, y solo en la medida en que sea **necesario para el funcionamiento del mercado interior**. Los artículos 113 y 115 del Tratado le dan esa competencia con una condición que lo explica todo: **la unanimidad en el Consejo**. Cualquier Estado miembro puede vetar cualquier norma fiscal europea, y varios lo han hecho durante décadas.",
-            "De ahí sale la asimetría que da título a la ficha. **La imposición indirecta está profundamente armonizada** —IVA, Impuestos Especiales, unión aduanera— y **la directa apenas**. La razón no es que una sea más importante que la otra, sino que la primera **obstruía físicamente el mercado interior** y la segunda no. Con impuestos indirectos distintos y en cascada hacían falta **ajustes fiscales en frontera**: había que calcular cuánto impuesto llevaba dentro cada producto para desgravarlo al exportar y compensarlo al importar. Sin un impuesto común y deducible en cadena, suprimir las aduanas era imposible.",
-            "Esa es la razón profunda de que Europa eligiera el **IVA** y no un impuesto sobre las ventas: **su mecanismo de deducción hace visible en cada factura cuánto impuesto se ha pagado**, lo que permite exportar a tipo cero con exactitud. La ficha 17.06 lo dice desde el lado del contribuyente; aquí se ve desde el lado institucional. La Directiva 2006/112 fija hoy el hecho imponible, las exenciones, las reglas de localización y unos **tipos mínimos** —15 % el general, 5 % los reducidos—, pero **no los tipos concretos**, que cada Estado elige por encima de ese suelo.",
-            "Conviene subrayar un detalle que casi nadie recuerda: **el régimen del IVA intracomunitario sigue siendo formalmente transitorio**. Se adoptó en 1993, al suprimirse las fronteras fiscales, como solución provisional en espera de un régimen definitivo basado en la tributación en origen que nunca llegó a acordarse. Treinta años después el «transitorio» sigue vigente, con parches sucesivos —la ventanilla única, las reglas de comercio electrónico— y con un coste conocido: es el **régimen que hace posible el fraude carrusel**, que consiste en aprovechar que la entrega intracomunitaria va exenta y el adquirente se autorrepercute.",
-            "En **imposición directa** el panorama es el contrario y el instrumento principal no ha sido la armonización sino **el Derecho de la competencia y la jurisprudencia**. Las **ayudas de Estado** del artículo 107 han permitido a la Comisión atacar acuerdos fiscales concedidos a empresas concretas, con casos que han marcado la última década. Y el **Tribunal de Justicia** ha ido derribando normas nacionales que trataban peor las situaciones transfronterizas: de ahí, como vimos en la ficha 17.07, el régimen especial de los no residentes comunitarios.",
-            "Sí existen directivas puntuales en imposición directa, y todas comparten una lógica: **eliminar obstáculos, no fijar tipos**. La directiva **matriz-filial** evita que los dividendos entre sociedades del grupo tributen dos veces; la de **intereses y cánones** suprime las retenciones entre empresas asociadas; las de **fusiones** permiten reorganizar grupos sin coste fiscal inmediato. Después llegó la respuesta a la elusión: las directivas **ATAD**, que imponen normas mínimas antiabuso —limitación de intereses, transparencia fiscal internacional, imposición de salida, mecanismos híbridos—, y la serie de directivas **DAC** de intercambio automático de información, que es probablemente el cambio más profundo de las dos últimas décadas.",
-            "El movimiento más reciente viene de fuera: el **proyecto BEPS de la OCDE** y su **Pilar Dos**, transpuesto en la Unión por la Directiva 2022/2523, que establece un **tipo mínimo efectivo del 15 %** para grandes grupos multinacionales. Su mecanismo es lo interesante: si una filial tributa por debajo de ese mínimo en su jurisdicción, **otro Estado —el de la matriz— cobra la diferencia** mediante un impuesto complementario. El efecto sobre los incentivos es una inversión completa: **bajar el tipo por debajo del 15 % deja de atraer nada**, porque el ahorro no se lo queda la empresa sino otro fisco.",
-            "Queda por último un malentendido frecuente sobre el presupuesto europeo. La Unión se financia con **recursos propios**: los derechos de aduana, un recurso calculado sobre una **base de IVA armonizada**, otro sobre los envases de plástico no reciclados y, como partida de cierre, uno proporcional a la **Renta Nacional Bruta** de cada Estado. Pero ninguno de ellos es un impuesto europeo: **los recauda cada Estado y los transfiere**. Que exista un «recurso IVA» no significa que Bruselas cobre IVA a nadie, y la base sobre la que se calcula es una construcción estadística, no la recaudación real.",
+            "El artículo 113 TFUE permite armonizar impuestos indirectos cuando sea necesario para el mercado interior y para evitar distorsiones de competencia. El 115 permite aproximar mediante directivas disposiciones nacionales con incidencia directa en ese mercado. Ambas vías exigen unanimidad en el Consejo, previa consulta al Parlamento Europeo y al Comité Económico y Social.",
+            "La **unión aduanera** cuenta con un arancel exterior común. En la imposición indirecta, los impuestos en cascada dificultaban conocer la carga acumulada de un producto exportado. En la directa también pueden surgir barreras, por ejemplo si dos Estados gravan los mismos beneficios sin corregir la doble imposición.",
+            "El **IVA** permite deducir las cuotas soportadas que cumplen los requisitos y aplicar la exención con derecho a deducir en exportaciones. La Directiva 2006/112/CE armoniza operaciones, localización, exenciones y tipos. El normal debe alcanzar el 15 %. El suelo ordinario de los reducidos es el 5 %, pero el artículo 98 admite bajo condiciones un tipo inferior y exenciones con derecho a deducción.",
+            "El **régimen transitorio intracomunitario** se aplica desde 1993. Una entrega ordinaria entre empresarios de distintos Estados miembros que cumpla los requisitos queda exenta en origen y se grava la adquisición en destino. En el fraude carrusel, un operador puede desaparecer sin ingresar el IVA que repercute en la reventa mientras su cliente solicita la deducción.",
+            "En **imposición directa**, las libertades del Tratado y la jurisprudencia del Tribunal de Justicia limitan las diferencias de trato injustificadas. El control de ayudas de Estado del artículo 107 TFUE permite examinar ventajas fiscales selectivas que reúnen los restantes requisitos de la norma.",
+            "En operaciones transfronterizas que cumplan sus requisitos, las directivas **matriz-filial**, de **intereses y cánones** y de **fusiones** corrigen la doble imposición, eliminan determinados gravámenes en origen o permiten diferir la tributación. Las directivas ATAD establecen medidas contra la elusión y las DAC regulan la cooperación administrativa y el intercambio de información.",
+            "La Directiva (UE) 2022/2523 y la Ley 7/2024 aplican el **Pilar Dos** a grupos multinacionales y nacionales de gran magnitud. Por regla general se exigen ingresos consolidados de al menos 750 millones de euros en dos de los cuatro ejercicios anteriores. El tipo efectivo se calcula por jurisdicción. Si queda por debajo del 15 %, el diferencial se aplica al beneficio excedentario. Se tiene en cuenta el complemento nacional admisible antes de aplicar la inclusión de rentas en la matriz. La regla de beneficios insuficientemente gravados actúa como mecanismo de cierre.",
+            "Los **recursos propios** de la Unión incluyen los derechos de aduana, el recurso basado en el IVA, el de residuos de envases de plástico no reciclados y el de la RNB. La base armonizada del IVA parte de ingresos netos ajustados y un tipo medio ponderado. Se limita al 50 % de la RNB y se aplica el 0,30 %. El Estado aporta el resultado.",
           ],
         },
         {
@@ -34,11 +34,11 @@ export default {
             { nom: "Aduanas", sub: "Unión aduanera plena.", cols: ["Total: arancel común", "Reglamento, sin margen nacional"] },
             { nom: "IVA", sub: "Base común, tipos nacionales.", cols: ["Alta: hecho imponible, exenciones, mínimos", "Directiva 2006/112, régimen aún transitorio"] },
             { nom: "Impuestos Especiales", sub: "Energía, alcohol y tabaco.", cols: ["Media: estructura y tipos mínimos", "Directivas específicas, con suelos"] },
-            { nom: "Sociedades", sub: "Sin base ni tipo comunes.", cols: ["Baja: solo normas antiabuso y antiobstáculo", "ATAD, matriz-filial, ayudas de Estado"] },
-            { nom: "IRPF", sub: "Competencia nacional.", cols: ["Nula, salvo no discriminación", "Jurisprudencia del Tribunal de Justicia"] },
+            { nom: "Sociedades", sub: "Sin base ni tipo comunes.", cols: ["Parcial, con un mínimo para grandes grupos", "ATAD, matriz-filial, ayudas de Estado"] },
+            { nom: "IRPF", sub: "Competencia nacional.", cols: ["Limitada, con libertades y cooperación", "Jurisprudencia del Tribunal de Justicia"] },
             { nom: "Tipo mínimo global", sub: "El cambio más reciente.", cols: ["15 % efectivo para grandes grupos", "Directiva 2022/2523, origen OCDE"] },
           ],
-          nota: "Léase la columna central de arriba abajo: **la armonización decrece exactamente en la medida en que el impuesto deja de estorbar al mercado interior**. No es una escala de importancia, es una escala de necesidad funcional filtrada por la regla de unanimidad.",
+          nota: "La armonización puede afectar a la base, los tipos, la información o el trato transfronterizo. El grado de convergencia difiere según la dimensión que se compare.",
         },
       ],
     },
@@ -49,14 +49,14 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Tipo efectivo de una filial", sub: "Impuesto pagado sobre beneficio cualificado.", cols: ["$t_e = \\dfrac{T_{local}}{B}$"] },
-            { nom: "Impuesto complementario", sub: "Lo recauda otro Estado, no el de la filial.", cols: ["$TU = \\max(0,\\ 0{,}15 - t_e)\\cdot B$"] },
-            { nom: "Carga total del grupo", sub: "El mínimo se alcanza siempre.", cols: ["$T = \\max(t_e,\\ 0{,}15)\\cdot B$"] },
-            { nom: "Inversión del incentivo", sub: "Bajar del 15 % no ahorra nada al grupo.", cols: ["$\\dfrac{\\partial T}{\\partial t_e} = 0$ para $t_e < 0{,}15$"] },
-            { nom: "Suelo del IVA europeo", sub: "La directiva fija mínimos, no tipos.", cols: ["$t_{general} \\geq 15\\,\\%$, $t_{reducido} \\geq 5\\,\\%$"] },
+            { nom: "Tipo efectivo por jurisdicción", sub: "Impuestos cubiertos ajustados sobre ganancia admisible.", cols: ["$t_e = \\dfrac{T_{local}}{B}$"] },
+            { nom: "Impuesto complementario", sub: "Sin ajustes ni exclusiones en el ejemplo.", cols: ["$TU = \\max(0,\\ 0{,}15 - t_e)\\cdot B$"] },
+            { nom: "Carga total del grupo", sub: "Sobre la renta del ejemplo.", cols: ["$T = \\max(t_e,\\ 0{,}15)\\cdot B$"] },
+            { nom: "Inversión del incentivo", sub: "Solo en el supuesto simplificado.", cols: ["$\\dfrac{\\partial T}{\\partial t_e} = 0$ para $t_e < 0{,}15$"] },
+            { nom: "Suelo del IVA europeo", sub: "Régimen ordinario, salvo excepciones.", cols: ["$t_{general} \\geq 15\\,\\%$, $t_{reducido} \\geq 5\\,\\%$"] },
             { nom: "Recurso propio por RNB", sub: "Partida de cierre del presupuesto de la Unión.", cols: ["$A_i = c \\cdot \\mathrm{RNB}_i$"] },
           ],
-          nota: "La cuarta línea es el corazón de Pilar Dos y merece leerse despacio: **por debajo del 15 %, la carga total del grupo no depende del tipo local**. Rebajarlo transfiere recaudación a otro fisco sin beneficiar a nadie, y ese es justamente el objetivo del diseño.",
+          nota: "Modelo simplificado con una sola entidad en el territorio. T local representa los impuestos cubiertos ajustados y B la ganancia admisible neta positiva. Suponemos exclusión por sustancia nula, ausencia de otros ajustes, puertos seguros y complemento nacional. El recurso RNB se expresa antes de correcciones.",
         },
       ],
     },
@@ -66,7 +66,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Un grupo multinacional con matriz en España tiene una filial que obtiene **10.000.000 € de beneficio** en una jurisdicción donde soporta un **tipo efectivo del 6 %**. Aplicamos la regla de inclusión de rentas de Pilar Dos y comparamos con lo que ocurriría si esa jurisdicción elevara su tipo al 15 %.",
+            "Un grupo incluido en Pilar Dos tiene una matriz última española que posee el 100 % de su única filial en otra jurisdicción. En el modelo anterior se aplica la regla de inclusión de rentas en España. El beneficio admisible de la filial es **10.000.000 €**, con tipo efectivo del **6 %**. Comparamos el resultado para esa renta con un tipo del 15 %.",
           ],
         },
         {
@@ -75,31 +75,31 @@ export default {
           filas: [
             ["Beneficio de la filial", "10.000.000 €", "10.000.000 €"],
             ["Impuesto en la jurisdicción de la filial", "600.000 €", "1.500.000 €"],
-            ["Impuesto complementario a recaudar por la matriz", "900.000 €", "0 €"],
+            ["Complemento ingresado por la matriz en España", "900.000 €", "0 €"],
             { celdas: ["Carga total del grupo", "1.500.000 €", "1.500.000 €"], clase: "total" },
-            { celdas: ["Quién se lleva la diferencia", "600.000 la filial, 900.000 España", "1.500.000 la jurisdicción de la filial"], clase: "total" },
+            { celdas: ["Quién se lleva la diferencia", "600.000 en origen, 900.000 en España", "1.500.000 la jurisdicción de la filial"], clase: "total" },
           ],
         },
         {
           tipo: "parrafos",
           items: [
-            "**La fila decisiva es la penúltima: el grupo paga 1.500.000 € en los dos escenarios.** Su factura fiscal es idéntica tanto si la jurisdicción cobra el 6 % como si cobra el 15 %. Lo único que cambia es **quién cobra**. Y eso invierte por completo el incentivo que sostenía la competencia fiscal a la baja: **un tipo del 6 % ya no atrae nada**, porque el ahorro no se lo queda la empresa que se instala, sino la Hacienda del país de la matriz.",
-            "La consecuencia estratégica es contraintuitiva y está siendo visible desde 2024: **a la jurisdicción de baja tributación le conviene subir su tipo al 15 %**. Si no lo hace, regala 900.000 € a otro fisco sin obtener a cambio ninguna ventaja competitiva, porque la empresa paga lo mismo en cualquier caso. Varios territorios que durante décadas defendieron tipos muy bajos han introducido impuestos complementarios nacionales precisamente para quedarse ellos ese importe.",
-            "**Dos advertencias sobre el ejemplo, porque simplifica.** La primera: Pilar Dos calcula el tipo efectivo con reglas propias sobre un beneficio contable ajustado, no sobre la base imponible local, y aplica una **exclusión de rentas vinculada a sustancia** —una fracción de nóminas y de activos materiales— que reduce el importe sujeto al complemento. Un grupo con fábricas y plantilla real en el territorio paga menos complemento que uno que solo tiene una sociedad tenedora. La segunda: **el mínimo no elimina la competencia fiscal, la desplaza**. Los incentivos migran hacia lo que las reglas tratan mejor: subvenciones directas, créditos fiscales cualificados y ayudas a la inversión. El terreno de juego cambia; el partido continúa.",
+            "Al 6 %, el complemento asciende a (0,15 − 0,06) × 10.000.000 = 900.000 €. La carga sobre esa renta llega a 1.500.000 € en ambos escenarios.",
+            "Si la jurisdicción de la filial recaudara esos 900.000 € mediante un impuesto complementario nacional admisible íntegramente computable, el complemento residual en España sería cero.",
+            "Si, en cambio, la exclusión vinculada a nóminas y activos materiales admisibles ascendiera a 1.000.000 €, el beneficio excedentario sería de 9.000.000 €. Sin complemento nacional ni otros ajustes, España recaudaría 810.000 € y la carga conjunta sería de 1.410.000 €. El 15 % no garantiza una cuota de ese porcentaje sobre todo el beneficio contable.",
           ],
         },
       ],
     },
     {
-      titulo: "Caso práctico: por qué se armonizó el IVA y no Sociedades",
+      titulo: "Caso práctico de la armonización del IVA y de Sociedades",
       contenido: [
         {
           tipo: "parrafos",
           items: [
-            "La pregunta parece de historia y es de mecánica institucional. En 1967, cuando la Comunidad decidió que todos sus miembros adoptaran el IVA, no lo hizo por un ideal de convergencia fiscal: lo hizo **porque no había alternativa técnica**. Los impuestos en cascada entonces vigentes acumulaban gravamen en cada eslabón, de modo que **el impuesto contenido en un producto dependía de cuántas veces se hubiera vendido antes**. Para exportar sin exportar impuesto había que estimarlo, y esa estimación era necesariamente arbitraria: cada Estado la inflaba a conveniencia y el resultado era un arancel encubierto.",
-            "**El IVA resolvió el problema por su mecanismo, no por su tipo.** Como cada empresario deduce lo soportado, la cadena deja un rastro exacto: en cualquier punto se sabe cuánto impuesto lleva dentro un producto. Eso permite exportar a tipo cero con precisión y gravar en destino sin discriminar. Por eso la armonización europea del IVA es profunda en **estructura** —qué se grava, qué está exento, dónde se localiza— y superficial en **tipos**, donde solo hay mínimos: los tipos distintos no impiden el funcionamiento del mercado interior, y las reglas de localización se encargan de que la competencia por tipos no arrastre el comercio.",
-            "**Con Sociedades no concurre ninguna de esas dos condiciones.** Un tipo bajo del impuesto sobre beneficios no obstruye la circulación de mercancías: la facilita, desde el punto de vista de quien se instala allí. Y sobre todo, para varios Estados miembros pequeños la fiscalidad ventajosa **no es un detalle de su sistema tributario sino su modelo de desarrollo económico**. Cualquier propuesta de base común consolidada —y ha habido varias, desde la CCCTB hasta BEFIT— **exige unanimidad**, y quien más pierde con ella tiene derecho de veto. La armonización directa no se ha frenado por dificultad técnica sino por aritmética política.",
-            "**La lección general es la que conviene extraer.** La integración fiscal europea no ha avanzado donde era más deseable sino **donde era imprescindible y donde nadie tenía un interés lo bastante fuerte para vetarla**. Y cuando el bloqueo interno se hizo permanente, el impulso llegó **desde fuera**: el tipo mínimo global no nació en Bruselas sino en la OCDE, y la Unión lo transpuso después. Es un dato que dice bastante sobre cómo se mueve hoy la fiscalidad internacional: **las reglas se acuerdan en foros amplios y se implementan en bloques regionales**, no al revés.",
+            "Con un impuesto en cascada del 10 %, dos ventas de 100 y 150 € antes del impuesto generan cuotas acumuladas de 10 + 15 = 25 €. Si las fases se integran y solo existe la venta de 150 €, la cuota es 15 €. La organización de la producción cambia la carga.",
+            "Con IVA al 10 % y derecho pleno a deducir, el primer vendedor ingresa 10 € y el segundo 15 − 10 = 5 €. La suma coincide con la cuota de la empresa integrada. Esta neutralidad facilita aplicar el principio de destino.",
+            "En Sociedades, una base o un tipo común afectarían a la localización de beneficios y al reparto de ingresos entre Estados. Sus intereses pueden divergir. La unanimidad que exige el artículo 115 TFUE dificulta el acuerdo.",
+            "El Pilar Dos ilustra una vía de coordinación. El Marco Inclusivo de la OCDE y el G20 desarrolló las reglas modelo, la Unión aprobó una directiva y los Estados miembros la incorporaron a su derecho interno.",
           ],
         },
       ],
@@ -110,11 +110,11 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Creer que la Unión Europea fija los tipos del IVA", d: "Fija mínimos —15 % el general, 5 % los reducidos— y armoniza la estructura: hecho imponible, exenciones y localización. El tipo concreto lo elige cada Estado por encima de ese suelo, y por eso varían tanto entre países." },
-            { t: "Confundir armonización con unificación", d: "Armonizar es aproximar legislaciones nacionales en lo necesario para el mercado interior. No hay un impuesto europeo ni una Administración tributaria europea: cada Estado mantiene su ley, su tipo y su recaudación." },
-            { t: "Suponer que existe un impuesto europeo sobre sociedades", d: "No existe, y los intentos de crear una base común han fracasado por la regla de unanimidad. Lo que hay son directivas antiobstáculo y antiabuso —matriz-filial, intereses y cánones, ATAD— que no fijan ni base ni tipo." },
+            { t: "Creer que la Unión Europea fija los tipos del IVA", d: "Cada Estado elige sus tipos dentro del marco común. El general es al menos del 15 %. Existen supuestos que permiten bajar del 5 % reducido ordinario." },
+            { t: "Confundir armonización con unificación", d: "La directiva del IVA aproxima legislaciones nacionales y deja opciones a cada Estado dentro de límites comunes." },
+            { t: "Suponer que existe un impuesto europeo sobre sociedades", d: "La tributación nacional coexiste con reglas comunes de operaciones transfronterizas, medidas antiabuso y el impuesto complementario de los grandes grupos." },
             { t: "Pensar que el recurso propio del IVA es un impuesto que cobra Bruselas", d: "Se calcula aplicando un porcentaje a una base de IVA armonizada que es una construcción estadística, y lo transfiere cada Estado desde su propia recaudación. La Unión no cobra IVA a ningún contribuyente." },
-            { t: "Creer que el tipo mínimo global acaba con la competencia fiscal", d: "La desplaza. Deja de ser rentable bajar el tipo nominal por debajo del 15 %, pero los incentivos migran hacia subvenciones directas, créditos fiscales cualificados y ayudas a la inversión, que las reglas tratan de otro modo." },
+            { t: "Creer que el tipo mínimo global acaba con la competencia fiscal", d: "Puede reducir el incentivo a bajar tipos y desplazar la competencia hacia subvenciones o créditos fiscales. Su efecto depende del ámbito de aplicación y de cómo se calcule la base del complemento." },
             { t: "Olvidar la exclusión por sustancia al aplicar Pilar Dos", d: "El complemento no se calcula sobre todo el beneficio: se excluye una fracción vinculada a nóminas y activos materiales. Un grupo con actividad real en el territorio soporta menos complemento que una sociedad meramente tenedora, y esa diferencia es deliberada." },
             { t: "Dar por definitivo el régimen del IVA intracomunitario", d: "Sigue siendo formalmente transitorio desde 1993, a la espera de un régimen definitivo que nunca se acordó. De su diseño —entrega exenta y autorrepercusión en destino— nace la posibilidad del fraude carrusel." },
             { t: "Tratar las decisiones sobre ayudas de Estado como armonización fiscal", d: "No lo son: operan por la vía del Derecho de la competencia y atacan ventajas selectivas concedidas a empresas concretas, no el nivel general de imposición de un país. Un tipo bajo aplicable a todos no es una ayuda de Estado." },
@@ -129,7 +129,7 @@ export default {
           tipo: "destacado",
           titulo: "El recurso RNB y por qué el presupuesto europeo se calcula sobre una magnitud del SEC",
           texto:
-            "El presupuesto de la Unión cierra con un recurso proporcional a la **Renta Nacional Bruta** de cada Estado, y esa elección conecta directamente con las fichas 10.06 y 10.07. Se usa la **RNB y no el PIB** por la razón exacta que explica la ficha 17.07: el PIB mide lo producido en el territorio y la RNB lo que perciben las unidades residentes, y para repartir una contribución entre países lo relevante es la **capacidad de los residentes**, no la producción que ocurre dentro por cuenta de terceros. Un país con mucha producción atribuible a no residentes —el caso irlandés— contribuiría de más si se usara el PIB. Esto tiene una consecuencia poco conocida y muy real: **una revisión metodológica del SEC cambia la factura que cada Estado paga a Bruselas**, sin que haya cambiado nada en su economía. Ocurrió con el paso al SEC 2010, cuando la capitalización del I+D y la inclusión de actividades ilegales elevaron la RNB de varios países y con ella su aportación. La contabilidad nacional no es aquí una descripción neutral de la realidad: **es la regla de reparto de un presupuesto de cientos de miles de millones**, y por eso Eurostat la audita.",
+            "La **RNB** se obtiene sumando al PIB el saldo de rentas primarias con el exterior. En la financiación europea aproxima la capacidad de las unidades residentes. Si faltan 100 para cerrar el presupuesto y un país representa el 8 % de la RNB conjunta, su aportación teórica es 8 antes de correcciones. Una revisión de su peso al 8,2 % elevaría esa cifra a 8,2 si no cambia la necesidad de financiación. Una revisión proporcional idéntica en todos los países mantendría las cuotas relativas.",
         },
       ],
     },
@@ -140,24 +140,24 @@ export default {
           tipo: "preguntas",
           items: [
             {
-              q: "Una filial obtiene 10.000.000 € de beneficio con un tipo efectivo del 6 %. ¿Cuánto paga el grupo con Pilar Dos y quién lo cobra?",
+              q: "Con las hipótesis del ejemplo, sin exclusión por sustancia ni complemento nacional, ¿cómo tributan los 10 millones al 6 %?",
               a: "Paga 1.500.000 € en total: 600.000 € en la jurisdicción de la filial y 900.000 € de impuesto complementario que recauda el Estado de la matriz. Si esa jurisdicción subiera su tipo al 15 %, el grupo pagaría exactamente lo mismo y ella se quedaría los 1.500.000 € íntegros.",
             },
             {
               q: "¿Por qué el tipo mínimo global invierte el incentivo a la competencia fiscal?",
-              a: "Porque por debajo del 15 % la carga total del grupo no depende del tipo local: bajarlo no ahorra nada a la empresa, solo transfiere recaudación a otro fisco. A la jurisdicción de baja tributación le conviene entonces subir al 15 % para quedarse ella ese importe, y varias han introducido impuestos complementarios nacionales por eso.",
+              a: "En el ejemplo, la caída del impuesto local se compensa íntegramente en España. El territorio de la filial puede retener esa recaudación con un complemento nacional admisible. El resultado depende de exclusiones y ajustes.",
             },
             {
-              q: "¿Por qué se armonizó el IVA en Europa y no el Impuesto sobre Sociedades?",
-              a: "Porque los impuestos indirectos en cascada obligaban a ajustes en frontera imposibles de calcular con exactitud, así que sin un impuesto común y deducible no había mercado interior. Sociedades no obstruye la circulación, y para varios Estados la fiscalidad ventajosa es su modelo económico: con la regla de unanimidad, quien más pierde puede vetar.",
+              q: "¿Por qué ha avanzado más la armonización del IVA que la de Sociedades?",
+              a: "La deducción del IVA facilita la neutralidad en la cadena y la tributación en destino. En Sociedades hay intereses nacionales divergentes y la unanimidad dificulta los acuerdos.",
             },
             {
               q: "¿Qué armoniza exactamente la Directiva del IVA y qué deja a cada Estado?",
-              a: "Armoniza la estructura —hecho imponible, exenciones, reglas de localización— y fija tipos mínimos del 15 % general y 5 % reducido. Los tipos concretos por encima de ese suelo los elige cada Estado, y por eso varían tanto dentro de la Unión.",
+              a: "Armoniza operaciones, exenciones y localización. Cada Estado elige sus tipos dentro de los límites comunes. El tipo normal mínimo es el 15 % y el reducido ordinario mínimo el 5 %, con excepciones tasadas.",
             },
             {
               q: "¿Por qué el presupuesto europeo usa la Renta Nacional Bruta y no el PIB como regla de reparto?",
-              a: "Porque el PIB mide la producción dentro del territorio y la RNB la renta de las unidades residentes, que es lo relevante para medir capacidad contributiva. Con el PIB, un país con mucha producción atribuible a no residentes contribuiría de más. La contrapartida es que una revisión metodológica del SEC cambia lo que cada Estado aporta.",
+              a: "La RNB considera las rentas primarias netas con el exterior y aproxima la capacidad de los residentes. La contribución teórica depende de la participación del país en la RNB conjunta.",
             },
           ],
         },
@@ -174,17 +174,17 @@ export default {
               opciones: [
                 "Porque las directivas fiscales indirectas se aprueban por mayoría cualificada y las directas por unanimidad",
                 "Porque los impuestos directos son competencia exclusiva de los Estados según el Tratado",
-                "Porque los impuestos indirectos obstruían el mercado interior y los directos no, y toda norma fiscal exige unanimidad",
+                "Porque el IVA facilitó gravar en destino y el acuerdo unánime sobre Sociedades resulta más difícil",
                 "Porque recauda más y por tanto interesa más a la Comisión",],
               correcta: 2,
               porque: [
-                "Toda la fiscalidad exige unanimidad: no hay dos procedimientos distintos según el tipo de impuesto.",
-                "No son competencia exclusiva: existen directivas de imposición directa, aunque solo antiobstáculo y antiabuso.",
-                "Sin un impuesto común y deducible en cadena no se podían suprimir los ajustes fiscales en frontera.",
+                "Las vías de los artículos 113 y 115 TFUE exigen unanimidad en el Consejo.",
+                "Hay directivas de imposición directa, entre ellas la del mínimo global.",
+                "La deducción en cadena permite eliminar la acumulación de impuestos que complicaba el comercio entre países.",
                 "El criterio del Tratado es la necesidad para el mercado interior, no el volumen de recaudación.",],
             },
             {
-              q: "Una filial con 10.000.000 € de beneficio tributa al 6 % en su jurisdicción. Con Pilar Dos, ¿qué ocurre?",
+              q: "En el ejemplo de inclusión íntegra en la matriz española, sin complemento local, exclusiones ni otros ajustes, la filial tributa al 6 % sobre 10 millones. ¿Qué ocurre?",
               opciones: [
                 "Se le aplica una sanción equivalente a la diferencia de tipos",
                 "La filial debe rectificar su declaración local y pagar allí el 15 %",
@@ -206,10 +206,10 @@ export default {
                 "Un IVA europeo que Bruselas cobra a las empresas transfronterizas",],
               correcta: 1,
               porque: [
-                "No se calcula sobre la recaudación real sino sobre una base armonizada construida a efectos estadísticos.",
-                "Y por eso su cuantía depende de una metodología, no de lo que cada Hacienda haya ingresado ese año.",
+                "La recaudación neta ajustada sirve de punto de partida para calcular una base armonizada.",
+                "Se aplica el 0,30 % a la base armonizada, limitada al 50 % de la RNB.",
                 "La brecha del IVA se mide y se publica, pero no constituye ningún recurso propio ni se reclama así.",
-                "La Unión no tiene poder tributario ni Administración recaudatoria: no cobra impuestos a ningún contribuyente.",],
+                "El recurso consiste en una aportación del Estado miembro.",],
             },
             {
               q: "¿Qué efecto tiene el tipo mínimo global sobre la competencia fiscal entre Estados?",
@@ -217,12 +217,12 @@ export default {
                 "La intensifica, al fijar un suelo que los países tratan de esquivar bajando otros impuestos",
                 "La elimina, porque todos los países pasan a aplicar el mismo tipo efectivo",
                 "No la afecta, porque los grupos siguen pudiendo localizar beneficios donde quieran",
-                "La desplaza hacia subvenciones, créditos fiscales cualificados y ayudas a la inversión",],
+                "Puede desplazarla hacia subvenciones, créditos fiscales cualificados y ayudas a la inversión",],
               correcta: 3,
               porque: [
-                "El efecto documentado es el contrario en el tipo nominal: varios territorios lo han subido al 15 % para quedarse el complemento.",
+                "El mínimo no obliga a modificar otros impuestos.",
                 "Fija un suelo del 15 % para grandes grupos, no un tipo único: por encima sigue habiendo diferencias y otros contribuyentes quedan fuera.",
-                "Sí la afecta: localizar beneficios en una jurisdicción por debajo del 15 % deja de producir ahorro alguno al grupo.",
+                "La regla puede neutralizar parte o todo el ahorro de los grupos afectados.",
                 "El terreno de juego cambia porque las reglas tratan esos instrumentos de otro modo que una rebaja de tipo.",],
             },
           ],
@@ -236,8 +236,8 @@ export default {
         {
           tipo: "fuentes",
           items: [
-            { t: "Tratado de Funcionamiento de la UE, artículos 110 a 115", d: "La base competencial entera cabe en seis artículos: la prohibición de tributos discriminatorios sobre productos de otros Estados, la armonización de la imposición indirecta y la regla de unanimidad que lo condiciona todo." },
-            { t: "Directiva 2006/112/CE del Consejo", d: "El texto del que deriva la Ley 37/1992 española. Comparar ambos artículo por artículo es la mejor manera de ver qué margen tiene realmente el legislador nacional en el IVA." },
+            { t: "Tratado de Funcionamiento de la UE, artículos 110 a 115", d: "Los artículos 113 y 115 establecen las vías de aproximación estudiadas y sus requisitos de procedimiento." },
+            { t: "Directiva 2006/112/CE del Consejo", d: "Marco armonizado del IVA. Véanse los artículos 96 a 98 sobre tipos y las modificaciones de la Directiva (UE) 2022/542." },
             { t: "Directiva 2022/2523 y el Marco Inclusivo de la OCDE sobre BEPS", d: "La transposición europea del tipo mínimo global y los documentos originales del Pilar Dos, incluidas las reglas de cálculo del tipo efectivo y la exclusión de rentas vinculada a sustancia que el ejemplo simplifica." },
             { t: "Comisión Europea, Taxation Trends in the European Union", d: "Compara estructura impositiva, tipos legales y tipos efectivos entre Estados miembros con metodología homogénea. Es la fuente para ver de un vistazo cuánta divergencia sobrevive a la armonización." },
           ],

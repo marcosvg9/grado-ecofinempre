@@ -7,7 +7,7 @@ export default {
   bloque: "Finanzas corporativas",
   tiempo: "3 h",
   nucleo:
-    "Un euro hoy vale más que un euro mañana, y toda la disciplina financiera se deduce de esa única frase. Descontar es traer al presente flujos que ocurren en momentos distintos para poder sumarlos, porque cantidades situadas en fechas diferentes no son magnitudes homogéneas.",
+    "Con una tasa de descuento positiva, un euro hoy vale más que un euro mañana. Si la tasa es cero, los dos importes son equivalentes. Descontar es traer al presente flujos que ocurren en momentos distintos para poder sumarlos, porque cantidades situadas en fechas diferentes no son magnitudes homogéneas.",
   requiere: "nada previo",
   abre: "7.02 Rentas y préstamos · 7.03 VAN y TIR · 8.02 Renta fija",
   secciones: [
@@ -17,10 +17,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La afirmación de que un euro hoy vale más que un euro mañana suele justificarse por la inflación, y es una justificación incompleta. Sigue siendo cierta en una economía con inflación cero, por dos razones más fundamentales: el euro de hoy puede invertirse y producir rendimiento durante ese año, y el euro de mañana es incierto mientras que el de hoy está en la mano. **Preferencia temporal, coste de oportunidad y riesgo** son las tres causas; la inflación es solo un factor adicional que se superpone.",
+            "Al valorar un pago futuro importa qué rendimiento comparable se sacrifica al esperar y qué riesgo tiene el cobro. La inflación también afecta al poder adquisitivo. Incluso con inflación cero puede haber un coste de oportunidad positivo. Si la tasa de descuento es negativa, el valor actual de un euro futuro supera la unidad.",
             "La consecuencia operativa es que **cantidades situadas en fechas distintas no se pueden sumar**. Es un error de la misma naturaleza que sumar metros y kilogramos. Antes de operar hay que llevarlas todas a una misma fecha, normalmente el presente, mediante el factor de descuento. Casi todos los errores graves de análisis financiero que se ven en la práctica consisten en haber sumado flujos sin homogeneizar.",
-            "El **régimen compuesto** es el que se usa siempre en finanzas: los intereses se incorporan al capital y generan a su vez intereses. El régimen simple, en el que los intereses no se capitalizan, aparece únicamente en operaciones a muy corto plazo y por convención comercial. La diferencia entre ambos es despreciable en un mes y enorme en veinte años, y esa asimetría es la que hace que la intuición lineal falle sistemáticamente en horizontes largos.",
-            "La **frecuencia de capitalización** introduce una distinción que confunde a mucha gente. Un tipo nominal del 12 % capitalizable mensualmente no es un 12 % efectivo anual, sino un 12,68 %, porque cada mes los intereses del mes anterior empiezan a generar intereses. Por eso las ofertas financieras solo son comparables cuando se expresan en **tipo efectivo anual**, que es lo que en el ámbito bancario se llama TAE. Comparar tipos nominales con periodicidades distintas es comparar cosas distintas.",
+            "El **régimen compuesto** es habitual en operaciones de varios períodos: los intereses se incorporan al capital y generan a su vez intereses. El régimen simple, en el que los intereses no se capitalizan, aparece únicamente en operaciones a muy corto plazo y por convención comercial. La diferencia entre ambos es despreciable en un mes y enorme en veinte años, y esa asimetría es la que hace que la intuición lineal falle sistemáticamente en horizontes largos.",
+            "La **frecuencia de capitalización** introduce una distinción que confunde a mucha gente. Un tipo nominal del 12 % capitalizable mensualmente no es un 12 % efectivo anual, sino un 12,68 %, porque cada mes los intereses del mes anterior empiezan a generar intereses. Por eso las ofertas financieras solo son comparables cuando se expresan en **tipo efectivo anual**, incluyendo los gastos y comisiones que procedan en el cálculo bancario de la TAE. Comparar tipos nominales con periodicidades distintas es comparar cosas distintas.",
             "Por último, la relación entre **tipo nominal y tipo real**. La aproximación popular —restar la inflación al tipo nominal— es aceptable con cifras pequeñas y engaña con cifras grandes. La relación exacta es multiplicativa, no aditiva: un 5 % nominal con un 3 % de inflación deja un 1,94 % real, no un 2 %. Con inflación del 20 % la diferencia deja de ser un matiz.",
           ],
         },
@@ -63,12 +63,12 @@ export default {
             ["Efecto de la capitalización", "16.288,95 − 15.000", "1.288,95 €"],
             { celdas: ["Valor actual de 16.288,95 € dentro de 10 años", "$16.288{,}95 / 1{,}05^{10}$", "10.000,00 €"], clase: "total" },
           ],
-          nota: "El descuento deshace exactamente la capitalización: son la misma operación leída en direcciones opuestas. Y el efecto compuesto ya supone un **8,6 % adicional** sobre el capital inicial en solo diez años al 5 %.",
+          nota: "El descuento deshace exactamente la capitalización: son la misma operación leída en direcciones opuestas. Y el efecto compuesto ya supone un **8,6 % adicional** sobre los 15.000 € del régimen simple, o un 12,89 % del capital inicial, en solo diez años al 5 %.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Caso B. Frecuencia de capitalización.** Tres ofertas con el mismo tipo nominal del 12 %:",
+            "**Caso B. Frecuencia de capitalización.** Cinco frecuencias con el mismo tipo nominal del 12 %:",
           ],
         },
         {
@@ -86,7 +86,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Caso C. Tipo real.** Con un 5 % nominal y una inflación del 3 %, el tipo real exacto es 1,05 / 1,03 − 1 = **1,942 %**, no el 2 % de la resta directa. La diferencia parece trivial, pero a treinta años un capital de 100.000 € crece hasta 178.100 € al 1,942 % y hasta 181.140 € al 2 %: **más de 3.000 € de discrepancia** por un redondeo de seis milésimas.",
+            "**Caso C. Tipo real.** Con un 5 % nominal y una inflación del 3 %, el tipo real exacto es 1,05 / 1,03 − 1 = **1,942 %**, no el 2 % de la resta directa. La diferencia parece trivial, pero a treinta años un capital de 100.000 € crece hasta 178.058,30 € con el tipo exacto y hasta 181.136,16 € al 2 %: **más de 3.000 € de discrepancia** por una diferencia anual de unos 0,058 puntos porcentuales.",
           ],
         },
       ],
@@ -98,8 +98,8 @@ export default {
           tipo: "parrafos",
           items: [
             "La intuición humana es lineal y el interés compuesto es exponencial, y de ese desajuste nacen decisiones malas en las dos direcciones. Se subestima de forma sistemática lo que crece un ahorro sostenido durante décadas, y se subestima igualmente lo que cuesta una deuda pequeña que no se cancela.",
-            "Aportar 200 € mensuales durante cuarenta años supone desembolsar 96.000 €. Al 5 % anual, el capital acumulado supera los 300.000 €: **dos tercios del resultado final son intereses**, no aportaciones. Y la mayor parte de esos intereses se generan en los últimos diez años, cuando la base ya es grande. Esa concentración al final es la razón de que empezar pronto importe mucho más que aportar más, y de que la intuición falle: durante los primeros quince años el crecimiento parece decepcionantemente lineal.",
-            "El mismo mecanismo opera en contra con las deudas revolventes. Un saldo de 3.000 € en una tarjeta al 20 % TAE, pagando solo el mínimo, tarda más de una década en cancelarse y el importe total pagado supera con holgura al doble del principal. La cifra sorprende porque la cuota mensual parece pequeña, y la cuota mensual es precisamente lo que oculta el efecto compuesto.",
+            "Aportar 200 € mensuales durante cuarenta años supone desembolsar 96.000 €. Al 5 % efectivo anual, con la tasa mensual equivalente y pagos a fin de mes, se acumulan 296.504,92 €. **Algo más de dos tercios del saldo son intereses**, no aportaciones. Y la mayor parte de esos intereses se generan en los últimos diez años, cuando la base ya es grande. Esa concentración al final es la razón de que empezar pronto importe mucho más que aportar más, y de que la intuición falle: durante los primeros quince años el crecimiento parece decepcionantemente lineal.",
+            "En una deuda de 3.000 € al 20 % efectivo anual, con pagos de 50 € a fin de mes, sin comisiones ni nuevas compras, el primer mes se devengan unos 45,93 €. Con la tasa mensual equivalente hacen falta 165 cuotas de 50 € y un pago final de unos 3,54 €. El plazo depende de la cuota elegida.",
             "**La regla mental útil:** el 72 dividido entre el tipo de interés da los años que tarda un capital en duplicarse. Al 6 %, doce años; al 12 %, seis. Sirve tanto para estimar lo que rendirá una inversión como para calibrar lo que crecerá una deuda, y se calcula sin calculadora en mitad de una conversación.",
             "**Y la advertencia obligatoria:** ninguna de estas cifras tiene sentido sin descontar la inflación. Un 5 % nominal durante cuarenta años con un 2 % de inflación deja un 2,94 % real, y ese es el número que mide el poder adquisitivo. Razonar en nominal a largo plazo produce una ilusión de riqueza que el horizonte se encarga de deshacer.",
           ],
@@ -147,8 +147,8 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿Cuánto vale hoy un cobro de 50.000 € dentro de 8 años, al 6 %?", a: "50.000 / 1,06⁸ = 31.370 €. Menos de dos tercios del importe nominal, y solo por el paso del tiempo, sin considerar riesgo adicional." },
-            { q: "Un depósito ofrece un 6 % nominal capitalizable trimestralmente. ¿Cuál es su TAE?", a: "$(1 + 0{,}06/4)^4 - 1 = 6{,}136\\ \\%$. La diferencia respecto al 6 % es la que genera capitalizar cuatro veces al año en lugar de una." },
+            { q: "¿Cuánto vale hoy un cobro de 50.000 € dentro de 8 años, al 6 %?", a: "50.000 / 1,06⁸ = 31.370,62 €. Menos de dos tercios del importe nominal, y solo por el paso del tiempo, sin considerar riesgo adicional." },
+            { q: "Un depósito ofrece un 6 % nominal capitalizable trimestralmente, sin gastos. ¿Cuál es su TAE?", a: "$(1 + 0{,}06/4)^4 - 1 = 6{,}136\\ \\%$. La diferencia respecto al 6 % es la que genera capitalizar cuatro veces al año en lugar de una." },
             { q: "Tipo nominal 8 %, inflación 5 %. ¿Tipo real?", a: "1,08 / 1,05 − 1 = 2,857 %, no el 3 % de la resta. Con inflación elevada la aproximación aditiva deja de ser aceptable." },
             { q: "¿En cuántos años se duplica un capital al 9 %?", a: "Unos ocho, por la regla del 72. El cálculo exacto da 8,04 años: ln(2)/ln(1,09). La aproximación es buena en el rango del 4 % al 12 %." },
             { q: "¿Por qué no se pueden sumar directamente las cuotas de dos préstamos de distinto plazo?", a: "Porque los pagos ocurren en fechas distintas y no son magnitudes homogéneas. Un préstamo a 30 años tiene un total de cuotas mayor y puede ser más barato en valor actual. La comparación exige descontar ambos flujos." },

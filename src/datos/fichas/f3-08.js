@@ -18,9 +18,9 @@ export default {
           tipo: "parrafos",
           items: [
             "El Banco Central Europeo tiene un **objetivo principal explícito**: la estabilidad de precios, definida como una inflación del **2 % a medio plazo** medida por el IPC armonizado de la ficha 3.02. Solo sin perjuicio de ese objetivo puede apoyar las políticas económicas generales de la Unión. Dos rasgos del diseño importan. El objetivo es **simétrico**: desviarse por debajo es tan indeseable como por encima, porque la deflación tiene los problemas que veía la ficha 3.05. Y es **a medio plazo**, lo que reconoce que los choques transitorios no deben perseguirse.",
-            "Su instrumento convencional son **tres tipos de interés oficiales**. La **facilidad de depósito** remunera el dinero que los bancos dejan en el banco central de un día para otro y es, en la práctica, el suelo del mercado. Las **operaciones principales de financiación** son las subastas semanales de liquidez. Y la **facilidad marginal de crédito** es el préstamo a un día, que actúa como techo. Los tres definen un corredor dentro del cual se mueve el tipo interbancario, y **es ese tipo a muy corto plazo lo único que el banco central fija de verdad**: todo lo demás lo determina el mercado.",
+            "Su instrumento convencional son **tres tipos de interés oficiales**. La **facilidad de depósito** remunera el dinero que los bancos dejan en el banco central de un día para otro y es la referencia con la que el BCE orienta los tipos a corto plazo. Las **operaciones principales de financiación** proporcionan liquidez semanal y la **facilidad marginal de crédito** permite a las entidades obtener financiación a un día contra garantía. El mercado determina el tipo efectivo, que puede situarse incluso por debajo del tipo de depósito.",
             "Ahí empieza el **mecanismo de transmisión**, que discurre por cinco canales simultáneos. El de **tipos de interés**: el tipo a corto se traslada a los tipos a plazos mayores según la curva de la ficha 8.03, y con ellos cambia el coste de financiar consumo e inversión. El de **crédito**: los bancos ajustan no solo el precio sino la **disponibilidad** del crédito y sus condiciones de concesión. El de **precios de los activos**: tipos menores elevan el valor presente de bonos, acciones e inmuebles, con efectos de riqueza y sobre el valor de las garantías. El de **tipo de cambio**, que la ficha 3.10 desarrolla. Y el de **expectativas**, que hoy se considera probablemente el más importante de todos.",
-            "Ese mecanismo tiene dos propiedades incómodas. La primera son los **retardos largos y variables**: el efecto pleno sobre la inflación tarda entre un año y dos, con una dispersión considerable. La consecuencia operativa es que **la política monetaria debe fijarse mirando la previsión, no el dato**: actuar sobre la inflación de hoy es actuar demasiado tarde. La segunda es la **transmisión desigual**: el mismo tipo oficial llega de forma distinta a cada país y a cada tipo de deudor según su estructura financiera, algo especialmente relevante en una unión monetaria con sistemas bancarios y mercados hipotecarios muy diferentes. La proporción de hipotecas a tipo variable, por ejemplo, cambia por completo la velocidad con la que una subida llega a los hogares.",
+            "Ese mecanismo tiene dos propiedades incómodas. La primera son los **retardos largos y variables**: el efecto pleno sobre la inflación puede tardar entre un año y dos, con una dispersión considerable. La consecuencia operativa es que **la política monetaria debe fijarse mirando la previsión, no el dato**: actuar sobre la inflación de hoy es actuar demasiado tarde. La segunda es la **transmisión desigual**: el mismo tipo oficial llega de forma distinta a cada país y a cada tipo de deudor según su estructura financiera, algo especialmente relevante en una unión monetaria con sistemas bancarios y mercados hipotecarios muy diferentes. La proporción de hipotecas a tipo variable, por ejemplo, cambia por completo la velocidad con la que una subida llega a los hogares.",
             "Para ordenar la decisión se usan **reglas de referencia**, y la más conocida es la de **Taylor**: el tipo debería situarse en torno al tipo real de equilibrio más la inflación, corregido al alza cuando la inflación excede su objetivo y cuando la producción supera su potencial. No es un mandato ni la sigue ningún banco central de forma mecánica; su utilidad es servir de **punto de referencia** que obliga a explicar las desviaciones. Y arrastra dos problemas serios: depende del **tipo real de equilibrio** y de la **brecha de producción**, dos magnitudes que no se observan y se estiman con incertidumbre, según la ficha 3.01.",
             "Por último, el **límite inferior efectivo** de los tipos cambió la caja de herramientas. Cuando el tipo oficial se acerca a cero deja de poder bajar de forma significativa, y la política convencional pierde tracción, como mostraba la ficha 3.05. De ahí los instrumentos no convencionales: la **orientación sobre la evolución futura de los tipos**, que actúa sobre expectativas; las **compras de activos**, que operan sobre los tipos a largo y las primas; y las **operaciones de financiación a plazo condicionadas** al crédito concedido. Todos comparten una lógica: **si el instrumento de precio a corto plazo está agotado, actuar sobre plazos, cantidades o expectativas**. Su eficacia relativa sigue siendo objeto de discusión empírica seria.",
           ],
@@ -35,13 +35,13 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Objetivo del BCE", sub: "Simétrico y a medio plazo.", cols: ["Inflación del IPCA en el 2 %"] },
-            { nom: "Los tres tipos oficiales", sub: "Definen el corredor del interbancario.", cols: ["Depósito < Operaciones principales < Crédito marginal"] },
+            { nom: "Los tres tipos oficiales", sub: "El tipo de depósito orienta los tipos a corto plazo.", cols: ["Depósito < Operaciones principales < Crédito marginal"] },
             { nom: "Tipo real", sub: "Lo relevante para consumir e invertir.", cols: ["$r \\approx i - \\pi^e$ (versión exacta en la ficha 3.02)"] },
             { nom: "Tipo natural o de equilibrio", sub: "No se observa; se estima con gran incertidumbre.", cols: ["r*: compatible con Y = Y* y $\\pi$ estable"] },
             { nom: "Orientación de la política", sub: "El signo depende del tipo real, no del nominal.", cols: ["r < r* expansiva · r > r* restrictiva"] },
             { nom: "Regla de Taylor", sub: "Referencia para explicar desviaciones, no mandato.", cols: ["$i = r^* + \\pi + a(\\pi - \\pi^*) + b\\,\\text{brecha}$"] },
             { nom: "Canales de transmisión", sub: "Actúan a la vez y con intensidades distintas.", cols: ["Tipos · crédito · activos · tipo de cambio · expectativas"] },
-            { nom: "Retardo de transmisión", sub: "Obliga a decidir sobre previsiones.", cols: ["Efecto pleno sobre $\\pi$: 12 a 24 meses"] },
+            { nom: "Retardo de transmisión", sub: "Obliga a decidir sobre previsiones.", cols: ["Horizonte orientativo para $\\pi$ de 12 a 24 meses"] },
             { nom: "Límite inferior efectivo", sub: "Donde la política convencional se agota.", cols: ["$i \\approx 0 \\Rightarrow$ instrumentos no convencionales"] },
             { nom: "Independencia y credibilidad", sub: "Reducen el coste de desinflar de la ficha 3.03.", cols: ["Expectativas ancladas $\\Rightarrow$ menor tasa de sacrificio"] },
           ],
@@ -63,10 +63,10 @@ export default {
           filas: [
             ["Economía recalentada", "4,0 %", "+1,0 %", "6,00 %", "Restringir con fuerza"],
             ["En objetivo y sin brecha", "2,0 %", "0,0 %", "2,50 %", "Tipo neutral"],
-            { celdas: ["Recesión con inflación baja", "1,0 %", "−2,0 %", "0,00 %", "La regla pide cero: el suelo"], clase: "total" },
-            ["Recesión profunda", "0,5 %", "−4,0 %", "−1,25 %", "La regla pide lo imposible"],
+            { celdas: ["Recesión con inflación baja", "1,0 %", "−2,0 %", "0,00 %", "Cero, el suelo supuesto aquí"], clase: "total" },
+            ["Recesión profunda", "0,5 %", "−4,0 %", "−1,75 %", "Por debajo del suelo supuesto"],
           ],
-          nota: "Las dos primeras filas son la operativa normal. La tercera está justo en el suelo. **La cuarta es el problema**: la regla prescribe un tipo negativo del 1,25 % que la política convencional no puede entregar. Ese hueco entre lo que haría falta y lo que se puede hacer con el instrumento habitual es precisamente el espacio que ocupan las compras de activos y la orientación sobre tipos futuros. Y adviértase de qué depende todo el cálculo: del **0,5 % de tipo de equilibrio** y de una brecha de producción estimada. **Los dos parámetros peor conocidos del sistema son los que fijan el punto de partida.**",
+          nota: "Suponemos un suelo del 0 % para el ejercicio. El límite efectivo puede ser negativo, como ha ocurrido en la zona del euro. En la tercera fila se alcanza el suelo supuesto. En la cuarta, 0,5 + 0,5 + 0,5 × (0,5 − 2) + 0,5 × (−4) = **−1,75 %**. Ese hueco entre lo que haría falta y lo que se puede hacer con el instrumento habitual es precisamente el espacio que ocupan las compras de activos y la orientación sobre tipos futuros. Y adviértase de qué depende todo el cálculo: del **0,5 % de tipo de equilibrio** y de una brecha de producción estimada. **Los dos parámetros peor conocidos del sistema son los que fijan el punto de partida.**",
         },
         {
           tipo: "grafico",
@@ -90,12 +90,12 @@ export default {
             },
             { nombre: "", color: "tinta2", trazo: "punteado", puntos: [[1, 0], [16, 0]] },
           ],
-          nota: "Las dos líneas coinciden mientras la regla pide tipos positivos y **se separan entre los periodos 5 y 11**, cuando pide negativos y el tipo oficial se queda pegado al suelo. Esa área de separación es la medida gráfica de cuánta política monetaria expansiva **no pudo entregarse** con el instrumento convencional, y es la razón económica de los programas de compras de activos. Obsérvese también que a partir del periodo 12 la regla se vuelve muy restrictiva y el tipo oficial la sigue con retraso: **los bancos centrales suavizan los movimientos** en lugar de seguir la regla al pie de la letra, para no añadir volatilidad a los mercados financieros.",
+          nota: "En este ejemplo construido, la regla pide tipos negativos en los periodos 5 a 8 y el tipo oficial queda en cero. En el periodo 9 ambos son cero. Entre el 10 y el 15 el tipo oficial queda por debajo de lo que indica la regla por el retraso en el ajuste, incluso cuando esta ya pide valores positivos. Las curvas vuelven a coincidir en el periodo 16.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Y el detalle que decide el signo real de la política.** Un tipo nominal del 4 % puede ser expansivo o restrictivo según la inflación esperada: con expectativas del 6 %, el tipo real es negativo y la política estimula; con expectativas del 1 %, el tipo real es del 3 % y frena. Por eso **anunciar el nivel del tipo oficial no dice por sí solo si la política es dura o blanda**: hay que compararlo con la inflación esperada y con el tipo de equilibrio. Es el mismo error de la ficha 3.02 aplicado aquí: confundir nominal con real.",
+            "**Y el detalle que decide el signo real de la política.** Un tipo nominal del 4 % puede ser expansivo o restrictivo según la inflación esperada: con expectativas del 6 %, el tipo real es negativo y la política estimula; con expectativas del 1 %, el tipo real ronda el 3 % y frena. Por eso **anunciar el nivel del tipo oficial no dice por sí solo si la política es dura o blanda**: hay que compararlo con la inflación esperada y con el tipo de equilibrio. Es el mismo error de la ficha 3.02 aplicado aquí: confundir nominal con real.",
           ],
         },
       ],
@@ -123,7 +123,7 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Juzgar la orientación de la política por el tipo nominal", d: "Lo relevante es el tipo real comparado con el de equilibrio. Un 4 % nominal con expectativas de inflación del 6 % es expansivo; con expectativas del 1 % es claramente restrictivo. Sin la inflación esperada, el nivel del tipo oficial no informa del signo de la política." },
-            { t: "Esperar que una subida de tipos frene la inflación de inmediato", d: "El efecto pleno tarda entre uno y dos años, con dispersión considerable. Por eso la decisión se toma sobre previsiones y no sobre el último dato publicado: actuar sobre la inflación de hoy es actuar sobre algo que ya no puede cambiarse." },
+            { t: "Esperar que una subida de tipos frene la inflación de inmediato", d: "El efecto pleno puede tardar entre uno y dos años, con dispersión considerable. Por eso la decisión se toma sobre previsiones y no sobre el último dato publicado: actuar sobre la inflación de hoy es actuar sobre algo que ya no puede cambiarse." },
             { t: "Creer que el banco central controla la cantidad de dinero", d: "Controla el tipo a muy corto plazo y suministra las reservas necesarias para sostenerlo. El dinero lo crea el crédito bancario, según la ficha 3.07, y la relación entre base y agregados no es estable. Por eso los objetivos se formulan en tipos." },
             { t: "Tomar la regla de Taylor por un mandato", d: "Es una referencia que obliga a explicar las desviaciones, no una fórmula que se aplique. Depende además del tipo real de equilibrio y de la brecha de producción, dos magnitudes estimadas con incertidumbre grande y revisadas a posteriori." },
             { t: "Suponer que el objetivo de inflación es un techo", d: "El objetivo del BCE es simétrico: quedarse por debajo del 2 % de forma persistente es tan indeseable como superarlo, porque la deflación eleva el tipo real y el peso de las deudas, con los efectos contractivos de la ficha 3.05." },
@@ -160,9 +160,9 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "El tipo oficial es del 4 %. ¿Es una política restrictiva?", a: "Depende de la inflación esperada y del tipo de equilibrio. Con expectativas del 6 %, el tipo real es negativo y la política es expansiva; con expectativas del 1 %, el real es del 3 % y resulta claramente restrictiva. El nivel nominal por sí solo no informa del signo." },
-            { q: "Con r* = 0,5 %, objetivo del 2 %, inflación del 1 % y brecha del −2 %, ¿qué prescribe la regla de Taylor?", a: "Un tipo del 0 %: 0,5 + 1 + 0,5(1 − 2) + 0,5(−2). Está justo en el suelo. Si la recesión fuera más profunda, la regla pediría tipos negativos que la política convencional no puede entregar, y ese hueco es lo que ocupan los instrumentos no convencionales." },
-            { q: "¿Por qué el banco central decide mirando previsiones y no el último dato de inflación?", a: "Porque el efecto pleno de una decisión tarda entre uno y dos años en llegar a los precios. Actuar sobre la inflación actual sería actuar sobre algo que ya está determinado; lo que puede influirse es la inflación dentro de año y medio." },
+            { q: "El tipo oficial es del 4 %. ¿Es una política restrictiva?", a: "Depende de la inflación esperada y del tipo de equilibrio. Con expectativas del 6 %, el tipo real es negativo y la política es expansiva; con expectativas del 1 %, el real ronda el 3 % y resulta claramente restrictiva. El nivel nominal por sí solo no informa del signo." },
+            { q: "Con r* = 0,5 %, objetivo del 2 %, inflación del 1 % y brecha del −2 %, ¿qué prescribe la regla de Taylor?", a: "Un tipo del 0 %: 0,5 + 1 + 0,5(1 − 2) + 0,5(−2). Está justo en el suelo del ejemplo. Si la recesión fuera más profunda, la regla pediría tipos por debajo del límite supuesto, y ese hueco es lo que ocupan los instrumentos no convencionales." },
+            { q: "¿Por qué el banco central decide mirando previsiones y no el último dato de inflación?", a: "Porque el efecto pleno de una decisión puede tardar entre uno y dos años en llegar a los precios. Actuar sobre la inflación actual sería actuar sobre algo que ya está determinado; lo que puede influirse es la inflación dentro de año y medio." },
             { q: "¿Por qué un tipo único puede ser procíclico en una unión monetaria?", a: "Porque el país con más inflación tiene un tipo real más bajo, lo que estimula aún más su demanda, y el país en recesión con inflación menor soporta un tipo real más alto. El mismo tipo nominal diverge en términos reales en la dirección equivocada." },
             { q: "¿Qué diferencia hay entre una política inadecuada y una transmisión rota?", a: "En el primer caso el tipo elegido no es el correcto y se corrige cambiándolo. En el segundo, el tipo oficial no llega a hogares y empresas —por fragmentación financiera o por restricción crediticia— y hace falta un instrumento cuyo objetivo sea restablecer el canal, no reorientar la política." },
           ],
@@ -176,7 +176,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "El tipo oficial está al 4 % y las expectativas de inflación al 6 %. ¿Es una política restrictiva?",
+              q: "Con un tipo real de equilibrio del 0,5 %, el tipo oficial está al 4 % y las expectativas de inflación al 6 %. ¿Es una política restrictiva?",
               opciones: [
                 "Sí, porque supera el objetivo del 2 %",
                 "No se puede saber sin conocer la brecha de producción",
@@ -186,8 +186,8 @@ export default {
               correcta: 2,
               porque: [
                 "El objetivo de inflación no es el punto de comparación del tipo: lo es el tipo real de equilibrio.",
-                "La brecha afina el diagnóstico, pero el signo del tipo real ya lo decide en este caso.",
-                "Lo relevante es el tipo real comparado con el de equilibrio. Con $r \\approx 4 - 6 = -2\\ \\%$, endeudarse sale a cuenta y la política estimula.",
+                "La brecha afina el diagnóstico, pero ya conocemos el tipo de equilibrio para hacer la comparación.",
+                "Lo relevante es el tipo real comparado con el de equilibrio. Con $r \\approx 4 - 6 = -2\\ \\%$, el tipo real queda por debajo del 0,5 % de equilibrio.",
                 "Juzgar la orientación por el tipo nominal es el error de fondo: el mismo 4 % es expansivo con inflación esperada del 6 % y contractivo con el 1 %.",
               ],
             },
@@ -197,14 +197,14 @@ export default {
                 "Que la transmisión está rota",
                 "Que la subida ha sido insuficiente y hay que subir más",
                 "Que la inflación no es de demanda",
-                "Nada aún: el efecto pleno tarda uno o dos años",
+                "Nada aún: el efecto pleno puede tardar uno o dos años",
               ],
               correcta: 3,
               porque: [
                 "Una transmisión rota es un diagnóstico distinto —el tipo oficial no llega a hogares y empresas— y exige comprobarlo mirando los tipos del crédito, no la inflación.",
                 "Reaccionar al último dato lleva a sobrerreaccionar, porque el efecto de lo ya hecho todavía está en camino.",
                 "El origen del choque es otra cuestión, y tres meses tampoco bastan para pronunciarse sobre ella.",
-                "Nada aún: el efecto pleno tarda entre uno y dos años, con dispersión considerable. Por eso la decisión se toma sobre previsiones y no sobre el dato publicado, y por eso los retardos obligan a actuar antes de tener la confirmación.",
+                "Nada aún: el efecto pleno puede tardar entre uno y dos años, con dispersión considerable. Por eso la decisión se toma sobre previsiones y no sobre el dato publicado, y por eso los retardos obligan a actuar antes de tener la confirmación.",
               ],
             },
             {
@@ -229,7 +229,7 @@ export default {
                 "Sí, a través del coeficiente de reservas",
                 "No, pero sí controla el crédito mediante los requisitos de capital",
                 "Sí: la fija mediante la base monetaria",
-                "No: fija el tipo a muy corto plazo y suministra reservas",
+                "No: orienta los tipos a muy corto plazo y suministra reservas",
               ],
               correcta: 3,
               porque: [

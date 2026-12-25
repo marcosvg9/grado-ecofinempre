@@ -19,11 +19,11 @@ export default {
           items: [
             "**La elección real no es entre cuatro formas sino entre dos lógicas.** O el titular **es** la empresa —empresario individual, y entonces no hay separación entre su patrimonio y el del negocio— o el titular **participa en** una persona jurídica distinta de él, que tiene su propio patrimonio, su propia contabilidad y su propia responsabilidad. Todo lo demás son variantes dentro de la segunda lógica.",
             "**El empresario individual, el autónomo, responde de las deudas del negocio con todo su patrimonio presente y futuro.** Es la regla general de responsabilidad patrimonial universal del derecho civil, sin matices: si el negocio debe 200.000 € y no puede pagarlos, los acreedores pueden ir contra la vivienda, los ahorros y el salario del titular. A cambio, la fórmula es barata, inmediata y sin obligaciones registrales ni de depósito. Existe una figura intermedia, el **emprendedor de responsabilidad limitada**, que permite proteger la vivienda habitual bajo ciertos límites y con inscripción registral, pero su uso en la práctica ha sido escaso.",
-            "**La sociedad de responsabilidad limitada es, con enorme diferencia, la forma dominante en España**, y su diseño está pensado para empresas con pocos socios que se conocen. Sus rasgos definitorios son tres. El capital está dividido en **participaciones**, que **no son valores negociables** y cuya transmisión a extraños está restringida por ley salvo que los estatutos digan otra cosa. El capital debe estar **íntegramente desembolsado** desde la constitución. Y el socio **no responde de las deudas sociales**: arriesga lo aportado y nada más.",
-            "**Su capital mínimo era de 3.000 € y la Ley 18/2022 lo rebajó a un euro**, con dos cautelas que conviene conocer porque son la prueba de que el capital cumple una función. Mientras el capital sea inferior a 3.000 €, la sociedad debe destinar **al menos el 20 % del beneficio a reserva legal** hasta que capital y reservas sumen esa cifra; y si se liquida sin patrimonio bastante, **los socios responden solidariamente de la diferencia hasta 3.000 €**. Es decir: el legislador quitó la barrera de entrada pero mantuvo el colchón, trasladándolo del momento inicial a los años siguientes.",
-            "**La sociedad anónima está pensada para lo contrario: muchos socios que no se conocen y que entran y salen.** Su capital se divide en **acciones**, que sí son valores negociables y libremente transmisibles por regla general. Exige un capital mínimo de **60.000 €**, del que basta desembolsar el 25 % en la constitución, y somete las aportaciones no dinerarias a **informe de experto independiente**, cautela que la limitada no impone. Es la forma obligada para cotizar en bolsa y la habitual en banca, seguros y grandes grupos; para una empresa pequeña es casi siempre una elección equivocada, porque impone costes de gobierno que no aportan nada cuando hay tres socios.",
+            "**La sociedad de responsabilidad limitada es, con enorme diferencia, la forma dominante en España**, y su diseño está pensado para empresas con pocos socios que se conocen. Sus rasgos definitorios son tres. El capital está dividido en **participaciones**, que **no son valores negociables** y cuya transmisión a extraños está restringida por ley con el margen estatutario de los artículos 107 y 108 LSC. El capital debe estar **íntegramente desembolsado** desde la constitución. Y el socio **no responde de las deudas sociales**: la regla general admite excepciones legales y garantías personales.",
+            "**Su capital mínimo era de 3.000 € y la Ley 18/2022 lo rebajó a un euro**, con dos cautelas que conviene conocer porque son la prueba de que el capital cumple una función. Mientras el capital sea inferior a 3.000 €, la sociedad debe destinar **al menos el 20 % del beneficio a reserva legal** hasta que capital y reserva legal sumen esa cifra; y si se liquida sin patrimonio bastante, **los socios responden solidariamente de la diferencia hasta 3.000 €**. Es decir: el legislador quitó la barrera de entrada pero mantuvo el colchón, trasladándolo del momento inicial a los años siguientes.",
+            "**La sociedad anónima está pensada para lo contrario: muchos socios que no se conocen y que entran y salen.** Su capital se divide en **acciones**, que sí son valores negociables y libremente transmisibles por regla general. Exige un capital mínimo de **60.000 €**, con desembolso mínimo del 25 % del nominal de cada acción en la constitución, y somete las aportaciones no dinerarias a **informe de experto independiente**, salvo excepciones legales, cautela que la limitada no impone. Es la forma obligada para cotizar en bolsa y la habitual en banca, seguros y grandes grupos; para una empresa pequeña es casi siempre una elección equivocada, porque impone costes de gobierno que no aportan nada cuando hay tres socios.",
             "**La cooperativa responde a una lógica distinta de las tres anteriores y por eso se confunde a menudo.** No es una sociedad de capital sino una sociedad de personas: el socio lo es por **participar en la actividad** —trabajando, consumiendo, comercializando— y no por haber puesto dinero. De ahí sus dos rasgos característicos: el voto es **por persona y no por capital**, y el excedente se reparte en proporción a la actividad cooperativizada, no a la aportación. Tiene capital variable, régimen fiscal propio y competencia legislativa autonómica, de modo que hay tantas leyes de cooperativas como comunidades con ley propia más la estatal.",
-            "**Y ahora la advertencia que este plan puede hacer mejor que un manual de derecho: la forma jurídica no decide el sector institucional.** La ficha 12.01 estableció que el SEC clasifica por el criterio del **50 % de cobertura de costes con ventas** y por el control, no por la etiqueta jurídica. Un autónomo con negocio va a **hogares (S.14)** y su beneficio es renta mixta; una sociedad limitada normal va a **sociedades no financieras (S.11)**; pero una fundación que se financia con donaciones va a **instituciones sin fines de lucro (S.15)** y esa misma fundación, si cobra precios que cubren sus costes, va a **S.11**. Y una sociedad mercantil pública que no cubre costes con ventas va a **administraciones públicas (S.13)** por mucho que sea una sociedad anónima. Confundir ambas clasificaciones es un error frecuente y de consecuencias grandes en el análisis del sector público.",
+            "**La forma jurídica no decide por sí sola el sector institucional.** Para distinguir productores públicos de mercado y no de mercado se evalúan el control, la naturaleza de la actividad, los precios económicamente significativos y, cuando proceda, la cobertura de costes por ventas a lo largo de varios ejercicios. Un negocio individual suele integrarse en S.14, salvo que constituya una cuasisociedad.",
           ],
         },
       ],
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Comparamos las dos vías con el mismo beneficio antes de retribuir al titular, suponiendo un socio único que además trabaja en el negocio. En la sociedad se le asigna el sueldo que minimiza la factura conjunta —deducible en el impuesto sobre sociedades y gravado en su renta— y el resto se reparte como dividendo. Las escalas son las vigentes al escribir esta ficha y **hay que comprobarlas**: lo que importa aquí es la forma de la comparación, no el euro exacto.",
+            "**Simulación didáctica con importes netos supuestos.** Partimos de cinco beneficios antes de retribuir al titular. En la sociedad se combinan sueldo y reparto del remanente como dividendo. El ejercicio calcula la carga implícita como 100 × (beneficio − neto) / beneficio. Los netos son datos de partida. Para liquidar impuestos reales harían falta ejercicio, comunidad, cotizaciones, valoración de operaciones vinculadas y tipo aplicable a la entidad.",
           ],
         },
         {
@@ -68,7 +68,7 @@ export default {
             ["90.000 €", "56.560 €", "37,2 %", "57.889 €", "35,7 %", "Sociedad, por 1.329 €"],
             { celdas: ["140.000 €", "82.839 €", "40,8 %", "86.899 €", "37,9 %", "Sociedad, por 4.060 €"], clase: "total" },
           ],
-          nota: "El resultado es el que casi nadie espera: **hasta unos 68.500 € de beneficio la diferencia es despreciable**, y en el tramo de 40.000 € son **dos euros sobre veintiocho mil**. La razón es estructural: el autónomo paga una escala progresiva y la sociedad un tipo fijo seguido de un segundo gravamen sobre el dividendo, y ambos caminos se cruzan justo donde el tipo marginal del trabajo alcanza a la suma de sociedades más ahorro. Quien elija forma jurídica por motivos fiscales en ese tramo está optimizando algo que no existe.",
+          nota: "Para 40.000 €, el autónomo conserva 28.003 € y el socio 28.001 €. La diferencia de 2 € favorece al autónomo. Con estos cinco puntos no se identifica un umbral general de rentabilidad fiscal.",
         },
         {
           tipo: "grafico",
@@ -84,15 +84,15 @@ export default {
               puntos: [[25, 0.286], [40, 0.300], [60, 0.330], [90, 0.357], [140, 0.379]] },
           ],
           notas: [
-            { x: 68.5, y: 0.262, texto: "cruce ≈ 68.500 €", ancla: "middle" },
+            { x: 68.5, y: 0.262, texto: "Valores supuestos", ancla: "middle" },
             { x: 30, y: 0.425, texto: "Hasta el cruce, las dos curvas son la misma", ancla: "start" },
           ],
-          nota: "Las dos curvas son **indistinguibles hasta unos 68.500 €** y se separan despacio a partir de ahí. Ni siquiera con 140.000 € de beneficio la ventaja de la sociedad llega a tres puntos de carga. Conviene retener la conclusión con precisión: **la forma jurídica no es una herramienta de ahorro fiscal en el rango en el que está la inmensa mayoría de los negocios españoles**. Lo que sí cambia radicalmente, y el gráfico no puede mostrar, es de qué responde el titular si el negocio va mal.",
+          nota: "El gráfico une cinco cargas implícitas redondeadas. A 140.000 €, la diferencia en el ejemplo es de 2,9 puntos. Los segmentos intermedios son interpolaciones.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Y ahora el escenario que sí produce diferencias grandes, que es el que casi nunca se calcula.** Supóngase que el titular no necesita todo el beneficio: retira 30.000 € para vivir y deja el resto dentro para financiar crecimiento. El autónomo **no puede hacer eso**: su rendimiento tributa entero en su renta lo haya sacado o no, porque no hay ninguna persona distinta de él donde dejarlo.",
+            "**Escenario de reinversión.** Se suponen 30.033 € netos para el titular y los importes retenidos en la sociedad que se indican en la tabla. El empresario individual puede reinvertir, aunque el mero hecho de no retirar el rendimiento no difiere su tributación.",
           ],
         },
         {
@@ -103,7 +103,7 @@ export default {
             ["90.000 €", "56.560 €", "30.033 €", "34.450 €", "64.483 €", "+7.923 €"],
             { celdas: ["140.000 €", "82.839 €", "30.033 €", "71.240 €", "101.273 €", "+18.434 €"], clase: "total" },
           ],
-          nota: "Aquí la sociedad gana siempre y por mucho, y **el motivo no es el tipo sino el diferimiento**: lo que no se reparte tributa una sola vez, al 23 %, y el segundo gravamen se pospone hasta que el dinero salga —quizá años después, quizá nunca si se reinvierte—. Con 140.000 € de beneficio la diferencia es de **18.434 €**, cuatro veces mayor que la del escenario anterior. La conclusión práctica es limpia: **la sociedad no es más barata, es más paciente**. Quien vive de todo lo que gana no obtiene ventaja fiscal; quien reinvierte, sí.",
+          nota: "Para 140.000 €, 30.033 + 71.240 = 101.273 €. La diferencia de 18.434 € frente a 82.839 € compara recursos personales y societarios agregados antes de un eventual reparto futuro. El gravamen del dividendo pendiente puede reducir la diferencia.",
         },
       ],
     },
@@ -129,12 +129,12 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Elegir forma jurídica por motivos fiscales con beneficios medios", d: "Con 40.000 € de beneficio la diferencia entre autónomo y sociedad es de dos euros sobre veintiocho mil. Las curvas de carga son indistinguibles hasta unos 68.500 €. Lo que sí cambia radicalmente es de qué responde el titular, y eso no aparece en ninguna simulación fiscal." },
-            { t: "Ignorar el diferimiento al comparar", d: "Es la única ventaja fiscal grande de la sociedad y casi nadie la calcula. Lo no repartido tributa una sola vez y el segundo gravamen se pospone hasta que el dinero salga. Con 140.000 € de beneficio y 30.000 € retirados la ventaja es de 18.434 €, cuatro veces la del escenario en que se retira todo." },
-            { t: "Creer que un capital de un euro elimina el colchón", d: "Lo traslada en el tiempo. Mientras el capital sea inferior a 3.000 €, hay que dotar al menos el 20 % del beneficio a reserva legal hasta alcanzarlos, y en liquidación los socios responden solidariamente de la diferencia hasta esa cifra. La barrera de entrada desapareció; la garantía, no." },
+            { t: "Elegir forma jurídica por motivos fiscales con beneficios medios", d: "La diferencia de dos euros a 40.000 € solo describe la simulación. Para elegir forma jurídica hay que calcular costes y tipos efectivos del caso concreto." },
+            { t: "Ignorar el diferimiento al comparar", d: "Los beneficios retenidos pueden aplazar la tributación del dividendo. Los importes de la segunda tabla incluyen dinero de la sociedad que el socio no puede gastar a título personal." },
+            { t: "Creer que un capital de un euro elimina el colchón", d: "Mientras capital y reserva legal no sumen 3.000 € se dota al menos el 20 % del beneficio. Si el capital sigue por debajo del umbral, en liquidación con patrimonio insuficiente los socios responden solidariamente de la diferencia entre 3.000 € y capital suscrito." },
             { t: "Montar una sociedad anónima siendo una empresa pequeña", d: "Sus rasgos resuelven un problema que una empresa de tres socios no tiene: reunir capital de desconocidos. La libre transmisibilidad es un inconveniente, el informe de experto una factura sin función y la rigidez de la junta puro papeleo. Cada garantía es un coste y solo compensa si el problema existe." },
             { t: "Ver la cooperativa como una sociedad con ventajas fiscales", d: "Es una sociedad de personas, no de capital: se es socio por participar en la actividad, se vota por cabeza y el excedente se reparte según actividad y no según aportación. Resuelve bien la alineación de quien aporta trabajo o producto, y mal la captación de capital pasivo. Es una forma para otro problema." },
-            { t: "Deducir el sector institucional de la forma jurídica", d: "El SEC clasifica por el criterio del 50 % de cobertura de costes con ventas y por el control, no por la etiqueta. Una fundación puede ser S.15 o S.11 según cobre o no precios que cubran sus costes, y una sociedad mercantil pública que no los cubre va a administraciones públicas por mucho que sea una anónima." },
+            { t: "Deducir el sector institucional de la forma jurídica", d: "Para delimitar el sector público administrativo se analizan el control y la condición de productor de mercado mediante criterios cualitativos y cuantitativos." },
           ],
         },
       ],
@@ -150,7 +150,7 @@ export default {
           lista: [
             "La ficha **12.01** fija el criterio del SEC: sector por cobertura de costes con ventas y por control, nunca por etiqueta jurídica. Esta ficha aporta las etiquetas para comprobar que efectivamente no coinciden.",
             "El **autónomo va a hogares (S.14)** y su retribución es renta mixta, la magnitud que la ficha 12.03 y la 13.04 usaban para explicar por qué la participación salarial infravalora el peso del trabajo. La forma jurídica del empresario individual es la causa de que exista esa magnitud.",
-            "Las **sociedades mercantiles públicas que no cubren costes con ventas** se clasifican en administraciones públicas, y por eso su deuda cuenta como deuda pública. Es una de las reclasificaciones que más han movido cifras en España, y depende de un criterio económico y no de su condición de sociedad anónima.",
+            "Las sociedades públicas no financieras clasificadas como productores no de mercado se incluyen generalmente en S.13. La deuda PDE comprende solo determinados pasivos y se consolida dentro del sector.",
             "El **capital social** de esta ficha es un pasivo del emisor y un activo del socio: son las **participaciones en el capital (AF.5)** de la clasificación de la ficha 13.10, y su valoración a precios de mercado explica que el patrimonio neto de las sociedades pueda moverse sin que nadie ahorre.",
             "Y la ficha **5.09**, sobre el impuesto de beneficios, aporta el otro lado del ejemplo numérico: los tipos y las diferencias temporarias que aquí se han usado como dato son allí el objeto de estudio.",
           ],
@@ -165,12 +165,12 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "Con 40.000 € de beneficio, ¿cuánto se ahorra montando una sociedad?", a: "Dos euros. Las curvas de carga del autónomo y de la sociedad son prácticamente idénticas hasta unos 68.500 € de beneficio, porque una paga escala progresiva y la otra tipo fijo más gravamen del dividendo, y ambos caminos se cruzan justo donde el marginal del trabajo alcanza a esa suma." },
-            { q: "¿Cuál es entonces la ventaja fiscal real de la sociedad?", a: "El diferimiento. Lo que no se reparte tributa una sola vez, al tipo de sociedades, y el segundo gravamen se pospone hasta que el dinero salga. Con 140.000 € de beneficio y 30.000 € retirados la ventaja llega a 18.434 €. El autónomo no puede diferir nada: su rendimiento tributa entero lo saque o no." },
-            { q: "¿Qué queda del capital mínimo de la limitada tras rebajarlo a un euro?", a: "El colchón, trasladado en el tiempo. Mientras el capital sea inferior a 3.000 €, hay que destinar al menos el 20 % del beneficio a reserva legal hasta alcanzar esa cifra entre capital y reservas, y si se liquida sin patrimonio bastante los socios responden solidariamente de la diferencia hasta 3.000 €." },
+            { q: "Con 40.000 € de beneficio, ¿cuánto se ahorra montando una sociedad?", a: "En la tabla no se ahorra. El autónomo conserva 2 € más que el socio, aunque las cargas redondeadas coinciden." },
+            { q: "¿Cuál es entonces la ventaja fiscal real de la sociedad?", a: "En el ejemplo existe un diferimiento potencial de la tributación del dividendo. Los 18.434 € incluyen fondos societarios y no constituyen un ahorro fiscal definitivo." },
+            { q: "¿Qué queda del capital mínimo de la limitada tras rebajarlo a un euro?", a: "El colchón, trasladado en el tiempo. Mientras el capital sea inferior a 3.000 €, hay que destinar al menos el 20 % del beneficio a reserva legal hasta alcanzar esa cifra entre capital y reserva legal, y si se liquida sin patrimonio bastante los socios responden solidariamente de la diferencia hasta 3.000 €." },
             { q: "¿Por qué la anónima exige informe de experto para las aportaciones no dinerarias y la limitada no?", a: "Porque está diseñada para socios que no se conocen y no pueden vigilarse entre sí: si alguien aporta una máquina sobrevalorada, el capital queda vacío y los demás no tienen forma de saberlo. En una limitada con tres socios que trabajan juntos esa garantía es una factura sin función." },
             { q: "¿Qué hace distinta a una cooperativa de una sociedad de capital?", a: "Que es una sociedad de personas: se es socio por participar en la actividad y no por aportar dinero, se vota por cabeza y no por capital, y el excedente se reparte en proporción a la actividad cooperativizada. Alinea bien a quien aporta trabajo o producto, y capta mal capital de quien no participa." },
-            { q: "Una sociedad anónima de titularidad pública que no cubre costes con sus ventas, ¿en qué sector del SEC está?", a: "En administraciones públicas (S.13), no en sociedades no financieras. El SEC clasifica por el criterio del 50 % de cobertura de costes con ventas y por el control, no por la forma jurídica, y por eso su deuda computa como deuda pública pese a ser una sociedad mercantil." },
+            { q: "¿Dónde se clasifica una sociedad pública no financiera que es productora no de mercado según el SEC?", a: "En S.13. Una cobertura de costes insuficiente en un solo año no bastaría para decidirlo." },
           ],
         },
       ],
@@ -182,7 +182,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un autónomo contrae deudas con proveedores de su negocio. ¿Con qué responde?",
+              q: "Un empresario individual sin protección patrimonial especial contrae deudas con proveedores de su negocio. ¿Con qué responde?",
               opciones: [
                 "Hasta el límite del capital que declaró al darse de alta",
                 "Con su patrimonio personal solo si actuó con negligencia",
@@ -198,16 +198,16 @@ export default {
               ],
             },
             {
-              q: "¿Qué diferencia hay entre las participaciones de una limitada y las acciones de una anónima?",
+              q: "¿Qué diferencia de transmisibilidad frente a extraños hay entre las participaciones de una limitada y las acciones de una anónima?",
               opciones: [
-                "Las participaciones exigen escritura pública y las acciones no",
+                "Las participaciones pueden transmitirse siempre de palabra y las acciones nunca",
                 "Las participaciones dan derecho a voto y las acciones solo a dividendo",
-                "Las participaciones no son libremente transmisibles y las acciones sí",
+                "La transmisión de participaciones a extraños está generalmente restringida y la de acciones es libre como regla general",
                 "Ninguna sustancial: son dos nombres para la parte alícuota del capital",
               ],
               correcta: 2,
               porque: [
-                "La transmisión de participaciones sí exige documento público, y esa formalidad es consecuencia de lo anterior, no la diferencia de fondo.",
+                "La transmisión de participaciones debe constar en documento público, según el artículo 106 LSC.",
                 "Ambas dan voto salvo que se emitan clases especiales, y eso es posible en los dos tipos.",
                 "La limitada es una sociedad cerrada: la ley presume que a los socios les importa con quién comparten empresa. La anónima nació para reunir capital de desconocidos.",
                 "La diferencia es central y explica para qué sirve cada tipo social.",

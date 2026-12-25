@@ -2,6 +2,12 @@
 
 Plan de 193 temas en 19 bloques con 15 prácticas, ocho casos con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
 
+## Estudiar y evaluarte
+
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 769 preguntas de test y 1.019 preguntas abiertas de repaso.
+
+Consulta la [revisión académica de las 193 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
+
 ## Puesta en marcha
 
 Necesitas Node.js 22 o superior. Comprueba la versión instalada.

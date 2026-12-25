@@ -42,8 +42,8 @@ export default {
             { nom: "Etapa 2 · descomposición", sub: "Separa los componentes.", cols: ["X-11 (promedios móviles) o SEATS (basado en modelo)"] },
             { nom: "Etapa 3 · diagnóstico", sub: "Comprueba que el resultado vale.", cols: ["Estacionalidad residual, estabilidad, revisiones"] },
             { nom: "Etapa 4 · conciliación", sub: "Cuadra con totales y agregados.", cols: ["Benchmarking anual y coherencia entre componentes"] },
-            { nom: "Serie ajustada", sub: "Lo que se publica.", cols: ["Ajustada $= \\dfrac{\\text{bruta}}{\\text{factor estacional}}$ (caso multiplicativo)"] },
-            { nom: "Normalización de factores", sub: "Condición que deben cumplir.", cols: ["Los factores de un año promedian 1 (o suman 0 si es aditiva)"] },
+            { nom: "Serie ajustada", sub: "Lo que se publica.", cols: ["Ajustada = bruta / factor estacional (multiplicativo sin otros efectos que retirar)"] },
+            { nom: "Normalización de factores", sub: "Condición que deben cumplir.", cols: ["En el ejercicio de factores fijos su media es 1. Los factores variables pueden apartarse de esta condición en años concretos."] },
           ],
         },
       ],
@@ -97,7 +97,7 @@ export default {
               puntos: [[3, 100.28], [4, 100.84], [5, 101.34], [6, 101.90], [7, 102.58], [8, 103.29], [9, 103.95], [10, 104.61]],
             },
           ],
-          nota: "La serie bruta sube y baja **más de veinticinco puntos cada año** sin que ocurra nada económico: es el mismo patrón repitiéndose. La ajustada revela lo que había debajo, una subida sostenida y modesta. La tendencia estimada **no llega a los extremos** porque la media móvil centrada necesita dos trimestres a cada lado, y ese es exactamente el problema que el pre-ajuste resuelve extendiendo la serie con predicciones.",
+          nota: "La serie bruta presenta diferencias de 24 a 26 puntos entre mínimos y máximos anuales. La ajustada crece con mayor regularidad. La media móvil centrada 2 × 4 pierde dos trimestres a cada extremo, a menos que se amplíe la serie.",
         },
         {
           tipo: "tabla",
@@ -106,7 +106,7 @@ export default {
             ["Tasa con serie bruta", "+8,9 %", "−16,5 %", "+27,4 %", "−11,7 %"],
             { celdas: ["Tasa con serie ajustada", "+0,6 %", "+0,9 %", "+0,3 %", "+0,5 %"], clase: "total" },
           ],
-          nota: "Las dos filas describen **la misma economía**. La primera es ininteligible: nadie puede decir si la economía va bien o mal viendo saltos de 27 puntos alternando con caídas de 16. La segunda dice algo: crece en torno a medio punto por trimestre, de forma estable. **Toda la información útil estaba tapada por el calendario del año.**",
+          nota: "Tras retirar la estacionalidad estimada, la serie conserva la tendencia-ciclo y la irregularidad. En este ejercicio no se ha corregido por días hábiles.",
         },
         {
           tipo: "parrafos",
@@ -244,19 +244,19 @@ export default {
               ],
             },
             {
-              q: "Los componentes de una serie se ajustan por separado y se suman. ¿Da eso la serie ajustada del agregado?",
+              q: "¿Coincide necesariamente la suma de las series ajustadas por separado con el ajuste directo de su total?",
               opciones: [
                 "No, pero solo si los componentes tienen estacionalidades de signo contrario",
                 "Sí: el ajuste conserva la aditividad",
                 "Sí, salvo diferencias de redondeo",
-                "No: el ajuste no es lineal y el resultado es distinto",
+                "No necesariamente. Los modelos y filtros pueden diferir",
               ],
               correcta: 3,
               porque: [
-                "La discrepancia aparece con cualquier combinación de patrones estacionales.",
+                "No es necesario que los patrones tengan signos contrarios.",
                 "Cada serie tiene su propio patrón estacional, su propio modelo y sus propios atípicos: no hay razón para que el procedimiento conmute con la suma.",
                 "La diferencia excede con mucho el redondeo y obliga a los institutos a decidir explícitamente qué enfoque publican.",
-                "El ajuste no es lineal, y ajustar cada componente y sumarlos da un resultado distinto de ajustar el agregado. Es una decisión que hay que tomar y documentar: ajustar directamente el agregado, o ajustar las partes y conciliar después.",
+                "Un filtro lineal idéntico aplicado a todas las series sí conmuta con la suma. En la práctica los filtros, transformaciones o regresores seleccionados por serie pueden diferir.",
               ],
             },
             {

@@ -7,7 +7,7 @@ export default {
   bloque: "Ajuste estacional y series oficiales",
   tiempo: "4 h",
   nucleo:
-    "Cada dato nuevo cambia el pasado ya publicado, y no porque nadie se haya equivocado. Cuánto se deja cambiar es una decisión de política estadística que arbitra entre dos cosas incompatibles: la mejor estimación posible en cada momento y una serie que no se mueva bajo los pies del usuario.",
+    "Un nuevo dato puede modificar las estimaciones previas. La política de revisión especifica qué se recalcula y qué cambios se incorporan a las publicaciones.",
   requiere: "15.07 Diagnósticos de calidad · 15.04 Valores atípicos · 10.10 Cuentas trimestrales",
   abre: "15.09 Benchmarking y conciliación · 15.12 Nowcasting · 15.11 Agregación directa e indirecta",
 
@@ -38,7 +38,7 @@ export default {
           filas: [
             { nom: "Revisión por dato", sub: "Origen externo al ajuste.", cols: ["Fuentes nuevas, correcciones, cuentas anuales"] },
             { nom: "Revisión por procedimiento", sub: "El dato bruto no cambia.", cols: ["Predicciones, reestimación, factores, atípicos"] },
-            { nom: "Ajuste concurrente", sub: "Máxima precisión puntual.", cols: ["Reestima todo en cada publicación"] },
+            { nom: "Ajuste concurrente", sub: "Máxima precisión puntual.", cols: ["Se actualizan los factores con los datos nuevos. La política determina cuánto se reestima o reidentifica"] },
             { nom: "Ajuste corriente parcial", sub: "El compromiso habitual.", cols: ["Especificación congelada · parámetros y factores reestimados"] },
             { nom: "Factores proyectados", sub: "Máxima estabilidad.", cols: ["Factores fijos durante todo el año, estimados una vez"] },
             { nom: "Reidentificación anual", sub: "El punto de revisión anunciado.", cols: ["Se revisa modelo, atípicos y calendario una vez al año"] },
@@ -68,7 +68,7 @@ export default {
             ["T11", "104,91", "104,95", "+0,031", "0,07 %", "0,18 %"],
             { celdas: ["T12", "106,15", "106,15", "0,000", "1,15 %", "1,15 %"], clase: "total" },
           ],
-          nota: "La revisión media absoluta del **nivel** es de **0,032**, sobre una serie que vale unos 105: tres centésimas de punto porcentual. Parece despreciable. Pero mírense las dos últimas columnas: en T11 la tasa pasa de **0,07 % a 0,18 %**, una revisión de **0,11 puntos sobre una tasa final de 0,18**. Más de la mitad del dato publicado.",
+          nota: "La revisión media absoluta es **0,032 unidades de índice** con los cuatro trimestres y 0,043 si se excluye T12, que todavía no ha tenido oportunidad de revisarse. Se calcula antes de redondear. En T11 la tasa pasa del 0,07 % al 0,18 %. En producción se comparan preferentemente versiones con igual horizonte.",
         },
         {
           tipo: "grafico",
@@ -98,7 +98,7 @@ export default {
           items: [
             "La lección aritmética es general y merece enunciarse: **las tasas amplifican las revisiones del nivel**. Una tasa es el cociente de dos números casi iguales, así que un error pequeño en cualquiera de los dos se convierte en un error grande en el cociente. Con niveles en torno a 105 y crecimientos de medio punto, una revisión de nivel de 0,08 —menos de una milésima parte— produce una revisión de tasa de 0,08 puntos, que es un sexto del crecimiento típico.",
             "De ahí una advertencia sobre cómo se comunican las revisiones. Un instituto que informe de que «la revisión media del nivel es del 0,03 %» está siendo exacto y engañoso a la vez, porque el usuario no lee niveles sino tasas. La medida honesta del coste de una política de revisiones es la **revisión de la tasa**, y es la que las directrices europeas piden documentar.",
-            "En la simulación, la revisión máxima de tasa es de **0,11 puntos** y la media de las cuatro observadas ronda los cinco centésimas. Son magnitudes pequeñas porque el ejemplo es benigno: serie corta, sin atípicos, con factores estacionales estables y ajustada por un método simple. En series reales, con reidentificación de modelo y reclasificación de atípicos, las revisiones de tasa de una o dos décimas son habituales, y en puntos de giro del ciclo pueden ser mayores, que es precisamente cuando más importan.",
+            "En la simulación, la revisión máxima de tasa es de **0,11 puntos** y la media de las cuatro observadas ronda las cinco centésimas. Son magnitudes pequeñas porque el ejemplo es benigno: serie corta, sin atípicos, con factores estacionales estables y ajustada por un método simple. En series reales, con reidentificación de modelo y reclasificación de atípicos, las revisiones de tasa de una o dos décimas son habituales, y en puntos de giro del ciclo pueden ser mayores, que es precisamente cuando más importan.",
           ],
         },
       ],
@@ -172,7 +172,7 @@ export default {
             },
             {
               q: "La revisión media del nivel es de 0,032 sobre una serie que vale 105. ¿Por qué no es una buena medida del coste?",
-              a: "Porque el usuario lee tasas, y las tasas amplifican las revisiones del nivel: son el cociente de dos números casi iguales, así que un error pequeño en cualquiera se convierte en un error grande en el cociente. En el ejemplo, T11 pasa de una tasa de 0,07 % a una de 0,18 %: la revisión de 0,11 puntos es más de la mitad del dato final, pese a que el nivel apenas se movió tres centésimas.",
+              a: "Una tasa depende de dos niveles. Revisiones similares en términos relativos se cancelan y revisiones de signo opuesto pueden amplificarse. En T11 el cambio es de unos 0,11 puntos.",
             },
             {
               q: "¿Qué distingue el ajuste corriente parcial del concurrente?",
@@ -202,14 +202,14 @@ export default {
               opciones: [
                 "Sí, pero solo en el último año de la serie",
                 "No, salvo que haya cambiado el método de descomposición",
-                "Sí: los factores se reestiman con cada dato nuevo",
+                "Sí, si se actualizan los factores con datos nuevos",
                 "No: sin corrección de datos la serie ajustada no puede cambiar",
               ],
               correcta: 2,
               porque: [
                 "El alcance depende de la ventana de revisión que fije la política: puede llegar bastante más atrás.",
                 "El cambio de método lo agravaría, y no hace falta para que ocurra.",
-                "Los factores se reestiman con cada dato nuevo, y con ellos cambia el pasado ya publicado. Por eso comparar series descargadas en fechas distintas produce diferencias que no corresponden a ningún cambio económico.",
+                "Aunque no cambien los datos brutos anteriores, las nuevas observaciones pueden modificar los factores. La magnitud publicada depende de la ventana y de la política de revisión.",
                 "Buena parte de las revisiones procede del procedimiento, no de los datos: las predicciones se sustituyen por observaciones, el modelo se reestima y los atípicos se reclasifican.",
               ],
             },
@@ -218,7 +218,7 @@ export default {
               opciones: [
                 "Porque los niveles se revisan menos que las tasas por construcción",
                 "Porque los niveles no son comparables entre trimestres",
-                "Porque el usuario lee tasas, que se mueven mucho más",
+                "Porque una revisión pequeña de nivel puede cambiar apreciablemente una tasa",
                 "Porque los niveles se publican con menos decimales",
               ],
               correcta: 2,
@@ -230,17 +230,17 @@ export default {
               ],
             },
             {
-              q: "¿Es la política de ajuste concurrente la mejor por dar la estimación más precisa en cada momento?",
+              q: "¿Garantiza el ajuste concurrente la mejor política de revisiones?",
               opciones: [
                 "No: es la política que peor estima en cada momento",
-                "Es la más precisa, pero la que más revisa el pasado",
+                "No. Incorpora información reciente pero hay que evaluar también la estabilidad",
                 "Sí, salvo en series con muchos atípicos",
                 "Sí: usar toda la información disponible siempre es preferible",
               ],
               correcta: 1,
               porque: [
-                "Estima muy bien; lo que ocurre es que cambia mucho.",
-                "Da la mejor estimación puntual y el peor perfil de revisiones: para quien modeliza sobre la serie, la base cambia bajo los pies. Reestimarlo todo en cada publicación maximiza la calidad de la estimación actual y hace que el pasado se mueva continuamente.",
+                "No existe una ordenación universal de los errores.",
+                "El uso de la información reciente puede mejorar la estimación y también cambiar datos anteriores. Hay que cuantificar ambas cosas en tiempo real.",
                 "El número de atípicos no altera el compromiso de fondo entre precisión y estabilidad.",
                 "La precisión puntual no es el único objetivo de una política de revisiones: la estabilidad también tiene valor de uso.",
               ],

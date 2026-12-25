@@ -35,13 +35,13 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Volumen a base fija", sub: "Aditivo y con sesgo creciente.", cols: ["$V_t = \\sum_i q_{it}\\,p_{i0}$"] },
+            { nom: "Volumen a base fija", sub: "Aditivo, con ponderaciones que pueden quedar obsoletas.", cols: ["$V_t = \\sum_i q_{it}\\,p_{i0}$"] },
             { nom: "Tasa a precios del año anterior", sub: "El eslabón del encadenamiento.", cols: ["$\\tau_t = \\dfrac{\\sum_i q_{it}\\,p_{i,t-1}}{\\sum_i q_{i,t-1}\\,p_{i,t-1}}$"] },
             { nom: "Índice encadenado", sub: "Ponderaciones nunca mayores de un año.", cols: ["$I_t = I_{t-1}\\,\\tau_t$"] },
-            { nom: "Sesgo de sustitución", sub: "Por qué la base fija sobrestima.", cols: ["las cantidades crecen donde los precios caen"] },
+            { nom: "Sesgo de sustitución", sub: "Por qué puede sobrestimar en este caso.", cols: ["las cantidades crecen donde los precios caen"] },
             { nom: "No aditividad", sub: "Consecuencia matemática, no error.", cols: ["$\\sum$ componentes encadenados $\\neq$ agregado encadenado"] },
-            { nom: "Contribución al crecimiento", sub: "La única forma correcta de calcularla.", cols: ["$c_{it} = w_{i,t-1} \\times$ tasa de volumen de $i$"] },
-            { nom: "Deflactor implícito", sub: "Tipo Paasche: la cesta cambia cada periodo.", cols: ["$D = \\dfrac{\\text{PIB nominal}}{\\text{PIB en volumen}}$"] },
+            { nom: "Contribución al crecimiento", sub: "Contribución anual en un índice de volumen de Laspeyres.", cols: ["$c_{it} = w_{i,t-1} \\times$ tasa de volumen de $i$"] },
+            { nom: "Deflactor implícito", sub: "El eslabón anual implícito es de tipo Paasche.", cols: ["$D = \\dfrac{\\text{PIB nominal}}{\\text{PIB en volumen}}$"] },
             { nom: "Deflactor frente a IPC", sub: "Coberturas distintas: pueden divergir mucho.", cols: ["D excluye importaciones; el IPC las incluye"] },
             { nom: "Relación real de intercambio", sub: "Producir lo mismo y poder comprar menos.", cols: ["Renta interior bruta real = PIB volumen + efecto RRI"] },
           ],
@@ -80,7 +80,7 @@ export default {
               puntos: [[0, 100], [1, 117.5], [2, 137.98], [3, 161.93], [4, 189.93], [5, 222.63]],
             },
           ],
-          nota: "Las dos series parten del mismo punto y del mismo primer año —en el segundo año coinciden por construcción, porque el año base y el anterior son el mismo— y **se separan progresivamente**. Al cabo de cinco años la base fija da 233,1 y el encadenamiento 222,6: una diferencia de **10,5 puntos, el 4,7 %**. La base fija **sobrestima**, y siempre en esa dirección, porque valora con precios antiguos las cantidades del bien que se abarataba y cuyo consumo por eso creció. Prolongando la serie, la brecha sigue creciendo: **cuanto más viejo es el año base, peor mide**. Ese es el argumento que llevó a hacer obligatorio el encadenamiento en la Unión Europea.",
+          nota: "En los años 0 y 1 coinciden las dos series. En el año 5, la base fija da 233,1 y el encadenamiento 222,6. La diferencia es de 10,5 puntos, un 4,7 % del segundo. En este ejemplo crece más la cantidad del bien cuyo precio relativo cae. Si cambian las trayectorias puede cambiar el signo de la diferencia.",
         },
         {
           tipo: "tabla",
@@ -93,7 +93,7 @@ export default {
             ["4", "1.464,1", "2.441,4", "3.905,5", "3.798,6", "106,9"],
             { celdas: ["5", "1.610,5", "3.051,8", "4.662,3", "4.452,6", "209,6"], clase: "total" },
           ],
-          nota: "Aquí está la no aditividad con números. Los componentes suman **4.662,3** y el total encadenado es **4.452,6**: faltan **209,6**, un 4,7 % del agregado. Nadie ha calculado nada mal. La discrepancia aparece porque **cada serie se encadena con sus propias ponderaciones**, y crece con la distancia al año de referencia. La consecuencia práctica es tajante: quien sume componentes en volumen encadenado obtendrá un número que no existe en ninguna publicación, y quien calcule contribuciones al crecimiento dividiendo estos niveles se equivocará de forma creciente. Para eso hay una fórmula específica que pondera cada tasa por su **peso en valor corriente del año anterior**.",
+          nota: "Aquí está la no aditividad con números. Los componentes suman **4.662,3** y el total encadenado es **4.452,6**: la suma supera al total en **209,6** calculados antes de redondear, un 4,7 % del agregado. Nadie ha calculado nada mal. La discrepancia aparece porque **cada serie se encadena con sus propias ponderaciones**, y crece con la distancia al año de referencia. La consecuencia práctica es tajante: quien sume componentes en volumen encadenado obtendrá un número que no existe en ninguna publicación, y quien calcule contribuciones al crecimiento dividiendo estos niveles se equivocará de forma creciente. Para eso hay una fórmula específica que pondera cada tasa por su **peso en valor corriente del año anterior**.",
         },
         {
           tipo: "parrafos",
@@ -125,7 +125,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Sumar componentes en volumen encadenado", d: "No suman el agregado, y la discrepancia crece con la distancia al año de referencia: en el ejemplo, 209,6 sobre 4.452,6 al quinto año. Cada serie se encadena con sus propias ponderaciones. Quien suma obtiene un número que no aparece en ninguna publicación oficial, y no porque los datos estén mal." },
+            { t: "Sumar componentes en volumen encadenado", d: "No suman el agregado, y la discrepancia puede crecer con la distancia al año de referencia: en el ejemplo, 209,6 sobre 4.452,6 al quinto año. Cada serie se encadena con sus propias ponderaciones. Quien suma obtiene un número que no aparece en ninguna publicación oficial, y no porque los datos estén mal." },
             { t: "Calcular contribuciones al crecimiento dividiendo niveles encadenados", d: "Es incorrecto por la misma razón. La fórmula válida pondera la tasa de volumen de cada componente por su peso en valor corriente del periodo anterior. Los institutos publican las contribuciones ya calculadas precisamente para que el usuario no las improvise." },
             { t: "Usar una base fija antigua para medir crecimiento", d: "Sobrestima sistemáticamente, porque valora con precios antiguos y altos las cantidades de los bienes que se han abaratado y cuyo consumo por eso ha crecido. El sesgo se agrava con la distancia al año base: en el ejemplo, un 4,7 % en solo cinco años, y creciendo." },
             { t: "Esperar que el deflactor del PIB y el IPC coincidan", d: "Cubren cosas distintas y tienen fórmulas distintas. El deflactor incluye toda la producción interior y excluye las importaciones; el IPC cubre el consumo de los hogares, importado incluido. En un choque energético divergen mucho, y ninguno de los dos está manipulado por ello." },
@@ -189,14 +189,14 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "Las series encadenadas no son aditivas, y la discrepancia crece con la distancia al año de referencia. En el ejemplo de la ficha son 209,6 sobre 4.452,6 al quinto año. No es un fallo del dato: es una propiedad del método, y por eso el INE publica la discrepancia.",
+                "Las series encadenadas no son aditivas, y la discrepancia puede crecer con la distancia al año de referencia. En el ejemplo de la ficha son 209,6 sobre 4.452,6 al quinto año. No es un fallo del dato: es una propiedad del método, y por eso el INE publica la discrepancia.",
                 "La aditividad se pierde justamente al encadenar: cada serie se encadena con sus propias ponderaciones.",
                 "La variación de existencias está incluida; el desajuste persistiría igualmente.",
                 "No hay tal cota: la discrepancia crece cuanto más se aleja uno del año de referencia.",
               ],
             },
             {
-              q: "¿Cómo se calculan las contribuciones al crecimiento de cada componente?",
+              q: "Para los dos bienes del ejemplo, ¿cómo se calculan las contribuciones al crecimiento anual en volumen?",
               opciones: [
                 "Ponderando la tasa de volumen de cada componente por su peso en valor corriente del periodo anterior",
                 "Restando al crecimiento del total el de los demás componentes",
@@ -212,7 +212,7 @@ export default {
               ],
             },
             {
-              q: "Una serie de PIB en volumen usa una base fija de hace veinte años. ¿Qué efecto tiene?",
+              q: "En el ejercicio de dos bienes, ¿qué efecto tiene mantener los precios del año 0 hasta el año 5 frente a encadenar?",
               opciones: [
                 "No tiene efecto sobre las tasas, solo sobre los niveles",
                 "Subestima el crecimiento, porque no recoge productos nuevos",
@@ -224,7 +224,7 @@ export default {
                 "Afecta de lleno a las tasas, que es justamente lo que se quiere medir.",
                 "Los productos nuevos son un problema añadido, y el sesgo principal va en la dirección contraria.",
                 "La homogeneidad es aparente: unas ponderaciones que ya no describen la economía no la miden mejor por ser constantes.",
-                "Sobrestima sistemáticamente: valora con precios antiguos y altos las cantidades de los bienes que se han abaratado y cuyo consumo por eso ha crecido. El caso de manual es la informática: precios que se desploman y cantidades que se disparan, valoradas a los precios altos del año base.",
+                "En este ejercicio, B crece más en cantidad y pierde precio relativo. La base fija mantiene el alto peso de su precio original. El signo no es universal.",
               ],
             },
             {

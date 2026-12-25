@@ -17,12 +17,12 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La historia económica de la humanidad, vista con la suficiente distancia, tiene la forma de un palo de hockey: una línea plana durante milenios y un despegue vertical en los dos últimos siglos. Esa imagen es la que hay que explicar, y conviene enunciar bien el enigma: **no es por qué la gente era pobre —eso es lo normal— sino por qué en algún momento dejó de serlo**. Un campesino inglés de 1700 vivía con un nivel material no muy distinto del de uno romano de la época de Augusto; su tataranieto, en cambio, vivió un mundo irreconocible.",
+            "La historia económica de la humanidad, vista con la suficiente distancia, tiene la forma de un palo de hockey: una línea plana durante milenios y un despegue vertical en los dos últimos siglos. Esa imagen es la que hay que explicar, y conviene enunciar bien el enigma: **no es por qué la gente era pobre —eso es lo normal— sino por qué en algún momento dejó de serlo**. Las medias de largo plazo ocultan avances y retrocesos regionales, incluidos aumentos de la renta inglesa antes de la industrialización.",
             "**El régimen anterior tiene un nombre y una lógica: la economía orgánica.** Todo dependía de la energía que la tierra podía capturar cada año —alimento para personas y animales, leña para calor, viento y agua para mover molinos— y por tanto **la producción estaba acotada por la superficie disponible**. En ese mundo, un avance técnico no elevaba el nivel de vida de forma duradera: permitía alimentar a más gente, la población crecía, la tierra por habitante disminuía y el nivel de vida volvía a donde estaba. Es la **trampa maltusiana**, y es la explicación de por qué la línea es plana.",
-            "**La consecuencia más incómoda de esa lógica conviene decirla entera.** En un régimen maltusiano, lo que sube el nivel de vida a medio plazo no es la abundancia sino **la mortalidad**: las epidemias, las guerras y las malas cosechas reducían la población y elevaban el salario real de los supervivientes. La Peste Negra mató a una fracción enorme de la población europea y fue seguida de un siglo de salarios reales altos. Que la mejor política de rentas de una economía orgánica fuera una catástrofe demográfica da la medida de lo distinto que era aquel mundo del nuestro.",
+            "**La consecuencia más incómoda de esa lógica conviene decirla entera.** Con la tierra fija y la población en descenso, el trabajo escasea. Tras la Peste Negra subieron los salarios reales en parte de Europa occidental. La respuesta dependió de las instituciones laborales y no mide la pérdida de bienestar causada por la epidemia.",
             "**La ruptura ocurre cuando la energía deja de venir de la superficie.** El carbón —y después el petróleo— es energía acumulada durante millones de años, y su explotación libera a la producción del límite anual de la tierra. Ese es el cambio material de fondo, y explica por qué la revolución industrial es antes que nada **una revolución energética**. La máquina de vapor no fue solo un invento: fue el dispositivo que convirtió calor en trabajo mecánico a una escala que ninguna fuente orgánica podía igualar.",
-            "**Ahora la pregunta difícil: por qué en Gran Bretaña y por qué entonces.** Las explicaciones compiten y ninguna basta sola. La de **precios relativos** —la más discutida hoy— señala que Gran Bretaña era el único sitio donde el trabajo era caro y la energía barata, de modo que sustituir personas por máquinas alimentadas con carbón salía a cuenta allí y en ningún otro lugar; la misma máquina habría sido ruinosa en Francia o en China. La **institucional** apunta a la seguridad de los derechos de propiedad y a un Parlamento que limitaba la arbitrariedad del monarca tras 1688. La **cultural** invoca la Ilustración y una comunidad de artesanos y científicos con hábito de experimentar. Y la **colonial** subraya el acceso a mercados y materias primas del imperio.",
-            "**Ninguna de esas explicaciones sobrevive sola a la crítica**, y eso también hay que decirlo. Los precios relativos explican por qué convenía mecanizar pero no de dónde salió la capacidad de hacerlo. Las instituciones eran parecidas en los Países Bajos, que no despegaron. La Ilustración fue europea, no británica. Y el imperio español recibió mucha más plata americana sin industrializarse por ello. Lo honesto es decir que la ruptura fue **causalmente sobredeterminada**: un conjunto de condiciones que en otros sitios se daban por separado coincidieron allí a la vez.",
+            "**Ahora la pregunta difícil: por qué en Gran Bretaña y por qué entonces.** Las explicaciones compiten y ninguna basta sola. La de **precios relativos** —la más discutida hoy— señala que en ciertas zonas británicas el trabajo caro y el carbón barato favorecieron la mecanización. El resultado depende del sector, del coste del capital y de la eficiencia de la máquina. La **institucional** apunta a la seguridad de los derechos de propiedad y a un Parlamento que limitaba la arbitrariedad del monarca tras 1688. La **cultural** invoca la Ilustración y una comunidad de artesanos y científicos con hábito de experimentar. Y la **colonial** subraya el acceso a mercados y materias primas del imperio.",
+            "**Ninguna de esas explicaciones sobrevive sola a la crítica**, y eso también hay que decirlo. Los precios relativos explican por qué convenía mecanizar pero no de dónde salió la capacidad de hacerlo. Las instituciones eran parecidas en los Países Bajos, que ya tenían una renta alta sin liderar la mecanización a vapor. La Ilustración fue europea, no británica. Y el imperio español recibió mucha más plata americana sin industrializarse por ello. Lo honesto es decir que la ruptura fue **causalmente sobredeterminada**: un conjunto de condiciones que en otros sitios se daban por separado coincidieron allí a la vez.",
             "**Y una advertencia sobre la palabra revolución.** El proceso fue lento: durante las primeras décadas el crecimiento fue modesto y los salarios reales apenas mejoraron —el llamado **paréntesis de Engels**—, mientras las jornadas se alargaban y las ciudades industriales eran lugares insalubres donde la esperanza de vida cayó. La mejora generalizada del nivel de vida llega a partir de mediados del siglo XIX. Que el resultado final fuera extraordinario no significa que la transición fuera benigna para quienes la vivieron, y confundir ambas cosas es la forma más común de escribir mala historia económica.",
           ],
         },
@@ -37,10 +37,10 @@ export default {
           filas: [
             { nom: "Régimen maltusiano", sub: "La técnica se traduce en población, no en renta.", cols: ["↑ producción $\\Rightarrow$ ↑ población $\\Rightarrow$ renta per cápita constante"] },
             { nom: "Restricción orgánica", sub: "La energía disponible depende de la superficie.", cols: ["producción $\\leq f(\\text{tierra} \\times \\text{flujo solar anual})$"] },
-            { nom: "Salario real maltusiano", sub: "Por eso las epidemias lo subían.", cols: ["$w \\propto \\dfrac{\\text{tierra}}{\\text{población}}$"] },
-            { nom: "Crecimiento compuesto", sub: "La aritmética que separa los dos mundos.", cols: ["años para duplicar $\\approx \\dfrac{\\ln 2}{\\ln(1+g)}$"] },
+            { nom: "Salario real maltusiano", sub: "Con tierra T fija y rendimientos decrecientes del trabajo L, a técnica constante.", cols: ["$w = f(T/L),\\quad f' > 0$"] },
+            { nom: "Crecimiento compuesto", sub: "La aritmética que separa los dos mundos.", cols: ["años para duplicar, con $g>0$ constante, $= \\dfrac{\\ln 2}{\\ln(1+g)}$"] },
             { nom: "Ruptura energética", sub: "El carbón desliga producción de superficie.", cols: ["energía de stock, no de flujo"] },
-            { nom: "Hipótesis de precios relativos", sub: "Mecanizar solo compensa si el trabajo es caro.", cols: ["sustituir trabajo por capital si $w/r$ es alto"] },
+            { nom: "Hipótesis de precios relativos", sub: "Un salario alto respecto al coste de uso del capital favorece la mecanización.", cols: ["sustituir trabajo por capital si $w/r$ es alto"] },
             { nom: "Paréntesis de Engels", sub: "El despegue y la mejora no coinciden en el tiempo.", cols: ["↑ producto sin ↑ salario real, ~1780-1840"] },
           ],
         },
@@ -52,7 +52,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La mejor forma de entender la ruptura no es mirar niveles sino **tasas**, porque el crecimiento compuesto engaña brutalmente a la intuición. Estas son las magnitudes de orden de cada régimen, con el dato que las hace comprensibles: cuántos años tarda la renta por habitante en duplicarse.",
+            "La mejor forma de entender la ruptura no es mirar niveles sino **tasas**, porque el crecimiento compuesto engaña brutalmente a la intuición. Estas son tasas ilustrativas redondeadas, independientes de los puntos del gráfico, con el dato que las hace comprensibles: cuántos años tarda la renta por habitante en duplicarse.",
           ],
         },
         {
@@ -65,7 +65,7 @@ export default {
             ["Economía avanzada del siglo XX", "2,00 %", "35", "Cada generación vive el doble que la anterior"],
             { celdas: ["Milagro asiático de posguerra", "6,00 %", "12", "Tres duplicaciones en una carrera laboral"], clase: "total" },
           ],
-          nota: "La diferencia entre 0,15 % y 1,2 % parece pequeña escrita así, y es **la diferencia entre un mundo donde nada cambia nunca y otro donde todo cambia dos veces por generación**. Ahí está el motivo de que los contemporáneos tardaran décadas en darse cuenta de lo que estaba pasando: en un régimen de 0,05 %, la renta crece un 1,6 % **en tres siglos**, algo indistinguible del ruido de las cosechas. Y explica también por qué la historia económica anterior a 1800 se ocupa de niveles y de crisis, y la posterior, de tasas de crecimiento.",
+          nota: "Al 0,05 % anual, el aumento acumulado es del 1,51 % en 30 años y del **16,18 % en tres siglos**. Al 1,20 % anual la renta se duplica en unos 58 años. Todos los plazos suponen una tasa constante.",
         },
         {
           tipo: "grafico",
@@ -84,10 +84,10 @@ export default {
             },
           ],
           puntos: [
-            { x: 1400, y: 118, etiqueta: "peste negra", guias: false },
+            { x: 1400, y: 118, etiqueta: "Tras la peste", guias: false },
             { x: 1820, y: 150, etiqueta: "1820", guias: false },
           ],
-          nota: "La curva es estilizada pero su **forma** es la que documentan las reconstrucciones históricas, y contiene dos lecciones. La primera es el palo de hockey: ochocientos años indistinguibles de una línea recta y después un despegue que no se detiene. La segunda está en el pequeño abultamiento de 1400: **la Peste Negra elevó el nivel de vida de los supervivientes**, porque menos gente sobre la misma tierra significa más tierra por persona. Esa es la firma inconfundible de un régimen maltusiano, y su desaparición a partir del siglo XIX es la prueba de que el mundo había cambiado de reglas.",
+          nota: "Índice ilustrativo con 1500 = 100. El repunte de 1400 representa el posible efecto de la escasez de trabajo tras la Peste Negra de mediados del siglo XIV. La curva por sí sola no identifica causas.",
         },
         {
           tipo: "tabla",
@@ -96,7 +96,7 @@ export default {
             ["1500 → 1820, 320 años", "0,13 %", "×1,5"],
             { celdas: ["1820 → 2020, 200 años", "1,51 %", "×20"], clase: "total" },
           ],
-          nota: "Doscientos años recientes producen **más de trece veces** el avance de los trescientos veinte anteriores, y lo hacen en menos tiempo. Conviene además fijarse en que el crecimiento moderno, un 1,5 % anual de media, **no es espectacular año a año**: nadie percibe un 1,5 %. Toda su fuerza está en la persistencia, en que se repita sin interrupción durante doscientos años. Eso convierte cualquier factor que reduzca el crecimiento medio unas décimas durante mucho tiempo en algo enormemente más importante que una recesión profunda y breve, un argumento que reaparecerá en la ficha 11.10.",
+          nota: "El índice pasa de 100 a 150 (+50 %) y de 150 a 3.000 (+1.900 %). Las tasas anuales equivalentes se calculan tomando la raíz de orden igual al número de años del cociente entre niveles. Una media positiva admite años de retroceso.",
         },
       ],
     },
@@ -127,7 +127,7 @@ export default {
             { t: "Explicarlo todo con una sola causa", d: "Precios relativos, instituciones, cultura científica y comercio colonial explican partes y ninguna basta sola: los Países Bajos tenían instituciones parecidas y no despegaron, la Ilustración fue europea, y el imperio español recibió mucha plata sin industrializarse. La honestidad histórica aquí consiste en aceptar la sobredeterminación." },
             { t: "Confundir correlación con causa en los salarios altos", d: "Que Gran Bretaña tuviera salarios altos y se industrializara no demuestra que lo primero causara lo segundo: una economía ya más productiva paga más. Es endogeneidad pura, y por eso la hipótesis se defiende con predicciones adicionales —rentabilidad de las máquinas, patrón de difusión— y no con la correlación." },
             { t: "Tratar el crecimiento moderno como algo espectacular año a año", d: "Un 1,5 % anual es imperceptible en un año y multiplica la renta por veinte en dos siglos. Toda su fuerza está en la persistencia. Eso implica que un factor que reste unas décimas al crecimiento durante décadas importa muchísimo más que una recesión profunda y corta, por poca atención pública que reciba." },
-            { t: "Aplicar categorías modernas al mundo orgánico", d: "En una economía donde el nivel de vida depende de la tierra por habitante, una epidemia mejora el salario real de los supervivientes y una buena cosecha lo empeora en pocas generaciones. Juzgar aquel mundo con la intuición del nuestro lleva a conclusiones absurdas, y entender ese extrañamiento es la mitad del trabajo." },
+            { t: "Aplicar categorías modernas al mundo orgánico", d: "La mayor escasez de trabajo puede elevar el salario de los supervivientes. Una buena cosecha mejora el consumo inmediato y no implica por sí sola una caída posterior del salario." },
             { t: "Suponer que industrializarse era la opción evidente", d: "Solo lo era donde compensaba. La misma máquina de vapor era rentable en Newcastle y ruinosa en Milán con la técnica de 1750, porque consumía carbón a un ritmo que solo un carbón casi gratuito toleraba. Las técnicas no se adoptan por ser mejores en abstracto, sino por ser rentables a los precios locales." },
           ],
         },
@@ -143,9 +143,9 @@ export default {
           ],
           lista: [
             "Las series históricas de renta por habitante son **reconstrucciones**, no mediciones. El **proyecto Maddison** las estima combinando censos fiscales, registros de cosechas, salarios de jornaleros, precios de mercado y padrones eclesiásticos, y su margen de error es enorme y raramente se comunica. Es el caso extremo del aviso de la ficha 4.03.",
-            "El método habitual es **el enfoque del gasto invertido**: si se conocen los salarios nominales y los precios de una cesta de subsistencia, se deduce el salario real, y de ahí se infiere el nivel de vida. Esa cesta es una convención, y cambiarla mueve los resultados lo suficiente como para alterar comparaciones entre países.",
+            "Un **salario real** se estima dividiendo la remuneración nominal por el precio de una cesta. Informa del poder de compra de un trabajador, pero para estimar el PIB por habitante también hacen falta datos de población, actividad, producción y otras rentas.",
             "Las comparaciones internacionales de niveles exigen además **paridad de poder adquisitivo**, y aplicarla a economías preindustriales con cestas de consumo radicalmente distintas es un ejercicio de fe razonada. Comparar la renta de la China Ming con la de la Inglaterra Tudor tiene el problema, en versión extrema, que la ficha 10.07 señalaba para las comparaciones actuales.",
-            "La propia **frontera de producción** del SEC 2010 es inaplicable a estas economías: la mayor parte de la producción era autoconsumo doméstico y trabajo no remunerado, precisamente lo que las cuentas nacionales dejan fuera. Las estimaciones históricas tienen que **imputar** todo eso, o subestiman groseramente el producto.",
+            "El SEC 2010 incluye la producción significativa de bienes para uso propio, como el autoconsumo agrícola. En general excluye los servicios domésticos que los hogares prestan para sí mismos, salvo excepciones como el alquiler imputado de la vivienda propia. El reto histórico es estimar bienes que no pasaron por el mercado.",
             "Y hay un sesgo de fondo que conviene tener presente: las fuentes que sobreviven son **fiscales y comerciales**, es decir, las de la parte de la economía que estaba monetizada y vigilada. La agricultura de subsistencia deja poco rastro documental, con lo que las reconstrucciones ven mejor lo urbano y lo mercantil que lo rural.",
           ],
           cierre:
@@ -160,10 +160,10 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "¿Por qué la línea de la renta por habitante es plana durante milenios si hubo progreso técnico?", a: "Porque en un régimen maltusiano el avance técnico permite alimentar a más gente, la población crece, la tierra por habitante disminuye y el nivel de vida vuelve a su punto de partida. La mejora se traduce en cantidad de personas, no en calidad de vida. Lo que hay que explicar no es la pobreza, sino el desacoplamiento posterior entre técnica y población." },
-            { q: "¿Por qué la Peste Negra elevó los salarios reales?", a: "Porque menos gente sobre la misma tierra significa más tierra por persona, y en una economía orgánica el salario real depende de esa proporción. Es la firma inconfundible de un régimen maltusiano, y su desaparición a partir del siglo XIX prueba que las reglas habían cambiado. Que una catástrofe demográfica fuera la mejor política de rentas mide lo ajeno que era aquel mundo." },
-            { q: "¿Qué diferencia hay entre crecer al 0,15 % y al 1,2 % anual?", a: "Al 0,15 % la renta tarda 462 años en duplicarse, y nadie percibe cambio alguno en toda su vida. Al 1,2 % tarda 58 años, y cada persona ve duplicarse el nivel de vida dentro de su propia biografía. Escritas juntas, las dos cifras parecen próximas; son la diferencia entre un mundo donde nada cambia y otro donde todo cambia." },
+            { q: "¿Por qué la Peste Negra elevó los salarios reales?", a: "Al disminuir la población, aumentó la tierra por trabajador y el trabajo se hizo más escaso. El efecto salarial varió según el poder de negociación y las instituciones." },
+            { q: "¿Qué diferencia hay entre crecer al 0,15 % y al 1,2 % anual?", a: "Con tasas constantes, la renta tarda aproximadamente 462 años en duplicarse al 0,15 % y 58 años al 1,2 %. La diferencia se acumula por capitalización compuesta." },
             { q: "¿Por qué se dice que la revolución industrial fue antes que nada una revolución energética?", a: "Porque el carbón es energía de stock acumulada durante millones de años, mientras que la economía orgánica dependía del flujo solar anual capturado por una superficie limitada. Explotar ese stock desligó la producción del límite de la tierra, que era la restricción que mantenía el sistema atrapado." },
-            { q: "¿Cuál es el núcleo de la hipótesis de los salarios altos y qué la debilita?", a: "Que mecanizar solo compensa donde el trabajo es caro respecto a la energía, y Gran Bretaña era el único sitio con salarios altos y carbón baratísimo; de ahí que las primeras máquinas, ineficientes y voraces, fueran rentables allí y ruinosas fuera. La debilita que los salarios altos pueden ser consecuencia de una productividad previa, y que explican el incentivo pero no la capacidad técnica de construir las máquinas." },
+            { q: "¿Cuál es el núcleo de la hipótesis de los salarios altos y qué la debilita?", a: "Un coste laboral elevado frente al precio del carbón favorecía las máquinas que ahorraban trabajo, especialmente en las zonas mineras británicas. La debilita que los salarios altos pueden ser consecuencia de una productividad previa, y que explican el incentivo pero no la capacidad técnica de construir las máquinas." },
             { q: "¿Qué fiabilidad tienen las cifras de PIB de 1700?", a: "Son reconstrucciones a partir de salarios, precios, cosechas y censos fiscales, con márgenes de error grandes que rara vez se comunican, y con un sesgo hacia la economía monetizada porque es la que deja rastro documental. Sirven para órdenes de magnitud y formas de curva, no para décimas ni comparaciones finas entre países." },
           ],
         },
@@ -176,7 +176,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Antes de 1800 la renta por habitante apenas se movió. ¿Significa que no hubo progreso técnico?",
+              q: "En el modelo maltusiano, la renta por habitante vuelve a su nivel inicial. ¿Significa que no hubo progreso técnico?",
               opciones: [
                 "Sí, salvo en China, que sí innovaba",
                 "No, pero los avances fueron demasiado pequeños para medirse",
@@ -224,7 +224,7 @@ export default {
               ],
             },
             {
-              q: "La máquina de vapor era rentable en Newcastle y ruinosa en Milán con la técnica de 1750. ¿Por qué?",
+              q: "Supón que una máquina de vapor de 1750 era rentable en Newcastle y ruinosa en Milán. Si solo variaba el precio del combustible, ¿por qué?",
               opciones: [
                 "Porque el mercado italiano era demasiado pequeño para amortizarla",
                 "Porque gastaba mucho carbón, muy caro en Milán",
@@ -233,7 +233,7 @@ export default {
               ],
               correcta: 1,
               porque: [
-                "El tamaño del mercado influye en otras decisiones, no en si una máquina concreta ahorra o quema dinero.",
+                "El tamaño del mercado puede afectar a la amortización, pero aquí se mantiene constante.",
                 "Porque consumía carbón a un ritmo enorme, y su precio relativo difería radicalmente entre ambos lugares. Industrializarse no era la opción evidente: solo lo era donde los precios relativos la hacían rentable. La misma técnica da resultados opuestos en sitios distintos.",
                 "Las patentes retrasaron algunas difusiones y no explican una diferencia de rentabilidad tan grande.",
                 "La cualificación se adquiere; el obstáculo era anterior y puramente económico.",
@@ -252,7 +252,7 @@ export default {
           tipo: "fuentes",
           items: [
             { ref: "Allen, La revolución industrial británica en perspectiva global", nota: "la exposición completa de la hipótesis de los salarios altos, con los cálculos de rentabilidad de las máquinas." },
-            { ref: "Clark, Adiós a la sopa boba", nota: "el mejor tratamiento del régimen maltusiano y de por qué las epidemias mejoraban el nivel de vida; polémico en su tesis final." },
+            { ref: "Clark, A Farewell to Alms", nota: "el mejor tratamiento del régimen maltusiano y de por qué las epidemias mejoraban el nivel de vida; polémico en su tesis final." },
             { ref: "Wrigley, Energía y la Revolución Industrial inglesa", nota: "la lectura energética: de la economía orgánica a la mineral, que es el marco de esta ficha." },
             { ref: "Mokyr, La palanca de la riqueza", nota: "la defensa de la explicación cultural e ilustrada, útil como contrapeso a Allen." },
             { ref: "Proyecto Maddison, base de datos histórica", nota: "las series que hay detrás del palo de hockey; conviene mirar su documentación metodológica antes que los números." },

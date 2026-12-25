@@ -7,7 +7,7 @@ export default {
   bloque: "Presupuesto y financiación pública",
   tiempo: "4 h",
   nucleo:
-    "El IBI sostiene a los ayuntamientos y es, a la vez, el impuesto peor recibido del sistema, no por su cuantía sino por su visibilidad: llega en un recibo, de una vez y con nombre propio. Esa asimetría entre lo que se paga y lo que se percibe —la ilusión fiscal— condiciona qué puede hacer una hacienda local mucho más que cualquier límite legal.",
+    "La suficiencia financiera depende de los servicios que debe prestar el municipio y de los recursos disponibles. El ejemplo del IBI muestra cómo distinguir recaudación efectiva, capacidad de decisión y percepción de la carga fiscal.",
   requiere: "17.09 Imposición autonómica y local · 18.05 Presupuestos autonómicos y locales",
   abre: "18.08 Control y fiscalización",
   secciones: [
@@ -17,27 +17,27 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El artículo 142 de la Constitución garantiza a las haciendas locales **medios suficientes** para desempeñar sus funciones, y los nutre de **tributos propios** y de la **participación en los del Estado y de las comunidades**. Esa doble fuente define el problema entero: **los ayuntamientos tienen algún poder tributario pero no el suficiente para cubrir su gasto**, así que dependen de transferencias cuya cuantía no controlan, y a la vez soportan la impopularidad de los impuestos que sí controlan.",
-            "Sus recursos se ordenan en cuatro bloques. Los **tributos propios**: los tres impuestos obligatorios —**IBI**, **IAE** e **impuesto sobre vehículos**—, los dos potestativos —**ICIO** y **plusvalía municipal**—, más tasas y contribuciones especiales, según el catálogo cerrado de la ficha 17.09. La **participación en los tributos del Estado**, que es la transferencia general. Los **ingresos patrimoniales y de derecho privado**. Y las **operaciones de crédito**, sujetas a límites de endeudamiento y a autorización cuando superan ciertos umbrales.",
-            "**La participación en los tributos del Estado** funciona por dos vías que conviene distinguir. Los municipios grandes —capitales de provincia y los de más de 75.000 habitantes— participan por **cesión**: reciben un porcentaje de la recaudación territorializada de IRPF, IVA e Impuestos Especiales, más un fondo complementario. El resto participa por **variables**: población ponderada por tramos, esfuerzo fiscal e inverso de la capacidad tributaria. El segundo modelo tiene un componente de nivelación explícito; el primero vincula más el recurso a la actividad económica del municipio.",
-            "**El IBI es la pieza central y merece entenderse como fenómeno político además de como tributo.** Grava la titularidad de bienes inmuebles sobre el **valor catastral**, que fija el Catastro estatal, y el ayuntamiento solo elige el tipo dentro de una horquilla. Es un impuesto sobre el patrimonio inmobiliario, con una base **inmóvil por definición** —el suelo no se deslocaliza—, lo que lo convierte en el tributo local ideal desde el punto de vista de la teoría de la imposición: **no distorsiona la localización de la actividad ni puede eludirse trasladando la base a otra jurisdicción**.",
-            "**Y sin embargo es el impuesto peor recibido del sistema.** La razón no es su cuantía sino su **visibilidad**: llega en un recibo anual, con nombre propio, por un importe único, exigido por una administración cercana e identificable. La mayor parte de la carga fiscal de un hogar, en cambio, se soporta de forma **invisible**: el IRPF se retiene antes de cobrar la nómina, el IVA se paga fraccionado en cientos de compras y disuelto en el precio. Este fenómeno tiene nombre en la hacienda pública desde Puviani: **ilusión fiscal**, la divergencia sistemática entre la carga soportada y la percibida.",
-            "**La consecuencia práctica es que la visibilidad de un impuesto determina su viabilidad política**, y eso condiciona el diseño de todo el sistema local. Un ayuntamiento que necesita más ingresos tiene, esencialmente, tres opciones: subir el tipo del IBI —muy visible y muy costosa políticamente—, aumentar tasas y precios públicos —menos visibles pero limitadas por el coste del servicio—, o **reclamar más transferencias**. La tercera es la única que no tiene coste electoral directo, y por eso es la que más se ejerce. La corresponsabilidad fiscal choca aquí con un incentivo muy fuerte en sentido contrario.",
-            "A eso se añade el problema estructural más citado del municipalismo español: las **competencias impropias**. Los ayuntamientos vienen prestando servicios que no les corresponden legalmente —programas sociales, empleo, educación complementaria— porque son la administración más cercana y la que recibe la demanda ciudadana primero. La reforma de 2013 intentó acotarlas exigiendo informes de inexistencia de duplicidad y de sostenibilidad financiera, pero el fenómeno persiste, y significa que **una parte del gasto local no tiene financiación asignada porque formalmente no debería existir**.",
-            "Cierra el cuadro un rasgo que conviene no perder de vista: **la enorme heterogeneidad del mapa local**. Hay más de ocho mil municipios, la mayoría de pequeño tamaño y sin capacidad técnica para gestionar un presupuesto complejo, y unos pocos que manejan cifras superiores a las de algunas comunidades. Las **diputaciones** existen precisamente para asistir a los primeros. Cualquier afirmación general sobre «los ayuntamientos» —su solvencia, su capacidad recaudatoria, su gasto por habitante— **describe realidades incomparables**, y el promedio suele ser el peor resumen posible de una distribución así.",
+            "El artículo 142 de la Constitución exige **medios suficientes** para ejercer las funciones locales y destaca los tributos propios y la participación en los tributos del Estado y de las comunidades autónomas. Un municipio puede disponer de recursos suficientes mediante transferencias y tener escasa autonomía tributaria.",
+            "En régimen común son obligatorios el **IBI**, el **IAE** y el **impuesto sobre vehículos de tracción mecánica**. Son potestativos el **ICIO** y la **plusvalía municipal**. También son tributos propios las tasas y las contribuciones especiales. El artículo 2 del texto refundido de la Ley Reguladora de las Haciendas Locales (TRLRHL) incluye además participaciones en tributos ajenos, subvenciones, precios públicos, ingresos patrimoniales, crédito, multas y otros ingresos de derecho público.",
+            "**Participación en tributos del Estado.** Las capitales de provincia o comunidad autónoma y los municipios con **75.000 habitantes o más** según la población de referencia reciben parte del rendimiento del IRPF, el IVA y determinados impuestos especiales, además del Fondo Complementario de Financiación. Para los demás, la fórmula general pondera población ajustada por tamaño (75 %), esfuerzo fiscal ponderado por población (12,5 %) e inverso de la capacidad tributaria (12,5 %). Hay garantías y reglas especiales, por ejemplo para municipios turísticos (arts. 111 a 126 TRLRHL).",
+            "**Del inmueble al recibo del IBI.** La ley grava, por orden de prelación, la concesión administrativa, el derecho de superficie, el usufructo o la propiedad sobre el inmueble. El valor catastral constituye la base imponible. Tras las reducciones aplicables se obtiene la base liquidable. El ayuntamiento fija el tipo dentro de los límites legales y puede regular determinadas bonificaciones. El suelo no puede trasladarse de municipio, aunque la tributación de la construcción puede influir en la inversión y en la elección de residencia.",
+            "**Visibilidad e ilusión fiscal.** Un recibo anual del IBI permite identificar de un vistazo el pago y su destinatario. El IVA aparece en cada compra, pero sumar lo pagado en un año exige más trabajo. Si esa diferencia provoca un sesgo sistemático en la percepción de la carga, hablamos de ilusión fiscal. Un pago fraccionado del IBI o un resumen anual de IVA podrían cambiar la comparación.",
+            "**Tasas y precios públicos.** Para un servicio municipal de competencia local, la falta de voluntariedad o de prestación por el sector privado puede justificar una tasa. Si concurren voluntariedad y oferta privada, cabe un precio público, que es un ingreso no tributario. Esta distinción determina cómo opera el coste del servicio al fijar el importe (arts. 20, 24, 41 y 44 TRLRHL).",
+            "**Competencias y financiación.** Antes de financiar una actividad, conviene identificar si la ley la atribuye al municipio o si otra Administración la ha delegado. La delegación debe acompañarse de financiación suficiente. Para competencias distintas de las propias y de las delegadas, el artículo 7.4 de la Ley 7/1985 exige comprobar la sostenibilidad financiera y la ausencia de duplicidad.",
+            "**Comparar municipios.** Las diputaciones provinciales prestan asistencia jurídica, económica y técnica, especialmente a los municipios con menos capacidad. Para interpretar diferencias de gasto por residente hay que considerar qué servicios presta cada entidad, a qué población atiende y qué costes fijos reparte entre los usuarios.",
           ],
         },
         {
           tipo: "rejilla",
-          cabecera: ["Recurso", "Quién decide su cuantía", "Coste político de aumentarlo"],
+          cabecera: ["Recurso", "Margen de decisión", "Implicación financiera"],
           filas: [
-            { nom: "IBI", sub: "Base catastral estatal, tipo municipal.", cols: ["El pleno elige el tipo; el Catastro, la base", "Máximo: recibo único, visible y atribuible"] },
-            { nom: "Tasas y precios públicos", sub: "Limitados por el coste del servicio.", cols: ["El pleno, dentro del límite del coste", "Medio: afectan solo a quien usa el servicio"] },
-            { nom: "ICIO y plusvalía", sub: "Potestativos y muy cíclicos.", cols: ["El pleno, dentro de horquillas", "Bajo, pero la base depende del ciclo inmobiliario"] },
-            { nom: "Participación en tributos del Estado", sub: "Por cesión o por variables.", cols: ["El Estado, por ley", "Ninguno: no lo decide el ayuntamiento"] },
-            { nom: "Operaciones de crédito", sub: "Con límites y autorización.", cols: ["El pleno, sujeto a límites de deuda", "Diferido: lo paga la corporación siguiente"] },
+            { nom: "IBI", sub: "Gestión catastral estatal en régimen común.", cols: ["El pleno regula tipos y beneficios permitidos por ley", "Una revisión catastral puede alterar la cuota con el mismo tipo"] },
+            { nom: "Tasas y precios públicos", sub: "Por servicios o actividades.", cols: ["La naturaleza de la prestación determina el instrumento", "El coste opera, en general, como máximo agregado en tasas y mínimo en precios públicos"] },
+            { nom: "ICIO y plusvalía", sub: "Impuestos potestativos.", cols: ["La ordenanza concreta los elementos permitidos por ley", "La recaudación depende de las obras y de las transmisiones gravadas"] },
+            { nom: "Participación en tributos del Estado", sub: "Cesión y fondo o reparto por variables.", cols: ["La legislación estatal establece los criterios", "La corporación no puede elevar unilateralmente su participación"] },
+            { nom: "Operaciones de crédito", sub: "Financiación reembolsable.", cols: ["Competencia y autorización según operación e importe", "Generan obligaciones futuras de amortización e intereses"] },
           ],
-          nota: "La columna de la derecha explica el comportamiento observado mejor que la del medio: **los recursos que un ayuntamiento controla son los que más le cuesta usar, y el que no le cuesta nada no lo controla**. Ese es el nudo de la suficiencia financiera local.",
+          nota: "Para sostener un servicio permanente hay que distinguir los ingresos estables de los que fluctúan con la actividad inmobiliaria y de las entradas de tesorería que generan deuda.",
         },
       ],
     },
@@ -48,19 +48,19 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Cuota del IBI", sub: "El pleno solo mueve el tipo.", cols: ["$C = t \\cdot V_{cat}$"] },
-            { nom: "Autonomía tributaria efectiva", sub: "Qué parte del ingreso decide el municipio.", cols: ["$\\beta = \\dfrac{I_{propios}}{I_{total}}$"] },
-            { nom: "Carga percibida", sub: "Menor cuanto más fraccionado el pago.", cols: ["$P = \\sum_i v_i \\, T_i$, con $v_i$ la visibilidad"] },
-            { nom: "Ilusión fiscal", sub: "La brecha entre soportado y percibido.", cols: ["$\\iota = \\dfrac{\\sum T_i - P}{\\sum T_i}$"] },
-            { nom: "Límite de la tasa", sub: "No puede lucrar.", cols: ["$\\text{Tasa} \\leq \\text{coste del servicio}$"] },
-            { nom: "Ahorro neto", sub: "Condición para poder endeudarse.", cols: ["$AN = I_{1..5} - G_{1..4} - \\text{anualidad teórica} > 0$"] },
+            { nom: "Cuotas del IBI", sub: "BL es la base liquidable y B las bonificaciones en euros.", cols: ["Íntegra $C=t\\cdot BL$. Líquida $C-B$."] },
+            { nom: "Peso de tributos propios y precios públicos", sub: "Indicador de composición de ingresos.", cols: ["$\\beta=(T_{propios}+PP)/I_{total}$"] },
+            { nom: "Carga percibida", sub: "Modelo ilustrativo con pesos de visibilidad supuestos.", cols: ["$P=\\sum_i v_i T_i$"] },
+            { nom: "Brecha relativa de percepción", sub: "Con carga efectiva total positiva.", cols: ["$\\iota=1-P/\\sum_i T_i$"] },
+            { nom: "Tasas por servicios", sub: "Límite general para el conjunto de las cuotas.", cols: ["$\\sum_j T_j\\leq C$ real o previsible del servicio. En su defecto se atiende al valor de la prestación."] },
+            { nom: "Ahorro neto municipal", sub: "Esquema del art. 53.1 TRLRHL, sujeto a ajustes.", cols: ["$AN=D_{1:5}-(O_1+O_2+O_4)-A$"] },
           ],
-          nota: "La tercera línea es la clave del comportamiento político: **con la misma carga total, un impuesto muy visible produce más rechazo que varios invisibles**. Por eso los sistemas fiscales tienden a apoyarse en figuras que se retienen o se disuelven en el precio, y por eso el impuesto teóricamente más eficiente resulta ser el más difícil de subir.",
+          nota: "D representa derechos liquidados de los capítulos 1 a 5 y O, obligaciones reconocidas de los capítulos indicados. A recoge las anualidades teóricas de la operación proyectada y de la deuda propia y avalada computable, con intereses. Se aplican las exclusiones legales, entre ellas las obligaciones de modificaciones financiadas con remanente líquido de tesorería. La autorización del crédito depende también de otros requisitos.",
         },
       ],
     },
     {
-      titulo: "Ejemplo numérico: el impuesto más odiado no es el que más se paga",
+      titulo: "Ejemplo numérico: ingresos municipales y carga percibida",
       contenido: [
         {
           tipo: "parrafos",
@@ -73,11 +73,11 @@ export default {
           cabecera: ["Recurso", "Importe", "Peso"],
           filas: [
             ["IBI", "18.000", "36 %"],
-            ["Otros tributos propios (IAE, vehículos, ICIO, plusvalía)", "9.000", "18 %"],
+            ["Otros impuestos propios (IAE, vehículos, ICIO, plusvalía)", "9.000", "18 %"],
             ["Tasas y precios públicos", "5.000", "10 %"],
             ["Participación en tributos del Estado", "15.000", "30 %"],
             ["Resto de ingresos", "3.000", "6 %"],
-            { celdas: ["Total", "50.000", "Tributos propios y tasas: 64 %"], clase: "total" },
+            { celdas: ["Total", "50.000", "100 %"], clase: "total" },
           ],
         },
         {
@@ -86,15 +86,15 @@ export default {
           filas: [
             ["IBI", "600 €", "Un recibo, una vez al año, con nombre propio"],
             ["IVA soportado", "1.800 €", "Fraccionado en cientos de compras, dentro del precio"],
-            { celdas: ["Relación entre ambos", "El IVA triplica al IBI", "Y el IBI se percibe como el más gravoso"], clase: "total" },
+            { celdas: ["Relación entre ambos", "El IVA triplica al IBI", "La tabla mide pagos efectivos"], clase: "total" },
           ],
         },
         {
           tipo: "parrafos",
           items: [
-            "**El hogar paga tres veces más IVA que IBI y protesta por el IBI.** No es irracionalidad: es que la carga percibida depende de cómo se paga, no solo de cuánto. El IVA se disuelve en el precio de cada compra y nunca aparece como una decisión de nadie; el IBI llega en un sobre, con un importe único, con el nombre del ayuntamiento y en una fecha concreta. **La visibilidad convierte una carga menor en un agravio mayor.**",
-            "**Para el ayuntamiento la consecuencia es directa.** El 64 % de sus ingresos son tributos propios y tasas, es decir, decisiones suyas con coste político; el 30 % es una transferencia que no decide y que no le cuesta nada reclamar. Ante una necesidad de ingresos adicionales, **la vía menos costosa es siempre pedir más participación**, aunque la vía técnicamente mejor sea el IBI, que es un impuesto sobre una base inmóvil que no distorsiona la localización de nada.",
-            "**Este es uno de los pocos casos en que la teoría de la imposición y la práctica política apuntan en direcciones opuestas de forma tan limpia.** Todo lo que hace del IBI un buen impuesto local —base inmóvil, no eludible, vinculada al beneficio de los servicios municipales que capitaliza en el valor del suelo— **no le sirve de nada frente a lo único que decide su viabilidad: que se ve**. Y de ahí que las propuestas de reforma de la financiación local propongan a menudo reforzar figuras menos visibles antes que subir el tipo del impuesto que mejor funciona.",
+            "**El municipio** obtiene 32.000 de los 50.000 miles de euros de las tres primeras partidas. Representan el **64 %**. Los impuestos propios suman el 54 %. Para calcular el peso de todos los tributos propios necesitamos separar las tasas de los precios públicos. Si de los 5.000 corresponden 3.000 a tasas y 2.000 a precios públicos, los tributos propios alcanzan el 60 %, suponiendo que el resto de ingresos no contiene más tributos propios.",
+            "**El hogar** paga 600 € de IBI, por ejemplo sobre una base liquidable de 120.000 € al 0,5 % sin bonificaciones ni recargos. Paga 1.800 € de IVA. Si asignamos al IBI un peso de visibilidad de 1 y al IVA de 0,25, los importes percibidos serían 600 € y 450 €. La percepción conjunta asciende a 1.050 € frente a 2.400 € efectivos. La brecha relativa es $1-1050/2400=0{,}5625$, un **56,25 %**.",
+            "**¿Cuándo se invierte el orden?** Con el peso del IBI fijo en 1, este parece más gravoso si $600>1800v_{IVA}$, es decir, si $v_{IVA}<1/3$. Con ambos pesos iguales a 1, la brecha desaparece. Los pesos son hipótesis del ejercicio.",
           ],
         },
       ],
@@ -105,10 +105,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Un ayuntamiento destina cada año una parte de su presupuesto a un programa de refuerzo escolar, a ayudas de emergencia social y a un servicio de orientación laboral. **Ninguna de esas tres materias es competencia municipal**: educación y servicios sociales son autonómicas y las políticas activas de empleo también. El ayuntamiento las presta porque **es la administración a la que la gente acude primero**, y porque no hacerlo tiene un coste inmediato y visible.",
-            "**El problema no es que ese gasto sea inútil: es que no tiene financiación asignada.** El sistema de financiación local dimensiona los recursos en función de las competencias legalmente atribuidas, así que todo lo que se presta fuera de ese perímetro se paga detrayendo recursos de lo que sí es competencia propia. Es un gasto real, recurrente y sin ingreso correlativo, y explica buena parte de la tensión financiera de muchos consistorios que formalmente cumplen todas las reglas.",
-            "**La reforma de 2013 intentó cerrarlo por la vía formal**, exigiendo para estas actuaciones informes previos de **inexistencia de duplicidad** y de **sostenibilidad financiera**. El efecto ha sido limitado, y la razón es instructiva: el requisito ataca el procedimiento y no el incentivo. Mientras la demanda ciudadana siga llegando al ayuntamiento y este siga siendo el que responde políticamente por no atenderla, **el gasto encontrará una vía**, con informe o mediante una subvención finalista negociada con otra administración.",
-            "**La lección general es sobre el diseño de sistemas multinivel.** Cuando la **proximidad política** y la **atribución competencial** no coinciden, el nivel más cercano acaba asumiendo gasto que no le corresponde, y el sistema de financiación —que reparte según competencias formales— no lo reconoce. Las soluciones posibles son tres, todas costosas: **clarificar competencias** de verdad, **financiar lo que efectivamente se presta**, o **aceptar y regular** que el nivel local preste servicios ajenos con financiación específica. No decidir entre ellas es lo que produce la situación actual, que combina lo peor de las tres.",
+            "Un ayuntamiento estudia tres programas de refuerzo escolar, atención social urgente y orientación laboral. **El nombre de la materia no decide la competencia.** Hay que precisar la prestación y consultar la legislación básica y sectorial estatal y autonómica, además de los posibles actos de delegación.",
+            "**Atención social.** El artículo 25.2.e de la Ley 7/1985 incluye la evaluación de situaciones de necesidad social y la atención inmediata ante situaciones o riesgo de exclusión. El artículo 26.1.c exige estos servicios en municipios de más de 20.000 habitantes. Para una ayuda económica concreta hay que comprobar además su regulación sectorial.",
+            "**Refuerzo escolar.** Supongamos que la actividad carece de atribución propia y de delegación. Para ejercerla por el artículo 7.4 se requieren informes previos y vinculantes de la Administración competente por materia sobre inexistencia de duplicidades y de la que ejerce la tutela financiera sobre sostenibilidad. La actividad debe ajustarse a la normativa aplicable y evitar la ejecución simultánea del mismo servicio por otra Administración.",
+            "**Orientación laboral.** Si la comunidad autónoma delega válidamente el servicio, habrá que comprobar alcance, duración, controles y dotación presupuestaria suficiente para cada ejercicio (art. 27). Si ofrece una subvención para un programa, la subvención por sí sola no atribuye la competencia.",
           ],
         },
       ],
@@ -119,13 +119,13 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Medir la carga fiscal por lo que se percibe", d: "La visibilidad de un impuesto y su cuantía son independientes. En el ejemplo, el hogar paga tres veces más IVA que IBI y percibe el IBI como más gravoso, porque llega en un recibo único, atribuible y con fecha. Es la ilusión fiscal, y condiciona qué reformas son viables." },
-            { t: "Creer que el ayuntamiento fija la base del IBI", d: "El valor catastral lo determina el Catastro, que es estatal; el pleno solo elige el tipo dentro de una horquilla. Por eso una revisión catastral puede disparar el recibo sin que la corporación haya aprobado nada, como muestra la ficha 17.09." },
-            { t: "Suponer que todos los municipios participan igual en los tributos del Estado", d: "Los grandes participan por cesión de un porcentaje territorializado de IRPF, IVA e Impuestos Especiales; el resto, por variables de población, esfuerzo fiscal e inverso de la capacidad tributaria. Son dos modelos con lógicas distintas." },
-            { t: "Tratar el gasto en competencias impropias como una irregularidad", d: "Es gasto real que responde a demanda real, prestado por el nivel al que la gente acude primero. El problema es que el sistema de financiación reparte según competencias formales y no lo reconoce, de modo que se paga detrayendo recursos de lo propio." },
-            { t: "Generalizar sobre «los ayuntamientos»", d: "Hay más de ocho mil municipios, desde entidades sin capacidad técnica para formar un presupuesto hasta consistorios que manejan cifras superiores a las de alguna comunidad. El promedio es el peor resumen posible de una distribución tan desigual." },
-            { t: "Fijar una tasa por encima del coste del servicio", d: "La tasa es un tributo y no puede lucrar: su importe está topado por el coste. Superarlo es causa habitual de anulación de ordenanzas fiscales, y la vía correcta sería un precio público, que exige que el servicio sea voluntario y concurrente." },
-            { t: "Olvidar que el ICIO y la plusvalía son muy cíclicos", d: "Su base depende de la actividad inmobiliaria, así que se hunden justo cuando más se necesitan. Presupuestar gasto estable sobre ellos es el error que dejó a muchos consistorios sin margen tras 2008." },
+            { t: "Inferir la percepción del importe pagado", d: "El recibo y los tiques permiten calcular pagos efectivos. Para comparar cargas percibidas hacen falta datos adicionales o supuestos explícitos." },
+            { t: "Aplicar siempre el tipo al valor catastral", d: "El tipo se aplica a la base liquidable. Después se descuentan las bonificaciones para obtener la cuota líquida." },
+            { t: "Excluir a un municipio de 75.000 habitantes del modelo de cesión", d: "El umbral incluye la igualdad. También cuentan las capitales de provincia o de comunidad autónoma aunque estén por debajo del umbral." },
+            { t: "Calificar un servicio solo por su materia", d: "Comprueba la atribución legal, la posible delegación y, en su defecto, los requisitos del artículo 7.4." },
+            { t: "Confundir suficiencia y autonomía", d: "Para medir la suficiencia hace falta estimar las necesidades de gasto. Un porcentaje de ingresos propios por sí solo no permite hacerlo." },
+            { t: "Aplicar el mismo límite a tasas y precios públicos", d: "Para tasas por servicios se compara la recaudación conjunta con el coste. El precio público debe cubrir al menos el coste, salvo razones sociales, benéficas, culturales o de interés público y con cobertura presupuestaria de la diferencia." },
+            { t: "Financiar costes fijos con ingresos muy variables", d: "Antes de comprometer gasto recurrente conviene simular una caída de la recaudación del ICIO y de la plusvalía municipal." },
           ],
         },
       ],
@@ -135,9 +135,9 @@ export default {
       contenido: [
         {
           tipo: "destacado",
-          titulo: "El IBI es D.59 y no D.2, y esa diferencia cambia dónde aparece",
+          titulo: "El IBI de la vivienda habitual y los servicios de alojamiento",
           texto:
-            "En el SEC la clasificación de un tributo no depende de quién lo cobra sino de **sobre qué recae y quién lo soporta**, y el IBI es un buen caso para comprobarlo. Cuando lo paga un **hogar** por su vivienda, es **D.59, otros impuestos corrientes** sobre el patrimonio, dentro de la rúbrica D.5 de la ficha 13.06, y por tanto **no afecta al PIB a precios de mercado**. Cuando lo paga una **empresa** por un inmueble afecto a su actividad, es **D.29, otros impuestos sobre la producción**, dentro de D.2, y entra en la diferencia entre precios básicos y precios de mercado que estudia la ficha 13.05. **El mismo tributo, con la misma norma y el mismo tipo, se registra en dos rúbricas distintas según quién sea el titular del inmueble.** Es la aplicación más limpia del principio que la ficha 17.01 enuncia: el SEC clasifica por naturaleza económica y no por el nombre que le da el legislador nacional, y por eso comparar «impuestos sobre la propiedad» entre países exige mirar la clasificación funcional y no el rótulo de cada figura.",
+            "En el SEC 2010 el hogar que ocupa su propia vivienda produce servicios de alojamiento para sí mismo. Por eso el apartado 4.23.a incluye la vivienda ocupada por su propietario entre los inmuebles utilizados en la producción. La clasificación española de la IGAE registra el **IBI en D.29, otros impuestos sobre la producción**. Ser un hogar no basta para imputarlo a D.59, otros impuestos corrientes. Al pasar del valor añadido bruto a precios básicos al PIB a precios de mercado se suman los impuestos sobre los productos (D.21) y se restan las subvenciones sobre los productos (D.31). **Añadir también D.29 duplicaría un importe ya incluido en el valor añadido.**",
         },
       ],
     },
@@ -149,23 +149,23 @@ export default {
           items: [
             {
               q: "Un hogar paga 600 € de IBI y 1.800 € de IVA al año, y percibe el IBI como el impuesto más gravoso. ¿Por qué?",
-              a: "Por ilusión fiscal: la carga percibida depende de cómo se paga, no solo de cuánto. El IBI llega en un recibo único, atribuible y con fecha; el IVA se fracciona en cientos de compras y se disuelve en el precio. La visibilidad convierte una carga tres veces menor en un agravio mayor.",
+              a: "Una explicación posible es la distinta visibilidad de los pagos. En el modelo del ejemplo, con peso 1 para el IBI, el peso del IVA debe ser inferior a un tercio para que el IBI parezca más gravoso.",
             },
             {
-              q: "¿Por qué el IBI es, en teoría, el impuesto local ideal?",
-              a: "Porque grava una base inmóvil por definición: el suelo no se deslocaliza, así que el impuesto no distorsiona la localización de la actividad ni puede eludirse trasladando la base a otra jurisdicción. Además capitaliza en el valor del suelo el beneficio de los servicios municipales.",
+              q: "¿Qué ventaja tiene la base inmobiliaria y dónde acaba esa ventaja?",
+              a: "La localización del suelo es fija. Sin embargo, gravar también las construcciones puede influir en la inversión y en las decisiones de localización futuras.",
             },
             {
-              q: "Si el 64 % de los ingresos de un ayuntamiento son tributos propios y tasas y el 30 % una transferencia, ¿por qué tiende a reclamar más transferencia antes que subir el IBI?",
-              a: "Porque los recursos que controla son los que tienen coste político y el que no controla no le cuesta nada reclamar. La corresponsabilidad fiscal choca con un incentivo muy fuerte en sentido contrario, y por eso la vía menos costosa acaba siendo la más ejercida.",
+              q: "Si las tres primeras partidas suponen el 64 %, ¿cuánto representan los tributos propios en el supuesto de 3.000 de tasas y 2.000 de precios públicos?",
+              a: "Los impuestos propios y las tasas suman 30.000 sobre 50.000, el 60 %. Los precios públicos aportan los cuatro puntos restantes y son ingresos no tributarios.",
             },
             {
               q: "¿Qué son las competencias impropias y qué problema financiero generan?",
-              a: "Servicios que los ayuntamientos prestan sin tenerlos legalmente atribuidos —refuerzo escolar, ayudas sociales, orientación laboral— porque son la administración a la que la gente acude primero. Generan gasto real y recurrente sin financiación asignada, porque el sistema reparte recursos según competencias formales.",
+              a: "La expresión alude a competencias distintas de las propias y delegadas. El artículo 7.4 exige sostenibilidad, ausencia de duplicidad e informes previos vinculantes. Si los ingresos específicos son temporales, la continuidad puede exigir recursos generales.",
             },
             {
-              q: "¿Por qué el IBI se clasifica en el SEC en dos rúbricas distintas?",
-              a: "Porque el SEC clasifica por naturaleza económica y no por el nombre del tributo. Pagado por un hogar es D.59, otros impuestos corrientes, y no afecta al PIB a precios de mercado; pagado por una empresa sobre un inmueble afecto es D.29, impuesto sobre la producción, y sí entra en la diferencia entre precios básicos y de mercado.",
+              q: "¿Dónde registra la IGAE el IBI de una vivienda ocupada por su propietario? ¿Se añade al VAB a precios básicos para obtener el PIB?",
+              a: "En D.29, porque hay producción de servicios de vivienda por cuenta propia. El ajuste al VAB por impuestos y subvenciones sobre los productos es D.21 menos D.31.",
             },
           ],
         },
@@ -178,7 +178,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Qué explica que el IBI genere más rechazo que impuestos de mayor cuantía?",
+              q: "¿Qué rasgo de la forma de pago explica la mayor carga percibida del IBI en el modelo del ejemplo?",
               opciones: [
                 "Que se exige aunque el inmueble no genere renta alguna",
                 "Que su base la fija el Estado y no el ayuntamiento que lo cobra",
@@ -186,13 +186,13 @@ export default {
                 "Que su tipo es superior al de la mayoría de figuras del sistema",],
               correcta: 2,
               porque: [
-                "Es cierto que grava titularidad y no renta, pero eso no es lo que explica la diferencia de percepción.",
-                "El reparto de competencias sobre base y tipo genera confusión política, pero no es la causa del rechazo.",
+                "La falta de renta puede afectar a la liquidez, pero el modelo varía la visibilidad del pago.",
+                "La gestión catastral no determina cuántas veces se paga el impuesto.",
                 "Su visibilidad: recibo único, importe atribuible y administración identificable. Es la ilusión fiscal: la carga percibida depende de cómo se paga, no solo de cuánto.",
-                "El tipo es bajo y la cuantía menor que la del IVA soportado por el mismo hogar.",],
+                "Los tipos de dos impuestos con bases diferentes no miden su visibilidad.",],
             },
             {
-              q: "¿Por qué la teoría de la imposición considera al IBI un buen impuesto local?",
+              q: "¿Qué característica del suelo dificulta que el contribuyente traslade la base del IBI a otro municipio?",
               opciones: [
                 "Porque su base es inmóvil y no puede deslocalizarse a otra jurisdicción",
                 "Porque su recaudación es estable frente al ciclo inmobiliario",
@@ -200,27 +200,27 @@ export default {
                 "Porque su gestión corresponde íntegramente al municipio que lo cobra",],
               correcta: 0,
               porque: [
-                "El suelo no se traslada, así que el impuesto no distorsiona la localización de la actividad ni se elude cambiando de municipio.",
-                "Su recaudación sí es estable, pero eso lo comparte con otras figuras y no es el argumento decisivo.",
+                "El suelo está ligado al término municipal. La inversión futura sí puede reaccionar al impuesto.",
+                "La estabilidad recaudatoria es una cuestión distinta de la movilidad física de la base.",
                 "Grava titularidad de inmuebles, no renta, y su relación con la capacidad económica es indirecta.",
-                "No es así: la base catastral la fija el Catastro estatal y el municipio solo elige el tipo.",],
+                "En régimen común la gestión catastral corresponde al Estado, con posibles fórmulas de colaboración.",],
             },
             {
-              q: "Un ayuntamiento financia un programa de refuerzo escolar. ¿Cómo se califica ese gasto?",
+              q: "Un municipio presta refuerzo escolar sin atribución propia ni delegación. Cumple los requisitos del artículo 7.4 de la Ley 7/1985. ¿Cómo se califica?",
               opciones: [
-                "Como competencia impropia: gasto real sin financiación asignada en el sistema",
+                "Como ejercicio de una competencia distinta de las propias y delegadas",
                 "Como contribución especial, al beneficiar a un colectivo determinado",
                 "Como gasto en competencia delegada, financiado por la comunidad autónoma",
                 "Como gasto irregular, que la intervención debe reparar",],
               correcta: 0,
               porque: [
-                "El sistema reparte recursos por competencias formales, así que este gasto se paga detrayendo de lo propio.",
-                "La contribución especial financia obras que benefician a propietarios concretos, no un servicio de este tipo.",
-                "La delegación exige un acuerdo formal con financiación; aquí el ayuntamiento actúa por proximidad, sin atribución.",
-                "No es irregular en sí: la reforma de 2013 lo condicionó a informes previos, no lo prohibió.",],
+                "El supuesto reúne las condiciones del artículo 7.4, incluida la emisión de informes previos vinculantes favorables.",
+                "Una contribución especial es un tributo vinculado al beneficio especial o aumento de valor derivado de obras o del establecimiento o ampliación de servicios.",
+                "El enunciado excluye expresamente una delegación.",
+                "La ley permite esta actividad si se cumplen los requisitos indicados.",],
             },
             {
-              q: "¿Cómo participan en los tributos del Estado los municipios de menos de 75.000 habitantes que no son capital?",
+              q: "En régimen común, sin reglas especiales, ¿cómo participan en los tributos estatales los municipios de menos de 75.000 habitantes que no son capital de provincia ni de comunidad autónoma?",
               opciones: [
                 "Mediante convenios bilaterales negociados con el Ministerio de Hacienda",
                 "Por cesión de un porcentaje territorializado de IRPF, IVA e Impuestos Especiales",
@@ -229,12 +229,12 @@ export default {
               correcta: 2,
               porque: [
                 "No hay convenios bilaterales: el reparto está fijado por ley con fórmula objetiva.",
-                "La cesión territorializada es el modelo de las capitales y de los municipios de más de 75.000 habitantes.",
-                "Es el modelo con componente de nivelación explícito, frente al de cesión, que vincula el recurso a la actividad del municipio.",
+                "El modelo de cesión y fondo incluye a esas capitales y a los municipios con al menos 75.000 habitantes de referencia.",
+                "La regla general pondera las tres variables con el 75 %, el 12,5 % y el 12,5 %, respectivamente.",
                 "Las diputaciones asisten técnicamente a los pequeños municipios, pero no reparten esta participación a su criterio.",],
             },
           ],
-          nota: "Ninguna opción falsa es relleno: cada una recoge un error documentado en «Errores típicos». Si alguna te ha parecido plausible, ese es el apartado al que volver.",
+          nota: "Para repasar, distingue la naturaleza de cada ingreso, quién puede decidir sobre él y la competencia que justifica el gasto.",
         },
       ],
     },
@@ -244,10 +244,10 @@ export default {
         {
           tipo: "fuentes",
           items: [
-            { t: "RDLeg 2/2004, texto refundido de la Ley de Haciendas Locales", d: "Los recursos de los municipios en el título II, el IBI en los artículos 60 a 77 y la participación en los tributos del Estado en los artículos 111 a 126, con los dos modelos de cesión y variables." },
-            { t: "Ley 27/2013 de racionalización y sostenibilidad de la Administración Local", d: "La reforma que intentó acotar las competencias impropias mediante informes de duplicidad y sostenibilidad. Leerla junto a sus resultados es un buen ejercicio sobre los límites de atacar un incentivo por la vía del procedimiento." },
+            { t: "Real Decreto Legislativo 2/2004, texto refundido de la Ley Reguladora de las Haciendas Locales", d: "Recursos (art. 2), tasas y precios públicos (arts. 20, 24, 41 y 44), ahorro neto (art. 53), impuestos municipales (arts. 59 a 110) y participación estatal (arts. 111 a 126)." },
+            { t: "Ley 7/1985, Reguladora de las Bases del Régimen Local", d: "Arts. 7, 25, 26, 27 y 36 sobre competencias, servicios mínimos, delegación y asistencia provincial." },
             { t: "Puviani, Teoría de la ilusión financiera", d: "El origen del concepto que explica el caso práctico: por qué los sistemas fiscales tienden a apoyarse en figuras que se retienen o se disuelven en el precio, y qué consecuencias tiene para la rendición de cuentas." },
-            { t: "Ministerio de Hacienda, liquidación de presupuestos de entidades locales", d: "Datos por municipio de ingresos y gastos por capítulo. La fuente para comprobar la enorme heterogeneidad del mapa local y lo poco que informa el promedio." },
+            { t: "Reglamento (UE) 549/2013 e IGAE, Impuestos y cotizaciones sociales", d: "SEC 2010, anexo A, apartados 4.23.a y 4.79.a. El listado español de impuestos de la IGAE ubica el IBI y su recargo en D.29." },
           ],
         },
       ],

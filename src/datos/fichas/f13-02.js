@@ -21,7 +21,7 @@ export default {
             "**Del lado de los empleos hay cuatro destinos, y tampoco hay un quinto.** El **consumo intermedio (P.2)** es lo que se usa para producir otra cosa y desaparece en el proceso. El **gasto en consumo final (P.3)** es lo que se consume y se acaba. La **formación bruta de capital (P.5)** es lo que se guarda para usarlo en años sucesivos: máquinas, edificios, existencias. Y las **exportaciones (P.6)** son lo que se va fuera. La identidad es inmediata: **P.1 + P.7 = P.2 + P.3 + P.5 + P.6**, con el añadido de los impuestos netos sobre los productos cuando se valora a precios distintos, que es el matiz del que hablaremos enseguida.",
             "**Quedan dos códigos que no son destinos sino formas de mirar.** El **consumo final efectivo (P.4)** es el mismo consumo que el P.3 pero atribuido a quien realmente lo disfruta en lugar de a quien lo paga: la ficha 12.08 lo explicó con la sanidad pública. No es una quinta salida, y sumar P.3 y P.4 sería contar dos veces. Y el **P.5** se abre a su vez en tres —capital fijo, existencias y objetos valiosos— que la ficha 13.08 detalla.",
             "**Lo que convierte esta identidad en una herramienta y no en una obviedad es que se cumple producto a producto.** Las **tablas de origen y destino** desglosan la economía en unas decenas de productos y unas decenas de ramas, y exigen que para cada producto, por separado, la oferta iguale a los empleos. El acero producido más el acero importado tiene que igualar al acero usado por la construcción, la automoción y las demás ramas, más el exportado, más la variación de existencias de acero. Es un sistema de cientos de ecuaciones simultáneas, y **es el mecanismo real por el que se equilibran las cuentas nacionales**: no se ajusta el PIB con un factor global, se cuadra cada producto.",
-            "**Y aquí aparece la complicación que hace falta entender: el mismo producto tiene tres precios distintos según quién lo mire.** El **precio básico** es lo que efectivamente recibe el productor, sin impuestos sobre el producto y con las subvenciones incluidas. El **precio de productor** añade los impuestos sobre el producto, salvo el IVA deducible. Y el **precio de adquisición** es lo que paga el comprador: incluye todos los impuestos no deducibles y también los **márgenes de comercio y de transporte** que se han añadido por el camino. Entre lo que ingresa un fabricante y lo que paga un consumidor puede haber una diferencia enorme, y toda ella son impuestos y márgenes de otros productores.",
+            "**Y aquí aparece la complicación que hace falta entender: el mismo producto tiene tres precios distintos según quién lo mire.** El **precio básico** es lo que efectivamente recibe el productor, sin impuestos sobre el producto y con las subvenciones incluidas. El **precio de productor** se obtiene añadiendo al básico los impuestos sobre el producto distintos del IVA facturado y restando las subvenciones al producto. Y el **precio de adquisición** es lo que paga el comprador: incluye todos los impuestos no deducibles y también los **márgenes de comercio y de transporte** que se han añadido por el camino. Entre lo que ingresa un fabricante y lo que paga un consumidor puede haber una diferencia enorme, y toda ella son impuestos y márgenes de otros productores.",
             "**La consecuencia práctica es que la identidad hay que escribirla con cuidado.** La producción se valora a **precios básicos** y los empleos a **precios de adquisición**, así que para igualarlos hay que sumar del lado de la oferta los **impuestos menos subvenciones sobre los productos (D.21 − D.31)** y los márgenes de distribución. Los márgenes, además, son un caso curioso: se suman a cada producto pero **no aumentan la oferta total**, porque son producción de la rama comercial que ya está contada en su propio P.1. Quien no vigile la valoración obtendrá diferencias de miles de millones y creerá que ha encontrado un error.",
           ],
         },
@@ -36,7 +36,7 @@ export default {
           filas: [
             { nom: "Los dos orígenes posibles", sub: "No hay un tercero.", cols: ["P.1 producción · P.7 importaciones"] },
             { nom: "Los cuatro destinos posibles", sub: "No hay un quinto.", cols: ["P.2 · P.3 · P.5 · P.6"] },
-            { nom: "La identidad", sub: "Se cumple producto a producto.", cols: ["P.1 + P.7 = P.2 + P.3 + P.5 + P.6"] },
+            { nom: "La identidad", sub: "Producto a producto, una vez homogeneizadas las valoraciones.", cols: ["P.1 + P.7 = P.2 + P.3 + P.5 + P.6"] },
             { nom: "Ajuste de valoración", sub: "Oferta a básicos, empleos a adquisición.", cols: ["+ (D.21 − D.31) + márgenes"] },
             { nom: "Consumo final efectivo", sub: "Otra vista del P.3, no un destino más.", cols: ["P.4 — nunca sumar P.3 + P.4"] },
             { nom: "Precio básico", sub: "Lo que recibe el productor.", cols: ["sin impuestos sobre el producto, con subvenciones"] },
@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Retomamos la economía que recorren los bloques 10 y 12, cuyo PIB es 1.000 y cuya producción total es 1.900. Ahora la escribimos como identidad de oferta y empleos, con las cifras que ya aparecieron en las fichas 10.07, 12.08 y 12.09.",
+            "Variante del ejemplo del bloque 10 con producción de 1.900 y PIB de 1.000. Frente a la versión simplificada de 12.08 y 12.09, aquí se destinan 60 más a consumo final y 60 menos a inversión. Se mantienen el PIB y el saldo exterior.",
           ],
         },
         {
@@ -96,7 +96,7 @@ export default {
             ["", "", "Exportaciones (P.6)", "350"],
             { celdas: ["Total oferta", "2.265", "Total empleos", "2.265"], clase: "total" },
           ],
-          nota: "El **835 de consumo final** se descompone en los 560 de los hogares y los 215 de las administraciones que daba la ficha 12.08, más 60 de las instituciones sin fines de lucro que aquella tabla omitía; por eso la ficha 10.07 hablaba de «620 de consumo de los hogares», que es el agregado habitual de hogares e ISFLSH. Y los **impuestos netos sobre productos son cero** en esta economía de ejemplo: es una simplificación deliberada, la que permite que el valor añadido a precios básicos y el PIB a precios de mercado coincidan en 1.000. La ficha 13.05 levanta esa simplificación.",
+          nota: "El consumo final es 560 de hogares, 215 de administraciones y 60 de ISFLSH. En esta variante el consumo efectivo de los hogares incorpora también los 60 transferidos en especie por las ISFLSH. La inversión es 180 en vez de 240. Suponemos impuestos netos sobre productos nulos.",
         },
         {
           tipo: "parrafos",
@@ -122,7 +122,7 @@ export default {
             ["Precio básico de la refinería", "P.1 a precios básicos", "0,60 €", "El refinador: es su producción"],
             ["+ Márgenes de transporte y comercio", "Producción de otras ramas", "0,17 €", "Transportista y estación de servicio"],
             ["+ Impuesto sobre hidrocarburos", "D.214", "0,50 €", "Las administraciones públicas"],
-            ["= Base del IVA", "Precio de productor", "1,27 €", "—"],
+            ["= Base del IVA", "Venta minorista antes de IVA", "1,27 €", "—"],
             ["+ IVA al 21 %", "D.211", "0,2667 €", "Las administraciones públicas"],
             { celdas: ["= Precio de adquisición", "Lo que paga el conductor", "1,5367 €", "—"], clase: "total" },
           ],
@@ -132,7 +132,7 @@ export default {
           tipo: "parrafos",
           items: [
             "**El caso ilustra también por qué los márgenes se tratan como se tratan.** Los 0,17 € de transporte y comercio no son producción de la refinería ni un impuesto: son **producción de las ramas de transporte y comercio**, y ya están contados en el P.1 de esas ramas. Por eso, al construir la tabla de origen y destino, los márgenes se **reasignan** desde el producto «servicios comerciales» al producto «gasolina» —para que el precio de adquisición cuadre— pero **no se suman al total de la oferta**, que ya los tenía. Es el ajuste que más confunde a quien se enfrenta por primera vez a estas tablas.",
-            "**Y hay una lectura de política económica que conviene extraer.** Cuando en 2022 el Gobierno introdujo una bonificación al carburante, esa medida no fue un impuesto negativo cualquiera: fue una **subvención a un producto (D.31)**, que reduce el precio de adquisición sin tocar el precio básico que recibe el productor. En las cuentas se registró como menor recaudación de impuestos netos sobre productos, lo que **redujo el PIB a precios de mercado sin alterar el valor añadido a precios básicos de ninguna rama**. Es exactamente el tipo de efecto que la gramática de la ficha 13.01 permite anticipar sin necesidad de consultar a nadie.",
+            "En un supuesto de subvención por litro (D.31), si se mantienen constantes las cantidades y el valor añadido a precios básicos, el aumento de la subvención reduce los impuestos netos sobre productos y el PIB a precios corrientes. El efecto observado de una medida concreta también depende de la respuesta de precios y cantidades.",
             "**Un último detalle sobre el IVA que hace falta para la ficha 13.03.** El IVA que paga una empresa por sus insumos es **deducible**, así que no forma parte de su consumo intermedio: lo recupera. El que paga un consumidor final no lo es. Por eso el IVA se llama en el SEC «IVA que grava los productos» y se registra únicamente por la parte **no deducible**, que en la práctica es la que soportan los hogares, las administraciones y las empresas exentas. Confundir el IVA repercutido total con el IVA que entra en las cuentas nacionales es un error frecuente y de tamaño considerable.",
           ],
         },
@@ -166,7 +166,7 @@ export default {
             "La ficha **10.07** calculaba el PIB por tres caminos; esta ficha explica por qué los tres tienen que dar lo mismo: no es una comprobación empírica sino una restricción impuesta producto a producto.",
             "La ficha **10.01**, sobre estructura productiva y especialización, se apoya en este mismo desglose por producto y rama: la especialización de una economía es una afirmación sobre las columnas de esta identidad.",
             "La ficha **12.02** valoraba la producción a precios básicos; aquí se ve por qué esa elección obliga después a un ajuste para llegar al PIB a precios de mercado.",
-            "La ficha **13.05** abre los impuestos sobre los productos que aquí aparecen como un bloque, y levanta la simplificación de que valgan cero en la economía de ejemplo.",
+            "La ficha **13.05** abre los impuestos sobre los productos que aquí aparecen como un bloque, e ilustra el caso de un carburante con impuestos positivos.",
             "Y las fichas **13.03** y **13.08** desarrollan los dos empleos más difíciles de delimitar: el consumo intermedio y la formación de capital, cuya frontera decide el valor añadido.",
           ],
           cierre:
@@ -184,7 +184,7 @@ export default {
             { q: "¿Por qué no se pueden sumar P.3 y P.4?", a: "Porque son el mismo consumo visto de dos maneras: el P.3 lo atribuye a quien paga y el P.4 a quien disfruta. Sus totales agregados coinciden y solo cambia el reparto entre sectores, así que sumarlos duplicaría el consumo de la economía." },
             { q: "En la economía de ejemplo la oferta suma 2.265 y el PIB es 1.000. ¿Por qué no coinciden?", a: "Porque la oferta incluye los 900 de consumos intermedios, cuyo valor ya está dentro del producto final, y los 365 importados, que no ha producido nadie residente. El PIB es la diferencia entre producción y consumo intermedio: 1.900 − 900 = 1.000." },
             { q: "¿Qué separa el precio básico del precio de adquisición?", a: "Los impuestos sobre el producto no deducibles y los márgenes de comercio y transporte. En un litro de gasolina el productor recibe 0,60 € y el conductor paga 1,54 €: 0,17 € son márgenes de otras ramas y 0,77 € son impuestos." },
-            { q: "¿Por qué el IVA de la gasolina se calcula sobre una base que ya incluye el impuesto especial?", a: "Porque el impuesto sobre hidrocarburos forma parte del precio de productor, que es la base del IVA. Se paga impuesto sobre el impuesto: unos 0,105 € de los 0,2667 € de IVA recaen sobre los 0,50 € del especial. En total los impuestos son el 49,9 % del precio final." },
+            { q: "¿Por qué el IVA de la gasolina se calcula sobre una base que ya incluye el impuesto especial?", a: "Porque el impuesto sobre hidrocarburos forma parte de la contraprestación sujeta a IVA, que en este ejemplo incluye también los márgenes. Se paga impuesto sobre el impuesto: unos 0,105 € de los 0,2667 € de IVA recaen sobre los 0,50 € del especial. En total los impuestos son el 49,9 % del precio final." },
             { q: "Los márgenes comerciales de un producto, ¿aumentan la oferta total de la economía?", a: "No. Son producción de las ramas de comercio y transporte y ya están contados en el P.1 de esas ramas. En las tablas de origen y destino se reasignan al producto vendido para que cuadre su precio de adquisición, pero no se añaden al total de la oferta." },
           ],
         },

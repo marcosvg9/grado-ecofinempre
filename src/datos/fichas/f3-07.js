@@ -22,7 +22,7 @@ export default {
             "El **multiplicador monetario** es la forma tradicional de relacionar ambas cosas. Si los bancos mantienen una fracción de los depósitos como reservas y el público mantiene una proporción de su dinero en efectivo, la cantidad de dinero acaba siendo un múltiplo de la base. La fórmula es correcta **como identidad contable ex post**, y conviene aprenderla porque ordena las relaciones entre agregados. Lo que no debe hacerse es leerla como un **mecanismo causal**, en el que el banco central inyectaría reservas y los bancos las multiplicarían mecánicamente prestando.",
             "La razón es que **la limitación efectiva al crédito bancario casi nunca son las reservas**. Un banco que ve una oportunidad de préstamo rentable la concede y consigue después las reservas necesarias en el mercado interbancario o del propio banco central, que las suministra para mantener su tipo de interés objetivo. Lo que realmente limita el crédito es **la demanda solvente de préstamos, el capital regulatorio del banco y su percepción del riesgo**. De ahí que el banco central controle el precio del dinero —el tipo de interés— con mucha más eficacia que su cantidad, y que la política monetaria se formule en tipos y no en agregados.",
             "La comprobación empírica llegó de la forma más contundente posible. Tras 2008, los bancos centrales multiplicaron la base monetaria mediante compras masivas de activos, y quienes leían el multiplicador como mecanismo predijeron una explosión del dinero y de los precios. **No ocurrió**: las reservas se acumularon en el banco central sin transformarse en crédito, porque no había demanda solvente ni apetito de riesgo, y el multiplicador observado se desplomó. No es que la fórmula fallara: es que **nunca fue una relación estable**, sino el cociente entre dos magnitudes que se mueven por motivos distintos.",
-            "Con esa cautela, la relación entre dinero y precios sigue siendo importante a largo plazo. La **teoría cuantitativa** parte de una identidad —el gasto total es el dinero multiplicado por su velocidad de circulación— y se convierte en teoría al suponer que la velocidad es estable y la producción viene dada por el lado de la oferta. Bajo esos supuestos, **el crecimiento del dinero por encima del de la producción se traduce en inflación**. Es una descripción razonable de los episodios de inflación muy alta y sostenida, donde siempre hay financiación monetaria detrás; y es una guía pobre a corto plazo, porque **la velocidad no es estable en absoluto**, lo que explica por qué los bancos centrales abandonaron los objetivos de agregados monetarios.",
+            "Con esa cautela, la relación entre dinero y precios sigue siendo importante a largo plazo. La **teoría cuantitativa** parte de una identidad —el gasto total es el dinero multiplicado por su velocidad de circulación— y se convierte en teoría al suponer que la velocidad es estable y la producción viene dada por el lado de la oferta. Bajo esos supuestos, **el crecimiento del dinero por encima del de la producción se traduce en inflación**. Es una descripción razonable de los episodios de inflación muy alta y sostenida, a menudo asociados a financiación monetaria; y es una guía pobre a corto plazo, porque **la velocidad no es estable en absoluto**, lo que explica por qué los bancos centrales abandonaron los objetivos de agregados monetarios.",
           ],
         },
       ],
@@ -42,7 +42,7 @@ export default {
             { nom: "Multiplicador monetario", sub: "Identidad contable, no mecanismo.", cols: ["$m = \\dfrac{1+c}{c+r}$"] },
             { nom: "Creación de dinero por crédito", sub: "El préstamo crea el depósito.", cols: ["Activo: préstamo · Pasivo: depósito"] },
             { nom: "Ecuación cuantitativa", sub: "Identidad; teoría al fijar V e Y.", cols: ["$M \\cdot V = P \\cdot Y$"] },
-            { nom: "En tasas de variación", sub: "Válida a largo plazo y con V estable.", cols: ["$g_M + g_V = \\pi + g_Y$"] },
+            { nom: "En tasas de variación", sub: "Exacta en tasas logarítmicas. Aproximada en tasas ordinarias.", cols: ["$g_M + g_V = \\pi + g_Y$"] },
             { nom: "Velocidad de circulación", sub: "El supuesto que falla a corto plazo.", cols: ["$V = \\dfrac{PY}{M}$"] },
           ],
         },
@@ -89,7 +89,7 @@ export default {
               puntos: [[1, 100], [2, 103], [3, 108], [4, 112], [5, 116], [6, 120], [7, 125], [8, 130], [9, 136], [10, 142], [11, 148], [12, 153]],
             },
           ],
-          nota: "Perfil estilizado de lo ocurrido tras las compras masivas de activos. **La base monetaria casi se cuadruplica y la cantidad de dinero crece poco más de un 50 %.** El multiplicador implícito, que era 4 al principio, cae por debajo de 1,6: no porque la fórmula esté mal, sino porque **nunca describió un mecanismo**. Las reservas creadas se quedaron depositadas en el banco central en lugar de convertirse en crédito, porque lo que faltaba no eran reservas sino demanda solvente y disposición a asumir riesgo. Quien leyó el multiplicador como una ley predijo una inflación que no llegó.",
+          nota: "Perfil estilizado de lo ocurrido tras las compras masivas de activos. **La base monetaria casi se cuadruplica y la cantidad de dinero crece poco más de un 50 %.** El multiplicador implícito, que era 4 al principio, cae por debajo de 1,6: no porque la fórmula esté mal, sino porque **nunca describió un mecanismo**. Partiendo de un multiplicador de 4, el cociente final vale 4 × 153/395 ≈ 1,55. Los bancos usan las reservas para liquidar pagos. Cuando se transfiere un depósito a otro banco, las reservas cambian de entidad, sin que por ello disminuya su total. El gráfico por sí solo no identifica la causa de la evolución del crédito.",
         },
         {
           tipo: "tabla",
@@ -148,9 +148,9 @@ export default {
           ],
           lista: [
             "Los agregados monetarios no son parte de la contabilidad nacional sino de las **estadísticas monetarias y financieras** del banco central. El **M3** de la zona euro incluye efectivo, depósitos a la vista, depósitos a plazo hasta dos años y algunos instrumentos negociables, y su definición es una convención estadística revisable.",
-            "En las **cuentas financieras** del SEC, el dinero aparece como instrumento: efectivo y depósitos (F.2) en el activo de quien lo tiene y en el pasivo de las instituciones financieras (S.12). Que un depósito sea a la vez activo de uno y pasivo de otro es exactamente lo que muestra el caso práctico.",
+            "En las **cuentas financieras** del SEC, el dinero aparece como instrumento: efectivo y depósitos (F.2) como operación, y AF.2 como saldo, en el activo de quien lo tiene y en el pasivo de las instituciones financieras (S.12). Que un depósito sea a la vez activo de uno y pasivo de otro es exactamente lo que muestra el caso práctico.",
             "El **crédito no es producción**: conceder un préstamo no genera PIB. Lo que genera valor añadido es el **servicio de intermediación**, medido en el SEC mediante los servicios de intermediación financiera medidos indirectamente (SIFMI), calculados a partir del diferencial entre tipos de activo y de pasivo. Es una de las estimaciones más discutidas del sistema.",
-            "La **posición financiera neta** de cada sector —activos financieros menos pasivos— es donde se ve la acumulación de deuda que el crédito genera, y es la magnitud que hizo falta vigilar tras 2008. Se relaciona con los saldos sectoriales de la ficha 1.06.",
+            "La deuda bruta de cada sector permite ver el endeudamiento que puede pasar inadvertido en su **posición financiera neta** si crecen simultáneamente activos y pasivos. Se relaciona con los saldos sectoriales de la ficha 1.06.",
             "Y el **señoreaje** —el rendimiento que obtiene el emisor por poner dinero en circulación— se registra en las cuentas del banco central y acaba transferido al Estado, que es la contrapartida contable del impuesto inflacionario de la ficha 3.02.",
           ],
           cierre:
@@ -212,23 +212,23 @@ export default {
               ],
             },
             {
-              q: "El banco central multiplica por cinco la base monetaria y la inflación no se mueve. ¿Cómo se explica?",
+              q: "El banco central multiplica por cinco la base monetaria y la inflación no se mueve. ¿Qué mecanismo podría explicarlo?",
               opciones: [
-                "Porque las reservas no se han convertido en crédito ni gasto",
+                "Porque las reservas adicionales no han inducido más crédito ni gasto",
                 "Con retardo: la inflación llegará más tarde",
                 "Porque la velocidad de circulación es constante y compensa",
                 "Porque la base monetaria no forma parte de la oferta monetaria",
               ],
               correcta: 0,
               porque: [
-                "Si las reservas se quedan depositadas en el banco central por falta de demanda solvente, no hay crédito nuevo ni gasto nuevo. La base solo se convierte en dinero cuando alimenta crédito. Si se queda parada en el balance del banco central, no llega a la economía real.",
+                "Más reservas no obligan a los bancos a conceder préstamos. Si no hay demanda solvente o los riesgos son altos, la expansión de la base puede coexistir con un gasto agregado estable.",
                 "El retardo existe, pero no explica una ausencia de efecto sostenida durante años, que es lo observado tras 2008.",
                 "Es al contrario: la velocidad no es constante y precisamente cae en las crisis, lo que amortigua el efecto de la expansión.",
-                "La base sí forma parte de la oferta monetaria —el efectivo lo está— pero eso no es lo que explica la ausencia de inflación.",
+                "La base y la oferta monetaria comparten el efectivo en manos del público pero eso no es lo que explica la ausencia de inflación.",
               ],
             },
             {
-              q: "Los hogares amortizan más préstamos de los que suscriben. ¿Qué le pasa a la cantidad de dinero?",
+              q: "Los hogares amortizan con depósitos más principal de préstamos bancarios del que contratan. El resto de las operaciones no cambia. ¿Qué le pasa a la cantidad de dinero?",
               opciones: [
                 "Depende de lo que haga el banco central con la base monetaria",
                 "Aumenta, porque los bancos disponen de más fondos",
@@ -239,7 +239,7 @@ export default {
               porque: [
                 "El banco central puede compensarlo, pero el efecto directo de la amortización es contractivo con independencia de lo que haga.",
                 "El banco no gana fondos: su balance encoge por los dos lados a la vez.",
-                "El proceso es simétrico al de creación: si el crédito crea depósitos, devolverlo los destruye. Una economía desapalancándose ve contraerse su masa monetaria.",
+                "El proceso es simétrico al de creación: si el crédito crea depósitos, devolverlo los destruye. En este supuesto, la amortización neta reduce los depósitos.",
                 "Volvería a prestarse si el banco fuera un intermediario de fondos ajenos. Pero la amortización cancela a la vez el activo y el pasivo.",
               ],
             },

@@ -7,7 +7,7 @@ export default {
   bloque: "Fiscalidad española",
   tiempo: "5 h",
   nucleo:
-    "El mínimo personal y familiar no resta de la base: se grava aparte a la misma escala y el resultado se descuenta de la cuota. Ese rodeo, que parece un tecnicismo, es lo que hace que el mínimo valga lo mismo para todos en vez de valer más cuanto más se gana.",
+    "Con base general suficiente, el mínimo personal y familiar se valora a los primeros tipos de la tarifa. El ahorro depende del importe del mínimo y de las escalas aplicables.",
   requiere: "17.02 IRPF I · 17.01 El tributo",
   abre: "17.07 No residentes · 10.11 Distribución de la renta",
   secciones: [
@@ -19,12 +19,12 @@ export default {
           items: [
             "De la base imponible a la **base liquidable** se llega restando las reducciones, que como vimos operan solo sobre la general: previsión social y pensiones compensatorias. La base liquidable del ahorro coincide prácticamente con la imponible. A partir de ahí el impuesto se bifurca: **la base liquidable general va a la escala progresiva y la del ahorro a su propia tarifa**, mucho más plana y con muchos menos tramos.",
             "**El mínimo personal y familiar es la pieza que más se explica mal de todo el impuesto.** Cuantifica la parte de renta destinada a satisfacer las necesidades básicas del contribuyente y de quienes dependen de él: un importe por contribuyente, incrementado por edad, más los mínimos por descendientes, por ascendientes y por discapacidad. Hasta aquí no hay sorpresa. La sorpresa es **cómo opera**: no se resta de la base imponible.",
-            "El mecanismo es un rodeo deliberado. Se aplica la escala a la base liquidable general **completa**, obteniendo una primera cuota. Después se aplica **la misma escala** al importe del mínimo personal y familiar, obteniendo una segunda cuota. Y la cuota íntegra es la **diferencia** entre ambas. El efecto es que el mínimo se descuenta valorado **a los tipos de los primeros tramos**, no al tipo marginal del contribuyente. Todo el mundo se ahorra la misma cantidad por el mismo mínimo, gane lo que gane.",
-            "Si el mínimo se restara de la base —como parece natural y como hacía la normativa anterior— su valor sería el mínimo multiplicado por el **tipo marginal**, y por tanto ahorraría mucho más a las rentas altas. El rodeo actual convierte un beneficio que sería regresivo en uno de cuantía igual para todos. **Es la ilustración más limpia del principio de la ficha 17.01**: dónde se coloca un beneficio fiscal decide a quién beneficia, y ese es un debate distributivo disfrazado de detalle técnico.",
+            "**Con base liquidable general suficiente**, se calculan las cuotas estatal y autonómica aplicando cada escala a esa base y restando la cuota que resulta de aplicar la misma escala al mínimo correspondiente. Si queda un remanente de mínimo, se tiene en cuenta en la base del ahorro según las reglas legales.",
+            "En una reducción hipotética de la base, el ahorro sería la suma del impuesto evitado en los tramos afectados. Solo coincide con mínimo por tipo marginal si toda la reducción cae en un mismo tramo.",
             "La escala general está **partida en dos mitades**: una **estatal** y otra **autonómica**, y las comunidades tienen competencia para fijar la suya. De ahí que la cuota de dos contribuyentes idénticos difiera según dónde residan, y de ahí también que la comparación de tipos entre comunidades sea un asunto político recurrente. La base del ahorro tiene también su parte estatal y autonómica, pero con una tarifa común mucho más homogénea.",
-            "De la cuota íntegra a la **cuota líquida** se llega restando las **deducciones**. Las estatales incluyen las de donativos, las de inversión en empresas de nueva creación, las de maternidad y familia numerosa —que además son cobrables por anticipado— y el régimen transitorio de la deducción por vivienda habitual, cerrado a adquisiciones anteriores a 2013. Y sobre ellas se superponen las **deducciones autonómicas**, muy numerosas y muy dispares, que son la vía por la que cada comunidad hace política propia dentro del impuesto.",
+            "Las deducciones de las cuotas íntegras comprenden, entre otras, donativos y deducciones autonómicas. Las de maternidad y familia numerosa se aplican posteriormente sobre la cuota diferencial y pueden ser objeto de abono anticipado.",
             "Finalmente, de la cuota líquida a la **cuota diferencial** se descuentan las **retenciones y los pagos a cuenta** ya soportados durante el año. El sistema de retenciones cumple tres funciones: adelanta la recaudación al Tesoro, reparte el esfuerzo del contribuyente a lo largo del año y proporciona a la Administración una información masiva de terceros que es la base del borrador. Una retención excesiva no es un impuesto mayor sino un préstamo sin interés al Estado que se devuelve al declarar; una insuficiente, un pago aplazado.",
-            "En **gestión**, la obligación de declarar tiene umbrales que dependen del número de pagadores y del tipo de renta, con la particularidad de que **un segundo pagador rebaja mucho el umbral**: quien ha cambiado de empleo o ha cobrado una prestación puede quedar obligado con una renta modesta, porque cada pagador retuvo sin conocer lo que pagaba el otro. La Administración pone a disposición un **borrador** con los datos que ya tiene, y conviene tratarlo como un punto de partida: contiene lo que terceros han informado, no lo que solo el contribuyente sabe.",
+            "En **gestión**, la obligación de declarar tiene umbrales que dependen del número de pagadores y del tipo de renta, con la particularidad de que **un segundo pagador puede reducir el umbral según la cuantía y el supuesto del art. 96 LIRPF**: quien ha cambiado de empleo o ha cobrado una prestación puede quedar obligado con una renta modesta, porque cada pagador retuvo sin conocer lo que pagaba el otro. La Administración pone a disposición un **borrador** con los datos que ya tiene, y conviene tratarlo como un punto de partida: contiene lo que terceros han informado, no lo que solo el contribuyente sabe.",
           ],
         },
         {
@@ -32,10 +32,10 @@ export default {
           cabecera: ["Fase", "Operación", "Consecuencia"],
           filas: [
             { nom: "Base liquidable", sub: "Reducciones sobre la base general.", cols: ["BI − previsión social − pensiones compensatorias", "Su valor depende del tipo marginal"] },
-            { nom: "Cuota íntegra", sub: "El rodeo del mínimo personal y familiar.", cols: ["Escala(BL) − Escala(mínimo)", "El mínimo vale igual para todos"] },
-            { nom: "Cuota líquida", sub: "Deducciones estatales y autonómicas.", cols: ["CI − deducciones", "Su valor no depende de la renta"] },
+            { nom: "Cuota íntegra", sub: "El rodeo del mínimo personal y familiar.", cols: ["Escala(BL) − Escala(mínimo)", "Misma tarifa y mínimo cubierto"] },
+            { nom: "Cuota líquida", sub: "Deducciones estatales y autonómicas.", cols: ["CI − deducciones", "Sujetas a requisitos y límites"] },
             { nom: "Cuota diferencial", sub: "Lo ya ingresado durante el año.", cols: ["CL − retenciones − pagos a cuenta", "A ingresar o a devolver"] },
-            { nom: "Resultado", sub: "Devolver no es ganar.", cols: ["Ingreso o devolución", "Una devolución alta solo dice que se retuvo de más"] },
+            { nom: "Resultado", sub: "Devolver no es ganar.", cols: ["Ingreso o devolución", "Puede incluir deducciones reembolsables"] },
           ],
           nota: "La última fila corrige un malentendido muy extendido: **que salga a devolver no significa que se pague menos impuesto**. El impuesto es la cuota líquida; la diferencial solo dice si lo adelantado durante el año fue mucho o poco.",
         },
@@ -51,11 +51,11 @@ export default {
             { nom: "Cuota íntegra general", sub: "El mínimo se grava a la misma escala y se resta.", cols: ["$\\mathrm{CI} = T(\\mathrm{BLG}) - T(\\mathrm{MPF})$"] },
             { nom: "Ahorro que produce el mínimo", sub: "No depende del tipo marginal del contribuyente.", cols: ["Ahorro $= T(\\mathrm{MPF})$"] },
             { nom: "Si el mínimo restara de la base", sub: "La alternativa que la ley descartó.", cols: ["$\\mathrm{CI}' = T(\\mathrm{BLG} - \\mathrm{MPF})$"] },
-            { nom: "Diferencia entre ambos métodos", sub: "Positiva siempre que haya progresividad.", cols: ["$\\mathrm{CI} - \\mathrm{CI}' \\geq 0$"] },
+            { nom: "Diferencia entre ambos métodos", sub: "Puede ser cero dentro del primer tramo.", cols: ["$\\mathrm{CI} - \\mathrm{CI}' \\geq 0$"] },
             { nom: "Cuota líquida", sub: "Deducciones estatales más autonómicas.", cols: ["CL = CI − deducciones"] },
             { nom: "Cuota diferencial", sub: "Puede ser negativa: entonces se devuelve.", cols: ["CD = CL − retenciones − pagos a cuenta"] },
           ],
-          nota: "La cuarta línea es el resultado que hay que retener: con una tarifa progresiva, el método del mínimo **siempre** recauda igual o más que restarlo de la base, y la diferencia crece con la renta. Es un mecanismo de progresividad escondido en un tecnicismo de cálculo.",
+          nota: "La fórmula supone una única tarifa progresiva con tipos marginales no decrecientes, mínimo íntegramente cubierto por la base general y sin otros ajustes. La diferencia es no negativa y puede ser cero.",
         },
       ],
     },
@@ -149,7 +149,7 @@ export default {
             },
             {
               q: "¿Por qué la ley grava el mínimo personal aparte en vez de restarlo de la base?",
-              a: "Porque así el mínimo se descuenta valorado a los tipos de los primeros tramos y produce el mismo ahorro para todos —1.054,50 € en el ejemplo—. Restado de la base valdría el mínimo por el tipo marginal, y ahorraría 1.665 € a quien esté en el 30 % y más de 2.600 € a quien esté en el 47 %.",
+              a: "En la tarifa simplificada se restan 1.054,50 €, el impuesto de los primeros tramos sobre el mínimo. La reducción hipotética de la base ahorraría 1.665 € porque los 5.550 € se retirarían íntegramente del tramo del 30 %.",
             },
             {
               q: "A un contribuyente le sale a devolver 900 €. ¿Ha pagado menos impuesto que otro al que le sale a ingresar?",
@@ -184,7 +184,7 @@ export default {
               porque: [
                 "No es una deducción en cuota al uso: se calcula aplicándole la escala, que es lo que lo distingue.",
                 "Es lo que parece natural, lo que hacía la normativa anterior y lo que da una cuota menor: en el ejemplo, 610,50 € menos.",
-                "Ese rodeo hace que el mínimo valga lo mismo para todos —los tipos de los primeros tramos— en vez de valer el tipo marginal de cada uno.",
+                "Con la misma tarifa, mínimo y base suficiente, se descuenta el impuesto correspondiente a los primeros tramos.",
                 "No hay ninguna proporción sobre el tipo medio: se aplica la tarifa completa al importe del mínimo.",],
             },
             {
@@ -202,17 +202,17 @@ export default {
                 "No se puede saber: el impuesto es la cuota líquida, no la diferencial. La diferencial compara la cuota con lo ya retenido. Para saber quién soporta más carga hay que mirar la cuota líquida de cada uno.",],
             },
             {
-              q: "Un trabajador cambia de empresa a mitad de año, con 11.000 € de un pagador y 10.000 € de otro. ¿Qué ocurre?",
+              q: "Un trabajador percibe 11.000 € y 10.000 € de dos empresas que calculan separadamente sus retenciones. ¿Qué puede ocurrir al declarar?",
               opciones: [
                 "Que tributa a un tipo superior por tener dos pagadores",
                 "Que puede repartir la renta entre los dos pagadores y aplicar dos veces el mínimo",
-                "Que cada pagador retuvo de menos y la diferencia sale al declarar",
+                "Que las retenciones conjuntas sean insuficientes y haya que ingresar la diferencia",
                 "Que queda exento de declarar por no superar los 22.000 € con un solo pagador",],
               correcta: 2,
               porque: [
                 "El tipo depende de la renta total, no del número de pagadores: paga lo mismo que quien gane 21.000 € con un pagador único.",
                 "El mínimo personal es único por contribuyente y no se multiplica por el número de pagadores.",
-                "Que cada pagador retuvo como si fuera el único, así que faltará retención y la regularización llega al declarar. Por eso la ley rebaja mucho el umbral de la obligación de declarar cuando hay más de un pagador: para que esa diferencia aflore.",
+                "Cada pagador puede desconocer los ingresos del otro. El resultado depende de las retenciones efectivas y de las circunstancias personales. Tener dos pagadores no eleva por sí mismo la tarifa.",
                 "El umbral de 22.000 € rige para un solo pagador; con varios, el aplicable es muy inferior.",],
             },
             {

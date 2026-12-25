@@ -17,10 +17,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Una sociedad de capital tiene dos órganos necesarios y sus funciones no se solapan.** La **junta general** es la reunión de los socios y es el órgano **soberano**: decide lo esencial y lo estructural. El **órgano de administración** gestiona y representa: hace funcionar la empresa todos los días y la vincula frente a terceros. La junta no administra y los administradores no deciden lo esencial, y esa separación es deliberada.",
-            "**Las competencias de la junta son una lista tasada y todas ellas comparten un rasgo: afectan a la posición del socio o a la estructura de la sociedad.** Aprobar las cuentas anuales y decidir la aplicación del resultado; nombrar y separar administradores; modificar los estatutos; aumentar o reducir capital; transformar, fusionar, escindir o trasladar el domicilio al extranjero; disolver; y aprobar la adquisición o enajenación de activos esenciales, entendiendo por tales, con una presunción legal, los que superen el 25 % del valor de los activos del último balance. Todo lo demás corresponde a los administradores.",
-            "**La junta no es una reunión que pueda convocarse de cualquier manera, y las formalidades no son adorno: protegen al socio minoritario.** Debe convocarse con la antelación, el medio y el contenido que la ley exige, con **orden del día** que delimita lo que puede tratarse, y con un **derecho de información** que permite al socio pedir aclaraciones antes y durante la sesión. Hay una junta **ordinaria** que debe celebrarse dentro de los seis primeros meses del ejercicio para aprobar las cuentas, y **extraordinarias** para lo demás. Y existe la **junta universal**, que puede celebrarse sin convocatoria previa si está presente todo el capital y todos aceptan por unanimidad el orden del día: es la fórmula habitual en sociedades pequeñas.",
-            "**Los acuerdos se adoptan por mayoría, pero la mayoría de qué es una cuestión con enjundia.** En la limitada se cuenta sobre **votos**, con un mínimo de un tercio del capital para los acuerdos ordinarios y mayorías reforzadas para los estructurales; en la anónima se cuenta sobre **capital presente o representado**, con quórums de constitución distintos según el asunto. Los estatutos pueden reforzar las mayorías, pero **no pueden exigir unanimidad**, porque eso convertiría a cualquier socio en titular de un derecho de veto y bloquearía la sociedad.",
+            "**La junta general decide sobre las materias reservadas por la ley y los estatutos.** El órgano de administración gestiona y representa. Según el artículo 161 LSC, salvo disposición estatutaria contraria, la junta puede impartir instrucciones o someter decisiones de gestión a su autorización. Se conserva el régimen de representación del artículo 234.",
+            "**Las competencias de la junta incluyen asuntos que afectan a la posición del socio o a la estructura de la sociedad.** Aprobar las cuentas anuales y decidir la aplicación del resultado; nombrar y separar administradores; modificar los estatutos; aumentar o reducir capital; transformar, fusionar, escindir o trasladar el domicilio al extranjero; disolver; y aprobar la adquisición o enajenación de activos esenciales, entendiendo por tales, con una presunción legal, los que superen el 25 % del valor de los activos del último balance. Los estatutos pueden reservar otras materias a la junta.",
+            "**La junta no es una reunión que pueda convocarse de cualquier manera, y las formalidades no son adorno: protegen al socio minoritario.** Debe convocarse con la antelación, el medio y el contenido que la ley exige, con **orden del día** que delimita lo que puede tratarse, y con un **derecho de información** que permite al socio pedir aclaraciones antes y durante la sesión. Hay una junta **ordinaria** que debe celebrarse dentro de los seis primeros meses del ejercicio para aprobar las cuentas, y **extraordinarias** para lo demás. Y existe la **junta universal**, que puede celebrarse sin convocatoria previa si está presente o representado todo el capital y todos aceptan unánimemente la celebración y el orden del día: es la fórmula habitual en sociedades pequeñas.",
+            "**Mayoría ordinaria.** En la SL se exige mayoría de votos válidamente emitidos y al menos un tercio de todos los votos correspondientes a las participaciones. En la SA han de existir más votos a favor que en contra del capital presente o representado, con el quórum exigible. Hay reglas reforzadas para ciertas decisiones. En una SL los estatutos no pueden imponer la unanimidad como regla general.",
             "**El órgano de administración puede estructurarse de cuatro maneras, y la elección tiene consecuencias prácticas grandes.** Administrador **único**; **varios solidarios**, cada uno de los cuales puede actuar por sí; **varios mancomunados**, que deben actuar conjuntamente; o **consejo de administración**, que decide colegiadamente y que es obligatorio a partir de cierto número de miembros. En la limitada los estatutos pueden prever varias formas alternativas y la junta elegir entre ellas sin modificar estatutos, flexibilidad que la anónima no tiene.",
             "**La distinción entre gestión y representación es la que más se confunde y la que más importa frente a terceros.** La **gestión** es interna: cómo se organiza la administración, qué límites le pone la junta, qué autorizaciones necesita. La **representación** es externa: el poder de vincular a la sociedad. Y el punto clave es que el poder de representación de los administradores **se extiende a todo lo comprendido en el objeto social**, de modo que cualquier limitación estatutaria de sus facultades, aunque esté inscrita, **es ineficaz frente al tercero de buena fe**. Un administrador que firma un contrato prohibiéndoselo los estatutos vincula igualmente a la sociedad; lo que ocurre es que responde frente a ella por haberlo hecho.",
             "**Esa asimetría no es un descuido sino la aplicación de la lógica de la ficha 14.01: el tráfico exige que el tercero no tenga que auditar el reglamento interno de su contraparte.** Y explica de paso el diseño entero del gobierno corporativo: como no se puede proteger a la sociedad limitando el poder externo del administrador, hay que protegerla por otras vías —deberes, responsabilidad, control de la junta, separación libre en cualquier momento—. Eso es exactamente lo que desarrolla la ficha siguiente.",
@@ -39,8 +39,8 @@ export default {
             { nom: "Rasgo común de las competencias de la junta", sub: "Por eso son lista tasada.", cols: ["afectan al socio o a la estructura"] },
             { nom: "Activos esenciales", sub: "Presunción legal.", cols: ["> 25 % del activo del último balance"] },
             { nom: "Junta ordinaria", sub: "La del calendario.", cols: ["dentro de los 6 primeros meses del ejercicio"] },
-            { nom: "Junta universal", sub: "La fórmula de las sociedades pequeñas.", cols: ["todo el capital presente y unanimidad sobre el orden del día"] },
-            { nom: "Cómo se cuenta la mayoría", sub: "Difiere entre formas.", cols: ["limitada por votos · anónima por capital"] },
+            { nom: "Junta universal", sub: "La fórmula de las sociedades pequeñas.", cols: ["todo el capital y aceptación unánime de la reunión"] },
+            { nom: "Cómo se cuenta la mayoría", sub: "Difiere entre formas.", cols: ["SL con mínimo de votos · SA con quórum"] },
             { nom: "Límite a las mayorías reforzadas", sub: "Evita el bloqueo.", cols: ["los estatutos no pueden exigir unanimidad"] },
             { nom: "Formas del órgano", sub: "Con flexibilidad extra en la limitada.", cols: ["único · solidarios · mancomunados · consejo"] },
             { nom: "Gestión frente a representación", sub: "Interna frente a externa.", cols: ["organizarse · vincular a la sociedad"] },
@@ -63,7 +63,7 @@ export default {
           cabecera: ["Decisión", "Importe", "¿Quién decide?", "Por qué"],
           filas: [
             ["Contratar a un director comercial", "—", "Administrador", "Gestión ordinaria"],
-            ["Comprar maquinaria", "300.000 €", "Administrador", "7,5 % del activo: no es esencial"],
+            ["Comprar maquinaria", "300.000 €", "Administrador", "7,5 % del activo: se supone no esencial"],
             ["Vender la nave principal", "1.400.000 €", "Junta general", "35 % del activo: se presume esencial"],
             ["Aprobar las cuentas del ejercicio", "—", "Junta general", "Competencia indelegable de la junta"],
             ["Repartir dividendo", "—", "Junta general", "Aplicación del resultado"],
@@ -71,7 +71,7 @@ export default {
             ["Trasladar el domicilio social al extranjero", "—", "Junta general", "Modificación estructural"],
             { celdas: ["Cesar al administrador único", "—", "Junta general", "En cualquier momento y aunque no conste en el orden del día"], clase: "total" },
           ],
-          nota: "La tercera fila es la que separa las dos columnas: **el mismo tipo de operación cambia de órgano según su tamaño relativo**. Vender por 300.000 € es gestión; vender por 1.400.000 € es una decisión de los socios, porque supera el 25 % del activo y la ley presume que altera la estructura de la empresa. Y la última fila recoge una regla singular que conviene retener: **la separación del administrador puede acordarla la junta en cualquier momento, sin causa y aunque el asunto no figure en el orden del día**. Es la contrapartida de que su poder de representación sea prácticamente ilimitado hacia fuera.",
+          nota: "La venta supera el umbral de presunción de activo esencial. La junta puede separar al administrador aunque el cese no figure en el orden del día.",
         },
         {
           tipo: "grafico",
@@ -93,7 +93,7 @@ export default {
             { x: 1400, y: 0.75, texto: "venta de la nave: 1.400", ancla: "middle" },
             { x: 20, y: 0.25, texto: "La misma clase de operación cambia de órgano al cruzar el umbral del activo esencial.", ancla: "start" },
           ],
-          nota: "El umbral del **25 % del activo del último balance** convierte una decisión de gestión en una decisión de los socios sin que cambie la naturaleza de la operación: comprar por 300.000 € es administrar, vender por 1.400.000 € es alterar la estructura de la empresa. Conviene retener que el umbral es **relativo al balance**, de modo que la misma operación puede estar a un lado u otro según el tamaño de la sociedad, y que se mide sobre el **último balance aprobado**, no sobre la situación actual.",
+          nota: "El 25 % del último balance aprobado asciende a 1.000.000 €. Superarlo origina una presunción que admite prueba en contrario. Un activo de menor valor también puede ser esencial por su función.",
         },
         {
           tipo: "parrafos",
@@ -107,8 +107,8 @@ export default {
           filas: [
             ["¿Queda vinculada la sociedad frente al vendedor?", "Sí, por los 900.000 €", "El poder de representación cubre todo el objeto social"],
             ["¿Importa que la limitación estuviera inscrita?", "No", "Las limitaciones de facultades son ineficaces frente a terceros"],
-            ["¿Y si el vendedor conocía la limitación y el incumplimiento?", "Puede decaer la protección", "La buena fe es el presupuesto de toda la construcción"],
-            ["¿Responde el administrador frente a la sociedad?", "Sí", "Ha infringido un deber interno y responde del daño"],
+            ["¿Y si el vendedor conocía la limitación y el incumplimiento?", "El conocimiento no basta por sí solo", "Art. 234 LSC. Distíngase de la actuación fraudulenta"],
+            ["¿Responde el administrador frente a la sociedad?", "Si se acredita daño imputable", "Ha infringido un deber interno y responde del daño"],
             { celdas: ["¿Puede la junta cesarlo?", "Sí, inmediatamente y sin causa", "Separación libre en cualquier momento"], clase: "total" },
           ],
           nota: "Las cinco respuestas se derivan de una sola idea: **el ordenamiento sacrifica la protección de la sociedad para proteger la seguridad del tráfico, y compensa a la sociedad por dentro**. No puede impedir que su administrador la vincule, pero puede exigirle responsabilidad y echarlo el mismo día. Quien viene de la contabilidad reconocerá el patrón: es la misma lógica del Registro de la ficha 14.01, según la cual lo que un tercero no puede razonablemente conocer no debe perjudicarle.",
@@ -137,7 +137,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Creer que los socios pueden dar instrucciones vinculantes sobre la gestión diaria", d: "La junta decide lo esencial y lo estructural, no cómo se administra. Puede impartir instrucciones o someter decisiones a autorización si los estatutos lo prevén, pero no sustituye al órgano de administración, y sus limitaciones no afectan al poder de representación frente a terceros." },
+            { t: "Exigir una habilitación estatutaria para dar instrucciones", d: "Salvo prohibición estatutaria, el artículo 161 LSC permite a la junta impartir instrucciones. Se preserva la representación frente a terceros." },
             { t: "Pensar que una limitación estatutaria de facultades protege a la sociedad frente a terceros", d: "No la protege, aunque esté inscrita. El poder de representación se extiende a todo lo comprendido en el objeto social, así que el administrador vincula a la sociedad aunque infrinja el límite. Lo que ocurre es que responde frente a ella y puede ser cesado inmediatamente." },
             { t: "Confundir gestión con representación", d: "La gestión es interna —cómo se organiza la administración y qué límites tiene— y la representación es externa —el poder de vincular a la sociedad—. Casi todos los errores de esta materia consisten en trasladar al plano externo una regla que solo opera en el interno." },
             { t: "Olvidar el umbral del activo esencial", d: "Una operación que supere el 25 % del valor de los activos del último balance se presume esencial y corresponde a la junta. El mismo tipo de decisión cambia de órgano según su tamaño relativo, y ese cambio no depende de lo que digan los estatutos." },
@@ -190,48 +190,48 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Los socios de una limitada quieren imponer al administrador a qué proveedor comprar. ¿Pueden?",
+              q: "¿Puede la junta de una SL impartir instrucciones lícitas al administrador sobre la elección de proveedor?",
               opciones: [
-                "No, salvo que los estatutos permitan a la junta dar instrucciones",
+                "Sí, salvo disposición contraria de los estatutos",
                 "No: ni siquiera los estatutos pueden atribuir a la junta ninguna intervención en la gestión",
-                "Sí, si el acuerdo se adopta por mayoría reforzada",
+                "Sí, pero solo si se adopta por mayoría reforzada",
                 "Sí: la junta es el órgano soberano y puede decidir sobre cualquier materia",
               ],
               correcta: 0,
               porque: [
-                "La junta decide lo esencial y lo estructural, no cómo se administra, salvo que los estatutos prevean instrucciones o autorizaciones. El reparto es la frontera que ordena todo el gobierno de la sociedad. Y aunque la junta imparta instrucciones, el administrador sigue vinculando a la sociedad frente a terceros.",
-                "Sí pueden: la ley permite que los estatutos prevean instrucciones o sometan decisiones a autorización de la junta.",
-                "La mayoría con que se adopte un acuerdo no amplía las competencias del órgano que lo adopta.",
+                "El artículo 161 LSC permite dar instrucciones salvo que los estatutos lo excluyan. Ello no altera la representación frente a terceros.",
+                "La intervención es posible incluso sin habilitación estatutaria expresa.",
+                "El artículo 161 no exige por sí mismo una mayoría reforzada.",
                 "La soberanía de la junta no la convierte en órgano de gestión: la ley reparte competencias entre los dos órganos.",
               ],
             },
             {
               q: "¿Qué es una junta universal?",
               opciones: [
-                "La que reúne a todo el capital sin necesidad de convocatoria",
+                "La que reúne todo el capital presente o representado y acepta unánimemente su celebración sin convocatoria",
                 "La que adopta acuerdos por unanimidad de los asistentes",
                 "La junta ordinaria anual, por ser obligatoria para todas las sociedades",
                 "La convocada por el registrador mercantil a instancia de un socio minoritario",
               ],
               correcta: 0,
               porque: [
-                "La que se celebra con todo el capital presente y con acuerdo unánime sobre el orden del día, sin necesidad de convocatoria previa. Es lo que permite a las sociedades pequeñas funcionar sin el aparato formal de las convocatorias: si están todos y todos aceptan tratar los asuntos, la junta es válida.",
-                "La unanimidad se exige sobre el orden del día, no sobre los acuerdos, que se adoptan por las mayorías ordinarias.",
+                "El artículo 178 LSC exige todo el capital presente o representado y aceptación unánime de la reunión.",
+                "La unanimidad para constituirse no exige votar unánimemente cada acuerdo.",
                 "La ordinaria es la que debe celebrarse dentro de los seis primeros meses del ejercicio para aprobar cuentas; puede ser universal o no.",
                 "Esa es la convocatoria judicial o registral, un supuesto distinto.",
               ],
             },
             {
-              q: "¿Cómo se calculan las mayorías en la junta de una limitada y en la de una anónima?",
+              q: "¿Cómo se aprueba un acuerdo ordinario sin refuerzo estatutario en la SL y la SA?",
               opciones: [
-                "En la limitada por votos y en la anónima por capital",
+                "SL por mayoría de votos válidos con mínimo de un tercio del total y SA por más votos favorables que contrarios con quórum",
                 "En ambas por número de socios, un socio un voto",
                 "En la limitada por capital y en la anónima por votos",
                 "En ambas por capital presente en la reunión",
               ],
               correcta: 0,
               porque: [
-                "En la limitada por votos correspondientes a las participaciones y en la anónima por capital. Es un matiz que rara vez se recuerda y que puede cambiar el resultado de una votación cuando existen participaciones con voto plural o privilegios.",
+                "Los artículos 198 y 201 LSC regulan las mayorías. En la SL no se computan votos en blanco. La SA exige también la válida constitución de la junta.",
                 "Un socio un voto es el criterio de las cooperativas, no el de las sociedades de capital.",
                 "Es exactamente el cruce contrario al correcto.",
                 "La anónima sí computa por capital; la limitada no usa el mismo criterio.",

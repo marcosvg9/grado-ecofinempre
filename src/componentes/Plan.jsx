@@ -53,7 +53,7 @@ function TarjetaRepaso({ preguntas, repaso, estudiados, irARepaso }) {
   );
 }
 
-export default function Plan({ perfil, empresa, talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
+export default function Plan({ perfil, empresa, examenes=[], talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
   const campoArchivo = useRef(null);
   const [vista, setVista] = useState("bloques");
   const [busqueda, setBusqueda] = useState("");
@@ -99,6 +99,10 @@ export default function Plan({ perfil, empresa, talleres={}, historial, estudiad
         Contabilidad y Empresa
       </h1>
       <Invitacion historial={historial} estudiados={estudiados} perfil={perfil}/>
+      <div className="accesosEx">
+        <a href="#/progreso">Mi progreso <span>Resultados por bloque →</span></a>
+        <a href="#/examen">Exámenes <span>{examenes[0]?.fin===null?"Continuar intento":"General o por bloque"} →</span></a>
+      </div>
       <p className="lede">
         Elige un bloque por su número o abre una ficha desde el mapa. Los tonos más oscuros corresponden a los niveles avanzados.
       </p>
@@ -164,7 +168,7 @@ export default function Plan({ perfil, empresa, talleres={}, historial, estudiad
             if (archivo) importar(archivo);
           }}
         />
-        {(hechos > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
+        {(hechos > 0 || examenes.length > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
           <button className="botonMini" style={{ marginLeft: 0 }} onClick={reiniciar}>
             Empezar de cero
           </button>

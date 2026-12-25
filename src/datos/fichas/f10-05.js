@@ -7,7 +7,7 @@ export default {
   bloque: "Economía española y contabilidad nacional",
   tiempo: "4 h",
   nucleo:
-    "Todo impuesto distorsiona, y su coste de eficiencia crece con el cuadrado del tipo: duplicarlo lo cuadruplica. De ahí sale la única regla robusta del diseño fiscal —bases anchas y tipos bajos— y la razón de que la teoría de la imposición óptima choque de frente con lo que la equidad exige.",
+    "Cuando un impuesto abre una cuña en un mercado competitivo sin otras distorsiones, una aproximación local al exceso de gravamen es proporcional al cuadrado del tipo. La provisión de bienes públicos y la corrección de externalidades requieren además valorar beneficios sociales.",
   requiere: "1.04 Eficiencia y excedente · 10.03 Sistema fiscal español · 2.10 Fallos de mercado",
   abre: "10.04 Gasto público y pensiones · 1.10 Economía normativa · 10.06 SEC 2010",
   secciones: [
@@ -20,9 +20,9 @@ export default {
             "La pregunta de esta ficha es doble: **qué debe hacer el sector público** y **cómo debe financiarlo**. La primera se responde con la teoría de los fallos de mercado de la ficha 2.10, y la segunda con la teoría de la imposición óptima. Conviene tratarlas juntas porque el criterio que las une es el mismo: **comparar el beneficio de una intervención con su coste total**, incluido el coste de recaudar el dinero, que casi nunca se cuenta.",
             "**Un bien público puro tiene dos propiedades y ambas hacen falta.** Es **no rival** —que yo lo consuma no reduce lo que queda para ti— y **no excluible** —no se puede impedir su uso a quien no pague—. La defensa nacional, la estabilidad jurídica o la investigación básica cumplen ambas. La no rivalidad implica que **el coste marginal de un usuario adicional es cero**, y por tanto cobrar por él es ineficiente; la no exclusión implica que **nadie tiene incentivo a pagar voluntariamente**, y de ahí el problema del polizón. Juntas explican por qué el mercado los provee por debajo de lo deseable y por qué se financian con impuestos generales.",
             "**La condición de provisión óptima es de Samuelson y difiere de la de un bien privado.** Para un bien privado se iguala la disposición marginal a pagar de cada individuo con el coste marginal. Para uno público hay que **sumar las disposiciones a pagar de todos** e igualar esa suma al coste marginal, porque una unidad más beneficia a todos a la vez. La dificultad práctica es que esa suma no se observa: **nadie tiene incentivo a revelar cuánto valora un bien por el que va a pagar según lo que declare**, y ese problema de revelación de preferencias es el obstáculo real de cualquier procedimiento de decisión colectiva.",
-            "**La segunda mitad de la ficha empieza con un hecho incómodo: todo impuesto distorsiona**, salvo los que gravan algo perfectamente inelástico o que corrigen una externalidad. La razón está en la ficha 1.03: el impuesto abre una cuña entre lo que paga el comprador y lo que recibe el vendedor, y algunas transacciones que habrían beneficiado a ambos dejan de producirse. Esa pérdida —el **exceso de gravamen**— **no la recauda nadie**: es riqueza que simplemente no se genera. Y su magnitud depende de las elasticidades: cuanto más fácil sea escapar del impuesto cambiando de comportamiento, mayor la pérdida.",
-            "**La propiedad decisiva es que el exceso de gravamen crece con el cuadrado del tipo.** Duplicar un tipo cuadruplica la pérdida de eficiencia. De ahí se sigue la única recomendación verdaderamente robusta de toda la teoría fiscal: **es mejor recaudar lo mismo con muchos impuestos de tipo bajo sobre bases anchas que con pocos de tipo alto sobre bases estrechas**. Y de ahí también el argumento contra los beneficios fiscales que estrechan bases y obligan a subir tipos sobre el resto, que es exactamente el diagnóstico de la ficha 10.03 sobre el sistema español.",
-            "**La regla de Ramsey lleva el argumento hasta el final y ahí se topa con la equidad.** Si se quiere minimizar la distorsión total para una recaudación dada, hay que gravar más los bienes de **demanda más inelástica**, porque son aquellos en los que la conducta cambia menos. La regla es que los tipos deben ser inversamente proporcionales a las elasticidades. El problema es que los bienes de demanda inelástica son típicamente **los de primera necesidad**, de modo que el diseño más eficiente es también el más regresivo. **La eficiencia y la equidad apuntan aquí en direcciones opuestas**, y ninguna teoría resuelve ese conflicto: solo lo hace explícito, que es lo que la ficha 1.10 defendía como la contribución propia del análisis económico.",
+            "**La segunda mitad de la ficha empieza con un hecho incómodo: un impuesto puede distorsionar**, aunque hay excepciones como los tributos de suma fija. La razón está en la ficha 1.03: el impuesto abre una cuña entre lo que paga el comprador y lo que recibe el vendedor, y algunas transacciones que habrían beneficiado a ambos dejan de producirse. Esa pérdida —el **exceso de gravamen**— **no la recauda nadie**: es riqueza que simplemente no se genera. Y su magnitud depende de las elasticidades: cuanto más fácil sea escapar del impuesto cambiando de comportamiento, mayor la pérdida.",
+            "**Aproximación cuadrática.** En torno a un equilibrio sin impuestos y con curvas regulares, duplicar un tipo pequeño multiplica aproximadamente por cuatro el exceso de gravamen. Para tipos altos la respuesta de las cantidades y de la recaudación puede alejarse de esta aproximación.",
+            "**La regla de Ramsey** toma una forma de elasticidades inversas cuando se ignoran efectos cruzados, se trabaja con demandas compensadas, precios de oferta dados y sin objetivos redistributivos adicionales. Gravar más las demandas menos elásticas puede resultar regresivo si son bienes básicos con mayor peso en los presupuestos de renta baja.",
             "**Hay una familia de impuestos que escapa a todo lo anterior y merece conocerse.** Los **impuestos pigouvianos**, que gravan una actividad con costes externos, **no generan exceso de gravamen: lo eliminan**. Al obligar a quien contamina a internalizar el daño, corrigen una distorsión preexistente y mejoran la eficiencia al mismo tiempo que recaudan. Es el famoso **doble dividendo**, y explica por qué la fiscalidad ambiental ocupa un lugar tan destacado en las recomendaciones de organismos que rara vez coinciden en otras cosas. Su límite es que la base es a menudo estrecha y **se erosiona con el propio éxito del impuesto**: si nadie contamina, no se recauda.",
           ],
         },
@@ -37,11 +37,11 @@ export default {
           filas: [
             { nom: "Bien público puro", sub: "Hacen falta las dos propiedades.", cols: ["no rival y no excluible"] },
             { nom: "Condición de Samuelson", sub: "Se suman las disposiciones a pagar.", cols: ["$\\sum_i \\mathrm{RMS}_i = \\mathrm{CMg}$"] },
-            { nom: "Problema del polizón", sub: "Por eso no se financian voluntariamente.", cols: ["nadie revela su valoración real"] },
+            { nom: "Problema del polizón", sub: "Puede haber financiación insuficiente.", cols: ["El incentivo a ocultar preferencias dificulta la financiación voluntaria"] },
             { nom: "Exceso de gravamen", sub: "Riqueza que no se genera; no la recauda nadie.", cols: ["$\\mathrm{EG} \\approx \\tfrac12 t^2 \\dfrac{\\eta\\,\\varepsilon}{\\eta + \\varepsilon}\\,pq$"] },
-            { nom: "Propiedad cuadrática", sub: "La regla más robusta del diseño fiscal.", cols: ["duplicar $t \\Rightarrow$ cuadruplicar EG"] },
+            { nom: "Propiedad cuadrática", sub: "Aproximación para tipos pequeños.", cols: ["duplicar $t \\Rightarrow$ cuadruplicar EG"] },
             { nom: "Coste marginal de los fondos", sub: "Un euro público cuesta más de un euro.", cols: ["CMF = 1 + dEG/dR > 1"] },
-            { nom: "Regla de Ramsey", sub: "Eficiente y regresiva a la vez.", cols: ["$t_i \\propto \\dfrac{1}{\\varepsilon_i}$"] },
+            { nom: "Regla de Ramsey", sub: "Caso simplificado de elasticidades inversas.", cols: ["$t_i \\propto \\dfrac{1}{\\varepsilon_i}$"] },
             { nom: "Impuesto pigouviano", sub: "Corrige en lugar de distorsionar.", cols: ["t = daño marginal externo"] },
             { nom: "Recomendación robusta", sub: "Lo único en lo que casi todos coinciden.", cols: ["bases anchas, tipos bajos"] },
           ],
@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Un mercado con un valor de transacciones de **1.000** y elasticidades unitarias de oferta y demanda. Aplicamos tipos crecientes y medimos dos cosas: lo que se recauda y lo que se pierde por transacciones que dejan de producirse.",
+            "Un mercado con operaciones por **1.000** y elasticidades unitarias en valor absoluto. Con t en tanto por uno usamos R ≈ 1.000t como referencia estática y EG ≈ 250t². Extrapolar estas curvas a tipos altos es solo un ejercicio numérico.",
           ],
         },
         {
@@ -88,7 +88,7 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Tipo", "Recaudación", "Exceso de gravamen", "Coste por euro recaudado"],
+          cabecera: ["Tipo", "Recaudación estática", "Exceso de gravamen", "EG medio por euro"],
           filas: [
             ["5 %", "50", "0,63", "1,25 céntimos"],
             ["10 %", "100", "2,50", "2,50 céntimos"],
@@ -96,7 +96,7 @@ export default {
             ["30 %", "300", "22,50", "7,50 céntimos"],
             { celdas: ["40 %", "400", "40,00", "10,00 céntimos"], clase: "total" },
           ],
-          nota: "La última columna es la que hay que llevarse: **el coste social de recaudar un euro no es un euro**. Al 10 % es 1,025 €; al 40 %, 1,10 €. Ese es el **coste marginal de los fondos públicos**, y tiene una consecuencia directa sobre el gasto: un proyecto público financiado con impuestos debe rendir socialmente **más que su presupuesto**, no simplemente algo positivo. Es exactamente el argumento que la ficha 1.01 anticipaba sobre el coste de oportunidad de los fondos públicos, ahora con números.",
+          nota: "La tabla muestra **coste medio**. Al 10 %, 1 + EG/R = 1,025 y al 40 % resulta 1,10. El **coste marginal** en este esquema es 1 + (dEG/dt)/(dR/dt) = 1 + 0,5t. Para esos tipos vale 1,05 y 1,20 respectivamente. La recaudación real cambiaría también con la cantidad.",
         },
         {
           tipo: "parrafos",
@@ -138,7 +138,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Creer que el coste de un impuesto es lo que recauda", d: "A lo recaudado hay que sumar el exceso de gravamen, que es riqueza que no se genera y que no recibe nadie. Al 40 % de tipo, cada euro recaudado cuesta a la sociedad 1,10 €. Ese coste marginal de los fondos es el que obliga a exigir a un proyecto público una rentabilidad social superior a su presupuesto." },
+            { t: "Creer que el coste de un impuesto es lo que recauda", d: "Al 40 %, EG/R = 40/400 = 0,10. El coste medio por euro es 1,10 y el marginal es 1,20 con las funciones del ejemplo." },
             { t: "Pensar que el exceso de gravamen crece proporcionalmente al tipo", d: "Crece con el cuadrado: duplicar el tipo lo cuadruplica. De ahí la única regla robusta del diseño fiscal, bases anchas y tipos bajos, y el argumento técnico contra un sistema que se llena de exenciones y compensa subiendo tipos sobre lo que queda." },
             { t: "Aplicar la regla de Ramsey sin considerar la equidad", d: "Gravar más lo inelástico minimiza la distorsión precisamente porque la gente no puede evitarlo, y lo inelástico suele ser lo básico. El diseño más eficiente es el más regresivo. La teoría no dice que haya que aplicarlo: dice cuánto cuesta no hacerlo, que es una información distinta." },
             { t: "Llamar bien público a cualquier cosa que provee el Estado", d: "Un bien público puro es no rival y no excluible. La sanidad y la educación son rivales y excluibles: se financian públicamente por razones de equidad, externalidades y fallos de los mercados de seguros, no porque sean bienes públicos. Confundirlo debilita el argumento a favor de proveerlas." },
@@ -160,7 +160,7 @@ export default {
           ],
           lista: [
             "El **exceso de gravamen no aparece en ninguna cuenta**, y no puede aparecer: es producción que no se realiza, y la contabilidad nacional registra transacciones efectivamente ocurridas. Es el caso más puro del aviso de la ficha 1.01 —las cuentas miden lo que se hizo, no lo que se dejó de hacer— y explica por qué el coste real de un sistema fiscal siempre supera a lo que muestran los datos.",
-            "El **consumo público** se valora en las cuentas **por sus costes de producción**, principalmente salarios, porque no tiene precio de mercado. Eso significa que un aumento salarial en el sector público eleva mecánicamente el PIB medido sin que se produzca más, y que **la productividad del sector público es, por construcción, casi constante**. Es una convención necesaria y muy consecuente.",
+            "La producción pública no de mercado se valora a precios corrientes por suma de costes. El consumo final también incorpora compras de mercado para entrega a los hogares y descuenta, entre otras partidas, las ventas. Para medir el volumen pueden emplearse indicadores directos de servicios, por lo que la productividad medida puede variar.",
             "La **formación bruta de capital de las administraciones** se registra como inversión, pero el SEC no capitaliza el gasto en educación pese a que económicamente construye capital humano. Es una frontera convencional que hace parecer consumo lo que en buena parte es inversión, con el efecto sobre la percepción del gasto educativo que cabe imaginar.",
             "Los **impuestos pigouvianos** se registran como cualquier otro impuesto sobre productos, sin distinción alguna de su función correctora. Nada en las cuentas permite separar lo recaudado que corrige una externalidad de lo recaudado que distorsiona, aunque su efecto económico sea de signo opuesto.",
             "Y las **cuentas de las administraciones públicas** de la ficha 10.06 permiten seguir todo esto por función —sanidad, educación, protección social— mediante la clasificación COFOG, que es la fuente correcta para comparar el gasto español por finalidades con el de otros países en lugar de discutir sobre totales.",
@@ -177,7 +177,7 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "Al pasar del 10 % al 20 % la recaudación se duplica. ¿Y la pérdida de eficiencia?", a: "Se multiplica por cuatro, de 2,50 a 10,00, porque el exceso de gravamen crece con el cuadrado del tipo. Esa propiedad cuadrática es el fundamento de la recomendación de bases anchas y tipos bajos: recaudar lo mismo repartido entre varias bases cuesta mucho menos que concentrarlo en una." },
-            { q: "¿Cuánto cuesta socialmente recaudar un euro?", a: "Más de un euro. Al 10 % de tipo cuesta 1,025 € y al 40 %, 1,10 €, sumando el exceso de gravamen a lo recaudado. La consecuencia práctica es que un proyecto público debe rendir socialmente más que su presupuesto, no simplemente algo positivo, que es el argumento anticipado en la ficha 1.01." },
+            { q: "¿Coinciden los costes medio y marginal de obtener fondos al 40 %?", a: "No. En el ejemplo, 1 + EG/R = 1,10 y 1 + dEG/dR = 1,20. El segundo mide el coste de un euro adicional." },
             { q: "¿Por qué la regla de Ramsey resulta políticamente inaceptable?", a: "Porque manda gravar más los bienes de demanda inelástica, que son típicamente los de primera necesidad: con elasticidades de 0,2 y 2,0, el tipo óptimo del primero es diez veces el del segundo. El diseño más eficiente es el más regresivo. La teoría no obliga a aplicarlo; informa de cuánta eficiencia cuesta no hacerlo." },
             { q: "¿Son la sanidad y la educación bienes públicos?", a: "No en sentido técnico: son rivales —una plaza ocupada no está disponible— y excluibles. Se financian públicamente por equidad, por externalidades y por fallos de los mercados de seguros, que son razones sólidas y distintas. Llamarlas bienes públicos confunde el argumento y lo debilita frente a quien conoce la definición." },
             { q: "¿Por qué un impuesto sobre el valor del suelo casi no distorsiona?", a: "Porque la oferta de suelo es perfectamente inelástica: el propietario no puede producir menos suelo en respuesta al impuesto, así que no hay transacciones que dejen de realizarse. Es prácticamente el único impuesto sin exceso de gravamen, y por eso figura en casi todas las recomendaciones técnicas y en casi ningún programa electoral." },
@@ -193,7 +193,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Cuánto cuesta a la sociedad recaudar un euro de impuestos?",
+              q: "En la aproximación de la tabla al 40 %, ¿cuánto representa en promedio cada euro recaudado incluyendo su exceso de gravamen?",
               opciones: [
                 "Depende del destino que se dé a la recaudación",
                 "Menos de un euro, por el efecto multiplicador del gasto público",
@@ -204,7 +204,7 @@ export default {
               porque: [
                 "El destino determina si el gasto merece la pena; el coste de obtener los fondos existe con independencia de en qué se gasten.",
                 "El multiplicador es un efecto del gasto, y la pregunta es por el coste de obtener los fondos.",
-                "Más de un euro: hay que sumar el exceso de gravamen, riqueza que no se genera y que no recibe nadie. Al 40 % de tipo, cada euro recaudado cuesta a la sociedad 1,10 €. Ese coste marginal de los fondos obliga a exigir a un proyecto público una rentabilidad social superior a su presupuesto.",
+                "1 + 40/400 = 1,10 € de media. El coste marginal sería 1,20 € en esta aproximación.",
                 "La transferencia es solo una parte. Además de mover dinero, el impuesto impide intercambios que habrían ocurrido.",
               ],
             },
@@ -241,7 +241,7 @@ export default {
               ],
             },
             {
-              q: "Un impuesto pigouviano sobre emisiones, ¿genera exceso de gravamen?",
+              q: "En un mercado competitivo con una única externalidad, ¿qué consigue un impuesto por unidad igual al daño marginal externo en el óptimo?",
               opciones: [
                 "No, siempre que su recaudación se destine a políticas ambientales",
                 "No: lo elimina, porque corrige una externalidad preexistente",

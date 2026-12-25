@@ -7,7 +7,7 @@ export default {
   bloque: "Presupuesto y financiación pública",
   tiempo: "4 h",
   nucleo:
-    "Un presupuesto no es una previsión de lo que va a pasar: es una autorización de lo que puede hacerse. Y esa naturaleza solo alcanza a la mitad del documento, porque los créditos de gasto son un límite jurídico que no puede rebasarse y las cifras de ingreso son una simple estimación que no obliga a nadie.",
+    "En un presupuesto limitativo el crédito marca cuánto se puede comprometer para una finalidad. La previsión de ingresos estima lo que se espera liquidar. La obligación de pagar una tasa nace de su normativa.",
   requiere: "17.01 El tributo · 10.04 Gasto público y Estado de bienestar",
   abre: "18.02 El ciclo de los PGE · 18.03 Estructuras presupuestarias · 18.04 Reglas fiscales",
   secciones: [
@@ -18,8 +18,8 @@ export default {
           tipo: "parrafos",
           items: [
             "El presupuesto nace históricamente como **un instrumento de control del Parlamento sobre el Ejecutivo**, no como una herramienta de gestión económica. Su antecedente es la exigencia medieval de que el rey obtuviera el consentimiento de los estamentos para recaudar, y de ahí procede el rasgo que define la institución hasta hoy: **es una autorización previa, no un pronóstico**. Quien lo lee como una predicción del año que viene está leyendo el documento equivocado.",
-            "La Ley General Presupuestaria lo define como **la expresión cifrada, conjunta y sistemática de las obligaciones que como máximo puede reconocer** el sector público y **de los derechos que prevea liquidar** durante el ejercicio. Las dos mitades de esa frase no dicen lo mismo, y la diferencia entre ellas es lo primero que hay que interiorizar: **el gasto tiene carácter limitativo y vinculante; el ingreso es una mera estimación**.",
-            "**La consecuencia práctica de esa asimetría es fuerte.** Gastar por encima del crédito autorizado no es un desvío contable sino un acto **nulo de pleno derecho**, con responsabilidad personal para quien lo autoriza; para gastar más hay que aprobar antes una **modificación de crédito** por el procedimiento que corresponda. En cambio, recaudar menos de lo previsto no infringe ninguna norma: la estimación de ingresos no autoriza nada ni obliga a nada. Un desvío del 10 % en cada lado del presupuesto tiene, jurídicamente, consecuencias opuestas.",
+            "Los arts. 32 y 33 de la Ley General Presupuestaria distinguen los **presupuestos limitativos**, con máximos de obligaciones y previsiones de derechos, de los **estimativos**, como los de sociedades mercantiles estatales. El ejemplo se refiere al primer grupo.",
+            "El art. 46 declara nulos los actos administrativos y disposiciones inferiores a ley que sobrepasen el crédito vinculante al comprometer gasto o reconocer obligaciones. Las responsabilidades dependen de los requisitos de cada régimen. Recaudar menos de lo previsto no implica por sí mismo infracción.",
             "Sobre esa base se levantan los **principios presupuestarios**, que conviene entender como respuestas a un problema concreto y no como una lista. El de **competencia** reparte los papeles: el Gobierno elabora, las Cortes aprueban. El de **universalidad** exige recoger todos los ingresos y todos los gastos, y por sus importes íntegros, sin compensar unos con otros: un ingreso neteado es un ingreso que el Parlamento no ve. El de **unidad** quiere un documento único, para que nadie pueda esconder gasto en presupuestos paralelos.",
             "El principio de **especialidad** es el que da mordiente a todo lo anterior y tiene tres dimensiones. **Cualitativa**: el crédito se destina a la finalidad concreta para la que se aprobó y no a otra. **Cuantitativa**: no puede superarse su importe. **Temporal**: solo puede usarse dentro del ejercicio. Sin especialidad, la autorización parlamentaria sería una cifra global que el Ejecutivo repartiría a su gusto, y el control desaparecería sin necesidad de incumplir nada.",
             "El principio de **anualidad** fija el ejercicio en el año natural, y su tensión con la realidad es evidente: **muchas decisiones públicas duran más de doce meses**. Un hospital, una línea ferroviaria o un contrato plurianual no caben en un ejercicio. De ahí figuras como los **compromisos de gasto plurianuales**, que autorizan obligaciones de años futuros dentro de límites tasados. Y de ahí también la **prórroga automática**: si el 1 de enero no hay presupuesto aprobado, se prorroga el anterior, precisamente porque la Administración no puede quedarse sin autorización para pagar nóminas y pensiones.",
@@ -33,7 +33,7 @@ export default {
           filas: [
             { nom: "Competencia", sub: "Cada fase, su titular.", cols: ["El Gobierno elabora y las Cortes aprueban", "Que el Ejecutivo se autorice a sí mismo"] },
             { nom: "Universalidad", sub: "Cifras íntegras, sin compensar.", cols: ["Todos los ingresos y gastos, por su importe bruto", "Que se oculte gasto netándolo con un ingreso"] },
-            { nom: "Unidad", sub: "Un solo documento.", cols: ["Un presupuesto único para todo el sector público", "Los presupuestos paralelos y las cajas aparte"] },
+            { nom: "Unidad", sub: "Un solo documento.", cols: ["Un conjunto que integra los presupuestos del sector público estatal", "Los presupuestos paralelos y las cajas aparte"] },
             { nom: "Especialidad", sub: "Cualitativa, cuantitativa y temporal.", cols: ["Ese fin, ese importe, ese ejercicio", "Que la autorización se vuelva una cifra global"] },
             { nom: "Anualidad", sub: "Con prórroga si no hay acuerdo.", cols: ["El ejercicio coincide con el año natural", "Autorizaciones indefinidas sin revisión"] },
             { nom: "No afectación", sub: "Con excepciones tasadas.", cols: ["Los ingresos financian el gasto en conjunto", "Que el gasto dependa de la suerte de un impuesto"] },
@@ -51,22 +51,22 @@ export default {
           filas: [
             { nom: "Límite del gasto", sub: "Es una prohibición, no un objetivo.", cols: ["$\\text{Obligaciones reconocidas} \\leq \\text{Créditos autorizados}$"] },
             { nom: "Estimación del ingreso", sub: "No hay desigualdad que cumplir.", cols: ["$\\text{Derechos liquidados} \\approx \\text{Previsión}$"] },
-            { nom: "Crédito disponible", sub: "Lo que aún puede comprometerse.", cols: ["$C_d = C - A - M$"] },
-            { nom: "Saldo presupuestario", sub: "Solo con las operaciones no financieras.", cols: ["$S = I_{1..7} - G_{1..7}$"] },
-            { nom: "Equilibrio contable del documento", sub: "Siempre se cumple, por construcción.", cols: ["$I_{total} = G_{total}$"] },
+            { nom: "Crédito disponible", sub: "Sin otras retenciones ni bloqueos, descontadas las autorizaciones A.", cols: ["$C_d = C_{def} - A$"] },
+            { nom: "Saldo no financiero", sub: "Solo con las operaciones no financieras.", cols: ["$S = I_{1..7} - G_{1..7}$"] },
+            { nom: "Equilibrio total inicial", sub: "Si se prevé financiar exactamente la diferencia.", cols: ["$I_{total} = G_{total}$"] },
             { nom: "Regla de la especialidad", sub: "Las tres dimensiones a la vez.", cols: ["Mismo fin, mismo importe y mismo ejercicio: las tres a la vez"] },
           ],
-          nota: "Las líneas cuarta y quinta explican por qué **el presupuesto siempre cuadra y aun así hay déficit**: el equilibrio del documento se logra incluyendo la emisión de deuda como ingreso. El saldo que informa es el de las operaciones no financieras, no el total.",
+          nota: "El endeudamiento del capítulo 9 puede cubrir un déficit de los capítulos 1 a 7. El equilibrio de los totales, cuando se produce, no implica equilibrio no financiero.",
         },
       ],
     },
     {
-      titulo: "Ejemplo numérico: el mismo 10 % en cada lado del presupuesto",
+      titulo: "Ejemplo numérico de dos desviaciones, +4 % y −10 %",
       contenido: [
         {
           tipo: "parrafos",
           items: [
-            "Un organismo tiene un **crédito de 10.000.000 €** en un programa y una **previsión de ingresos de 12.000.000 €** por una tasa. Al cerrar el año ha comprometido gasto por **10.400.000 €** y ha recaudado **10.800.000 €**. Los dos desvíos son de magnitud parecida; sus consecuencias, no.",
+            "Un organismo tiene un **crédito vinculante definitivo de 10.000.000 €** en un programa y una **previsión de ingresos de 12.000.000 €** por una tasa. Al cerrar el año ha comprometido gasto por **10.400.000 €** y ha recaudado **10.800.000 €**. ¿Qué norma se ha vulnerado en cada caso?",
           ],
         },
         {
@@ -74,16 +74,16 @@ export default {
           cabecera: ["Lado del presupuesto", "Autorizado o previsto", "Realizado", "Consecuencia"],
           filas: [
             ["Gasto del programa", "10.000.000 €", "10.400.000 €", "Exceso de 400.000 €: acto nulo sin modificación previa"],
-            ["Ingreso por la tasa", "12.000.000 €", "10.800.000 €", "Menor recaudación del 10 %: ninguna consecuencia jurídica"],
-            { celdas: ["Naturaleza de la cifra", "Límite vinculante", "Mera estimación", "La asimetría es el núcleo de la ficha"], clase: "total" },
+            ["Ingreso por la tasa", "12.000.000 €", "10.800.000 €", "Menor recaudación del 10 %: sin infracción por el mero desvío"],
+            { celdas: ["Desviación relativa", "+4 % en gasto", "−10 % en ingreso", "La asimetría es el núcleo de la ficha"], clase: "total" },
           ],
         },
         {
           tipo: "parrafos",
           items: [
-            "**El exceso de gasto de 400.000 €, apenas un 4 %, es una infracción**: los créditos son limitativos, y reconocer obligaciones por encima de ellos genera un acto nulo de pleno derecho y responsabilidad de quien lo autoriza. La vía correcta no era gastar y explicarlo después, sino **tramitar antes una modificación de crédito**: un suplemento, una transferencia desde otro programa o una generación de crédito, cada una con su procedimiento y su órgano competente.",
+            "Comprometer 400.000 € por encima del crédito (+4 %) vulnera el límite cuantitativo. Antes de asumir ese compromiso se habría necesitado una modificación admisible y ya aprobada. La nulidad no determina por sí sola la responsabilidad personal.",
             "**El defecto de ingreso de 1.200.000 €, un 10 %, no infringe nada.** Nadie ha incumplido una norma porque la tasa recaudara menos de lo estimado. Tiene efectos económicos evidentes —hay que financiar el hueco— pero no jurídicos, porque la cifra del estado de ingresos nunca fue una autorización ni una obligación de recaudar.",
-            "**De aquí sale la lectura correcta de una ejecución presupuestaria**, que es lo que la ficha quiere dejar instalado. Cuando se compara lo presupuestado con lo ejecutado, **las dos columnas no significan lo mismo**: en el gasto, ejecutar el 98 % es cumplir; en el ingreso, recaudar el 98 % es simplemente haber estimado bien. Y un grado de ejecución del gasto muy inferior al 100 % no siempre es prudencia: puede ser incapacidad de gestión, sobre todo en los capítulos de inversión, donde los créditos no ejecutados se pierden al cerrar el ejercicio por el principio de especialidad temporal.",
+            "Ejecutar el 98 % del crédito no garantiza la legalidad del destino ni la eficacia. Una ejecución baja puede reflejar ahorro o retrasos. Por regla general, los saldos sin obligaciones reconocidas se anulan al cierre salvo incorporación autorizada.",
           ],
         },
       ],
@@ -95,8 +95,8 @@ export default {
           tipo: "parrafos",
           items: [
             "Un Gobierno no logra aprobar sus cuentas y el 1 de enero entra en vigor la **prórroga automática** del presupuesto anterior. La noticia se cuenta a menudo como una parálisis, y no lo es: **el Estado sigue funcionando, pagando nóminas, pensiones e intereses**. La prórroga existe precisamente para eso, porque dejar a la Administración sin autorización de gasto sería mucho peor que gobernar con las cuentas del año pasado.",
-            "**Lo que la prórroga sí hace es congelar la estructura de las prioridades.** Se prorrogan los créditos iniciales del ejercicio anterior, no los finales tras las modificaciones, y quedan fuera los que financiaban actuaciones que ya terminaron. El resultado es un presupuesto que **refleja las decisiones políticas de hace dos años**: los programas nuevos no arrancan, los que iban a crecer no crecen y los que iban a extinguirse siguen dotados. La política presupuestaria no se detiene, se hereda.",
-            "**Y desplaza poder del Parlamento al Gobierno**, que es la consecuencia menos comentada y la más importante. Con las cuentas prorrogadas, la adaptación a la realidad se hace por la vía de las **modificaciones de crédito**, que aprueba el propio Ejecutivo o su Ministerio de Hacienda según la cuantía. Es decir: la asignación real de recursos se decide mediante instrumentos administrativos en lugar de mediante una ley debatida y enmendada. **El principio de competencia se cumple formalmente y se vacía en la práctica.**",
+            "El art. 38 LGP prorroga los créditos iniciales salvo los correspondientes a programas o actuaciones terminados y obligaciones extinguidas. Permite adaptar la estructura orgánica sin alterar la cuantía total.",
+            "La prórroga condiciona las prioridades, pero admite modificaciones. Según el caso pueden resolver los órganos gestores, Hacienda o el Consejo de Ministros, o requerirse una ley. La competencia depende también del tipo y la financiación.",
             "**La lección que conviene extraer no es sobre coyuntura política sino sobre el diseño de la institución.** El presupuesto vale como control parlamentario en la medida en que se apruebe, se apruebe a tiempo y las modificaciones posteriores sean la excepción. Un sistema con prórrogas frecuentes y muchas modificaciones conserva la forma del control y pierde la sustancia, aunque cada acto por separado sea impecablemente legal. Por eso la magnitud y el número de modificaciones de crédito es uno de los indicadores que vigilan los órganos de control de la ficha 18.08.",
           ],
         },
@@ -110,11 +110,11 @@ export default {
           items: [
             { t: "Leer el presupuesto como una previsión económica", d: "Es una autorización de gasto y una estimación de ingreso. Que la recaudación se desvíe no incumple nada; que el gasto supere el crédito, sí. Quien lo lea como un pronóstico no entenderá por qué una mitad del documento obliga y la otra no." },
             { t: "Dar el mismo valor a las dos columnas de una ejecución", d: "En el gasto, el porcentaje ejecutado mide cumplimiento de un límite; en el ingreso, mide calidad de la estimación. Compararlos como si midieran lo mismo es el error de lectura más frecuente en los informes de ejecución." },
-            { t: "Creer que el presupuesto cuadra porque no hay déficit", d: "Cuadra siempre, por construcción: el equilibrio se logra incluyendo la emisión de deuda entre los ingresos. El saldo que informa del déficit es el de las operaciones no financieras, que la ficha 18.03 desarrolla." },
-            { t: "Confundir prórroga con parálisis", d: "El Estado sigue pagando nóminas, pensiones e intereses. Lo que se congela es la estructura de prioridades, que pasa a ser la de hace dos años, y lo que se desplaza es el poder de decidir, del Parlamento hacia el Ejecutivo por la vía de las modificaciones." },
+            { t: "Creer que el presupuesto cuadra porque no hay déficit", d: "Una emisión de deuda permite equilibrar totales sin corregir el déficit no financiero. En la liquidación tampoco se presupone la igualdad de las dos sumas." },
+            { t: "Confundir prórroga con parálisis", d: "La Administración continúa funcionando con los créditos prorrogables. Las nuevas necesidades pueden exigir modificaciones de crédito." },
             { t: "Suponer que un crédito no gastado se conserva para el año siguiente", d: "El principio de especialidad temporal lo impide con carácter general: los créditos no ejecutados se anulan al cierre. Existen figuras de incorporación de remanentes, pero son tasadas y no la regla, y por eso los capítulos de inversión sufren tanto el calendario." },
             { t: "Tomar la no afectación por una regla técnica menor", d: "Decide quién manda sobre cada euro. Afectar un ingreso a un gasto sustrae esa decisión a la discusión presupuestaria anual, lo que a veces se busca deliberadamente —las cotizaciones sociales— y a veces se padece." },
-            { t: "Pensar que gastar de más se arregla justificándolo después", d: "El exceso sobre el crédito es nulo de pleno derecho y genera responsabilidad personal. La vía es tramitar antes la modificación de crédito que corresponda: suplemento, transferencia, generación o ampliación, cada una con su procedimiento." },
+            { t: "Pensar que gastar de más se arregla justificándolo después", d: "El exceso sobre el crédito es nulo de pleno derecho y puede generar responsabilidad personal. La vía es tramitar antes la modificación de crédito que corresponda: suplemento, transferencia, generación o ampliación, cada una con su procedimiento." },
           ],
         },
       ],
@@ -124,9 +124,9 @@ export default {
       contenido: [
         {
           tipo: "destacado",
-          titulo: "Por qué el déficit presupuestario y el déficit del SEC nunca coinciden",
+          titulo: "Por qué el déficit presupuestario y el déficit del SEC pueden diferir",
           texto:
-            "El presupuesto se ejecuta en **criterio administrativo** y la contabilidad nacional mide en **devengo económico**, y de ahí sale una brecha permanente que conviene no confundir con un error. El presupuesto reconoce la obligación cuando se dicta el acto administrativo correspondiente; el SEC imputa la operación **al ejercicio en que se produce el hecho económico**, aunque el papel llegue después o nunca. Por eso la IGAE publica cada año un **ajuste de contabilidad nacional** que traduce un saldo en el otro, con partidas como la recaudación incierta, los intereses devengados y no pagados, las inversiones de las asociaciones público-privadas o la reclasificación de entes dentro del sector Administraciones Públicas. La ficha 13.06 explica la lógica del devengo; aquí interesa la consecuencia práctica: **el dato que se compromete ante Bruselas y el que aparece en la liquidación del presupuesto son magnitudes distintas y las dos son correctas**. Citar una cuando se discute la otra es el malentendido más común de todo el debate presupuestario español.",
+            "El presupuesto se ejecuta en **criterio administrativo** y la contabilidad nacional mide en **devengo económico**, y de ahí sale una posible diferencia que conviene no confundir con un error. El presupuesto reconoce la obligación cuando se dicta el acto administrativo correspondiente; el SEC imputa la operación **al ejercicio en que se produce el hecho económico**, aunque el papel llegue después o nunca. Por eso la IGAE publica cada año un **ajuste de contabilidad nacional** que traduce un saldo en el otro, con partidas como la recaudación incierta, los intereses devengados y no pagados, las inversiones de las asociaciones público-privadas o la reclasificación de entes dentro del sector Administraciones Públicas. La ficha 13.06 explica la lógica del devengo; aquí interesa la consecuencia práctica: **el dato que se compromete ante Bruselas y el que aparece en la liquidación del presupuesto son magnitudes distintas y las dos son correctas**. Citar una cuando se discute la otra es el malentendido más común de todo el debate presupuestario español.",
         },
       ],
     },
@@ -137,23 +137,23 @@ export default {
           tipo: "preguntas",
           items: [
             {
-              q: "Un programa con crédito de 10.000.000 € compromete 10.400.000 €, y una tasa prevista en 12.000.000 € recauda 10.800.000 €. ¿Qué consecuencias tiene cada desvío?",
-              a: "El exceso de gasto de 400.000 € es un acto nulo de pleno derecho, con responsabilidad personal, salvo que se hubiera tramitado antes una modificación de crédito. El defecto de ingreso de 1.200.000 € no infringe nada: la previsión de ingresos es una estimación, no una autorización.",
+              q: "Un programa con crédito vinculante definitivo de 10.000.000 € compromete 10.400.000 €, y una tasa prevista en 12.000.000 € recauda 10.800.000 €. ¿Qué consecuencias tiene cada desvío?",
+              a: "El exceso de gasto de 400.000 € es un acto nulo de pleno derecho, con posible responsabilidad personal, salvo que se hubiera aprobado antes una modificación de crédito. El defecto de ingreso de 1.200.000 € no infringe nada: la previsión de ingresos es una estimación, no una autorización.",
             },
             {
               q: "¿Qué significa que los créditos de gasto sean limitativos y vinculantes?",
               a: "Que fijan un máximo que no puede rebasarse y un destino que no puede alterarse. Es el principio de especialidad en sus tres dimensiones: la finalidad concreta, el importe y el ejercicio. Sin él, la autorización parlamentaria sería una cifra global repartible a discreción del Ejecutivo.",
             },
             {
-              q: "¿Por qué el presupuesto siempre cuadra y sin embargo hay déficit?",
-              a: "Porque el equilibrio contable del documento se consigue incluyendo la emisión de deuda entre los ingresos. El saldo que informa del déficit es el de las operaciones no financieras, no la diferencia entre los totales de ingreso y gasto, que por construcción es cero.",
+              q: "¿Cómo pueden cuadrar los totales y existir déficit no financiero?",
+              a: "El capítulo 9 de ingresos puede recoger emisión de deuda. Ese recurso permite financiar el déficit sin mejorar el saldo de los capítulos 1 a 7.",
             },
             {
               q: "¿Qué cambia realmente cuando un presupuesto se prorroga?",
-              a: "No se paraliza el Estado: se congela la estructura de prioridades del ejercicio anterior y se desplaza poder del Parlamento al Gobierno, porque la adaptación a la realidad se hace mediante modificaciones de crédito administrativas en lugar de mediante una ley debatida y enmendada.",
+              a: "Se mantienen los créditos iniciales prorrogables hasta la aprobación de las nuevas cuentas. Se excluyen actuaciones terminadas y obligaciones extinguidas. Las modificaciones siguen su procedimiento legal.",
             },
             {
-              q: "¿Por qué el déficit de la liquidación presupuestaria no coincide con el del SEC?",
+              q: "¿Por qué el déficit de la liquidación presupuestaria puede no coincidir con el del SEC?",
               a: "Porque el presupuesto se ejecuta en criterio administrativo y la contabilidad nacional mide en devengo económico. La IGAE publica un ajuste que traduce un saldo en el otro, con partidas como los intereses devengados y no pagados o la reclasificación de entes. Las dos cifras son correctas y miden cosas distintas.",
             },
           ],
@@ -167,7 +167,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Cuál es la diferencia esencial entre el estado de gastos y el de ingresos de un presupuesto?",
+              q: "¿Cuál es la diferencia esencial entre el estado de gastos y el de ingresos de un presupuesto limitativo?",
               opciones: [
                 "El de gastos se ejecuta en devengo y el de ingresos en caja",
                 "Ninguna: ambos son previsiones que se ajustan durante el ejercicio",
@@ -192,7 +192,7 @@ export default {
                 "El exceso sería nulo de pleno derecho, y justificarlo después no sana la nulidad ni evita la responsabilidad.",
                 "Suplemento, transferencia, generación o ampliación, cada una con su órgano competente, y siempre antes de comprometer el gasto.",
                 "La especialidad temporal lo impide: el crédito pertenece a su ejercicio y no se traslada por decisión del gestor.",
-                "El principio de no afectación impide esa compensación: los ingresos financian el gasto en conjunto, no partida por partida.",],
+                "La mayor recaudación no habilita por sí misma para gastar. Incluso cuando permite una generación de crédito, debe tramitarse.",],
             },
             {
               q: "¿Qué protege el principio de universalidad?",
@@ -234,7 +234,7 @@ export default {
           tipo: "fuentes",
           items: [
             { t: "Ley 47/2003, General Presupuestaria", d: "La definición del presupuesto en el artículo 32 y los principios en los artículos 26 a 31. Las modificaciones de crédito, en los artículos 50 a 60: leer sus procedimientos es la mejor manera de entender qué protege la especialidad." },
-            { t: "Constitución Española, artículo 134", d: "Cuatro apartados que fijan competencia, plazo, prórroga automática y el límite a las enmiendas que aumenten gasto. Es el precepto que convierte los principios presupuestarios en reglas exigibles." },
+            { t: "Constitución Española, artículo 134", d: "Siete apartados que fijan competencia, plazo, prórroga automática y el límite a las enmiendas que aumenten gasto. Es el precepto que convierte los principios presupuestarios en reglas exigibles." },
             { t: "IGAE, Informe de ejecución y ajustes de contabilidad nacional", d: "Publica la conciliación entre el saldo presupuestario y el déficit en términos SEC, partida a partida. Es la fuente que hace tangible el puente de esta ficha." },
             { t: "Neumark y Musgrave sobre principios presupuestarios clásicos", d: "El origen doctrinal de la lista y, sobre todo, el problema que cada principio venía a resolver. Ayuda a leerlos como respuestas históricas y no como un catálogo que memorizar." },
           ],

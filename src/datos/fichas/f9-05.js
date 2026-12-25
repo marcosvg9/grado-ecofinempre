@@ -44,14 +44,14 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Niveles jerárquicos necesarios", sub: "Para una plantilla dada y un ámbito de control s.", cols: ["Niveles $\\approx \\log_s(N)$"] },
+            { nom: "Niveles jerárquicos necesarios", sub: "Mínimo con N empleados de base, ámbito máximo s > 1 y todos los puestos de base al mismo nivel.", cols: ["Niveles de mando $= \\lceil \\log_s(N) \\rceil$"] },
             { nom: "Posiciones de mando", sub: "Suma de la pirámide por encima de la base.", cols: ["$M \\approx \\dfrac{N}{s-1}$"] },
             { nom: "Canales de comunicación en un equipo", sub: "Crece con el cuadrado del tamaño.", cols: ["$C = \\dfrac{n(n-1)}{2}$"] },
             { nom: "Coste de coordinación", sub: "Por qué los equipos grandes se ralentizan.", cols: ["Crece más que proporcionalmente con n"] },
             { nom: "Grado de centralización", sub: "Medida operativa habitual.", cols: ["Proporción de decisiones que requieren aprobación superior"] },
             { nom: "Ratio de estructura", sub: "Indicador de peso de la organización indirecta.", cols: ["Personal indirecto / personal total"] },
           ],
-          nota: "La fórmula de los **canales de comunicación** explica un fenómeno muy conocido: un equipo de 5 personas tiene 10 canales; uno de 12, sesenta y seis. Multiplicar por 2,4 el tamaño multiplica por 6,6 la complejidad de coordinarlo.",
+          nota: "La fórmula de los **canales de comunicación** explica un fenómeno muy conocido: un equipo de 5 personas tiene 10 canales; uno de 12, sesenta y seis. Multiplicar por 2,4 el tamaño multiplica por 6,6 los canales potenciales, aunque el coste efectivo depende del uso que se haga de ellos.",
         },
       ],
     },
@@ -88,7 +88,7 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Tamaño del equipo", "Canales de comunicación", "Incremento"],
+          cabecera: ["Tamaño del equipo", "Canales de comunicación", "Respecto a 4 personas"],
           filas: [
             ["4 personas", "6", "—"],
             ["6 personas", "15", "×2,5"],
@@ -145,7 +145,7 @@ export default {
             "Esa distribución muestra un tejido con **predominio muy marcado de empresas muy pequeñas** y un peso de las medianas y grandes inferior al de otras economías europeas comparables. Buena parte del debate sobre la productividad española gira en torno a ese hecho.",
             "El vínculo con la productividad es doble: las empresas mayores acceden a economías de escala y a inversión en tecnología, y además la estructura organizativa que exige un tamaño mayor —normalización, delegación, sistemas de medición— es en sí misma una fuente de eficiencia. Es el **capital organizativo** que la ficha 9.03 señalaba como no medido.",
             "Las **unidades de actividad económica local** del SEC son, en el fondo, una traducción estadística del problema de diseño organizativo: cómo descomponer una empresa en partes homogéneas cuando internamente está organizada de otra manera.",
-            "Y la distinción entre **personal directo e indirecto** que esta ficha cuantifica aparece en las estadísticas estructurales de empresa como composición del empleo por ocupación, que alimenta la descomposición del valor añadido por rentas.",
+            "La ocupación estadística y la clasificación interna del personal en directo o indirecto miden aspectos distintos. Calcular la ratio de estructura exige definir qué puestos se imputan a cada actividad.",
           ],
           cierre:
             "El puente más útil es el del tamaño empresarial: lo que en esta ficha es una decisión de diseño de una empresa concreta, agregado se convierte en una característica estructural de la economía española con efectos medibles sobre la productividad.",
@@ -159,7 +159,7 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "5.000 empleados de base y ámbito de control de 10. ¿Cuántos niveles de mando hacen falta?", a: "Unos cuatro: 500, 50, 5 y dirección. Con ámbito de 5 harían falta seis niveles y más del doble de posiciones de mando." },
-            { q: "¿Por qué un equipo de 12 personas coordina peor que dos de 6?", a: "Porque los canales de comunicación crecen con el cuadrado del tamaño: 66 en un equipo de 12 frente a 15 en cada uno de 6. La coordinación interna de dos equipos pequeños más su interfaz suele ser menos costosa que la de uno grande." },
+            { q: "¿Por qué un equipo de 12 podría exigir más coordinación interna que dos de 6?", a: "Porque los canales de comunicación crecen con el cuadrado del tamaño: 66 en un equipo de 12 frente a 15 en cada uno de 6. La coordinación interna de dos equipos pequeños más su interfaz suele ser menos costosa que la de uno grande." },
             { q: "¿Qué hay que cambiar al ampliar el ámbito de control?", a: "El mecanismo de coordinación. Con muchos subordinados la supervisión directa es imposible, así que hay que sustituirla por normalización de resultados —objetivos medibles— o de habilidades —personas que no necesiten instrucciones—." },
             { q: "Una empresa anuncia una estrategia de servicio al cliente y no pasa nada. ¿Dónde mirar?", a: "A la estructura, a los incentivos y al sistema de información. Si nadie responde del cliente completo, si el variable retribuye volumen facturado y si la analítica está organizada por producto, la organización no puede ejecutar esa estrategia aunque quiera." },
             { q: "¿Por qué importa el tamaño empresarial en el debate sobre la productividad española?", a: "Porque el tejido español está muy sesgado hacia empresas muy pequeñas, que acceden peor a economías de escala, a inversión tecnológica y a las estructuras organizativas —normalización, delegación, medición— que son en sí mismas fuente de eficiencia." },
@@ -209,25 +209,25 @@ export default {
               q: "Se reorganiza la empresa por completo y se mantiene el sistema de retribución variable. ¿Qué ocurre?",
               opciones: [
                 "El comportamiento cambia con el organigrama, aunque más lentamente",
-                "Nada cambia: los incentivos pesan más que el organigrama",
+                "Pueden persistir las conductas que el sistema sigue premiando",
                 "El sistema de incentivos se adapta solo, al cambiar los responsables",
                 "Mejora la coordinación, aunque no la motivación",
               ],
               correcta: 1,
               porque: [
                 "El organigrama describe dependencias; el variable describe qué le conviene a cada uno. Lo segundo gana.",
-                "Se produce el mismo comportamiento de antes: los incentivos suelen pesar más que las líneas del organigrama. Un organigrama nuevo con la misma retribución variable produce exactamente las mismas conductas, dibujadas en otro sitio.",
+                "Puede persistir el comportamiento anterior: los incentivos suelen pesar más que las líneas del organigrama. Conviene comprobar qué conductas sigue premiando la retribución variable tras el cambio.",
                 "El sistema no se adapta solo: sigue midiendo y pagando lo mismo mientras nadie lo reescriba.",
                 "La coordinación tampoco mejora si cada área sigue teniendo incentivos para optimizar lo suyo.",
               ],
             },
             {
-              q: "Un equipo de seis personas va lento y se decide duplicarlo a doce. ¿Qué efecto tiene sobre la coordinación?",
+              q: "Un equipo de seis personas va lento y se decide duplicarlo a doce. ¿Qué efecto tiene sobre el número de canales posibles entre pares?",
               opciones: [
                 "Se duplica el esfuerzo de coordinación, en proporción al tamaño",
                 "No cambia: la coordinación depende del método de trabajo, no del número",
                 "Se reduce, porque hay más personas para repartir las tareas de enlace",
-                "Se cuadruplica con creces: los canales crecen con el cuadrado",
+                "Pasa de 15 a 66 canales, más del cuádruple",
               ],
               correcta: 3,
               porque: [

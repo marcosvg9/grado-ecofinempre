@@ -41,8 +41,8 @@ export default {
             { nom: "Capital de equilibrio", sub: "Crece con el ahorro y cae con depreciación y demografía.", cols: ["$k^* = \\left[\\dfrac{s}{\\delta + n + g}\\right]^{1/(1-\\alpha)}$"] },
             { nom: "Efecto nivel frente a efecto tasa", sub: "La distinción central de la ficha.", cols: ["↑$s \\Rightarrow$ ↑ nivel de $y^*$, no ↑ tasa de crecimiento"] },
             { nom: "Crecimiento sostenido", sub: "Solo el progreso técnico lo mantiene.", cols: ["El producto por trabajador crece a tasa g"] },
-            { nom: "Regla de oro", sub: "Maximiza el consumo, no la producción.", cols: ["s = $\\alpha$"] },
-            { nom: "Contabilidad del crecimiento", sub: "La PTF es un residuo: lo no explicado.", cols: ["$g_Y = g_A + \\alpha\\,g_K + (1-\\alpha)g_L$"] },
+            { nom: "Regla de oro", sub: "Maximiza el consumo estacionario por unidad efectiva en esta Cobb-Douglas.", cols: ["s = $\\alpha$"] },
+            { nom: "Contabilidad del crecimiento", sub: "Tasas logarítmicas. La PTF se obtiene por diferencia.", cols: ["$g_Y = g_A + \\alpha\\,g_K + (1-\\alpha)g_L$"] },
             { nom: "Convergencia condicional", sub: "Cada país hacia su propio estado estacionario.", cols: ["Menor $k \\Rightarrow$ mayor crecimiento, igual $s$, $n$, $\\delta$, $A$"] },
           ],
         },
@@ -99,7 +99,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Y la contabilidad del crecimiento, que es la herramienta aplicada.** Supongamos que en un periodo la producción creció un **3 %**, el capital un **4 %** y el empleo un **1 %**, con $\\alpha$ = 1/3. La aportación del capital es un tercio del 4 %, es decir 1,33 puntos; la del trabajo, dos tercios del 1 %, es decir 0,67 puntos. Lo que queda, **1,0 punto, es la productividad total de los factores**.",
+            "**Y la contabilidad del crecimiento, que es la herramienta aplicada.** Tomemos tasas logarítmicas. Supongamos que en un periodo la producción creció un **3 %**, el capital un **4 %** y el empleo un **1 %**, con $\\alpha$ = 1/3. La aportación del capital es un tercio del 4 %, es decir 1,33 puntos; la del trabajo, dos tercios del 1 %, es decir 0,67 puntos. Lo que queda, **1,0 punto, es la productividad total de los factores**.",
           ],
         },
         {
@@ -176,7 +176,7 @@ export default {
           items: [
             { q: "¿Por qué el capital por unidad de trabajo efectivo deja de crecer en el modelo de Solow?", a: "Porque la inversión es proporcional a una producción con rendimientos decrecientes —una curva cóncava— mientras que la reposición es proporcional al capital —una recta—. Con esta función y tasas positivas de ahorro y reposición, el cociente entre inversión y capital cae hasta igualar la tasa de reposición. En ese punto la acumulación neta es cero." },
             { q: "Un país duplica su tasa de ahorro. ¿Crece más deprisa a largo plazo?", a: "No. Su renta por trabajador sube un 41 % en el ejemplo, pero la tasa de crecimiento de largo plazo sigue siendo la del progreso técnico, el 2 %. Es un efecto nivel: durante la transición sí se crece más, y esa transición puede durar décadas, lo que induce a confundirlo con un efecto tasa." },
-            { q: "El PIB crece un 3 %, el capital un 4 % y el empleo un 1 %, con $\\alpha$ = 1/3. ¿Cuánto aporta la PTF?", a: "Un punto porcentual, un tercio del crecimiento. El capital aporta (1/3)×4 = 1,33 puntos y el trabajo (2/3)×1 = 0,67. El resto es residuo, y conviene recordar que ahí dentro caben también los errores de medición de los otros dos factores." },
+            { q: "En tasas logarítmicas, el PIB crece un 3 %, el capital un 4 % y el empleo un 1 %, con $\\alpha$ = 1/3. ¿Cuánto aporta la PTF?", a: "Un punto porcentual, un tercio del crecimiento. El capital aporta (1/3)×4 = 1,33 puntos y el trabajo (2/3)×1 = 0,67. El resto es residuo, y conviene recordar que ahí dentro caben también los errores de medición de los otros dos factores." },
             { q: "¿Predice el modelo que los países pobres alcanzarán a los ricos?", a: "Solo condicionalmente: si comparten ahorro, demografía, tecnología e instituciones, el más pobre crece más deprisa por tener mayor rendimiento marginal del capital. Sin esos parámetros comunes, cada país converge hacia su propio estado estacionario, y la evidencia respalda esta versión." },
             { q: "¿Por qué puede caer la productividad media sin que empeore ninguna empresa?", a: "Por composición: si crece el peso de sectores o empresas menos productivos, la media agregada baja aunque cada unidad mantenga su nivel. Por eso hay que descomponer entre efecto intrasectorial y efecto composición antes de interpretar cualquier variación de la productividad agregada." },
           ],
@@ -206,16 +206,16 @@ export default {
               ],
             },
             {
-              q: "¿Por qué no puede acumularse capital indefinidamente para crecer?",
+              q: "Con ahorro constante y δ + n + g positivo, ¿por qué no crece indefinidamente el capital por unidad de trabajo efectivo?",
               opciones: [
-                "Porque reponerlo acaba absorbiendo toda la inversión",
+                "Porque mantener constante el capital por unidad efectiva acaba absorbiendo toda la inversión",
                 "Porque el ahorro tiene un límite físico",
-                "Porque la población crece y diluye el capital disponible",
+                "Porque la población necesariamente crece más rápido que la producción",
                 "Porque la tecnología se vuelve obsoleta",
               ],
               correcta: 0,
               porque: [
-                "Porque el capital tiene rendimientos decrecientes y la reposición acaba absorbiendo toda la inversión. La curva de inversión se aplana y la recta de reposición $(\\delta + n + g)k$ no. Donde se cortan, todo lo que se invierte se va en mantener el capital existente.",
+                "Porque el capital tiene rendimientos decrecientes y la reposición acaba absorbiendo toda la inversión. La curva de inversión se aplana y la recta de reposición $(\\delta + n + g)k$ no. Donde se cortan, todo lo que se invierte compensa la depreciación y el crecimiento del trabajo efectivo.",
                 "El límite no está en cuánto se puede ahorrar sino en lo que rinde cada unidad adicional de capital.",
                 "El crecimiento de la población forma parte de la recta de reposición, pero no es lo que agota el mecanismo: lo hacen los rendimientos decrecientes.",
                 "La obsolescencia está recogida en la depreciación, que también entra en la reposición.",

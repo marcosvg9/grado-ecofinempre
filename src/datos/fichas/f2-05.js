@@ -17,9 +17,9 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La función de costes se deriva de la tecnología: es el gasto mínimo necesario para producir cada cantidad, dados los precios de los factores. Como el consumidor minimiza gasto para alcanzar una utilidad, la empresa minimiza coste para alcanzar un nivel de producción, y la condición es la análoga: **la productividad marginal por euro gastado debe igualarse entre factores**.",
+            "La función de costes se deriva de la tecnología: es el gasto mínimo necesario para producir cada cantidad, dados los precios de los factores. Como el consumidor minimiza gasto para alcanzar una utilidad, la empresa minimiza coste para alcanzar un nivel de producción, y en un óptimo interior diferenciable la condición es análoga: **la productividad marginal por euro gastado debe igualarse entre factores**.",
             "La distinción entre **corto y largo plazo** no es temporal sino de flexibilidad: en el corto plazo algún factor está fijo, y en el largo todos son variables. De ahí se sigue el resultado más importante de la ficha: **en el largo plazo no existen costes fijos**. Todo puede ajustarse, incluida la escala de la planta, y por eso las decisiones de continuidad se toman con criterios distintos según el horizonte.",
-            "En el corto plazo, el coste total se descompone en fijo y variable, y de ahí salen tres curvas medias y una marginal. La relación entre **coste marginal y coste medio** es una propiedad de cualquier promedio y conviene verla así: si el siguiente elemento está por debajo de la media, la media baja; si está por encima, la media sube. En consecuencia, **el coste marginal corta al coste medio exactamente en su mínimo**, y lo mismo ocurre con el coste variable medio. No es un dibujo convencional, es aritmética.",
+            "En el corto plazo, el coste total se descompone en fijo y variable, y de ahí salen tres curvas medias y una marginal. La relación entre **coste marginal y coste medio** es una propiedad de cualquier promedio y conviene verla así: si el siguiente elemento está por debajo de la media, la media baja; si está por encima, la media sube. En consecuencia, **si el marginal cruza la media de abajo arriba, la media alcanza un mínimo local**. También se aplica al coste variable medio si existe ese cruce. No es un dibujo convencional, es aritmética.",
             "Esa relación gobierna las decisiones de producción. En competencia, la empresa produce donde el precio iguala al coste marginal, y la comparación del precio con los costes medios decide si conviene seguir. **Si el precio cubre el coste variable medio pero no el total, conviene producir a corto plazo y no reponer a largo**: la pérdida es menor produciendo que cerrando, porque al menos se contribuye a cubrir unos costes fijos que se pagan igual. Si ni siquiera cubre el coste variable medio, cerrar es mejor de inmediato.",
             "En el **largo plazo**, la curva de coste medio es la **envolvente** de las curvas de corto plazo correspondientes a cada tamaño de planta: para cada nivel de producción, el mínimo coste alcanzable eligiendo la escala adecuada. Su forma refleja los rendimientos a escala de la ficha anterior: **economías de escala** donde el coste medio decrece, **deseconomías** donde crece, y una **escala mínima eficiente** en el punto donde deja de bajar. Ese punto tiene consecuencias sobre la estructura de mercado: si la escala mínima eficiente es grande en relación con el tamaño del mercado, caben pocas empresas.",
             "Y hay dos conceptos de coste que no aparecen en ninguna contabilidad y deciden buena parte de las decisiones reales. El **coste de oportunidad** es el valor de la mejor alternativa renunciada, e incluye la retribución normal del capital propio; por eso el beneficio económico es menor que el contable. Y el **coste hundido** es el ya incurrido e irrecuperable, que precisamente por serlo **es irrelevante para cualquier decisión futura**, por mucho que pese psicológicamente.",
@@ -38,7 +38,7 @@ export default {
             { nom: "Coste marginal", sub: "Derivada del coste total: solo depende del variable.", cols: ["$\\mathrm{CMg} = \\dfrac{d\\mathrm{CT}}{dq} = \\dfrac{d\\mathrm{CV}}{dq}$"] },
             { nom: "Costes medios", sub: "Tres curvas que conviene no mezclar.", cols: ["$\\mathrm{CMe} = \\mathrm{CT}/q$ · $\\mathrm{CVMe} = \\mathrm{CV}/q$ · $\\mathrm{CFMe} = \\mathrm{CF}/q$"] },
             { nom: "Relación marginal-medio", sub: "Propiedad de cualquier promedio.", cols: ["$\\dfrac{d\\mathrm{CMe}}{dq} = \\dfrac{\\mathrm{CMg} - \\mathrm{CMe}}{q}$"] },
-            { nom: "Mínimo del coste medio", sub: "Se deduce de la línea anterior.", cols: ["$\\mathrm{CMe}$ mínimo $\\Leftrightarrow \\mathrm{CMg} = \\mathrm{CMe}$"] },
+            { nom: "Mínimo del coste medio", sub: "Se deduce de la línea anterior.", cols: ["$\\mathrm{CMe}$ mínimo interior diferenciable $\\Rightarrow \\mathrm{CMg} = \\mathrm{CMe}$"] },
             { nom: "Condición de cierre a corto plazo", sub: "Los costes fijos ya están comprometidos.", cols: ["Producir si $P \\geq \\min \\mathrm{CVMe}$"] },
             { nom: "Condición de salida a largo plazo", sub: "Todo es ajustable.", cols: ["Permanecer si $P \\geq \\min \\mathrm{CMe}$"] },
             { nom: "Minimización del coste", sub: "El análogo de la tangencia del consumidor.", cols: ["$\\dfrac{\\mathrm{PMg}_L}{w} = \\dfrac{\\mathrm{PMg}_K}{r}$"] },
@@ -89,7 +89,7 @@ export default {
           puntos: [
             { x: 44.72, y: 6.47, etiqueta: "mínimo del CMe", guias: true },
           ],
-          nota: "Las tres curvas contienen todas las reglas de decisión de la ficha. La de **coste marginal corta a las dos medias exactamente en su mínimo**, y no por casualidad: mientras el marginal está por debajo del medio tira de él hacia abajo, y cuando lo supera lo empuja hacia arriba, así que el cruce solo puede ocurrir donde el medio deja de bajar. Ese punto, **q = 44,72 con un coste de 6,47**, es el que determina el precio de equilibrio a largo plazo en competencia. La distancia vertical entre CMe y CVMe es el **coste fijo medio**, que se estrecha continuamente al repartirse los 100 de coste fijo entre más unidades. Y las dos condiciones que se confunden siempre están a distinta altura: **se cierra si el precio cae por debajo del CVMe** y **se sale del sector si cae por debajo del CMe**.",
+          nota: "Las tres curvas contienen todas las reglas de decisión de la ficha. La de **coste marginal cruza el coste medio total en su mínimo**. El coste variable medio es creciente para q positiva y solo coincide con el marginal en el límite al tender q a cero. El coste medio total cambia de tendencia: mientras el marginal está por debajo del medio tira de él hacia abajo, y cuando lo supera lo empuja hacia arriba, así que el cruce solo puede ocurrir donde el medio deja de bajar. Ese punto, **q = 44,72 con un coste de 6,47**, es el que determina el precio de equilibrio a largo plazo en competencia. La distancia vertical entre CMe y CVMe es el **coste fijo medio**, que se estrecha continuamente al repartirse los 100 de coste fijo entre más unidades. Y las dos condiciones que se confunden siempre están a distinta altura: **se cierra si el precio no supera 2** y **se sale si el precio a largo plazo no cubre el mínimo del coste medio de largo plazo**.",
         },
         {
           tipo: "tabla",
@@ -100,14 +100,14 @@ export default {
             ["30", "205,0", "6,83", "3,50", "5,00"],
             { celdas: ["44,72", "289,4", "6,47", "4,24", "6,47"], clase: "total" },
             ["60", "400,0", "6,67", "5,00", "8,00"],
-            ["80", "580,0", "7,25", "7,00", "10,00"],
+            ["80", "580,0", "7,25", "6,00", "10,00"],
           ],
           nota: "En **q = 44,72** el coste medio alcanza su mínimo de 6,47 y **el coste marginal vale exactamente lo mismo**. No es coincidencia: se obtiene resolviendo $d\\mathrm{CMe}/dq = 0$, es decir $-100/q^2 + 0{,}05 = 0$, de donde $q = \\sqrt{2.000} = 44{,}72$. Para cantidades menores el marginal está por debajo del medio y este desciende; para mayores, por encima y asciende.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Las decisiones que se derivan.** Con esta función, el coste variable medio es 2 + 0,05q, creciente en todo el recorrido, de modo que su ínfimo es **2** cuando la cantidad tiende a cero. La empresa debería producir a corto plazo mientras el precio supere ese valor, y permanecer en el mercado a largo plazo solo si supera **6,47**.",
+            "**Las decisiones que se derivan.** Con esta función, el coste variable medio es 2 + 0,05q, creciente en todo el recorrido, de modo que su ínfimo es **2** cuando la cantidad tiende a cero. La empresa debería producir a corto plazo mientras el precio supere ese valor, y permanecer a largo plazo si cubre **6,47** (redondeado). Se supone que esta escala de planta sigue siendo óptima y que los 100 se evitan al salir.",
           ],
         },
         {
@@ -190,7 +190,7 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "$\\mathrm{CT}(q) = 200 + 4q + 0{,}1q^2$. ¿Dónde está el mínimo del coste medio?", a: "Se resuelve $-200/q^2 + 0{,}1 = 0$, de donde $q = \\sqrt{2.000} = 44{,}7$. En ese punto el coste medio vale $4 + 2 \\times 0{,}1 \\times 44{,}7 \\approx 12{,}94$, y coincide con el coste marginal." },
-            { q: "¿Por qué el coste marginal corta al coste medio en su mínimo?", a: "Por una propiedad de cualquier promedio: si el siguiente valor está por debajo de la media, la media baja; si está por encima, sube. El punto de corte es aquel en que deja de bajar y empieza a subir." },
+            { q: "¿Por qué el cruce ascendente del marginal con el coste medio indica un mínimo?", a: "Por una propiedad de cualquier promedio: si el siguiente valor está por debajo de la media, la media baja; si está por encima, sube. El punto de corte es aquel en que deja de bajar y empieza a subir." },
             { q: "El precio cubre el coste variable medio pero no el total. ¿Qué conviene hacer?", a: "Producir a corto plazo y no reponer a largo. Produciendo se contribuye a cubrir unos costes fijos que se pagan igual, así que la pérdida es menor que cerrando." },
             { q: "¿Qué significa un beneficio económico nulo?", a: "Que la empresa obtiene exactamente la retribución normal de su capital, porque el coste de oportunidad de los fondos propios está incluido en la función de costes. Es el equivalente microeconómico de ROIC igual a WACC." },
             { q: "¿Por qué en las cuentas nacionales no se distingue entre coste fijo y variable?", a: "Porque esa clasificación depende del horizonte de decisión de cada empresa y no es observable desde fuera. El SEC clasifica los costes por naturaleza: consumos intermedios, remuneración, consumo de capital fijo e impuestos netos sobre la producción." },

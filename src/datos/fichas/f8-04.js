@@ -35,12 +35,12 @@ export default {
           filas: [
             { nom: "Descuento de dividendos (Gordon)", sub: "Exige g menor que k y sostenible.", cols: ["$P_0 = \\dfrac{D_1}{k - g}$"] },
             { nom: "Crecimiento sostenible", sub: "El vínculo con la política de dividendos.", cols: ["$g = \\mathrm{ROE}\\,(1-p)$"] },
-            { nom: "PER descompuesto", sub: "Explica de qué depende el múltiplo.", cols: ["$\\mathrm{PER} = \\dfrac{p}{k-g}$"] },
+            { nom: "PER prospectivo (P₀/BPA₁)", sub: "Explica de qué depende el múltiplo.", cols: ["$\\mathrm{PER} = \\dfrac{p}{k-g}$"] },
             { nom: "Precio sobre valor contable", sub: "La regla de creación de valor en versión bursátil.", cols: ["$P/\\mathrm{VC} = \\dfrac{\\mathrm{ROE} - g}{k - g}$"] },
             { nom: "Rentabilidad total esperada", sub: "Dividendo más revalorización.", cols: ["$k = \\dfrac{D_1}{P_0} + g$"] },
             { nom: "PEG", sub: "Ajuste rudimentario del PER por crecimiento.", cols: ["$\\mathrm{PEG} = \\dfrac{\\mathrm{PER}}{g \\text{ en \\%}}$"] },
           ],
-          nota: "De la cuarta línea se deduce directamente que **P/VC > 1 si y solo si ROE > k**. Es una de las relaciones más útiles del análisis fundamental y permite leer una cotización por debajo del valor contable como un juicio del mercado sobre la rentabilidad del capital, no necesariamente como una ganga.",
+          nota: "Bajo los supuestos de Gordon, con k > g, ROE esperado sobre el neto inicial y retención constante, de la cuarta línea se deduce directamente que **P/VC > 1 si y solo si ROE > k**. Es una de las relaciones más útiles del análisis fundamental y permite leer una cotización por debajo del valor contable como un juicio del mercado sobre la rentabilidad del capital, no necesariamente como una ganga.",
         },
       ],
     },
@@ -82,7 +82,7 @@ export default {
             ["k = 10 %", "20,00 €", "25,00 €", "33,33 €"],
             { celdas: ["PER implícito", "10,0x – 16,7x", "12,5x – 25,0x", "16,7x – 50,0x"], clase: "total" },
           ],
-          nota: "Con el dividendo fijo en 1 €, el precio va de **20 € a 100 €** moviendo dos parámetros un punto en cada dirección. Un factor de cinco. Esto no invalida el modelo: enseña que **Gordon sirve para entender de qué depende el valor, no para calcularlo con precisión**. Cuando el denominador se acerca a cero, el resultado deja de tener sentido económico.",
+          nota: "Con el primer dividendo fijo en 1 € y cambiando el crecimiento posterior, el precio va de **20 € a 100 €** moviendo dos parámetros un punto en cada dirección. Un factor de cinco. Esto no invalida el modelo: enseña que **Gordon sirve para entender de qué depende el valor, no para calcularlo con precisión**. Cuando el denominador se acerca a cero, el resultado deja de tener sentido económico.",
         },
         {
           tipo: "parrafos",
@@ -101,7 +101,7 @@ export default {
             "Una acción cotiza a 8 veces beneficios cuando su sector lo hace a 15. La tentación de concluir que está barata es inmediata, y con frecuencia equivocada. La descomposición del PER dice que el múltiplo depende del reparto, del riesgo y del crecimiento, así que un PER bajo puede responder a tres causas muy distintas.",
             "**Puede que el mercado espere menos crecimiento**, con razón. Un negocio en declive estructural merece un múltiplo bajo, y comprarlo por el múltiplo es comprar un beneficio que se va a encoger. **Puede que el riesgo sea mayor**, por apalancamiento, concentración de clientes o exposición regulatoria, y entonces la k que aplica el mercado es superior y el múltiplo bajo es correcto. **O puede que el beneficio del denominador sea atípico**, inflado por una plusvalía puntual o por estar en el pico de un ciclo, lo que hace que el PER parezca bajo justo cuando la acción está cara.",
             "Este último caso es especialmente traicionero en **empresas cíclicas**. Una acerera en el máximo del ciclo presenta beneficios récord y un PER aparentemente bajo; en el mínimo, beneficios negativos y un PER sin sentido. El indicador funciona **al revés** de lo que sugiere la intuición, y por eso en sectores cíclicos se recurre a beneficios normalizados de un ciclo completo o a múltiplos sobre magnitudes menos volátiles.",
-            "**La comprobación cruzada más útil es el P/VC junto al ROE.** Una empresa con PER bajo, P/VC de 0,6x y ROE del 5 % no está barata: el mercado está diciendo que su capital rinde menos de lo que cuesta, y tiene razón salvo que se espere una mejora. Una empresa con PER bajo, P/VC de 0,6x y ROE del 14 % sí es una anomalía que merece investigación, porque esas dos cifras son inconsistentes entre sí.",
+            "**Compara P/VC con la rentabilidad exigida.** Un P/VC de 0,6 con un ROE histórico del 14 % puede reflejar un coste de capital alto o expectativas de caída del ROE. Es necesario estimar qué rendimiento obtendrá el capital reinvertido.",
             "**El caso de los bancos europeos** durante la década posterior a 2008 es el ejemplo de manual. Cotizaron de forma persistente por debajo de su valor contable, y muchos análisis lo presentaron como infravaloración sistemática. La descomposición ofrecía otra lectura: con tipos de interés en mínimos, márgenes comprimidos y requisitos de capital crecientes, su ROE se situaba por debajo del coste de los fondos propios. **Un P/VC inferior a uno no era una anomalía, era la aritmética funcionando.**",
           ],
         },
@@ -152,7 +152,7 @@ export default {
           items: [
             { q: "Dividendo esperado 1,50 €, rentabilidad exigida 10 %, crecimiento 4 %. ¿Precio?", a: "1,50 / (0,10 − 0,04) = 25 €. Si el beneficio por acción fuera de 3 €, el PER implícito sería 8,3x y el reparto del 50 %." },
             { q: "ROE 15 %, reparto 40 %. ¿Cuál es el crecimiento sostenible?", a: "15 % × 0,60 = 9 %. Es lo que la empresa puede crecer reinvirtiendo sin ampliar capital ni aumentar el apalancamiento." },
-            { q: "¿Cuándo cotiza una empresa por encima de su valor contable?", a: "Cuando su ROE supera al coste de los fondos propios. Se deduce de P/VC = (ROE − g)/(k − g): si ROE > k, el cociente es mayor que uno. Es la versión bursátil de la creación de valor." },
+            { q: "En el modelo de crecimiento estable, ¿cuándo cotiza una empresa por encima de su valor contable?", a: "Cuando su ROE supera al coste de los fondos propios. Se deduce de P/VC = (ROE − g)/(k − g): si ROE > k, el cociente es mayor que uno. Es la versión bursátil de la creación de valor." },
             { q: "Una acerera cotiza a PER 6 en el pico del ciclo. ¿Está barata?", a: "Probablemente no. En el máximo del ciclo el beneficio es extraordinario y el PER parece bajo justo cuando el precio incorpora un beneficio insostenible. En cíclicas el PER funciona invertido y hay que normalizar el beneficio." },
             { q: "La bolsa sube un 20 % y la riqueza de los hogares crece. ¿Es ahorro?", a: "No. Es una revalorización, que en el SEC 2010 se registra fuera de las operaciones, en la cuenta de revalorización. El ahorro es renta no consumida; que suban los precios de los activos ya poseídos es otra cosa." },
           ],
@@ -198,7 +198,7 @@ export default {
               ],
             },
             {
-              q: "Una empresa con ROE del 6 % y coste de los fondos propios del 10 % decide retener todo el beneficio para crecer. ¿Crea valor?",
+              q: "Una empresa con rentabilidad esperada del 6 % sobre la nueva inversión y coste de los fondos propios del 10 % decide retener todo el beneficio para crecer. ¿Crea valor?",
               opciones: [
                 "Sí: retener beneficio siempre financia crecimiento futuro",
                 "Depende del sector en que reinvierta",

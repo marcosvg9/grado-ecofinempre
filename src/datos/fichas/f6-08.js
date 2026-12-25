@@ -8,7 +8,7 @@ export default {
   bloque: "Contabilidad de gestión y análisis",
   tiempo: "4 h",
   nucleo:
-    "El beneficio depende de estimaciones; la caja se mueve o no se mueve. La combinación de signos de los tres flujos —explotación, inversión y financiación— identifica en qué fase de su vida está una empresa, y la divergencia sostenida entre beneficio y flujo operativo es la señal de alerta más fiable del análisis contable.",
+    "El beneficio depende de estimaciones; la caja se mueve o no se mueve. La combinación de signos de los tres flujos —explotación, inversión y financiación— sugiere hipótesis sobre la situación de la empresa, y la divergencia sostenida entre beneficio y flujo operativo merece investigar sus causas.",
   requiere: "5.10 Cuentas anuales · 6.06 Análisis patrimonial",
   abre: "6.09 Calidad del resultado · 7.04 Flujos de caja libres",
   secciones: [
@@ -20,9 +20,9 @@ export default {
           items: [
             "El estado de flujos de efectivo tiene una virtud que ningún otro documento contable posee: **su magnitud es verificable**. El saldo de tesorería a 31 de diciembre es un hecho comprobable contra un extracto bancario. El resultado, en cambio, depende de vidas útiles estimadas, de deterioros valorados con hipótesis propias y de provisiones calculadas sobre probabilidades. Eso no hace al beneficio menos útil —mide algo que la caja no mide— pero sí lo hace más manipulable.",
             "El modelo español calcula el flujo de explotación por el **método indirecto**: parte del resultado antes de impuestos y deshace todo lo que no fue caja. Esa construcción, que a primera vista parece un rodeo, es precisamente lo que la hace informativa, porque **muestra el camino** desde el devengo hasta la tesorería en dos bloques bien diferenciados.",
-            "El primer bloque son los **ajustes por partidas sin movimiento de efectivo**: amortizaciones, deterioros, variación de provisiones, resultados por enajenación. Se suman de vuelta porque redujeron el beneficio sin salir de la caja. El segundo bloque son los **cambios en el capital corriente**: existencias, clientes y proveedores. Aquí es donde vive el fenómeno que arruina empresas rentables, porque un beneficio ya reconocido puede estar íntegramente inmovilizado en almacén y en facturas pendientes de cobro.",
+            "El primer bloque son los **ajustes por partidas sin movimiento de efectivo**: amortizaciones, deterioros, variación de provisiones, resultados por enajenación. Se añaden gastos sin pago y se restan ingresos sin cobro. Además, se neutraliza el resultado de las ventas de activos cuyo cobro figura en inversión. El segundo bloque son los **cambios en el capital corriente**: existencias, clientes y proveedores. Aquí es donde vive el fenómeno que arruina empresas rentables, porque un beneficio ya reconocido puede estar íntegramente inmovilizado en almacén y en facturas pendientes de cobro.",
             "La lectura más rápida y más potente del documento no es cuantitativa sino cualitativa: **la combinación de signos** de los tres flujos. Una empresa madura y sana genera caja en explotación, invierte menos de lo que genera y devuelve el sobrante a acreedores y accionistas: positivo, negativo, negativo. Una empresa en crecimiento genera caja pero invierte más y se financia: positivo, negativo, positivo. Una empresa en dificultades no genera caja, desinvierte para sobrevivir y aun así se endeuda: negativo, positivo, positivo. Cada patrón cuenta una historia distinta y ninguno requiere calcular un solo ratio.",
-            "Sobre esta base se construye el **flujo de caja libre**, que es el flujo de explotación menos las inversiones necesarias para mantener la capacidad. Es la cifra que de verdad importa: lo que queda disponible para acreedores y accionistas después de sostener el negocio. Y es también el punto exacto donde el análisis de estados financieros conecta con la valoración de empresas del bloque 7.",
+            "Aquí se calcula la caja después de invertir como flujo de explotación menos pagos por inmovilizado, incluidos los de expansión. Es posterior a los intereses en el EFE español. El flujo libre para la empresa de 7.04 elimina el efecto de la financiación y se usa para valorar el negocio.",
           ],
         },
         {
@@ -46,13 +46,13 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Flujo de explotación (indirecto)", sub: "Del devengo a la caja en dos bloques.", cols: ["FEE = RAI + Ajustes sin caja − $\\Delta$ NOF + Otros flujos"] },
+            { nom: "Flujo de explotación (indirecto)", sub: "Del devengo a la caja en dos bloques.", cols: ["FEE = RAI + Ajustes al resultado − $\\Delta$ NOF + Otros flujos"] },
             { nom: "Necesidades operativas de fondos", sub: "El bloque que absorbe caja al crecer.", cols: ["NOF = Existencias + Clientes − Proveedores"] },
-            { nom: "Flujo de caja libre", sub: "Lo disponible tras sostener el negocio.", cols: ["FCF = FEE − Inversión en mantenimiento"] },
-            { nom: "Calidad del beneficio", sub: "Debería estar cómodamente por encima de 1.", cols: ["Q = Flujo de explotación / Resultado neto"] },
+            { nom: "Caja tras inversión", sub: "Después de intereses y antes de nueva deuda y dividendos.", cols: ["Caja tras inversión = FEE − Pagos por inmovilizado"] },
+            { nom: "Calidad del beneficio", sub: "Interpretar en serie y con beneficio positivo.", cols: ["Q = Flujo de explotación / Resultado neto"] },
             { nom: "Cobertura de la inversión", sub: "Si la actividad financia su propia renovación.", cols: ["CI = Flujo de explotación / Pagos por inversión"] },
             { nom: "Capacidad de devolución", sub: "Años de flujo necesarios para cancelar la deuda.", cols: ["Años = Deuda financiera neta / Flujo de explotación"] },
-            { nom: "Cuadre obligatorio", sub: "La comprobación que valida todo el estado.", cols: ["$\\Delta$ Tesorería = FEE + FE inversión + FE financiación"] },
+            { nom: "Cuadre obligatorio", sub: "Sin diferencias de cambio. El cuadre es necesario pero no detecta clasificaciones equivocadas.", cols: ["$\\Delta$ Tesorería = FEE + FE inversión + FE financiación + Efecto del tipo de cambio"] },
           ],
         },
       ],
@@ -63,7 +63,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Con los dos balances de la ficha 6.06 y la cuenta de resultados del año N se puede reconstruir el estado de flujos completo. Recordatorio de los datos: resultado 48.000 €, amortización 52.000 €, gastos financieros 12.000 €, impuesto 16.000 €.",
+            "Se reconstruye un EFE compatible con 6.06 suponiendo que no hay bajas, operaciones sin efectivo ni otros movimientos de patrimonio. Las inversiones y dividendos se pagan, los cambios de deuda son monetarios, los intereses e impuestos pagados coinciden con sus gastos y la cifra neta más el impuesto da los 64.000 € antes de impuestos. Recordatorio de los datos: resultado 48.000 €, amortización 52.000 €, gastos financieros 12.000 €, impuesto 16.000 €.",
           ],
         },
         {
@@ -78,7 +78,7 @@ export default {
             ["Aumento de existencias", "180.000 − 140.000", "−40.000 €"],
             ["Aumento de clientes", "240.000 − 190.000", "−50.000 €"],
             ["Aumento de proveedores", "220.000 − 190.000", "+30.000 €"],
-            { celdas: ["Variación de las NOF", "—", "−60.000 €"], clase: "total" },
+            { celdas: ["Efecto en caja de la variación de NOF", "—", "−60.000 €"], clase: "total" },
             ["Intereses pagados", "—", "−12.000 €"],
             ["Impuesto pagado", "—", "−16.000 €"],
             { celdas: ["Flujo de explotación", "128.000 − 60.000 − 28.000", "40.000 €"], clase: "total" },
@@ -92,7 +92,7 @@ export default {
             { celdas: ["Flujo de inversión", "—", "−72.000 €"], clase: "total" },
             ["Aumento de deudas a largo plazo", "180.000 − 160.000", "+20.000 €"],
             ["Aumento de deudas a corto plazo", "92.000 − 80.000", "+12.000 €"],
-            ["Dividendos pagados", "resultado N−1 no llevado a reservas", "−30.000 €"],
+            ["Dividendos pagados", "390.000 + 48.000 − 408.000", "−30.000 €"],
             { celdas: ["Flujo de financiación", "—", "+2.000 €"], clase: "total" },
             { celdas: ["Variación de tesorería", "40.000 − 72.000 + 2.000", "−30.000 €"], clase: "total" },
           ],
@@ -103,12 +103,12 @@ export default {
           cabecera: ["Indicador", "Valor", "Lectura"],
           filas: [
             ["Calidad del beneficio (FEE / Resultado)", "0,83", "Por debajo de 1: el beneficio no llega a caja"],
-            ["Flujo de explotación frente a amortización", "40.000 vs 52.000", "No cubre ni la reposición del inmovilizado"],
-            ["Cobertura de la inversión", "0,56", "Casi la mitad de la inversión se financia fuera"],
-            ["Flujo de caja libre", "40.000 − 72.000", "−32.000 €"],
+            ["Flujo de explotación frente a amortización", "40.000 vs 52.000", "La amortización no mide la reposición efectiva"],
+            ["Cobertura de la inversión", "0,56", "El flujo operativo deja sin cubrir un 44 %"],
+            ["Caja tras inversión", "40.000 − 72.000", "−32.000 €"],
             ["Deuda financiera neta / FEE", "242.000 / 40.000", "6,1 años"],
           ],
-          nota: "Y aquí está el retrato que ni el balance ni la cuenta de resultados mostraban. Arlanza declara 48.000 € de beneficio, reparte 30.000 € de dividendo y su actividad genera 40.000 € de caja, insuficientes incluso para reponer los 52.000 € que amortiza. **Está repartiendo dividendos con dinero prestado.**",
+          nota: "Y aquí está el retrato que ni el balance ni la cuenta de resultados mostraban. Arlanza declara 48.000 € de beneficio, reparte 30.000 € de dividendo y su actividad genera 40.000 € de caja, frente a 72.000 € de inversión. El déficit de 32.000 €, más 30.000 € de dividendos, se cubre con 32.000 € de deuda adicional y 30.000 € de caja previa. No puede atribuirse cada euro a una fuente concreta.",
         },
       ],
     },
@@ -118,10 +118,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Con los tres análisis sobre la mesa, el diagnóstico de Arlanza es coherente y no especialmente dramático, pero sí exige decisiones. Ha crecido un 20 % en ventas, su margen se ha deteriorado dos puntos, su ciclo de caja consume 54 días y ha financiado un año de inversión y dividendos vaciando la caja y aumentando la deuda.",
-            "Ninguno de esos hechos es letal por separado. El problema es la **combinación con persistencia**: si el año siguiente repite el mismo patrón, la caja ya no está para absorberlo y la deuda financiera neta pasaría de seis a más de ocho años de flujo. En ese punto la decisión deja de ser de la empresa y pasa a ser del banco.",
+            "Con los tres análisis sobre la mesa, el diagnóstico de Arlanza es coherente y no especialmente dramático, pero sí exige decisiones. Ha crecido un 20 % en ventas, su margen se ha deteriorado dos puntos, el ciclo de caja con saldos finales se estima en 59 días y ha financiado un año de inversión y dividendos vaciando la caja y aumentando la deuda.",
+            "Ninguno de esos hechos es letal por separado. El problema es la **combinación con persistencia**: si el año siguiente repite el mismo patrón, la caja ya no está para absorberlo y la deuda financiera neta pasaría de 242.000 a 304.000 €, equivalentes a 7,6 años de flujo (304.000 / 40.000). La tesorería llegaría a cero.",
             "**Las tres preguntas que el estado de flujos obliga a formular.** Primera: ¿es el deterioro del margen coyuntural o estructural? Si la empresa ha comprado cuota bajando precios, el crecimiento del 20 % es caro y quizá no repetible. Segunda: ¿los 72.000 € de inversión eran de mantenimiento o de expansión? Si eran de expansión, hay derecho a esperar que el flujo futuro mejore; si eran de mantenimiento, la empresa no genera lo suficiente para sostenerse. Tercera: ¿tiene sentido repartir 30.000 € de dividendo con flujo de caja libre negativo?",
-            "**El vínculo con el bloque 7:** el flujo de caja libre negativo no es en sí una mala noticia —toda empresa en expansión lo tiene— siempre que las inversiones que lo provocan tengan valor actual neto positivo. Esa es exactamente la pregunta de la ficha 7.03, y el estado de flujos es el documento que obliga a plantearla en lugar de dejarla implícita.",
+            "**El vínculo con el bloque 7:** el flujo de caja libre negativo no es en sí una mala noticia —puede darse durante una expansión— siempre que las inversiones que lo provocan tengan valor actual neto positivo. Esa es exactamente la pregunta de la ficha 7.03, y el estado de flujos es el documento que obliga a plantearla en lugar de dejarla implícita.",
           ],
         },
       ],
@@ -134,9 +134,9 @@ export default {
           items: [
             { t: "Confundir flujo de explotación con beneficio más amortización", d: "Ese cálculo, muy extendido bajo el nombre de cash flow, ignora por completo la variación del capital corriente. En Arlanza daría 100.000 € frente a los 40.000 € reales. El error crece justo en las empresas que más crecen, que son donde más importa." },
             { t: "Interpretar un flujo de inversión negativo como algo malo", d: "Significa que la empresa está invirtiendo, que es lo normal en un negocio vivo. La señal preocupante es la contraria: un flujo de inversión positivo sostenido indica que se está vendiendo activo, y conviene averiguar si es lo accesorio o lo esencial." },
-            { t: "Ignorar el signo conjunto de los tres flujos", d: "El patrón de signos identifica la fase del negocio de un vistazo y sin cálculos. Analizar solo el flujo de explotación deja fuera la información sobre qué está haciendo la empresa con el dinero que genera o que le falta." },
+            { t: "Ignorar el signo conjunto de los tres flujos", d: "El patrón de signos ayuda a investigar la fase del negocio de un vistazo y sin cálculos. Analizar solo el flujo de explotación deja fuera la información sobre qué está haciendo la empresa con el dinero que genera o que le falta." },
             { t: "Comparar el flujo de explotación de un solo año", d: "Los movimientos de capital corriente son muy volátiles: un cobro grande que se adelanta o se retrasa unos días cruza el cierre y desplaza la cifra. La serie de tres o cuatro años es informativa; un año aislado, poco." },
-            { t: "Olvidar que la mayoría de las empresas españolas no lo publican", d: "El estado de flujos solo es obligatorio en el modelo normal. Para el resto hay que reconstruirlo a partir de dos balances y la cuenta de resultados, exactamente como en el ejemplo de esta ficha. Es trabajoso pero factible, y es lo que separa un análisis serio de una lectura superficial." },
+            { t: "Olvidar que la mayoría de las empresas españolas no lo publican", d: "El estado de flujos solo es obligatorio en el modelo normal. Si no se publica, dos balances y la cuenta de resultados ayudan a estimarlo. Para identificar las operaciones monetarias se necesitan datos adicionales." },
             { t: "Tomar el EBITDA por el flujo de caja", d: "El EBITDA excluye amortizaciones, intereses e impuestos, pero también ignora la inversión necesaria para mantener la capacidad y la variación del circulante. En negocios intensivos en capital o en circulante, la diferencia entre EBITDA y flujo de caja libre puede ser de un orden de magnitud." },
           ],
         },
@@ -148,14 +148,14 @@ export default {
         {
           tipo: "destacado",
           parrafos: [
-            "La secuencia de cuentas del SEC 2010 recorre el mismo camino que el estado de flujos, y con la misma estructura tripartita.",
+            "La secuencia de cuentas del SEC 2010 permite una comparación parcial con el EFE. El SEC sigue el devengo.",
           ],
           lista: [
             "El **ahorro bruto (B.8g)** de un sector es el análogo del flujo de explotación: lo que queda de la renta disponible tras el consumo, disponible para invertir.",
-            "La **cuenta de capital** juega el papel del flujo de inversión: el ahorro menos la formación bruta de capital da la **capacidad o necesidad de financiación (B.9)**.",
+            "La **cuenta de capital** obtiene B.9 a partir del ahorro bruto más transferencias netas de capital menos formación bruta de capital y adquisiciones netas de activos no producidos.",
             "La **cuenta financiera** es el análogo del flujo de financiación: muestra con qué instrumentos se cubre esa necesidad —préstamos, valores, participaciones— o dónde se coloca el excedente.",
             "El **cuadre entre B.9 no financiera y B.9 financiera** es exactamente la misma comprobación que la variación de tesorería del estado de flujos: dos caminos independientes que deben llegar a la misma cifra. La discrepancia estadística entre ambas es un indicador de calidad de las cuentas.",
-            "Y el patrón de signos también se lee igual a escala sectorial: las sociedades no financieras españolas pasaron de necesidad de financiación estructural antes de 2008 a capacidad de financiación sostenida después, lo que en el lenguaje de esta ficha equivale al tránsito de «+ − +» a «+ − −».",
+            "La variación de B.9 no permite deducir por sí sola el patrón de signos del EFE. La cuenta financiera registra también operaciones sin movimiento de efectivo.",
           ],
           cierre:
             "Si vienes de las cuentas trimestrales, esta ficha te resultará familiar en su arquitectura. La diferencia es que en cuentas nacionales el cuadre entre ambos caminos es un problema de calidad estadística, mientras que en una empresa es una identidad contable exacta que debe cerrarse al céntimo.",
@@ -168,11 +168,11 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "Resultado 48.000 €, amortización 52.000 €, aumento de NOF 60.000 €. ¿Cuánto es el flujo de explotación, ignorando intereses e impuestos?", a: "40.000 €. La regla popular «beneficio más amortización» daría 100.000 €, más del doble. La variación del capital corriente es la partida que ese atajo ignora y la que más pesa en empresas que crecen." },
-            { q: "Una empresa presenta flujos +, +, −. ¿Qué está pasando?", a: "Genera caja con su actividad, vende activos y reduce deuda. Es un patrón de reestructuración o desinversión. La pregunta clave es si está vendiendo activos accesorios o los que sostienen el negocio." },
-            { q: "El flujo de explotación es de 40.000 € y la amortización de 52.000 €. ¿Qué implica?", a: "Que la actividad no genera lo suficiente ni para reponer el inmovilizado que consume. Sostenida en el tiempo, esa situación descapitaliza la empresa aunque declare beneficios." },
+            { q: "Resultado 48.000 €, amortización 52.000 €, aumento de NOF 60.000 €. ¿Cuánto es el flujo de explotación, si los pagos de intereses e impuestos coinciden con sus gastos y no hay más ajustes?", a: "40.000 €. La regla popular «beneficio más amortización» daría 100.000 €, más del doble. La variación del capital corriente es la partida que ese atajo ignora y la que más pesa en empresas que crecen." },
+            { q: "Una empresa presenta flujos +, +, −. ¿Qué está pasando?", a: "Explotación e inversión aportan efectivo y financiación lo absorbe. Son compatibles con ventas de activos y amortización de deuda, pero también con otros cobros de inversión y dividendos." },
+            { q: "El flujo de explotación es de 40.000 € y la amortización de 52.000 €. ¿Qué implica?", a: "Solo que el flujo es 12.000 € inferior a la amortización. Para juzgar la reposición hacen falta su coste y su calendario, que no coinciden necesariamente con la amortización." },
             { q: "¿Por qué el estado de flujos es más difícil de manipular que la cuenta de resultados?", a: "Porque su magnitud es verificable contra los extractos bancarios y no depende de estimaciones. El beneficio incorpora vidas útiles, deterioros y provisiones, todos ellos sujetos a juicio." },
-            { q: "¿Cuál es el análogo del flujo de explotación en el SEC 2010?", a: "El ahorro bruto (B.8g). Y la capacidad o necesidad de financiación (B.9) equivale al flujo de caja libre: lo que queda tras invertir, positivo o negativo." },
+            { q: "¿Cuál es el análogo del flujo de explotación en el SEC 2010?", a: "El ahorro bruto (B.8g) es una analogía parcial. Ni B.8g mide cobros y pagos ni la capacidad de financiación B.9 equivale al flujo de caja libre." },
           ],
         },
       ],
@@ -194,7 +194,7 @@ export default {
               correcta: 1,
               porque: [
                 "Aunque no haya deterioros, el capital corriente sigue moviéndose: crecer vendiendo a crédito consume caja aunque el beneficio suba.",
-                "Ignora la variación del capital corriente, que puede cambiar la cifra por completo. En Arlanza ese cálculo daría 100.000 € frente a los 40.000 € reales: la diferencia está en clientes y existencias, que absorbieron caja sin pasar por el resultado.",
+                "Ignora la variación del capital corriente, que puede cambiar la cifra por completo. En Arlanza ese cálculo daría 100.000 € frente a los 40.000 € reales: los aumentos de clientes y existencias absorben 90.000 € y los proveedores compensan 30.000 €.",
                 "Los intereses ya están dentro del beneficio; lo que falta es la variación del circulante.",
                 "Su difusión no lo hace correcto: es una aproximación que omite justamente lo que suele explicar los apuros de tesorería.",
               ],
@@ -205,27 +205,27 @@ export default {
                 "Que está perdiendo dinero en sus inversiones financieras",
                 "Que ha tenido que vender activos para cubrir pérdidas",
                 "Que su inmovilizado se ha deteriorado durante el ejercicio",
-                "Que está invirtiendo, lo normal en un negocio vivo",
+                "Que los pagos de inversión superan a los cobros de inversión",
               ],
               correcta: 3,
               porque: [
                 "El signo del flujo de inversión no mide rendimiento, sino dirección: negativo significa salida de caja para comprar activos.",
                 "Vender activos daría flujo de inversión positivo, precisamente el caso opuesto.",
                 "El deterioro no mueve caja: es un ajuste que se elimina al calcular el flujo de explotación.",
-                "Que está invirtiendo, lo normal en un negocio vivo; la señal preocupante sería la contraria. Un flujo de inversión positivo sostenido significa que la empresa está vendiendo su inmovilizado, y eso sí merece explicación.",
+                "Que los pagos de inversión superan a los cobros de inversión; el signo no revela la rentabilidad de esas inversiones.",
               ],
             },
             {
               q: "¿Por qué hay que mirar el signo conjunto de los tres flujos y no solo el de explotación?",
               opciones: [
-                "Porque el patrón de signos revela la fase del negocio",
+                "Porque permite relacionar la actividad con la inversión y su financiación",
                 "Porque el flujo de explotación es el menos fiable de los tres",
                 "Porque los tres deben sumar cero en un estado bien confeccionado",
                 "Porque así se detectan errores de imputación entre epígrafes",
               ],
               correcta: 0,
               porque: [
-                "Porque el patrón de signos identifica la fase del negocio de un vistazo: dice también qué se está haciendo con la caja generada o de dónde sale la que falta. Explotación positiva con inversión negativa y financiación negativa describe una empresa madura que se autofinancia y devuelve deuda; los tres positivos, una que se financia sin generar caja.",
+                "Los signos sugieren hipótesis que se contrastan con los importes. Con los tres positivos hay entradas netas en todas las categorías, incluida explotación. El patrón −, +, + es el que muestra explotación deficitaria compensada en parte o en todo por otras fuentes.",
                 "Es el más fiable de los tres en cuanto a lo que revela del negocio; lo que ocurre es que por sí solo no cuenta la historia completa.",
                 "No suman cero: suman la variación neta de tesorería del ejercicio.",
                 "Puede ayudar, pero esa no es la razón de leerlos juntos: la razón es diagnóstica.",

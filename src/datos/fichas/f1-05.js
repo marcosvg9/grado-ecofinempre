@@ -36,12 +36,12 @@ export default {
           filas: [
             { nom: "Magnitud marginal", sub: "El efecto de una unidad más; en continuo, una derivada.", cols: ["$\\mathrm{Mg}(x) = \\dfrac{\\Delta \\text{Total}}{\\Delta x}$"] },
             { nom: "Magnitud media", sub: "Reparte el total entre las unidades; mezcla pasado y presente.", cols: ["$\\mathrm{Me}(x) = \\dfrac{\\mathrm{Total}(x)}{x}$"] },
-            { nom: "Regla de decisión marginal", sub: "Vale para consumo, producción e inversión.", cols: ["Ampliar mientras BMg > CMg; parar en BMg = CMg"] },
+            { nom: "Regla de decisión marginal", sub: "Vale para consumo, producción e inversión.", cols: ["Con beneficio neto cóncavo y óptimo interior continuo, BMg = CMg. Con unidades discretas, comparar incrementos."] },
             { nom: "Utilidad marginal decreciente", sub: "Resuelve la paradoja del valor.", cols: ["$\\dfrac{dU}{dx} > 0$, $\\dfrac{d^2U}{dx^2} < 0$"] },
             { nom: "Regla de igualación", sub: "Cómo repartir un presupuesto entre varios usos.", cols: ["$\\dfrac{\\mathrm{UMg}_A}{p_A} = \\dfrac{\\mathrm{UMg}_B}{p_B}$"] },
             { nom: "Productividad marginal decreciente", sub: "Con los demás factores fijos.", cols: ["$\\mathrm{PMg}_L = \\dfrac{dQ}{dL}$, decreciente"] },
             { nom: "Relación marginal-media", sub: "El marginal arrastra a la media.", cols: ["$\\dfrac{d\\mathrm{Me}}{dx} = \\dfrac{\\mathrm{Mg} - \\mathrm{Me}}{x}$"] },
-            { nom: "Corolario", sub: "El marginal corta a la media en su extremo.", cols: ["Me es mínima $\\Leftrightarrow$ Mg $=$ Me"] },
+            { nom: "Corolario", sub: "Si Mg − Me pasa de negativo a positivo hay mínimo local.", cols: ["Mínimo interior diferenciable $\\Rightarrow$ Mg $=$ Me"] },
             { nom: "Ley de Goodhart", sub: "Por qué los indicadores se degradan al usarse como meta.", cols: ["Indicador $\\longrightarrow$ objetivo $\\Rightarrow$ deja de medir"] },
           ],
         },
@@ -88,7 +88,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**El límite de este razonamiento, que es donde se equivoca quien lo aprende a medias.** Si la compañía vendiera *todas* las plazas a 60 €, ingresaría 10.800 y perdería 9.360: el coste marginal justifica vender **el asiento que de otro modo iría vacío**, no fijar la política de precios. Es la misma distinción entre corto y largo plazo de la ficha 2.05: a corto, los 18.000 están comprometidos y solo cuentan los 12; a largo, no hay avión que se compre solo, y el precio medio tiene que cubrir el coste medio o la compañía desaparece. **El pensamiento marginal decide sobre el uso de una capacidad ya existente; no decide si conviene tener esa capacidad.**",
+            "**El límite de este razonamiento, que es donde se equivoca quien lo aprende a medias.** Si la compañía vendiera *todas* las plazas a 60 €, ingresaría 10.800 y perdería 9.360: el coste marginal justifica vender **el asiento que de otro modo iría vacío**, no fijar la política de precios. Es la misma distinción entre corto y largo plazo de la ficha 2.05: a corto, los 18.000 están comprometidos y solo cuentan los 12; a largo, no hay avión que se compre solo, y el precio medio tiene que cubrir el coste medio o la compañía desaparece. **Para decidir si ampliar la capacidad, hay que incluir también su coste incremental.**",
             "**Y la misma lógica en el consumo.** Alguien reparte 60 € entre dos bienes cuyas primeras unidades le aportan mucho y las siguientes cada vez menos. La regla de igualación dice que el reparto óptimo no es el que iguala el gasto ni el que iguala las cantidades, sino el que **iguala la utilidad marginal por euro gastado** en ambos. Si un euro más en el primer bien aporta más satisfacción que un euro más en el segundo, conviene trasladar gasto; y como la utilidad marginal decrece, ese traslado se detiene solo. La ficha 2.01 lo formaliza, pero la intuición ya está aquí completa.",
           ],
         },
@@ -170,7 +170,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un vuelo con asientos libres tiene un coste medio por pasajero de 132 € y un coste marginal de 12 €. Aparece un cliente dispuesto a pagar 60 €. ¿Conviene venderle el asiento?",
+              q: "Un vuelo con asientos libres tiene un coste medio por pasajero de 132 € y un coste marginal de 12 €. Sin desplazar ventas ni afectar a otras tarifas, aparece un cliente dispuesto a pagar 60 €. ¿Conviene venderle el asiento?",
               opciones: [
                 "Sí: el asiento va a volar de todos modos y esos 60 € cubren de sobra los 12 € que añade",
                 "No: 60 € no cubren los 132 € que cuesta llevar a un pasajero",
@@ -195,14 +195,14 @@ export default {
               ],
               correcta: 3,
               porque: [
-                "El mínimo de la marginal llega antes. Mientras la marginal siga por debajo de la media, la media sigue bajando aunque la marginal ya haya empezado a subir.",
+                "En el caso habitual de costes en U, el mínimo marginal llega antes. Mientras la marginal siga por debajo de la media, la media sigue bajando aunque la marginal ya haya empezado a subir.",
                 "Depende del tramo: con rendimientos crecientes la marginal está por debajo y con decrecientes por encima. No hay un orden fijo entre ellas.",
-                "La media es mínima donde la marginal la corta, es decir, donde $\\mathrm{Mg} = \\mathrm{Me}$, y ese punto no coincide con el mínimo de la marginal.",
+                "Si la marginal cruza la media de abajo arriba, la media alcanza un mínimo. Allí $\\mathrm{Mg} = \\mathrm{Me}$, y la igualdad sola también puede darse en un máximo.",
                 "Es lo que dice $d\\mathrm{Me}/dx = (\\mathrm{Mg} - \\mathrm{Me})/x$: el signo del cambio de la media lo pone la diferencia entre ambas. Añadir algo peor que el promedio lo baja, y algo mejor lo sube.",
               ],
             },
             {
-              q: "Un hospital empieza a medir a sus servicios por el número de altas y en un año la cifra mejora mucho sin que la salud de los pacientes cambie. ¿Qué ha pasado?",
+              q: "Un hospital empieza a medir a sus servicios por el número de altas y los servicios dividen cada ingreso en dos para aumentar las altas sin mejorar la salud. ¿Qué ilustra este comportamiento?",
               opciones: [
                 "Que el indicador estaba mal elegido desde el principio",
                 "Que hace falta un indicador complementario para corregirlo",
@@ -218,7 +218,7 @@ export default {
               ],
             },
             {
-              q: "Alguien reparte su gasto entre dos bienes de precios distintos. ¿Cuándo ha optimizado?",
+              q: "Con utilidad diferenciable, estrictamente creciente y cóncava, se agota el presupuesto y se compran ambos bienes a precios distintos. ¿Qué caracteriza el óptimo interior?",
               opciones: [
                 "Cuando gasta lo mismo en cada uno",
                 "Cuando la utilidad que le da el último euro es la misma en los dos",

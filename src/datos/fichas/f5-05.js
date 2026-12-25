@@ -30,7 +30,7 @@ export default {
   bloque: "Contabilidad financiera",
   tiempo: "4 h",
   nucleo:
-    "Durante el ejercicio la empresa registra compras, no existencias. El coste de lo vendido no se anota nunca de forma directa: aparece al cierre, por diferencia, cuando se cuenta lo que queda en almacén. De ahí que el método de valoración elegido cambie el resultado sin cambiar ni un solo hecho.",
+    "Con inventario periódico, se registran compras durante el ejercicio y el coste de ventas se calcula por diferencia al cierre tras valorar las existencias finales. De ahí que el método de valoración elegido cambie el resultado sin cambiar ni un solo hecho.",
   requiere: "5.02 Partida doble · 5.04 Criterios de valoración",
   abre: "6.01 Coste completo y variable · 6.06 Análisis de liquidez",
   secciones: [
@@ -42,7 +42,7 @@ export default {
           items: [
             "Las existencias entran en el patrimonio por su **precio de adquisición** —si se compran— o por su **coste de producción** —si se fabrican—. El precio de adquisición no es el importe de la factura: incluye todos los gastos adicionales hasta que la mercancía está en el almacén en condiciones de venta (transporte, aranceles, seguro del transporte) y descuenta los descuentos y rebajas obtenidos. Un detalle que cambió con el PGC de 2007: los **descuentos por pronto pago también minoran el precio de adquisición**, cuando antes se llevaban a ingreso financiero.",
             "El IVA soportado deducible queda fuera, porque no es un coste para la empresa sino un crédito frente a Hacienda. En cambio, el IVA no deducible sí forma parte del coste, lo que explica por qué la misma compra vale distinto para dos empresas con distinto régimen.",
-            "El sistema español es **especulativo**: durante el ejercicio se registran las compras en el grupo 6 y la cuenta de existencias del grupo 3 permanece congelada con el saldo del cierre anterior. Solo al final se hace recuento físico, se valora lo que queda y se ajusta. El coste de lo vendido no se registra operación a operación, sino que se **deduce**. Esto tiene una consecuencia incómoda: hasta el 31 de diciembre la empresa no sabe cuánto ha ganado realmente vendiendo.",
+            "El método periódico que ilustra el PGC es **especulativo**: durante el ejercicio se registran las compras en el grupo 6 y la cuenta de existencias del grupo 3 permanece congelada con el saldo del cierre anterior. Solo al final se hace recuento físico, se valora lo que queda y se ajusta. El coste de lo vendido no se registra operación a operación, sino que se **deduce**. La empresa puede llevar un inventario permanente auxiliar para conocer el margen durante el ejercicio.",
             "Como las unidades son intercambiables pero se compraron a precios distintos, hay que decidir de cuáles se supone que salieron las vendidas. El PGC admite **FIFO** —primera entrada, primera salida— y **precio medio ponderado**, con preferencia por el segundo cuando los bienes no son identificables individualmente. El **LIFO no está permitido**, ni en el PGC ni en las NIIF, precisamente porque en épocas de precios crecientes deja en el balance existencias valoradas a precios antiguos y muy alejados de la realidad.",
           ],
         },
@@ -91,7 +91,7 @@ export default {
           tipo: "tabla",
           cabecera: ["Concepto", "FIFO", "Precio medio ponderado"],
           filas: [
-            ["Coste unitario aplicado a las finales", "50 uds × 30 € + 30 uds × 24 €", "7.100 / 300 = 23,67 €/ud"],
+            ["Cálculo para valorar las existencias finales", "50 uds × 30 € + 30 uds × 24 €", "7.100 / 300 = 23,67 €/ud"],
             ["Existencias finales", "2.220 €", "1.893 €"],
             ["Consumo = 7.100 − Ef", "4.880 €", "5.207 €"],
             ["Ventas", "7.700 €", "7.700 €"],
@@ -115,7 +115,7 @@ export default {
           cuentas: CUENTAS,
           operaciones: OPERACIONES,
           cierre:
-            "Resultado final: **2.360 €**. Se llega a él sumando los 7.700 € de ventas, restando los 7.100 € de compras, sumando los 2.220 € de existencias finales y restando los 460 € de deterioro. Ninguna cuenta se llama «coste de ventas», y sin embargo está ahí: 7.100 − 2.220 = 4.880 €.",
+            "Resultado final antes de impuestos: **2.360 €**. Con el precio medio, el deterioro sería de 133,33 € y el mismo VNR dejaría también 2.360 € de resultado. Se llega a él sumando los 7.700 € de ventas, restando los 7.100 € de compras, sumando los 2.220 € de existencias finales y restando los 460 € de deterioro. Ninguna cuenta se llama «coste de ventas», y sin embargo está ahí: 7.100 − 2.220 = 4.880 €.",
         },
       ],
     },
@@ -125,9 +125,9 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Un mayorista con rotación lenta atraviesa un período de inflación del 8 % anual. Con precio medio ponderado, su margen declarado se mantiene estable. Con FIFO, su margen aparente crece año tras año aunque no haya subido ni un céntimo el precio de venta en términos reales.",
+            "Un mayorista con rotación lenta atraviesa un período de inflación del 8 % anual. En este supuesto, el margen con FIFO supera al calculado con precio medio. La inflación por sí sola no implica un crecimiento anual del porcentaje de margen.",
             "Lo que ocurre es que FIFO imputa al coste de ventas unidades compradas hace meses, a precios antiguos, mientras factura a precios de hoy. La diferencia es una **ganancia de posesión por tener existencias durante un período de precios crecientes**, no un mayor margen comercial. El problema es que esa ganancia paga impuestos como si fuera beneficio operativo, y además hay que reponer el almacén a los precios nuevos.",
-            "**Qué mirar:** si el margen bruto de una empresa mejora en un período inflacionista sin cambios en su política de precios ni en su mezcla de producto, comprueba primero qué método de valoración usa y cuál es su rotación. Cuanto más lenta la rotación, mayor el efecto. Con rotación alta —un supermercado, por ejemplo— FIFO y precio medio dan prácticamente lo mismo, porque no da tiempo a que los precios diverjan.",
+            "**Qué mirar:** si el margen bruto de una empresa mejora en un período inflacionista sin cambios en su política de precios ni en su mezcla de producto, comprueba primero qué método de valoración usa y cuál es su rotación. Cuanto más lenta la rotación, mayor el efecto. Con rotación alta —un supermercado, por ejemplo— las diferencias pueden ser menores si varían poco los precios y el promedio se recalcula a menudo.",
             "Este es exactamente el motivo por el que la contabilidad nacional excluye las ganancias de posesión del cálculo del excedente de explotación. Una economía no produce más porque suban los precios de lo que tiene almacenado.",
           ],
         },
@@ -160,12 +160,12 @@ export default {
           ],
           lista: [
             "En el SEC 2010 la **variación de existencias (P.52)** es un componente de la formación bruta de capital, es decir, un elemento de la demanda, no un ajuste del coste de ventas.",
-            "El signo se invierte respecto de la lógica de la cuenta 610: un aumento de existencias **suma** al PIB por el lado de la demanda, porque representa producción del período que no se ha vendido.",
+            "El signo se invierte respecto de la lógica de la cuenta 610: una acumulación física **suma** en la demanda. Si son existencias importadas, la importación también se resta al calcular el PIB.",
             "Las entradas y salidas se valoran a los **precios vigentes en el momento en que se producen**, lo que obliga a excluir las ganancias de posesión. Ese ajuste es una de las correcciones habituales al pasar de datos contables de empresa a datos de cuentas nacionales.",
             "Por eso el excedente bruto de explotación de un sector no mejora porque sus existencias se hayan revalorizado: esa plusvalía va a la cuenta de revalorización, fuera de la producción.",
           ],
           cierre:
-            "Si vienes de las cuentas trimestrales, la intuición útil es esta: la cuenta 610 mide un stock que cambia, y P.52 mide un flujo depurado de efectos precio. No son la misma magnitud aunque partan del mismo recuento.",
+            "Si vienes de las cuentas trimestrales, la intuición útil es esta: la cuenta 610 registra la diferencia entre dos saldos de mercaderías, y P.52 mide un flujo depurado de efectos precio. No son la misma magnitud aunque partan del mismo recuento.",
         },
       ],
     },
@@ -176,10 +176,10 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "Existencias iniciales 4.000 €, compras 21.000 €, existencias finales 6.500 €. ¿Cuál es el consumo?", a: "18.500 €. Consumo = 4.000 + 21.000 − 6.500. Y el saldo de la cuenta 610 será de 2.500 € acreedor, reduciendo el gasto, porque el almacén ha crecido." },
-            { q: "Con precios crecientes, ¿qué método deja mayor beneficio, FIFO o precio medio?", a: "FIFO, porque imputa al consumo las unidades más antiguas y baratas y deja en el balance las más caras. Parte de ese mayor beneficio es una ganancia de posesión, no margen comercial." },
+            { q: "En el ejemplo, antes del deterioro, ¿qué método deja mayor beneficio, FIFO o precio medio?", a: "FIFO, porque imputa al consumo las unidades más antiguas y baratas y deja en el balance las más caras. Parte de ese mayor beneficio es una ganancia de posesión, no margen comercial." },
             { q: "Las existencias costaron 12 €/ud, se pueden vender a 15 € pero venderlas cuesta 4 € por unidad. ¿Hay deterioro?", a: "Sí. El valor neto realizable es 15 − 4 = 11 €/ud, por debajo del coste de 12 €. Hay que dotar 1 € por unidad. La comparación se hace contra el VNR, no contra el precio de venta bruto." },
             { q: "¿Por qué el LIFO está prohibido?", a: "Porque deja en el balance existencias valoradas a costes históricos muy alejados de los actuales, lo que inutiliza la información del activo corriente. Su ventaja —imputar al consumo los precios más recientes— no compensa esa distorsión patrimonial." },
-            { q: "Una empresa de gran rotación cambia de precio medio a FIFO. ¿Esperas un efecto grande en el resultado?", a: "No. Cuanto más rápida es la rotación, menos tiempo hay para que los precios de compra diverjan, y los dos métodos convergen. El efecto es grande justo en el caso contrario: rotación lenta y precios cambiantes." },
+            { q: "Una empresa de gran rotación cambia de precio medio a FIFO. ¿Esperas un efecto grande en el resultado?", a: "Puede ser pequeño si el promedio es móvil y los precios varían poco entre reposiciones. Con un promedio anual y cambios fuertes de precios, la rotación sola no lo garantiza." },
           ],
         },
       ],
@@ -228,14 +228,14 @@ export default {
                 "Sí, por el principio de prudencia",
                 "Sí: el valor de reposición es menor que el coste registrado",
                 "No, porque el deterioro de existencias no está previsto en el PGC",
-                "No necesariamente: lo que cuenta es el precio de venta esperado",
+                "No necesariamente, hay que comparar el coste con el VNR",
               ],
               correcta: 3,
               porque: [
                 "La prudencia no autoriza a dotar deterioros sin que exista pérdida: eso sería crear reservas ocultas.",
                 "El valor de reposición mira al mercado de compra, y el PGC no lo usa como criterio para existencias comerciales.",
                 "Sí está previsto, y además revierte si el valor neto realizable se recupera, hasta el límite del coste original.",
-                "Si la empresa sigue pudiendo venderlas por encima del coste, no hay pérdida que reconocer. Que el proveedor haya bajado precios no implica que el cliente vaya a pagar menos.",
+                "Si el precio de venta esperado, neto de costes de terminación y venta, cubre el coste, no hay pérdida que reconocer. Que el proveedor haya bajado precios no implica que el cliente vaya a pagar menos.",
               ],
             },
             {

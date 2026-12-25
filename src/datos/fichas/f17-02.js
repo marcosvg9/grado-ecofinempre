@@ -22,7 +22,7 @@ export default {
             "El hecho imponible es la **obtención de renta**, y la ley la descompone en cinco categorías que no se calculan igual. Los **rendimientos del trabajo** incluyen sueldos, pensiones y retribuciones en especie, y admiten unos gastos deducibles tasados y una reducción por obtención de rendimientos del trabajo. Los **rendimientos del capital inmobiliario** proceden del arrendamiento de inmuebles. Los **rendimientos del capital mobiliario** agrupan dividendos, intereses, seguros y cesión de capitales a terceros. Los **rendimientos de actividades económicas** exigen ordenación por cuenta propia de medios de producción, y se determinan en estimación directa —normal o simplificada— o en estimación objetiva por módulos. Y las **ganancias y pérdidas patrimoniales** surgen de la variación del valor del patrimonio puesta de manifiesto por una alteración en su composición.",
             "A esas cinco se añaden las **imputaciones de renta**, que son renta sin flujo de caja: la más común es la **imputación de rentas inmobiliarias** por los inmuebles urbanos no arrendados distintos de la vivienda habitual, que tributan por un porcentaje de su valor catastral. Es la contrapartida fiscal de los alquileres imputados que la contabilidad nacional registra en la ficha 12.02, aunque con reglas y finalidad distintas.",
             "**Aquí llega la pieza central del impuesto: la renta se reparte en dos bases que no se comunican.** La **base imponible del ahorro** recoge los rendimientos del capital mobiliario derivados de la participación en fondos propios y de la cesión de capitales a terceros, las operaciones de capitalización y seguros, y las **ganancias y pérdidas patrimoniales que derivan de la transmisión** de elementos patrimoniales. La **base imponible general** recoge todo lo demás: trabajo, capital inmobiliario, actividades económicas, imputaciones de renta y las ganancias o pérdidas que **no** proceden de transmisión —un premio, por ejemplo—.",
-            "La separación no es una comodidad de cálculo: **cada base tributa a una tarifa distinta**, la general a la escala progresiva y la del ahorro a una escala propia mucho más plana. Y las pérdidas de una base **no pueden compensar rentas de la otra**, salvo unos porcentajes limitados que la ley admite entre los componentes de la base general. Quien pierde dinero vendiendo acciones no puede restarlo de su sueldo, y esa asimetría explica buena parte de la planificación fiscal de los contribuyentes con patrimonio.",
+            "La tarifa general y la del ahorro se aplican separadamente. Dentro de cada base existen compartimentos con reglas de compensación. En el ahorro, el saldo negativo de ganancias y pérdidas por transmisión puede compensar hasta un 25 % del saldo positivo de rendimientos del capital mobiliario de esa base, y viceversa. El saldo pendiente puede aprovecharse en los cuatro ejercicios siguientes.",
             "Las **reducciones de la base imponible general** son pocas y tasadas: básicamente las aportaciones a sistemas de previsión social —planes de pensiones, con límites que se han reducido notablemente en los últimos ejercicios— y las pensiones compensatorias satisfechas por decisión judicial. Su efecto, como advertía la ficha 17.01, depende del tipo marginal de quien las aplica: **valen más cuanto más se gana**, que es lo que las hace controvertidas.",
             "Por último, la **tributación conjunta**. La unidad familiar puede optar por declarar junta, con una reducción específica de la base, pero acumulando todas las rentas en una sola escala progresiva. Solo compensa cuando un miembro aporta la mayor parte de la renta y el otro apenas tiene ingresos propios; con dos perceptores similares, la acumulación empuja hacia tramos altos y sale peor. Es una opción que hay que **calcular cada año**, no una preferencia estable.",
           ],
@@ -50,7 +50,7 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Rendimiento neto del trabajo", sub: "Los gastos deducibles están tasados por ley.", cols: ["RNT = íntegros − cotizaciones − otros gastos − reducción"] },
+            { nom: "Rendimiento neto del trabajo", sub: "Los gastos deducibles están tasados por ley.", cols: ["Rendimiento neto reducido = íntegros − cotizaciones − otros gastos − reducción"] },
             { nom: "Rendimiento neto del capital inmobiliario", sub: "Con reducción si el destino es vivienda.", cols: ["RNCI = íntegros − gastos necesarios − amortización"] },
             { nom: "Ganancia patrimonial", sub: "Ambos valores incluyen gastos y tributos inherentes.", cols: ["GP = valor de transmisión − valor de adquisición"] },
             { nom: "Base imponible general", sub: "Todo lo que no es capital mobiliario ni transmisión.", cols: ["BIG = trabajo + inmobiliario + actividades + imputaciones $\\pm$ ganancias sin transmisión"] },
@@ -67,24 +67,24 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Un contribuyente obtiene en el ejercicio un **sueldo neto de 34.000 €**, **1.200 € de dividendos** y **pierde 9.000 € al vender unas acciones**. Intuitivamente esperaría que la pérdida le rebajase la factura sobre el sueldo. Veamos qué ocurre en realidad.",
+            "Un contribuyente obtiene en el ejercicio un **rendimiento neto reducido del trabajo de 34.000 €**, **1.200 € de dividendos** y **pierde 9.000 € al vender unas acciones**. Intuitivamente esperaría que la pérdida le rebajase la factura sobre el sueldo. Veamos qué ocurre en realidad.",
           ],
         },
         {
           tipo: "tabla",
           cabecera: ["Componente", "Importe", "Base a la que va"],
           filas: [
-            ["Rendimiento neto del trabajo", "34.000 €", "General"],
+            ["Rendimiento neto reducido del trabajo", "34.000 €", "General"],
             ["Dividendos", "1.200 €", "Ahorro"],
             ["Pérdida por venta de acciones", "−9.000 €", "Ahorro"],
             ["Base imponible general", "34.000 €", "Escala progresiva"],
-            { celdas: ["Base imponible del ahorro", "0 €", "Queda a cero; sobran 7.800 € de pérdida"], clase: "total" },
+            { celdas: ["Base imponible del ahorro", "900 €", "Se compensan 300 € y quedan 8.700 € pendientes"], clase: "total" },
           ],
         },
         {
           tipo: "parrafos",
           items: [
-            "**La pérdida no toca el sueldo.** Los 9.000 € compensan primero los 1.200 € de dividendos —dentro de los límites que la ley admite entre los componentes del ahorro— y el resto, **7.800 €**, no puede restarse de la base general. Queda pendiente para compensar rentas del ahorro de los **cuatro ejercicios siguientes**, y si en ese plazo no las hay, se pierde.",
+            "**La pérdida no toca el sueldo.** Suponemos que es computable, sin recompra de valores homogéneos ni otras rentas o pérdidas pendientes. El artículo 49 LIRPF limita la compensación cruzada a 1.200 × 25 % = 300 €. La base del ahorro queda en 900 € y la pérdida pendiente en 9.000 − 300 = 8.700 € para los cuatro ejercicios siguientes.",
             "El contribuyente tributará por sus 34.000 € de base general como si la operación bursátil no hubiera existido. Es la consecuencia práctica de la estanqueidad entre bases, y es la razón de que muchos contribuyentes **realicen plusvalías latentes en el mismo ejercicio** en que han materializado pérdidas: no para ganar dinero, sino para que la pérdida encuentre con qué compensarse antes de caducar.",
           ],
         },
@@ -144,7 +144,7 @@ export default {
             },
             {
               q: "Un contribuyente pierde 9.000 € vendiendo acciones y cobra 34.000 € de sueldo. ¿Cuánto rebaja la pérdida su impuesto sobre el sueldo?",
-              a: "Nada. La pérdida está en la base del ahorro y el sueldo en la general, y las dos bases no se comunican. La pérdida compensa primero otras rentas del ahorro y el remanente queda pendiente hasta cuatro ejercicios; si no aparecen rentas del ahorro, caduca.",
+              a: "No rebaja la base general. Con los 1.200 € de dividendos del ejemplo se compensan 300 €, por el límite del 25 %, y quedan 8.700 € pendientes.",
             },
             {
               q: "¿Van a la base del ahorro todas las ganancias patrimoniales?",

@@ -17,11 +17,11 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "El inmovilizado entra por su **precio de adquisición o coste de producción**, e incluye todo lo necesario para que el bien esté **en condiciones de funcionamiento**: transporte, instalación, montaje, honorarios de técnicos, pruebas. La frontera es funcional, no temporal: lo que se gasta después de que la máquina esté lista para producir ya es gasto del ejercicio, aunque se pague el mismo día.",
-            "Hay dos incorporaciones al coste que sorprenden. La primera: los **costes estimados de desmantelamiento y rehabilitación del emplazamiento**, si existe la obligación de asumirlos, se capitalizan desde el principio y tienen como contrapartida una provisión. La segunda: los **gastos financieros devengados antes de la puesta en condiciones de funcionamiento** se capitalizan, pero solo en inmovilizados que necesiten más de un año para estar listos.",
-            "La **amortización** es la imputación sistemática del valor amortizable a lo largo de la vida útil. Tres decisiones la determinan: la vida útil estimada, el valor residual esperado y el método de reparto. Las tres son estimaciones de la empresa, revisables si cambian las circunstancias, y las tres son terreno de discusión con el auditor. El método lineal domina en la práctica española, no porque sea mejor sino porque coincide con las tablas fiscales y evita ajustes extracontables.",
-            "El **deterioro** es otra cosa. No es un reparto previsto sino el reconocimiento de que el activo ha perdido valor por encima de lo que la amortización contemplaba. Se comprueba cuando hay indicios y, obligatoriamente al cierre, para los intangibles con vida útil indefinida y el fondo de comercio. La prueba consiste en comparar el valor contable con el **importe recuperable**, y si el segundo es menor, dotar la diferencia.",
-            "En los **intangibles** hay una peculiaridad histórica que conviene tener clara. Desde la reforma introducida por la Ley 22/2015 y desarrollada por el RD 602/2016, **todos los inmovilizados intangibles se amortizan**, incluidos los de vida útil indefinida. El **fondo de comercio** se amortiza linealmente en diez años salvo prueba en contrario, y además sigue sometido a test de deterioro anual. Antes de 2016 no se amortizaba, solo se sometía a deterioro; los manuales anteriores a esa fecha están desfasados en este punto.",
+            "El inmovilizado entra por su **precio de adquisición o coste de producción**, e incluye todo lo necesario para que el bien esté **en condiciones de funcionamiento**: transporte, instalación, montaje, honorarios de técnicos, pruebas. La frontera es funcional, no temporal: el mantenimiento ordinario posterior es gasto, aunque las mejoras y sustituciones que cumplan los requisitos se capitalizan.",
+            "Hay dos incorporaciones al coste que sorprenden. La primera: los **costes estimados de desmantelamiento y rehabilitación del emplazamiento**, si existe la obligación de asumirlos, se incluyen por el valor actual de la obligación y tienen como contrapartida una provisión. La segunda: los **gastos financieros directamente atribuibles devengados antes de la puesta en condiciones de funcionamiento** se capitalizan, pero solo en inmovilizados que necesiten más de un año para estar listos.",
+            "La **amortización** es la imputación sistemática del valor amortizable a lo largo de la vida útil. Tres decisiones la determinan: la vida útil estimada, el valor residual esperado y el método de reparto. Las tres son estimaciones de la empresa, revisables si cambian las circunstancias, y las tres son terreno de discusión con el auditor. El método lineal es adecuado para un consumo uniforme de beneficios económicos. El criterio fiscal no determina el contable.",
+            "El **deterioro** es otra cosa. No es un reparto previsto sino el reconocimiento de que el activo ha perdido valor por encima de lo que la amortización contemplaba. Al menos al cierre se revisan los indicios de deterioro. Si existen, se calcula el importe recuperable del activo o de la unidad generadora de efectivo correspondiente. La prueba consiste en comparar el valor contable con el **importe recuperable**, y si el segundo es menor, dotar la diferencia.",
+            "En los **intangibles** hay una peculiaridad histórica que conviene tener clara. Desde la reforma introducida por la Ley 22/2015 y desarrollada por el RD 602/2016, **todos los inmovilizados intangibles se amortizan**, pues el PGC considera definida su vida útil. Si no puede estimarse con fiabilidad, se amortizan en diez años, sin perjuicio de reglas particulares. El **fondo de comercio** se amortiza linealmente en diez años salvo prueba en contrario, y al menos anualmente se analizan los indicios de deterioro de las unidades a las que se asigna y, si los hay, se realiza la prueba. Antes de 2016 no se amortizaba, solo se sometía a deterioro; los manuales anteriores a esa fecha están desfasados en este punto.",
           ],
         },
       ],
@@ -101,8 +101,8 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Una empresa compra otra por 12 millones de euros. El valor razonable de los activos identificables adquiridos menos los pasivos asumidos suma 9 millones. La diferencia, **3 millones de fondo de comercio**, representa lo que el comprador pagó por encima de la suma de las partes: cartera de clientes, reputación, sinergias esperadas, equipo humano.",
-            "Ese fondo de comercio se amortiza en diez años —300.000 € anuales— y además se somete a test de deterioro cada cierre. Si al tercer año las sinergias no aparecen y el negocio adquirido rinde por debajo de lo previsto, el test puede exigir una dotación adicional de varios millones de golpe, y **esa dotación no revertirá nunca** aunque el negocio se recupere después.",
+            "En una combinación de negocios, una empresa adquiere directamente un negocio por 12 millones de euros. El valor razonable de los activos identificables adquiridos menos los pasivos asumidos suma 9 millones. La diferencia, **3 millones de fondo de comercio**, representa lo que el comprador pagó por encima de la suma de las partes: sinergias esperadas y otros beneficios no identificables por separado. Una cartera de clientes identificable se valoraría por separado.",
+            "Ese fondo de comercio se amortiza en diez años —300.000 € anuales— y además se revisan anualmente los indicios de deterioro de la unidad correspondiente. Si al tercer año las sinergias no aparecen y el negocio adquirido rinde por debajo de lo previsto, el test puede exigir una dotación adicional de varios millones de golpe, y **esa dotación no revertirá nunca** aunque el negocio se recupere después.",
             "Por eso las grandes correcciones de valor del fondo de comercio son noticia: son el reconocimiento contable público de que una adquisición salió mal. Y por eso, al analizar una empresa muy adquisitiva, conviene mirar qué peso tiene el fondo de comercio sobre el activo total y sobre el patrimonio neto. Si el fondo de comercio supera al patrimonio neto, un deterioro severo puede dejar el neto en negativo sin que la empresa haya perdido un solo cliente.",
             "**Conexión con el bloque 7:** este es el mismo asunto que se estudia desde el otro lado en 7.10, fusiones y adquisiciones. Allí se pregunta cuánto pagar; aquí, qué hacer cuando lo pagado resultó excesivo.",
           ],
@@ -135,10 +135,10 @@ export default {
             "El análogo de la amortización en el SEC 2010 es el **consumo de capital fijo (P.51c)**, y las diferencias de método son sustanciales.",
           ],
           lista: [
-            "Se calcula **a precios de reposición corrientes**, no sobre el coste histórico. En un contexto inflacionista el consumo de capital fijo supera sistemáticamente a la suma de las amortizaciones contables de las empresas.",
+            "Se calcula **a precios de reposición corrientes**, no sobre el coste histórico. En un contexto inflacionista el consumo de capital fijo puede superar la suma de las amortizaciones contables de las empresas.",
             "Se estima con el **método del inventario permanente (PIM)**, acumulando series largas de formación bruta de capital y aplicando funciones de supervivencia y perfiles de retiro, no las vidas útiles declaradas por cada empresa.",
             "Las **vidas útiles** son parámetros estadísticos por tipo de activo y rama, armonizados para que las comparaciones internacionales tengan sentido.",
-            "El **deterioro no existe** como categoría. Las pérdidas de valor imprevistas se recogen, según su causa, en la cuenta de revalorización o en otras variaciones del volumen de activos (K.7) — por ejemplo, obsolescencia anticipada o catástrofes.",
+            "El **deterioro no existe** como categoría. Las pérdidas de valor imprevistas se recogen, según su causa, en la cuenta de revalorización o en otras variaciones del volumen de activos — por ejemplo, obsolescencia anticipada o catástrofes.",
             "Consecuencia directa: la diferencia entre PIB y PIN, o entre excedente bruto y neto de explotación, depende de un cálculo estadístico, no de una agregación de amortizaciones contables.",
           ],
           cierre:
@@ -168,7 +168,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una máquina cuesta 100.000 €, tiene valor residual de 10.000 € y vida útil de 10 años. ¿Cuál es la cuota anual?",
+              q: "Una máquina cuesta 100.000 €, tiene valor residual de 10.000 € y vida útil de 10 años. ¿Cuál es la cuota lineal anual?",
               opciones: [
                 "9.000 €: la base amortizable es el coste menos el valor residual",
                 "11.000 €, incluyendo el valor residual como coste adicional",
@@ -195,7 +195,7 @@ export default {
               porque: [
                 "El deterioro reduce el importe pendiente; aumentar la cuota lo agotaría antes todavía.",
                 "El activo se sigue consumiendo aunque se haya deteriorado: suspender la amortización no tiene fundamento.",
-                "Seguir con la cuota antigua amortiza más de lo que queda por amortizar y lleva el valor contable por debajo de cero antes de tiempo.",
+                "Seguir con la cuota antigua amortiza más de lo que queda por amortizar y lleva el valor contable por debajo del valor residual previsto.",
                 "Recalcularla: la base amortizable pendiente es menor y la cuota tiene que bajar. El deterioro ha reducido el valor contable, así que lo que resta por repartir entre los años pendientes es menor. Es un recálculo obligado, no opcional.",
               ],
             },
@@ -226,7 +226,7 @@ export default {
               correcta: 0,
               porque: [
                 "Se capitaliza: aumenta la vida útil, y hay que dar de baja la parte sustituida. Solo se capitaliza lo que aumenta capacidad, productividad o vida útil, y este caso lo hace. Dar de baja el componente antiguo evita duplicar valor en el activo.",
-                "Las provisiones para grandes reparaciones tienen un tratamiento propio y anticipan un gasto futuro previsible, no registran una mejora ya realizada.",
+                "La futura gran reparación se trata por componentes y amortización separada. No se provisiona el mero coste previsto del mantenimiento propio.",
                 "Los gastos anticipados corresponden a servicios pagados por adelantado, que no es el caso.",
                 "El mantenimiento ordinario, la reparación y la conservación sí son gasto; esto no es ninguna de las tres cosas.",
               ],
@@ -243,8 +243,8 @@ export default {
         {
           tipo: "fuentes",
           items: [
-            { ref: "PGC, normas de registro y valoración 2.ª, 3.ª y 5.ª", nota: "inmovilizado material, normas particulares e inmovilizado intangible. Léelas seguidas: se remiten unas a otras." },
-            { ref: "RD 602/2016 y Ley 22/2015", nota: "la reforma que impuso la amortización de todos los intangibles y del fondo de comercio en diez años. Imprescindible para no fiarse de manuales anteriores." },
+            { ref: "PGC, normas de registro y valoración 2.ª, 3.ª, 5.ª y 6.ª", nota: "inmovilizado material, normas particulares e inmovilizado intangible. Léelas seguidas: se remiten unas a otras." },
+            { ref: "RD 602/2016 y Ley 22/2015", nota: "la reforma que impuso la amortización de los inmovilizados intangibles y la presunción de diez años para el fondo de comercio. Imprescindible para no fiarse de manuales anteriores." },
             { ref: "Wanden-Berghe, Contabilidad financiera", nota: "el test de deterioro desarrollado con casos, incluida la reversión y sus límites." },
             { ref: "Lequiller y Blades, Understanding National Accounts", nota: "el capítulo sobre consumo de capital fijo y el método del inventario permanente, para la sección del puente." },
           ],

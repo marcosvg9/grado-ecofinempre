@@ -31,7 +31,7 @@ export default {
             { nom: "4. Cuadro de cuentas", sub: "Nueve grupos con su codificación decimal", cols: ["La nomenclatura", "No obligatoria"] },
             { nom: "5. Definiciones y relaciones contables", sub: "Qué recoge cada cuenta y por qué lado se mueve", cols: ["El manual de uso", "No obligatoria"] },
           ],
-          nota: "Las partes 4 y 5 no obligan **en cuanto a numeración y denominación**, pero sí vinculan en aquello que contengan criterios de registro o valoración. La libertad es de forma, no de fondo.",
+          nota: "No vinculan la numeración y denominación de la parte cuarta ni los movimientos contables de la quinta, pero sí vinculan en aquello que contengan criterios de registro o valoración. La libertad es de forma, no de fondo.",
         },
       ],
     },
@@ -41,7 +41,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Son unas quince páginas y son las más rentables del texto. Todo lo demás se deduce de aquí, y cuando una norma concreta guarda silencio sobre un caso, es a este apartado al que hay que volver. Su hilo conductor es la **imagen fiel**: las cuentas anuales deben mostrar el patrimonio, la situación financiera y los resultados de la empresa, y si aplicar una norma impidiera ese objetivo, hay que apartarse de ella y explicarlo en la memoria.",
+            "Son unas quince páginas y son las más rentables del texto. Todo lo demás se deduce de aquí, y cuando una norma concreta guarda silencio sobre un caso, es a este apartado al que hay que volver. Su hilo conductor es la **imagen fiel**: las cuentas anuales deben mostrar el patrimonio, la situación financiera y los resultados de la empresa, y si excepcionalmente aplicar una disposición fuese incompatible con ese objetivo, hay que apartarse de ella y explicar en la memoria la razón y los efectos.",
           ],
         },
         {
@@ -89,10 +89,10 @@ export default {
             ["5 · Cuentas financieras", "Tesorería e inversiones a corto plazo", "Balance"],
             ["6 · Compras y gastos", "Consumos, personal, servicios, amortizaciones", "Pérdidas y ganancias"],
             ["7 · Ventas e ingresos", "Ventas, prestaciones de servicios, ingresos financieros", "Pérdidas y ganancias"],
-            ["8 · Gastos imputados al patrimonio neto", "Partidas que no pasan por resultados", "Estado de cambios en el PN"],
-            ["9 · Ingresos imputados al patrimonio neto", "Partidas que no pasan por resultados", "Estado de cambios en el PN"],
+            ["8 · Gastos imputados al patrimonio neto", "Imputaciones directas al neto y transferencias", "Estado de cambios en el PN"],
+            ["9 · Ingresos imputados al patrimonio neto", "Imputaciones directas al neto y transferencias", "Estado de cambios en el PN"],
           ],
-          nota: "La frontera decisiva está entre el 5 y el 6: **los grupos 1 a 5 sobreviven al cierre y los grupos 6 y 7 mueren cada 31 de diciembre**, cancelados contra el resultado. Por eso el balance acumula historia y la cuenta de resultados solo cuenta un año.",
+          nota: "La frontera decisiva está entre el 5 y el 6: **los grupos 1 a 5 sobreviven al cierre y los grupos 6 y 7 se regularizan al fin de cada ejercicio**, cancelados contra el resultado. Por eso el balance acumula historia y la cuenta de resultados solo cuenta un año.",
         },
       ],
     },
@@ -103,7 +103,7 @@ export default {
           tipo: "parrafos",
           items: [
             "Aparece una operación que ninguna de las normas de registro y valoración contempla: un contrato de permuta con condiciones atípicas, un instrumento híbrido, una subvención con cláusulas poco habituales. No es una situación rara; el plan no puede prever todo.",
-            "La secuencia correcta es descendente. Primero, la **analogía**: buscar la norma que regule un hecho de naturaleza semejante. Después, el **marco conceptual**: aplicar las definiciones de activo, pasivo, ingreso y gasto y los criterios de reconocimiento directamente. Después, las **resoluciones y consultas del ICAC**, que tienen valor interpretativo y resuelven muchísimos casos concretos. Y en último término, las NIIF-UE como referencia doctrinal, porque el PGC deriva de ellas.",
+            "Comprueba primero la legislación, las adaptaciones y las resoluciones normativas del ICAC aplicables. Si queda una laguna, razona desde el marco conceptual y las normas análogas. Las consultas del ICAC orientan la interpretación. Las NIIF-UE pueden servir de referencia compatible, sin sustituir automáticamente al PGC.",
             "Lo que **no** es una respuesta válida es elegir el tratamiento que deje mejor el resultado. Y lo que casi nunca es una buena idea es inventarse una cuenta nueva antes de haber recorrido esa escalera: la mayoría de las veces la operación sí encaja en algo previsto, solo que con otro nombre.",
           ],
         },
@@ -118,7 +118,7 @@ export default {
             { t: "Estudiar el cuadro de cuentas antes que el marco conceptual", d: "Es el orden inverso al útil. El cuadro de cuentas es la parte menos vinculante y la más fácil de consultar; el marco conceptual es la parte obligatoria y la que permite resolver casos nuevos. Memorizar códigos sin entender los criterios produce contables que saben dónde apuntar pero no qué." },
             { t: "Creer que los números de cuenta son obligatorios", d: "No lo son. Una empresa puede usar su propia codificación siempre que respete los criterios de registro y valoración y presente los modelos oficiales de cuentas anuales. En la práctica casi todo el mundo sigue el cuadro del PGC porque facilita la comunicación, pero es una convención, no una imposición." },
             { t: "Confundir el PGC con la normativa fiscal", d: "Son dos cuerpos normativos distintos con finalidades distintas. El resultado contable es el punto de partida de la base imponible del Impuesto sobre Sociedades, pero se corrige con ajustes extracontables. Una amortización puede ser correcta contablemente y no deducible fiscalmente." },
-            { t: "Aplicar el PGC de Pymes por tamaño percibido", d: "Los límites son cuantitativos y deben cumplirse durante dos ejercicios consecutivos. No basta con «ser pequeña». Y algunas operaciones (instrumentos financieros complejos, por ejemplo) obligan a acudir al plan general aunque se cumplan los límites." },
+            { t: "Aplicar el PGC de Pymes por tamaño percibido", d: "Por regla general se cumplen al menos dos de tres límites durante dos ejercicios consecutivos. En la constitución o transformación se mira el primer cierre. Hay exclusiones y una permanencia mínima general de tres ejercicios para la opción elegida (art. 2 del RD 1515/2007)." },
             { t: "Olvidar que la memoria es una cuenta anual más", d: "No es un anexo opcional. Forma parte de las cuentas anuales con el mismo rango que el balance, y es donde se explican las políticas contables elegidas, los cambios de criterio y las cifras que el resto de estados no puede mostrar." },
           ],
         },
@@ -135,7 +135,7 @@ export default {
           lista: [
             "El **marco conceptual** del PGC cumple la función del capítulo 1 del SEC 2010: definiciones, unidades, criterios de registro y momento de imputación.",
             "Las **normas de registro y valoración** equivalen a los capítulos por tipo de transacción y de activo del SEC.",
-            "El **cuadro de cuentas** tiene su análogo en las clasificaciones del SEC: sectores institucionales (S.11 a S.15), operaciones (P, D, B, F) e instrumentos financieros (AF).",
+            "El **cuadro de cuentas** tiene su análogo en las clasificaciones del SEC: sectores institucionales (S.11 a S.15), operaciones (P, D, F), saldos (B) e instrumentos financieros (AF).",
             "Los **modelos de cuentas anuales** se corresponden con la secuencia de cuentas y los cuadros de síntesis que se publican.",
           ],
           cierre:
@@ -152,7 +152,7 @@ export default {
             { q: "¿Cuáles de las cinco partes del PGC son de aplicación obligatoria?", a: "Las tres primeras: marco conceptual, normas de registro y valoración, y cuentas anuales. El cuadro de cuentas y las definiciones y relaciones contables no obligan en cuanto a numeración y denominación, aunque sí vinculan en lo que contengan de criterio valorativo." },
             { q: "Una empresa cambia el nombre de la cuenta 572 por «Caja bancaria». ¿Incumple el PGC?", a: "No, siempre que el criterio de registro y valoración sea el correcto y las cuentas anuales se presenten según los modelos oficiales. La parte cuarta no obliga en denominación." },
             { q: "¿Por qué los grupos 6 y 7 no aparecen en el balance?", a: "Porque se cancelan al cierre contra el resultado del ejercicio, que sí figura en el patrimonio neto. Son cuentas de flujo, no de stock: miden lo ocurrido en un período, no lo que hay en una fecha." },
-            { q: "Aparece una operación que ninguna norma de registro y valoración regula. ¿Qué haces?", a: "Analogía con la norma más próxima, después aplicación directa del marco conceptual, después resoluciones y consultas del ICAC, y en último término las NIIF-UE como referencia. Nunca elegir el criterio por su efecto en el resultado." },
+            { q: "Aparece una operación que ninguna norma de registro y valoración regula. ¿Qué haces?", a: "Revisar el marco legal y sus desarrollos normativos, incluidas las resoluciones del ICAC. Si subsiste la laguna, usar el marco conceptual y la analogía. Las consultas y las NIIF-UE compatibles ofrecen orientación." },
             { q: "¿Qué introdujo el RD 1/2021 respecto del texto de 2007?", a: "Alineó con las NIIF-UE el tratamiento de los instrumentos financieros y el reconocimiento de ingresos por ventas y prestación de servicios, reescribiendo sustancialmente esas normas de registro y valoración." },
           ],
         },
@@ -197,7 +197,7 @@ export default {
               ],
             },
             {
-              q: "Una empresa lleva un ejercicio por debajo de los límites del PGC de Pymes. ¿Puede aplicarlo?",
+              q: "Una empresa antigua, sin transformación, cumple por primera vez los límites del PGC de Pymes. ¿Puede aplicarlo ya?",
               opciones: [
                 "Sí, si además lo aprueba la junta general",
                 "No: hacen falta dos ejercicios consecutivos",
@@ -242,7 +242,7 @@ export default {
           items: [
             { ref: "RD 1514/2007, texto consolidado en el BOE", nota: "la fuente. Lee entera la primera parte y hojea el cuadro de cuentas sin intentar memorizarlo." },
             { ref: "RD 1/2021, de 12 de enero", nota: "la reforma que actualizó instrumentos financieros e ingresos. Conviene saber qué cambió si consultas manuales anteriores a esa fecha." },
-            { ref: "Consultas del ICAC (BOICAC)", nota: "buscador público. Es la jurisprudencia práctica del plan y resuelve el 90 % de los casos raros." },
+            { ref: "Consultas del ICAC (BOICAC)", nota: "buscador público. Aporta orientación interpretativa sobre situaciones concretas." },
             { ref: "Muñoz Merchante, Fundamentos de contabilidad", nota: "para el recorrido guiado por la estructura del plan con ejemplos." },
           ],
         },

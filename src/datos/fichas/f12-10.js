@@ -23,7 +23,7 @@ export default {
             "**Las operaciones que registra son de tres familias.** Los **bienes (P.61 y P.71)**, cuyo criterio de registro es el **cambio de propiedad económica** y no el movimiento físico; los **servicios (P.62 y P.72)**, que incluyen viajes, transporte, financieros, propiedad intelectual y empresariales; y las **operaciones de distribución D.1 a D.9**, desde la remuneración de trabajadores transfronterizos hasta las transferencias de capital de los fondos europeos.",
             "**Que el criterio sea el cambio de propiedad y no el paso por la aduana produce dos casos que conviene conocer.** En el **merchanting**, una empresa residente compra mercancía en un país y la revende a otro sin que pase por el territorio nacional: hay cambio de propiedad y no hay movimiento físico, así que **sí se registra**. En los **bienes enviados para transformación**, unas piezas salen del país, se ensamblan fuera y vuelven sin dejar de pertenecer al propietario original: hay movimiento físico y no hay cambio de propiedad, así que **no se registra** como importación ni exportación. Por eso las estadísticas de aduanas necesitan cuatro ajustes para convertirse en cuentas nacionales: restar lo que cruza sin cambiar de dueño, sumar lo que cambia de dueño sin cruzar, añadir el comercio no declarado y pasar de valoración **CIF a FOB** uniforme.",
             "**La secuencia del S.2 es más corta que la de los sectores residentes, y su lógica es la misma comprimida.** La cuenta **V.I** registra el intercambio de bienes y servicios y deja el saldo **B.11**. La **V.II** añade rentas primarias y transferencias corrientes y deja el **B.12**, el saldo de operaciones corrientes, que hace el trabajo que en los sectores residentes se reparte entre varias cuentas y equivale a su ahorro. La **V.III.1.1** incorpora las transferencias de capital y deja el **B.10.1**. Y la **V.III.1.2** resta las adquisiciones de activos no producidos y deja el **B.9**, la capacidad o necesidad de financiación.",
-            "**Y aquí está el puente que da título a la ficha.** La misma realidad la compilan dos marcos hermanos: el **SEC 2010**, con su lenguaje de recursos, empleos y saldos, y el **Manual de Balanza de Pagos** del Fondo Monetario Internacional, con su lenguaje de ingresos, pagos y balanzas. Están armonizados y **los grandes saldos coinciden**: el B.9 del S.2 equivale al saldo conjunto de la cuenta corriente y la cuenta de capital de la balanza de pagos. Cambia la disposición de la información y cambian los códigos, no la realidad medida. En España el instituto de estadística compila las cuentas nacionales y el banco central la balanza de pagos, y su coherencia es una de las comprobaciones de calidad del sistema.",
+            "**Y aquí está el puente que da título a la ficha.** La misma realidad la compilan dos marcos hermanos: el **SEC 2010**, con su lenguaje de recursos, empleos y saldos, y el **Manual de Balanza de Pagos** del Fondo Monetario Internacional, con su lenguaje de ingresos, pagos y balanzas. Están armonizados y **los grandes saldos coinciden**: el B.9 del S.2 equivale, con el signo cambiado, al saldo conjunto de la cuenta corriente y la cuenta de capital de la balanza de pagos. Cambia la disposición de la información y cambian los códigos, no la realidad medida. En España el instituto de estadística compila las cuentas nacionales y el banco central la balanza de pagos, y su coherencia es una de las comprobaciones de calidad del sistema.",
           ],
         },
       ],
@@ -54,7 +54,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Recorremos las cuatro cuentas del sector resto del mundo con las cifras españolas de **2024** que publica el instituto de estadística, en millones de euros. Recuérdese durante todo el ejercicio que **están en óptica del S.2**: lo que para el resto del mundo es negativo, para España es positivo.",
+            "Ejercicio en millones de euros con el saldo exterior de España en **2024** publicado por el INE en las CTNFSI del cuarto trimestre de 2025. Se conserva esa versión de los datos. Los saldos de la última columna se expresan desde S.2 y los flujos intermedios indican la perspectiva utilizada. Se reconstruye por diferencia el resto de partidas corrientes.",
           ],
         },
         {
@@ -63,12 +63,13 @@ export default {
           filas: [
             ["V.I", "Exportaciones de bienes (P.61) 387.683 + de servicios (P.62) 203.110", "590.793", "—"],
             ["V.I", "Importaciones de bienes (P.71) 421.541 + de servicios (P.72) 102.904", "524.445", "B.11 = −66.348"],
-            ["V.II", "Rentas de la propiedad: paga España 127.451, cobra 115.064", "neto −12.387", "—"],
-            ["V.II", "Otras transferencias corrientes: paga 32.968, cobra 19.194", "neto −13.774", "B.12 = −50.649"],
+            ["V.II", "Rentas de la propiedad: paga España 127.451, cobra 115.064", "España −12.387", "—"],
+            ["V.II", "Otras transferencias corrientes: paga 32.968, cobra 19.194", "España −13.774", "—"],
+            ["V.II", "Otras partidas corrientes netas, por diferencia", "España +10.462", "B.12 = −50.649"],
             ["V.III.1.1", "Transferencias de capital: cobra el S.2 877, paga 16.904", "neto +16.027 para España", "B.10.1 = −66.676"],
             { celdas: ["V.III.1.2", "Adquisiciones netas de activos no producidos (NP)", "2.036", "B.9 = −68.712"], clase: "total" },
           ],
-          nota: "Las tres comprobaciones contables cuadran exactamente: **524.445 − 590.793 = −66.348**; **−50.649 + 877 − 16.904 = −66.676**; y **−66.676 − 2.036 = −68.712**. Traducido a la óptica española: **superávit comercial de 66.348**, superávit corriente de **50.649** y capacidad de financiación de **68.712 millones**, en torno al 4,3 % del PIB. **España prestó al exterior, no se endeudó con él.** *(Cifras del INE para 2024 según el curso de cuentas nacionales.)*",
+          nota: "Desde S.2 se obtiene **524.445 − 590.793 = −66.348**. La cuenta corriente da **−66.348 + 12.387 + 13.774 − 10.462 = −50.649**. El residuo agrupa partidas omitidas en el desglose, incluidas otras rentas primarias. Después, −50.649 + 877 − 16.904 = −66.676 y −66.676 − 2.036 = −68.712. En perspectiva española, la capacidad de financiación es 68.712 millones, el 4,3 % del PIB en esa publicación.",
         },
         {
           tipo: "grafico",
@@ -93,7 +94,7 @@ export default {
             { x: 2.5, y: -6, texto: "B.10.1", ancla: "middle" },
             { x: 3.5, y: -6, texto: "B.9 financiación", ancla: "middle" },
           ],
-          nota: "El recorrido de los cuatro saldos, ya en **óptica española**, cuenta la historia entera del sector exterior. El superávit comercial de **66,3** se reduce a **50,6** al pasar por las rentas y las transferencias corrientes: España paga más intereses y dividendos al exterior de los que cobra —posición deudora acumulada— y aporta a los recursos propios de la Unión más de lo que recibe por esa vía. Después **vuelve a subir hasta 66,7** al entrar las **transferencias de capital**, que son los fondos europeos de inversión con **16.027 millones netos a favor**. Y termina en **68,7** tras los activos no producidos. Es decir: **lo que las rentas se llevan, los fondos europeos lo devuelven**, y el país acaba prestando al exterior más de lo que su saldo comercial sugería.",
+          nota: "En perspectiva española, el saldo de bienes y servicios de 66,3 miles de millones baja a 50,6 al incluir las demás partidas corrientes. Las transferencias netas de capital suman 16,0 y las cesiones netas de activos no producidos añaden otros 2,0. Las barras están redondeadas por separado.",
         },
         {
           tipo: "parrafos",
@@ -105,9 +106,9 @@ export default {
           tipo: "tabla",
           cabecera: ["SEC 2010", "Manual de Balanza de Pagos", "Equivalencia"],
           filas: [
-            ["Cuenta V.I — bienes y servicios (B.11)", "Balanza de bienes y servicios", "Directa"],
-            ["Cuenta V.II — rentas y transferencias (B.12)", "Cuenta corriente completa", "B.12 $\\approx$ saldo por cuenta corriente"],
-            ["Cuenta V.III.1.1 — transferencias de capital", "Cuenta de capital", "D.9 $\\approx$ cuenta de capital"],
+            ["Cuenta V.I — bienes y servicios (B.11)", "Balanza de bienes y servicios", "Signo invertido"],
+            ["Cuenta V.II — rentas y transferencias (B.12)", "Cuenta corriente completa", "−B.12 del S.2 = saldo corriente nacional"],
+            ["Cuenta V.III.1 — D.9 netas y NP", "Cuenta de capital", "Signo invertido para D.9 netas − NP"],
             { celdas: ["B.9 capacidad de financiación", "Cuenta corriente + cuenta de capital", "Coinciden con signo invertido"], clase: "total" },
             ["Compila el instituto de estadística", "Compila el banco central", "Su coherencia es una prueba de calidad"],
           ],
@@ -122,7 +123,7 @@ export default {
           tipo: "parrafos",
           items: [
             "Cerramos el bloque con la lectura de un sector exterior real, porque reúne todo lo aprendido y porque es donde más fácil resulta equivocarse.",
-            "**Lo primero es siempre comprobar la óptica.** Una tabla del sector resto del mundo con la capacidad de financiación en negativo puede alarmar a quien no sepa que significa exactamente lo contrario: que **el país presta al exterior**. Las publicaciones lo advierten, y aun así el error se comete constantemente. La regla mnemotécnica es sencilla: **si al S.2 le va mal, al país le va bien**.",
+            "Antes de leer el saldo hay que comprobar la óptica. Un B.9 negativo de S.2 equivale a capacidad de financiación de los residentes. El signo por sí solo no permite juzgar el bienestar ni la solvencia.",
             "**Lo segundo es no quedarse en el saldo comercial.** El recorrido de los cuatro saldos españoles muestra por qué: entre el superávit de bienes y servicios y la capacidad de financiación final median dos correcciones grandes de signo contrario. Las **rentas de la propiedad** restan, porque un país con posición deudora externa acumulada paga más de lo que cobra; y las **transferencias de capital** suman, porque los fondos europeos son cuantiosos. Quedarse en cualquiera de los saldos intermedios da una imagen incompleta.",
             "**Lo tercero es entender la composición del superávit español, porque no es homogénea.** El saldo de bienes distintos del turismo suele ser deficitario —España importa energía y bienes de equipo— mientras que los **servicios** aportan un superávit muy grande, sostenido por el turismo y, cada vez más, por servicios empresariales y financieros. Es la estructura productiva de la ficha 10.01 apareciendo en las cuentas exteriores: **la especialización determina la forma del saldo**, no solo su tamaño.",
             "**Lo cuarto es distinguir el flujo del stock.** Una capacidad de financiación positiva significa que el país presta ese año, y eso reduce su posición deudora acumulada, pero **no la elimina**: la posición de inversión internacional es un stock construido por décadas de saldos. Un país puede tener superávit corriente durante años y seguir teniendo una posición deudora neta grande, con los pagos de rentas que eso implica y que se ven en el B.12. Es la distinción entre flujo y saldo vivo que la ficha 10.06 pedía no confundir, aplicada al exterior.",
@@ -174,10 +175,10 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "El B.9 del sector resto del mundo es −68.712. ¿Qué significa para España?", a: "Que España tuvo una capacidad de financiación de +68.712 millones, en torno al 4,3 % del PIB: prestó al exterior en lugar de endeudarse con él. Las cuentas del S.2 se llevan desde el punto de vista del resto del mundo, así que todos los saldos aparecen con el signo cambiado. Si al S.2 le va mal, al país le va bien." },
-            { q: "¿Por qué el saldo corriente español es menor que el comercial?", a: "Porque entre uno y otro entran las rentas de la propiedad y las transferencias corrientes, y ambas restan: España paga más intereses y dividendos al exterior de los que cobra, por su posición deudora acumulada, y aporta más a los recursos propios de la UE de lo que recibe por esa vía. El saldo pasa de 66.348 a 50.649." },
+            { q: "El B.9 del sector resto del mundo es −68.712. ¿Qué significa para España?", a: "Que España tuvo una capacidad de financiación de +68.712 millones, en torno al 4,3 % del PIB: prestó al exterior en lugar de endeudarse con él. Las cuentas del S.2 se llevan desde el punto de vista del resto del mundo, así que todos los saldos aparecen con el signo cambiado." },
+            { q: "¿Por qué el saldo corriente español es menor que el comercial?", a: "En el ejemplo, 66.348 − 12.387 − 13.774 + 10.462 = 50.649. Las restantes partidas corrientes solo compensan en parte los saldos negativos de rentas de la propiedad y otras transferencias corrientes." },
             { q: "Y sin embargo la capacidad de financiación vuelve a subir hasta 68.712. ¿Cómo?", a: "Por las transferencias de capital, que aportan 16.027 millones netos a favor de España: son fundamentalmente fondos europeos de inversión. Entran en la cuenta V.III.1.1, después del saldo corriente, y por eso no aumentan la renta disponible del país pero sí su capacidad de financiación, como explicaba la ficha 12.07." },
-            { q: "Una empresa española compra mercancía en Asia y la revende en América sin que pase por España. ¿Se registra?", a: "Sí. El criterio es el cambio de propiedad económica, no el movimiento físico: la empresa adquiere la propiedad del bien y luego la traspasa, así que ambas operaciones se registran en las cuentas del resto del mundo. Es el merchanting, y es uno de los cuatro ajustes que separan las estadísticas de aduanas de las cuentas nacionales." },
+            { q: "Una empresa española compra mercancía en Asia y la revende en América sin que pase por España. ¿Se registra?", a: "Sí. En la compraventa internacional sin paso físico por el territorio se registra la compra como exportación negativa y la reventa como exportación positiva de bienes. El criterio es la propiedad económica." },
             { q: "Unas piezas salen a Marruecos, se ensamblan y vuelven. ¿Es importación y exportación?", a: "No. Nunca dejan de pertenecer al propietario español, así que no hay cambio de propiedad económica pese a que crucen la frontera dos veces. Lo que sí se registra es el servicio de transformación prestado por el no residente. Es el caso inverso al merchanting." },
             { q: "¿Qué relación hay entre el B.9 del S.2 y la balanza de pagos?", a: "Equivale, con el signo cambiado, al saldo conjunto de la cuenta corriente y la cuenta de capital de la balanza de pagos. Los dos marcos están armonizados y sus grandes saldos coinciden por diseño, aunque los compilen organismos distintos con lenguajes distintos: recursos y empleos en el SEC, ingresos y pagos en el manual del FMI." },
           ],

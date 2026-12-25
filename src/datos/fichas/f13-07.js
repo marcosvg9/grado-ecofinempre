@@ -18,12 +18,12 @@ export default {
           tipo: "parrafos",
           items: [
             "**El D.6 tiene dos mitades que van en direcciones opuestas: lo que los hogares aportan y lo que reciben.** Las **cotizaciones sociales (D.61)** son lo que se paga para adquirir derechos de protección; las **prestaciones sociales (D.62 y D.63)** son lo que se cobra al materializarse el riesgo cubierto. Las dos son transferencias, y su diferencia es el resultado neto de la protección social para cada sector.",
-            "**Las cotizaciones se desglosan por quién las paga materialmente, no por quién las soporta.** Las **efectivas a cargo de los empleadores (D.611)** son la vuelta del rodeo que explicaba la ficha 13.04: la empresa las paga, el sistema se las atribuye al trabajador como renta primaria, y el trabajador las entrega aquí. Las **efectivas a cargo de los hogares (D.613)** son las que el trabajador ve descontadas en su nómina y las que pagan autónomos y personas en regímenes voluntarios. Y las **imputadas (D.612)** son la contrapartida sin flujo real de las prestaciones que un empleador paga directamente sin fondo constituido.",
-            "**Las prestaciones se dividen según la forma en que se entregan, y esa división es más importante de lo que parece.** Las **prestaciones sociales distintas de las transferencias sociales en especie (D.62)** se pagan en dinero: el beneficiario recibe un importe y decide qué hacer con él. Las **transferencias sociales en especie (D.63)** se entregan como bienes y servicios: nadie recibe dinero, sino sanidad, educación o medicamentos. Y esta división decide dónde aparece cada cosa: **el D.62 aumenta la renta disponible del hogar y el D.63 no**, porque el D.63 aumenta su consumo efectivo y su renta disponible **ajustada**, que es otra magnitud. La ficha 12.08 lo desarrolló.",
+            "**Las cotizaciones se desglosan por quién las paga materialmente, no por quién las soporta.** Las **efectivas a cargo de los empleadores (D.611)** son la vuelta del rodeo que explicaba la ficha 13.04: la empresa las paga, el sistema se las atribuye al trabajador como renta primaria, y el trabajador las entrega aquí. Las **efectivas a cargo de los hogares (D.613)** son las que el trabajador ve descontadas en su nómina y las que pagan autónomos y personas en regímenes voluntarios. Y las **imputadas (D.612)** son la contrapartida sin flujo real de las prestaciones que un empleador paga directamente sin fondo constituido. Para obtener D.61 neto se suman también las cotizaciones suplementarias D.614 y se restan los servicios D.61SC.",
+            "**La distinción entre D.62 y D.63 determina la cuenta que interviene.** D.62 aumenta la renta disponible y comprende sobre todo pagos en dinero, aunque algunos sistemas ligados al empleo pueden proporcionar prestaciones en especie. D.63 registra bienes y servicios individuales de las administraciones y las ISFLSH, incluidos los reembolsos de gastos cubiertos. D.63 eleva la renta disponible ajustada y el consumo efectivo de los hogares.",
             "**Las prestaciones sociales distintas de las transferencias sociales en especie (D.62)** comprenden las de la seguridad social en efectivo (D.621), las de otros seguros sociales vinculados al empleo (D.622) y las de asistencia social en efectivo (D.623). D.622 puede incluir prestaciones de planes de empresa. Las cotizaciones imputadas D.612 corresponden al flujo D.122 de la ficha 13.04. Para conocer las prestaciones hace falta otra observación.",
             "**Esa última distinción —contributivo frente a asistencial— es la que más se pierde en el debate público y la que más importa para entender un sistema de protección.** Una prestación contributiva es un derecho adquirido mediante cotización previa; una asistencial es una transferencia que responde a una situación de necesidad, financiada con impuestos generales. Las dos son D.62 y las dos aumentan la renta disponible del hogar, pero su lógica, su financiación y su efecto redistributivo son completamente distintos.",
             "**El D.63, por su parte, se divide en dos según quién produce lo que se entrega.** Las **prestaciones sociales en especie producidas por las administraciones (D.631)** son la sanidad y la educación públicas: el Estado las produce y se las entrega al hogar. Las **adquiridas en el mercado (D.632)** son las que el Estado compra a un productor privado y transfiere: la receta farmacéutica dispensada en una oficina de farmacia, los conciertos educativos y sanitarios, las prótesis. En ambos casos el hogar recibe un servicio y no un ingreso, y en ambos su renta disponible no se mueve.",
-            "**Queda una advertencia sobre la frontera, que la ficha 12.07 ya rozó.** No toda transferencia a un hogar es prestación social: solo lo son las que responden a **riesgos o necesidades socialmente reconocidos** —vejez, enfermedad, desempleo, dependencia, familia, vivienda, exclusión—. Una beca, una subvención cultural o una ayuda a la compra de un coche eléctrico no cubren ninguno de esos riesgos, y por tanto no son D.6 sino transferencias corrientes diversas o de capital según el caso. La lista de riesgos no es arbitraria: está fijada en el reglamento precisamente para que la frontera no dependa del criterio de cada país.",
+            "No toda ayuda pública a hogares se registra en D.6. El SEC incluye entre las necesidades protegidas la educación, pero clasifica expresamente las becas monetarias ordinarias pagadas a hogares en D.75. La enseñanza suministrada en especie a estudiantes puede ser D.63. Una ayuda de finalidad exclusivamente ambiental no es por sí sola prestación social.",
           ],
         },
       ],
@@ -39,12 +39,12 @@ export default {
             { nom: "Cotizaciones efectivas del empleador", sub: "La vuelta del rodeo del D.121.", cols: ["D.611"] },
             { nom: "Cotizaciones efectivas del hogar", sub: "Las que se ven en la nómina.", cols: ["D.613 — y las de los autónomos"] },
             { nom: "Cotizaciones imputadas", sub: "Un mismo flujo en dos cuentas.", cols: ["D.612 = D.122"] },
-            { nom: "Prestaciones en efectivo", sub: "El hogar recibe dinero y decide.", cols: ["D.62 — sí aumenta la renta disponible"] },
+            { nom: "Prestaciones distintas de D.63", sub: "Generalmente en efectivo.", cols: ["D.62 — sí aumenta la renta disponible"] },
             { nom: "Transferencias en especie", sub: "El hogar recibe servicios.", cols: ["D.63 — no aumenta la renta disponible"] },
             { nom: "Los tres cajones del D.62", sub: "Lógicas de financiación distintas.", cols: ["D.621 contributiva · D.622 empleador · D.623 asistencial"] },
             { nom: "Los dos del D.63", sub: "Según quién lo produce.", cols: ["D.631 producidas · D.632 compradas en el mercado"] },
             { nom: "Qué es prestación social", sub: "La lista está en el reglamento.", cols: ["cubre un riesgo socialmente reconocido"] },
-            { nom: "Qué no lo es", sub: "No cubren riesgo alguno.", cols: ["becas y subvenciones → D.7 o D.9"] },
+            { nom: "Qué no lo es", sub: "Excepción expresa para becas ordinarias.", cols: ["becas ordinarias en dinero → D.75"] },
           ],
         },
       ],
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Un trabajador con un salario bruto anual de 30.000 €. Seguimos el recorrido completo desde lo que desembolsa la empresa hasta lo que queda en la cuenta del hogar, con los tipos de cotización de orden de magnitud español: en torno al 30 % a cargo del empleador y al 6,35 % a cargo del trabajador.",
+            "Salario bruto anual de 30.000 €. Los tipos son supuestos didácticos del 30 % a cargo del empleador y del 6,35 % a cargo del trabajador sobre todo el salario. Se supone que la retención coincide con el impuesto final, sin prestaciones ni otras rentas. No son tipos vigentes de una nómina concreta.",
           ],
         },
         {
@@ -96,7 +96,7 @@ export default {
             { x: 1.55, y: 34200, texto: "Cotización del empleador · D.611", ancla: "start" },
             { x: 1.55, y: 39900, texto: "Coste para la empresa: 39.000", ancla: "start" },
           ],
-          nota: "La **cuña fiscal** es la suma de las tres franjas superiores: **15.405 € sobre un coste de 39.000, es decir el 39,5 %**, un valor muy próximo al que la OCDE calcula para un trabajador medio soltero en España. Lo que la barra hace visible es el reparto interno de esa cuña: **las cotizaciones sociales pesan 10.905 € y el impuesto sobre la renta solo 4.500 €**, más del doble las primeras. Y de esos 10.905, el trabajador solo ve descontados 1.905 en su nómina: los otros 9.000 nunca aparecen en ningún documento que él reciba.",
+          nota: "En el supuesto sin prestaciones, la cuña asciende a 15.405/39.000 = 39,5 %. Hay 10.905 € de cotizaciones y 4.500 € de impuesto. En la nómina española se informa de la aportación empresarial de 9.000 €. Solo los 1.905 € de cotización del empleado se deducen de su salario bruto.",
         },
       ],
     },
@@ -106,7 +106,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Las fichas 12.06 y 12.08 usaban unas cotizaciones y unas prestaciones agregadas. Abrirlas permite ver el tamaño relativo de cada mecanismo y, sobre todo, dónde acaba cada euro.",
+            "Ejemplo independiente del de 12.06. Se mantienen los 95 de prestaciones en especie de 12.08 y se modifican los importes de cotizaciones y prestaciones en efectivo. Se suponen nulos D.614 y D.61SC.",
           ],
         },
         {
@@ -125,7 +125,7 @@ export default {
             ["Transferencias en especie compradas en el mercado", "D.632", "17", "Recetas, conciertos educativos y sanitarios, prótesis"],
             { celdas: ["Total transferencias en especie", "D.63", "95", "No aumentan la renta disponible: sí el consumo efectivo"], clase: "total" },
           ],
-          nota: "Los **95 del D.63** son exactamente los que la ficha 12.08 hacía viajar de las administraciones a los hogares para pasar del gasto en consumo final al consumo efectivo. Y hay dos lecturas que la tabla permite. **La primera**: los hogares aportan 160 en cotizaciones y reciben 140 en prestaciones en efectivo, de modo que el sistema contributivo es deficitario en 20 y el resto se financia con impuestos. **La segunda, más importante**: si solo se miran las prestaciones en efectivo se pierde de vista un bloque de 95 —dos tercios del D.62— que el hogar recibe sin que su renta se mueva un euro. Cualquier medida de generosidad de un Estado de bienestar que ignore el D.63 subestima enormemente lo que se transfiere.",
+          nota: "Los hogares aportan 160 de cotizaciones y reciben 140 de prestaciones en efectivo. La diferencia es **+20 para los perceptores de las cotizaciones** y −20 para los hogares. Esto no mide el saldo de un régimen contributivo, porque D.62 incluye 15 de asistencia y los regímenes pueden ser distintos. Los 95 de D.63 elevan la renta disponible ajustada de los hogares, sin modificar B.6.",
         },
         {
           tipo: "parrafos",
@@ -143,8 +143,8 @@ export default {
           items: [
             { t: "Creer que las transferencias en especie aumentan la renta disponible", d: "No lo hacen. El D.63 aumenta el consumo efectivo del hogar y su renta disponible ajustada, que son magnitudes distintas de la renta disponible. Por eso un país con mucha sanidad y educación públicas puede parecer menos generoso de lo que es si solo se miran las prestaciones en efectivo." },
             { t: "Confundir prestaciones contributivas y asistenciales", d: "Las contributivas (D.621) son derechos adquiridos cotizando y su cuantía depende de lo cotizado; las asistenciales (D.623) responden a una situación de necesidad y se financian con impuestos generales. Ambas son D.62 y ambas aumentan la renta disponible, pero su lógica y su efecto redistributivo son opuestos." },
-            { t: "Considerar prestación social cualquier ayuda pública a un hogar", d: "Solo lo son las que cubren riesgos o necesidades socialmente reconocidos: vejez, enfermedad, desempleo, dependencia, familia, vivienda, exclusión. Una beca o una ayuda a la compra de un coche eléctrico no cubren ninguno, y van a transferencias corrientes diversas o de capital. La lista está fijada en el reglamento para que la frontera no dependa de cada país." },
-            { t: "Buscar en la nómina el total de cotizaciones que se pagan por un trabajador", d: "Solo aparecen las suyas: 1.905 € de 10.905 en el ejemplo. Los 9.000 € de cotización patronal no figuran en ningún documento que el trabajador reciba, aunque el sistema se los atribuya como renta primaria porque le compran derechos a él." },
+            { t: "Considerar prestación social cualquier ayuda pública a un hogar", d: "El SEC enumera necesidades protegidas, incluida la educación. Hay que atender a la forma concreta de la ayuda. Las becas monetarias ordinarias figuran en D.75." },
+            { t: "Confundir aportación empresarial con descuento al trabajador", d: "La nómina informa de los 9.000 € empresariales y resta del bruto los 1.905 € del trabajador." },
             { t: "Medir la presión fiscal sobre el trabajo mirando solo el impuesto sobre la renta", d: "En el ejemplo las cotizaciones pesan 10.905 € y el impuesto 4.500 €: más del doble las primeras. La cuña fiscal completa es del 39,5 % del coste laboral, y su componente principal no es el impuesto que se declara sino el que se descuenta antes." },
             { t: "Igualar todas las prestaciones a las cotizaciones", d: "Comprueba D.122 frente a D.612. Para comparar con D.622 identifica el sistema, las aportaciones del trabajador y el criterio de valoración." },
           ],
@@ -182,7 +182,7 @@ export default {
             { q: "Un trabajador cuesta 39.000 € y su nómina bruta es 30.000 €. ¿Cuánto llega a su cuenta y por qué?", a: "23.595 €. Del coste total se restan los 9.000 € de cotización patronal (D.611), los 1.905 € de cotización propia (D.613) y los 4.500 € de retención (D.51). Y ese resultado coincide al euro con el líquido de la nómina, calculado restando al bruto solo lo que el trabajador ve." },
             { q: "¿Cuál es la cuña fiscal del ejemplo y cómo se reparte?", a: "15.405 € sobre 39.000, un 39,5 % del coste laboral. Su componente principal no es el impuesto sobre la renta, que son 4.500 €, sino las cotizaciones sociales, que son 10.905 €: más del doble. Y de esas cotizaciones el trabajador solo ve descontados 1.905 € en su nómina." },
             { q: "Si D.122 asciende a 8 y D.622 a 5, ¿cuánto vale D.612?", a: "Vale 8 por su correspondencia con D.122. La prestación de 5 es un flujo distinto y puede reflejar derechos de períodos anteriores." },
-            { q: "¿Es una beca una prestación social?", a: "No. Solo lo son las transferencias que cubren riesgos o necesidades socialmente reconocidos —vejez, enfermedad, desempleo, dependencia, familia, vivienda, exclusión— y una beca no cubre ninguno. Va a transferencias corrientes diversas o de capital según el caso. La lista de riesgos está fijada en el reglamento para que la frontera no dependa del criterio de cada país." },
+            { q: "¿Es una beca una prestación social?", a: "Las becas ordinarias en dinero pagadas por las administraciones o las ISFLSH a los hogares se incluyen expresamente en D.75. La enseñanza proporcionada en especie se registra de modo distinto." },
           ],
         },
       ],
@@ -226,7 +226,7 @@ export default {
               ],
             },
             {
-              q: "Un gobierno concede una ayuda a la compra de vehículos eléctricos. ¿Es una prestación social?",
+              q: "Un gobierno concede a un hogar una transferencia de finalidad exclusivamente ambiental para la compra de vehículos eléctricos. ¿Es una prestación social?",
               opciones: [
                 "Sí, si se concede en función de la renta del solicitante",
                 "No: es una subvención a los productos, porque abarata un bien concreto",
@@ -237,24 +237,24 @@ export default {
               porque: [
                 "Modular la ayuda por renta la hace más redistributiva y no la convierte en prestación social.",
                 "Si el beneficiario es el hogar y no el productor, no es una subvención al producto.",
-                "Las prestaciones sociales cubren riesgos socialmente reconocidos, y esta persigue un objetivo ambiental. Vejez, enfermedad, desempleo, dependencia, familia, vivienda y exclusión son la lista. Una ayuda a la compra de un coche va a transferencias corrientes o de capital, según su finalidad.",
+                "El objetivo ambiental del supuesto no responde a una necesidad social de las previstas en el SEC. La forma y el beneficiario del pago determinan la rúbrica concreta.",
                 "No toda transferencia pública a un hogar es prestación social: hace falta que cubra una contingencia de las reconocidas.",
               ],
             },
             {
-              q: "En el ejemplo de la ficha se cotizan 10.905 € por un trabajador. ¿Cuánto de eso figura en su nómina?",
+              q: "En el ejemplo de la ficha se cotizan 10.905 € por un trabajador. ¿Cuánto de eso se descuenta de su salario bruto en concepto de cotización?",
               opciones: [
-                "Solo 1.905 €: la parte patronal no aparece en ella",
+                "Solo 1.905 €, la parte a cargo del trabajador",
                 "La mitad, por el reparto legal entre empresa y trabajador",
                 "Nada: las cotizaciones se liquidan al margen de la nómina",
                 "Los 10.905 €, desglosados entre las dos partes",
               ],
               correcta: 0,
               porque: [
-                "Solo 1.905 €: los 9.000 € de cotización patronal no aparecen en ningún documento que el trabajador reciba. Es la razón de que el debate sobre la carga fiscal del trabajo gire en torno al impuesto sobre la renta: la mayor de las dos cargas es literalmente invisible para quien la soporta.",
+                "Los 1.905 € se deducen del salario bruto. Los 9.000 € empresariales se indican en la nómina, pero no se descuentan del sueldo pactado.",
                 "El reparto legal no es al cincuenta por ciento y, sobre todo, no coincide con quién soporta económicamente la carga.",
                 "La parte del trabajador sí aparece, descontada de su bruto.",
-                "La nómina solo recoge lo que se descuenta al trabajador de su bruto.",
+                "Ambas partes se muestran en la nómina española, pero solo una se deduce del salario bruto.",
               ],
             },
           ],

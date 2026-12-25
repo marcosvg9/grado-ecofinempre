@@ -1,3 +1,5 @@
+import banco from "../src/datos/preguntas.js";
+import {preparar,indiceTest} from "../src/evaluacion.js";
 import {TALLERES,ARCHIVOS} from "../src/coyuntura.js";
 import {readFile,writeFile} from "node:fs/promises";
 import {ITINERARIOS} from "../src/itinerarios.js";
@@ -16,13 +18,19 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
+  const e=preparar(indiceTest(banco),{bloque:19,cantidad:5});
+  const muestra=x=>render(Examen,{banco,lista:[x],intento:x.inicio});
+  assert.match(render(Examen,{banco,bloque:19}),/Empezar examen/);
+  assert.doesNotMatch(muestra(e),/Respuesta correcta/);
+  assert.match(muestra({...e,fin:e.inicio+9000}),/Respuesta correcta/);
+  assert.match(render(Progreso,{banco,estado:{}}),/Obtén tu primer diagnóstico/);
   assert.match(render(Plan),/Abrir laboratorio/);
   assert.match(render(Bloque,{id:19}),/Huellas digitales/);
   assert.match(render(Laboratorio),/Prueba mixta/);

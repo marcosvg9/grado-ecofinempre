@@ -35,15 +35,15 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Equilibrio de Nash", sub: "Estabilidad frente a desviaciones unilaterales, no optimalidad.", cols: ["$s_i^*$ óptima frente a $s_{-i}^*$, para todo $i$"] },
-            { nom: "Función de reacción de Cournot", sub: "Con demanda P = a − bQ y coste marginal c.", cols: ["$q_i = \\dfrac{a - c - b q_j}{2b}$"] },
+            { nom: "Función de reacción de Cournot", sub: "Con demanda P = a − bQ y coste marginal c.", cols: ["$q_i = \\max\\{0, (a-c-bq_j)/(2b)\\}$"] },
             { nom: "Cournot simétrico con n empresas", sub: "Cantidad total; n = 1 da el monopolio.", cols: ["$Q = \\dfrac{n(a-c)}{b(n+1)}$"] },
             { nom: "Precio de Cournot", sub: "Tiende a c cuando n crece.", cols: ["$P = \\dfrac{a + nc}{n+1}$"] },
-            { nom: "Margen y concentración", sub: "El puente entre el índice de Lerner y el HHI.", cols: ["$L$ medio $= \\dfrac{\\mathrm{HHI}}{|\\varepsilon|}$"] },
-            { nom: "Bertrand con producto homogéneo", sub: "Dos empresas bastan para el resultado competitivo.", cols: ["P = CMg, beneficio nulo"] },
+            { nom: "Margen y concentración", sub: "Cournot interior. Lerner ponderado por cuotas y HHI en escala de 0 a 1.", cols: ["$L$ medio $= \\dfrac{\\mathrm{HHI}}{|\\varepsilon|}$"] },
+            { nom: "Bertrand con producto homogéneo", sub: "Coste marginal común constante, sin fijos ni restricciones de capacidad.", cols: ["P = CMg, beneficio nulo"] },
             { nom: "Stackelberg", sub: "Quien mueve primero se compromete y gana.", cols: ["$q_{\\text{líder}} = \\dfrac{a - c}{2b}$"] },
-            { nom: "Ganancia de la colusión", sub: "Repartirse la producción de monopolio.", cols: ["$q_i = \\dfrac{Q_{\\text{monopolio}}}{n}$"] },
+            { nom: "Cuota del cártel", sub: "Repartirse la producción de monopolio.", cols: ["$q_i = \\dfrac{Q_{\\text{monopolio}}}{n}$"] },
             { nom: "Sostenibilidad de la colusión", sub: "Con estrategia de castigo permanente.", cols: ["$\\dfrac{B_{\\text{col}}}{1-\\delta} \\geq B_{\\text{desv}} + \\dfrac{\\delta\\,B_{\\text{castigo}}}{1-\\delta}$"] },
-            { nom: "Factor de descuento", sub: "Mide paciencia y también probabilidad de seguir jugando.", cols: ["$\\delta$ = (1 − p) / (1 + r)"] },
+            { nom: "Factor de descuento", sub: "p es la probabilidad de terminar la interacción en cada periodo.", cols: ["$\\delta$ = (1 − p) / (1 + r)"] },
           ],
         },
       ],
@@ -70,14 +70,14 @@ export default {
               color: "acento",
               grosor: 2.4,
               etiquetaEn: [40, 0],
-              puntos: [[0, 40], [40, 0]],
+              puntos: [[17.5, 45], [40, 0]],
             },
             {
               nombre: "Reacción de B",
               color: "alerta",
               grosor: 2.4,
               etiquetaEn: [0, 40],
-              puntos: [[40, 0], [0, 40]],
+              puntos: [[0, 40], [45, 17.5]],
             },
           ],
           puntos: [
@@ -85,7 +85,7 @@ export default {
             { x: 20, y: 20, etiqueta: "cártel", guias: false },
             { x: 40, y: 20, etiqueta: "Stackelberg", guias: false },
           ],
-          nota: "Cada recta responde a una pregunta: **dada la producción del rival, ¿cuánto me conviene producir a mí?** La de A parte de 40 —lo que produciría si B no existiera, es decir, el monopolio— y desciende hasta cero cuando B produce 40. Se cruzan en **26,67 cada una**, y ese punto es el equilibrio de Nash: **ninguna quiere moverse dado lo que hace la otra**. El punto del cártel, 20 y 20, está más abajo a la izquierda y **da más beneficio a ambas**, y sin embargo no es un equilibrio: desde ahí, cada una tiene incentivo a desplazarse hacia su propia recta de reacción, que es exactamente lo que dice la matriz de pagos. Y el punto de Stackelberg muestra la ventaja de mover primero: **A se sitúa en 40 sabiendo que B responderá con 20**, y le compensa aunque su recta de reacción diría otra cosa.",
+          nota: "Cada recta responde a una pregunta: **dada la producción del rival, ¿cuánto me conviene producir a mí?** La de A parte de 40 —lo que produciría si B no existiera, es decir, el monopolio— y se reduce en media unidad por cada unidad adicional de B. Sería cero con 80 de B, fuera del gráfico. Se cruzan en **26,67 cada una**, y ese punto es el equilibrio de Nash: **ninguna quiere moverse dado lo que hace la otra**. El punto del cártel, 20 y 20, está más abajo a la izquierda y **da más beneficio a ambas**, y sin embargo no es un equilibrio: desde ahí, cada una tiene incentivo a desplazarse hacia su propia recta de reacción, que es exactamente lo que dice la matriz de pagos. Y el punto de Stackelberg muestra la ventaja de mover primero: **A se sitúa en 40 sabiendo que B responderá con 20**, y le compensa aunque su recta de reacción diría otra cosa.",
         },
         {
           tipo: "tabla",
@@ -119,7 +119,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Y aquí entra la repetición.** Supongamos que las empresas interactúan indefinidamente y que cada una anuncia que, si detecta una desviación, producirá la cantidad de Cournot para siempre. Cumplir el acuerdo rinde 800 cada período; desviarse rinde 900 una vez y 711 para siempre después. Comparando ambos flujos, la colusión se sostiene si el factor de descuento $\\delta \\geq 0{,}53$.",
+            "**Y aquí entra la repetición.** Supongamos que las empresas interactúan indefinidamente y que cada una anuncia que, si detecta una desviación, producirá la cantidad de Cournot para siempre. Cumplir el acuerdo rinde 800 cada período; desviarse rinde 900 una vez y 711 para siempre después. Comparando ambos flujos, la colusión se sostiene si el factor de descuento $\\delta \\geq 9/17 \\approx 0{,}53$.",
             "**Ese número dice más de lo que parece.** El factor de descuento no mide solo el tipo de interés: incorpora también **la probabilidad de que la relación continúe**. Un sector donde las empresas esperan seguir coincidiendo durante décadas tiene un $\\delta$ alto y colude con facilidad; uno con entrada y salida frecuente, o donde una empresa prevé vender el negocio, tiene un $\\delta$ bajo y el acuerdo se rompe solo. Y como la condición exige **detectar** la desviación, todo lo que haga el mercado más opaco —descuentos secretos, contratos personalizados, pedidos grandes e infrecuentes— dificulta la colusión. De ahí que las autoridades de competencia vigilen los intercambios de información entre competidores incluso cuando no hay ningún acuerdo de precios: **la transparencia entre rivales es el insumo que la colusión necesita**.",
           ],
         },
@@ -131,7 +131,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La política de competencia moderna incorpora un instrumento que es, literalmente, un dilema del prisionero construido a propósito: el **programa de clemencia**. La primera empresa de un cártel que lo denuncia y aporta pruebas queda exenta de multa; las siguientes obtienen reducciones decrecientes; las que callan pagan íntegro. Merece la pena ver por qué esto es tan eficaz.",
+            "La política de competencia moderna incorpora un instrumento que es, literalmente, un dilema del prisionero construido a propósito: el **programa de clemencia**. En España, la primera empresa que cumpla los requisitos de prueba y cooperación puede obtener una exención de multa. Otras pueden acceder a reducciones si aportan pruebas con valor añadido significativo y cooperan. Merece la pena ver por qué esto es tan eficaz.",
             "**Lo que hace es cambiar los pagos del juego, no apelar a la conciencia.** Antes de la clemencia, el cártel se sostenía si $\\delta$ era suficientemente alto: el flujo de beneficios futuros compensaba la tentación de desviarse. La clemencia introduce una **segunda desviación posible**, distinta de producir de más: delatar. Y la construye de modo que sea rentable en cuanto una empresa sospeche que otra podría hacerlo primero.",
             "**Ahí está la clave, y es puro razonamiento estratégico.** No hace falta que ninguna empresa quiera delatar. Basta con que cada una **tema que otra lo haga**, porque el premio es solo para la primera. La estructura convierte una situación de confianza mutua en una carrera, y como todos los miembros del cártel razonan igual, la mera existencia del programa desestabiliza el acuerdo **aunque nadie lo use**. Es un cambio en el equilibrio, no en la moral de los participantes.",
             "**Refuerza además el otro flanco.** Un cártel necesita detectar y castigar desviaciones, y para eso necesita comunicación e intercambio de información. Pero cada contacto entre competidores genera rastro documental, y ese rastro es exactamente la prueba que el delator entregará. **Los mecanismos que hacen sostenible el cártel son los que lo hacen condenable**, y esa tensión no tiene solución para sus miembros.",
@@ -148,9 +148,9 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Creer que el equilibrio de Nash es el mejor resultado posible", d: "Es un concepto de estabilidad, no de eficiencia. En el dilema del prisionero el equilibrio es peor para ambos jugadores que la casilla de cooperación. Que nadie gane desviándose unilateralmente no implica que no existan resultados mejores para todos." },
-            { t: "Pensar que Cournot y Bertrand se contradicen", d: "Modelizan compromisos distintos. Cournot describe mercados donde lo que se fija con antelación es la capacidad; Bertrand, donde se fija el precio y se puede servir cualquier demanda. La pregunta correcta ante un sector real es cuál de las dos variables es costosa de cambiar." },
+            { t: "Pensar que Cournot y Bertrand se contradicen", d: "Modelizan compromisos distintos. Cournot describe mercados donde la variable elegida es la cantidad; Bertrand, donde se fija el precio y se puede servir cualquier demanda. La pregunta correcta ante un sector real es cuál de las dos variables es costosa de cambiar." },
             { t: "Deducir el poder de mercado del número de empresas", d: "Dos empresas compitiendo en precio con producto homogéneo dan el resultado competitivo, y diez con capacidad restringida pueden sostener márgenes altos. El número importa dentro de un modelo concreto, no por sí solo." },
-            { t: "Confundir concentración con falta de competencia", d: "El HHI es un indicio útil, pero la relación con el margen pasa por la elasticidad de la demanda y por las barreras de entrada. Un sector concentrado con entrada libre se comporta de forma competitiva, como mostraba la fase 3 de la ficha 2.06." },
+            { t: "Confundir concentración con falta de competencia", d: "El HHI es un indicio útil, pero la relación con el margen pasa por la elasticidad de la demanda y por las barreras de entrada. La amenaza de entrada puede disciplinar los márgenes. En la fase 3 de la ficha 2.06 se suponía que las empresas eran precio-aceptantes." },
             { t: "Suponer que un cártel se sostiene porque el acuerdo conviene a todos", d: "Conviene colectivamente y no conviene individualmente: esa es la definición del problema. Lo que lo sostiene no es el interés común sino la amenaza creíble de castigo futuro, y por eso depende del factor de descuento y de la capacidad de detectar desviaciones." },
             { t: "Interpretar el factor de descuento como un simple tipo de interés", d: "Incorpora también la probabilidad de que la interacción continúe. Una empresa que prevé salir del sector, vender el negocio o afrontar la entrada de un competidor disruptivo tiene un $\\delta$ bajo aunque los tipos sean cero, y ninguna promesa de castigo futuro la disuade." },
             { t: "Tomar los precios paralelos como prueba de acuerdo", d: "Con producto homogéneo y costes comunes, el movimiento simultáneo de precios es lo que predice la competencia, no lo contrario. Acreditar colusión exige evidencia de comunicación o de conductas que solo tengan sentido bajo acuerdo, no de coincidencia en el resultado." },
@@ -187,8 +187,8 @@ export default {
           items: [
             { q: "¿Por qué el equilibrio de Nash de un duopolio de Cournot es peor para las empresas que el acuerdo colusorio?", a: "Porque cada una, al decidir su cantidad, solo tiene en cuenta el efecto de esa producción adicional sobre su propio ingreso e ignora la caída de precio que impone a la rival. Esa externalidad entre competidores hace que la producción conjunta supere la de monopolio y el beneficio total sea menor. Es un dilema del prisionero." },
             { q: "Mismo mercado, mismos costes, dos empresas. ¿Por qué Cournot predice un precio de 46,67 y Bertrand de 20?", a: "Porque suponen compromisos distintos. En Cournot cada empresa fija una cantidad y el precio se ajusta; desviarse solo capta una parte del mercado. En Bertrand fija un precio y puede servir toda la demanda, de modo que rebajar un céntimo se lleva el mercado entero y la competencia arrastra el precio hasta el coste marginal. La variable comprometida lo decide todo." },
-            { q: "En el ejemplo, un cártel se sostiene si $\\delta \\geq 0{,}53$. ¿Qué significa exactamente ese número?", a: "Que las empresas deben valorar el futuro al menos con ese peso relativo para que el flujo de beneficios colusorios compense la ganancia inmediata de desviarse. Incorpora el tipo de interés y la probabilidad de que la interacción continúe, así que un sector con salidas frecuentes o vidas cortas no sostiene la colusión aunque los tipos sean nulos." },
-            { q: "¿Por qué un programa de clemencia desestabiliza un cártel aunque ninguna empresa lo utilice?", a: "Porque el premio es solo para el primero que denuncia. Basta con que cada miembro tema que otro se adelante para que delatar se vuelva atractivo, y como todos razonan igual, la confianza mutua que sostenía el acuerdo desaparece. Es un cambio en la estructura de pagos, no en las preferencias de nadie." },
+            { q: "En el ejemplo, un cártel se sostiene si $\\delta \\geq 9/17 \\approx 0{,}53$. ¿Qué significa exactamente ese número?", a: "Que las empresas deben valorar el futuro al menos con ese peso relativo para que el flujo de beneficios colusorios compense la ganancia inmediata de desviarse. Incorpora el tipo de interés y la probabilidad de que la interacción continúe, así que un sector con salidas frecuentes o vidas cortas no sostiene la colusión aunque los tipos sean nulos." },
+            { q: "¿Por qué un programa de clemencia desestabiliza un cártel aunque ninguna empresa lo utilice?", a: "Porque la exención puede corresponder al primero que cumpla los requisitos, aunque otros puedan obtener reducciones. Basta con que cada miembro tema que otro se adelante para que delatar se vuelva atractivo, y como todos razonan igual, la confianza mutua que sostenía el acuerdo desaparece. Es un cambio en la estructura de pagos, no en las preferencias de nadie." },
             { q: "Los precios de cuatro gasolineras de una ciudad se mueven casi a la vez. ¿Es prueba de cártel?", a: "No por sí solo. Con producto homogéneo, costes comunes y precios observables, el movimiento simultáneo es lo que predice también la competencia. Acreditar colusión requiere evidencia de comunicación entre competidores o de conductas que solo tengan sentido bajo un acuerdo, y esa frontera entre paralelismo consciente y acuerdo es de las más difíciles del derecho de la competencia." },
           ],
         },
@@ -219,14 +219,14 @@ export default {
             {
               q: "Cournot predice márgenes positivos con dos empresas y Bertrand predice el resultado competitivo. ¿Se contradicen?",
               opciones: [
-                "No: en uno se elige capacidad y en otro, precio",
+                "No: en uno se elige cantidad y en otro, precio",
                 "Sí, y por eso se usa el promedio de ambos",
                 "No, porque Bertrand solo se aplica a servicios",
                 "Sí: uno de los dos modelos está mal",
               ],
               correcta: 0,
               porque: [
-                "Modelizan compromisos distintos, capacidad en Cournot y precio en Bertrand. Cournot describe mercados donde lo que se fija con antelación es la capacidad —cemento, refino—; Bertrand, donde se fija precio y se puede servir toda la demanda. Elegir el modelo es elegir qué es lo rígido.",
+                "Modelizan compromisos distintos, capacidad en Cournot y precio en Bertrand. Cournot describe mercados donde la variable elegida es la cantidad —cemento, refino—; Bertrand, donde se fija precio y se puede servir toda la demanda. Elegir el modelo es elegir qué es lo rígido.",
                 "Promediar dos modelos con supuestos incompatibles no da un modelo mejor, da uno sin supuestos claros.",
                 "La distinción no es por sector sino por qué variable se compromete antes: hay servicios de capacidad limitada y bienes de precio flexible.",
                 "Ambos son correctos dentro de sus supuestos. La pregunta útil no es cuál es verdadero sino cuál describe el compromiso que las empresas asumen realmente.",
@@ -244,7 +244,7 @@ export default {
               porque: [
                 "Los acuerdos de cártel son ilegales y no ejecutables ante un tribunal, que es precisamente por lo que el problema de sostenerlos es interesante.",
                 "Conviene colectivamente y no conviene individualmente: esa es exactamente la definición del problema. Si bastara el interés común, no haría falta nada más.",
-                "La amenaza creíble de castigo futuro, porque individualmente conviene desviarse. Cumplir renta 800 cada período; desviarse renta 900 una vez y 711 para siempre. La colusión solo se sostiene si el futuro pesa lo suficiente, que aquí exige $\\delta \\geq 0{,}53$.",
+                "La amenaza creíble de castigo futuro, porque individualmente conviene desviarse. Cumplir renta 800 cada período; desviarse renta 900 una vez y 711 para siempre. La colusión solo se sostiene si el futuro pesa lo suficiente, que aquí exige $\\delta \\geq 9/17 \\approx 0{,}53$.",
                 "Las restricciones de capacidad ayudan, pero el mecanismo general es la repetición y el castigo, no la imposibilidad física de traicionar.",
               ],
             },

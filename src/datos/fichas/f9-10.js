@@ -37,7 +37,7 @@ export default {
             { nom: "Contribución mensual por cliente", sub: "Ingreso recurrente por el margen bruto.", cols: ["c = ARPU × margen bruto"] },
             { nom: "Vida media del cliente", sub: "Con tasa de abandono mensual constante.", cols: ["Vida $= \\dfrac{1}{\\text{tasa de abandono}}$"] },
             { nom: "Valor del cliente", sub: "Versión simplificada sin descuento.", cols: ["$\\mathrm{LTV} = \\dfrac{c}{\\text{tasa de abandono}}$"] },
-            { nom: "Ratio de viabilidad", sub: "Umbral habitual en modelos de suscripción.", cols: ["LTV / CAC > 3"] },
+            { nom: "Referencia comercial orientativa", sub: "Umbral habitual en modelos de suscripción.", cols: ["LTV / CAC > 3 como referencia, sin garantía de rentabilidad"] },
             { nom: "Recuperación del coste de captación", sub: "Determina la caja que consume crecer.", cols: ["Meses = CAC / c"] },
             { nom: "Caja consumida por el crecimiento", sub: "Por qué crecer deprisa exige financiación.", cols: ["Consumo = Clientes nuevos × CAC − Contribución de la base"] },
             { nom: "Curva de difusión", sub: "La adopción sigue una S, no una recta.", cols: ["Innovadores → primeros adoptantes → mayorías → rezagados"] },
@@ -60,12 +60,12 @@ export default {
           filas: [
             ["Contribución mensual por cliente", "40 × 70 %", "28 €"],
             ["Vida media del cliente", "1 / 0,03", "33,3 meses"],
-            ["Valor del cliente", "28 × 33,3", "933 €"],
+            ["Valor del cliente", "28 / 0,03", "933 €"],
             ["Coste de adquisición", "—", "300 €"],
             { celdas: ["Ratio LTV / CAC", "933 / 300", "3,1"], clase: "total" },
-            ["Meses hasta recuperar el CAC", "300 / 28", "10,7 meses"],
+            ["Plazo simple si el cliente permanece activo", "300 / 28", "10,7 meses"],
           ],
-          nota: "El ratio de 3,1 supera el umbral habitual, así que el modelo es viable **en el largo plazo**. Pero tarda casi once meses en recuperar lo invertido en cada cliente, y eso significa que **crecer consume caja de forma proporcional al ritmo de crecimiento**. Captar mil clientes al mes son 300.000 € de salida inmediata frente a 28.000 € de contribución mensual.",
+          nota: "El LTV supone margen desde el primer mes, abandono constante al final de mes y descuento nulo. Así se incluye el primer cobro, a diferencia del CLV de 9.07. El cociente 3,1 no garantiza cubrir la estructura. Los 10,7 meses son un plazo simple. Si se incorpora el abandono, el margen esperado acumulado por alta es 28 × (1 − 0,97ⁿ) / 0,03. A los 12 meses suma 285,75 € y a los 13 llega a 305,17 €. Captar mil clientes cuesta 300.000 € frente a 28.000 € de contribución el primer mes.",
         },
         {
           tipo: "parrafos",
@@ -82,7 +82,7 @@ export default {
             ["5 %", "20,0 meses", "560 €", "1,9"],
             { celdas: ["8 %", "12,5 meses", "350 €", "1,2"], clase: "total" },
           ],
-          nota: "Con un **8 % de abandono mensual** —que equivale a perder a la mitad de los clientes cada nueve meses— el modelo deja de funcionar: apenas se recupera el coste de captación y no queda nada para cubrir estructura. Y fíjate en que ni el precio ni el coste de captación han cambiado. **La retención no es un indicador de satisfacción, es la variable que determina si el negocio existe.**",
+          nota: "Con un **8 % de abandono mensual** —que equivale a perder aproximadamente la mitad de la cohorte en 8,31 meses— quedan 350 − 300 = 50 € por alta para cubrir estructura y otros costes. La viabilidad depende de su importe. Y fíjate en que ni el precio ni el coste de captación han cambiado. **La retención no es un indicador de satisfacción, es la variable que determina si el negocio existe.**",
         },
         {
           tipo: "parrafos",
@@ -151,11 +151,11 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "ARPU 60 €, margen bruto 60 %, abandono mensual 4 %, CAC 500 €. ¿Es viable?", a: "Contribución mensual 36 €, vida media 25 meses, LTV 900 €. El ratio LTV/CAC es 1,8, por debajo del umbral habitual de 3. Además tarda 14 meses en recuperar el coste de captación. El modelo no funciona sin mejorar retención o abaratar la captación." },
+            { q: "ARPU mensual de 60 €, margen bruto del 60 %, abandono mensual del 4 % y CAC de 500 €. ¿Es viable?", a: "La contribución mensual es 36 € y la vida media 25 meses. Sin descuento, el LTV es 900 € y el cociente LTV/CAC, 1,8. Quedan 400 € por alta para los demás costes. Faltan los costes de estructura y los plazos de cobro y pago para concluir." },
             { q: "¿Por qué la retención es la variable crítica en un modelo de suscripción?", a: "Porque el valor del cliente es inversamente proporcional a la tasa de abandono. Pasar del 3 % al 8 % mensual reduce el LTV de 933 € a 350 € sin que cambien ni el precio ni el coste de captación." },
-            { q: "¿Qué distingue a una innovación disruptiva de una simplemente radical?", a: "Que empieza sirviendo peor a los clientes principales del sector, a menudo desde un segmento marginal o de bajo coste, y mejora hasta desplazar a los establecidos. Estos la ignoran porque atenderla no supera ningún filtro de inversión razonable en sus primeros años." },
+            { q: "¿Qué distingue a una innovación disruptiva de una simplemente radical?", a: "En el modelo de Christensen, la disrupción empieza en la parte baja del mercado o entre quienes antes no podían acceder al producto. Después mejora y compite por los clientes principales. La radicalidad se refiere al alcance de la novedad." },
             { q: "¿De qué depende que quien innova capture el valor que crea?", a: "Del régimen de protección de la innovación, del control de los activos complementarios necesarios para explotarla y de la velocidad de imitación. Con protección débil y distribución en manos ajenas, el innovador crea el mercado y otro lo capitaliza." },
-            { q: "¿Aparece en el PIB el valor de un servicio digital gratuito?", a: "No como consumo de los hogares, porque no pagan nada. Se registra la producción de servicios publicitarios como consumo intermedio de las empresas. El valor percibido por el usuario queda fuera, y es uno de los argumentos del debate sobre la medición de la economía digital." },
+            { q: "¿Cómo se registra un servicio digital de acceso gratuito financiado íntegramente por publicidad comercial?", a: "No como consumo de los hogares, porque no pagan nada. Se registra la producción de servicios publicitarios como consumo intermedio de las empresas. El valor percibido por el usuario queda fuera, y es uno de los argumentos del debate sobre la medición de la economía digital." },
           ],
         },
       ],

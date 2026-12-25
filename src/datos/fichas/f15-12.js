@@ -38,13 +38,13 @@ export default {
           filas: [
             { nom: "Predicción", sub: "Hacia adelante.", cols: ["Periodos futuros · dentro del ajuste, extiende la serie"] },
             { nom: "Retropredicción", sub: "Hacia atrás.", cols: ["Periodos previos al inicio · enlace de series y bases"] },
-            { nom: "Nowcasting", sub: "El presente sin dato.", cols: ["El periodo ya ocurrió; su estadística aún no existe"] },
+            { nom: "Nowcasting", sub: "El presente sin dato.", cols: ["Estimación del período en curso o reciente antes de disponer del dato objetivo"] },
             { nom: "Borde irregular", sub: "El problema definitorio.", cols: ["Cada indicador tiene distinta profundidad disponible"] },
             { nom: "Ecuación puente", sub: "El método más simple.", cols: ["Regresión del trimestral sobre indicadores agregados"] },
             { nom: "Frecuencia mixta", sub: "Sin agregar previamente.", cols: ["Combina datos mensuales y trimestrales directamente"] },
             { nom: "Modelos de factores", sub: "Cuando hay decenas de indicadores.", cols: ["Resumen en pocos componentes comunes"] },
             { nom: "Cómo cae la incertidumbre", sub: "No linealmente.", cols: ["La desviación típica va con la raíz de la varianza"] },
-            { nom: "Evaluación", sub: "Lo que lo hace verificable.", cols: ["Comparar con la primera estimación oficial publicada"] },
+            { nom: "Evaluación", sub: "Lo que lo hace verificable.", cols: ["Fijar primero la versión objetivo y emplear solo información disponible en la fecha del pronóstico"] },
           ],
         },
       ],
@@ -69,7 +69,7 @@ export default {
             ["2", "$1\\sigma^2$", "1,000 $\\sigma$", "57,7 %", "42,3 %"],
             { celdas: ["3", "0", "0", "0,0 %", "100 %"], clase: "total" },
           ],
-          nota: "La reducción es **acelerada, no constante**: el primer mes aporta 18 puntos, el segundo 24 y el tercero los 58 restantes. Dicho de otro modo, **la mitad de la información del trimestre llega en su último tercio**. Es una razón de peso para no sobrevalorar los nowcasts publicados a principios de trimestre, y para revisarlos con cada dato nuevo en lugar de fijarlos.",
+          nota: "Cada mes observado elimina un tercio de la varianza inicial. En desviación típica las reducciones adicionales son 18,4, 23,9 y 57,7 puntos de la escala inicial. La diferencia se debe a la raíz cuadrada.",
         },
         {
           tipo: "grafico",
@@ -98,14 +98,14 @@ export default {
               puntos: [[0, 100], [1, 93.8], [2, 87.2], [3, 80]],
             },
           ],
-          nota: "La línea superior es lo que se consigue **observando de verdad** cada mes: llega a cero cuando el trimestre cierra. Las otras dos son lo que se consigue con **indicadores correlacionados** con la variable, que es la situación real: con una correlación de 0,8, notablemente alta para un indicador de coyuntura, al terminar el trimestre **queda todavía el 60 % de la incertidumbre inicial**. Con 0,6, el 80 %.",
+          nota: "La línea que termina en cero supone observaciones mensuales exactas. Para las demás usamos predicción lineal con intercepto y pares mensuales independientes. Al observar m indicadores queda una fracción √(1 − mρ²/3) de la desviación inicial. Cuando m = 3 queda un 60 % con ρ = 0,8 y un 80 % con ρ = 0,6.",
         },
         {
           tipo: "parrafos",
           items: [
-            "Esa es la lección central del gráfico y conviene enunciarla sin rodeos: **un indicador, por bueno que sea, no sustituye al dato**. La reducción de varianza que aporta observar un indicador correlacionado es proporcional al cuadrado de su correlación, así que con $\\rho$ = 0,8 se elimina el 64 % de la varianza de cada mes y queda el 36 %. Acumulado sobre los tres meses, la desviación típica final es el 60 % de la inicial. El nowcast mejora mucho respecto a no saber nada, y sigue siendo una estimación con error apreciable cuando la estadística oficial va a publicarse.",
+            "En la proyección lineal simple, ρ² mide la fracción de varianza explicada. Para convertir la fracción de varianza restante en desviación típica hay que tomar la raíz. Con dependencia entre meses o indicadores múltiples la fórmula cambia.",
             "De ahí se sigue la forma correcta de usarlos. Un nowcast es útil para **acotar el rango** de lo que va a publicarse y para detectar giros antes que la estadística oficial, no para anunciar una cifra. Los bancos centrales y los servicios de estudios que los publican suelen acompañarlos de intervalos, y esa es la práctica sensata: el número puntual sin su incertidumbre da una falsa impresión de precisión que el propio método desmiente.",
-            "Sobre la evaluación, el nowcasting tiene una ventaja metodológica sobre la predicción a largo plazo: **se puede validar deprisa y sin ambigüedad**, comparando con la primera estimación oficial pocas semanas después. Eso permite acumular historial y calibrar honestamente cuánto vale cada modelo, algo que con previsiones a dos años es prácticamente imposible. La comparación debe hacerse siempre contra la **primera** estimación publicada y no contra la serie revisada, por la misma razón que la ficha 15.08 daba: evaluar con datos que no existían es juzgar por información que no se tenía.",
+            "**Evaluación.** Si interesa anticipar el avance se compara con el avance. Si interesa la estimación posterior, se fija el horizonte de revisión que se utilizará como referencia. En ambos casos los predictores se reconstruyen tal como estaban disponibles en la fecha de cálculo.",
           ],
         },
       ],
@@ -178,7 +178,7 @@ export default {
               a: "Un 18,4 %, no un 33 %. Queda por conocer dos tercios de la varianza, pero la incertidumbre se mide en desviaciones típicas, que son su raíz: se pasa de 1,732 $\\sigma$ a 1,414 $\\sigma$. Al cerrar el segundo mes la reducción acumulada es del 42,3 %, y el tercer mes aporta el 58 % restante. La información llega de forma acelerada.",
             },
             {
-              q: "Un indicador tiene correlación 0,8 con la variable objetivo. ¿Cuánta incertidumbre queda al terminar el trimestre?",
+              q: "En la predicción lineal simple con correlación 0,8, ¿qué fracción de la desviación típica inicial queda al completar los indicadores del trimestre?",
               a: "El 60 % de la inicial. La reducción de varianza que aporta un indicador es proporcional al cuadrado de su correlación, así que con $\\rho$ = 0,8 se elimina el 64 % de la varianza de cada mes y queda el 36 %. Acumulado sobre los tres meses, la desviación típica final es el 60 % de la de partida. Un indicador acota el rango de lo que se publicará; no sustituye al dato.",
             },
             {
@@ -187,7 +187,7 @@ export default {
             },
             {
               q: "¿Contra qué debe evaluarse un nowcast, y por qué?",
-              a: "Contra la primera estimación oficial publicada, que es lo que intentaba anticipar. Compararlo con la serie revisada años después sería juzgarlo por información que no existía cuando se hizo. Esta posibilidad de validación rápida y sin ambigüedad es una ventaja metodológica del nowcasting sobre la previsión a largo plazo, que tarda años en poder evaluarse.",
+              a: "Para anticipar el avance se usa la primera publicación. Para otro objetivo se fija de antemano una versión de referencia. Los predictores deben respetar siempre la información disponible al realizar el nowcast.",
             },
             {
               q: "¿Qué precaución exige una serie histórica reconstruida por retropredicción?",
@@ -205,23 +205,23 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Un indicador tiene correlación 0,8 con la variable objetivo. ¿Qué proporción de la incertidumbre elimina?",
+              q: "En una predicción lineal simple con intercepto y correlación de 0,8, ¿en cuánto se reduce la desviación típica del error frente a prever la media?",
               opciones: [
-                "Menos de lo que sugiere: esa cifra no es la reducción",
+                "El 40 %, porque queda el 60 % de la desviación inicial",
                 "Toda ella, si el indicador cubre el trimestre completo",
                 "El 64 % de la incertidumbre, que es la correlación al cuadrado",
                 "El 80 %, en proporción a la correlación",
               ],
               correcta: 0,
               porque: [
-                "Menos de lo que sugiere: la reducción de varianza es proporcional al cuadrado de la correlación, y la incertidumbre se mide en desviaciones típicas. Una correlación de 0,8 es alta para coyuntura y aun así deja bastante más incertidumbre de la que la cifra sugiere a primera vista.",
+                "La desviación relativa del error es √(1 − 0,8²) = 0,6. La reducción es del 40 %.",
                 "Ningún indicador elimina toda la incertidumbre: si lo hiciera, sería el dato.",
                 "El 64 % es la reducción de varianza, no de incertidumbre: al pasar a desviaciones típicas se toma la raíz y la mejora es menor.",
                 "La correlación no se traduce uno a uno en reducción de incertidumbre.",
               ],
             },
             {
-              q: "¿Contra qué debe evaluarse un nowcast?",
+              q: "¿Contra qué debe evaluarse un nowcast que trata de anticipar el avance oficial?",
               opciones: [
                 "Contra el dato bruto sin ajustar, para eliminar el efecto del procedimiento",
                 "Contra la serie revisada, que es la que refleja lo que realmente ocurrió",
@@ -231,7 +231,7 @@ export default {
               correcta: 2,
               porque: [
                 "El nowcast anticipa la cifra que se publicará, que es la ajustada.",
-                "Evaluarlo contra la serie revisada le atribuye la responsabilidad de haber anticipado revisiones que nadie podía prever.",
+                "Una versión posterior a horizonte fijo serviría para otro objetivo. Aquí se desea anticipar el primer dato.",
                 "Es coherente con la regla general de evaluar cualquier decisión con la información disponible en su momento.",
                 "El consenso de analistas es una referencia de comparación, no el objetivo del nowcast.",
               ],
@@ -255,14 +255,14 @@ export default {
             {
               q: "¿Qué separa el nowcasting de la previsión?",
               opciones: [
-                "Que el nowcast estima algo que ya ha ocurrido y se conocerá con certeza en semanas",
+                "El nowcast se centra en el período en curso o recién terminado cuyo dato aún no está disponible",
                 "Que el nowcast se refiere al trimestre siguiente y la previsión al año",
                 "Que el nowcasting usa modelos de factores y la previsión modelos estructurales",
                 "Que el nowcasting no admite intervalos de confianza",
               ],
               correcta: 0,
               porque: [
-                "Esa diferencia hace que el nowcast sea verificable enseguida, mientras que una previsión a dos años tarda dos años en poder juzgarse.",
+                "El nowcast cubre el presente o pasado inmediato. Que se publique un avance en pocas semanas no garantiza que el dato sea definitivo.",
                 "El nowcast se refiere al periodo en curso o recién terminado, no al siguiente.",
                 "Las técnicas se solapan: lo que los distingue es el objeto, no la herramienta.",
                 "Sí los admite, y publicarlo sin ellos es precisamente uno de los errores que la ficha señala.",

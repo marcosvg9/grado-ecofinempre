@@ -38,13 +38,13 @@ export default {
           filas: [
             { nom: "El problema", sub: "Dos estadísticas del mismo año.", cols: ["La suma de los trimestres no coincide con el dato anual"] },
             { nom: "Reparto de papeles", sub: "Cada fuente aporta lo suyo.", cols: ["Indicador: el perfil · referencia: el nivel"] },
-            { nom: "Restricción", sub: "Lo que hay que cumplir.", cols: ["$\\sum$ de los trimestres del año $=$ total anual"] },
+            { nom: "Restricción", sub: "Lo que hay que cumplir.", cols: ["Para flujos aditivos, suma trimestral = total anual. En índices y saldos hay que definir la agregación apropiada."] },
             { nom: "Reparto uniforme", sub: "Control de referencia.", cols: ["Discrepancia $/\\,4$: puede crear saltos entre años"] },
             { nom: "Denton aditivo", sub: "Suaviza los cambios de la corrección.", cols: ["$\\min \\sum_t (d_t - d_{t-1})^2$ sujeto a la restricción anual"] },
-            { nom: "Denton proporcional", sub: "Preferible con tendencia acusada.", cols: ["Suaviza las diferencias de la corrección relativa"] },
+            { nom: "Denton proporcional", sub: "Preferible con tendencia acusada.", cols: ["Para indicador positivo I, minimiza la suma de cuadrados de las diferencias sucesivas de x/I, respetando las restricciones."] },
             { nom: "Cholette-Dagum", sub: "La generalización.", cols: ["Admite sesgo del indicador y error en la referencia"] },
             { nom: "Vinculante o no", sub: "Cuánta autoridad tiene el dato anual.", cols: ["Vinculante: cuadra exacto · no vinculante: pondera fiabilidad"] },
-            { nom: "Naturaleza contable", sub: "Qué tipo de revisión produce.", cols: ["Cambia el ancla, no el dato ni el ajuste"] },
+            { nom: "Naturaleza contable", sub: "Qué tipo de revisión produce.", cols: ["La referencia condiciona el nivel. El método también puede modificar las tasas trimestrales."] },
           ],
         },
       ],
@@ -178,7 +178,7 @@ export default {
             },
             {
               q: "La corrección de Denton resulta ser del mismo orden que la variación trimestral de la serie. ¿Qué indica?",
-              a: "Que el benchmarking está sobrescribiendo el perfil del indicador en lugar de retocarlo. El resultado cumplirá la restricción anual y no significará nada, porque el perfil publicado no procede ya de ninguna observación. La respuesta correcta no es un método de conciliación mejor sino cambiar el indicador. En el ejemplo la corrección es un orden de magnitud menor que la variación, que es como debe ser.",
+              a: "Puede señalar una discrepancia fuerte entre referencia e indicador. Hay que revisar unidades, cobertura, rupturas y fiabilidad antes de interpretar el perfil.",
             },
             {
               q: "¿Por qué conciliar cada partida del PIB por separado no basta en contabilidad nacional?",
@@ -248,7 +248,7 @@ export default {
               opciones: [
                 "Comprobando que la serie no presenta saltos visibles entre ejercicios",
                 "Comparando con la serie sin conciliar",
-                "Comprobando aritméticamente que la suma de los cuatro trimestres da el total anual",
+                "Comparando la suma de los cuatro trimestres con la referencia anual, antes de redondear",
                 "Contrastando la estacionalidad residual",
               ],
               correcta: 2,

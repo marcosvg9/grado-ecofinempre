@@ -26,6 +26,7 @@ const SIMBOLO = {
 };
 
 const OPERADOR = {
+  lceil: "⌈", rceil: "⌉",
   cdot: "·", times: "×", div: "÷", pm: "±", mp: "∓", ast: "∗",
   leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠",
   approx: "≈", equiv: "≡", propto: "∝", sim: "∼", simeq: "≃",

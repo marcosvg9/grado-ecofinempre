@@ -37,7 +37,7 @@ export default {
             { nom: "Forward implícito de un período", sub: "Condición de no arbitraje entre plazos.", cols: ["$(1+s_2)^2 = (1+s_1)(1+f_{1,2})$"] },
             { nom: "Forward general", sub: "Entre los plazos m y n.", cols: ["$f_{m,n} = \\left[\\dfrac{(1+s_n)^n}{(1+s_m)^m}\\right]^{1/(n-m)} - 1$"] },
             { nom: "Teoría de expectativas puras", sub: "Sin prima: el largo es media de los cortos esperados.", cols: ["$(1+s_n)^n = \\prod_t (1 + E[r_t])$"] },
-            { nom: "Con prima de plazo", sub: "La prima explica la pendiente positiva habitual.", cols: ["$s_n = \\text{media de cortos esperados} + \\text{prima}_n$"] },
+            { nom: "Con prima de plazo", sub: "La prima explica la pendiente positiva habitual.", cols: ["$s_n \\approx \\text{media de cortos esperados} + \\text{prima}_n$"] },
             { nom: "Pendiente de la curva", sub: "El indicador que se sigue como señal de ciclo.", cols: ["Pendiente $= s_{10\\text{ años}} - s_{2\\text{ años}}$"] },
           ],
           nota: "El **bootstrapping** consiste en aplicar la primera fórmula de forma recursiva: conocido $s_1$, se despeja $s_2$ del precio de un bono a dos años con cupón, y así sucesivamente. Sin ese paso, comparar TIR de bonos con cupones distintos mezcla plazos.",
@@ -66,8 +66,8 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Comprobación de no arbitraje.** Invertir 1.000 € a dos años al 3,5 % da $1.000 \\times 1{,}035^2 = 1.071{,}22$ €. Invertir a un año al 3 % y renovar al forward del 4 % da $1.000 \\times 1{,}03 \\times 1{,}04 = 1.071{,}20$ €. La diferencia es redondeo: por construcción, ambas estrategias rinden lo mismo. Si no fuera así, existiría una operación con beneficio seguro y el mercado la eliminaría.",
-            "**Y la interpretación que no hay que dar.** El 4 % del segundo año no es la previsión del mercado sobre el tipo a un año dentro de un año. Es esa previsión **más la prima de plazo**. Si la prima a dos años fuera de 30 puntos básicos, la expectativa pura sería del 3,7 % y no del 4,0 %. Como la prima no es observable directamente, todo intento de extraer expectativas puras de la curva depende de un modelo para estimarla.",
+            "**Comprobación de no arbitraje.** Invertir 1.000 € a dos años al 3,5 % da $1.000 \\times 1{,}035^2 = 1.071{,}225$ €. Invertir a un año al 3 % y renovar al forward del 4 % da $1.000 \\times 1{,}03 \\times 1{,}04 = 1.071{,}20$ €. La diferencia es redondeo: por construcción, ambas estrategias rinden lo mismo. Si no fuera así, existiría una operación con beneficio seguro y el mercado la eliminaría.",
+            "**Y la interpretación que no hay que dar.** El 4 % del segundo año no es la previsión del mercado sobre el tipo a un año dentro de un año. Es esa previsión **más la prima de plazo**. Si la prima incorporada al forward anual del segundo año fuera de 30 puntos básicos, la expectativa pura sería del 3,7 % y no del 4,0 %. Como la prima no es observable directamente, todo intento de extraer expectativas puras de la curva depende de un modelo para estimarla.",
           ],
         },
         {
@@ -179,8 +179,8 @@ export default {
           items: [
             { q: "El tipo a un año es 2 % y a dos años 3 %. ¿Cuál es el forward implícito del segundo año?", a: "$1{,}03^2 / 1{,}02 - 1 = 4{,}01\\ \\%$. El tipo al contado sube un punto y el forward sube dos: el largo es un promedio que suaviza el perfil de los tipos esperados." },
             { q: "¿Por qué la curva suele tener pendiente positiva incluso sin esperarse subidas?", a: "Por la prima de plazo: los inversores exigen compensación por inmovilizar su dinero durante más tiempo y asumir el riesgo de que los tipos se muevan. Esa prima sesga la curva al alza con independencia de las expectativas." },
-            { q: "¿Qué implica una curva perfectamente plana?", a: "Que el mercado espera bajadas de tipos suficientes para compensar la prima de plazo. Ausencia de pendiente no es ausencia de expectativas de movimiento." },
-            { q: "¿Predice la curva invertida una recesión?", a: "La ha precedido en la mayoría de los casos históricos, pero la muestra es de menos de diez observaciones, ha habido falsos positivos y el desfase varía entre seis meses y dos años. Es informativa, no una regla mecánica." },
+            { q: "¿Qué implica una curva perfectamente plana?", a: "Con prima positiva, una curva plana puede reflejar expectativas de bajadas que la compensan. Con prima nula también es compatible con tipos esperados constantes." },
+            { q: "¿Predice la curva invertida una recesión?", a: "En algunas muestras, por ejemplo en Estados Unidos, la inversión ha precedido a varias recesiones. Hay falsas señales y el desfase depende del período y de los plazos elegidos." },
             { q: "¿Por qué importa la vida media de la deuda pública cuando suben los tipos?", a: "Porque determina la velocidad con que la subida llega al gasto por intereses. Con vida media larga, el valor de mercado de la deuda cae de inmediato pero el presupuesto solo lo nota a medida que los títulos vencen y se refinancian." },
           ],
         },

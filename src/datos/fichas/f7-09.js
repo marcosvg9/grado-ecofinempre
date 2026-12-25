@@ -63,8 +63,8 @@ export default {
             ["NOPAT del año siguiente", "57.000 × 1,03", "58.710 €"],
             ["Amortización", "no es salida de caja", "+53.560 €"],
             ["Inversión de mantenimiento", "igual a la amortización", "−53.560 €"],
-            ["Aumento de NOF", "16,7 % × 36.000 € de ventas nuevas", "−6.010 €"],
-            { celdas: ["FCF normalizado", "—", "52.700 €"], clase: "total" },
+            ["Aumento de NOF", "(200.000 / 1.200.000) × 36.000", "−6.000 €"],
+            { celdas: ["FCF normalizado", "52.710 €, redondeado a centenas", "52.700 €"], clase: "total" },
           ],
         },
         {
@@ -81,7 +81,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Ahora la comprobación por múltiplos**, que es donde el ejercicio se vuelve interesante. El EBITDA de Arlanza es 76.000 + 52.000 = **128.000 €**. El valor de empresa obtenido implica un múltiplo EV/EBITDA de **10,1x** y un PER de 1.049.700 / 48.000 = **21,9x**. En distribución mayorista, las transacciones se cierran habitualmente entre 6x y 9x EBITDA. **El modelo está por encima del rango del sector**, y eso obliga a revisar los supuestos en lugar de defender el número.",
+            "**Ahora la comprobación por múltiplos**, que es donde el ejercicio se vuelve interesante. El EBITDA de Arlanza es 76.000 + 52.000 = **128.000 €**. El valor de empresa obtenido implica un múltiplo EV/EBITDA de **10,1x** y un PER de 1.049.700 / 48.000 = **21,9x**. Supongamos, solo como ejemplo, una muestra de comparables entre 6x y 9x EBITDA. **El modelo está por encima del rango del sector**, y eso obliga a revisar los supuestos en lugar de defender el número.",
           ],
         },
         {
@@ -89,16 +89,16 @@ export default {
           cabecera: ["Valor de empresa según WACC y g", "g = 2 %", "g = 2,5 %", "g = 3 %"],
           filas: [
             ["WACC 6,5 %", "1.171.100 €", "1.317.500 €", "1.505.700 €"],
-            ["WACC 7,08 %", "1.037.400 €", "1.150.200 €", "1.291.700 €"],
-            ["WACC 8,0 %", "878.300 €", "957.300 €", "1.054.000 €"],
+            ["WACC 7,08 %", "1.037.400 €", "1.150.700 €", "1.291.700 €"],
+            ["WACC 8,0 %", "878.300 €", "958.200 €", "1.054.000 €"],
             { celdas: ["Múltiplo EV/EBITDA implícito", "6,9x – 9,2x", "7,5x – 10,3x", "8,2x – 11,8x"], clase: "total" },
           ],
-          nota: "El valor oscila entre **878.000 € y 1.506.000 €** moviendo dos parámetros dentro de rangos perfectamente defendibles: **una diferencia del 71 %**. Con WACC del 8 % y g del 2 % el múltiplo implícito baja a 6,9x, dentro del rango sectorial. Esa combinación es probablemente la más creíble, y sugiere un valor en el entorno de **880.000 € de valor de empresa** y **640.000 € de fondos propios**.",
+          nota: "La tabla mantiene el FCF del primer año en 52.700 € y varía el crecimiento a partir del segundo. Se supone que el crecimiento es compatible con la reinversión prevista y que los 30.000 € de tesorería son excedentarios. Si se necesita CAPEX de expansión, habrá que descontarlo. El valor varía de 878.333 a 1.505.714 €, un 71,4 % sobre el mínimo.",
         },
         {
           tipo: "parrafos",
           items: [
-            "La conclusión metodológica importa más que la cifra. Presentar «Arlanza vale 1.049.700 €» sería una falsa precisión de seis cifras significativas construida sobre dos estimaciones. Lo defendible es un **rango de 640.000 € a 1.050.000 €** para los fondos propios, señalando que la parte alta exige supuestos que el sector no valida. Y recordar el diagnóstico de las fichas anteriores: es una empresa que crea poco valor sobre su coste de capital y que consume caja, lo que justifica situarse en la parte baja del rango.",
+            "Al restar 242.000 € de deuda neta se obtiene un intervalo de 636.333 a 1.263.714 € para los fondos propios. Los extremos ilustran la sensibilidad a las hipótesis, sin asignar probabilidades a los escenarios.",
           ],
         },
       ],
@@ -147,7 +147,7 @@ export default {
             "Las cuentas financieras del SEC 2010 se enfrentan al mismo problema de esta ficha, y a una escala que obliga a resolverlo con métodos explícitos.",
           ],
           lista: [
-            "Las **participaciones en el capital no cotizadas (AF.512)** deben valorarse a precios de mercado como el resto de activos financieros. Pero no hay mercado que dé precio: hay que estimarlo para el conjunto de las sociedades no cotizadas de un país.",
+            "Las **acciones no cotizadas (AF.512)** deben valorarse a precios de mercado como el resto de activos financieros. Pero no hay mercado que dé precio: hay que estimarlo para el conjunto de las sociedades no cotizadas de un país.",
             "El SEC propone varios métodos, y el más utilizado es **capitalizar magnitudes de las sociedades no cotizadas con los múltiplos observados en las cotizadas comparables** del mismo sector y tamaño. Es exactamente la técnica de múltiplos de esta ficha, aplicada a escala de sector institucional.",
             "Como alternativa se admite el **valor de los fondos propios contables**, con ajustes. Es la opción menos satisfactoria conceptualmente y a veces la única viable, y su uso hace que la comparación internacional de la riqueza financiera de los hogares dependa del método elegido en cada país.",
             "La sensibilidad del resultado es del mismo orden que la del ejemplo de Arlanza: la riqueza financiera de los hogares de un país puede variar de forma apreciable según el criterio de valoración de las participaciones no cotizadas, y por eso la armonización metodológica en este punto ha recibido tanta atención.",
@@ -163,7 +163,7 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "FCF normalizado 80.000 €, WACC 9 %, g 2 %. ¿Valor de la empresa?", a: "80.000 / (0,09 − 0,02) = 1.142.857 €. Si además hubiera 300.000 € de deuda neta, el valor de los fondos propios sería de 842.857 €." },
+            { q: "FCF normalizado del próximo año 80.000 €, WACC 9 %, g 2 %. ¿Valor de la empresa?", a: "80.000 / (0,09 − 0,02) = 1.142.857 €. Si además hubiera 300.000 € de deuda neta, el valor de los fondos propios sería de 842.857 €." },
             { q: "¿Por qué el valor terminal suele ser dos tercios del total?", a: "Porque recoge todos los flujos posteriores al período de proyección, que son infinitos. Es la debilidad estructural del método: la mayor parte del resultado no procede de los flujos estimados con detalle sino de una fórmula con dos parámetros supuestos." },
             { q: "¿Puede aplicarse un múltiplo EV/EBITDA al beneficio neto?", a: "No. El valor de empresa corresponde a acreedores y accionistas conjuntamente, así que va con magnitudes antes de intereses. El beneficio neto es posterior a intereses y corresponde solo al accionista: le corresponde el PER." },
             { q: "El descuento de flujos da 10x EBITDA y el sector se compra a 7x. ¿Qué haces?", a: "Revisar los supuestos antes que defender el número. Lo más probable es que la g o el margen proyectado sean optimistas. Si tras revisarlos el modelo sigue por encima, hay que justificar explícitamente qué tiene esta empresa que los comparables no tienen." },

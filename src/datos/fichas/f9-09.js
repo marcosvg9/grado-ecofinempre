@@ -36,13 +36,13 @@ export default {
           filas: [
             { nom: "Ley de Little", sub: "Relación universal entre inventario, flujo y tiempo.", cols: ["Inventario = Tasa de flujo × Tiempo de ciclo"] },
             { nom: "Lote económico", sub: "Minimiza coste de pedido más coste de posesión.", cols: ["$Q^* = \\sqrt{\\dfrac{2 D S}{H}}$"] },
-            { nom: "Coste total del lote óptimo", sub: "Ambos costes se igualan en el óptimo.", cols: ["$\\mathrm{CT} = \\sqrt{2 D S H}$"] },
+            { nom: "Coste anual de pedido y posesión en el óptimo", sub: "Ambos costes se igualan en el óptimo.", cols: ["$\\mathrm{CT} = \\sqrt{2 D S H}$"] },
             { nom: "Stock de seguridad", sub: "Depende del nivel de servicio y de la incertidumbre.", cols: ["$\\mathrm{SS} = z\\,\\sigma_{\\text{demanda}} \\sqrt{\\text{plazo de entrega}}$"] },
             { nom: "Punto de pedido", sub: "Cuándo lanzar la orden.", cols: ["PP = Demanda media × Plazo + SS"] },
             { nom: "Rotación de inventario", sub: "El puente con la ficha 6.06.", cols: ["Rotación = Coste de ventas / Inventario medio"] },
             { nom: "Capacidad del sistema", sub: "La restricción manda.", cols: ["Capacidad = capacidad del cuello de botella"] },
           ],
-          nota: "La **ley de Little** se cumple siempre, sin supuestos sobre distribuciones. Es la relación más útil de toda la ficha porque permite deducir cualquiera de las tres magnitudes conociendo las otras dos, y aplicarla a inventarios, a pedidos en curso o a expedientes en tramitación.",
+          nota: "La **ley de Little** relaciona promedios de largo plazo en un sistema estable, con flujos y tiempos referidos a las mismas unidades y límites del proceso. No requiere una distribución concreta. Es la relación más útil de toda la ficha porque permite deducir cualquiera de las tres magnitudes conociendo las otras dos, y aplicarla a inventarios, a pedidos en curso o a expedientes en tramitación.",
         },
       ],
     },
@@ -60,13 +60,13 @@ export default {
           cabecera: ["Concepto", "Cálculo", "Resultado"],
           filas: [
             ["Lote económico", "$\\sqrt{2 \\times 10.000 \\times 100 / 5}$", "632 unidades"],
-            ["Número de pedidos al año", "10.000 / 632", "15,8"],
-            ["Inventario medio", "632 / 2", "316 unidades"],
-            ["Coste anual de pedido", "15,8 × 100", "1.581 €"],
-            ["Coste anual de posesión", "316 × 5", "1.581 €"],
+            ["Número de pedidos al año", "10.000 / 632,4555…", "15,8"],
+            ["Inventario medio", "632,4555… / 2", "316 unidades"],
+            ["Coste anual de pedido", "15,8114… × 100", "1.581 €"],
+            ["Coste anual de posesión", "316,2278… × 5", "1.581 €"],
             { celdas: ["Coste total", "$\\sqrt{2 \\times 10.000 \\times 100 \\times 5}$", "3.162 €"], clase: "total" },
           ],
-          nota: "En el óptimo ambos costes **se igualan**, y esa es la comprobación del cálculo. Además la función es muy plana en el entorno del óptimo: pedir 500 o 750 unidades en lugar de 632 eleva el coste total menos de un 3 %. **Afinar el lote hasta la unidad no compensa**; equivocarse en un factor de dos, sí.",
+          nota: "En el óptimo continuo, con Q = 632,4555… y sin redondear los pasos intermedios, ambos costes **se igualan**, y esa es la comprobación del cálculo. Además la función es muy plana en el entorno del óptimo: pedir 500 o 750 unidades en lugar de 632 eleva el coste total menos de un 3 %. **Afinar el lote hasta la unidad no compensa**; equivocarse en un factor de dos, sí.",
         },
         {
           tipo: "parrafos",
@@ -76,7 +76,7 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Nivel de servicio", "Valor z", "Stock de seguridad", "Frente al 95 %"],
+          cabecera: ["Servicio de ciclo", "Valor z", "Stock de seguridad", "Frente al 95 %"],
           filas: [
             ["90 %", "1,28", "128 uds", "−22 %"],
             ["95 %", "1,64", "164 uds", "referencia"],
@@ -84,7 +84,7 @@ export default {
             ["99 %", "2,33", "233 uds", "+42 %"],
             { celdas: ["99,9 %", "3,09", "309 uds", "+88 %"], clase: "total" },
           ],
-          nota: "Pasar del 95 % al 99,9 % de nivel de servicio **casi duplica el stock de seguridad** para mejorar la cobertura en menos de cinco puntos. Es la aplicación al inventario de lo visto en la ficha 8.10 sobre colas de distribución: protegerse de lo poco probable es caro y el coste crece muy deprisa.",
+          nota: "Aquí el servicio de ciclo mide la probabilidad de no sufrir una rotura durante la reposición. La tasa de cobertura, en cambio, mide la proporción de demanda atendida directamente con existencias. Se usa demanda normal con desviación de 100 unidades durante el plazo, z redondeados y cantidades orientativas. Para garantizar al menos el objetivo con unidades enteras, se redondea hacia arriba tras usar el cuantil exacto. Pasar del 95 % al 99,9 % de nivel de servicio **casi duplica el stock de seguridad** para elevar el nivel de servicio de ciclo en menos de cinco puntos. Es la aplicación al inventario de lo visto en la ficha 8.10 sobre colas de distribución: protegerse de lo poco probable es caro y el coste crece muy deprisa.",
         },
         {
           tipo: "parrafos",
@@ -136,7 +136,7 @@ export default {
             "Las cadenas de suministro internacionales han obligado a las cuentas nacionales a desarrollar instrumentos específicos de medición.",
           ],
           lista: [
-            "Cuando la producción se fragmenta entre países, las **estadísticas de comercio en términos brutos dejan de ser informativas**: un producto que cruza varias fronteras en fases sucesivas se contabiliza íntegro cada vez, con lo que el comercio total se infla respecto al valor realmente creado.",
+            "El valor de un componente importado puede aparecer en las exportaciones brutas de varios países al incorporarse a productos sucesivos. Esos flujos miden ventas al exterior. Para atribuir a cada economía su aportación conviene separar el **valor añadido** generado en cada fase.",
             "La respuesta son las **tablas input-output internacionales** y las estadísticas de **comercio en valor añadido**, que estiman qué parte del valor de una exportación se generó realmente en el país exportador y qué parte procede de insumos importados.",
             "El resultado cambia el diagnóstico: el contenido de valor añadido doméstico de las exportaciones varía mucho entre países y sectores, y los saldos bilaterales medidos en valor añadido difieren sustancialmente de los medidos en términos brutos.",
             "El **efecto látigo** tiene su reflejo agregado en la **variación de existencias (P.52)**, cuya contribución al crecimiento trimestral es notoriamente volátil y a menudo actúa como amplificador del ciclo: se acumula al final de las expansiones y se libera con brusquedad en las recesiones.",
@@ -156,8 +156,8 @@ export default {
             { q: "Demanda anual 5.000 uds, coste de pedido 80 €, coste de posesión 4 €/ud/año. ¿Lote económico?", a: "$\\sqrt{2 \\times 5.000 \\times 80/4} = \\sqrt{200.000} = 447$ unidades, con unos 11 pedidos al año. En el óptimo, coste de pedido y de posesión se igualan en unos 894 € cada uno." },
             { q: "Un taller tiene 60 expedientes en curso y resuelve 12 al día. ¿Tiempo medio de tramitación?", a: "Cinco días, por la ley de Little. Para bajarlo a tres hay que reducir el trabajo en curso a 36 o aumentar la capacidad a 20 diarios. No hay tercera vía." },
             { q: "¿Por qué mejorar una máquina que no es cuello de botella no aumenta la producción?", a: "Porque la capacidad del sistema la fija la restricción. Producir más antes del cuello solo acumula inventario en curso, que consume caja y alarga el tiempo de ciclo sin aumentar la salida." },
-            { q: "¿Cuánto cuesta pasar de un 95 % a un 99 % de nivel de servicio?", a: "Un 42 % más de stock de seguridad, porque el multiplicador z pasa de 1,64 a 2,33. El coste de protegerse crece muy deprisa en la cola de la distribución." },
-            { q: "¿Por qué el comercio medido en términos brutos exagera el intercambio real?", a: "Porque un producto fragmentado entre países se contabiliza íntegro cada vez que cruza una frontera. Las tablas input-output internacionales y el comercio en valor añadido corrigen esa duplicación." },
+            { q: "En el ejemplo normal, ¿cuánto aumenta aproximadamente el stock de seguridad al pasar del 95 % al 99 % de servicio de ciclo?", a: "Un 42 % más de stock de seguridad, porque el multiplicador z pasa de 1,64 a 2,33. El coste de protegerse crece muy deprisa en la cola de la distribución." },
+            { q: "¿Por qué las exportaciones brutas pueden superar el valor añadido nacional exportado?", a: "Incluyen consumos intermedios importados. Si se importa un componente por 60 € y se exporta el bien por 100 €, sin otros insumos importados, el valor añadido interior incorporado es 40 €. La medición TiVA distingue los distintos orígenes del valor." },
           ],
         },
       ],
@@ -185,7 +185,7 @@ export default {
               ],
             },
             {
-              q: "Se mejora la productividad de una estación que no es el cuello de botella. ¿Qué se consigue?",
+              q: "En una línea en serie se acelera una estación anterior al cuello de botella, ya saturado. Si se usa toda la capacidad extra para enviarle más unidades, ¿qué sucede?",
               opciones: [
                 "Aumentar la producción del sistema en la misma proporción",
                 "Acumular inventario en curso, sin aumentar la salida del sistema",
@@ -195,7 +195,7 @@ export default {
               correcta: 1,
               porque: [
                 "La salida del sistema la determina el cuello de botella; mejorar otro punto no la mueve.",
-                "Solo se produce antes lo que después tendrá que esperar al cuello. La mejora es real y localmente inútil.",
+                "En el supuesto planteado la operación siguiente ya está saturada. Las unidades extra se acumulan en espera. Si se ajusta el ritmo de entrada, la mejora puede liberar horas de trabajo.",
                 "El coste unitario no baja si no sale más producto; de hecho sube el coste de mantener el inventario acumulado.",
                 "El cuello no se desplaza hacia una estación que acaba de volverse más rápida.",
               ],
@@ -217,7 +217,7 @@ export default {
               ],
             },
             {
-              q: "Cada eslabón de una cadena de suministro reacciona a los pedidos del eslabón siguiente. ¿Qué produce?",
+              q: "Si cada eslabón amplifica los cambios de pedidos del siguiente al revisar sus previsiones, ¿qué efecto aparece?",
               opciones: [
                 "Una cadena bien coordinada, porque cada uno responde a su cliente directo",
                 "El efecto látigo: cada eslabón amplifica la señal del anterior al no ver la demanda final",

@@ -17,11 +17,11 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Los administradores tienen dos deberes generales y no son intercambiables.** El **deber de diligencia** exige desempeñar el cargo con la dedicación adecuada y con la diligencia de un ordenado empresario, lo que incluye informarse antes de decidir y exigir la información necesaria. El **deber de lealtad** exige actuar en interés de la sociedad, de buena fe y **anteponiéndolo al propio**. El primero admite modulación por los estatutos; el segundo, en su núcleo, **es imperativo y no puede dispensarse**, y su infracción arrastra consecuencias más severas.",
+            "**Los administradores tienen dos deberes generales y no son intercambiables.** El **deber de diligencia** exige desempeñar el cargo con la dedicación adecuada y con la diligencia de un ordenado empresario, lo que incluye informarse antes de decidir y exigir la información necesaria. El **deber de lealtad** exige actuar en interés de la sociedad, de buena fe y **anteponiéndolo al propio**. La diligencia se concreta según el cargo y sus funciones. La lealtad es imperativa, con posibles dispensas singulares en los términos del artículo 230 LSC.",
             "**La pieza que más sorprende a quien viene de la economía es la protección de la discrecionalidad empresarial.** La ley establece que, en las decisiones estratégicas y de negocio sujetas a discrecionalidad, el estándar de diligencia se entiende cumplido cuando el administrador actuó **de buena fe, sin interés personal, con información suficiente y conforme a un procedimiento de decisión adecuado**. Es decir: **si el proceso fue correcto, el resultado no importa**. Una inversión que sale mal no genera responsabilidad; una inversión decidida sin analizarla, sí. La regla es sensata: si cada pérdida fuera imputable, nadie administraría, o solo se tomarían decisiones triviales.",
             "**El deber de lealtad se concreta en obligaciones muy operativas.** No usar el nombre ni los activos sociales para fines privados; no aprovecharse de oportunidades de negocio de la sociedad; no obtener ventajas de terceros asociadas al cargo; no competir con la sociedad; y **abstenerse en las decisiones en que se tenga conflicto de interés**, directo o por persona vinculada. Cuando se infringe, la sociedad puede reclamar no solo el daño sufrido sino también **la devolución del enriquecimiento obtenido**, que a menudo es mayor.",
             "**Las acciones para exigir responsabilidad por daño son dos y se confunden constantemente.** La **acción social** repara el daño causado **al patrimonio de la sociedad**, la ejercita la sociedad previo acuerdo de la junta —y, subsidiariamente, la minoría o los acreedores— y lo que se recupera entra en la caja social. La **acción individual** repara el daño causado **directamente al patrimonio de un socio o de un tercero**, y lo que se recupera lo cobra el perjudicado. La distinción es práctica: un acreedor impagado no sufre normalmente un daño directo sino el reflejo de que la sociedad esté vacía, y por eso su vía natural no es la individual.",
-            "**Y aquí aparece la institución central de la ficha, la que de verdad se aplica todos los días en España: la responsabilidad por deudas del artículo 367.** Su mecanismo no exige probar daño, ni culpa, ni relación de causalidad. Basta con que concurra una **causa legal de disolución** —señaladamente, que las pérdidas dejen el patrimonio neto por debajo de la mitad del capital social—, que el administrador **no convoque la junta en el plazo de dos meses** para que acuerde la disolución o remueva la causa, y entonces responde **solidariamente de las obligaciones sociales posteriores** al acaecimiento de la causa.",
+            "**Responsabilidad por deudas, artículos 363 a 367 LSC.** Si el patrimonio neto computable queda por debajo de la mitad del capital por pérdidas y no procede solicitar concurso, debe convocarse junta en dos meses para disolver o eliminar la causa. Si la junta no se celebra o no resuelve, puede ser necesario solicitar la disolución judicial. El incumplimiento puede originar responsabilidad solidaria por deudas posteriores a la causa o al nombramiento posterior. Hay reglas específicas si se solicita concurso o se comunica al juzgado la apertura de negociaciones de reestructuración.",
             "**Conviene subrayar lo severo del diseño.** No responde de todas las deudas, sino de las **posteriores**, lo que revela con precisión qué se está castigando: **no el fracaso, sino haber seguido contratando con quien ya no podía pagar**. El acreedor anterior asumió un riesgo que existía; el posterior contrató con una sociedad que debería haberse detenido. Y responde **solidariamente**, de modo que el acreedor puede dirigirse contra el administrador sin necesidad de ir antes contra la sociedad. En la práctica es la vía más eficaz que tiene un acreedor español, muy por delante de la acción individual.",
             "**Cierra el cuadro una advertencia sobre quién es administrador a estos efectos.** Lo es el nombrado e inscrito, pero también el **administrador de hecho**: quien ejerce efectivamente las funciones sin título, o con título caducado, o quien imparte las instrucciones que los administrados se limitan a ejecutar. La figura existe precisamente para impedir la maniobra evidente —poner de administrador a un testaferro y gobernar desde detrás— y los tribunales la aplican atendiendo a la realidad de quien decide, no al Registro.",
           ],
@@ -35,7 +35,7 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Los dos deberes generales", sub: "No son intercambiables.", cols: ["diligencia modulable · lealtad imperativa"] },
+            { nom: "Los dos deberes generales", sub: "No son intercambiables.", cols: ["diligencia según funciones · lealtad imperativa"] },
             { nom: "Protección de la discrecionalidad", sub: "Si el proceso fue correcto, el resultado no importa.", cols: ["buena fe · sin interés personal · informado · procedimiento"] },
             { nom: "Concreciones de la lealtad", sub: "Todas muy operativas.", cols: ["no competir · no aprovechar oportunidades · abstenerse"] },
             { nom: "Consecuencia de infringirla", sub: "Suele ser mayor que el daño.", cols: ["daño + devolución del enriquecimiento"] },
@@ -55,7 +55,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Una sociedad limitada tiene **50.000 € de capital social**. Al cerrar el ejercicio, las pérdidas acumuladas dejan su patrimonio neto en **22.000 €**. Su administrador no convoca junta y sigue operando catorce meses más, hasta que la sociedad deja de pagar.",
+            "Una sociedad limitada tiene **50.000 € de capital social**. Al cerrar el ejercicio, las pérdidas computables, sin excepción transitoria, insolvencia inicial ni negociaciones comunicadas, dejan su patrimonio neto en **22.000 €**. Su administrador no convoca junta y sigue operando catorce meses más, hasta que la sociedad deja de pagar.",
           ],
         },
         {
@@ -106,7 +106,7 @@ export default {
             ["Préstamo participativo de los socios", "Deuda que la ley asimila a patrimonio a estos efectos", "Sube el neto computable sin aportar capital"],
             { celdas: ["Conversión de deuda en capital", "El acreedor pasa a ser socio", "Baja el pasivo y sube el neto a la vez"], clase: "total" },
           ],
-          nota: "La tercera y la cuarta filas son las que más se usan en la práctica y las que menos se conocen. Una **aportación de socios a fondo perdido** aumenta el patrimonio neto sin aumentar el capital, de modo que resuelve el problema sin subir a la vez el listón que hay que superar; y el **préstamo participativo** consigue el mismo efecto sin que el socio pierda su condición de acreedor. Conviene retener el contraste con la primera fila: **ampliar capital para salir de la causa de disolución es la vía más intuitiva y también la más cara**, porque cada euro de capital nuevo eleva en cincuenta céntimos el umbral que hay que alcanzar.",
+          nota: "Con 22.000 € de neto y 50.000 € de capital, una aportación de 3.000 € sin ampliar capital restablece el umbral de 25.000 €. Si todo el dinero nuevo aumenta el nominal, se necesitan 6.000 €, pues 22.000 + 6.000 = (50.000 + 6.000) / 2. La igualdad basta para eliminar esta causa.",
         },
       ],
     },
@@ -153,7 +153,7 @@ export default {
           lista: [
             "La **causa de disolución por pérdidas** se mide sobre el **patrimonio neto** de la ficha 5.01. Un concepto contable dispara una consecuencia jurídica personal, y por eso la calidad de la contabilidad no es un asunto interno: determina cuándo empieza a correr un plazo de dos meses.",
             "Las **vías para remover la causa** son operaciones contables con efectos jurídicos: la aportación a fondo perdido y el préstamo participativo mueven el neto sin tocar el capital, y son un buen ejercicio sobre la ecuación fundamental y sobre el estado de cambios en el patrimonio neto de la ficha 5.10.",
-            "La responsabilidad del artículo 367 es, en términos del SEC, un mecanismo que traslada un pasivo del sector **sociedades (S.11)** al sector **hogares (S.14)**: la deuda sigue existiendo, pero pasa a responder de ella una persona física. Es una de las razones por las que el endeudamiento de los hogares y el de las empresas no son compartimentos estancos.",
+            "La responsabilidad solidaria del administrador no libera a la sociedad ni reclasifica automáticamente el pasivo desde S.11 a S.14. Debe distinguirse la obligación jurídica de las operaciones que finalmente se produzcan, como un pago efectivo o una asunción de deuda.",
             "La ficha **13.10** aporta el contexto: dos unidades con el mismo patrimonio neto pueden estar en situaciones opuestas según su apalancamiento. Lo que el derecho vigila con el umbral de la mitad del capital es exactamente esa erosión del neto que el balance registra.",
             "Y la ficha **14.09** recoge lo que ocurre cuando remover la causa ya no es posible: la responsabilidad por deudas y el deber de solicitar el concurso son dos obligaciones distintas con plazos distintos, y confundirlas es uno de los errores más caros que se cometen en la práctica.",
           ],
@@ -169,7 +169,7 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "¿Genera responsabilidad una inversión que sale mal?", a: "No, si estaba sujeta a discrecionalidad y se decidió de buena fe, sin interés personal, con información suficiente y con un procedimiento adecuado. Se enjuicia el proceso y no el acierto. Lo que sí genera responsabilidad es decidir sin analizar, o decidir teniendo un interés personal no declarado." },
-            { q: "¿Qué diferencia hay entre el deber de diligencia y el de lealtad?", a: "La diligencia exige dedicación e información suficiente y admite modulación estatutaria. La lealtad exige anteponer el interés social al propio y en su núcleo es imperativa e indispensable. Además, su infracción permite reclamar no solo el daño sino la devolución del enriquecimiento obtenido." },
+            { q: "¿Qué diferencia hay entre el deber de diligencia y el de lealtad?", a: "La diligencia exige dedicación e información suficiente y depende de las funciones asumidas. La lealtad exige anteponer el interés social al propio y en su núcleo es imperativa, con posibles dispensas singulares. Además, su infracción permite reclamar no solo el daño sino la devolución del enriquecimiento obtenido." },
             { q: "Capital 50.000 €, patrimonio neto 22.000 €. ¿Qué debe hacer el administrador y en cuánto tiempo?", a: "Convocar la junta general en el plazo de dos meses para que acuerde la disolución o remueva la causa, porque el neto ha caído por debajo de la mitad del capital. Si no lo hace, responde solidariamente de las obligaciones sociales posteriores a la aparición de la causa." },
             { q: "¿De qué deudas responde exactamente y qué revela esa delimitación?", a: "Solo de las nacidas después de la causa de disolución: 95.000 € en el ejemplo, no los 180.000 anteriores. Revela que no se castiga el fracaso sino haber seguido contratando con quien ya no podía pagar: el acreedor anterior asumió un riesgo que existía, el posterior contrató con una sociedad que debía haberse detenido." },
             { q: "¿Por qué ampliar capital es la peor forma de salir de la causa de disolución?", a: "Porque cada euro de capital nuevo eleva en cincuenta céntimos el umbral que hay que superar, así que hay que aportar más de lo que falta. Una aportación de socios a fondo perdido sube el patrimonio neto sin tocar el capital, y un préstamo participativo lo consigue sin que el socio pierda su condición de acreedor." },
@@ -235,7 +235,7 @@ export default {
             {
               q: "¿Qué distingue el deber de diligencia del de lealtad en cuanto a su régimen?",
               opciones: [
-                "La diligencia es modulable por los estatutos y la lealtad es imperativa",
+                "La diligencia atiende al cargo y sus funciones y la lealtad es imperativa con posibles dispensas singulares",
                 "La lealtad solo obliga a los consejeros y la diligencia a todos los administradores",
                 "Ambos son imperativos y no admiten modulación",
                 "La diligencia se exige a los administradores y la lealtad a los socios de control",
@@ -244,7 +244,7 @@ export default {
               porque: [
                 "El estándar de diligencia admite adaptarse a la naturaleza del cargo y a la sociedad; la lealtad no se puede rebajar por pacto.",
                 "Ambos obligan a todo administrador, sea consejero, único, solidario o mancomunado.",
-                "La diligencia sí admite modulación, y esa asimetría es lo que caracteriza el régimen.",
+                "El artículo 225 atiende a las funciones de cada administrador y el artículo 230 contempla dispensas singulares.",
                 "La lealtad obliga al administrador; los deberes de los socios de control son otra cuestión.",
               ],
             },

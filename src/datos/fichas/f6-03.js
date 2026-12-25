@@ -7,7 +7,7 @@ export default {
   bloque: "Contabilidad de gestión y análisis",
   tiempo: "5 h",
   nucleo:
-    "Cuando los costes indirectos dominan y no guardan relación con el volumen, repartirlos por horas de mano de obra produce subvenciones cruzadas sistemáticas: los productos de gran serie financian a los de serie corta sin que nadie lo sepa. El ABC reparte por lo que realmente causa el coste.",
+    "Cuando los costes indirectos dominan y no guardan relación con el volumen, repartirlos por horas de mano de obra puede sobrecargar las grandes series si las cortas requieren muchas preparaciones por unidad. El ABC busca inductores que expliquen ese consumo.",
   requiere: "6.02 Sistemas de costes",
   abre: "6.05 Control por desviaciones · 9.09 Operaciones",
   secciones: [
@@ -17,7 +17,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Los sistemas tradicionales de coste nacieron cuando la mano de obra directa era la partida dominante y los indirectos eran un complemento menor. En ese mundo, repartir los indirectos en proporción a las horas de mano de obra era una aproximación razonable. Hoy la estructura de costes se ha invertido en la mayoría de los sectores: la mano de obra directa puede ser el diez por ciento del coste y los indirectos el sesenta. Repartir el sesenta usando el diez como regla amplifica cualquier imprecisión por seis.",
+            "Los sistemas tradicionales de coste nacieron cuando la mano de obra directa era la partida dominante y los indirectos eran un complemento menor. En ese mundo, repartir los indirectos en proporción a las horas de mano de obra era una aproximación razonable. Hoy la estructura de costes se ha invertido en la mayoría de los sectores: la mano de obra directa puede ser el diez por ciento del coste y los indirectos el sesenta. Si el inductor no representa bien el consumo de recursos, el error puede ser material.",
             "El problema no es solo de proporción, es de **causalidad**. Muchos costes indirectos no los causa el volumen sino la **complejidad**: preparar una máquina cuesta lo mismo para un lote de diez unidades que para uno de diez mil; tramitar un pedido cuesta lo mismo sea grande o pequeño; homologar una referencia cuesta lo mismo se venda mucho o poco. Un reparto proporcional al volumen carga esos costes sobre los productos de gran serie, que son precisamente los que menos los provocan.",
             "El resultado es una **subvención cruzada** predecible en su dirección: los productos de alto volumen y baja complejidad aparecen más caros de lo que son, y los de bajo volumen y alta complejidad, más baratos. Como las decisiones de precio y de catálogo se toman con esas cifras, la empresa tiende a defender productos que destruyen valor y a abandonar o encarecer los que lo crean.",
             "El **coste basado en actividades** interpone un escalón. En lugar de ir de los costes indirectos a los productos, va de los costes a las **actividades** —preparar máquinas, gestionar pedidos, controlar calidad, mantener referencias— y de las actividades a los productos según el consumo real de cada uno. El vínculo entre actividad y producto lo establece el **inductor de coste**, la variable que mejor explica por qué esa actividad consume recursos: número de preparaciones, número de pedidos, número de inspecciones.",
@@ -50,7 +50,7 @@ export default {
             { nom: "Coste unitario ABC", sub: "Directos más indirectos por actividades.", cols: ["$c_p = \\dfrac{\\mathrm{MP} + \\mathrm{MOD} + \\mathrm{CI}_p}{\\text{Unidades de } p}$"] },
             { nom: "Subvención cruzada", sub: "La cifra que revela el diagnóstico.", cols: ["$S_p = \\text{Coste tradicional}_p - \\text{Coste ABC}_p$"] },
           ],
-          nota: "La suma de las subvenciones cruzadas de todos los productos es siempre **cero**. El ABC no descubre coste oculto: descubre coste mal atribuido.",
+          nota: "Si ambos métodos distribuyen el mismo total, la suma de las diferencias de coste total por producto es **cero**. El ABC no descubre coste oculto: descubre coste mal atribuido.",
         },
       ],
     },
@@ -98,7 +98,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Si el precio de venta de B fuera de 100 €, el sistema tradicional lo presentaba como un producto rentable y el ABC revela que cada unidad vendida destruye valor solo en costes indirectos, antes de contar materiales y mano de obra. Y no porque B sea un mal producto, sino porque su modelo de servicio —lotes pequeños y pedidos frecuentes— tiene un coste que nadie estaba facturando.",
+            "A 100 € de precio, B cubriría sus indirectos tradicionales, pero los indirectos ABC superarían el precio en 39,45 € por unidad. Sin conocer los costes directos y evitables no cabe inferir si aceptar una venta adicional destruye valor. Y no porque B sea un mal producto, sino porque su modelo de servicio —lotes pequeños y pedidos frecuentes— tiene un coste que nadie estaba facturando.",
           ],
         },
       ],
@@ -144,9 +144,9 @@ export default {
           ],
           lista: [
             "**La producción de no mercado se valora por suma de costes**, que es el reparto por absorción total llevado al límite: la ficha 12.02 muestra que el valor de la sanidad o la educación públicas se obtiene sumando remuneración, consumos intermedios, otros impuestos netos y consumo de capital fijo. No hay precio que revele el valor, así que se usa el coste, con la consecuencia que aquella ficha subrayaba: el excedente neto de un productor de no mercado es cero por construcción.",
-            "**El SIFMI es un problema de inductor en estado puro.** La ficha 12.05 explica que el servicio que presta un banco no se factura y hay que estimarlo por márgenes, y después **repartirlo entre los usuarios**. El inductor elegido es el saldo de préstamos y depósitos de cada sector, y de ahí sale que los hogares consuman una parte como consumo intermedio y otra como gasto final. Es la misma decisión que elegir «número de preparaciones» frente a «unidades producidas», con la diferencia de que aquí la elige un reglamento.",
-            "**Dividir una empresa en ramas de actividad es el mismo reparto.** Una sociedad que fabrica y además transporta y vende debe repartirse entre varias ramas para construir el valor añadido sectorial, y sus costes comunes —la sede, la dirección, los sistemas— no pertenecen a ninguna. El SEC lo resuelve por convención, igual que la empresa del ejemplo tuvo que decidir qué hacer con la dirección general.",
-            "**Y la decisión de no repartir la estructura tiene su gemelo exacto.** Donde el ABC deja los costes de estructura como coste del período, el sistema estadístico deja sin asignar lo que no admite un criterio defendible: hay partidas que se publican como no distribuidas antes que atribuirlas con una base arbitraria. Las dos disciplinas llegan a la misma conclusión: **un reparto sin causalidad no es información, es ruido con apariencia de precisión.**",
+            "**El SIFMI es un problema de inductor en estado puro.** La ficha 12.05 explica que el servicio que presta un banco no se factura y hay que estimarlo por márgenes, y después **repartirlo entre los usuarios**. El cálculo combina saldos medios con diferenciales respecto al tipo de referencia. El uso del servicio determina qué parte corresponde a consumo intermedio y cuál a consumo final. Es la misma decisión que elegir «número de preparaciones» frente a «unidades producidas», con la diferencia de que aquí la elige un reglamento.",
+            "**Las ramas se forman a partir de unidades de actividad económica locales.** Una actividad auxiliar, como transportar exclusivamente mercancías propias, suele integrarse en la actividad a la que sirve. No toda función interna se convierte en una rama aparte.",
+            "**La finalidad importa.** En gestión se puede dejar la estructura sin distribuir si falta un inductor defendible. El SEC aplica reglas comunes de valoración y asignación para poder comparar las cifras de distintas economías.",
             "La diferencia está en el destinatario, y explica por qué las respuestas divergen. El ABC busca **decisiones**, así que puede permitirse elegir el inductor que mejor explique el consumo de recursos en cada empresa. La contabilidad nacional busca **comparabilidad** entre países y entre años, así que necesita una regla única aunque sea peor para cada caso concreto. Un reparto normalizado y mediocre vence a uno excelente e irrepetible.",
           ],
           cierre:
@@ -160,11 +160,11 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿En qué dirección va siempre la subvención cruzada de un sistema de base única?", a: "Los productos de alto volumen y baja complejidad subvencionan a los de bajo volumen y alta complejidad. Los primeros aportan mucha base de reparto y consumen pocas actividades de lote y de producto; los segundos, al revés." },
-            { q: "La suma de subvenciones cruzadas de todos los productos, ¿cuánto vale?", a: "Cero. El coste indirecto total es el mismo en ambos sistemas; lo único que cambia es su distribución. Si la suma no da cero, hay un error de cálculo." },
+            { q: "¿En qué dirección va la subvención cruzada del ejemplo?", a: "Los productos de alto volumen y baja complejidad subvencionan a los de bajo volumen y alta complejidad. Los primeros aportan mucha base de reparto y consumen pocas actividades de lote y de producto; los segundos, al revés." },
+            { q: "Si ambos métodos reparten el mismo total, ¿cuánto suman las diferencias de coste por producto?", a: "Cero. El coste indirecto total es el mismo en ambos sistemas; lo único que cambia es su distribución. Si la suma no da cero, hay un error de cálculo." },
             { q: "¿Qué inductor usarías para la actividad «control de calidad por inspección de lote»?", a: "El número de lotes o de inspecciones, no las unidades producidas. Es un coste de nivel de lote: inspeccionar un lote de diez unidades cuesta prácticamente lo mismo que inspeccionar uno de mil." },
             { q: "Tras el estudio, B resulta ruinoso. ¿Se elimina?", a: "No automáticamente. Primero hay que ver qué costes son realmente evitables si desaparece, y explorar rediseñar el proceso, agrupar lotes o repercutir el coste del servicio en el precio. Eliminar redistribuye los indirectos sobre A y puede empeorar el conjunto." },
-            { q: "¿Por qué los costes de estructura no se reparten en un ABC bien planteado?", a: "Porque no existe una relación causal entre ellos y los productos. Repartirlos exigiría una base arbitraria, que es justo lo que el método intenta evitar. Se tratan como coste del período." },
+            { q: "¿Por qué dejamos sin repartir los costes generales sin inductor causal en este ABC de gestión?", a: "Porque no existe una relación causal entre ellos y los productos. Repartirlos exigiría una base arbitraria, que es justo lo que el método intenta evitar. Se tratan como coste del período." },
           ],
         },
       ],
@@ -176,7 +176,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "Una empresa implanta un sistema ABC. ¿Qué efecto tiene sobre el coste total?",
+              q: "Se reparte mediante ABC el mismo conjunto de costes ya incurridos. ¿Qué ocurre con su importe agregado?",
               opciones: [
                 "Lo reduce solo si los indirectos superan el 50 % del total",
                 "Lo aumenta, por el coste de mantener el sistema",
@@ -211,7 +211,7 @@ export default {
               q: "El ABC atribuye a un producto un coste superior a su precio de venta. ¿Basta para retirarlo del catálogo?",
               opciones: [
                 "Sí: vender por debajo de coste destruye valor de forma demostrada",
-                "No: los indirectos que soporta pasarían a los demás productos",
+                "No, hay que comprobar qué costes desaparecerían",
                 "Sí, siempre que el sistema ABC esté correctamente implantado",
                 "No, porque el ABC no sirve para decisiones sobre la cartera de productos",
               ],

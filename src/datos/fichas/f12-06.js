@@ -7,7 +7,7 @@ export default {
   bloque: "Cuentas de los sectores institucionales",
   tiempo: "4 h",
   nucleo:
-    "Esta es la cuenta donde vive toda la redistribución. Comparar lo que un sector percibe por producir con lo que le queda para gastar mide exactamente cuánto redistribuye un Estado, y es la única forma limpia de evaluar un sistema fiscal y de prestaciones a la vez.",
+    "La distribución secundaria transforma renta primaria en disponible mediante impuestos, cotizaciones, prestaciones y otras transferencias corrientes. El saldo de cada sector incluye relaciones con otros sectores y con el exterior.",
   requiere: "12.04 Rentas de la propiedad · 10.03 Sistema fiscal · 10.04 Gasto público y pensiones",
   abre: "12.07 Otras transferencias corrientes · 12.08 Consumo final · 10.04 Pensiones",
   secciones: [
@@ -17,10 +17,10 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La **cuenta de distribución secundaria de la renta** parte del saldo de rentas primarias y le aplica todo lo que el Estado quita y da: impuestos directos, cotizaciones y prestaciones. Su saldo es la **renta disponible bruta (B.6)**, que es lo que cada sector puede realmente destinar a consumir o ahorrar. La diferencia entre entrar y salir de esta cuenta **es la redistribución**, medida en euros y sin necesidad de ningún supuesto adicional.",
+            "La renta disponible (B.6) resulta de sumar al saldo de rentas primarias las transferencias corrientes recibidas y restar las pagadas. Se expresa en términos brutos (B.6g) o netos (B.6n). Por sí sola no indica cómo cambia la desigualdad entre personas.",
             "**Los impuestos corrientes sobre la renta y el patrimonio (D.5)** son los directos: el impuesto sobre la renta de las personas físicas, el impuesto de sociedades, los impuestos recurrentes sobre el patrimonio y sobre vehículos. Conviene fijarse en dos exclusiones. **No están aquí los impuestos sobre productos ni sobre la producción**, que salieron en las fichas 12.02 y 12.03 porque afectan al precio y al coste antes de que haya renta que gravar. Y **no están los impuestos sobre el capital** —sucesiones y donaciones—, que por gravar patrimonios transmitidos van a la cuenta de capital de la ficha 12.09.",
-            "**Las cotizaciones sociales (D.61) tienen un recorrido en dos etapas que es lo que peor se entiende del sistema.** Primero aparecieron en la cuenta de explotación como parte de la remuneración de asalariados: para el empleador son coste laboral. Después reaparecen aquí, pagadas por los hogares. El sistema hace pasar la cotización empresarial **por las manos del trabajador**: se la atribuye como renta primaria y acto seguido se la quita como cotización. No es un rodeo caprichoso, es la traducción contable de la incidencia económica de la ficha 10.03: **quien soporta la cotización es el trabajador**, aunque la ingrese la empresa.",
-            "**El desglose de las cotizaciones sigue esa lógica.** Están las **efectivas a cargo de los empleadores (D.611)**, las **imputadas a cargo de los empleadores (D.612)** —la contrapartida de las prestaciones que la empresa paga directamente, sin sistema de por medio—, las **efectivas a cargo de los hogares (D.613)**, que incluyen tanto las de los asalariados como las de los autónomos, y los **complementos (D.614)**, que recogen las rentas que generan las reservas de los sistemas y que la ficha 12.04 registraba como D.44 antes de reinyectarlas aquí.",
+            "El empleador atribuye D.12 al asalariado en su remuneración. Después se registra que el hogar aporta esas cotizaciones al régimen de seguro. La atribución contable no determina la incidencia económica última, que depende de cómo se ajustan salarios, empleo y precios.",
+            "**El desglose de las cotizaciones sigue esa lógica.** Están las **efectivas a cargo de los empleadores (D.611)**, las **imputadas a cargo de los empleadores (D.612)** —la contrapartida de las prestaciones que la empresa paga directamente, sin sistema de por medio—, las **efectivas a cargo de los hogares (D.613)**, que incluyen tanto las de los asalariados como las de los autónomos, y los **complementos (D.614)**, que recogen las rentas que generan las reservas de los sistemas y que la ficha 12.04 registraba como D.44 antes de reinyectarlas aquí. Para obtener el total neto se deduce el servicio de los sistemas de seguros sociales (D.61SC).",
             "**Las prestaciones sociales de esta cuenta son solo las que se pagan en dinero (D.62)**, y esa restricción es importante. Se dividen en **prestaciones de la seguridad social en efectivo (D.621)** —pensiones contributivas, desempleo, incapacidad—, **prestaciones de otros sistemas de seguros sociales (D.622)** —planes de empresa y las prestaciones directas del empleador— y **prestaciones de asistencia social en efectivo (D.623)**, no vinculadas a cotización previa. **Lo que se entrega en especie no está aquí**: la sanidad y la educación públicas van por otra vía, la de las transferencias sociales en especie de la ficha 12.08, y esa separación es deliberada.",
             "**El saldo, la renta disponible, tiene una peculiaridad por sectores que conviene anticipar.** Para los hogares y las administraciones públicas es una magnitud llena de contenido. Para las **sociedades** es casi todo su ahorro, porque una sociedad no consume: no tiene gasto en consumo final, así que su renta disponible pasa entera a la cuenta siguiente. De ahí sale otra pregunta clásica del bloque: **el ahorro de una sociedad coincide con su renta disponible**, salvo el pequeño ajuste por variación de derechos por pensiones que verá la ficha 12.08.",
             "**Y hay una advertencia sobre lo que esta cuenta mide y lo que no.** Comparar la renta primaria con la disponible da **la redistribución monetaria**, que es mucho, pero deja fuera dos cosas grandes. Una es la redistribución en especie, que en un Estado de bienestar desarrollado es de magnitud comparable a la monetaria. La otra es la redistribución que opera a través de los **impuestos indirectos**, que ya actuó antes en la secuencia. Un análisis de progresividad que se quede en esta cuenta está mirando una parte importante del cuadro y no el cuadro entero.",
@@ -37,8 +37,8 @@ export default {
           filas: [
             { nom: "Cuenta de distribución secundaria", sub: "Aquí vive la redistribución monetaria.", cols: ["B.6 = B.5 + transferencias corrientes a cobrar − a pagar"] },
             { nom: "Impuestos corrientes", sub: "Los directos; no los de productos ni los de capital.", cols: ["D.5 = D.51 renta + D.59 otros"] },
-            { nom: "Cotizaciones sociales", sub: "Cuatro componentes, dos etapas.", cols: ["D.61 = D.611 + D.612 + D.613 + D.614"] },
-            { nom: "Recorrido de la cotización empresarial", sub: "Coste del empleador, renta y gasto del hogar.", cols: ["D.12 → renta primaria del hogar → D.611"] },
+            { nom: "Cotizaciones sociales", sub: "Cuatro componentes, dos etapas.", cols: ["D.61 = D.611 + D.612 + D.613 + D.614 − D.61SC"] },
+            { nom: "Recorrido de la cotización empresarial", sub: "Coste del empleador, renta y gasto del hogar.", cols: ["D.12 → renta primaria del hogar → D.611 y D.612"] },
             { nom: "Prestaciones en efectivo", sub: "Solo dinero; lo demás va por D.63.", cols: ["D.62 = D.621 + D.622 + D.623"] },
             { nom: "Renta disponible", sub: "Lo que queda para consumir o ahorrar.", cols: ["B.6 — el saldo de la cuenta"] },
             { nom: "Caso de las sociedades", sub: "No consumen: su renta disponible es su ahorro.", cols: ["B.6 $\\approx$ B.8 en S.11 y S.12"] },
@@ -100,8 +100,8 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Y ahora la lectura que hace útil esta cuenta.** Los hogares se quedan con el **89,3 %** de su renta primaria y las administraciones con el **180,8 %** de la suya. Ese segundo número no es un error: un Estado genera muy poca renta primaria —su producción es de no mercado y su excedente neto es cero, como demostró la ficha 12.02— y **casi toda su renta procede de esta cuenta**. La contabilidad nacional deja así al desnudo algo que la teoría afirma: **el sector público no es un productor, es un redistribuidor**, y su capacidad de gasto depende íntegramente de operaciones sin contrapartida.",
-            "**Los datos españoles refuerzan el punto.** Según el curso de cuentas nacionales del INE, los **hogares pagan el 76,9 %** de los impuestos corrientes de la economía y las **sociedades el 18,8 %**. La cifra descoloca a quien espera que el impuesto de sociedades pese más, y tiene dos explicaciones: el impuesto sobre la renta de las personas físicas es la figura recaudatoria mayor entre los directos, y buena parte de lo que las sociedades no pagan aquí lo pagan sus accionistas al recibir dividendos. **Es la incidencia de la ficha 10.03 apareciendo en las cuentas**: una sociedad no soporta nada, lo soportan personas.",
+            "En el ejemplo, la renta disponible equivale al 89,3 % de la primaria en hogares y al 180,8 % en administraciones. Estas reciben 145 + 110 − 160 + 10 = 105 netos en esta cuenta. También producen servicios y perciben renta primaria, incluidos impuestos sobre producción e importaciones netos de subvenciones.",
+            "En este ejemplo, de los 145 de impuestos corrientes, 120 corresponden a hogares y 25 a sociedades. Las cuotas son el 82,8 % y el 17,2 %. Son pagos registrados por sector. La incidencia económica requeriría estudiar cómo varían las remuneraciones y los precios.",
           ],
         },
       ],
@@ -129,11 +129,11 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Buscar el IVA en la cuenta de distribución secundaria", d: "Aquí solo entran los impuestos corrientes sobre la renta y el patrimonio. Los impuestos sobre productos actuaron antes, al valorar la producción a precios básicos, y los impuestos sobre el capital —sucesiones y donaciones— van después, en la cuenta de capital. Cada figura fiscal entra por su puerta." },
-            { t: "Creer que la cotización empresarial no pasa por el hogar", d: "El sistema se la atribuye primero al trabajador como parte de su remuneración y renta primaria, y se la quita después como cotización en esta cuenta. Es la traducción contable de la incidencia: quien soporta la cotización es el trabajador, aunque la ingrese la empresa." },
+            { t: "Creer que la cotización empresarial no pasa por el hogar", d: "Se registra primero como remuneración y después como cotización imputada al hogar. La incidencia económica exige un análisis adicional." },
             { t: "Meter la sanidad y la educación públicas en D.62", d: "Las prestaciones de esta cuenta son solo las que se pagan en dinero. Lo que se entrega en especie va por las transferencias sociales en especie (D.63) de la ficha 12.08, y esa separación es deliberada: permite distinguir la renta que el hogar puede gastar como quiera de los servicios que recibe ya decididos." },
             { t: "Medir la redistribución solo con esta cuenta", d: "Da la redistribución monetaria, que es mucho, y deja fuera la que opera en especie —de magnitud comparable— y la de los impuestos indirectos, que actuó antes en la secuencia y es regresiva sobre la renta anual. Un análisis de progresividad que se quede aquí ve una parte importante del cuadro, no el cuadro." },
             { t: "Suponer que la progresividad de los impuestos explica la redistribución", d: "En la mayoría de países desarrollados el grueso del efecto redistributivo viene de las prestaciones, no de los impuestos, por pura magnitud: las pensiones y el desempleo mueven más dinero hacia abajo de lo que la progresividad quita arriba. Un sistema con impuestos poco progresivos y prestaciones generosas redistribuye más que el caso contrario." },
-            { t: "Extrañarse de que los hogares paguen el 77 % de los impuestos corrientes", d: "El impuesto sobre la renta de las personas físicas es la figura mayor entre los directos, y buena parte de lo que las sociedades no pagan aquí lo pagan sus accionistas al recibir dividendos. Es la incidencia asomando en las cuentas: una sociedad no soporta nada, lo soportan personas." },
+            { t: "Confundir el reparto de D.5 con su incidencia", d: "La distribución contable entre sectores no determina por sí sola el reparto económico de la carga." },
             { t: "Olvidar que impuestos y prestaciones se anulan al agregar", d: "Son operaciones entre residentes: lo que un sector paga, otro lo cobra. Por eso la renta nacional disponible solo difiere de la renta nacional bruta en las transferencias corrientes con el exterior. Toda la redistribución interna es invisible en el agregado y solo se ve al mirar por sectores." },
           ],
         },
@@ -165,9 +165,9 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿Por qué la cotización empresarial aparece dos veces en el sistema?", a: "Porque el sistema la hace pasar por el trabajador. Primero es coste laboral del empleador dentro de la remuneración de asalariados; después se atribuye al hogar como renta primaria y acto seguido se le quita como cotización en esta cuenta. Es la traducción contable de la incidencia: quien la soporta es el trabajador, aunque la ingrese la empresa." },
+            { q: "¿Por qué la cotización empresarial aparece dos veces en el sistema?", a: "Se incluye primero en la remuneración de asalariados y después se registra como cotización del hogar al sistema. La imputación no prueba quién soporta la carga económica." },
             { q: "Los hogares tienen 700 de renta primaria y 625 de disponible. ¿Qué significa esa diferencia?", a: "Que ceden 75 netos al sistema de impuestos, cotizaciones y prestaciones: pagan 120 de impuestos directos y 110 de cotizaciones, reciben 160 de prestaciones en efectivo y envían 5 al exterior en remesas. Es la redistribución monetaria medida en euros, sin ningún supuesto adicional." },
-            { q: "Las administraciones pasan de 130 a 235. ¿Cómo puede casi duplicarse una renta?", a: "Porque un Estado genera muy poca renta primaria: su producción es de no mercado y su excedente neto es cero por construcción. Casi toda su capacidad de gasto procede de esta cuenta, de operaciones sin contrapartida. Las cuentas muestran así que el sector público no es un productor sino un redistribuidor." },
+            { q: "Las administraciones pasan de 130 a 235. ¿Cómo puede casi duplicarse una renta?", a: "El saldo de transferencias corrientes es +105. Sumado a los 130 de renta primaria da 235 de renta disponible. El Estado produce servicios y también redistribuye renta." },
             { q: "¿Por qué la renta nacional disponible solo difiere de la bruta en 5?", a: "Porque impuestos, cotizaciones y prestaciones son operaciones entre residentes: lo que un sector paga, otro lo cobra, y se anulan al agregar. Lo único que no se anula son las transferencias corrientes con el exterior, aquí −5 de remesas de los hogares y +10 que reciben las administraciones. Toda la redistribución interna es invisible en el agregado." },
             { q: "¿Está la sanidad pública en las prestaciones sociales de esta cuenta?", a: "No. D.62 recoge solo las prestaciones pagadas en dinero: pensiones, desempleo, incapacidad, asistencia social en efectivo. Lo que se entrega en especie va por las transferencias sociales en especie (D.63), en la cuenta de la ficha 12.08, y esa separación permite distinguir la renta que el hogar gasta como quiera de los servicios que recibe ya decididos." },
             { q: "¿Qué le falta a esta cuenta para medir toda la redistribución?", a: "Tres cosas: la redistribución en especie, de magnitud comparable a la monetaria; los impuestos indirectos, que actuaron antes en la secuencia y son regresivos sobre la renta anual; y el hecho de que la propia renta primaria ya está condicionada por instituciones como el salario mínimo o la negociación colectiva, que comprimen la distribución antes de que llegue ningún impuesto." },
@@ -214,17 +214,17 @@ export default {
               ],
             },
             {
-              q: "Los hogares pagan alrededor del 77 % de los impuestos corrientes. ¿Es una anomalía del sistema español?",
+              q: "En el ejemplo, ¿demuestra el pago de 120 de los 145 de D.5 por los hogares que soportan exactamente esa fracción de la carga económica?",
               opciones: [
-                "No, pero el porcentaje es muy inferior en el resto de la Unión Europea",
-                "No: el impuesto sobre la renta personal es el mayor de los directos",
+                "No, porque todos los impuestos recaen siempre sobre empresas",
+                "No, el registro por sector pagador no determina la incidencia económica",
                 "Sí, y se corrige al incluir las cotizaciones sociales",
                 "Sí: refleja la baja tributación efectiva de las grandes empresas",
               ],
               correcta: 1,
               porque: [
-                "El patrón es común en los países desarrollados, no una singularidad española.",
-                "El impuesto sobre la renta de las personas físicas es la figura mayor entre los directos, y lo que las sociedades no pagan aquí lo pagan sus accionistas. El reparto entre sectores no mide quién soporta la carga: la renta societaria acaba llegando a hogares, que tributan por ella.",
+                "La carga puede trasladarse entre trabajadores, consumidores y propietarios según las condiciones del mercado.",
+                "120/145 = 82,8 % refleja la proporción registrada en hogares. Para inferir la incidencia se necesita analizar los ajustes de precios y rentas.",
                 "Las cotizaciones son otra partida de la misma cuenta y no cambian el porqué del reparto de los impuestos corrientes.",
                 "La tributación efectiva de las sociedades es un debate real y distinto de por qué esta cifra es alta.",
               ],

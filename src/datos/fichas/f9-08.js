@@ -34,10 +34,10 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Elasticidad precio de la demanda", sub: "Negativa en condiciones normales.", cols: ["$\\varepsilon = \\dfrac{\\%\\,\\Delta \\text{cantidad}}{\\%\\,\\Delta \\text{precio}}$"] },
-            { nom: "Margen relativo óptimo", sub: "Regla de Lerner con coste marginal constante.", cols: ["$\\dfrac{P - \\mathrm{CMg}}{P} = \\dfrac{1}{|\\varepsilon|}$"] },
+            { nom: "Margen óptimo en monopolio de precio único con óptimo interior y demanda elástica", sub: "Regla de Lerner con coste marginal constante.", cols: ["$\\dfrac{P - \\mathrm{CMg}}{P} = \\dfrac{1}{|\\varepsilon|}$"] },
             { nom: "Volumen necesario tras bajar el precio", sub: "Para mantener el margen total.", cols: ["$\\Delta q$ necesario $= \\dfrac{m_0}{m_1} - 1$"] },
             { nom: "Margen unitario", sub: "El punto de partida de cualquier decisión de precio.", cols: ["m = P − Coste variable unitario"] },
-            { nom: "Apalancamiento del precio", sub: "Un punto de precio vale más que uno de volumen.", cols: ["$\\dfrac{\\Delta\\text{Beneficio}}{\\text{Beneficio}} = \\dfrac{\\Delta P \\cdot Q}{m \\cdot Q}$"] },
+            { nom: "Apalancamiento del precio", sub: "Un punto de precio vale más que uno de volumen.", cols: ["$\\dfrac{\\Delta\\text{Beneficio}}{\\text{Beneficio}} = \\dfrac{\\Delta P \\cdot Q}{m \\cdot Q - CF}$"] },
             { nom: "Precio basado en valor", sub: "El techo lo marca la alternativa del cliente.", cols: ["$P \\leq$ Precio de la alternativa $+$ Valor diferencial percibido"] },
           ],
         },
@@ -54,14 +54,14 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Escenario (+10 % en cada palanca)", "Margen total", "Beneficio", "Variación"],
+          cabecera: ["Escenario (mejora del 10 % en cada variable)", "Margen total", "Beneficio", "Variación"],
           filas: [
             ["Situación de partida", "300.000 €", "100.000 €", "—"],
             ["Volumen +10 %", "330.000 €", "130.000 €", "+30 %"],
             ["Coste variable −10 %", "370.000 €", "170.000 €", "+70 %"],
             { celdas: ["Precio +10 %", "400.000 €", "200.000 €", "+100 %"], clase: "total" },
           ],
-          nota: "Suponiendo que el volumen no se resiente. **Subir el precio un 10 % duplica el beneficio**, mientras que vender un 10 % más lo aumenta un 30 %, porque cada unidad adicional arrastra sus 70 € de coste variable. Ese es el apalancamiento del precio, y es la razón de que sea la variable con más impacto y la que se gestiona con menos rigor.",
+          nota: "Se modifica una variable cada vez, manteniendo las restantes constantes. CF son los costes fijos, de 200.000 €. El cociente de variación del beneficio exige un beneficio inicial distinto de cero. **Subir el precio un 10 % duplica el beneficio**, mientras que vender un 10 % más lo aumenta un 30 %, porque cada unidad adicional arrastra sus 70 € de coste variable. Ese es el apalancamiento del precio, y es la razón de que sea la variable con más impacto y la que se gestiona con menos rigor.",
         },
         {
           tipo: "parrafos",
@@ -76,10 +76,10 @@ export default {
             ["−20 %", "10 €", "30.000 uds", "+200 %"],
             ["−10 %", "20 €", "15.000 uds", "+50 %"],
             ["−5 %", "25 €", "12.000 uds", "+20 %"],
-            ["+5 %", "35 €", "8.571 uds", "−14 %"],
+            ["+5 %", "35 €", "8.572 uds", "−14 %"],
             { celdas: ["+10 %", "40 €", "7.500 uds", "−25 %"], clase: "total" },
           ],
-          nota: "La asimetría es brutal y depende del margen de partida: **cuanto menor es el margen, más volumen exige cualquier rebaja**. Con un margen del 30 % sobre precio, una rebaja del 10 % necesita un 50 % más de unidades. Con un margen del 15 %, necesitaría el doble de volumen. Antes de aprobar un descuento conviene calcular este número, porque casi nunca se alcanza.",
+          nota: "La asimetría es brutal y depende del margen de partida: **cuanto menor es el margen, más volumen exige cualquier rebaja**. Con un margen del 30 % sobre precio, una rebaja del 10 % necesita un 50 % más de unidades. Con un margen inicial del 15 %, la misma rebaja deja un margen del 5 % del precio inicial. Haría falta triplicar el volumen (+200 %). Con la subida del 5 %, el mínimo entero se redondea hacia arriba desde 8.571,43 unidades. Antes de aprobar un descuento conviene calcular este número, porque casi nunca se alcanza.",
         },
         {
           tipo: "parrafos",
@@ -149,10 +149,10 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "Precio 50 €, coste variable 30 €. ¿Cuánto volumen extra exige una rebaja del 10 %?", a: "El margen cae de 20 € a 15 €, así que hace falta un 33 % más de unidades solo para mantener el margen total. Cuanto menor sea el margen de partida, mayor será la exigencia." },
-            { q: "¿Por qué subir el precio un 10 % aumenta más el beneficio que vender un 10 % más?", a: "Porque la subida de precio cae íntegra al margen, mientras que cada unidad adicional arrastra su coste variable. En el ejemplo, un 10 % de precio duplica el beneficio y un 10 % de volumen lo aumenta un 30 %." },
-            { q: "La elasticidad de la demanda es −2. ¿Cuál sería el margen relativo óptimo?", a: "1 / 2 = 50 % sobre precio. Con demanda más rígida el margen óptimo sube; con demanda más elástica, baja. Es la regla que explica por qué comparar márgenes entre sectores distintos no tiene sentido." },
+            { q: "En el ejemplo, ¿por qué subir el precio un 10 % a volumen constante aumenta más el beneficio que vender un 10 % más a precio constante?", a: "Porque la subida de precio cae íntegra al margen, mientras que cada unidad adicional arrastra su coste variable. En el ejemplo, un 10 % de precio duplica el beneficio y un 10 % de volumen lo aumenta un 30 %." },
+            { q: "Un monopolista con precio único alcanza un óptimo interior con elasticidad de demanda −2. ¿Cuál es su margen relativo sobre el precio?", a: "1 / 2 = 50 % sobre precio. Con demanda más rígida el margen óptimo sube; con demanda más elástica, baja. Es la regla que explica por qué comparar márgenes entre sectores distintos no tiene sentido." },
             { q: "¿Qué es la cascada de descuentos y por qué es invisible?", a: "La diferencia acumulada entre el precio de tarifa y el precio neto realmente cobrado: descuentos, rappeles, promociones, portes y coste del aplazamiento. Es invisible porque cada partida se registra en una cuenta distinta y nunca se agregan." },
-            { q: "¿Por qué hacen falta métodos hedónicos en los índices de precios?", a: "Para separar qué parte de una subida de precio corresponde a inflación y qué parte a una mejora de calidad del producto. Sin ese ajuste, la inflación medida en bienes tecnológicos estaría sistemáticamente sobreestimada." },
+            { q: "¿Para qué pueden utilizarse los métodos hedónicos en los índices de precios?", a: "Para separar qué parte de una subida de precio corresponde a inflación y qué parte a una mejora de calidad del producto. Sin ese ajuste, la inflación medida en bienes tecnológicos estaría sistemáticamente sobreestimada." },
           ],
         },
       ],
@@ -180,7 +180,7 @@ export default {
               ],
             },
             {
-              q: "Con un margen del 30 %, se plantea una rebaja de precios del 10 %. ¿Cuánto hay que vender para mantener el beneficio?",
+              q: "Con margen de contribución del 30 % sobre el precio, se plantea una rebaja del 10 %. Si los costes fijos y el coste variable unitario se mantienen, ¿cuánto hay que vender para conservar el beneficio?",
               opciones: [
                 "Un 10 % más, en proporción a la rebaja",
                 "Un 30 % más, en proporción al margen",
@@ -212,7 +212,7 @@ export default {
               ],
             },
             {
-              q: "Los comerciales conceden descuentos con demasiada facilidad. ¿Dónde está la raíz del problema?",
+              q: "Los comerciales conceden descuentos con demasiada facilidad. ¿Qué problema de incentivos podría explicarlo?",
               opciones: [
                 "En la falta de formación en técnicas de negociación",
                 "En que la competencia fija precios agresivos",

@@ -7,7 +7,7 @@ export default {
   bloque: "Microeconomía",
   tiempo: "5 h",
   nucleo:
-    "Selección adversa y riesgo moral explican por qué muchos mercados no existen. Un fallo de mercado no es que el resultado no guste: es que existe un intercambio que mejoraría a todos y no llega a producirse, y cada tipo de fallo señala exactamente qué supuesto de la ficha 2.06 se ha roto.",
+    "Selección adversa y riesgo moral explican por qué muchos mercados no existen. Un fallo de mercado no es que el resultado no guste: es que la asignación del mercado admite una mejora de Pareto, y cada tipo de fallo señala exactamente qué supuesto de la ficha 2.06 se ha roto.",
   requiere: "2.06 Competencia perfecta · 2.07 Monopolio · 1.04 Excedente y bienestar",
   abre: "10.04 Estado de bienestar · 10.05 Imposición óptima · 8.01 Bancos e intermediación",
   secciones: [
@@ -17,7 +17,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Conviene empezar por lo que **no** es un fallo de mercado, porque el término se usa con enorme laxitud. No lo es que el resultado sea desigual: el equilibrio competitivo de la ficha 2.06 era eficiente y podía ser tremendamente desigual a la vez. No lo es que un precio suba. **Un fallo de mercado es una situación en la que existe un intercambio que mejoraría a alguien sin empeorar a nadie y el mercado, por sí solo, no lo realiza.** Con esa definición estricta, los casos se ordenan según qué supuesto del modelo competitivo se rompe: el poder de mercado de la ficha 2.07 rompe que la empresa sea precio-aceptante; las externalidades rompen que el precio recoja todos los costes y beneficios; los bienes públicos rompen la exclusión; y la información asimétrica rompe que ambas partes sepan qué están intercambiando.",
+            "Conviene empezar por lo que **no** es un fallo de mercado, porque el término se usa con enorme laxitud. No lo es que el resultado sea desigual: el equilibrio competitivo de la ficha 2.06 era eficiente y podía ser tremendamente desigual a la vez. No lo es que un precio suba. **Un fallo de mercado es una situación en la que la asignación del mercado admite una reasignación factible que mejoraría a alguien sin empeorar a nadie. Puede haber actividad excesiva o insuficiente.** Con esa definición estricta, los casos se ordenan según qué supuesto del modelo competitivo se rompe: el poder de mercado de la ficha 2.07 rompe que la empresa sea precio-aceptante; las externalidades rompen que el precio recoja todos los costes y beneficios; los bienes públicos rompen la exclusión; y la información asimétrica rompe que ambas partes sepan qué están intercambiando.",
             "Una **externalidad** existe cuando una acción afecta al bienestar de un tercero sin que ese efecto pase por un precio. El caso negativo clásico es la contaminación: quien produce soporta su coste privado, pero la sociedad soporta además un daño que no aparece en la contabilidad de nadie. Como la decisión se toma comparando el beneficio con el **coste privado** y no con el social, **se produce más de lo eficiente**. Con externalidades positivas —vacunarse, formarse, investigar— pasa lo simétrico: quien decide no captura todo el beneficio que genera, y por eso se produce menos de lo eficiente. Nótese que el óptimo **no es cero contaminación**: es el punto donde el daño marginal iguala al beneficio marginal de la actividad, y eliminar la actividad por completo suele ser tan ineficiente como no regularla.",
             "Las soluciones se ordenan solas. El **impuesto pigouviano** consiste en cobrar por unidad exactamente el daño marginal, con lo que el coste privado pasa a coincidir con el social y el mercado alcanza el óptimo por sí mismo. Los **permisos negociables** fijan la cantidad total y dejan que el precio lo determine el mercado: son equivalentes al impuesto bajo certeza, y la elección entre uno y otro depende de si interesa controlar la cantidad o el precio. Y el **teorema de Coase** aporta la observación más profunda: si los derechos están bien definidos y negociar no cuesta nada, las partes alcanzan el óptimo por acuerdo privado **con independencia de a quién se le asignen los derechos**, que solo afecta al reparto. Su valor práctico es indicar dónde mirar: cuando el acuerdo privado no ocurre, el problema son los **costes de transacción** —muchas partes, difíciles de identificar, imposibles de coordinar—, y esa es exactamente la situación de casi cualquier externalidad ambiental relevante.",
             "Un **bien público puro** tiene dos propiedades a la vez: **no rivalidad** —que yo lo consuma no reduce lo disponible para ti— y **no exclusión** —no puede impedirse su uso a quien no paga—. La defensa nacional, un faro, la investigación básica. La primera propiedad implica que la demanda agregada se obtiene sumando **verticalmente** las disposiciones a pagar, y no horizontalmente como en un bien privado: todos consumen la misma cantidad y lo que se suma es cuánto vale para cada uno. La segunda implica que **nadie tiene incentivo a revelar lo que vale para él**, porque puede disfrutarlo igual sin pagar. Ese es el problema del **parásito**, y su consecuencia es que la provisión voluntaria queda muy por debajo del óptimo o directamente no se produce. Los **recursos comunes** son el caso cruzado —rivales pero no excluibles— y su fallo es el opuesto, la sobreexplotación de la tragedia de los comunes, sobre la que Ostrom mostró que existen soluciones comunitarias intermedias entre el mercado y el Estado.",
@@ -35,15 +35,15 @@ export default {
           modo: "dos",
           filas: [
             { nom: "Coste marginal social", sub: "El privado más el daño que soportan terceros.", cols: ["CMgS = CMgP + daño marginal externo"] },
-            { nom: "Óptimo con externalidad", sub: "No implica actividad cero.", cols: ["Beneficio marginal = CMgS"] },
+            { nom: "Óptimo con externalidad", sub: "Condición interior, sin beneficios externos.", cols: ["Beneficio marginal = CMgS"] },
             { nom: "Impuesto pigouviano", sub: "Internaliza el daño en la decisión privada.", cols: ["t = daño marginal en el óptimo"] },
-            { nom: "Teorema de Coase", sub: "La asignación de derechos afecta al reparto, no a la eficiencia.", cols: ["Costes de transacción nulos $\\Rightarrow$ acuerdo eficiente"] },
+            { nom: "Teorema de Coase", sub: "Derechos definidos, negociación viable, información suficiente y sin trabas.", cols: ["Costes de transacción nulos $\\Rightarrow$ acuerdo eficiente"] },
             { nom: "Bien privado: demanda agregada", sub: "Cada uno consume una cantidad distinta al mismo precio.", cols: ["Suma horizontal: $Q = \\sum_i q_i(p)$"] },
             { nom: "Bien público: demanda agregada", sub: "Todos consumen lo mismo; se suma cuánto vale.", cols: ["Suma vertical: $P(Q) = \\sum_i p_i(Q)$"] },
             { nom: "Condición de Samuelson", sub: "La regla de provisión eficiente de un bien público.", cols: ["$\\sum_i \\mathrm{RMS}_i = \\mathrm{CMg}$ de provisión"] },
             { nom: "Selección adversa", sub: "Si se cumple, el tipo alto se retira del mercado.", cols: ["Valor medio ofrecido < valor de reserva del tipo alto"] },
             { nom: "Franquicia que restaura el incentivo", sub: "El asegurado debe soportar la mejora que aporta prevenir.", cols: ["$(p_{\\text{alta}} - p_{\\text{baja}})\\,F \\geq$ coste de prevenir"] },
-            { nom: "Intercambio de la agencia", sub: "Más incentivo implica siempre más riesgo soportado.", cols: ["Incentivos ⟷ aseguramiento"] },
+            { nom: "Intercambio de la agencia", sub: "En el seguro simple con acción oculta y prima fija.", cols: ["Incentivos ⟷ aseguramiento"] },
           ],
         },
       ],
@@ -121,7 +121,7 @@ export default {
             ["Provisión voluntaria individual", "0", "0", "0", "0"],
             { celdas: ["Provisión eficiente (Samuelson)", "10", "750", "600", "150"], clase: "total" },
           ],
-          nota: "Ningún vecino instala nada por su cuenta, y no por falta de civismo: para cada uno individualmente, el primer punto de luz vale 30 y cuesta 60. **Actúa racionalmente al no instalarlo.** Solo sumando las tres valoraciones —20 cada uno en el óptimo, 60 en total, exactamente el coste marginal— aparece la justificación. Y ahí surge el problema del parásito: si el reparto depende de lo que cada uno declare valorar, **todos tienen incentivo a declarar menos**, porque disfrutarán la luz igual. Por eso los bienes públicos se financian con impuestos y no con suscripción voluntaria: no es una preferencia ideológica, es la única forma de que se provean.",
+          nota: "Ningún vecino instala nada por su cuenta, y no por falta de civismo: para cada uno individualmente, el primer punto de luz vale 30 y cuesta 60. **Actúa racionalmente al no instalarlo.** Solo sumando las tres valoraciones —20 cada uno en el óptimo, 60 en total, exactamente el coste marginal— aparece la justificación. Y ahí surge el problema del parásito: si el reparto depende de lo que cada uno declare valorar, **todos tienen incentivo a declarar menos**, porque disfrutarán la luz igual. Los impuestos son una posible vía de financiación. También existen acuerdos cooperativos y mecanismos de contribución colectiva.",
         },
         {
           tipo: "parrafos",
@@ -142,7 +142,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "**Y el riesgo moral, en una línea de cálculo.** Un hogar afronta una pérdida posible de 5.000 con probabilidad del 10 %, reducible al 5 % con una precaución que cuesta 200. Sin seguro, prevenir sale a cuenta: 450 frente a 500. Con **cobertura total**, la precaución sigue costando 200 y ya no le ahorra nada, así que no la toma y la siniestralidad se dobla. Para que vuelva a interesarle prevenir, la **franquicia** debe cumplir que el ahorro esperado supere su coste: $0{,}05 F \\geq 200$, es decir $F \\geq 4.000$. Una franquicia de 2.000 no basta. Y ahí está el intercambio irreducible: la franquicia que restaura el incentivo es también la que deja al asegurado soportando un riesgo considerable. **No existe un contrato que asegure del todo y a la vez incentive del todo.**",
+            "**Y el riesgo moral, en una línea de cálculo.** Con prima fija, acción oculta y minimizando el coste monetario esperado, un hogar afronta una pérdida posible de 5.000 con probabilidad del 10 %, reducible al 5 % con una precaución que cuesta 200. Sin seguro, prevenir sale a cuenta: 450 frente a 500. Con **cobertura total**, la precaución sigue costando 200 y ya no le ahorra nada, así que no la toma y la siniestralidad se dobla. Para que vuelva a interesarle prevenir, la **franquicia** debe cumplir que el ahorro esperado supere su coste: $0{,}05 F \\geq 200$, es decir $F \\geq 4.000$. Con 4.000 hay indiferencia. Se requiere una cifra superior para que prevenir sea estrictamente preferible. Una franquicia de 2.000 no basta. Y ahí está el intercambio irreducible: la franquicia que restaura el incentivo es también la que deja al asegurado soportando un riesgo considerable. **No existe un contrato que asegure del todo y a la vez incentive del todo.**",
           ],
         },
       ],
@@ -169,7 +169,7 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Llamar fallo de mercado a cualquier resultado que no guste", d: "Un fallo de mercado es que no se realice un intercambio mutuamente beneficioso. Que el resultado sea desigual no lo es: el equilibrio competitivo de la ficha 2.06 era eficiente y podía ser muy desigual. Confundir eficiencia con equidad hace que la palabra pierda todo poder de diagnóstico." },
+            { t: "Llamar fallo de mercado a cualquier resultado que no guste", d: "Hay fallo de mercado cuando queda una mejora de Pareto factible. Que el resultado sea desigual no lo es: el equilibrio competitivo de la ficha 2.06 era eficiente y podía ser muy desigual. Confundir eficiencia con equidad hace que la palabra pierda todo poder de diagnóstico." },
             { t: "Creer que el óptimo con externalidad negativa es eliminar la actividad", d: "El óptimo iguala el beneficio marginal al coste marginal social, no lleva la cantidad a cero. En el ejemplo, la producción eficiente cae de 80 a 60, no a nada. Prohibir suele ser tan ineficiente como no regular." },
             { t: "Confundir el daño externo total con la pérdida de eficiencia", d: "En el ejemplo el daño es 1.600 y la pérdida de eficiencia 200. La mayor parte del daño corresponde a producción que sigue siendo eficiente realizar, porque el comprador la valora por encima del coste social. Solo el exceso sobre el óptimo es ineficiencia." },
             { t: "Sumar horizontalmente las demandas de un bien público", d: "Como todos consumen la misma cantidad, lo que se suma es la disposición a pagar de cada uno por esa cantidad: la suma es vertical. La suma horizontal es la de los bienes privados de la ficha 2.02, y aplicarla aquí infraestima el óptimo de forma grosera." },
@@ -210,9 +210,9 @@ export default {
           items: [
             { q: "Una actividad genera un daño externo de 20 por unidad. ¿Cuál es la producción eficiente?", a: "Aquella en la que el beneficio marginal iguala al coste marginal social, es decir, al privado más los 20 de daño. En el ejemplo pasa de 80 a 60 unidades, no a cero. Las unidades hasta la sexagésima siguen valiendo para el comprador más de lo que cuestan socialmente." },
             { q: "¿Por qué la demanda de un bien público se suma verticalmente?", a: "Porque al no ser rival todos consumen la misma cantidad, así que lo que hay que agregar es cuánto vale esa cantidad para cada uno. En un bien privado todos pagan el mismo precio y consumen cantidades distintas, y por eso allí la suma es horizontal." },
-            { q: "Tres vecinos valoran cada punto de luz en 20 y cada punto cuesta 60. ¿Se instalará?", a: "No de forma voluntaria, y sin que nadie se comporte de manera irracional: para cada uno por separado, 20 es menos que 60. Socialmente sí conviene, porque la suma de las tres valoraciones iguala exactamente el coste. El problema del parásito impide además que declaren su valoración verdadera, y de ahí la financiación por impuestos." },
+            { q: "Tres vecinos valoran cada punto de luz en 20 y cada punto cuesta 60. ¿Se instalará?", a: "No de forma voluntaria, y sin que nadie se comporte de manera irracional: para cada uno por separado, 20 es menos que 60. El beneficio social neto de ese punto es cero, pues las tres valoraciones suman exactamente el coste. Instalarlo o no es indiferente en términos de excedente. En el ejemplo continuo, esta igualdad marginal determina dónde dejar de ampliar." },
             { q: "¿Por qué desaparece el mercado de coches buenos con información asimétrica?", a: "Porque el comprador solo puede ofrecer el valor esperado, 9.000, que está por debajo de los 10.000 en que el dueño de un coche bueno lo valora. Este se retira, el comprador lo anticipa y rebaja su oferta a 6.000. Se pierde una ganancia real de 2.000 por operación sin que nadie actúe de forma irracional." },
-            { q: "¿Por qué ninguna franquicia resuelve del todo el riesgo moral?", a: "Porque la franquicia que devuelve el incentivo a prevenir es también la que deja al asegurado soportando riesgo. En el ejemplo hace falta una franquicia de 4.000 sobre una pérdida de 5.000. Incentivos y aseguramiento se mueven en direcciones opuestas, y ese intercambio es irreducible mientras la conducta no sea observable." },
+            { q: "¿Qué coste tiene usar una franquicia para inducir la prevención?", a: "Porque la franquicia que devuelve el incentivo a prevenir es también la que deja al asegurado soportando riesgo. En el ejemplo el umbral de indiferencia es una franquicia de 4.000 sobre una pérdida de 5.000. Incentivos y aseguramiento se mueven en direcciones opuestas, y ese intercambio es irreducible mientras la conducta no sea observable." },
           ],
         },
       ],
@@ -228,19 +228,19 @@ export default {
               opciones: [
                 "Que el precio se aleje del coste de producción",
                 "Que el Estado tenga que intervenir para corregir el reparto",
-                "Que quede sin realizar un intercambio beneficioso",
+                "Que la asignación del mercado sea ineficiente en el sentido de Pareto",
                 "Un resultado socialmente indeseable o injusto",
               ],
               correcta: 2,
               porque: [
                 "El precio se aleja del coste marginal en el monopolio, que sí es un fallo, pero también en muchos casos que no lo son. La distancia al coste no es el criterio.",
                 "La intervención es una posible respuesta, no la definición. Y hay fallos de mercado para los que la mejor respuesta es no intervenir.",
-                "Que exista un intercambio mutuamente beneficioso que no llega a realizarse. Es la definición operativa, y su virtud es que se puede comprobar: hay que señalar qué intercambio no ocurre y por qué. Sin eso, la etiqueta no dice nada.",
+                "Queda una mejora factible para alguien sin perjuicio de otros. Con una externalidad negativa puede pasar por reducir la cantidad y compensar a los afectados.",
                 "Que el resultado sea desigual no lo convierte en un fallo: el equilibrio competitivo puede ser eficientísimo y desigualísimo a la vez. Mezclarlo con el reparto vuelve el concepto inservible.",
               ],
             },
             {
-              q: "Una fábrica genera una externalidad negativa. ¿Cuál es la producción eficiente?",
+              q: "Una fábrica genera una externalidad negativa sin beneficios externos. Con un óptimo interior y excedente social estrictamente cóncavo, ¿cuál es la producción eficiente?",
               opciones: [
                 "Cero: la actividad debe eliminarse",
                 "La que iguale beneficio marginal y coste marginal social",

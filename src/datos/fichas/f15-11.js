@@ -7,7 +7,7 @@ export default {
   bloque: "Ajuste estacional y series oficiales",
   tiempo: "4 h",
   nucleo:
-    "Ajustar el total o ajustar las partes y sumarlas dan resultados distintos, y a veces de signo contrario. Como el ajuste no es una operación lineal, no existe la opción de tener a la vez la mejor estimación del agregado y la coherencia con sus componentes.",
+    "El ajuste directo del total puede diferir de la suma de las partes ajustadas. Elegir un método exige evaluar la calidad de las series y las identidades que se deben preservar.",
   requiere: "15.05 X-11 frente a SEATS · 15.09 Benchmarking y conciliación · 15.07 Diagnósticos de calidad",
   abre: "15.12 Nowcasting · 10.08 Índices encadenados · 13.02 Equilibrio por producto",
 
@@ -36,15 +36,15 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "El hecho de partida", sub: "De aquí viene todo lo demás.", cols: ["El ajuste no es lineal: $\\text{ajustar}(A{+}B) \\neq \\text{ajustar}(A) + \\text{ajustar}(B)$"] },
-            { nom: "Ajuste directo", sub: "El agregado como una serie más.", cols: ["Se ajusta el total; las partes no suman"] },
+            { nom: "El hecho de partida", sub: "De aquí viene todo lo demás.", cols: ["En general no se garantiza que ajustar(A+B) coincida con ajustar(A)+ajustar(B)"] },
+            { nom: "Ajuste directo", sub: "El agregado como una serie más.", cols: ["Se ajusta el total. La suma de los ajustes individuales puede diferir"] },
             { nom: "Ajuste indirecto", sub: "Componente a componente.", cols: ["Se ajusta cada parte y se suman los resultados"] },
             { nom: "A favor del directo", sub: "Mejor relación señal-ruido.", cols: ["Los irregulares se compensan al agregar"] },
             { nom: "A favor del indirecto", sub: "Tres razones distintas.", cols: ["Coherencia · calendario por rama · atípicos específicos"] },
             { nom: "Cancelación de patrones", sub: "El caso que más separa ambos métodos.", cols: ["Componentes con estacionalidad opuesta se anulan en el total"] },
-            { nom: "Exigencia europea", sub: "No impone opción.", cols: ["Elegir un criterio, aplicarlo a todo y documentarlo"] },
-            { nom: "Lo inaceptable", sub: "Peor que cualquiera de las dos.", cols: ["Mezclar criterios según convenga en cada partida"] },
-            { nom: "Práctica habitual", sub: "Cómo se resuelve de hecho.", cols: ["Indirecto más conciliación: la discrepancia se coloca"] },
+            { nom: "Política de agregación", sub: "Explicar la decisión.", cols: ["Comparar la calidad de los enfoques y documentar las excepciones"] },
+            { nom: "Lo inaceptable", sub: "Peor que cualquiera de las dos.", cols: ["Cambiar de criterio por conveniencia sin un protocolo ni un análisis de coherencia"] },
+            { nom: "Práctica habitual", sub: "Cómo se resuelve de hecho.", cols: ["Si se fija un total directo y se exige aditividad, se pueden conciliar los componentes"] },
           ],
         },
       ],
@@ -56,7 +56,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La serie del bloque se descompone en dos ramas que suman exactamente el total: **turismo**, que alcanza su máximo en el tercer trimestre, e **industria**, que lo alcanza su mínimo en el mismo trimestre porque cierra por vacaciones. Es un caso extremo a propósito, pero no irreal: es la estructura de muchas economías mediterráneas.",
+            "La serie del bloque se descompone en dos ramas que suman exactamente el total: **turismo**, que alcanza su máximo en el tercer trimestre, e **industria**, que alcanza su mínimo en el mismo trimestre porque cierra por vacaciones. Es un caso extremo a propósito, pero no irreal: es la estructura de muchas economías mediterráneas.",
           ],
         },
         {
@@ -90,7 +90,7 @@ export default {
               puntos: [[1, 98.30], [2, 99.59], [3, 101.22], [4, 100.76], [5, 101.16], [6, 101.87], [7, 101.84], [8, 103.60], [9, 104.37], [10, 104.88], [11, 102.75], [12, 106.68]],
             },
           ],
-          nota: "Las dos series ajustan **exactamente los mismos datos brutos** y cuentan historias distintas. El ajuste directo produce una subida limpia y monótona; el indirecto oscila, y en el trimestre 11 llega a caer más de dos puntos por debajo. La diferencia máxima es de **2,19 puntos** y la media absoluta, de **0,49**. Ninguna de las dos líneas está mal: son dos respuestas legítimas a la misma pregunta.",
+          nota: "Con los niveles del gráfico la discrepancia máxima es de **2,20 puntos** en T11 y la media absoluta es **0,49**. Ambas estimaciones proceden de los mismos datos, pero el orden de las operaciones cambia.",
         },
         {
           tipo: "parrafos",
@@ -167,7 +167,7 @@ export default {
           items: [
             {
               q: "¿Por qué la suma de las series ajustadas no coincide con la serie ajustada de la suma?",
-              a: "Porque el ajuste estacional no es una operación lineal. Cada componente tiene su propio patrón estacional y se le estiman sus propios factores; al sumar los resultados, la operación no conmuta con el filtrado. La diferencia aparece siempre, aunque su magnitud dependa de cuánto se parezcan los patrones estacionales de los componentes.",
+              a: "Los ajustes estimados por separado pueden usar modelos, factores y transformaciones diferentes. Si se aplica exactamente el mismo filtro lineal fijo con idéntico tratamiento de extremos sí se conserva la suma.",
             },
             {
               q: "El turismo tiene un factor de 1,66 en el tercer trimestre y la industria de 0,51, pero el total tiene 0,87. ¿Qué está ocurriendo?",
@@ -183,7 +183,7 @@ export default {
             },
             {
               q: "Un cuadro de cuentas trimestrales ajustado cuadra perfectamente. ¿Significa que no hubo discrepancia?",
-              a: "No. La discrepancia no desaparece con la conciliación: se coloca en algún sitio, sea una partida designada o un reparto con criterio publicado. Además, en volúmenes encadenados hay una no aditividad previa e independiente del ajuste. Un cuadro coherente ha absorbido en alguna parte lo que el ajuste no podía cuadrar, y esa partida arrastra un residuo sin interpretación económica.",
+              a: "El cuadre puede proceder de construir el agregado como suma o de una conciliación explícita. Los volúmenes encadenados tienen su propia no aditividad y no se debe forzar su suma por defecto.",
             },
           ],
         },
@@ -213,18 +213,18 @@ export default {
               ],
             },
             {
-              q: "Un instituto ajusta unas partidas directamente y otras por agregación, según cuál dé mejor resultado en cada caso. ¿Es aceptable?",
+              q: "¿Es reproducible cambiar entre ajuste directo e indirecto por conveniencia, sin documentar los criterios ni comprobar la coherencia?",
               opciones: [
-                "No: las discrepancias ya no se entienden",
+                "No. Se necesitan criterios explícitos y controles de coherencia",
                 "No, salvo en cuadros con menos de diez partidas",
                 "Sí, si documenta la elección partida por partida",
                 "Sí: aprovecha lo mejor de cada enfoque",
               ],
               correcta: 0,
               porque: [
-                "Es peor que cualquiera de las dos opciones, porque las discrepancias dejan de tener un patrón interpretable. La exigencia europea es elegir un criterio, aplicarlo a todo y documentarlo. Mezclar según convenga hace imposible saber de dónde viene cada descuadre.",
+                "Pueden usarse enfoques distintos si la decisión se justifica y se informa de las propiedades de agregación. El problema aquí es la falta de criterios reproducibles.",
                 "El número de partidas no cambia el argumento.",
-                "Documentarlo hace transparente una práctica que sigue siendo indefendible.",
+                "El supuesto excluye expresamente una política documentada.",
                 "No hay nada que aprovechar: lo que se gana en cada partida se pierde en la coherencia del conjunto.",
               ],
             },
@@ -249,14 +249,14 @@ export default {
               opciones: [
                 "No, pero la discrepancia es siempre despreciable",
                 "Sí, si se ha usado ajuste indirecto",
-                "No: se ha repartido o colocado en una partida",
+                "No. Puede haber habido conciliación o una agregación indirecta",
                 "Sí: si cuadra, las series ajustadas son aditivas",
               ],
               correcta: 2,
               porque: [
                 "Puede ser considerable, hasta cambiar el signo del crecimiento de un trimestre.",
                 "El indirecto garantiza que las partes sumen el total ajustado que se publica, y la discrepancia con el ajuste directo sigue existiendo.",
-                "La discrepancia se ha colocado en alguna partida o repartido con un criterio, y conviene saber cuál. Un cuadro que cuadra sin explicar dónde fue la diferencia esconde información sobre la calidad de sus propias estimaciones.",
+                "Una suma coherente puede resultar del ajuste indirecto o de conciliar series antes discrepantes. Para saberlo hay que consultar el método.",
                 "La aditividad no se recupera: se impone por conciliación después del ajuste.",
               ],
             },

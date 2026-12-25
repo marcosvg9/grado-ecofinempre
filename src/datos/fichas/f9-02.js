@@ -52,7 +52,7 @@ export default {
             { nom: "Coste de cambio", sub: "La barrera que más protege en la práctica.", cols: ["CC = coste económico + tiempo + riesgo de cambiar de proveedor"] },
             { nom: "Rentabilidad estructural del sector", sub: "Lo que el marco pretende explicar.", cols: ["ROIC medio del sector − WACC medio"] },
           ],
-          nota: "El **HHI** va de casi cero en un sector atomizado a 10.000 en un monopolio. Las autoridades de competencia suelen considerar poco concentrado por debajo de 1.500, moderadamente entre 1.500 y 2.500, y muy concentrado por encima.",
+          nota: "El **HHI** va de casi cero en un sector atomizado a 10.000 en un monopolio. Las guías de fusiones estadounidenses de 2023 consideran muy concentrado un mercado por encima de 1.800. Para evaluar una fusión importa también el aumento del índice. Estos umbrales no son universales.",
         },
       ],
     },
@@ -84,7 +84,7 @@ export default {
             ["20 empresas iguales", "5 % cada una", "25 cada una"],
             { celdas: ["HHI", "CR4 = 20 %", "500"], clase: "total" },
           ],
-          nota: "El sector A está **moderadamente concentrado** y el B, muy fragmentado. La concentración no garantiza rentabilidad —cinco empresas pueden destruirse mutuamente en una guerra de precios— pero la fragmentación **sí dificulta** sostener márgenes, porque cualquier intento de subir precios encuentra veinte competidores dispuestos a no seguirlo.",
+          nota: "El sector A está **muy concentrado según esa referencia** y el B, muy fragmentado. La concentración no garantiza rentabilidad —cinco empresas pueden destruirse mutuamente en una guerra de precios— pero la fragmentación **sí dificulta** sostener márgenes, porque cualquier intento de subir precios encuentra veinte competidores dispuestos a no seguirlo.",
         },
         {
           tipo: "parrafos",
@@ -95,13 +95,13 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Escenario", "Ventas", "Margen de explotación", "Variación"],
+          cabecera: ["Escenario", "Ventas", "Resultado de explotación", "Variación"],
           filas: [
             ["Situación actual", "40,0 M€", "2,40 M€", "—"],
             ["Aceptar rebaja del 5 % al cliente principal", "39,3 M€", "1,70 M€", "−29 %"],
             { celdas: ["Perder el cliente principal", "26,0 M€", "−0,4 M€", "pérdidas"], clase: "total" },
           ],
-          nota: "Suponiendo que los costes fijos no se ajustan de inmediato. **La empresa acepta la rebaja porque la alternativa es peor**, y esa es la definición operativa de no tener poder de negociación. El diagnóstico estratégico no es «negociar mejor», es reducir la concentración de clientes.",
+          nota: "Si mantiene las ventas, la rebaja reduce el resultado en 14 × 0,05 = 0,70 M€. Si pierde al cliente, suponemos un margen de contribución del 20 % sobre esas ventas y costes fijos constantes. Pierde 14 × 0,20 = 2,80 M€ de contribución. **La empresa acepta la rebaja porque la alternativa es peor**, y esa es la definición operativa de no tener poder de negociación. El diagnóstico estratégico no es «negociar mejor», es reducir la concentración de clientes.",
         },
       ],
     },
@@ -147,11 +147,11 @@ export default {
             "El reparto del valor a lo largo de una cadena, que es el objeto de las cinco fuerzas, se puede observar de forma agregada en las tablas input-output.",
           ],
           lista: [
-            "Las **tablas de origen y destino** muestran qué compra cada rama a cada otra rama, es decir, la estructura completa de consumos intermedios de una economía. Es el mapa de las cadenas de valor a escala agregada.",
+            "Las tablas de origen y destino relacionan productos y ramas. La tabla de destino muestra qué productos utiliza cada rama. Una tabla simétrica rama por rama estima las relaciones entre ramas proveedoras y usuarias.",
             "El **valor añadido bruto por rama** dividido entre su producción indica qué proporción del valor se queda en cada eslabón. Las ramas con VAB alto sobre producción retienen valor; las que compran mucho y añaden poco lo trasladan.",
-            "La descomposición del VAB entre **remuneración de asalariados (D.1)** y **excedente bruto de explotación (B.2)** muestra el reparto entre trabajo y capital dentro de cada rama, y su comparación entre sectores refleja diferencias estructurales de poder de negociación.",
-            "El **excedente sobre producción por rama** es la aproximación agregada más cercana a la rentabilidad estructural de un sector, y sus diferencias persistentes entre ramas son precisamente el fenómeno que el marco de Porter intenta explicar a nivel micro.",
-            "Los indicadores de **concentración** por rama se elaboran a partir de directorios de empresas —en España, el DIRCE— y permiten contrastar la relación entre estructura de mercado y márgenes con datos reales.",
+            "En la descomposición del VAB figuran la remuneración de asalariados, los otros impuestos netos de subvenciones sobre la producción y el excedente bruto de explotación o renta mixta.",
+            "Excedente sobre producción aproxima un margen. Medir la rentabilidad del capital exige comparar con un stock de capital coherente.",
+            "El DIRCE informa de la estructura empresarial. Calcular el HHI de ventas exige además delimitar el mercado y disponer de cuotas individuales.",
           ],
           cierre:
             "La conexión es más directa de lo que parece: las cinco fuerzas describen a nivel de empresa el mismo fenómeno que las tablas input-output miden a nivel de rama, que es dónde se queda el valor generado en una cadena productiva.",
@@ -164,11 +164,11 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "Cuatro empresas con cuotas del 40, 30, 20 y 10 %. ¿HHI?", a: "1.600 + 900 + 400 + 100 = 3.000. Es un sector muy concentrado según los umbrales habituales de las autoridades de competencia." },
+            { q: "Cuatro empresas con cuotas del 40, 30, 20 y 10 %. ¿HHI?", a: "1.600 + 900 + 400 + 100 = 3.000. Es un sector muy concentrado según la referencia estadounidense de 2023." },
             { q: "¿Por qué la fragmentación dificulta sostener márgenes?", a: "Porque cualquier intento de subir precios encuentra competidores dispuestos a no seguirlo y capturar la cuota. Con veinte empresas, la disciplina de precios es prácticamente imposible sin acuerdos, que además serían ilegales." },
             { q: "Un cliente supone el 35 % de las ventas y exige una rebaja del 5 %. ¿Por qué se acepta?", a: "Porque la alternativa —perderlo— dejaría 14 millones de ventas menos sobre una estructura de costes dimensionada para el volumen anterior, con pérdidas inmediatas. Esa asimetría es la definición operativa de poder de negociación del cliente." },
             { q: "¿Qué explican las cinco fuerzas y qué no?", a: "Explican la rentabilidad media de un sector. No explican por qué unas empresas del mismo sector son mucho más rentables que otras, que es el objeto del análisis de recursos y capacidades de la ficha 9.03." },
-            { q: "¿Dónde se observa el reparto del valor de una cadena en contabilidad nacional?", a: "En las tablas de origen y destino, que muestran los consumos intermedios entre ramas, y en el valor añadido bruto sobre producción de cada rama, que indica qué proporción del valor retiene cada eslabón." },
+            { q: "¿Dónde se observa el reparto del valor de una cadena en contabilidad nacional?", a: "En las tablas de origen y destino, que muestran los consumos intermedios por producto y rama, y en el valor añadido bruto sobre producción de cada rama, que indica qué proporción del valor retiene cada eslabón." },
           ],
         },
       ],

@@ -21,7 +21,7 @@ export default {
             "**JDemetra+** es software libre para ajuste estacional desarrollado por el Banco Nacional de Bélgica en colaboración con el Bundesbank y Eurostat, y es la herramienta que el sistema estadístico europeo recomienda para producir series ajustadas. Su existencia responde a un problema institucional antes que técnico: si cada instituto usa su propio programa y sus propias opciones, las series nacionales dejan de ser comparables por razones de método, y ese es precisamente el problema que la ficha 15.01 describía al explicar por qué dos institutos pueden publicar cifras distintas.",
             "Su rasgo de diseño más útil es que **implementa las dos familias de la ficha 15.05 dentro del mismo marco**: TRAMO-SEATS y X-13ARIMA-SEATS. La misma serie se puede ajustar por ambos caminos, con los mismos regresores de calendario y los mismos atípicos, y comparar los resultados sin cambiar de programa ni de formato de datos. Eso convierte la comparación de métodos, que antes era un ejercicio incómodo, en una operación rutinaria.",
             "El trabajo se organiza en **espacios de trabajo** que agrupan tres cosas: las series, las **especificaciones** que se les aplican y los **calendarios** nacionales. Dentro de un espacio de trabajo, un *SAProcessing* es un conjunto de series que se procesan juntas con la misma configuración, que es como trabaja un instituto: no se ajusta una serie, se ajustan cientos a la vez y se revisan las que fallan algún diagnóstico. Esa estructura es la que hace posible el trabajo en producción.",
-            "Las **especificaciones** son el concepto central y merecen entenderse bien. Son plantillas predefinidas, nombradas RSA0 a RSA5, que forman una escalera de automatización creciente. En el escalón más bajo el programa no decide casi nada: aplica el modelo aerolínea de la ficha 15.02 sin buscar atípicos ni corregir calendario. Cada escalón siguiente **delega una decisión más**: primero la transformación logarítmica y la detección de atípicos, después los regresores de calendario, después la identificación automática del modelo ARIMA, y en el último escalón la especificación detallada de días de la semana. Los contenidos exactos difieren ligeramente entre la rama TRAMO-SEATS y la rama X-13, pero la lógica de la escalera es la misma.",
+            "**Las especificaciones son plantillas.** En TRAMO-SEATS, las familias RSA0–RSA2 parten del modelo aerolínea y RSA3–RSA5 permiten identificación automática. RSA2 incorpora calendario y RSA3 cambia de familia sin mantenerlo. Comprueba el motor, la versión y los ajustes efectivos. X-13 utiliza su propia nomenclatura, como RSA5c.",
             "La tentación evidente es usar siempre el escalón más alto, y es un error. **Cada decisión delegada consume grados de libertad y añade una fuente de inestabilidad**: si el programa reidentifica el modelo o reclasifica un atípico con cada publicación, la serie se revisa por motivos que no tienen que ver con la economía, como advertía la ficha 15.04. La práctica recomendada es explorar con una especificación automática, examinar lo que ha decidido, y después **fijar esas decisiones en una especificación propia** que se congela durante el año.",
             "Para producción existe el **cruncher**, una utilidad de línea de comandos que ejecuta un espacio de trabajo entero sin abrir la interfaz gráfica y vuelca los resultados y los diagnósticos. Es lo que permite integrar el ajuste en una cadena automatizada que se lanza cada mes. Y existe integración con **R**, que ha desplazado buena parte del trabajo exploratorio y de la producción de informes a los flujos habituales de análisis, sin renunciar a que el cálculo lo haga el mismo motor que usa el instituto.",
           ],
@@ -41,7 +41,7 @@ export default {
             { nom: "Los dos motores", sub: "En un mismo marco.", cols: ["TRAMO-SEATS y X-13ARIMA-SEATS sobre los mismos datos"] },
             { nom: "Espacio de trabajo", sub: "La unidad organizativa.", cols: ["Series + especificaciones + calendarios"] },
             { nom: "SAProcessing", sub: "Cómo se trabaja en producción.", cols: ["Cientos de series con una configuración común"] },
-            { nom: "Escalera RSA0–RSA5", sub: "Automatización creciente.", cols: ["Cada escalón delega una decisión más al programa"] },
+            { nom: "Plantillas RSA0–RSA5", sub: "Combinan decisiones de modelización.", cols: ["La numeración no ordena el número de parámetros"] },
             { nom: "Calendarios", sub: "Definibles por país y por rama.", cols: ["Festivos nacionales, autonómicos y calendarios propios"] },
             { nom: "Cruncher", sub: "Para la cadena de producción.", cols: ["Ejecuta el espacio de trabajo sin interfaz gráfica"] },
             { nom: "Práctica recomendada", sub: "Explorar, fijar, congelar.", cols: ["Automático para explorar · especificación propia para publicar"] },
@@ -56,21 +56,21 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "Subir un escalón de automatización no es gratis: cada decisión delegada se traduce en parámetros que hay que estimar, y los parámetros se pagan con observaciones. Combinando esto con el recuento de la ficha 15.02 —una serie trimestral pierde cinco observaciones por las diferencias— se ve enseguida qué especificaciones son viables con qué longitud de serie.",
+            "Para visualizar el riesgo de sobreparametrización se proponen recuentos hipotéticos. Se excluye la varianza de las innovaciones. El recuento depende del modelo identificado y de los regresores retenidos. Elegir automáticamente la transformación no añade por sí solo un coeficiente de regresión.",
           ],
         },
         {
           tipo: "tabla",
-          cabecera: ["Especificación", "Qué decide el programa", "Parámetros típicos"],
+          cabecera: ["Especificación", "Qué decide el programa", "Parámetros supuestos"],
           filas: [
-            ["RSA0", "Nada: aerolínea fijo, sin atípicos ni calendario", "2"],
+            ["RSA0", "Estructura aerolínea, sin atípicos ni calendario. Se estiman los coeficientes", "2"],
             ["RSA1", "Transformación y atípicos", "4"],
             ["RSA2", "Lo anterior más calendario y Semana Santa", "6"],
             ["RSA3", "Identificación automática del modelo y atípicos", "5"],
             ["RSA4", "Lo anterior más calendario y Semana Santa", "7"],
             { celdas: ["RSA5", "Lo anterior con días de la semana detallados", "12"], clase: "total" },
           ],
-          nota: "Los recuentos son **típicos, no exactos**: dependen de cuántos atípicos detecte el programa y de qué modelo identifique. RSA3 tiene menos parámetros que RSA2 porque no corrige calendario, aunque esté más arriba en la escalera: la numeración no es una escala de complejidad sino de qué se delega.",
+          nota: "**Escenario ilustrativo.** En la tabla RSA3 utiliza cinco parámetros frente a los seis de RSA2. El calendario se desactiva y se identifica el ARIMA. El recuento real podría invertir la comparación.",
         },
         {
           tipo: "grafico",
@@ -100,7 +100,7 @@ export default {
               puntos: [[0, 7], [5, 7]],
             },
           ],
-          nota: "Con **tres años de datos trimestrales quedan siete observaciones efectivas**, y la línea de parámetros las alcanza ya en RSA4 y las supera claramente en RSA5. Es decir: en una serie corta, la especificación más automática estima más parámetros que datos tiene. Con cinco años hay quince observaciones y RSA5 deja tres grados de libertad, que sigue siendo poco. **La escalera de automatización solo es utilizable de arriba abajo si la serie es larga.**",
+          nota: "Doce trimestres dejan siete diferencias si se aplica una diferencia regular y otra estacional. Se compara esa referencia fija con varios recuentos hipotéticos. Una identificación automática podría cambiar también los órdenes de diferenciación.",
         },
         {
           tipo: "parrafos",
@@ -135,12 +135,12 @@ export default {
         {
           tipo: "acordeon",
           items: [
-            { t: "Elegir la especificación más automática por defecto", d: "Cada decisión delegada consume grados de libertad y añade inestabilidad. En una serie trimestral de tres años, RSA5 estima más parámetros que observaciones efectivas quedan, y el programa no avisará: producirá una salida de aspecto impecable. La especificación debe elegirse en función de la longitud y del comportamiento de la serie." },
+            { t: "Elegir la especificación más automática por defecto", d: "Con poca historia, demasiados regresores y parámetros pueden hacer inestable el modelo. Comprueba el resultado efectivo y no solo el nombre de la plantilla." },
             { t: "Publicar con especificación automática", d: "Un ajuste automático no es reproducible: al reejecutarlo con más datos, el programa puede identificar otro modelo y otros atípicos y devolver otra serie. Lo que se archiva y documenta debe ser una especificación fija, no el resultado, y esa es la única forma de poder recalcular años después lo publicado hoy." },
             { t: "Ajustar sin comprobar antes que hay estacionalidad", d: "Aplicar el procedimiento a una serie sin patrón estacional identificable no la deja igual: introduce ruido y puede crear estacionalidad donde no la había. El primer paso del flujo es siempre un contraste de presencia, y si sale negativo la serie se publica sin ajustar." },
             { t: "Aceptar los atípicos detectados sin examinarlos", d: "La detección automática propone tipos, y al final de la serie impulso y escalón son casi indistinguibles. Revisar manualmente los atípicos del último año es práctica habitual precisamente porque la automática cambia de opinión con cada dato nuevo, generando revisiones ajenas a la economía." },
             { t: "Usar el calendario nacional para series regionales", d: "Los festivos autonómicos hacen que el número de días hábiles difiera entre comunidades. Una serie regional ajustada con el calendario nacional arrastra un residuo sistemático que aparecerá como estacionalidad residual. La herramienta permite definir calendarios propios precisamente para esto." },
-            { t: "Confundir la numeración de la escalera con complejidad creciente", d: "RSA3 tiene menos parámetros que RSA2 porque no corrige calendario, pese a estar más arriba. La numeración indica qué se delega, no cuánto se estima. Elegir por el número sin mirar qué contiene cada especificación lleva a decisiones arbitrarias." },
+            { t: "Confundir la numeración de la escalera con complejidad creciente", d: "RSA3 no hereda el calendario de RSA2. Al identificar el ARIMA, el número de coeficientes puede ser mayor o menor." },
             { t: "Comparar resultados de las dos ramas sin igualar las opciones", d: "TRAMO-SEATS y X-13 pueden compararse dentro de la herramienta, pero solo tiene sentido si se les dan los mismos regresores de calendario y los mismos atípicos. Comparar dos ajustes que además difieren en el pre-ajuste no mide la diferencia entre métodos de descomposición." },
             { t: "Tratar la herramienta como una caja que resuelve el problema", d: "Calcula deprisa y documenta bien, pero todas las decisiones del bloque siguen siendo del analista: transformación, modelo, atípicos, calendario, filtros, agregación. Lo que aporta es hacerlas explícitas y archivables, no eliminarlas." },
           ],
@@ -181,11 +181,11 @@ export default {
             },
             {
               q: "¿Qué significa subir de RSA1 a RSA5 en la escalera de especificaciones?",
-              a: "Delegar más decisiones al programa: primero la transformación y los atípicos, luego los regresores de calendario, luego la identificación automática del modelo ARIMA, y por último la especificación detallada de días de la semana. La numeración indica qué se delega, no complejidad creciente: RSA3 tiene menos parámetros que RSA2 porque no corrige calendario.",
+              a: "Se pasa de una estructura aerolínea con detección de atípicos y transformación a una plantilla con identificación del ARIMA y tratamiento más detallado del calendario. No todos los pasos intermedios son acumulativos.",
             },
             {
               q: "Una serie trimestral de tres años se ajusta con RSA5. ¿Qué problema hay?",
-              a: "Que quedan siete observaciones efectivas —doce menos las cinco que consumen las diferencias— y RSA5 estima del orden de doce parámetros. Se está estimando más parámetros que datos disponibles. El programa no lo impedirá y producirá una salida de aspecto impecable, pero el ajuste será inestable y cambiará mucho con cada trimestre nuevo.",
+              a: "Con doce trimestres y las dos diferencias del aerolínea solo quedan siete valores diferenciados. Una especificación rica en calendario y atípicos puede resultar inestable. El número de coeficientes varía según el ajuste.",
             },
             {
               q: "¿Por qué no debe publicarse un ajuste hecho con especificación automática?",
@@ -207,18 +207,18 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "En la escalera de especificaciones, ¿tiene RSA3 más parámetros que RSA2?",
+              q: "En el ejemplo numérico de la tabla, ¿tiene RSA3 más parámetros que RSA2?",
               opciones: [
                 "Sí, salvo en series trimestrales",
                 "Ambas estiman el mismo número: solo cambia el criterio de selección",
-                "No: RSA3 no corrige el calendario y estima menos",
+                "No. En esta simulación son cinco frente a seis",
                 "Sí: la numeración indica complejidad creciente",
               ],
               correcta: 2,
               porque: [
                 "La frecuencia no altera qué delega cada escalón.",
                 "Difieren en qué se estima, no solo en cómo se elige.",
-                "RSA3 no corrige calendario, así que estima menos parámetros pese a estar más arriba. Es una confusión fácil y con consecuencias: elegir por el número creyendo que se sube en sofisticación puede dejar sin corregir un efecto que la serie sí tiene.",
+                "La tabla supone cinco y seis. RSA3 permite identificar el ARIMA y no hereda el calendario de RSA2. La comparación no es universal.",
                 "La numeración indica qué se delega al programa, no cuánto se estima.",
               ],
             },

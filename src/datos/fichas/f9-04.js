@@ -43,7 +43,7 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Beneficio de un negocio", sub: "Descompone la elección estratégica.", cols: ["B = (P − C) × Q"] },
+            { nom: "Beneficio de un negocio", sub: "Descompone la elección estratégica.", cols: ["B = (P − coste variable unitario) × Q − costes fijos"] },
             { nom: "Prueba de la diversificación", sub: "La condición que debe cumplirse.", cols: ["V(A + B) > V(A) + V(B)"] },
             { nom: "Descuento de conglomerado", sub: "Lo que se observa cuando no se cumple.", cols: ["$D = 1 - \\dfrac{\\text{Valor del grupo}}{\\sum \\text{Valor de las partes}}$"] },
             { nom: "Decisión de integrar verticalmente", sub: "Costes de transacción frente a costes de organización.", cols: ["Integrar si coste de mercado > coste interno de coordinar"] },
@@ -64,7 +64,7 @@ export default {
         },
         {
           tipo: "tabla",
-          cabecera: ["Empresa", "Precio", "Coste unitario", "Cuota", "Margen unitario"],
+          cabecera: ["Empresa", "Precio", "Coste variable unitario", "Cuota", "Margen unitario"],
           filas: [
             ["Líder en costes", "100 €", "70 €", "30 %", "30 €"],
             ["Diferenciada", "150 €", "100 €", "10 %", "50 €"],
@@ -85,7 +85,7 @@ export default {
           tipo: "parrafos",
           items: [
             "**Qué opciones tiene la empresa atrapada.** Bajar precio a 100 € sin reducir coste la lleva a 5 € de margen unitario, insuficiente. Subir a 150 € sin mejorar el producto la deja sin clientes. **Las dos salidas exigen inversión**: reestructurar para alcanzar los 70 € de coste, o invertir en producto y marca para justificar los 150 €. Y ambas cuestan dinero y tiempo, que es la razón por la que muchas empresas permanecen atrapadas durante años.",
-            "**La diversificación, cuantificada.** Un grupo con dos negocios que valen 400 y 300 millones por separado cotiza a 630 millones. El **descuento de conglomerado es del 10 %**: el mercado está diciendo que la propiedad conjunta destruye 70 millones de valor, por costes de estructura corporativa, por asignación de capital menos disciplinada o simplemente por opacidad. Ese descuento es lo que justifica las escisiones, y su medición es la mejor prueba objetiva de si una estrategia corporativa está funcionando.",
+            "**La diversificación, cuantificada.** Un grupo con dos negocios que valen 400 y 300 millones por separado cotiza a 630 millones. El **descuento de conglomerado es del 10 %**: la diferencia observada de 70 M€ puede reflejar costes corporativos u otros factores, como una valoración excesiva de los negocios por separado. Una escisión solo conviene si el valor recuperable supera los costes y las sinergias perdidas.",
           ],
         },
       ],
@@ -134,7 +134,7 @@ export default {
           lista: [
             "Cada unidad se clasifica por su **actividad principal**, según la CNAE. Una empresa diversificada se asigna a la rama que más valor añadido genera, lo que significa que **el resto de sus actividades se contabilizan en una rama que no les corresponde**.",
             "Para atenuarlo, el SEC introduce las **unidades de actividad económica local**, que permiten desagregar una empresa multiactividad en partes homogéneas. Su construcción exige información que no siempre está disponible.",
-            "La **externalización** produce un efecto puramente contable de gran magnitud: cuando una empresa deja de realizar internamente una actividad y la compra fuera, su valor añadido se reduce y su consumo intermedio aumenta, mientras que aparece producción en otra rama. **El valor añadido total de la economía no cambia; su distribución por ramas, sí.**",
+            "La **externalización** produce un efecto puramente contable de gran magnitud: cuando una empresa deja de realizar internamente una actividad y la compra fuera, su valor añadido se reduce y su consumo intermedio aumenta, mientras que aparece producción en otra rama. **Si el proveedor es residente y no cambian la producción final ni los insumos externos, el valor añadido agregado se mantiene y puede cambiar su reparto por ramas.**",
             "Ese fenómeno explica parte del crecimiento estadístico de los servicios a empresas en las economías avanzadas: no todo es terciarización real, hay un componente de reasignación entre ramas de actividades que antes se hacían dentro de la industria.",
             "La **integración vertical** produce el efecto inverso: aumenta el valor añadido de la empresa integradora y reduce la producción de la rama que antes le vendía.",
           ],
@@ -150,10 +150,10 @@ export default {
           tipo: "preguntas",
           items: [
             { q: "¿Por qué es difícil combinar liderazgo en costes y diferenciación?", a: "Porque exigen decisiones organizativas opuestas: estandarización y gama corta frente a variedad y capacidad de respuesta. Combinarlas requiere una innovación en el modelo de negocio que desplace la frontera coste-valor, no simplemente intentar ambas." },
-            { q: "Dos negocios valen 400 y 300 M€ separados y el grupo cotiza a 630 M€. ¿Qué indica?", a: "Un descuento de conglomerado del 10 %: el mercado considera que la propiedad conjunta destruye 70 M€ de valor. Es el argumento cuantitativo para una escisión." },
+            { q: "Dos negocios valen 400 y 300 M€ separados y el grupo cotiza a 630 M€. ¿Qué indica?", a: "Un descuento de conglomerado del 10 %: hay una brecha de 70 M€. No prueba que la causa sea la propiedad conjunta ni que una escisión la recupere." },
             { q: "¿Cuándo tiene sentido integrar verticalmente?", a: "Cuando el coste de recurrir al mercado supera al de organizar internamente: activos específicos, pocos oferentes e incertidumbre alta. No cuando el margen del proveedor parece apetecible, porque en un mercado competitivo ese margen retribuye activos y escala que habría que replicar." },
             { q: "Una empresa vende a 120 € con coste de 95 € y un 12 % de cuota, entre un líder en costes y una diferenciada. ¿Diagnóstico?", a: "Atrapada en el medio: peor margen unitario que ambos y sin argumento para el cliente. Salir exige inversión, o para alcanzar la estructura de costes del líder o para justificar la prima de la diferenciada." },
-            { q: "Una empresa externaliza su logística. ¿Qué le pasa a su valor añadido?", a: "Se reduce, porque lo que antes era coste de personal propio pasa a ser consumo intermedio. Aparece producción equivalente en la rama de transporte. El valor añadido total de la economía no cambia; su distribución por ramas, sí." },
+            { q: "Una empresa externaliza su logística. ¿Qué le pasa a su valor añadido?", a: "Se reduce, porque lo que antes era coste de personal propio pasa a ser consumo intermedio. Aparece producción equivalente en la rama de transporte. Si el proveedor es residente y no cambian la producción final ni los insumos externos, el valor añadido agregado se mantiene y puede cambiar su reparto por ramas." },
           ],
         },
       ],
@@ -181,7 +181,7 @@ export default {
               ],
             },
             {
-              q: "¿Por qué no se pueden perseguir a la vez liderazgo en costes y diferenciación con el mismo modelo?",
+              q: "¿Por qué puede ser difícil perseguir a la vez liderazgo en costes y diferenciación con el mismo modelo?",
               opciones: [
                 "Porque la normativa contable obliga a segmentar la información por líneas",
                 "Porque exigen decisiones organizativas opuestas entre sí",
@@ -201,7 +201,7 @@ export default {
               opciones: [
                 "Sí: ese margen pasa a quedarse en casa",
                 "Sí, si el proveedor es el único del mercado",
-                "No: ese margen retribuye una escala que habría que replicar",
+                "No basta, hay que comparar costes totales y capacidades",
                 "No: la integración vertical está desaconsejada en cualquier caso",
               ],
               correcta: 2,

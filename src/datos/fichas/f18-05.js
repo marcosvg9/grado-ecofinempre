@@ -7,7 +7,7 @@ export default {
   bloque: "Presupuesto y financiación pública",
   tiempo: "4 h",
   nucleo:
-    "Las comunidades gestionan sanidad, educación y servicios sociales —el grueso del gasto que la gente identifica con el Estado del bienestar— con una autonomía de ingreso mucho menor que su autonomía de gasto. Esa asimetría no es un detalle organizativo: determina que ante cualquier ajuste el margen esté casi todo en el lado del gasto y casi nada en el del ingreso.",
+    "Las comunidades gestionan gran parte de la sanidad y la educación, pero solo pueden modificar algunos ingresos. En las entidades locales conviene separar tres magnitudes distintas, el equilibrio del presupuesto inicial, el saldo anual en contabilidad nacional y el remanente de tesorería al cierre.",
   requiere: "18.03 Estructuras presupuestarias · 17.09 Imposición autonómica y local",
   abre: "18.06 Financiación autonómica · 18.07 Haciendas locales",
   secciones: [
@@ -17,27 +17,27 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "España es uno de los países más descentralizados de su entorno **por el lado del gasto**: las comunidades autónomas ejecutan en torno a un tercio del gasto público total y prácticamente todo el gasto en **sanidad, educación y servicios sociales**. Cuando alguien habla del Estado del bienestar en su experiencia cotidiana —el hospital, el colegio, la dependencia— está hablando casi siempre de gasto autonómico, aunque la conversación política se dirija al Gobierno central.",
-            "**Por el lado del ingreso la descentralización es mucho menor**, y esa asimetría es el hecho estructural del que cuelga todo lo demás. Las comunidades disponen de tributos cedidos con competencias normativas —la ficha 17.09 los detalla— pero la parte principal de sus recursos llega por **entregas a cuenta del sistema de financiación**, calculadas por el Estado sobre previsiones y **liquidadas dos años después**. Es decir: gestionan un gasto muy rígido con un ingreso que ni fijan ni conocen con certeza en el momento de presupuestar.",
-            "**La rigidez del gasto merece subrayarse porque explica el comportamiento de estos presupuestos.** Sanidad y educación son intensivas en personal: el capítulo 1 es enorme y no se ajusta a corto plazo sin decisiones muy visibles. A eso se suman conciertos, farmacia y prestaciones cuya demanda no depende de la voluntad del gestor sino de la demografía y de la epidemiología. **El resultado es que la parte comprimible del presupuesto autonómico es pequeña**, y cuando llega un ajuste se concentra en inversión y en gasto corriente no sanitario, que son las partidas donde recortar produce menos ruido inmediato y más deterioro acumulado.",
-            "El **ciclo presupuestario autonómico** reproduce el estatal —proyecto del Consejo de Gobierno, aprobación por la asamblea, ejecución, control por la intervención y por el órgano de control externo autonómico— con dos particularidades importantes. La primera es que su techo de gasto y su objetivo de déficit **no los fija cada comunidad**, sino que se determinan en el marco general de estabilidad, con reparto por subsectores. La segunda es que la **prórroga** es aquí aún más frecuente que en el Estado, con los mismos efectos de traslado de poder hacia el ejecutivo que describe la ficha 18.01.",
-            "En el nivel **local** el diseño es distinto y bastante más estricto. La ley exige aprobar el presupuesto antes del 31 de diciembre, impone **equilibrio o superávit inicial** y no admite presentar un presupuesto con déficit inicial, algo que ni el Estado ni las comunidades tienen prohibido. A cambio, los ayuntamientos tienen menos margen tributario, con un catálogo cerrado de impuestos y horquillas de tipos, y una dependencia relevante de la **participación en los tributos del Estado**.",
-            "Dos figuras locales sin equivalente estatal conviene conocerlas. El **remanente de tesorería para gastos generales** es el resultado acumulado de ejercicios anteriores ajustado por saldos de dudoso cobro y por gastos con financiación afectada; si es **negativo**, la ley obliga a reaccionar en el ejercicio siguiente reduciendo gastos, concertando operaciones de crédito o aprobando un presupuesto con superávit. Y el **destino del superávit** está tasado: primero atender obligaciones pendientes de aplicar a presupuesto, después amortizar deuda, y solo si se cumplen ciertas condiciones destinarlo a **inversiones financieramente sostenibles**.",
-            "**Ese régimen del superávit produjo la paradoja local más discutida de la última década.** Ayuntamientos saneados, sin deuda y con superávit acumulado se encontraron con que **no podían gastarlo**, porque la regla de gasto limitaba el crecimiento de su gasto computable con independencia de que tuvieran el dinero en caja y ninguna deuda que amortizar. La discusión que abrió es legítima y no tiene respuesta obvia: una regla uniforme es simple y verificable, pero trata igual a quien se endeudó y a quien ahorró; una regla que distinga por situación financiera es más justa y mucho más difícil de aplicar sin discrecionalidad.",
-            "Conviene cerrar con una advertencia de lectura que se incumple constantemente. **Los presupuestos de las tres administraciones no se pueden sumar sin consolidar.** El Estado transfiere a las comunidades y estas ejecutan; si se suman ambos presupuestos, el mismo euro se cuenta dos veces: como capítulo 4 en uno y como capítulos 1 y 2 en el otro. La cifra que tiene sentido económico es la del **conjunto consolidado de las Administraciones Públicas**, donde las transferencias internas se eliminan, y es la que usa la contabilidad nacional.",
+            "Las comunidades autónomas administran la mayor parte de los servicios sanitarios y educativos y comparten la prestación de servicios sociales con otras administraciones. Para identificar quién presta un servicio, distingue quién financia el programa, quién lo regula y quién ejecuta el gasto.",
+            "En las comunidades de **régimen común**, la capacidad para fijar tipos o beneficios fiscales varía según el tributo cedido. Varios recursos se anticipan mediante **entregas a cuenta** basadas en previsiones estatales. La liquidación definitiva suele realizarse dos años después. País Vasco y Navarra tienen regímenes forales propios.",
+            "**La rigidez del gasto depende del plazo.** Las plantillas, los contratos en vigor y las prestaciones reconocidas reducen el margen inmediato. Es más fácil aplazar una inversión aún sin adjudicar, aunque retrasar una reparación puede elevar los costes futuros.",
+            "El **ciclo autonómico** comprende la preparación del proyecto por el gobierno autonómico, su aprobación parlamentaria, la ejecución y los controles interno y externo. El Gobierno de la Nación fija los objetivos individuales de estabilidad y deuda previo informe del Consejo de Política Fiscal y Financiera. Cada comunidad aprueba su propio **límite de gasto no financiero**, compatible con el objetivo de estabilidad y la regla de gasto (arts. 16 y 30 de la LO 2/2012).",
+            "La aprobación definitiva del presupuesto general **local** debe producirse antes del 31 de diciembre del año anterior. Si el nuevo presupuesto no ha entrado en vigor al comenzar el ejercicio, se prorroga el anterior con las excepciones legales. Cada presupuesto integrado debe aprobarse **sin déficit inicial** (arts. 165.4 y 169 del texto refundido de la Ley Reguladora de las Haciendas Locales, TRLRHL). Se comparan ingresos y gastos totales, incluidas las operaciones financieras.",
+            "El **remanente de tesorería para gastos generales** mide los recursos disponibles al cierre tras ajustar el remanente total por saldos de dudoso cobro y exceso de financiación afectada. Si es negativo, el art. 193 TRLRHL ordena reducir gastos del nuevo presupuesto por el déficit en la primera sesión del órgano competente. Si es imposible, cabe crédito con los requisitos del art. 177.5. Si no se adopta ninguna medida, el presupuesto siguiente debe aprobarse con un superávit inicial al menos igual al déficit.",
+            "El **superávit** del art. 32 de la LO 2/2012 es la capacidad de financiación en términos del Sistema Europeo de Cuentas (SEC). La regla general obliga a reducir endeudamiento neto hasta el límite de la deuda existente. La disposición adicional sexta prevé un régimen local especial para determinados ejercicios y entidades. Conviene verificar su vigencia y requisitos antes de autorizar una inversión.",
+            "**Consolidar evita duplicidades.** Si el Estado transfiere 100 a una comunidad para pagar personal y esta ejecuta 100 en nóminas, sumar ambos gastos arroja 200. Al eliminar la transferencia interna quedan 100 de gasto frente a terceros.",
           ],
         },
         {
           tipo: "rejilla",
           cabecera: ["Rasgo", "Comunidades autónomas", "Entidades locales"],
           filas: [
-            { nom: "Peso del gasto", sub: "Qué ejecutan.", cols: ["Sanidad, educación y servicios sociales", "Servicios urbanos de proximidad"] },
-            { nom: "Autonomía de ingreso", sub: "Cuánto deciden de lo que ingresan.", cols: ["Media: tributos cedidos con normativa", "Baja: catálogo cerrado con horquillas"] },
-            { nom: "Equilibrio inicial", sub: "Qué se puede presentar.", cols: ["Puede presentarse con déficit dentro del objetivo", "Prohibido el déficit inicial"] },
-            { nom: "Rigidez del gasto", sub: "Cuánto es comprimible.", cols: ["Muy alta: capítulo 1 y prestaciones", "Alta, pero con más margen relativo"] },
-            { nom: "Figura de control propia", sub: "Sin equivalente estatal.", cols: ["Objetivos fijados en el marco general", "Remanente de tesorería y destino tasado del superávit"] },
+            { nom: "Servicios principales", sub: "Qué ejecutan.", cols: ["Sanidad, educación y servicios sociales", "Servicios urbanos de proximidad"] },
+            { nom: "Autonomía de ingreso", sub: "Cuánto deciden de lo que ingresan.", cols: ["Régimen común con facultades distintas por tributo", "Impuestos municipales y tipos delimitados por ley"] },
+            { nom: "Equilibrio inicial", sub: "Regla aplicable.", cols: ["Normativa propia y objetivos de estabilidad", "Cada presupuesto se aprueba sin déficit inicial"] },
+            { nom: "Rigidez del gasto", sub: "Cuánto es comprimible.", cols: ["Plantillas y prestaciones", "Servicios obligatorios y contratos vigentes"] },
+            { nom: "Límite de gasto", sub: "Artículo 30 de la LO 2/2012.", cols: ["Lo aprueba cada comunidad", "Lo aprueba cada corporación local"] },
           ],
-          nota: "La tercera fila explica por qué las cuentas locales han sido, en conjunto, las más saneadas del sistema: **la prohibición de presentar déficit inicial es una restricción mucho más dura que cualquier objetivo negociado**, y opera antes de que el presupuesto se apruebe.",
+          nota: "Un presupuesto local que prevé 90 de ingresos no financieros, 10 de préstamo y 100 de inversión puede cuadrar en términos totales. Antes de ajustes SEC, su saldo no financiero es −10. Habría que comprobar por separado la estabilidad y la posibilidad legal de endeudarse.",
         },
       ],
     },
@@ -48,19 +48,19 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Asimetría vertical", sub: "Cuánto del gasto propio se financia con ingreso propio.", cols: ["$\\alpha = \\dfrac{I_{propios}}{G_{propio}}$"] },
+            { nom: "Cobertura con ingresos propios", sub: "Indicador descriptivo que depende de cómo se definan los ingresos propios.", cols: ["$\\alpha = \\dfrac{I_{propios}}{G_{propio}}$"] },
             { nom: "Gasto comprimible", sub: "Lo que queda tras lo comprometido.", cols: ["$G_c = G - G_{rígido}$"] },
             { nom: "Esfuerzo por el lado del gasto", sub: "Sobre una base pequeña.", cols: ["$\\theta_G = \\dfrac{\\Delta}{G_c}$"] },
-            { nom: "Esfuerzo por el lado del ingreso", sub: "Sobre una base aún menor.", cols: ["$\\theta_I = \\dfrac{\\Delta}{I_{modulables}}$"] },
-            { nom: "Equilibrio local exigido", sub: "En la aprobación, no solo en la liquidación.", cols: ["$I_{1..7} \\geq G_{1..7}$"] },
-            { nom: "Remanente de tesorería", sub: "Si es negativo, obliga a reaccionar.", cols: ["$RT = \\mathrm{Activo}_c - \\mathrm{Pasivo}_c - \\mathrm{Dudoso} - \\mathrm{Afectado}$"] },
+            { nom: "Esfuerzo por el lado del ingreso", sub: "Aumento relativo de recaudación.", cols: ["$\\theta_I = \\dfrac{\\Delta}{I_{modulables}}$"] },
+            { nom: "Equilibrio inicial local", sub: "Todos los capítulos, incluidas las operaciones financieras.", cols: ["$I_{1\\ldots9} \\geq G_{1\\ldots9}$"] },
+            { nom: "Remanente para gastos generales", sub: "Fondos líquidos más cobros pendientes menos pagos pendientes, ajustados por partidas pendientes de aplicación, dudoso cobro y exceso de financiación afectada.", cols: ["$RT_{GG} = RT_{total} - D - E$"] },
           ],
-          nota: "Las líneas tercera y cuarta son la asimetría convertida en aritmética: **el mismo ajuste exige un porcentaje muy distinto según por dónde se haga**, y como la base del ingreso modulable es la más pequeña, el ajuste tiende a hacerse por el gasto aunque no sea la mejor opción.",
+          nota: "En las fórmulas de esfuerzo, Δ es el importe positivo del ajuste. Dividirlo por la recaudación modulable da el incremento relativo de ingresos necesario. No indica cuánto deben subir los tipos impositivos.",
         },
       ],
     },
     {
-      titulo: "Ejemplo numérico: por qué el ajuste siempre cae del lado del gasto",
+      titulo: "Ejemplo numérico: tres vías para ajustar 1.000 millones",
       contenido: [
         {
           tipo: "parrafos",
@@ -74,30 +74,30 @@ export default {
           filas: [
             ["Recortar gasto no comprometido", "6.000 millones", "16,7 % de recorte"],
             ["Recortar el gasto total por igual", "20.000 millones", "5,0 % lineal, con sanidad y educación dentro"],
-            ["Subir los tributos modulables", "2.000 millones", "50 % de aumento"],
-            { celdas: ["Consecuencia", "La base del ingreso es la más pequeña", "El ajuste se desplaza al gasto"], clase: "total" },
+            ["Elevar la recaudación modulable", "2.000 millones", "50 % más de recaudación"],
+            { celdas: ["Comparación", "Las bases son distintas", "Las tres vías cubren 1.000 millones"], clase: "total" },
           ],
         },
         {
           tipo: "parrafos",
           items: [
-            "**Ninguna de las tres vías es indolora y la aritmética empuja hacia una.** Subir un 50 % los tributos modulables es políticamente inviable y económicamente discutible; recortar linealmente un 5 % significa tocar sanidad y educación; recortar solo lo demás exige un tijeretazo del 16,7 % concentrado en inversión y en gasto corriente no sanitario. **La opción que menos ruido produce a corto plazo es la tercera, y es también la que más deterioro acumula**, porque la inversión aplazada no desaparece: se convierte en reposición futura más cara.",
-            "**Lo que el ejemplo muestra no es una mala decisión sino un problema de diseño.** Una administración con gasto muy rígido y capacidad de ingreso pequeña tiene, ante cualquier shock, un menú de opciones muy estrecho. Y como los ingresos llegan por entregas a cuenta calculadas sobre previsiones estatales y se liquidan dos años después, **el shock puede además llegar con retraso y por sorpresa**: una liquidación negativa obliga a ajustar en un ejercicio decisiones que se tomaron dos años antes.",
-            "**De aquí sale el argumento central del debate sobre corresponsabilidad fiscal.** Quien defiende ampliar la autonomía tributaria autonómica no lo hace principalmente para que suban los impuestos, sino para que **la base del ingreso modulable sea lo bastante grande como para que ajustar por ahí sea una opción real**, y para que quien decide el gasto responda también ante sus votantes por cómo lo financia. Con una base de 2.000 sobre un gasto de 20.000, la responsabilidad sobre el ingreso es más nominal que efectiva.",
+            "Al excluir los 14.000 millones rígidos quedan 6.000. El recorte necesario es 1.000/6.000 = **16,7 %**. Si pudiera repartirse sobre todo el gasto, bastaría el **5 %**, pero se tocarían también los servicios protegidos en el primer escenario.",
+            "Por el lado del ingreso habría que pasar de 2.000 a 3.000 millones. El **50 %** adicional es una meta de recaudación. Su viabilidad depende de las competencias normativas y de cómo respondan las bases imponibles.",
+            "Una combinación posible sería recortar 600 millones del gasto flexible (10 %) y obtener 400 millones más de ingresos modulables (20 %). La decisión exige valorar el coste social de cada medida y el momento en que surtirá efecto.",
           ],
         },
       ],
     },
     {
-      titulo: "Caso práctico: el ayuntamiento que no podía gastar su superávit",
+      titulo: "Caso práctico: un ayuntamiento sin deuda quiere invertir",
       contenido: [
         {
           tipo: "parrafos",
           items: [
-            "Un ayuntamiento cierra el ejercicio con **superávit**, **remanente de tesorería positivo** y **sin deuda viva**. Su alcalde quiere destinar ese dinero a rehabilitar colegios y renovar alumbrado. La intervención le informa de que **no puede**: la **regla de gasto** limita el crecimiento de su gasto computable, y gastar el remanente lo dispararía muy por encima de la tasa de referencia.",
-            "**La respuesta técnica es correcta y el resultado es difícil de defender.** La regla de gasto opera sobre el gasto computable con independencia de cómo se financie, así que un ayuntamiento sin deuda y con dinero en caja queda sujeto al mismo límite que otro endeudado hasta el límite. El régimen de **destino del superávit** completa el cerco: primero obligaciones pendientes de aplicar a presupuesto, después amortización de deuda —que aquí no existe— y solo entonces, y bajo condiciones, **inversiones financieramente sostenibles**, una categoría acotada y con requisitos.",
-            "**La tensión de fondo es una que recorre todo el diseño de reglas fiscales.** Una regla **uniforme** es simple, verificable y muy difícil de eludir, pero trata igual al prudente y al imprudente. Una regla **contingente a la situación financiera** —más margen para quien no tiene deuda— es más justa en el caso concreto y abre una puerta a la discrecionalidad, a la negociación caso por caso y a la erosión gradual que arruinó el marco europeo anterior. **No hay una solución que domine a la otra**, y por eso este punto se ha reformado varias veces sin quedar cerrado.",
-            "**Merece señalarse el efecto agregado**, que suele perderse en la anécdota. Las entidades locales han sido en conjunto el subsector con mejores saldos del sistema, con superávits sostenidos durante años. Parte de ese resultado es mérito de una restricción dura y bien diseñada —la prohibición de déficit inicial—, y parte es **inversión local que no se hizo**. Al evaluar un marco de reglas fiscales conviene mirar las dos cosas a la vez: **el saldo que consiguió y el gasto que impidió**, porque un superávit obtenido a base de no reponer infraestructuras es un ahorro contable con una factura diferida.",
+            "Un ayuntamiento con superávit y remanente positivo para gastos generales quiere renovar el alumbrado. El remanente puede financiar una **modificación de crédito** durante el ejercicio. No se incorpora como ingreso inicial ni genera por sí mismo capacidad de financiación en el SEC.",
+            "Supón que el límite de gasto computable es 105 millones, que ya se prevén 104 y que la obra añade 3 computables. El total alcanzaría **107 millones**, dos por encima del límite. Sin otras medidas ni exclusiones, habría que reprogramar parte de la obra o reducir otros gastos computables.",
+            "Si resulta aplicable la disposición adicional sexta, se parte del menor entre superávit SEC y remanente disponible en los términos previstos. Se atienden primero obligaciones pendientes de aplicar al presupuesto y después pagos pendientes a proveedores. Se amortiza la deuda necesaria para evitar déficit y el saldo puede financiar **inversiones financieramente sostenibles** que cumplan los requisitos legales.",
+            "El gasto amparado por esa excepción queda fuera del cómputo de la regla de gasto, pero sigue importando para la estabilidad. La intervención tendrá que comprobar el ejercicio, la elegibilidad del proyecto y la situación financiera de la entidad antes de concluir si cabe ejecutar los 3 millones.",
           ],
         },
       ],
@@ -109,12 +109,12 @@ export default {
           tipo: "acordeon",
           items: [
             { t: "Sumar los presupuestos de las tres administraciones", d: "Cuenta el mismo euro dos veces: lo que el Estado transfiere aparece como capítulo 4 en su presupuesto y como capítulos 1 y 2 en el de quien lo ejecuta. La magnitud con sentido económico es el conjunto consolidado de Administraciones Públicas." },
-            { t: "Atribuir al Gobierno central la gestión de la sanidad y la educación", d: "Las ejecutan las comunidades, que son quienes contratan al personal y gestionan los centros. El Estado transfiere recursos y fija el marco, pero la decisión presupuestaria concreta es autonómica." },
-            { t: "Creer que las comunidades fijan su propio objetivo de déficit", d: "Se determina en el marco general de estabilidad, con reparto por subsectores. Su autonomía presupuestaria opera dentro de un techo que no deciden ellas." },
-            { t: "Suponer que un ayuntamiento con superávit puede gastarlo libremente", d: "La regla de gasto opera con independencia de cómo se financie el gasto, y el destino del superávit está tasado: obligaciones pendientes, amortización de deuda y, bajo condiciones, inversiones financieramente sostenibles." },
-            { t: "Ignorar el desfase de las entregas a cuenta", d: "Se calculan sobre previsiones y se liquidan dos años después. Una liquidación negativa obliga a ajustar hoy por decisiones tomadas hace dos ejercicios, y es una fuente de inestabilidad que no depende de la gestión autonómica." },
-            { t: "Leer un recorte de inversión como un ahorro", d: "La inversión aplazada no desaparece: se convierte en reposición futura más cara. Es la partida donde el ajuste produce menos ruido inmediato y más deterioro acumulado, precisamente por eso." },
-            { t: "Confundir remanente de tesorería con superávit del ejercicio", d: "El remanente es el resultado acumulado ajustado por saldos de dudoso cobro y gastos con financiación afectada; el superávit es el saldo de un ejercicio. Un remanente negativo obliga por ley a reaccionar en el ejercicio siguiente." },
+            { t: "Atribuir al Gobierno central la gestión de la sanidad y la educación", d: "Las comunidades gestionan la mayor parte de estos servicios. La regulación, la financiación y la ejecución pueden corresponder a distintas administraciones." },
+            { t: "Creer que las comunidades fijan su propio objetivo de déficit", d: "El Gobierno fija el objetivo individual previo informe del Consejo de Política Fiscal y Financiera. Cada comunidad aprueba su límite de gasto compatible con las reglas fiscales." },
+            { t: "Suponer que un ayuntamiento con superávit puede gastarlo libremente", d: "Debe comprobar el destino del superávit, el crédito disponible, la estabilidad y la regla de gasto con sus exclusiones." },
+            { t: "Ignorar el desfase de las entregas a cuenta", d: "Los anticipos se regularizan habitualmente en el segundo ejercicio posterior. Una liquidación negativa puede reducir los recursos disponibles según el calendario de reintegro." },
+            { t: "Leer un recorte de inversión como un ahorro", d: "Una reparación aplazada puede encarecer la reposición futura. Hay que comparar costes y beneficios a lo largo de toda la vida del proyecto." },
+            { t: "Confundir remanente de tesorería con superávit del ejercicio", d: "El remanente refleja saldos al cierre. El superávit del art. 32 es la capacidad de financiación generada durante el ejercicio." },
           ],
         },
       ],
@@ -124,9 +124,9 @@ export default {
       contenido: [
         {
           tipo: "destacado",
-          titulo: "Consolidar no es sumar, y el SEC lo hace por construcción",
+          titulo: "Qué se consolida y qué se suma",
           texto:
-            "En contabilidad nacional las administraciones son cuatro subsectores —**S.1311 central, S.1312 comunidades, S.1313 corporaciones locales y S.1314 Seguridad Social**— y el agregado **S.13** no es su suma aritmética: es su **consolidación**, que elimina las operaciones internas entre ellos. Las transferencias del sistema de financiación son gasto del Estado e ingreso de la comunidad, así que al consolidar **desaparecen las dos**, y solo queda el gasto final frente a terceros. Esto tiene dos consecuencias prácticas que conviene tener siempre presentes. La primera: el déficit del conjunto **no se reparte** entre subsectores de forma unívoca, porque adelantar o retrasar una entrega a cuenta lo desplaza de uno a otro sin cambiar el total, como señala la ficha 17.09. La segunda: **el peso relativo del gasto de cada administración depende de si se mide antes o después de consolidar**. Sin consolidar, el Estado parece gastar mucho más de lo que ejecuta, porque buena parte de su presupuesto es dinero en tránsito hacia quien de verdad presta el servicio.",
+            "En España el sector S.13 comprende Administración central (S.1311), comunidades autónomas (S.1312), corporaciones locales (S.1313) y fondos de la Seguridad Social (S.1314). Al calcular ingresos y gastos consolidados se eliminan determinadas operaciones recíprocas, como las transferencias internas. El **saldo de financiación** del conjunto sí se obtiene sumando los saldos de los subsectores. Una transferencia de 100 reduce en 100 el saldo del pagador y mejora en 100 el del receptor cuando ambos la registran de forma simétrica.",
         },
       ],
     },
@@ -138,15 +138,15 @@ export default {
           items: [
             {
               q: "Gasto de 20.000 millones, de ellos 14.000 rígidos, e ingresos modulables de 2.000. ¿Qué esfuerzo exige un ajuste de 1.000 millones por cada vía?",
-              a: "Recortando solo el gasto no comprometido, un 16,7 % sobre una base de 6.000. Recortando linealmente el total, un 5 %, con sanidad y educación dentro. Subiendo los tributos modulables, un 50 % sobre una base de 2.000. La base del ingreso es la más pequeña, y por eso el ajuste se desplaza al gasto.",
+              a: "Sobre el gasto flexible se exige un 16,7 % de recorte. Sobre el gasto total, un 5 %. Por la vía tributaria se necesita un 50 % más de recaudación modulable. También cabe combinar medidas.",
             },
             {
-              q: "¿Por qué las entidades locales han presentado en conjunto mejores saldos que el resto de subsectores?",
-              a: "Porque la ley les prohíbe presentar un presupuesto con déficit inicial, una restricción que opera antes de la aprobación y es más dura que cualquier objetivo negociado. Parte del resultado, sin embargo, es inversión que no se hizo, y conviene evaluar el marco por el saldo que logró y por el gasto que impidió.",
+              q: "¿Aprobar sin déficit inicial garantiza el equilibrio local en términos SEC?",
+              a: "No. Un préstamo cuenta como ingreso presupuestario del capítulo 9, pero no mejora la capacidad de financiación. También pueden variar la ejecución y los ajustes de contabilidad nacional.",
             },
             {
               q: "Un ayuntamiento sin deuda tiene superávit y remanente positivo. ¿Puede destinarlo a inversión?",
-              a: "No libremente. La regla de gasto limita el crecimiento del gasto computable con independencia de cómo se financie, y el destino del superávit está tasado: primero obligaciones pendientes de aplicar a presupuesto, después amortizar deuda y, bajo condiciones, inversiones financieramente sostenibles.",
+              a: "Puede financiar una modificación de crédito con el remanente disponible si cumple las reglas presupuestarias y fiscales. Debe comprobar si el gasto computa y si resulta aplicable el régimen especial de inversiones.",
             },
             {
               q: "¿Por qué no pueden sumarse los presupuestos del Estado y de las comunidades?",
@@ -154,7 +154,7 @@ export default {
             },
             {
               q: "¿Qué problema añade el desfase de las entregas a cuenta?",
-              a: "Que los recursos se calculan sobre previsiones y se liquidan dos años después, así que una liquidación negativa obliga a ajustar en el ejercicio corriente por decisiones tomadas dos años antes. Es una fuente de inestabilidad ajena a la gestión de quien presupuesta.",
+              a: "La liquidación definitiva suele llegar dos ejercicios después y puede ser positiva o negativa. La diferencia respecto de las previsiones altera los recursos disponibles.",
             },
           ],
         },
@@ -167,7 +167,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿En qué consiste la asimetría entre autonomía de gasto y de ingreso de las comunidades?",
+              q: "¿Qué asimetría caracteriza a las comunidades de régimen común?",
               opciones: [
                 "Deciden sus ingresos libremente y su gasto viene fijado por el Estado",
                 "Gastan e ingresan por igual, pero con distinto calendario",
@@ -177,53 +177,53 @@ export default {
               porque: [
                 "Invierte los dos términos: la autonomía amplia es la de gasto, no la de ingreso.",
                 "El calendario es un problema añadido —las entregas a cuenta—, pero no describe la asimetría.",
-                "Ejecutan el grueso del gasto social con una capacidad de decisión sobre el ingreso mucho menor. Por eso, ante un ajuste, el margen está casi todo en el gasto y casi nada en el ingreso.",
-                "Es al revés: ejecutan alrededor de un tercio del gasto público y sus tributos propios son marginales.",],
+                "Gestionan servicios de gran peso presupuestario con capacidad normativa limitada sobre varios de sus principales ingresos.",
+                "Gestionan buena parte de la sanidad y la educación y reciben recursos de tributos cedidos.",],
             },
             {
-              q: "Un ayuntamiento sin deuda y con superávit quiere invertir su remanente. ¿Qué se lo impide?",
+              q: "Sin exclusiones ni compensaciones, ¿qué regla incumple una obra que eleva de 104 a 107 millones el gasto computable municipal si su límite es 105?",
               opciones: [
-                "La regla de gasto, que limita el gasto computable con independencia de cómo se financie",
+                "La regla de gasto, porque se rebasa el límite en 2 millones",
                 "La prohibición de presentar presupuestos con déficit inicial",
                 "Nada: el remanente positivo es de libre disposición",
                 "La necesidad de autorización previa del Ministerio de Hacienda para toda inversión",],
               correcta: 0,
               porque: [
-                "Y el destino del superávit está además tasado, con la amortización de deuda antes que la inversión.",
+                "El gasto computable previsto supera en 107 − 105 = 2 millones el límite del ejercicio.",
                 "Esa prohibición afecta a la aprobación del presupuesto, no al uso del remanente ya generado.",
-                "Es justamente lo contrario: su destino está tasado por ley y sujeto a la regla de gasto.",
+                "Disponer de remanente positivo no exime de las reglas fiscales.",
                 "No existe tal autorización general: el límite es la regla de gasto y el régimen del superávit.",],
             },
             {
-              q: "¿Por qué el ajuste autonómico tiende a concentrarse en inversión y gasto corriente no sanitario?",
+              q: "¿Por qué puede aplazarse una inversión sin adjudicar antes que ajustar plantillas?",
               opciones: [
-                "Porque el resto es rígido y ahí el recorte se nota menos",
+                "Porque los compromisos de personal suelen ser más rígidos a corto plazo",
                 "Porque la ley prohíbe recortar sanidad y educación",
                 "Porque son las únicas partidas de las que la comunidad es competente",
                 "Porque son las partidas mejor evaluadas y por tanto más fáciles de priorizar",],
               correcta: 0,
               porque: [
-                "Porque el resto del gasto es rígido a corto plazo y ahí el recorte produce menos ruido inmediato. Y es también donde más deterioro acumula, porque la inversión aplazada vuelve como reposición más cara.",
+                "Aplazar una obra aún no contratada puede ser más sencillo que modificar obligaciones salariales vigentes.",
                 "No hay prohibición legal: hay rigidez de hecho, sobre todo en el capítulo 1 y en las prestaciones.",
                 "La comunidad es competente sobre todo su presupuesto, incluidos sanidad y educación.",
-                "La evaluación no es lo que guía el recorte; si acaso, la inversión suele estar peor evaluada.",],
+                "El enunciado no ofrece información sobre la evaluación de las partidas.",],
             },
             {
               q: "¿Qué obliga a hacer un remanente de tesorería negativo?",
               opciones: [
                 "Suspender la ejecución del presupuesto hasta su corrección",
                 "Nada, mientras el presupuesto del ejercicio se haya liquidado en equilibrio",
-                "Corregirlo al año siguiente con recortes, crédito o superávit",
+                "Reducir gastos y, subsidiariamente, acudir al crédito condicionado o al superávit inicial",
                 "Devolver al Estado la parte no ejecutada de las transferencias recibidas",],
               correcta: 2,
               porque: [
                 "La ejecución no se suspende: lo que se exige es corregir en el ejercicio siguiente.",
                 "El remanente es acumulado y ajustado por dudoso cobro y financiación afectada: puede ser negativo con una liquidación equilibrada.",
-                "Reaccionar en el ejercicio siguiente reduciendo gastos, concertando crédito o presupuestando con superávit. La ley tasa las tres vías, y la elección entre ellas es la única decisión que queda al gobierno local.",
+                "El art. 193 TRLRHL establece una secuencia. Primero se reducen gastos en la primera sesión. Si resulta imposible cabe crédito sujeto al art. 177.5. En defecto de ambos se exige superávit inicial suficiente en el presupuesto siguiente.",
                 "No hay devolución automática de transferencias por este motivo.",],
             },
           ],
-          nota: "Ninguna opción falsa es relleno: cada una recoge un error documentado en «Errores típicos». Si alguna te ha parecido plausible, ese es el apartado al que volver.",
+          nota: "Para repasar, distingue el equilibrio inicial, el saldo SEC y el remanente al cierre.",
         },
       ],
     },
@@ -233,8 +233,8 @@ export default {
         {
           tipo: "fuentes",
           items: [
-            { t: "RDLeg 2/2004, texto refundido de la Ley de Haciendas Locales, título VI", d: "El régimen presupuestario local: equilibrio inicial, liquidación, remanente de tesorería y su corrección. Es la parte que no tiene equivalente en el Estado ni en las comunidades." },
-            { t: "LO 2/2012 de Estabilidad Presupuestaria, artículos 11, 12 y 32", d: "Objetivo por subsectores, regla de gasto y destino del superávit. Los tres artículos que producen la paradoja del caso práctico." },
+            { t: "Real Decreto Legislativo 2/2004, arts. 165, 169, 191 y 193, y RD 500/1990, arts. 101 a 104", d: "Aprobación, prórroga, cálculo y corrección del remanente." },
+            { t: "Ley Orgánica 2/2012, arts. 11, 12, 16, 30 y 32 y disposición adicional sexta", d: "Objetivos, límite de gasto, regla de gasto y destino del superávit." },
             { t: "Ministerio de Hacienda, liquidación de los presupuestos de comunidades y entidades locales", d: "Datos homogéneos de ingreso y gasto por administración y por capítulo. La fuente para comprobar con cifras reales la asimetría del ejemplo numérico." },
             { t: "AIReF, informes sobre las líneas fundamentales de los presupuestos autonómicos", d: "Analizan cada comunidad por separado, con especial atención a la rigidez del gasto sanitario y al efecto de las liquidaciones del sistema de financiación." },
           ],

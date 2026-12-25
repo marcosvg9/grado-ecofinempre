@@ -18,10 +18,10 @@ export default {
           tipo: "parrafos",
           items: [
             "La pregunta clásica de la historiografía económica española es **por qué España no se industrializó al ritmo de sus vecinos** en el siglo XIX. Las respuestas apuntan a un conjunto de factores que se refuerzan: un mercado interior fragmentado por una orografía difícil y unas comunicaciones caras, una agricultura de baja productividad que no liberaba mano de obra ni generaba demanda, la pérdida temprana del imperio americano, una inestabilidad política crónica y un Estado con escasa capacidad recaudatoria. El resultado es un siglo en el que la brecha con Europa occidental **se ensancha en lugar de cerrarse**.",
-            "**El siglo XX empieza peor.** La neutralidad en la Primera Guerra Mundial trajo un auge exportador breve; la Guerra Civil, una destrucción enorme; y la posguerra, la decisión que más caro salió: **la autarquía**. Entre 1939 y 1959 el régimen intentó la sustitución de importaciones con control estatal de precios, cambios y comercio exterior, mediante un intervencionismo que generó racionamiento, mercado negro y una industria protegida sin competencia ni escala. La renta por habitante de 1935 no se recuperó hasta bien entrados los años cincuenta. **Es el mayor coste económico documentado de una decisión de política en la historia española contemporánea.**",
-            "**El giro de 1959 es la bisagra de todo el relato.** El Plan de Estabilización, negociado con el Fondo Monetario Internacional y la OCDE ante una situación de reservas prácticamente agotadas, devaluó la peseta, liberalizó parcialmente el comercio exterior y la inversión extranjera y ordenó las cuentas públicas. Tuvo un coste inmediato en forma de recesión, y a partir de ahí España creció a tasas que solo Japón superaba en el mundo. **La lección no es que el ajuste fuera indoloro, sino que el coste de permanecer cerrado era mucho mayor de lo que parecía desde dentro.**",
+            "Tras el auge exportador de la Primera Guerra Mundial, la Guerra Civil y la posguerra frenaron la recuperación. Durante la **autarquía**, el control de precios, divisas y comercio exterior coincidió con racionamiento, mercado negro y una industria muy protegida. La fecha exacta de recuperación de la renta por habitante de preguerra varía según la reconstrucción utilizada.",
+            "**El Plan de Estabilización de 1959** se preparó en colaboración con el Fondo Monetario Internacional y la Organización Europea de Cooperación Económica (OECE, antecesora de la OCDE). Con las reservas de divisas bajo presión, España devaluó la peseta, introdujo medidas de estabilización y liberalizó parcialmente el comercio y la inversión. Al ajuste inicial le siguió una etapa de rápido crecimiento, favorecida también por la expansión europea.",
             "**El desarrollismo de los sesenta descansó en tres pilares que conviene nombrar**, porque los tres eran externos y ninguno permanente. El **turismo** aportó las divisas que financiaban las importaciones de bienes de equipo. Las **remesas** de los emigrantes que se fueron a Alemania, Francia y Suiza —cerca de dos millones de personas— hicieron lo propio y aliviaron la presión sobre el mercado de trabajo. Y la **inversión extranjera** trajo tecnología y capital. A eso se sumó un factor interno de enorme potencia: el **trasvase de trabajadores de la agricultura a la industria y los servicios**, que eleva la productividad agregada sin que mejore nada dentro de cada sector.",
-            "**La crisis de los setenta golpeó a España peor y más tarde que a nadie**, y la razón es política. El choque del petróleo coincidió con el final del franquismo y la transición, y ningún gobierno en construcción podía imponer el ajuste que la situación exigía: se trasladó la subida del crudo a los precios internos y se sostuvo el empleo con endeudamiento. La inflación llegó a niveles muy altos y el paro se disparó. Los **Pactos de la Moncloa de 1977** son el reconocimiento de que el ajuste era inevitable y de que solo un acuerdo amplio podía repartir su coste: es el ejemplo español del pacto de rentas que la ficha 11.06 planteaba en abstracto.",
+            "**La crisis del petróleo coincidió con la transición política.** Los costes de la energía, la inflación y el deterioro del empleo complicaron el ajuste. Los **Pactos de la Moncloa de 1977** combinaron medidas de estabilización, moderación salarial y reformas. Ilustran cómo un acuerdo de rentas puede repartir los costes del ajuste.",
             "**La adhesión a la Comunidad Europea en 1986 fue el segundo gran movimiento de apertura**, y actuó por tres vías. Abrió el mercado y expuso a la industria a la competencia, lo que forzó una reconversión dura en siderurgia, naval y minería. Trajo **fondos estructurales** que financiaron una transformación de infraestructuras sin precedentes. Y aportó lo que suele llamarse **ancla institucional**: la disciplina de unas reglas externas que ningún gobierno podía relajar unilateralmente, primero para el mercado único y después para el euro.",
             "**Y de ahí al presente, con dos episodios que el bloque 10 estudia con detalle.** El largo ciclo expansivo desde mediados de los noventa hasta 2007 fue real en creación de empleo y muy sesgado hacia la construcción, con un crecimiento del crédito que encaja punto por punto en el patrón de la ficha 11.08. La crisis posterior fue más profunda y más larga que la europea, con la amplificación que produce la combinación de estructura productiva cíclica y dualidad laboral de la ficha 10.02, y el ajuste tuvo que hacerse sin tipo de cambio, es decir, por la vía de la devaluación interna de la ficha 10.09.",
           ],
@@ -35,9 +35,9 @@ export default {
           tipo: "rejilla",
           modo: "dos",
           filas: [
-            { nom: "Convergencia relativa", sub: "La forma de medir el acercamiento.", cols: ["$\\dfrac{\\text{renta española}}{\\text{renta de Europa occidental}}$"] },
+            { nom: "Posición relativa", sub: "PIB real por habitante en paridad de poder adquisitivo.", cols: ["$100 \\cdot \\dfrac{y_{\\mathrm{ESP}}}{y_{\\mathrm{EUR}}}$"] },
             { nom: "Diferencial de crecimiento", sub: "Lo que mueve el ratio.", cols: ["$\\text{ratio}_t = \\text{ratio}_0 \\left(\\dfrac{1+g_{\\mathrm{ESP}}}{1+g_{\\mathrm{EUR}}}\\right)^t$"] },
-            { nom: "Efecto del trasvase sectorial", sub: "Sube la media sin mejorar nada dentro.", cols: ["$\\Delta\\pi = \\sum_i \\pi_i \\Delta w_i$"] },
+            { nom: "Efecto del trasvase sectorial", sub: "Con productividades sectoriales constantes, solo cambia la composición del empleo.", cols: ["$\\Delta\\pi = \\sum_i \\pi_i \\Delta w_i$"] },
             { nom: "Restricción exterior", sub: "El límite real del desarrollismo.", cols: ["importar bienes de equipo exige divisas"] },
             { nom: "Fuentes de divisas", sub: "Las tres patas del modelo de los sesenta.", cols: ["turismo + remesas + inversión extranjera"] },
             { nom: "Ancla institucional", sub: "Reglas externas que nadie puede relajar solo.", cols: ["adhesión $\\Rightarrow$ compromiso creíble"] },
@@ -52,7 +52,7 @@ export default {
         {
           tipo: "parrafos",
           items: [
-            "La forma más clara de contar esta historia es con **un solo indicador**: la renta por habitante española expresada como porcentaje de la de Europa occidental. Las cifras que siguen son aproximadas y proceden de reconstrucciones con las cautelas de la ficha 11.01, pero **la forma de la curva es robusta** y es lo que importa.",
+            "Usaremos una **serie didáctica** del PIB real por habitante de España como porcentaje del de Europa occidental, en paridad de poder adquisitivo. El ejercicio mantiene la misma referencia geográfica y de precios. Los valores ilustran el cálculo y no reproducen una serie oficial. Para comparaciones empíricas hay que fijar los países, la ponderación y la edición de las reconstrucciones históricas.",
           ],
         },
         {
@@ -68,7 +68,7 @@ export default {
               color: "acento",
               grosor: 2.6,
               etiquetaEn: [2020, 89],
-              puntos: [[1950, 43], [1955, 48], [1959, 52], [1965, 66], [1970, 73], [1975, 79], [1980, 74], [1985, 70], [1990, 76], [1995, 78], [2000, 84], [2007, 93], [2010, 89], [2013, 86], [2019, 89], [2020, 89]],
+              puntos: [[1950, 43], [1955, 48], [1959, 52], [1960, 57], [1965, 66], [1970, 73], [1975, 79], [1980, 74], [1985, 70], [1986, 71], [1990, 76], [1995, 78], [2000, 84], [2007, 93], [2010, 89], [2013, 86], [2019, 89], [2020, 89]],
             },
             {
               nombre: "Europa",
@@ -85,24 +85,24 @@ export default {
             { x: 1986, y: 71, etiqueta: "CEE", guias: false },
             { x: 2007, y: 93, etiqueta: "2007", guias: false },
           ],
-          nota: "La curva tiene **cuatro tramos y ninguno es casual**. De 1950 a 1959, estancamiento en torno a la mitad del nivel europeo: es el coste de la autarquía. De 1959 a 1975, el ascenso más rápido de toda la serie, de **52 % a 79 %**, que es el desarrollismo. De 1975 a 1985 una **caída de nueve puntos**: la crisis del petróleo, la transición política y un ajuste que se aplazó. Y de 1986 en adelante, una recuperación con dos escalones y dos retrocesos, el último tras 2008. Obsérvese lo que enseña el conjunto: **los dos tramos de convergencia siguen a los dos momentos de apertura**, 1959 y 1986, y los dos retrocesos coinciden con crisis afrontadas sin margen de maniobra.",
+          nota: "En el ejercicio, la posición relativa sube del 43 % al 52 % entre 1950 y 1959 y alcanza el 79 % en 1975. Retrocede nueve puntos hasta 1985, recupera terreno hasta 2007 y vuelve a caer siete puntos hasta 2013. La coincidencia temporal con aperturas y crisis orienta la explicación histórica. Aislar el efecto causal de cada política requeriría una comparación adicional.",
         },
         {
           tipo: "tabla",
-          cabecera: ["Periodo", "Posición inicial", "Posición final", "Diferencial anual sobre Europa"],
+          cabecera: ["Periodo", "Posición inicial", "Posición final", "Crecimiento anual compuesto de la posición relativa"],
           filas: [
-            ["1960-1975 — desarrollismo", "57 %", "79 %", "+2,20 pp"],
-            ["1975-1985 — crisis y transición", "79 %", "70 %", "−1,20 pp"],
-            ["1985-2007 — integración europea", "70 %", "93 %", "+1,30 pp"],
-            { celdas: ["2007-2013 — crisis financiera", "93 %", "86 %", "−1,30 pp"], clase: "total" },
+            ["1960-1975 — desarrollismo", "57 %", "79 %", "+2,20 %"],
+            ["1975-1985 — crisis y transición", "79 %", "70 %", "−1,20 %"],
+            ["1985-2007 — integración europea", "70 %", "93 %", "+1,30 %"],
+            { celdas: ["2007-2013 — crisis financiera", "93 %", "86 %", "−1,30 %"], clase: "total" },
           ],
-          nota: "La primera fila da la medida del desarrollismo: **2,2 puntos anuales por encima de Europa durante quince años**. Si Europa occidental crecía al 4 % —su ritmo de la edad de oro según la ficha 11.05—, España crecía al **6,3 %**. Y las filas segunda y cuarta enseñan algo que se olvida: **la convergencia no es un derecho adquirido**. Diez años pueden borrar la mitad de lo ganado en quince, y eso ocurrió dos veces en el mismo medio siglo. La comparación entre la segunda y la tercera fila también es instructiva: el retroceso de la crisis del petróleo fue más rápido de lo que costó recuperarlo.",
+          nota: "La primera fila muestra cómo pasar del 57 % al 79 % de la referencia europea. La ganancia total es de **22 puntos porcentuales** y la tasa anual compuesta del cociente es (79/57) elevado a 1/15, menos uno, aproximadamente **2,20 %**. Si el PIB real por habitante europeo creciese un 4 % anual, el español crecería un 6,29 % anual (1,04 × 1,022 − 1). El diferencial sería de 2,29 puntos anuales. Las filas segunda y cuarta ilustran retrocesos.",
         },
         {
           tipo: "parrafos",
           items: [
-            "**Y ahora de dónde salió buena parte de aquel crecimiento del desarrollismo**, porque no fue todo mejora de eficiencia. En 1960 la agricultura ocupaba alrededor del **40 %** de los trabajadores españoles; hacia 1990 no llegaba al **8 %**. Trasladar personas de un sector de baja productividad a otro de productividad mucho mayor eleva la media agregada **sin que mejore nada dentro de ninguno de los dos**.",
-            "**La aritmética es la de la ficha 10.01, con el signo favorable.** Si la productividad agrícola es 40 y la del resto 140, mover diez puntos porcentuales del empleo del campo a la industria eleva la productividad media de **100 a 110**, un **10 %** de golpe. España repitió esa operación varias veces a lo largo de tres décadas, y ahí está una parte importante del milagro. La consecuencia es la que conviene retener: **ese motor se agota cuando el campo se vacía**, y a partir de entonces crecer exige mejorar dentro de cada sector, que es mucho más difícil. Es la misma advertencia que la ficha 11.05 hacía para toda Europa, y explica buena parte del problema de productividad que diagnostica la ficha 10.01.",
+            "**El cambio en la composición del empleo** contribuyó al aumento de la productividad agregada. Para aislar este mecanismo, supongamos que, inicialmente, la agricultura concentra el 40 % del empleo y el resto de las ramas el 60 %.",
+            "Con productividades sectoriales de 40 y 140, la media inicial es 0,40 × 40 + 0,60 × 140 = 100. Si el peso agrícola baja al 30 % y el resto sube al 70 %, la media pasa a 110. La **productividad agregada crece un 10 %** con productividades sectoriales constantes. Medir su contribución histórica exige datos de productividad y empleo por rama.",
           ],
         },
       ],
@@ -131,8 +131,8 @@ export default {
           items: [
             { t: "Atribuir el desarrollismo a la planificación del régimen", d: "Los Planes de Desarrollo llegaron después del giro de 1959 y su eficacia es muy discutida. Lo que desató el crecimiento fue la apertura al exterior —divisas del turismo, remesas de emigrantes e inversión extranjera— y el trasvase de trabajadores del campo a la industria, no la planificación indicativa." },
             { t: "Confundir crecimiento con mejora de eficiencia", d: "Buena parte del avance de los sesenta vino de mover gente de un sector de productividad 40 a otro de 140, lo que eleva la media un 10 % sin que mejore nada dentro de ninguno. Ese motor se agota cuando el campo se vacía, y a partir de ahí crecer exige mejorar dentro de cada sector, que es mucho más difícil." },
-            { t: "Presentar la autarquía como una opción defendible en su contexto", d: "La renta por habitante de 1935 no se recuperó hasta bien entrados los años cincuenta, y España pasó dos décadas estancada en torno a la mitad del nivel europeo mientras sus vecinos crecían. Es el mayor coste documentado de una decisión de política económica en la historia española contemporánea." },
-            { t: "Dar la convergencia por irreversible", d: "España perdió nueve puntos de posición relativa entre 1975 y 1985 y siete entre 2007 y 2013. En ambos casos, una década borró buena parte de lo ganado en quince o veinte años. Acercarse a Europa no es un derecho adquirido ni un proceso automático." },
+            { t: "Atribuir todo el retraso a una sola política", d: "La destrucción de la guerra, las restricciones exteriores y la autarquía condicionaron la recuperación. La trayectoria de la renta por sí sola no identifica la contribución de cada factor." },
+            { t: "Dar la convergencia por irreversible", d: "En la tabla se pierden nueve puntos entre 1975 y 1985 y siete entre 2007 y 2013. El crecimiento de la renta puede ser positivo y, a la vez, menor que el de la referencia." },
             { t: "Explicar la crisis española de los setenta solo por el petróleo", d: "El choque fue común a toda Europa y España lo sufrió peor porque coincidió con el final del franquismo y la transición: ningún gobierno en construcción podía imponer un ajuste. Se trasladó el encarecimiento a los precios internos y se sostuvo el empleo con deuda, y por eso los Pactos de la Moncloa llegan en 1977 y no en 1974." },
             { t: "Juzgar la reconversión industrial solo por el empleo destruido", d: "La comparación relevante no es con la situación previa sino con lo que habría ocurrido manteniendo sectores que no podían competir en un mercado abierto. Dicho esto, la crítica seria no es a la reconversión sino a su acompañamiento: sin política industrial que reconstruyera el tejido, las comarcas afectadas quedaron con cicatrices permanentes." },
             { t: "Tratar 1959 y 1986 como el mismo tipo de decisión", d: "El Plan de Estabilización fue un ajuste de urgencia con las reservas agotadas y sin ninguna red de compensación. La adhesión fue una decisión política de largo plazo, con fondos estructurales y ayudas de reconversión. Comparten mecanismo económico y difieren en margen de elección y en acompañamiento." },
@@ -166,12 +166,12 @@ export default {
         {
           tipo: "preguntas",
           items: [
-            { q: "¿Qué desató el crecimiento del desarrollismo?", a: "La apertura de 1959, no la planificación. El Plan de Estabilización devaluó la peseta, liberalizó parcialmente comercio e inversión extranjera y ordenó las cuentas, ante unas reservas prácticamente agotadas. A partir de ahí, las divisas del turismo, las remesas de casi dos millones de emigrantes y la inversión extranjera financiaron las importaciones de bienes de equipo." },
-            { q: "¿Cuánto creció España respecto a Europa entre 1960 y 1975?", a: "Pasó del 57 % al 79 % del nivel europeo, un diferencial de 2,2 puntos anuales. Si Europa occidental crecía al 4 % en su edad de oro, España lo hacía al 6,3 %. Es el tramo de convergencia más rápido de toda la serie española." },
-            { q: "¿Por qué una parte de ese crecimiento no fue mejora de eficiencia?", a: "Porque vino del trasvase de trabajadores del campo a la industria y los servicios: la agricultura pasó de ocupar el 40 % del empleo en 1960 a menos del 8 % en 1990. Mover diez puntos de empleo de un sector de productividad 40 a otro de 140 eleva la media agregada un 10 % sin que mejore nada dentro de ninguno de los dos." },
+            { q: "¿Qué factores favorecieron el crecimiento del desarrollismo?", a: "La apertura de 1959, la expansión de la demanda europea, las divisas del turismo y las remesas, la inversión extranjera y la reasignación sectorial del empleo." },
+            { q: "¿Cuánto creció España respecto a Europa entre 1960 y 1975?", a: "En la tabla se pasa del 57 % al 79 % de la referencia, un aumento de 22 puntos porcentuales. La tasa anual compuesta de la posición relativa es del 2,20 %. Para calcular el diferencial de tasas hace falta conocer también el crecimiento europeo." },
+            { q: "¿Puede subir la productividad media sin mejoras dentro de los sectores?", a: "Sí. En el ejemplo, reducir del 40 % al 30 % el empleo relativo del sector de productividad 40 y trasladarlo al de productividad 140 aumenta la media de 100 a 110." },
             { q: "¿Por qué España sufrió peor la crisis de los setenta?", a: "Porque el choque del petróleo coincidió con el final del franquismo y la transición, y ningún gobierno en construcción podía imponer el ajuste que la situación exigía. Se trasladó el encarecimiento a los precios internos y se sostuvo el empleo con endeudamiento, hasta que los Pactos de la Moncloa de 1977 repartieron el coste mediante un acuerdo amplio." },
             { q: "¿Qué aportó la adhesión de 1986 además de mercado?", a: "Fondos estructurales que financiaron una transformación de infraestructuras sin precedentes, y sobre todo un ancla institucional: la disciplina de reglas externas que ningún gobierno podía relajar unilateralmente. El coste fue una reconversión dura en siderurgia, naval y minería, concentrada en comarcas concretas." },
-            { q: "¿Es irreversible la convergencia con Europa?", a: "No. España perdió nueve puntos de posición relativa entre 1975 y 1985 y siete entre 2007 y 2013. En ambos casos una década borró buena parte de lo ganado en quince o veinte años, y en ambos el retroceso coincidió con una crisis afrontada sin margen de maniobra." },
+            { q: "¿Es irreversible la convergencia con Europa?", a: "La serie ilustrativa pierde nueve puntos de posición relativa entre 1975 y 1985 y siete entre 2007 y 2013. La convergencia puede revertirse." },
           ],
         },
       ],
@@ -183,7 +183,7 @@ export default {
           tipo: "test",
           items: [
             {
-              q: "¿Qué desató el crecimiento español de los años sesenta?",
+              q: "¿Qué cambio de política económica de 1959 facilitó el crecimiento posterior?",
               opciones: [
                 "La apertura al exterior de 1959, con turismo, remesas e inversión",
                 "El aumento de la población activa por la incorporación de las mujeres al mercado laboral",
@@ -192,14 +192,14 @@ export default {
               ],
               correcta: 0,
               porque: [
-                "La apertura al exterior del giro de 1959: devaluación, entrada de divisas, turismo, remesas e inversión extranjera. El Plan de Estabilización fue un ajuste de urgencia con las reservas agotadas, y lo que cambió el rumbo fue dejar entrar bienes, capital y turistas.",
-                "La incorporación femenina al empleo fue muy posterior y no explica el despegue de los sesenta.",
+                "El Plan de Estabilización de 1959 facilitó la apertura comercial y financiera. El turismo, las remesas y la inversión extranjera aportaron divisas durante la expansión posterior.",
+                "La evolución de la participación laboral femenina abarca varias décadas y no identifica una medida del Plan de Estabilización.",
                 "Los Planes llegaron después del giro de 1959 y su eficacia es muy discutida: atribuirles el crecimiento invierte el orden de los hechos.",
-                "La inversión de los años cincuenta se hizo en plena autarquía y con la renta todavía por debajo de 1935.",
+                "La inversión previa pudo contribuir al crecimiento, pero la pregunta se refiere al cambio de política de 1959.",
               ],
             },
             {
-              q: "Buena parte del avance de la productividad en los sesenta vino de mover trabajadores del campo a la industria. ¿Es una mejora de eficiencia?",
+              q: "En el ejemplo, se traslada empleo del campo a la industria manteniendo fija la productividad de cada sector. ¿Demuestra el aumento de la media una mejora dentro de las ramas?",
               opciones: [
                 "Sí, porque la industria incorporaba tecnología más avanzada",
                 "Sí: la productividad media del país subió",
@@ -215,18 +215,18 @@ export default {
               ],
             },
             {
-              q: "¿Puede darse por irreversible la convergencia de España con Europa?",
+              q: "A la vista de la tabla ilustrativa, ¿puede darse por irreversible la convergencia con Europa?",
               opciones: [
                 "Sí: la pertenencia a la Unión Europea garantiza la convergencia a largo plazo",
                 "Sí, salvo en periodos de recesión mundial",
-                "No: España perdió nueve puntos de posición relativa entre 1975 y 1985 y siete entre 2007 y 2013",
+                "No, el indicador cae nueve puntos entre 1975 y 1985 y siete entre 2007 y 2013",
                 "No, pero los retrocesos se han recuperado siempre en menos de cinco años",
               ],
               correcta: 2,
               porque: [
                 "La pertenencia facilita el proceso y no lo garantiza: hay miembros que llevan décadas sin acercarse.",
                 "No es solo cuestión del ciclo mundial: el retroceso de 1975-1985 tuvo causas en buena medida internas.",
-                "En ambos casos una década borró buena parte de lo ganado en las dos anteriores. La convergencia es un resultado, no una tendencia garantizada.",
+                "Las restas 79 − 70 y 93 − 86 muestran los dos retrocesos. La posición relativa depende de la evolución de ambas economías.",
                 "La recuperación de esos retrocesos llevó bastante más de cinco años.",
               ],
             },
