@@ -51,3 +51,21 @@ for(const [cmd,args,input] of [["python3",["-"],replica.py],["Rscript",["--vanil
   }
   console.log(cmd+" · Proyecto CNTR · 22 filas y 88 cifras coincidentes");
 }
+
+// Seatbelts. Contrastar ambos supuestos, los placebos y las cuatro ventanas.
+const {replica:cinturon,contrastes}=await import("../src/avanzado/replica20.js");
+for(const [cmd,args,input] of [["python3",["-"],cinturon.py],["Rscript",["--vanilla","-"],cinturon.R]]){
+  const res=spawnSync(cmd,args,{input,encoding:"utf8"});
+  assert.equal(res.status,0,res.stderr);
+  const filas=res.stdout.trim().split(/\r?\n/).slice(1);
+  assert.equal(filas.length,12);
+  for(const [i,fila] of filas.entries()){
+    const registro=contrastes[i];
+    const numeros=fila.trim().split(/\s+/).map(Number);
+    assert.equal(numeros.length,5);
+    ["inicio","n","aditivo","multiplicativo","relativo"].forEach((k,j)=>{
+      assert.ok(Math.abs(numeros[j]-registro[k])<1e-7,fila+" "+k);
+    });
+  }
+  console.log(cmd+" · Proyecto Seatbelts · 12 filas y 36 cifras coincidentes");
+}

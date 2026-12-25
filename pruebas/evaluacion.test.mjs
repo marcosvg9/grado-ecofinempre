@@ -40,7 +40,7 @@ test("Todas las materias admiten su bloque completo y cada opción conserva su e
     }
   }
   assert.equal(ids.size,indice.size);
-  assert.equal(indice.size,1021);
+  assert.equal(indice.size,1041);
 });
 
 test("El examen general equilibra los 31 bloques y no repite preguntas",()=>{

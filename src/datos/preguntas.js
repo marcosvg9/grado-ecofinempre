@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2292 preguntas de 309 fichas: 1271 abiertas y 1021 de test.
+   2332 preguntas de 309 fichas: 1291 abiertas y 1041 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -15913,6 +15913,24 @@ export default [
   "a": "Por ejemplo, cuando todas las personas tienen el mismo efecto."
  },
  {
+  "id": "20.01#2",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "¿Qué dato adicional permite pasar de un ATT conocido al ATE si conoces la cobertura?",
+  "a": "El efecto medio que experimentarían los no tratados al recibir la intervención. Se pondera por su proporción poblacional."
+ },
+ {
+  "id": "20.01#3",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "¿Cómo modelarías un curso que desplaza a competidores de otras empresas?",
+  "a": "Definiría resultados según la participación propia y la intensidad del programa en el mercado local. Compararía efectos directos e indirectos, delimitando los mercados entre los que supongo ausencia de interferencia."
+ },
+ {
   "id": "20.01#t0",
   "codigo": "20.01",
   "bloque": 20,
@@ -15957,6 +15975,50 @@ export default [
   ]
  },
  {
+  "id": "20.01#t2",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "Un tercio recibe la ayuda. El ATT es 12 puntos y el ATU es −3. ¿Cuánto vale el ATE?",
+  "a": "**2 puntos.** 12/3 − 3 × 2/3 = 2.",
+  "opciones": [
+   "4,5 puntos",
+   "12 puntos porcentuales",
+   "2 puntos",
+   "9 puntos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Da el mismo peso a dos grupos desiguales.",
+   "Es el efecto entre tratados.",
+   "12/3 − 3 × 2/3 = 2.",
+   "Suma los efectos sin ponderarlos."
+  ]
+ },
+ {
+  "id": "20.01#t3",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "El 65 % de tratados trabaja. Sin más información sobre su empleo en ausencia del programa, ¿cuál es la cota inferior del ATT?",
+  "a": "**−35 puntos.** El máximo contrafactual es el 100 %.",
+  "opciones": [
+   "−35 puntos",
+   "Cero en cualquier caso",
+   "−65 puntos",
+   "+65 puntos porcentuales"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El máximo contrafactual es el 100 %.",
+   "Exigiría una restricción de signo.",
+   "El mínimo se obtiene restando 100 a 65.",
+   "Es la cota superior."
+  ]
+ },
+ {
   "id": "20.02#0",
   "codigo": "20.02",
   "bloque": 20,
@@ -15973,6 +16035,24 @@ export default [
   "titulo": "Grafos causales dirigidos acíclicos (DAG)",
   "q": "¿Qué distingue mediador y confusor?",
   "a": "El primero transmite el efecto y el segundo actúa como causa común."
+ },
+ {
+  "id": "20.02#2",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "¿Por qué elegir controles según su capacidad predictiva puede inducir sesgo?",
+  "a": "Un predictor potente puede ser consecuencia del tratamiento o de un colisionador. Su utilidad para predecir no determina si cierra o abre caminos."
+ },
+ {
+  "id": "20.02#3",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "¿Puede una variable medida antes del programa ser un colisionador?",
+  "a": "Sí. Si dos causas previas de tratamiento y resultado confluyen en un indicador de admisión, seleccionar por ese indicador puede asociarlas aunque se midiera antes del programa."
  },
  {
   "id": "20.02#t0",
@@ -16019,6 +16099,50 @@ export default [
   ]
  },
  {
+  "id": "20.02#t2",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "En D ← X → M → Y, sin otros caminos, ¿qué ajuste bloquea la ruta de confusión?",
+  "a": "**X por sí sola.** X es un no colisionador en la ruta.",
+  "opciones": [
+   "Ninguno de los dos",
+   "X por sí sola",
+   "Solo ajustar por X y M a la vez",
+   "Condicionar en el resultado Y"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es una ruta abierta antes de ajustar.",
+   "X es un no colisionador en la ruta.",
+   "Un nodo intermedio basta.",
+   "Se perdería la comparación de resultados."
+  ]
+ },
+ {
+  "id": "20.02#t3",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "Si D → S ← U → Y y S → R, ¿qué puede ocurrir al seleccionar por R?",
+  "a": "**Se abre la vía por S.** Seleccionar por un descendiente puede abrirla.",
+  "opciones": [
+   "Se elimina necesariamente la asociación",
+   "Se bloquea la vía causal D → Y",
+   "Se elimina el efecto de U sobre Y",
+   "Se abre la vía por S"
+  ],
+  "correcta": 3,
+  "porque": [
+   "R es descendiente del colisionador.",
+   "No se ha especificado esa vía.",
+   "La flecha U → Y sigue presente.",
+   "Seleccionar por un descendiente puede abrirla."
+  ]
+ },
+ {
   "id": "20.03#0",
   "codigo": "20.03",
   "bloque": 20,
@@ -16035,6 +16159,24 @@ export default [
   "titulo": "Experimentos aleatorizados y cumplimiento",
   "q": "¿Qué cambia si se sortean centros?",
   "a": "La inferencia debe respetar la asignación y dependencia dentro de cada centro."
+ },
+ {
+  "id": "20.03#2",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "¿Puede un sorteo válido incumplir la exclusión?",
+  "a": "Sí. Una carta elegida al azar puede facilitar contactos laborales aunque el destinatario no asista. Seguiría siendo posible estudiar el efecto de enviar la carta."
+ },
+ {
+  "id": "20.03#3",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "¿Cómo influye la existencia de desafiantes en la primera etapa?",
+  "a": "La diferencia de participación es la proporción de cumplidores menos la de desafiantes. Una diferencia positiva no descarta que existan ambos tipos."
  },
  {
   "id": "20.03#t0",
@@ -16081,6 +16223,50 @@ export default [
   ]
  },
  {
+  "id": "20.03#t2",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "Se observa un 75 % de asistentes entre invitados y un 20 % entre controles. Bajo monotonía y sorteo válido, ¿qué fracción nunca asistiría?",
+  "a": "**25 %.** Es uno menos la asistencia con invitación.",
+  "opciones": [
+   "25 %",
+   "55 %",
+   "20 % de la muestra",
+   "80 % del total"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es uno menos la asistencia con invitación.",
+   "Es la fracción de cumplidores.",
+   "Asistirían siempre.",
+   "Incluye a quienes asistirían si se les invita."
+  ]
+ },
+ {
+  "id": "20.03#t3",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "Si se asignan aleatoriamente 16 centros con 200 alumnos cada uno, ¿qué se sorteó de forma independiente en un diseño Bernoulli por centro?",
+  "a": "**16 centros.** La aleatorización se realiza en ese nivel.",
+  "opciones": [
+   "3.200 alumnos individuales",
+   "200 expedientes por brazo",
+   "16 centros",
+   "Cada observación de seguimiento"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Comparten la asignación del centro.",
+   "No se asignan expedientes por separado.",
+   "La aleatorización se realiza en ese nivel.",
+   "Repetir mediciones no crea nuevos sorteos."
+  ]
+ },
+ {
   "id": "20.04#0",
   "codigo": "20.04",
   "bloque": 20,
@@ -16097,6 +16283,24 @@ export default [
   "titulo": "Diferencias en diferencias",
   "q": "¿Por qué fijar antes la escala?",
   "a": "El paralelismo en cambios absolutos y en tasas implica contrafactuales distintos."
+ },
+ {
+  "id": "20.04#2",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "¿Qué diferencia hay entre el efecto en un recuento y el efecto en el riesgo por viaje?",
+  "a": "El recuento refleja exposición y riesgo. Si cambia el número de pasajeros, el recuento puede variar aunque el riesgo individual se mantenga."
+ },
+ {
+  "id": "20.04#3",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "¿Qué implicaría que el tratamiento mejorase al control en la misma cuantía que al tratado?",
+  "a": "Con tendencias paralelas sin tratamiento, la doble diferencia sería cero. Detecta el efecto diferencial entre ambos y podría ocultar dos mejoras iguales."
  },
  {
   "id": "20.04#t0",
@@ -16143,6 +16347,50 @@ export default [
   ]
  },
  {
+  "id": "20.04#t2",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "El grupo tratado pasa de 200 a 210 y el control de 100 a 110. Con crecimiento proporcional común, ¿qué brecha en niveles resulta?",
+  "a": "**−10 unidades.** 210 − 200 × 1,10 = −10.",
+  "opciones": [
+   "Cero unidades",
+   "+10 unidades",
+   "−5 puntos porcentuales",
+   "−10 unidades"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el contraste aditivo.",
+   "Es el cambio observado en tratados.",
+   "Resta tasas en lugar de niveles.",
+   "210 − 200 × 1,10 = −10."
+  ]
+ },
+ {
+  "id": "20.04#t3",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "Se observa una doble diferencia de 7 puntos. Sin intervención el tratado habría crecido 3 puntos más que el control y no hay contagio. ¿Qué efecto queda?",
+  "a": "**4 puntos.** 7 − 3 = 4.",
+  "opciones": [
+   "10 puntos",
+   "4 puntos",
+   "7 puntos porcentuales",
+   "−3 puntos de efecto"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Suma el sesgo.",
+   "7 − 3 = 4.",
+   "Ignora la tendencia diferencial.",
+   "Solo recoge la corrección."
+  ]
+ },
+ {
   "id": "20.05#0",
   "codigo": "20.05",
   "bloque": 20,
@@ -16159,6 +16407,24 @@ export default [
   "titulo": "Estudios de eventos y adopción escalonada",
   "q": "¿Qué harías si hay anticipación?",
   "a": "Escogería una referencia anterior a las primeras respuestas y revisaría los controles disponibles."
+ },
+ {
+  "id": "20.05#2",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "¿Qué ocurre con la comparación frente a los todavía no tratados cuando entra la última cohorte y todos están tratados?",
+  "a": "El conjunto de comparación se vacía. Se necesitan unidades nunca tratadas, otro diseño o supuestos adicionales para extrapolar."
+ },
+ {
+  "id": "20.05#3",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "¿Qué presentarías junto al gráfico de efectos por horizonte?",
+  "a": "Número e identidad de cohortes, pesos, intervalo de incertidumbre y una estimación con composición estable. Señalaría el periodo base y la posible anticipación."
  },
  {
   "id": "20.05#t0",
@@ -16205,6 +16471,50 @@ export default [
   ]
  },
  {
+  "id": "20.05#t2",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "En 2025 una unidad recibe la política por primera vez y no hay anticipación. ¿Hasta qué año puede servir de control todavía sin tratar?",
+  "a": "**2024.** Es el último año sin exposición.",
+  "opciones": [
+   "2025 inclusive",
+   "2023 como máximo",
+   "2024",
+   "2026 si se controla por región"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ya está tratada.",
+   "Excluir 2024 requeriría justificar anticipación.",
+   "Es el último año sin exposición.",
+   "Un efecto fijo no elimina el tratamiento."
+  ]
+ },
+ {
+  "id": "20.05#t3",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "El efecto en una cohorte ya tratada crece en 6 unidades. La nueva tiene un efecto inicial de 4. Con tendencias paralelas, ¿qué arroja usar la antigua como control?",
+  "a": "**−2.** Se resta el aumento de 6 a la respuesta de 4.",
+  "opciones": [
+   "−2",
+   "4 unidades netas",
+   "10",
+   "6 unidades"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se resta el aumento de 6 a la respuesta de 4.",
+   "Ignora el efecto cambiante del control.",
+   "Suma los cambios.",
+   "Solo cuenta la cohorte antigua."
+  ]
+ },
+ {
   "id": "20.06#0",
   "codigo": "20.06",
   "bloque": 20,
@@ -16221,6 +16531,24 @@ export default [
   "titulo": "Regresión discontinua",
   "q": "¿Por qué permitir pendientes distintas?",
   "a": "La relación con la puntuación puede variar a ambos lados."
+ },
+ {
+  "id": "20.06#2",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "¿Por qué puede ser informativo un salto en la renta familiar previa a la solicitud?",
+  "a": "La beca actual no debería producirlo. Podría indicar composición discontinua, otra regla simultánea o una especificación local deficiente."
+ },
+ {
+  "id": "20.06#3",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "¿Qué significa un salto de participación casi nulo?",
+  "a": "La elegibilidad ofrece muy poca variación en el tratamiento. La razón de saltos puede resultar inestable y la evidencia sobre el efecto de participar será débil."
  },
  {
   "id": "20.06#t0",
@@ -16267,6 +16595,50 @@ export default [
   ]
  },
  {
+  "id": "20.06#t2",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "A la izquierda se estima 40 + 2(X − 60) y a la derecha 47 − (X − 60). ¿Qué salto hay en 60?",
+  "a": "**7 unidades.** 47 − 40 = 7.",
+  "opciones": [
+   "3 unidades",
+   "7 unidades",
+   "9 puntos de resultado",
+   "−7 unidades en el corte"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Compara pendientes en valor absoluto.",
+   "47 − 40 = 7.",
+   "Compara 60 con 59.",
+   "Invierte derecha menos izquierda."
+  ]
+ },
+ {
+  "id": "20.06#t3",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "Si el salto de participación es exactamente cero, ¿qué permite concluir el cociente de saltos?",
+  "a": "**Queda indefinido.** No se puede dividir entre cero.",
+  "opciones": [
+   "El efecto local es cero",
+   "La participación es universal",
+   "El efecto es igual al salto en el resultado",
+   "Queda indefinido"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No hay denominador distinto de cero.",
+   "Ambos lados pueden tener la misma tasa intermedia.",
+   "Eso requeriría un salto unitario.",
+   "No se puede dividir entre cero."
+  ]
+ },
+ {
   "id": "20.07#0",
   "codigo": "20.07",
   "bloque": 20,
@@ -16283,6 +16655,24 @@ export default [
   "titulo": "Control sintético",
   "q": "¿Qué revelan los placebos?",
   "a": "Si brechas de magnitud similar también aparecen donde no hubo intervención."
+ },
+ {
+  "id": "20.07#2",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "¿Por qué es peligroso incluir un donante que recibe inversión desviada desde la región tratada?",
+  "a": "Su trayectoria posterior incorpora un efecto de la misma política. Si mejora por esa desviación, el control sintético sobreestima el contrafactual del territorio tratado, manteniendo lo demás constante."
+ },
+ {
+  "id": "20.07#3",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "¿Qué diferencia hay entre el peso de una región y el de un predictor?",
+  "a": "El primero determina cuánto aporta la trayectoria regional al contrafactual. El segundo penaliza errores al ajustar una característica previa."
  },
  {
   "id": "20.07#t0",
@@ -16329,6 +16719,50 @@ export default [
   ]
  },
  {
+  "id": "20.07#t2",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "Las brechas previas son −3 y +4. ¿Cuál es la raíz del error cuadrático medio?",
+  "a": "**3,54.** Raíz de (9 + 16)/2.",
+  "opciones": [
+   "0,50",
+   "3,50 unidades",
+   "3,54",
+   "5,00 unidades"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la media con signo.",
+   "Es el error absoluto medio.",
+   "Raíz de (9 + 16)/2.",
+   "Falta dividir entre dos antes de extraer la raíz."
+  ]
+ },
+ {
+  "id": "20.07#t3",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "Entre nueve placebos válidos y la región tratada, solo un placebo supera su estadístico y no hay empates. ¿Qué fracción alcanza o supera el valor tratado, incluyéndolo?",
+  "a": "**2/10.** Cuenta el propio tratado y el placebo superior.",
+  "opciones": [
+   "2/10",
+   "1/9 de los casos",
+   "1/10",
+   "2/9 de los territorios"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Cuenta el propio tratado y el placebo superior.",
+   "Excluye al tratado.",
+   "Solo cuenta al placebo.",
+   "El conjunto completo tiene diez unidades."
+  ]
+ },
+ {
   "id": "20.08#0",
   "codigo": "20.08",
   "bloque": 20,
@@ -16345,6 +16779,24 @@ export default [
   "titulo": "Emparejamiento y soporte común",
   "q": "¿Qué informarías al descartar tratados?",
   "a": "Cuántos quedan fuera y qué características los distinguen."
+ },
+ {
+  "id": "20.08#2",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "¿Por qué no se debe elegir la tolerancia de emparejamiento buscando el mayor efecto?",
+  "a": "Usar el resultado para escoger el diseño induce selección de especificación. Conviene fijar las reglas por soporte y balance antes de comparar resultados."
+ },
+ {
+  "id": "20.08#3",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "¿Qué ocurre con la media ponderada y el tamaño efectivo si todos los pesos se duplican?",
+  "a": "Ambos se mantienen. En la media se duplica numerador y denominador. En el tamaño efectivo ambos se multiplican por cuatro."
  },
  {
   "id": "20.08#t0",
@@ -16391,6 +16843,50 @@ export default [
   ]
  },
  {
+  "id": "20.08#t2",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "Un control tiene propensión 0,8. ¿Qué peso recibe con la ponderación de controles para el ATT, antes de normalizar?",
+  "a": "**4.** 0,8/0,2 = 4.",
+  "opciones": [
+   "0,8",
+   "1,25",
+   "5 unidades de peso",
+   "4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la probabilidad, no el cociente.",
+   "Invierte la propensión.",
+   "Usa el inverso de la probabilidad de control.",
+   "0,8/0,2 = 4."
+  ]
+ },
+ {
+  "id": "20.08#t3",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "Se igualan las medias de edad después de emparejar. ¿Qué queda por comprobar?",
+  "a": "**Colas y otros predictores.** Una media no determina la distribución.",
+  "opciones": [
+   "La igualdad causal ya está demostrada",
+   "Colas y otros predictores",
+   "Que se eliminen todos los pesos distintos de uno",
+   "Solo el signo del resultado final"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Puede quedar confusión no observada.",
+   "Una media no determina la distribución.",
+   "El equilibrio puede necesitar ponderación.",
+   "Faltan diagnósticos del diseño."
+  ]
+ },
+ {
   "id": "20.09#0",
   "codigo": "20.09",
   "bloque": 20,
@@ -16407,6 +16903,24 @@ export default [
   "titulo": "Efectos heterogéneos y población objetivo",
   "q": "¿Por qué reservar una muestra de validación?",
   "a": "Permite evaluar diferencias descubiertas al explorar otros datos."
+ },
+ {
+  "id": "20.09#2",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "¿Qué diferencia hay entre un predictor del resultado y un modificador del efecto?",
+  "a": "El primero anticipa el nivel del desenlace. El segundo cambia el contraste entre tratamiento y alternativa en la escala elegida. Una variable puede predecir ambos niveles por igual."
+ },
+ {
+  "id": "20.09#3",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "¿Qué revisas si al ampliar el programa se duplica el número de alumnos por tutor?",
+  "a": "El tratamiento efectivo ha cambiado. Incluso con proporciones de alumnos idénticas, los efectos por perfil podrían variar. Probaría el nuevo formato a escala intermedia."
  },
  {
   "id": "20.09#t0",
@@ -16453,6 +16967,50 @@ export default [
   ]
  },
  {
+  "id": "20.09#t2",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "Dos efectos independientes tienen errores estándar de 3 y 4 puntos. ¿Qué error estándar tiene la diferencia?",
+  "a": "**5 puntos.** Raíz de 9 + 16.",
+  "opciones": [
+   "5 puntos",
+   "7 puntos porcentuales",
+   "1 punto",
+   "25 puntos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Raíz de 9 + 16.",
+   "Suma las desviaciones sin combinar varianzas.",
+   "Resta los errores estándar.",
+   "Es la varianza en puntos al cuadrado."
+  ]
+ },
+ {
+  "id": "20.09#t3",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "El 25 % de la población objetivo carece de soporte. Si su efecto plausible aumenta en 8 puntos, ¿cuánto cambia la proyección global?",
+  "a": "**2 puntos.** 0,25 × 8.",
+  "opciones": [
+   "8 puntos para todo el destino",
+   "6 puntos",
+   "2 puntos",
+   "No cambia la proyección"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El cambio solo afecta a una cuarta parte.",
+   "Aplica el peso cubierto.",
+   "0,25 × 8.",
+   "Se incluye la población completa."
+  ]
+ },
+ {
   "id": "20.10#0",
   "codigo": "20.10",
   "bloque": 20,
@@ -16469,6 +17027,24 @@ export default [
   "titulo": "Evaluación social de costes y beneficios",
   "q": "¿Qué oculta un VAN agregado positivo?",
   "a": "Puede haber colectivos perjudicados y efectos relevantes sin monetizar."
+ },
+ {
+  "id": "20.10#2",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "¿Cuándo contarías el ahorro de tiempo como un beneficio aunque no se reduzca el presupuesto?",
+  "a": "Cuando el tiempo liberado pueda dedicarse a una actividad valiosa. Justificaría el coste de oportunidad y distinguiría el beneficio social del ahorro financiero."
+ },
+ {
+  "id": "20.10#3",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "¿Cómo evitarías inflar el beneficio de una intervención con adopción parcial?",
+  "a": "Comprobaría si la estimación está expresada por usuario, por elegible o por persona invitada. Aplicaría el efecto al denominador que le corresponde y explicitaría cualquier extrapolación."
  },
  {
   "id": "20.10#t0",
@@ -16512,6 +17088,50 @@ export default [
    "El receptor obtiene la misma suma.",
    "Es una posición financiera.",
    "Se contabilizaría dos veces."
+  ]
+ },
+ {
+  "id": "20.10#t2",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "Un ensayo estima 4 minutos de ahorro por trámite elegible, incluidos quienes no usan la aplicación. Hay 1.500 elegibles y adopta el 60 %. ¿Cuántas horas se ahorran?",
+  "a": "**100 horas.** 1.500 × 4/60 = 100.",
+  "opciones": [
+   "60 horas",
+   "100 horas",
+   "6.000 horas anuales",
+   "166,67 horas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Multiplica de nuevo por la adopción.",
+   "1.500 × 4/60 = 100.",
+   "Son minutos.",
+   "Divide por la adopción sin cambiar la población."
+  ]
+ },
+ {
+  "id": "20.10#t3",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "La inversión es 900 €, el factor acumulado es 2, el coste anual 50 € y se ahorran 100 horas anuales. ¿Qué valoración hace cero el VAN?",
+  "a": "**5 €/h.** (900/2 + 50)/100 = 5.",
+  "opciones": [
+   "4,50 €/h",
+   "9,50 €/h",
+   "4 €/h",
+   "5 €/h"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta el mantenimiento.",
+   "Carga la inversión completa en cada año.",
+   "Resta el coste anual a la anualidad.",
+   "(900/2 + 50)/100 = 5."
   ]
  },
  {

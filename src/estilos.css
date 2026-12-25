@@ -421,3 +421,13 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .replicaTaller p { overflow-wrap:anywhere; }
 .replicaTaller .descargasAv { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .replicaTaller a { color:var(--acento); font-weight:600; }
+
+.contrasteCausal { margin:22px 0; }
+.contrasteCausal figcaption { font: 22px/1.2 var(--serif); }
+.contrasteCausal .accionesTaller button { min-height:40px; }
+.escalaCausal,.filaCausal { display:flex; flex-wrap:wrap; justify-content:space-between; margin:12px 0; font-size:14px; }
+.escalaCausal,.filaCausal b { font:14px var(--mono); }
+.escalaCausal { color:var(--tinta2); }
+.ejeCausal { position:relative; flex-basis:100%; height:18px; margin-top:5px; background:var(--papel); }
+.ejeCausal::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--tinta); }
+.ejeCausal i { position:absolute; inset-block:3px; min-width:1px; }

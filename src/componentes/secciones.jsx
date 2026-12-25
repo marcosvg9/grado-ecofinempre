@@ -1,3 +1,4 @@
+import Sensibilidad from "./Sensibilidad.jsx";
 import Seminario, { Replica } from "./Seminario.jsx";
 import React, { useState, useMemo } from "react";
 import { CODIGOS_CON_FICHA } from "../datos/fichas/index.js";
@@ -683,6 +684,7 @@ function Diario({ cuentas, operaciones, cierre }) {
 const REGISTRO = {
   seminario: Seminario,
   replica: Replica,
+  sensibilidad: Sensibilidad,
   parrafos: Parrafos,
   rejilla: Rejilla,
   pasos: Pasos,

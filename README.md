@@ -12,7 +12,9 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.021 preguntas de test y 1.271 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.041 preguntas de test y 1.291 preguntas abiertas de repaso.
+
+[Econometría causal](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/20) incluye diez seminarios y treinta ejercicios autocorregibles. El [proyecto de evaluación del cinturón](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/20.04) compara dos supuestos de tendencias, dos placebos y cuatro ventanas con la serie Seatbelts. Incluye datos y programas descargables en Python y R.
 
 [Economía laboral avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/21) incluye diez seminarios con ejercicios autocorregibles. El [proyecto de la CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.04) permite contrastar los cálculos con el laboratorio en R y Python y valorar el informe sobre diez puntos.
 

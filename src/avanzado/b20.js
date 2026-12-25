@@ -1,4 +1,6 @@
-export default [
+import seminarios from "./seminarios20.js";
+
+const temas = [
 {
   titulo: 'Resultados potenciales y efectos causales',
   nucleo: '¿Qué habría ganado la misma persona, en el mismo mes, sin asistir al curso?',
@@ -240,3 +242,9 @@ export default [
   fuentes: [['HM Treasury · The Green Book', 'https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026', 'Análisis social, descuento y sensibilidad.']]
 },
 ]
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});
