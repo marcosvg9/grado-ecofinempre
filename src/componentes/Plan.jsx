@@ -53,7 +53,7 @@ function TarjetaRepaso({ preguntas, repaso, estudiados, irARepaso }) {
   );
 }
 
-export default function Plan({ perfil, empresa, examenes=[], talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
+export default function Plan({ perfil, empresa, examenes=[], avanzados={}, talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
   const campoArchivo = useRef(null);
   const [vista, setVista] = useState("bloques");
   const [busqueda, setBusqueda] = useState("");
@@ -168,7 +168,7 @@ export default function Plan({ perfil, empresa, examenes=[], talleres={}, histor
             if (archivo) importar(archivo);
           }}
         />
-        {(hechos > 0 || examenes.length > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
+        {(hechos > 0 || Object.keys(avanzados).length>0 || examenes.length > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
           <button className="botonMini" style={{ marginLeft: 0 }} onClick={reiniciar}>
             Empezar de cero
           </button>

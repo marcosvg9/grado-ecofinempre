@@ -34,6 +34,17 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(Plan),/Abrir laboratorio/);
   assert.match(render(Bloque,{id:19}),/Huellas digitales/);
   assert.match(render(Laboratorio),/Prueba mixta/);
+  const avanzada=render(Laboratorio,{id:"avanzado"});
+  for(const bloque of [20,21,22,23,24,31]){
+    const id="avanzado/"+bloque;
+    assert.ok(avanzada.includes("#/laboratorio/"+id));
+    const pagina=render(Laboratorio,{id});
+    assert.match(pagina,/Ver solución sin puntuar/);
+    assert.doesNotMatch(pagina,/NaN|undefined|Infinity/);
+    for(const ext of ["py","R"])assert.ok(pagina.includes('download="caso-'+bloque+'.'+ext+'"'));
+    assert.ok(pagina.includes('download="'+bloque+'.csv"'));
+    assert.ok(pagina.includes("#/examen/"+bloque));
+  }
   assert.match(render(Laboratorio,{id:"examen"}),new RegExp("1 de "+CASOS.length));
   assert.match(render(Ruta),/Hacer la prueba de nivel/);
   const selector=render(Itinerarios,{id:"nivel"});

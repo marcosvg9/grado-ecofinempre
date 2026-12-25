@@ -14,9 +14,10 @@ const panel=lista=>diagnostico({examenes:lista},banco,"2026-12-24");
 test("Rutas de progreso, exámenes e intentos",()=>{
   assert.equal(parsearRuta("#/progreso").vista,"progreso");
   assert.equal(parsearRuta("#/examen").vista,"examen");
+  assert.equal(parsearRuta("#/examen/31").bloque,31);
   assert.equal(parsearRuta("#/examen/19").bloque,19);
   assert.equal(parsearRuta("#/examen/intento/"+inicio).intento,inicio);
-  for(const s of ["0","20","-1","1.01","intento/NaN","intento/0"])
+  for(const s of ["0","25","30","32","-1","1.01","intento/NaN","intento/0"])
     assert.equal(parsearRuta("#/examen/"+s).vista,"plan");
   assert.equal(parsearRuta("#/laboratorio/examen").vista,"laboratorio");
 });
@@ -39,14 +40,14 @@ test("Todas las materias admiten su bloque completo y cada opción conserva su e
     }
   }
   assert.equal(ids.size,indice.size);
-  assert.equal(indice.size,769);
+  assert.equal(indice.size,897);
 });
 
-test("El examen general equilibra los 19 bloques y no repite preguntas",()=>{
+test("El examen general equilibra los 25 bloques y no repite preguntas",()=>{
   for(const cantidad of tamanos(0)){
     const e=crear({bloque:0,cantidad});
     assert.equal(new Set(e.items.map(i=>i.id)).size,cantidad);
-    for(const {id} of BLOQUES)assert.equal(e.items.filter(i=>indice.get(i.id).bloque===id).length,cantidad/19);
+    for(const {id} of BLOQUES)assert.equal(e.items.filter(i=>indice.get(i.id).bloque===id).length,cantidad/BLOQUES.length);
   }
 });
 test("Cada vuelta del examen de bloque cubre antes las fichas diferentes",()=>{
@@ -119,7 +120,7 @@ test("No entran respuestas, ids, fechas, órdenes, duplicados ni notas inventada
   for(const mod of [{id:"constructor"},{id:"1.01#t0"},{id:"3.01#t003"},{r:18},{orden:[1,1,2,3]},{marca:1},{id:otros[0].id}]){
     assert.equal(validarExamenes([{...e,items:[{...x,...mod},...otros]}]).descartados,1);
   }
-  for(const mod of [{limite:-1},{pos:5},{inicio:1.5},{fin:inicio-1},{fin:inicio+300001},{bloque:20}]){
+  for(const mod of [{limite:-1},{pos:5},{inicio:1.5},{fin:inicio-1},{fin:inicio+300001},{bloque:25}]){
     assert.equal(validarExamenes([{...e,...mod}]).descartados,1);
   }
   const imp=validarProgreso(JSON.stringify({repaso:{},examenes:[{...e,nota:10},e,null]}));

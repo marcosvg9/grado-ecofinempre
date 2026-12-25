@@ -3,7 +3,8 @@ import {ETAPAS} from "../arlanza.js";
 import React from "react";
 import BloqueContenido, { enLinea } from "./secciones.jsx";
 import { porId } from "../practica.js";
-import { NIVELES } from "../datos/temario.js";
+import { NIVELES,TEMAS } from "../datos/temario.js";
+const TEMAS_AVANZADOS=new Set(TEMAS.filter(t=>t.area==="avance").map(t=>t.codigo));
 
 export default function Ficha({ ficha, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
   const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
@@ -40,6 +41,7 @@ export default function Ficha({ ficha, rutaPersonal, estudiado, alternar, volver
         </p>
       )}
 
+      {TEMAS_AVANZADOS.has(ficha.codigo)&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}><span>Datos reales · R y Python</span><b>Simulador del bloque →</b></a>}
       {caso && <a className="abrirPractica" href={"#/laboratorio/"+caso.id}>
         <span>{caso.objetivo}</span><b>Practicar en el laboratorio →</b>
       </a>}

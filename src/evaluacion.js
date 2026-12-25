@@ -6,7 +6,7 @@ import {TALLERES} from "./coyuntura.js";
 export const MAX_HISTORIAL=60;
 export const nombreBloque=id=>BLOQUES.find(b=>b.id===id)?.nombre||"Examen general";
 export const tamanos=bloque=>{
-  if(!bloque)return [19,38,57,95];
+  if(!bloque)return [1,2,3,5].map(n=>n*BLOQUES.length);
   const n=BLOQUES.find(b=>b.id===bloque)?.temas.reduce((s,_,i)=>s+estructura[bloque+"."+String(i+1).padStart(2,"0")].length,0);
   return n?[5,10,20,30].filter(x=>x<n).concat(n):[];
 };
@@ -35,7 +35,7 @@ function repartir(lista,campo,rnd){
   return resultado;
 }
 
-export function preparar(indice,{bloque=0,cantidad=38,limite=0,falladas=null},inicio=Date.now(),rnd=Math.random){
+export function preparar(indice,{bloque=0,cantidad=2*BLOQUES.length,limite=0,falladas=null},inicio=Date.now(),rnd=Math.random){
   const elegibles=[...indice.values()].filter(p=>!bloque||p.bloque===bloque);
   const lista=falladas ? mezclar(falladas.map(id=>indice.get(id)),rnd) :
     repartir(elegibles,bloque?"codigo":"bloque",rnd).slice(0,cantidad);
@@ -82,9 +82,9 @@ export function puntuar(e,indice){
 
 function validarIntento(e){
   if(!e||!Number.isSafeInteger(e.inicio)||e.inicio<1||e.inicio>253402300799999||
-    !Number.isInteger(e.bloque)||e.bloque<0||e.bloque>BLOQUES.length||
-    !Number.isInteger(e.limite)||e.limite<0||e.limite>14400||
-    typeof e.reintento!=="boolean"||!Array.isArray(e.items)||e.items.length<1||e.items.length>95||
+    !Number.isInteger(e.bloque)||(e.bloque!==0&&!BLOQUES.some(b=>b.id===e.bloque))||
+    !Number.isInteger(e.limite)||e.limite<0||e.limite>Math.max(14400,120*5*BLOQUES.length)||
+    typeof e.reintento!=="boolean"||!Array.isArray(e.items)||e.items.length<1||e.items.length>Math.max(95,5*BLOQUES.length)||
     !Number.isInteger(e.pos)||e.pos<0||e.pos>=e.items.length||
     (e.fin!==null&&(!Number.isSafeInteger(e.fin)||e.fin<e.inicio||e.fin>vence(e)||e.fin>253402300799999)))return null;
   const vistos=new Set(),items=[];

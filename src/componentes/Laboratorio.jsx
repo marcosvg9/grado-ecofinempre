@@ -2,6 +2,7 @@ import {pasosDeRuta,porItinerario} from "../itinerarios.js";
 import {TEMAS} from "../datos/temario.js";
 import DatosReales from "./DatosReales.jsx";
 import {TALLERES} from "../coyuntura.js";
+import Avanzado from "./Avanzado.jsx";
 import Arlanza from "./Arlanza.jsx";
 import React,{useState} from "react";
 import {CASOS,porId,correcta,reto,numero,nivelDe,recomendar,fmt,fechaLocal} from "../practica.js";
@@ -24,10 +25,11 @@ export function Invitacion({historial,perfil,estudiados}){
     <div className="atajos"><a className="boton" href="#/laboratorio">Abrir laboratorio →</a>
       <a href={ruta?"#/ruta/"+ruta.id:"#/ruta/nivel"}>{ruta?"Mi itinerario":"Prueba de nivel e itinerarios"}</a>
       <a href="#/laboratorio/datos">Datos reales · INE, Eurostat y Banco de España</a>
+      <a href="#/laboratorio/avanzado">Especialización · Simuladores con R y Python</a>
       <a href="#/laboratorio/arlanza">Dirigir Arlanza durante cinco años</a></div>
   </section>;
 }
-function Seleccion({historial,rutaPersonal,talleres}){
+function Seleccion({historial,rutaPersonal,talleres,avanzados}){
   const hoy=fechaLocal();
   const dominados=CASOS.filter(c=>nivelDe(historial[c.id],hoy)==="Dominado").length;
   return <main className="envoltorio laboratorio">
@@ -38,6 +40,7 @@ function Seleccion({historial,rutaPersonal,talleres}){
       <span><b>Datos reales →</b>Resuelve casos con cifras del INE, Eurostat y el Banco de España. Descarga las series y comprueba tus cálculos.</span>
       <strong>{Object.keys(talleres).length} / {TALLERES.length}<small>casos intentados</small></strong>
     </a>
+    <a className="portadaDatos portadaAv" href="#/laboratorio/avanzado"><span><b>Especialización aplicada →</b>Seis simuladores con datos reales. Descarga cada escenario en R y Python.</span><strong>{Object.keys(avanzados).length} / 6<small>casos intentados</small></strong></a>
     <div className="destinosLab">
       <a href="#/laboratorio/arlanza"><b>Distribuciones Arlanza →</b>Dirige la empresa durante cinco años y comprueba el efecto de tus decisiones en la caja.</a>
       {rutaPersonal?<a href={"#/ruta/"+rutaPersonal.id}><b>Mi itinerario →</b>{rutaPersonal.titulo}. Consulta tu diagnóstico y los pasos que te quedan.</a>:<a href="#/ruta/nivel"><b>Prueba de nivel →</b>Elige un itinerario y descubre por dónde empezar en seis preguntas.</a>}
@@ -136,11 +139,12 @@ function Examen({anotar}){
   </section>;
 }
 
-export default function Laboratorio({id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller}){
+export default function Laboratorio({id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
+  if(id==="avanzado"||id?.startsWith("avanzado/"))return <Avanzado id={id.split("/")[1]} historial={avanzados} guardar={anotarAvanzado}/>;
   if(id==="datos"||id?.startsWith("datos/"))return <DatosReales id={id.split("/")[1]} historial={talleres} guardar={anotarTaller}/>;
   if(id==="arlanza")return <Arlanza escenario={empresa} guardar={guardarEmpresa}/>;
   const examen=id==="examen",c=porId[id];
-  if(!examen&&!c)return <Seleccion talleres={talleres} historial={historial} rutaPersonal={rutaPersonal}/>;
+  if(!examen&&!c)return <Seleccion avanzados={avanzados} talleres={talleres} historial={historial} rutaPersonal={rutaPersonal}/>;
   const h=historial[id],nivel=nivelDe(h,fechaLocal());
   const siguiente=CASOS[CASOS.indexOf(c)+1];
   return <main className="envoltorio laboratorio estrecho">

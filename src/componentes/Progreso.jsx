@@ -26,7 +26,7 @@ function Consejo({datos:d}){
     propuesta=<><h2>{escaso.nombre}</h2><p>Has leído {escaso.leidas} de {escaso.temas.length} fichas. Para valorar el resultado faltan al menos {5-escaso.n} preguntas nuevas.</p>
       <a href={"#/examen/"+escaso.id}>Preparar examen del bloque →</a></>;
   }else propuesta=<><h2>{d.notas.length?"Comprueba tu evolución":"Obtén tu primer diagnóstico"}</h2>
-    <p>Un examen general de 95 preguntas cubre cinco por bloque. También puedes empezar con una prueba breve de una materia.</p><a href="#/examen">Elegir examen →</a></>;
+    <p>Un examen general de {5*BLOQUES.length} preguntas cubre cinco por bloque. También puedes empezar con una prueba breve de una materia.</p><a href="#/examen">Elegir examen →</a></>;
   return <section className="consejoEx"><div><p className="eyebrow">Próximo paso</p>{propuesta}</div>
     <div><p className="eyebrow">Fortalezas</p>
       {!mejor?<p>Con cinco preguntas distintas en un bloque y al menos un 80 % de aciertos, aparecerá aquí.</p>:
@@ -88,6 +88,7 @@ function Bloques({filas}){
         {f.practicas.map(c=><a key={c.id} href={"#/laboratorio/"+c.id}>Práctica · {c.titulo} · {c.nivel} →</a>)}
         <div className="opcionesLab">
           <a className="boton" href={"#/examen/"+f.id}>Examinarme del bloque</a>
+          {f.area==="avance"&&<a href={"#/laboratorio/avanzado/"+f.id}>Simular con datos reales →</a>}
           <a href={"#/bloque/"+f.id}>Ver fichas →</a>
         </div>
       </div>
@@ -122,6 +123,12 @@ export default function Progreso({estado,banco}){
         <strong>{c.h?c.h.mejor+" / 4":"—"} →</strong>
       </a>)}</div>
     </section>
+    <section className="panelLab"><h2>Especialización aplicada</h2>
+      <p>Tres cálculos y una pregunta de interpretación por caso. Los ensayos con la solución abierta quedan fuera de la nota.</p>
+      <div className="entregas">{BLOQUES.filter(b=>b.area==="avance").map(b=>{
+        const h=estado.avanzados?.[b.id];
+        return <a key={b.id} href={"#/laboratorio/avanzado/"+b.id}><span>{b.nombre}<small>{h?`Último resultado ${h.ultimo}/4 · ${h.intentos} intentos`:"Sin intentos"}</small></span><strong>{h?h.mejor+" / 4":"—"} →</strong></a>;
+      })}</div></section>
     <Historial lista={d.terminados} indice={indice}/>
     <p className="nota">Este panel usa los datos de este navegador y hasta 60 intentos de examen. Para llevarlos a otro dispositivo, usa «Exportar progreso» e «Importar progreso» en <a href="#/">Plan</a>.</p>
   </main>;

@@ -1,3 +1,6 @@
+import {BLOQUES} from "./datos/temario.js";
+const ids=new Set(BLOQUES.map(b=>b.id));
+
 /* Enrutado por hash, sin dependencias.
 
      #/                el plan
@@ -39,10 +42,13 @@ export function parsearRuta(hash) {
   }
 
   if (h === "progreso" || h === "examen") return {vista:h};
-  const materia=/^examen\/([1-9]|1\d)$/.exec(h);
-  if(materia)return {vista:"examen",bloque:Number(materia[1])};
+  const materia=/^examen\/([1-9]\d?)$/.exec(h);
+  if(materia&&ids.has(+materia[1]))return {vista:"examen",bloque:Number(materia[1])};
   const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
   if(intento)return {vista:"examen",intento:Number(intento[1])};
+  if(h==="laboratorio/avanzado")return {vista:"laboratorio",id:"avanzado"};
+  const avanzado=/^laboratorio\/avanzado\/(\d{2})$/.exec(h);
+  if(avanzado&&BLOQUES.some(b=>b.id===+avanzado[1]&&b.area==="avance"))return {vista:"laboratorio",id:"avanzado/"+avanzado[1]};
   if (h === "laboratorio") return { vista: "laboratorio" };
   const lab = /^laboratorio\/(examen|arlanza|datos(?:\/[a-z]+)?|\d{1,2}\.\d{2})$/.exec(h);
   if (lab) return { vista: "laboratorio", id: lab[1] };

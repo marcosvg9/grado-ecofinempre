@@ -1,6 +1,12 @@
 # Grado autodidacta · Laboratorio
 
-La edición de estudio contiene 193 temas en 19 bloques, 15 prácticas, ocho casos con datos reales, cinco itinerarios y el caso transversal de Arlanza. Abre el HTML autónomo con un navegador moderno o usa la compilación habitual en GitHub Pages. El HTML incorpora todos los materiales de estudio y funciona sin instalar dependencias. Los enlaces bibliográficos requieren conexión. Si el navegador restringe Web Crypto en archivos locales, las tres demostraciones requieren HTTPS o localhost. En ese caso las lecturas y los ejercicios de razonamiento siguen disponibles.
+La edición de estudio contiene 257 temas en 25 bloques, 15 prácticas, ocho talleres de coyuntura, seis simuladores de especialización con datos reales, cinco itinerarios y el caso transversal de Arlanza. Abre el HTML autónomo con un navegador moderno o usa la compilación habitual en GitHub Pages. El HTML incorpora todos los materiales de estudio y funciona sin instalar dependencias. Los enlaces bibliográficos requieren conexión. Si el navegador restringe Web Crypto en archivos locales, las tres demostraciones requieren HTTPS o localhost. En ese caso las lecturas y los ejercicios de razonamiento siguen disponibles.
+
+## Especialización aplicada
+
+En [los seis simuladores](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/avanzado), cambia dos parámetros, explora el gráfico o su tabla y calcula tres magnitudes. Una cuarta pregunta evalúa la interpretación. «Ver solución sin puntuar» permite explorar sin registrar intentos. Tras corregir, «Nuevo intento» borra las respuestas y conserva la mejor nota. Las 64 fichas enlazan con el caso de su bloque y contienen ejemplos didácticos adicionales.
+
+El [manual de reproducción en R y Python](practicas/avanzado/README.md) identifica las fuentes, los parámetros y las cifras iniciales. La comprobación de los 460 escenarios se ejecuta con `npm run contrastar`.
 
 ## Por dónde empezar
 
@@ -10,7 +16,7 @@ Cada itinerario evalúa tres temas con dos preguntas por tema. La etiqueta de ni
 
 ## Exámenes y progreso
 
-En **Exámenes** puedes elegir un bloque o una prueba general de 19, 38, 57 o 95 preguntas. La prueba general reparte las preguntas por igual entre los 19 bloques. Dentro de cada bloque se alternan los temas antes de repetirlos.
+En **Exámenes** puedes elegir un bloque o una prueba general de 25, 50, 75 o 125 preguntas. La prueba general reparte las preguntas por igual entre los 25 bloques. Dentro de cada bloque se alternan los temas antes de repetirlos.
 
 El tiempo elegido por pregunta se suma en un reloj común que sigue corriendo aunque cierres la página. También puedes hacerlo sin límite. Puedes marcar dudas y volver a ellas antes de entregar. La nota es diez veces la proporción de aciertos. Los errores y los blancos valen cero. Tras entregar puedes consultar las explicaciones, abrir la ficha y practicar los fallos y los blancos sin límite de tiempo.
 
@@ -117,4 +123,4 @@ npm run portatil
 
 El último comando crea la versión autónoma en dist. Para desarrollo interactivo usa npm run dev. El despliegue existente de GitHub Pages utiliza npm run build. No hace falta publicar la edición autónoma junto al sitio.
 
-Las pruebas comprueban las fórmulas, el grafo, la integridad de las fichas, el cálculo de escenarios, la lectura del progreso, las exportaciones CSV y el renderizado estático. Incluyen 729 combinaciones de decisiones y tasas en Arlanza y 616 selecciones en los casos con datos reales. Si incorporas otra edición de los datos, revisa las fechas, los casos y las pruebas y usa `node herramientas/datos-reales.mjs` para regenerar los CSV y sus fuentes. Si modificas de forma deliberada los valores iniciales, regenera los ejemplos con `GENERAR_EJEMPLOS=1 node --test pruebas/vistas.test.mjs` desde la raíz del proyecto y comprueba los resultados en R y Python. Consulta el [registro de revisión de las 193 fichas](revision/README.md) para ver las comprobaciones y sus límites. Antes de publicar, comprueba el recorrido en móvil y escritorio, incluida la descarga de CSV, la entrega de la prueba y la restauración de una copia de avance.
+Las pruebas comprueban las fórmulas, el grafo, la integridad de las fichas, el cálculo de escenarios, la lectura del progreso, las exportaciones CSV y el renderizado estático. Incluyen 729 combinaciones de decisiones y tasas en Arlanza y 616 selecciones en los casos con datos reales. Si incorporas otra edición de los datos, revisa las fechas, los casos y las pruebas y usa `node herramientas/datos-reales.mjs` para regenerar los CSV y sus fuentes. Si modificas de forma deliberada los valores iniciales, regenera los ejemplos con `GENERAR_EJEMPLOS=1 node --test pruebas/vistas.test.mjs` desde la raíz del proyecto y comprueba los resultados en R y Python. Consulta el [registro de revisión de las 257 fichas](revision/README.md) para ver las comprobaciones y sus límites. Antes de publicar, comprueba el recorrido en móvil y escritorio, incluida la descarga de CSV, la entrega de la prueba y la restauración de una copia de avance.

@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   1788 preguntas de 193 fichas: 1019 abiertas y 769 de test.
+   2044 preguntas de 257 fichas: 1147 abiertas y 897 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -15895,6 +15895,3230 @@ export default [
   ]
  },
  {
+  "id": "20.01#0",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "¿Qué dato falta para cada tratado?",
+  "a": "Su ingreso en el mismo periodo sin el curso."
+ },
+ {
+  "id": "20.01#1",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "¿Cuándo coinciden ATE y ATT?",
+  "a": "Por ejemplo, cuando todas las personas tienen el mismo efecto."
+ },
+ {
+  "id": "20.01#t0",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "¿Qué parámetro interesa para valorar a quienes ya hicieron el curso?",
+  "a": "**ATT.** Promedia los efectos en quienes recibieron el tratamiento.",
+  "opciones": [
+   "ATT",
+   "ATE",
+   "Media tratada",
+   "Brecha bruta"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Promedia los efectos en quienes recibieron el tratamiento.",
+   "Incluye a toda la población.",
+   "Falta el contrafactual.",
+   "Puede incluir selección."
+  ]
+ },
+ {
+  "id": "20.01#t1",
+  "codigo": "20.01",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Resultados potenciales y efectos causales",
+  "q": "Con una brecha de 90 € y selección de −20 €, ¿cuánto vale el ATT?",
+  "a": "**110 €.** 90 − (−20) = 110.",
+  "opciones": [
+   "70 €",
+   "90 €",
+   "110 €",
+   "−20 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Has sumado la selección.",
+   "Ignoras la selección.",
+   "90 − (−20) = 110.",
+   "Ese es el componente de selección."
+  ]
+ },
+ {
+  "id": "20.02#0",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "¿Cómo representarías una retroalimentación?",
+  "a": "Separa los momentos, por ejemplo salario hoy, formación mañana y salario futuro."
+ },
+ {
+  "id": "20.02#1",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "¿Qué distingue mediador y confusor?",
+  "a": "El primero transmite el efecto y el segundo actúa como causa común."
+ },
+ {
+  "id": "20.02#t0",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "En D ← X → Y, ¿qué papel tiene X?",
+  "a": "**Confusor.** Es causa común.",
+  "opciones": [
+   "Mediador",
+   "Confusor",
+   "Colisionador",
+   "Resultado final"
+  ],
+  "correcta": 1,
+  "porque": [
+   "D no causa X.",
+   "Es causa común.",
+   "Las flechas salen de X.",
+   "El resultado es Y."
+  ]
+ },
+ {
+  "id": "20.02#t1",
+  "codigo": "20.02",
+  "bloque": 20,
+  "nivel": 3,
+  "titulo": "Grafos causales dirigidos acíclicos (DAG)",
+  "q": "Si D → M → Y es la única ruta, ¿qué bloquea ajustar por M?",
+  "a": "**El efecto total.** Todo el efecto pasa por M.",
+  "opciones": [
+   "La selección inicial",
+   "Una causa común",
+   "Una vía inversa",
+   "El efecto total"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No figura aquí.",
+   "M es consecuencia de D.",
+   "Las flechas avanzan hacia Y.",
+   "Todo el efecto pasa por M."
+  ]
+ },
+ {
+  "id": "20.03#0",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "¿Qué estima directamente el sorteo?",
+  "a": "El efecto de recibir la oferta."
+ },
+ {
+  "id": "20.03#1",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "¿Qué cambia si se sortean centros?",
+  "a": "La inferencia debe respetar la asignación y dependencia dentro de cada centro."
+ },
+ {
+  "id": "20.03#t0",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "Un invitado rechaza la plaza. ¿Dónde cuenta para la ITT?",
+  "a": "**Entre invitados.** Se conserva el sorteo.",
+  "opciones": [
+   "Entre controles",
+   "Fuera del estudio",
+   "Entre invitados",
+   "En ambos grupos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Cambiaría la asignación.",
+   "Seleccionaría por cumplimiento.",
+   "Se conserva el sorteo.",
+   "Duplicaría su observación."
+  ]
+ },
+ {
+  "id": "20.03#t1",
+  "codigo": "20.03",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Experimentos aleatorizados y cumplimiento",
+  "q": "La ITT son 6 puntos y la asistencia aumenta 50 puntos. ¿Qué cociente resulta?",
+  "a": "**12 puntos.** 0,06/0,50 = 0,12.",
+  "opciones": [
+   "12 puntos",
+   "3 puntos",
+   "6 puntos",
+   "56 puntos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,06/0,50 = 0,12.",
+   "Has multiplicado.",
+   "Es la ITT.",
+   "Sumar mezcla dos resultados."
+  ]
+ },
+ {
+  "id": "20.04#0",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "¿Qué sesgo introduce una mejora exclusiva del control?",
+  "a": "Al restar un crecimiento excesivo, el efecto estimado se reduce."
+ },
+ {
+  "id": "20.04#1",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "¿Por qué fijar antes la escala?",
+  "a": "El paralelismo en cambios absolutos y en tasas implica contrafactuales distintos."
+ },
+ {
+  "id": "20.04#t0",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "Una variable cae 9 unidades en tratados y 4 en controles. ¿Cuál es la doble diferencia?",
+  "a": "**−5.** −9 − (−4) = −5.",
+  "opciones": [
+   "−13",
+   "+5",
+   "−9",
+   "−5"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Sumas las dos caídas.",
+   "Inviertes los grupos.",
+   "Omites el control.",
+   "−9 − (−4) = −5."
+  ]
+ },
+ {
+  "id": "20.04#t1",
+  "codigo": "20.04",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Diferencias en diferencias",
+  "q": "¿Qué amenaza la identificación aunque las tendencias previas coincidan?",
+  "a": "**Un choque local simultáneo.** Se confunde con el tratamiento.",
+  "opciones": [
+   "Distinto nivel inicial",
+   "Un choque local simultáneo",
+   "Una diferencia fija entre grupos",
+   "Un aumento aditivo común"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Una brecha fija se elimina.",
+   "Se confunde con el tratamiento.",
+   "Desaparece al diferenciar.",
+   "Se cancela en la segunda resta."
+  ]
+ },
+ {
+  "id": "20.05#0",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "¿Por qué puede cambiar la mezcla de cohortes?",
+  "a": "Las reformas recientes carecen de seguimiento largo."
+ },
+ {
+  "id": "20.05#1",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "¿Qué harías si hay anticipación?",
+  "a": "Escogería una referencia anterior a las primeras respuestas y revisaría los controles disponibles."
+ },
+ {
+  "id": "20.05#t0",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "El tratamiento empieza en 2022 con datos anuales. ¿Qué k corresponde a 2024?",
+  "a": "**2.** 2024 − 2022 = 2.",
+  "opciones": [
+   "2",
+   "3",
+   "−2",
+   "1"
+  ],
+  "correcta": 0,
+  "porque": [
+   "2024 − 2022 = 2.",
+   "El inicio es cero.",
+   "El signo indica un periodo anterior.",
+   "Corresponde a 2023."
+  ]
+ },
+ {
+  "id": "20.05#t1",
+  "codigo": "20.05",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Estudios de eventos y adopción escalonada",
+  "q": "¿Qué grupo conviene evitar como control si hay efectos persistentes?",
+  "a": "**Ya tratados.** Su trayectoria ya incorpora la política.",
+  "opciones": [
+   "Nunca expuestos comparables",
+   "Futuros tratados sin anticipación",
+   "Regiones exentas comparables",
+   "Ya tratados"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Podrían seguir la tendencia pertinente.",
+   "Aún pueden aportar controles.",
+   "Pueden servir si no hay contagio.",
+   "Su trayectoria ya incorpora la política."
+  ]
+ },
+ {
+  "id": "20.06#0",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "¿Qué sugiere una acumulación justo sobre el corte?",
+  "a": "Posible manipulación o redondeo de la puntuación que requiere investigar la regla."
+ },
+ {
+  "id": "20.06#1",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "¿Por qué permitir pendientes distintas?",
+  "a": "La relación con la puntuación puede variar a ambos lados."
+ },
+ {
+  "id": "20.06#t0",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "Si la participación salta de cero a uno por regla exacta, ¿qué diseño corresponde?",
+  "a": "**Nítido.** El corte determina el tratamiento.",
+  "opciones": [
+   "Difuso",
+   "Aleatorio simple",
+   "Nítido",
+   "Control sintético"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El cumplimiento es completo.",
+   "Asigna la puntuación.",
+   "El corte determina el tratamiento.",
+   "No se combinan donantes."
+  ]
+ },
+ {
+  "id": "20.06#t1",
+  "codigo": "20.06",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Regresión discontinua",
+  "q": "El resultado salta 4 unidades y la participación 0,25. ¿Qué efecto local se estima?",
+  "a": "**16.** 4/0,25 = 16.",
+  "opciones": [
+   "1",
+   "16",
+   "4",
+   "0,0625"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Has multiplicado.",
+   "4/0,25 = 16.",
+   "Es el salto del resultado sin ajustar por participación.",
+   "El cociente está invertido."
+  ]
+ },
+ {
+  "id": "20.07#0",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "¿Qué ocurre si todos los donantes están por debajo del tratado?",
+  "a": "Una media convexa no puede alcanzar su nivel en ese periodo."
+ },
+ {
+  "id": "20.07#1",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "¿Qué revelan los placebos?",
+  "a": "Si brechas de magnitud similar también aparecen donde no hubo intervención."
+ },
+ {
+  "id": "20.07#t0",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "¿Qué pesos acepta el control sintético clásico?",
+  "a": "**0,3 y 0,7.** Son no negativos y suman uno.",
+  "opciones": [
+   "1,2 y −0,2",
+   "0,3 y 0,7",
+   "0,6 y 0,6",
+   "0,1 y 0,8"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Hay un peso negativo.",
+   "Son no negativos y suman uno.",
+   "Suman 1,2.",
+   "Suman 0,9."
+  ]
+ },
+ {
+  "id": "20.07#t1",
+  "codigo": "20.07",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Control sintético",
+  "q": "Con donantes de 80 y 120 a partes iguales y tratado de 94, ¿qué brecha hay?",
+  "a": "**−6.** 94 − 100 = −6.",
+  "opciones": [
+   "−6",
+   "+6",
+   "14",
+   "−26"
+  ],
+  "correcta": 0,
+  "porque": [
+   "94 − 100 = −6.",
+   "Inviertes la comparación.",
+   "Usas solo al primer donante.",
+   "Usas solo al segundo donante."
+  ]
+ },
+ {
+  "id": "20.08#0",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "¿Qué gana el emparejamiento con reemplazo?",
+  "a": "Permite reutilizar un buen control, aunque concentra el peso y genera dependencia."
+ },
+ {
+  "id": "20.08#1",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "¿Qué informarías al descartar tratados?",
+  "a": "Cuántos quedan fuera y qué características los distinguen."
+ },
+ {
+  "id": "20.08#t0",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "¿Qué mide e(X)?",
+  "a": "**La probabilidad de tratamiento.** Condicionada a X.",
+  "opciones": [
+   "El salario esperado",
+   "El efecto individual",
+   "La precisión de la muestra",
+   "La probabilidad de tratamiento"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es otro resultado.",
+   "Requeriría dos resultados potenciales.",
+   "Depende del diseño.",
+   "Condicionada a X."
+  ]
+ },
+ {
+  "id": "20.08#t1",
+  "codigo": "20.08",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Emparejamiento y soporte común",
+  "q": "Con tolerancia 0,02, ¿qué control admite un tratado con e = 0,75?",
+  "a": "**0,74.** Dista 0,01.",
+  "opciones": [
+   "0,71",
+   "0,78",
+   "0,74",
+   "0,85"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Dista 0,04.",
+   "Dista 0,03.",
+   "Dista 0,01.",
+   "Dista 0,10."
+  ]
+ },
+ {
+  "id": "20.09#0",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "¿Qué hipótesis contrasta d = 0?",
+  "a": "Igualdad de efectos medios entre los dos grupos."
+ },
+ {
+  "id": "20.09#1",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "¿Por qué reservar una muestra de validación?",
+  "a": "Permite evaluar diferencias descubiertas al explorar otros datos."
+ },
+ {
+  "id": "20.09#t0",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "Si b = 4 y d = −3, ¿cuál es el efecto para G = 1?",
+  "a": "**1.** 4 − 3 = 1.",
+  "opciones": [
+   "−3",
+   "4",
+   "1",
+   "7"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la diferencia de efectos.",
+   "Corresponde a G = 0.",
+   "4 − 3 = 1.",
+   "Cambias el signo de d."
+  ]
+ },
+ {
+  "id": "20.09#t1",
+  "codigo": "20.09",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Efectos heterogéneos y población objetivo",
+  "q": "¿Qué pesos se usan para proyectar el promedio municipal?",
+  "a": "**Cuotas municipales.** Representan al destino.",
+  "opciones": [
+   "Tamaños del ensayo",
+   "Cuotas municipales",
+   "Errores de estimación",
+   "Costes de las tutorías"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Reproducen la muestra.",
+   "Representan al destino.",
+   "Miden incertidumbre.",
+   "Ponderarían por gasto."
+  ]
+ },
+ {
+  "id": "20.10#0",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "¿Por qué incluir tiempo voluntario?",
+  "a": "Puede destinarse a otra actividad valiosa."
+ },
+ {
+  "id": "20.10#1",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "¿Qué oculta un VAN agregado positivo?",
+  "a": "Puede haber colectivos perjudicados y efectos relevantes sin monetizar."
+ },
+ {
+  "id": "20.10#t0",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "¿Cuánto valen hoy 110 € dentro de un año al 10 %?",
+  "a": "**100 €.** 110/1,10 = 100.",
+  "opciones": [
+   "121 €",
+   "99 €",
+   "110 €",
+   "100 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Capitalizas hacia delante.",
+   "Restas el 10 % del valor futuro.",
+   "Omites el descuento.",
+   "110/1,10 = 100."
+  ]
+ },
+ {
+  "id": "20.10#t1",
+  "codigo": "20.10",
+  "bloque": 20,
+  "nivel": 4,
+  "titulo": "Evaluación social de costes y beneficios",
+  "q": "¿Qué recurso real se utiliza al tramitar una transferencia entre residentes?",
+  "a": "**El trabajo de gestión.** Tiene coste de oportunidad.",
+  "opciones": [
+   "El trabajo de gestión",
+   "La transferencia completa",
+   "El saldo del beneficiario",
+   "El importe por duplicado"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Tiene coste de oportunidad.",
+   "El receptor obtiene la misma suma.",
+   "Es una posición financiera.",
+   "Se contabilizaría dos veces."
+  ]
+ },
+ {
+  "id": "21.01#0",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "¿Qué mide el margen extensivo?",
+  "a": "El cambio en el número de personas que participan o trabajan."
+ },
+ {
+  "id": "21.01#1",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "¿Por qué puede caer la oferta individual de horas al subir el salario?",
+  "a": "El efecto renta puede favorecer más ocio y dominar al efecto sustitución."
+ },
+ {
+  "id": "21.01#t0",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "Con demanda decreciente fija, ¿qué produce una expansión de la oferta?",
+  "a": "**Baja w y suben las horas.** El equilibrio avanza por la demanda.",
+  "opciones": [
+   "Suben salario y horas",
+   "Baja w y suben las horas",
+   "Bajan salario y horas",
+   "Sube w y caen las horas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Corresponde a una mayor demanda con oferta creciente.",
+   "El equilibrio avanza por la demanda.",
+   "Sugiere una contracción de demanda.",
+   "Indica menor oferta."
+  ]
+ },
+ {
+  "id": "21.01#t1",
+  "codigo": "21.01",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Oferta y demanda de trabajo",
+  "q": "Con oferta 10 + w y demanda 70 − 2w, ¿qué salario equilibra?",
+  "a": "**20 €.** Ambos lados dan 30 horas.",
+  "opciones": [
+   "10 €",
+   "30 €",
+   "60 €",
+   "20 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se ofrecen 20 y se piden 50 horas.",
+   "Es la cantidad de equilibrio.",
+   "Falta dividir entre tres.",
+   "Ambos lados dan 30 horas."
+  ]
+ },
+ {
+  "id": "21.02#0",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "¿Cómo influye X² si d es negativo?",
+  "a": "La pendiente del perfil disminuye conforme aumenta X."
+ },
+ {
+  "id": "21.02#1",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "¿Qué población puede faltar al exigir w positivo?",
+  "a": "Personas sin empleo remunerado, cuya selección puede afectar al ajuste."
+ },
+ {
+  "id": "21.02#t0",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "Con b = 0,10, ¿qué prima exacta aproxima mejor un año más?",
+  "a": "**10,52 %.** exp(0,10) − 1 ≈ 0,1052.",
+  "opciones": [
+   "10,52 %",
+   "10,00 %",
+   "0,10 %",
+   "110,52 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "exp(0,10) − 1 ≈ 0,1052.",
+   "Es la aproximación lineal.",
+   "Falta convertir a porcentaje.",
+   "Incluyes el nivel inicial."
+  ]
+ },
+ {
+  "id": "21.02#t1",
+  "codigo": "21.02",
+  "bloque": 21,
+  "nivel": 3,
+  "titulo": "Educación, experiencia y ecuación de Mincer",
+  "q": "¿Qué mide c + 2dX?",
+  "a": "**La pendiente en X.** Es la derivada del perfil.",
+  "opciones": [
+   "La prima educativa",
+   "El salario predicho",
+   "La pendiente en X",
+   "La curvatura del perfil"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La recoge b.",
+   "Faltan intercepto y educación.",
+   "Es la derivada del perfil.",
+   "La segunda derivada es 2d."
+  ]
+ },
+ {
+  "id": "21.03#0",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "¿Por qué declarar la referencia?",
+  "a": "Determina cómo se valoran las diferencias de características."
+ },
+ {
+  "id": "21.03#1",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "¿Qué cambia si se modela ln(w)?",
+  "a": "La descomposición se expresa en diferencias de medias logarítmicas."
+ },
+ {
+  "id": "21.03#t0",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "Si la brecha es 7 € y el componente explicado 9 €, ¿qué queda?",
+  "a": "**−2 €.** 7 − 9 = −2.",
+  "opciones": [
+   "16 €",
+   "2 €",
+   "0 €",
+   "−2 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Has sumado ambos términos.",
+   "Inviertes la resta.",
+   "Los términos pueden tener signos opuestos.",
+   "7 − 9 = −2."
+  ]
+ },
+ {
+  "id": "21.03#t1",
+  "codigo": "21.03",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Descomposición salarial de Oaxaca-Blinder",
+  "q": "Si ambos grupos tienen iguales características medias, ¿qué componente se anula?",
+  "a": "**El de características.** Sus diferencias son cero.",
+  "opciones": [
+   "El de coeficientes",
+   "El de características",
+   "La brecha salarial total",
+   "El salario de referencia"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Pueden diferir los rendimientos.",
+   "Sus diferencias son cero.",
+   "Pueden variar los interceptos.",
+   "Su nivel puede ser positivo."
+  ]
+ },
+ {
+  "id": "21.04#0",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "¿Cuándo desaparece el efecto composición?",
+  "a": "Por ejemplo, cuando los pesos permanecen constantes."
+ },
+ {
+  "id": "21.04#1",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "¿Por qué puede variar el reparto al invertir el orden?",
+  "a": "Los cambios simultáneos de salarios y pesos generan una interacción."
+ },
+ {
+  "id": "21.04#t0",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "Con el 75 % de las horas a 12 € y el resto a 20 €, ¿cuál es la media horaria?",
+  "a": "**14 €.** 9 + 5 = 14.",
+  "opciones": [
+   "14 €",
+   "16 €",
+   "18 €",
+   "12 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "9 + 5 = 14.",
+   "Das pesos iguales.",
+   "Inviertes los pesos.",
+   "Omites el segundo grupo."
+  ]
+ },
+ {
+  "id": "21.04#t1",
+  "codigo": "21.04",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Salario medio y efecto composición",
+  "q": "Con salarios fijos por rama y media agregada creciente, ¿qué ha cambiado?",
+  "a": "**Los pesos relativos.** Aumenta el peso efectivo de tarifas altas.",
+  "opciones": [
+   "La tarifa de cada rama",
+   "El salario de todos",
+   "Los pesos relativos",
+   "El número total de horas necesariamente"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se mantiene fija.",
+   "La media no informa de cada individuo.",
+   "Aumenta el peso efectivo de tarifas altas.",
+   "Puede producirse una reasignación."
+  ]
+ },
+ {
+  "id": "21.05#0",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "¿Cómo puede quedar el paro estable con mucha movilidad?",
+  "a": "Si entradas y salidas son elevadas y se compensan."
+ },
+ {
+  "id": "21.05#1",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "¿Qué contiene la diagonal de la matriz?",
+  "a": "Personas en la misma situación en ambas observaciones."
+ },
+ {
+  "id": "21.05#t0",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "Entran 90 personas al paro y salen 110. ¿Qué cambio neto resulta?",
+  "a": "**−20.** 90 − 110 = −20.",
+  "opciones": [
+   "+200",
+   "+20",
+   "−110",
+   "−20"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la movilidad bruta.",
+   "Inviertes el signo.",
+   "Omites las entradas.",
+   "90 − 110 = −20."
+  ]
+ },
+ {
+  "id": "21.05#t1",
+  "codigo": "21.05",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Flujos entre empleo, paro e inactividad",
+  "q": "¿Qué denominador corresponde a I→P?",
+  "a": "**Inactivos iniciales.** Son quienes pueden pasar desde I.",
+  "opciones": [
+   "Inactivos iniciales",
+   "Parados del trimestre final",
+   "Ocupados del trimestre inicial",
+   "Población activa de destino"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Son quienes pueden pasar desde I.",
+   "Mide el peso de ese origen entre destinos.",
+   "Parten de E.",
+   "Incluye otros estados y orígenes."
+  ]
+ },
+ {
+  "id": "21.06#0",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "¿Qué puede elevar A?",
+  "a": "Una intermediación que reduzca el tiempo para localizar perfiles compatibles."
+ },
+ {
+  "id": "21.06#1",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "¿Qué mide el salario de reserva?",
+  "a": "El salario mínimo aceptable dadas las demás condiciones y la alternativa de seguir buscando."
+ },
+ {
+  "id": "21.06#t0",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "Con 50 vacantes y 200 desempleados, ¿cuál es θ?",
+  "a": "**0,25.** 50/200 = 0,25.",
+  "opciones": [
+   "4",
+   "0,20",
+   "0,25",
+   "150"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es el cociente inverso.",
+   "Divides por la suma.",
+   "50/200 = 0,25.",
+   "Es una diferencia."
+  ]
+ },
+ {
+  "id": "21.06#t1",
+  "codigo": "21.06",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Búsqueda de empleo y emparejamiento",
+  "q": "Con rendimientos constantes y A fija, al duplicar U y V, ¿qué ocurre con M/U?",
+  "a": "**Se mantiene.** M y U se duplican.",
+  "opciones": [
+   "Se duplica",
+   "Se mantiene",
+   "Cae a la mitad",
+   "Se cuadruplica"
+  ],
+  "correcta": 1,
+  "porque": [
+   "También crece el denominador.",
+   "M y U se duplican.",
+   "M también aumenta.",
+   "Los exponentes suman uno."
+  ]
+ },
+ {
+  "id": "21.07#0",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "¿Cómo se mueve el punto en una recesión típica?",
+  "a": "Hacia la derecha y abajo, con más paro y menos vacantes."
+ },
+ {
+  "id": "21.07#1",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "¿Qué ocurre si sube s con f constante?",
+  "a": "Aumenta la tasa de paro estacionaria."
+ },
+ {
+  "id": "21.07#t0",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "Con s = 0,02 y f = 0,18, ¿cuál es el paro estacionario?",
+  "a": "**10 %.** 0,02/0,20 = 0,10.",
+  "opciones": [
+   "10 %",
+   "20 %",
+   "18 %",
+   "2 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,02/0,20 = 0,10.",
+   "Sumas las tasas.",
+   "Es la tasa de salida.",
+   "Es la de separación."
+  ]
+ },
+ {
+  "id": "21.07#t1",
+  "codigo": "21.07",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Curva de Beveridge",
+  "q": "¿Qué observación sugiere un desplazamiento hacia fuera?",
+  "a": "**Más vacantes a igual paro.** La relación queda por encima.",
+  "opciones": [
+   "Menor paro y más vacantes",
+   "Más paro y menos vacantes",
+   "Más vacantes a igual paro",
+   "Menos vacantes al mismo paro"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Puede ser una expansión.",
+   "Puede ser una recesión.",
+   "La relación queda por encima.",
+   "Apunta hacia dentro."
+  ]
+ },
+ {
+  "id": "21.08#0",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "¿Qué salario resulta con β = 0?",
+  "a": "El ingreso alternativo b."
+ },
+ {
+  "id": "21.08#1",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "¿Qué índice elegirías para medir poder de compra?",
+  "a": "Uno de precios de consumo representativo de la cesta del trabajador."
+ },
+ {
+  "id": "21.08#t0",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "Con b = 10 €, p = 30 € y β = 0,25, ¿cuánto se pacta?",
+  "a": "**15 €.** 10 + 0,25 × 20 = 15.",
+  "opciones": [
+   "5 €",
+   "7,50 €",
+   "20 €",
+   "15 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la parte del excedente.",
+   "Aplicas β a p.",
+   "Es el excedente.",
+   "10 + 0,25 × 20 = 15."
+  ]
+ },
+ {
+  "id": "21.08#t1",
+  "codigo": "21.08",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Negociación salarial y rigidez nominal",
+  "q": "Si salario nominal y precios suben ambos un 3 %, ¿qué pasa con el salario real?",
+  "a": "**Se mantiene.** 1,03/1,03 = 1.",
+  "opciones": [
+   "Gana un 3 %",
+   "Se mantiene",
+   "Pierde un 3 %",
+   "Aumenta un 6 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Omites la inflación.",
+   "1,03/1,03 = 1.",
+   "Omites la subida salarial.",
+   "Debes dividir los índices."
+  ]
+ },
+ {
+  "id": "21.09#0",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "¿Qué incluye la remuneración además del sueldo bruto?",
+  "a": "Las cotizaciones sociales a cargo del empleador."
+ },
+ {
+  "id": "21.09#1",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "¿Por qué puede variar la cuota al cambiar de VAB a PIB?",
+  "a": "El PIB incorpora impuestos netos de subvenciones sobre los productos."
+ },
+ {
+  "id": "21.09#t0",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "Si el VAB crece un 8 % y la remuneración un 5 %, ¿qué ocurre con la cuota asalariada positiva?",
+  "a": "**Disminuye.** Se multiplica por 1,05/1,08.",
+  "opciones": [
+   "Aumenta tres puntos",
+   "Queda constante",
+   "Disminuye",
+   "Cae exactamente tres puntos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El denominador crece más.",
+   "Las tasas difieren.",
+   "Se multiplica por 1,05/1,08.",
+   "Depende del nivel inicial."
+  ]
+ },
+ {
+  "id": "21.09#t1",
+  "codigo": "21.09",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Participación de las rentas laborales",
+  "q": "¿Qué importe hay que estimar para ampliar la cuota laboral?",
+  "a": "**Renta laboral autónoma.** Hay que valorar sus horas.",
+  "opciones": [
+   "Renta laboral autónoma",
+   "VAB nominal publicado",
+   "Remuneración asalariada publicada",
+   "Horas asalariadas observadas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Hay que valorar sus horas.",
+   "Es el denominador disponible.",
+   "Ya figura en las cuentas.",
+   "El supuesto se refiere al valor de otras horas."
+  ]
+ },
+ {
+  "id": "21.10#0",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "¿Cómo medirías el coste de supervisión?",
+  "a": "Registraría horas de revisión y corrección por unidad comparable."
+ },
+ {
+  "id": "21.10#1",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "¿Cuándo aumentan las horas pese al ahorro unitario?",
+  "a": "Cuando la expansión de la producción compensa con exceso el menor tiempo por unidad."
+ },
+ {
+  "id": "21.10#t0",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "Una tarea ocupa el 30 % de la jornada y ahorra un tercio de su tiempo. ¿Cuál es el ahorro total a producción fija?",
+  "a": "**10 %.** 0,30/3 = 0,10.",
+  "opciones": [
+   "30 %",
+   "10 %",
+   "33,33 %",
+   "20 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Supones automatización completa.",
+   "0,30/3 = 0,10.",
+   "Aplicas el ahorro a toda la jornada.",
+   "Es el tiempo que aún exige la tarea como porcentaje de la jornada inicial."
+  ]
+ },
+ {
+  "id": "21.10#t1",
+  "codigo": "21.10",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Automatización, inteligencia artificial y empleo",
+  "q": "Si las horas por unidad caen un 20 %, ¿qué aumento de producción mantiene las horas totales?",
+  "a": "**25 %.** 0,8 × 1,25 = 1.",
+  "opciones": [
+   "20 %",
+   "80 %",
+   "5 %",
+   "25 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "0,8 × 1,2 = 0,96.",
+   "Es la fracción de horas que queda por unidad.",
+   "0,8 × 1,05 = 0,84.",
+   "0,8 × 1,25 = 1."
+  ]
+ },
+ {
+  "id": "22.01#0",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Qué falta para entrenar un clasificador de contratación?",
+  "a": "Ejemplos con el resultado observado en un plazo fijado."
+ },
+ {
+  "id": "22.01#1",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Cómo comprobarías la estabilidad de los grupos?",
+  "a": "Repetiría el ajuste con distintas semillas y submuestras y compararía las asignaciones."
+ },
+ {
+  "id": "22.01#t0",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Qué tarea admite entrenamiento sin etiqueta de respuesta?",
+  "a": "**Agrupar perfiles.** Basta una medida de similitud.",
+  "opciones": [
+   "Predecir ventas observadas",
+   "Agrupar perfiles",
+   "Clasificar impagos históricos",
+   "Estimar salarios individuales por regresión"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Las ventas son la respuesta.",
+   "Basta una medida de similitud.",
+   "Se conocen los impagos.",
+   "El salario guía el ajuste."
+  ]
+ },
+ {
+  "id": "22.01#t1",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Qué criterio minimiza el centro situado en la media de un grupo fijo?",
+  "a": "**Suma de distancias cuadráticas.** Es la propiedad del centroide.",
+  "opciones": [
+   "Suma de desviaciones absolutas",
+   "Número de observaciones del grupo",
+   "Mayor distancia al centro elegido",
+   "Suma de distancias cuadráticas"
+  ],
+  "correcta": 3,
+  "porque": [
+   "En una dimensión la minimiza la mediana.",
+   "La asignación ya está fijada.",
+   "Este criterio busca un centro minimax.",
+   "Es la propiedad del centroide."
+  ]
+ },
+ {
+  "id": "22.02#0",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "¿Por qué puede mejorar un estimador sesgado?",
+  "a": "La reducción de varianza puede superar el aumento del sesgo al cuadrado."
+ },
+ {
+  "id": "22.02#1",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "¿Qué recuperas con λ = 0?",
+  "a": "El criterio ordinario de mínimos cuadrados."
+ },
+ {
+  "id": "22.02#t0",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "¿Qué penalización tiene una esquina en cero?",
+  "a": "**Valor absoluto.** Facilita soluciones exactamente nulas.",
+  "opciones": [
+   "Cuadrado de la pendiente",
+   "Cuarta potencia del coeficiente",
+   "Valor absoluto",
+   "Cuadrado de la media residual"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Tiene derivada continua.",
+   "Es suave en el origen.",
+   "Facilita soluciones exactamente nulas.",
+   "Solo depende del error medio."
+  ]
+ },
+ {
+  "id": "22.02#t1",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "¿Dónde estimas la escala de cada predictor al validar?",
+  "a": "**En cada entrenamiento.** Así respetas la información disponible.",
+  "opciones": [
+   "En cada entrenamiento",
+   "En toda la serie publicada",
+   "Solo en la ventana de prueba",
+   "En el trimestre más reciente"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Así respetas la información disponible.",
+   "Incluye información futura.",
+   "La prueba ya influiría en el proceso.",
+   "Podría quedar fuera del corte."
+  ]
+ },
+ {
+  "id": "22.03#0",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Para qué se sortean predictores?",
+  "a": "Para diversificar las divisiones cuando domina una variable."
+ },
+ {
+  "id": "22.03#1",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Qué cambia al exigir hojas mayores?",
+  "a": "Se suavizan las predicciones y pueden perderse patrones de grupos pequeños."
+ },
+ {
+  "id": "22.03#t0",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Qué predice una hoja con casos 2, 2 y 8 bajo pérdida cuadrática y pesos iguales?",
+  "a": "**4.** Es la media de los tres valores.",
+  "opciones": [
+   "2",
+   "8",
+   "6",
+   "4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la mediana de la hoja.",
+   "Es el máximo observado.",
+   "Es la amplitud del grupo.",
+   "Es la media de los tres valores."
+  ]
+ },
+ {
+  "id": "22.03#t1",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Qué limita el beneficio de añadir árboles?",
+  "a": "**Errores muy correlacionados.** El componente común persiste al promediar.",
+  "opciones": [
+   "Umbrales distintos entre ramas",
+   "Errores muy correlacionados",
+   "Muestreo aleatorio de variables",
+   "Diferentes muestras de entrenamiento"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Pueden aportar diversidad.",
+   "El componente común persiste al promediar.",
+   "Busca reducir la dependencia.",
+   "Pueden estabilizar el conjunto."
+  ]
+ },
+ {
+  "id": "22.04#0",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "¿Por qué puede necesitar más rondas una tasa menor?",
+  "a": "Cada actualización recorre una fracción menor de la corrección."
+ },
+ {
+  "id": "22.04#1",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "¿Qué coste puede tener un árbol demasiado profundo?",
+  "a": "Puede ajustar particularidades de muy pocos trimestres."
+ },
+ {
+  "id": "22.04#t0",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "¿De qué depende la siguiente ronda de boosting?",
+  "a": "**Del ajuste acumulado.** Sus errores orientan el siguiente árbol.",
+  "opciones": [
+   "Del ajuste acumulado",
+   "Solo del primer árbol",
+   "Del promedio de umbrales",
+   "De los resultados de la prueba final"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Sus errores orientan el siguiente árbol.",
+   "Ya hay otras correcciones incorporadas.",
+   "Los cortes no son las predicciones.",
+   "Se reservan para evaluar."
+  ]
+ },
+ {
+  "id": "22.04#t1",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "¿Qué cambio añade una hoja de valor −8 con η = 0,25?",
+  "a": "**−2.** Se multiplica el valor por la tasa.",
+  "opciones": [
+   "−8",
+   "2",
+   "−2",
+   "−32"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta aplicar la tasa.",
+   "Se ha invertido el signo.",
+   "Se multiplica el valor por la tasa.",
+   "Se ha dividido por la tasa."
+  ]
+ },
+ {
+  "id": "22.05#0",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Qué hace el sesgo b?",
+  "a": "Desplaza el punto de activación de la unidad."
+ },
+ {
+  "id": "22.05#1",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Cómo detectarías sobreajuste?",
+  "a": "El error de entrenamiento sigue cayendo mientras empeora el de validación."
+ },
+ {
+  "id": "22.05#t0",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Qué devuelve ReLU para −3?",
+  "a": "**0.** Trunca la entrada negativa.",
+  "opciones": [
+   "−3",
+   "3",
+   "0",
+   "1"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Sería una identidad.",
+   "Sería el valor absoluto.",
+   "Trunca la entrada negativa.",
+   "Una entrada negativa no activa esta unidad."
+  ]
+ },
+ {
+  "id": "22.05#t1",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Qué calcula la retropropagación?",
+  "a": "**Gradientes de la pérdida.** Aplica la regla de la cadena.",
+  "opciones": [
+   "El tamaño óptimo de la red",
+   "La calidad en nuevas muestras",
+   "El número de series disponibles",
+   "Gradientes de la pérdida"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es una decisión de diseño.",
+   "Se estima con datos reservados.",
+   "Se conoce antes del ajuste.",
+   "Aplica la regla de la cadena."
+  ]
+ },
+ {
+  "id": "22.06#0",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Para qué se incorpora la posición?",
+  "a": "Para que el orden pueda cambiar la representación."
+ },
+ {
+  "id": "22.06#1",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Qué representa una clave?",
+  "a": "La información que se compara con una consulta para asignar peso."
+ },
+ {
+  "id": "22.06#t0",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Qué pesos reciben dos posiciones permitidas con igual puntuación si son las únicas?",
+  "a": "**0,5 y 0,5.** Las exponenciales son iguales.",
+  "opciones": [
+   "1 y 1",
+   "0,5 y 0,5",
+   "0 y 0",
+   "1 y 0"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Su suma excede uno.",
+   "Las exponenciales son iguales.",
+   "Softmax distribuye una unidad.",
+   "No hay preferencia entre ambas."
+  ]
+ },
+ {
+  "id": "22.06#t1",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Qué impide la máscara causal?",
+  "a": "**Atender al futuro.** Oculta posiciones posteriores.",
+  "opciones": [
+   "Atender al futuro",
+   "Dividir palabras en fragmentos",
+   "Generar una cifra errónea",
+   "Consultar posiciones anteriores"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Oculta posiciones posteriores.",
+   "Esa es tarea del tokenizador.",
+   "La máscara solo restringe el contexto.",
+   "El pasado sigue disponible."
+  ]
+ },
+ {
+  "id": "22.07#0",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Por qué eliminar noticias sindicadas repetidas?",
+  "a": "Para evitar que una sola noticia domine el indicador."
+ },
+ {
+  "id": "22.07#1",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Qué pierde una bolsa de palabras simple?",
+  "a": "El orden y parte del contexto de cada término."
+ },
+ {
+  "id": "22.07#t0",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Qué constituye un bigrama de palabras en «cae la demanda»?",
+  "a": "**La demanda.** Son dos palabras contiguas.",
+  "opciones": [
+   "La demanda",
+   "Cae demanda",
+   "Cae la demanda",
+   "Demanda"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Son dos palabras contiguas.",
+   "Se ha omitido la palabra intermedia.",
+   "Son tres palabras.",
+   "Es una sola palabra."
+  ]
+ },
+ {
+  "id": "22.07#t1",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Cómo cambia ln(N/df) si df aumenta con N fijo?",
+  "a": "**Disminuye.** El cociente es menor.",
+  "opciones": [
+   "Permanece constante",
+   "Disminuye",
+   "Crece proporcionalmente",
+   "Se vuelve siempre negativo"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El denominador varía.",
+   "El cociente es menor.",
+   "La relación es inversa y logarítmica.",
+   "df nunca supera N."
+  ]
+ },
+ {
+  "id": "22.08#0",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "¿Qué ocurre si todos los casos reciben alerta?",
+  "a": "La sensibilidad alcanza el 100 % si existen errores y la precisión coincide con su prevalencia."
+ },
+ {
+  "id": "22.08#1",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "¿Por qué revisar la estacionalidad?",
+  "a": "Un pico recurrente en diciembre puede ser esperable."
+ },
+ {
+  "id": "22.08#t0",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "¿Qué significa un aislamiento rápido en promedio?",
+  "a": "**Caso poco habitual.** Pocos cortes bastan para separarlo.",
+  "opciones": [
+   "Error contable confirmado",
+   "Dato necesariamente ausente",
+   "Mayor peso en el agregado",
+   "Caso poco habitual"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Hace falta verificación.",
+   "Se está evaluando una observación.",
+   "El algoritmo mide aislamiento.",
+   "Pocos cortes bastan para separarlo."
+  ]
+ },
+ {
+  "id": "22.08#t1",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "¿Qué recuento falta si solo se verifican alertas?",
+  "a": "**Errores omitidos.** Están fuera del grupo revisado.",
+  "opciones": [
+   "Total de casos señalados",
+   "Aciertos entre las alertas",
+   "Errores omitidos",
+   "Alertas sin error real"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Lo registra el sistema.",
+   "Se observan en la revisión.",
+   "Están fuera del grupo revisado.",
+   "También se comprueban al revisar."
+  ]
+ },
+ {
+  "id": "22.09#0",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "¿Qué indica una contribución negativa?",
+  "a": "Que reduce la salida frente al valor base en el reparto elegido."
+ },
+ {
+  "id": "22.09#1",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "¿Qué resume la media de valores absolutos SHAP?",
+  "a": "La magnitud habitual de la atribución, sin conservar su dirección."
+ },
+ {
+  "id": "22.09#t0",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "¿Cuánto falta para una salida de 9 si la base es 7 y una de dos aportaciones vale 5?",
+  "a": "**−3.** 7 + 5 − 3 = 9.",
+  "opciones": [
+   "2",
+   "3",
+   "−5",
+   "−3"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la diferencia total con la base.",
+   "El signo debe ser negativo.",
+   "Volvería al valor base.",
+   "7 + 5 − 3 = 9."
+  ]
+ },
+ {
+  "id": "22.09#t1",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "¿Qué compara una aportación marginal en SHAP?",
+  "a": "**Dos conjuntos que difieren en una variable.** Mide lo añadido al conjunto.",
+  "opciones": [
+   "Dos conjuntos que difieren en una variable",
+   "Predicción y dato observado fuera de la muestra",
+   "Valores máximo y medio de un mismo predictor",
+   "Importancia media de dos predictores distintos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Mide lo añadido al conjunto.",
+   "Así medirías el error y no la atribución.",
+   "La atribución se define sobre la salida del modelo.",
+   "Se evalúa un predictor cada vez."
+  ]
+ },
+ {
+  "id": "22.10#0",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Qué conserva una ventana expansiva?",
+  "a": "Las observaciones iniciales, mientras incorpora datos nuevos."
+ },
+ {
+  "id": "22.10#1",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Cuándo conviene separar entrenamiento y prueba con un intervalo?",
+  "a": "Cuando hay retrasos de publicación o etiquetas que abarcan períodos futuros."
+ },
+ {
+  "id": "22.10#t0",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Qué edición reproduce una previsión histórica?",
+  "a": "**La disponible al corte.** Respeta la información del analista.",
+  "opciones": [
+   "La última descargada hoy",
+   "La edición con menor error",
+   "La disponible al corte",
+   "La primera del año siguiente"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Puede contener revisiones.",
+   "Se elegiría con el resultado conocido.",
+   "Respeta la información del analista.",
+   "Puede incorporar datos posteriores."
+  ]
+ },
+ {
+  "id": "22.10#t1",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Qué debe permanecer fuera de la elección de λ?",
+  "a": "**La prueba final.** Mide el desempeño tras elegir.",
+  "opciones": [
+   "La validación temporal",
+   "La prueba final",
+   "Los entrenamientos iniciales",
+   "El horizonte previsto"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Sirve para comparar valores.",
+   "Mide el desempeño tras elegir.",
+   "Permiten ajustar los modelos.",
+   "Define qué error se optimiza."
+  ]
+ },
+ {
+  "id": "22.11#0",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Qué guardarías para reproducir una simulación?",
+  "a": "Versión, instrucciones, parámetros, herramientas y registro de acciones."
+ },
+ {
+  "id": "22.11#1",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Qué aporta una regla de referencia?",
+  "a": "Permite medir si la complejidad adicional mejora un criterio definido."
+ },
+ {
+  "id": "22.11#t0",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Qué garantiza comprobar el presupuesto con precios conocidos?",
+  "a": "**Viabilidad del gasto aceptado.** El gasto cabe en los recursos.",
+  "opciones": [
+   "Elección óptima del consumidor",
+   "Viabilidad del gasto aceptado",
+   "Representatividad de los hogares",
+   "Estabilidad ante otras instrucciones"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Faltan las preferencias.",
+   "El gasto cabe en los recursos.",
+   "Depende del diseño de la simulación.",
+   "Requiere repetir el experimento."
+  ]
+ },
+ {
+  "id": "22.11#t1",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Qué mide repetir un escenario cambiando la semilla?",
+  "a": "**Variabilidad de las respuestas.** Aísla la aleatoriedad bajo esa configuración.",
+  "opciones": [
+   "Renta media de la población",
+   "Efecto causal de nuevos precios",
+   "Variabilidad de las respuestas",
+   "Validez de las preferencias supuestas"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se necesitan datos de hogares.",
+   "Los precios siguen fijos.",
+   "Aísla la aleatoriedad bajo esa configuración.",
+   "Exige evidencia externa."
+  ]
+ },
+ {
+  "id": "22.12#0",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Por qué auditar también casos de alta confianza?",
+  "a": "Para descubrir equivocaciones sistemáticas que el modelo puntúa como seguras."
+ },
+ {
+  "id": "22.12#1",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Qué revela una matriz de confusión?",
+  "a": "En qué categorías terminan los registros de cada clase real."
+ },
+ {
+  "id": "22.12#t0",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Qué indicador evalúa directamente el efecto sobre una cifra de negocio sectorial?",
+  "a": "**Error del total por rama.** Compara importes agregados.",
+  "opciones": [
+   "Error del total por rama",
+   "Porcentaje global de aciertos",
+   "Tiempo medio de clasificación",
+   "Número de variables utilizadas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Compara importes agregados.",
+   "Cuenta registros por igual.",
+   "Mide eficiencia operativa.",
+   "Describe el modelo."
+  ]
+ },
+ {
+  "id": "22.12#t1",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Qué facilita comparar dos métodos en el mismo período?",
+  "a": "**Separar el cambio metodológico.** Ambos procesan la misma realidad temporal.",
+  "opciones": [
+   "Eliminar todo error de cobertura",
+   "Garantizar acierto en años posteriores",
+   "Prescindir de una referencia revisada",
+   "Separar el cambio metodológico"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Las unidades ausentes pueden seguir faltando.",
+   "La población puede cambiar.",
+   "Ambos métodos podrían equivocarse.",
+   "Ambos procesan la misma realidad temporal."
+  ]
+ },
+ {
+  "id": "23.01#0",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "¿Qué representa una fila de A?",
+  "a": "Los efectos predictivos de todos los primeros retardos en una ecuación."
+ },
+ {
+  "id": "23.01#1",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "¿Por qué ensayar otro orden recursivo?",
+  "a": "Para evaluar la dependencia de los resultados respecto a las restricciones."
+ },
+ {
+  "id": "23.01#t0",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "¿Cuántas pendientes tiene un VAR de tres variables y dos retardos?",
+  "a": "**18.** Son 3² × 2.",
+  "opciones": [
+   "6",
+   "9",
+   "21",
+   "18"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Solo cuenta una ecuación.",
+   "Solo cuenta un retardo.",
+   "Incluye tres constantes adicionales.",
+   "Son 3² × 2."
+  ]
+ },
+ {
+  "id": "23.01#t1",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "¿Qué fija BBᵀ si los choques tienen covarianza identidad?",
+  "a": "**Covarianza residual.** Resulta de transformar los choques.",
+  "opciones": [
+   "Orden económico de las variables",
+   "Covarianza residual",
+   "Número óptimo de retardos",
+   "Media de largo plazo del sistema"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se justifica externamente.",
+   "Resulta de transformar los choques.",
+   "Se determina por otros criterios.",
+   "Depende de la constante y la dinámica."
+  ]
+ },
+ {
+  "id": "23.02#0",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "¿Qué implica rango cero en este modelo?",
+  "a": "Desaparece el término de corrección y queda la dinámica en diferencias."
+ },
+ {
+  "id": "23.02#1",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "¿Qué representa β?",
+  "a": "Los vectores que generan combinaciones estacionarias de niveles."
+ },
+ {
+  "id": "23.02#t0",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "¿Qué debe ser estacionario en una relación cointegrante?",
+  "a": "**La combinación de niveles.** Es la condición definitoria.",
+  "opciones": [
+   "La combinación de niveles",
+   "Cada nivel por separado",
+   "La suma de todos los niveles",
+   "El acumulado de las diferencias"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es la condición definitoria.",
+   "Se parte de variables integradas.",
+   "Los pesos dependen de la relación.",
+   "Reconstruye niveles salvo una constante."
+  ]
+ },
+ {
+  "id": "23.02#t1",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "Con desviación −0,06 y ajuste −0,5, ¿cuánto aporta la corrección?",
+  "a": "**0,03.** El producto es positivo.",
+  "opciones": [
+   "−0,03",
+   "0,12",
+   "0,03",
+   "−0,56"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se pierde un signo.",
+   "Resulta de dividir.",
+   "El producto es positivo.",
+   "Resulta de sumar."
+  ]
+ },
+ {
+  "id": "23.03#0",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "¿Qué representa b?",
+  "a": "La columna de impactos iniciales asociada al choque."
+ },
+ {
+  "id": "23.03#1",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "¿Para qué sirven las bandas?",
+  "a": "Para mostrar incertidumbre de estimación bajo los supuestos adoptados."
+ },
+ {
+  "id": "23.03#t0",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "¿Qué matriz multiplica a b en el impacto de un VAR de orden uno?",
+  "a": "**La identidad.** A⁰ = I.",
+  "opciones": [
+   "La matriz A",
+   "La identidad",
+   "La matriz A²",
+   "La covarianza residual"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Corresponde al primer retardo.",
+   "A⁰ = I.",
+   "Corresponde al segundo horizonte.",
+   "Resume innovaciones reducidas."
+  ]
+ },
+ {
+  "id": "23.03#t1",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "Si se duplica un choque en un VAR lineal fijo, ¿qué ocurre con la respuesta?",
+  "a": "**Se duplica.** La propagación es lineal.",
+  "opciones": [
+   "Queda igual por estabilidad",
+   "Se reduce a la mitad",
+   "Se eleva al cuadrado",
+   "Se duplica"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La estabilidad afecta a la persistencia.",
+   "El choque aumenta de tamaño.",
+   "El sistema es lineal.",
+   "La propagación es lineal."
+  ]
+ },
+ {
+  "id": "23.04#0",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Por qué una respuesta negativa aporta varianza positiva?",
+  "a": "Su contribución entra al cuadrado."
+ },
+ {
+  "id": "23.04#1",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Qué distingue la FEVD de una descomposición histórica?",
+  "a": "La segunda atribuye una trayectoria observada a perturbaciones realizadas."
+ },
+ {
+  "id": "23.04#t0",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Qué horizontes de respuesta intervienen al prever tres pasos?",
+  "a": "**0, 1 y 2.** Incluye tres innovaciones futuras.",
+  "opciones": [
+   "1, 2 y 3",
+   "Solo el horizonte 3",
+   "0, 1 y 2",
+   "Desde 0 hasta 3"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Omite el impacto.",
+   "Ignora innovaciones posteriores al primer paso.",
+   "Incluye tres innovaciones futuras.",
+   "Contaría cuatro términos."
+  ]
+ },
+ {
+  "id": "23.04#t1",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Qué cuota corresponde a una contribución de 3 frente a otra de 9 en unidades de varianza?",
+  "a": "**25 %.** 3/(3 + 9) = 0,25.",
+  "opciones": [
+   "25 %",
+   "33,3 %",
+   "75 %",
+   "10 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "3/(3 + 9) = 0,25.",
+   "Divide solo por la otra contribución.",
+   "Es la cuota del otro choque.",
+   "Vuelve a cuadrar las varianzas."
+  ]
+ },
+ {
+  "id": "23.05#0",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Cómo estimarías una respuesta acumulada del logaritmo?",
+  "a": "Usaría como resultado ln Yₜ₊ₕ − ln Yₜ₋₁."
+ },
+ {
+  "id": "23.05#1",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Qué se pierde al ampliar h?",
+  "a": "Observaciones al final de la muestra y, a menudo, precisión."
+ },
+ {
+  "id": "23.05#t0",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Qué se estima directamente para cada h?",
+  "a": "**Una pendiente del impulso.** Cada horizonte tiene su ecuación.",
+  "opciones": [
+   "Una pendiente del impulso",
+   "Una potencia del mismo VAR",
+   "Una única media histórica",
+   "Una restricción contable nueva"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Cada horizonte tiene su ecuación.",
+   "Sería propagación recursiva.",
+   "Se omite el impulso.",
+   "La ecuación es estadística."
+  ]
+ },
+ {
+  "id": "23.05#t1",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Por qué pueden estar correlacionados los errores de horizontes solapados?",
+  "a": "**Comparten innovaciones futuras.** Varios períodos previstos coinciden.",
+  "opciones": [
+   "Los coeficientes se miden en porcentajes",
+   "Comparten innovaciones futuras",
+   "Los controles están centrados en su media",
+   "Los resultados se publican con decimales"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La escala no explica la dependencia temporal.",
+   "Varios períodos previstos coinciden.",
+   "Centrar desplaza el origen.",
+   "El redondeo no implica que compartan perturbaciones."
+  ]
+ },
+ {
+  "id": "23.06#0",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Qué matriz conecta estados y datos?",
+  "a": "Z determina qué combinación de estados observa cada serie."
+ },
+ {
+  "id": "23.06#1",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Qué ocurre sin medición nueva?",
+  "a": "Se propaga la distribución prevista del estado mediante la transición."
+ },
+ {
+  "id": "23.06#t0",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Dónde entra una innovación persistente del nivel local?",
+  "a": "**En la transición.** Modifica el estado que se propaga.",
+  "opciones": [
+   "Solo en la medición",
+   "En el calendario de difusión",
+   "En la unidad de presentación",
+   "En la transición"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Su efecto sería transitorio.",
+   "Ese calendario determina disponibilidad.",
+   "La escala no explica la persistencia.",
+   "Modifica el estado que se propaga."
+  ]
+ },
+ {
+  "id": "23.06#t1",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Qué información usa un filtro al estimar el estado en t?",
+  "a": "**Datos hasta t.** Incluye la medición contemporánea disponible.",
+  "opciones": [
+   "Solo datos anteriores a t",
+   "Toda la serie posterior",
+   "Datos hasta t",
+   "Solo la observación en t"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Eso corresponde a la predicción previa.",
+   "Sería suavizado retrospectivo.",
+   "Incluye la medición contemporánea disponible.",
+   "Se desaprovecha el estado previo."
+  ]
+ },
+ {
+  "id": "23.07#0",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "¿Qué pasa si R crece mucho con P⁻ fija?",
+  "a": "K se aproxima a cero y domina la predicción previa."
+ },
+ {
+  "id": "23.07#1",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "¿Por qué sumar Q antes de medir?",
+  "a": "El estado pudo cambiar desde la última actualización."
+ },
+ {
+  "id": "23.07#t0",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "Si P⁻ y R son iguales y positivos, ¿cuál es K?",
+  "a": "**0,5.** Ambas varianzas pesan igual.",
+  "opciones": [
+   "0",
+   "1",
+   "0,5",
+   "2"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ignoraría la medición.",
+   "Ignoraría la estimación previa.",
+   "Ambas varianzas pesan igual.",
+   "Excede el rango de este caso."
+  ]
+ },
+ {
+  "id": "23.07#t1",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "Si la medición coincide con la predicción y K y P⁻ son positivas, ¿qué ocurre?",
+  "a": "**Baja la varianza.** La medición aporta precisión.",
+  "opciones": [
+   "Sube la media estimada",
+   "Desaparece todo ruido futuro",
+   "Se duplica la innovación",
+   "Baja la varianza"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La sorpresa es cero.",
+   "La transición conserva Q.",
+   "La innovación observada es nula.",
+   "La medición aporta precisión."
+  ]
+ },
+ {
+  "id": "23.08#0",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "¿Qué mide una carga negativa?",
+  "a": "Una asociación inversa con la orientación elegida del factor."
+ },
+ {
+  "id": "23.08#1",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "¿Por qué admitir componentes específicos?",
+  "a": "Una rama puede experimentar cambios que las demás no comparten."
+ },
+ {
+  "id": "23.08#t0",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "¿Qué operación conserva λᵢfₜ?",
+  "a": "**Invertir ambos signos.** El producto se mantiene.",
+  "opciones": [
+   "Duplicar ambos términos",
+   "Invertir ambos signos",
+   "Cambiar solo el signo del factor",
+   "Reducir solo la carga a la mitad"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El producto se cuadruplica.",
+   "El producto se mantiene.",
+   "Se invierte la parte común.",
+   "Se reduce la contribución."
+  ]
+ },
+ {
+  "id": "23.08#t1",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "¿Qué introduce dinámica en el factor?",
+  "a": "**Su ecuación de transición.** Relaciona estados sucesivos.",
+  "opciones": [
+   "Su ecuación de transición",
+   "La carga contemporánea",
+   "La escala de los indicadores",
+   "La media muestral de cada serie"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Relaciona estados sucesivos.",
+   "Vincula el indicador y el factor en la misma fecha.",
+   "Afecta a las unidades de las cargas.",
+   "Resume el centro de los datos."
+  ]
+ },
+ {
+  "id": "23.09#0",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "¿Qué ahorra una función paramétrica de pesos?",
+  "a": "Reduce el número de coeficientes libres."
+ },
+ {
+  "id": "23.09#1",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "¿Qué riesgo introduce la restricción?",
+  "a": "Puede ocultar un patrón de retardos diferente del supuesto."
+ },
+ {
+  "id": "23.09#t0",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "Si los pesos suman uno y todos los valores son 3, ¿cuánto vale el indicador ponderado?",
+  "a": "**3.** La media ponderada conserva constantes.",
+  "opciones": [
+   "1",
+   "3",
+   "9",
+   "0"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la suma de pesos.",
+   "La media ponderada conserva constantes.",
+   "Sería la suma de tres datos brutos.",
+   "Solo si se hubieran diferenciado constantes."
+  ]
+ },
+ {
+  "id": "23.09#t1",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "¿Qué caracteriza a U-MIDAS?",
+  "a": "**Pendientes libres por retardo.** Se relajan las restricciones de forma.",
+  "opciones": [
+   "Pesos iguales por construcción",
+   "Ausencia de variables mensuales",
+   "Pendientes libres por retardo",
+   "Una tasa trimestral observada cada mes"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es una restricción concreta.",
+   "Se mantienen las frecuencias mixtas.",
+   "Se relajan las restricciones de forma.",
+   "Cambiaría la información disponible."
+  ]
+ },
+ {
+  "id": "23.10#0",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "¿Qué representa un hiperparámetro de contracción?",
+  "a": "Regula cuánto pueden alejarse los coeficientes de su centro previo."
+ },
+ {
+  "id": "23.10#1",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "¿Cómo evaluarías la sensibilidad?",
+  "a": "Compararía predicciones y bandas bajo varias previas plausibles."
+ },
+ {
+  "id": "23.10#t0",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "¿Qué expresa una previa más concentrada en cero?",
+  "a": "**Mayor contracción hacia cero.** Penaliza más las desviaciones.",
+  "opciones": [
+   "Mayor contracción hacia cero",
+   "Mayor dispersión de coeficientes",
+   "Más observaciones disponibles",
+   "Menos retardos por definición"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Penaliza más las desviaciones.",
+   "La dispersión previa disminuye.",
+   "La muestra sigue igual.",
+   "Se preserva la dimensión."
+  ]
+ },
+ {
+  "id": "23.10#t1",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "¿Qué añade una distribución predictiva frente a fijar parámetros en su media y simular solo innovaciones?",
+  "a": "**Incertidumbre paramétrica.** Integra valores posteriores distintos.",
+  "opciones": [
+   "Nuevos datos observados",
+   "Identificación causal automática",
+   "Una frecuencia temporal distinta",
+   "Incertidumbre paramétrica"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se condiciona a la misma muestra.",
+   "Aún hacen falta restricciones.",
+   "El calendario permanece fijo.",
+   "Integra valores posteriores distintos."
+  ]
+ },
+ {
+  "id": "23.11#0",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "¿Por qué cambia el peso de una publicación?",
+  "a": "Su valor informativo depende de lo que ya se sabe y de las covarianzas del modelo."
+ },
+ {
+  "id": "23.11#1",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "¿Cómo aislarías el efecto de reestimar?",
+  "a": "Aplicaría parámetros viejos y nuevos al mismo conjunto de datos actualizado."
+ },
+ {
+  "id": "23.11#t0",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "Si el dato publicado coincide con lo previsto, ¿qué noticia aporta?",
+  "a": "**Cero.** El dato ya estaba anticipado.",
+  "opciones": [
+   "El nivel publicado",
+   "La tasa interanual",
+   "El peso de actualización",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta restar la previsión.",
+   "Es una transformación diferente.",
+   "Es el multiplicador de la sorpresa.",
+   "El dato ya estaba anticipado."
+  ]
+ },
+ {
+  "id": "23.11#t1",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "¿Por qué puede variar el último mes disponible entre indicadores mensuales?",
+  "a": "**Retrasos de publicación.** Cada indicador tiene su calendario.",
+  "opciones": [
+   "Retrasos de publicación",
+   "Diferentes unidades de medida",
+   "El signo de las sorpresas",
+   "La normalización del factor"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Cada indicador tiene su calendario.",
+   "La escala no fija las fechas.",
+   "Se conoce después de publicar.",
+   "Determina su escala."
+  ]
+ },
+ {
+  "id": "23.12#0",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "¿Por qué empezar por pesos iguales?",
+  "a": "Evitan la incertidumbre de estimar pesos con pocas previsiones históricas."
+ },
+ {
+  "id": "23.12#1",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "¿Cuándo coinciden MAE y RMSE?",
+  "a": "Cuando todas las magnitudes de error son iguales."
+ },
+ {
+  "id": "23.12#t0",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "¿Qué error produce el promedio simple si los individuales son +2 y −2 en una fecha?",
+  "a": "**0.** Ambos se compensan.",
+  "opciones": [
+   "2",
+   "4",
+   "0",
+   "−2"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la media de magnitudes.",
+   "Es la distancia entre errores.",
+   "Ambos se compensan.",
+   "Se estaría usando solo el segundo."
+  ]
+ },
+ {
+  "id": "23.12#t1",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "¿Qué medida expresa en puntos el error cuadrático medio de una tasa al tomar su raíz?",
+  "a": "**RMSE.** La raíz recupera la unidad inicial.",
+  "opciones": [
+   "Error cuadrático medio",
+   "RMSE",
+   "Varianza de los errores",
+   "Correlación entre errores"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Mantiene la unidad al cuadrado.",
+   "La raíz recupera la unidad inicial.",
+   "También se expresa en unidades cuadradas.",
+   "Es adimensional."
+  ]
+ },
+ {
+  "id": "24.01#0",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "¿Por qué aparece pan en dos destinos?",
+  "a": "Un restaurante lo transforma o sirve como insumo y un hogar lo consume como bien final."
+ },
+ {
+  "id": "24.01#1",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "¿Qué mide el saldo de una columna productiva?",
+  "a": "La producción menos los consumos intermedios mide el VAB de esa rama."
+ },
+ {
+  "id": "24.01#t0",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "Un fabricante almacena mercancía recién producida. ¿Dónde aparece ese uso?",
+  "a": "**En existencias.** La variación integra la formación de capital.",
+  "opciones": [
+   "En existencias",
+   "En consumo final",
+   "En exportaciones",
+   "En consumo intermedio"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La variación integra la formación de capital.",
+   "Aún no la consume un hogar.",
+   "No consta venta a no residentes.",
+   "Todavía no se ha utilizado."
+  ]
+ },
+ {
+  "id": "24.01#t1",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "¿Qué transforma un precio básico en uno de adquisición si no hay márgenes?",
+  "a": "**Impuestos netos sobre el producto.** Se añaden impuestos y se restan subvenciones al producto.",
+  "opciones": [
+   "Los salarios pagados",
+   "La depreciación del equipo",
+   "Impuestos netos sobre el producto",
+   "Los dividendos distribuidos entre socios"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ya intervienen en el coste.",
+   "Corresponde al capital fijo.",
+   "Se añaden impuestos y se restan subvenciones al producto.",
+   "Distribuyen rentas de la propiedad."
+  ]
+ },
+ {
+  "id": "24.02#0",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "¿Qué informa un contador separado?",
+  "a": "Permite sustituir una imputación proporcional por evidencia directa para ese insumo."
+ },
+ {
+  "id": "24.02#1",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "¿Qué tecnología usaría una receta única para todas las reparaciones?",
+  "a": "La tecnología de producto, incluso si las realizan ramas distintas."
+ },
+ {
+  "id": "24.02#t0",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "¿Qué bloque es simétrico por construcción?",
+  "a": "**Ramas por ramas.** Ambos ejes clasifican ramas.",
+  "opciones": [
+   "Productos por ramas",
+   "Ramas por ramas",
+   "Productos por hogares",
+   "Ramas por ocupaciones"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Cruza dos clasificaciones.",
+   "Ambos ejes clasifican ramas.",
+   "Los hogares son usuarios finales.",
+   "El segundo eje describe puestos."
+  ]
+ },
+ {
+  "id": "24.02#t1",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "Bajo tecnología de rama, un producto representa el 20 % del valor producido. ¿Qué cuota de energía recibe?",
+  "a": "**El 20 %.** Se aplica su cuota de producción.",
+  "opciones": [
+   "El 80 % restante",
+   "Toda la energía",
+   "La mitad del gasto",
+   "El 20 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Corresponde a los demás productos.",
+   "Ignora el resto de la producción.",
+   "Presupone cuotas iguales entre dos productos.",
+   "Se aplica su cuota de producción."
+  ]
+ },
+ {
+  "id": "24.03#0",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "¿Cómo se reconstruye Z a partir de A y x?",
+  "a": "Multiplica cada columna j por su producción xⱼ."
+ },
+ {
+  "id": "24.03#1",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "¿Por qué separar el origen?",
+  "a": "Aplicar a compras importadas la tecnología interior atribuiría actividad al país equivocado."
+ },
+ {
+  "id": "24.03#t0",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "Una rama compra 12 y produce 300. ¿Cuál es el coeficiente?",
+  "a": "**0,04.** 12 dividido entre 300.",
+  "opciones": [
+   "0,40",
+   "25,00",
+   "0,04",
+   "0,12"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Equivale a comprar 120.",
+   "Invierte el cociente.",
+   "12 dividido entre 300.",
+   "Usa una base de 100."
+  ]
+ },
+ {
+  "id": "24.03#t1",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "¿Qué representa Ax con A interior y x de producción efectiva?",
+  "a": "**Usos intermedios interiores.** Suma por producto las necesidades de las ramas.",
+  "opciones": [
+   "Usos intermedios interiores",
+   "Ventas totales al exterior",
+   "Consumo final de hogares",
+   "Remuneración de asalariados"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Suma por producto las necesidades de las ramas.",
+   "Las exportaciones son demanda final.",
+   "Es un destino final.",
+   "Requiere coeficientes de renta."
+  ]
+ },
+ {
+  "id": "24.04#0",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "¿Qué pierde la aproximación I + A?",
+  "a": "Omite los requisitos de segundo orden y siguientes."
+ },
+ {
+  "id": "24.04#1",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "¿Qué ocurre si A es nula?",
+  "a": "L coincide con I. Toda la producción se entrega a demanda final."
+ },
+ {
+  "id": "24.04#t0",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "Con una rama que consume 0,25 de sí misma, ¿qué producción entrega 60 finales?",
+  "a": "**80 unidades.** 80 − 0,25 × 80 = 60.",
+  "opciones": [
+   "45 unidades",
+   "60 unidades",
+   "75 unidades",
+   "80 unidades"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Descuenta el insumo del pedido.",
+   "Omite el autoconsumo.",
+   "Añade solo la primera ronda.",
+   "80 − 0,25 × 80 = 60."
+  ]
+ },
+ {
+  "id": "24.04#t1",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "¿Qué término recoge los insumos de los proveedores directos?",
+  "a": "**La matriz A².** Encadena dos compras.",
+  "opciones": [
+   "La identidad I",
+   "La matriz A²",
+   "La matriz A",
+   "La diferencia I − A"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Recoge la entrega inicial.",
+   "Encadena dos compras.",
+   "Recoge solo una compra.",
+   "Transforma producción en demanda final."
+  ]
+ },
+ {
+  "id": "24.05#0",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "¿Cuántos puestos equivalentes por millón final resultan?",
+  "a": "220/40 = 5,5, una intensidad con unidades."
+ },
+ {
+  "id": "24.05#1",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "¿Cómo calcularías la renta de los asalariados indirectos?",
+  "a": "Resta a 32 la remuneración directa de 0,3 × 40. Quedan 20 millones."
+ },
+ {
+  "id": "24.05#t0",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "¿Qué partida añade el canal de consumo inducido de los hogares?",
+  "a": "**Consumo por nuevas rentas.** Vuelve a generar demanda.",
+  "opciones": [
+   "Consumo por nuevas rentas",
+   "Compras a proveedores inmediatos",
+   "Insumos de segundo orden",
+   "El pedido final de partida"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Vuelve a generar demanda.",
+   "Ya están en A.",
+   "Ya están en A².",
+   "Ya aparece en I."
+  ]
+ },
+ {
+  "id": "24.05#t1",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "Un pedido genera 12 empleos directos y 6 indirectos. ¿Cuál es su multiplicador relativo?",
+  "a": "**1,5.** Se divide 18 entre 12.",
+  "opciones": [
+   "0,5",
+   "2,0",
+   "18,0",
+   "1,5"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Solo compara indirectos con directos.",
+   "Divide directos entre indirectos.",
+   "Es el efecto total en empleos.",
+   "Se divide 18 entre 12."
+  ]
+ },
+ {
+  "id": "24.06#0",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "¿Qué valor medio tienen los índices normalizados?",
+  "a": "Uno, por construcción."
+ },
+ {
+  "id": "24.06#1",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "¿Qué rama tiene mayor arrastre en el ejemplo?",
+  "a": "Transporte, cuya columna suma 2,5 y supera la media de 1,875."
+ },
+ {
+  "id": "24.06#t0",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "Una columna suma 2,4 frente a una media de 2. ¿Qué índice hacia atrás obtiene?",
+  "a": "**1,2.** Se divide 2,4 entre 2.",
+  "opciones": [
+   "0,4",
+   "1,2",
+   "0,83",
+   "4,8"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es una diferencia.",
+   "Se divide 2,4 entre 2.",
+   "Invierte el cociente.",
+   "Multiplica los valores."
+  ]
+ },
+ {
+  "id": "24.06#t1",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "¿Cómo se calcula la respuesta de cada rama cuando la demanda final de todas aumenta una unidad?",
+  "a": "**Sumar cada fila.** Equivale a L por un vector de unos.",
+  "opciones": [
+   "Dividir por la diagonal",
+   "Sumar cada columna",
+   "Sumar cada fila",
+   "Restar la matriz identidad"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La diagonal mide efectos propios.",
+   "Compara pedidos aislados.",
+   "Equivale a L por un vector de unos.",
+   "Elimina entregas finales."
+  ]
+ },
+ {
+  "id": "24.07#0",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "¿Qué ocurre con una fila nula y meta positiva?",
+  "a": "RAS no puede crear los flujos necesarios. Revisa las celdas admisibles."
+ },
+ {
+  "id": "24.07#1",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "¿Qué hace GRAS con −8 si el factor es 2?",
+  "a": "La magnitud se divide por 2 y la celda queda en −4."
+ },
+ {
+  "id": "24.07#t0",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "Una fila suma 50 y debe sumar 45. ¿Qué factor aplica RAS?",
+  "a": "**0,90.** 45/50 = 0,9.",
+  "opciones": [
+   "1,11",
+   "0,10",
+   "0,90",
+   "−5,0"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte el cociente.",
+   "Es la reducción relativa.",
+   "45/50 = 0,9.",
+   "Es la variación absoluta."
+  ]
+ },
+ {
+  "id": "24.07#t1",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "¿Qué impide que una matriz cuadre sin revisar los objetivos?",
+  "a": "**Totales globales distintos.** Toda celda suma una vez por cada eje.",
+  "opciones": [
+   "Valores iniciales decimales",
+   "Totales globales distintos",
+   "Una diagonal sin flujos",
+   "Distinto número de columnas y filas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se admiten fracciones.",
+   "Toda celda suma una vez por cada eje.",
+   "Puede haber soporte suficiente fuera de ella.",
+   "También se ajustan matrices rectangulares."
+  ]
+ },
+ {
+  "id": "24.08#0",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "¿Por qué aparece A en el consumo de C?",
+  "a": "La pieza se incorpora al bien que C compra a B."
+ },
+ {
+  "id": "24.08#1",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "¿Qué bloque recoge ventas de A a B?",
+  "a": "El situado en filas de proveedores de A y columnas de usuarios de B."
+ },
+ {
+  "id": "24.08#t0",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "Se exportan 80 con un contenido extranjero del 25 %. ¿Cuánto valor nacional se incorpora?",
+  "a": "**60.** 80 × 0,75 = 60.",
+  "opciones": [
+   "20",
+   "80",
+   "100",
+   "60"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el contenido extranjero.",
+   "Es el valor bruto.",
+   "Añade dos veces el contenido extranjero.",
+   "80 × 0,75 = 60."
+  ]
+ },
+ {
+  "id": "24.08#t1",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "¿Qué añade una tabla mundial al separar el origen de las importaciones?",
+  "a": "**Proveedores por territorio.** Permite rastrear las cadenas exteriores.",
+  "opciones": [
+   "Proveedores por territorio",
+   "Precios de equilibrio futuros",
+   "Beneficios de cada empresa",
+   "Fechas de cada expedición"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Permite rastrear las cadenas exteriores.",
+   "El cálculo mantiene coeficientes dados.",
+   "Las ramas agregan empresas.",
+   "Los flujos se agregan por periodo."
+  ]
+ },
+ {
   "id": "3.01#0",
   "codigo": "3.01",
   "bloque": 3,
@@ -17355,6 +20579,750 @@ export default [
    "Un déficit total nulo ya incluye los intereses, así que es una condición distinta y en general más exigente que la necesaria.",
    "Recortar en la cuantía de los intereses es una regla arbitraria que no se corresponde con la condición de estabilización.",
    "Las compras del banco central abaratan la financiación y bajan $r$, pero no sustituyen a la condición aritmética."
+  ]
+ },
+ {
+  "id": "31.01#0",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "¿Qué peso de diseño tiene una empresa incluida con certeza?",
+  "a": "Uno, porque su probabilidad de inclusión es uno."
+ },
+ {
+  "id": "31.01#1",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "¿Qué indica un efecto de diseño de 1,44?",
+  "a": "La varianza es un 44 % mayor y el error estándar es 1,2 veces el de referencia."
+ },
+ {
+  "id": "31.01#t0",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "Una unidad tiene probabilidad de inclusión 0,04. ¿Cuál es su peso inicial?",
+  "a": "**25.** 1/0,04 = 25.",
+  "opciones": [
+   "4",
+   "25",
+   "96",
+   "0,04"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el porcentaje de inclusión.",
+   "1/0,04 = 25.",
+   "Es el porcentaje excluido.",
+   "Es la probabilidad."
+  ]
+ },
+ {
+  "id": "31.01#t1",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "Se sortean escuelas y se entrevista a todo su alumnado. ¿Cuál es la unidad primaria?",
+  "a": "**La escuela.** Es el grupo seleccionado.",
+  "opciones": [
+   "Cada estudiante",
+   "Cada aula",
+   "Cada hogar",
+   "La escuela"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la unidad final.",
+   "No se sortearon aulas.",
+   "El diseño parte de centros.",
+   "Es el grupo seleccionado."
+  ]
+ },
+ {
+  "id": "31.02#0",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "¿Qué sucede si X coincide con X₀?",
+  "a": "El término de corrección del GREG es cero."
+ },
+ {
+  "id": "31.02#1",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "¿Por qué revisar los pesos extremos?",
+  "a": "Unas pocas respuestas pueden dominar el total y aumentar su varianza."
+ },
+ {
+  "id": "31.02#t0",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "Un grupo representa 80 unidades y debe representar 100. ¿Por qué factor multiplicas sus pesos?",
+  "a": "**1,25.** 100/80 = 1,25.",
+  "opciones": [
+   "0,80",
+   "0,25",
+   "1,25",
+   "20,00"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte la relación.",
+   "Es el incremento relativo.",
+   "100/80 = 1,25.",
+   "Es la diferencia absoluta."
+  ]
+ },
+ {
+  "id": "31.02#t1",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "Con una discrepancia auxiliar de 12 y pendiente 3, ¿qué corrección aplica GREG?",
+  "a": "**+36.** Multiplica 12 por 3.",
+  "opciones": [
+   "+36",
+   "+4",
+   "−36",
+   "+15"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Multiplica 12 por 3.",
+   "Divide por la pendiente.",
+   "Invierte el signo de la discrepancia.",
+   "Suma magnitudes con unidades distintas."
+  ]
+ },
+ {
+  "id": "31.03#0",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "¿Qué comprobar antes de elegir donante?",
+  "a": "Que actividad, tamaño, periodo y reglas de coherencia sean compatibles."
+ },
+ {
+  "id": "31.03#1",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "¿Qué porcentaje del total inicial se ha imputado?",
+  "a": "150/450 ≈ 33,3 %. Es una proporción de ventas."
+ },
+ {
+  "id": "31.03#t0",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "Una empresa confirma que estuvo cerrada todo el mes y no vendió. ¿Cómo registrar las ventas?",
+  "a": "**Cero observado.** Es la cifra confirmada.",
+  "opciones": [
+   "Media del sector",
+   "Dato pendiente",
+   "Ventas del mes previo",
+   "Cero observado"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Sustituye información observada.",
+   "La empresa respondió.",
+   "Ignora el cierre.",
+   "Es la cifra confirmada."
+  ]
+ },
+ {
+  "id": "31.03#t1",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "¿Qué riesgo introduce reemplazar ausencias por la misma media de clase?",
+  "a": "**Reducir la dispersión.** Los sustitutos se concentran en la media.",
+  "opciones": [
+   "Duplicar la muestra",
+   "Reducir la dispersión",
+   "Suprimir los donantes",
+   "Elevar todos los pesos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El número de registros se mantiene.",
+   "Los sustitutos se concentran en la media.",
+   "Se conservan los informantes.",
+   "Se modifica el valor imputado."
+  ]
+ },
+ {
+  "id": "31.04#0",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "¿Qué ocurre si D se acerca a cero con A positiva?",
+  "a": "El peso directo se acerca a uno."
+ },
+ {
+  "id": "31.04#1",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "¿Qué aporta el registro auxiliar?",
+  "a": "Información comparable entre dominios que puede explicar parte de la heterogeneidad."
+ },
+ {
+  "id": "31.04#t0",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "Si A = 9 y D = 1, ¿qué peso recibe la estimación directa?",
+  "a": "**0,90.** 9/(9 + 1) = 0,9.",
+  "opciones": [
+   "0,90",
+   "0,10",
+   "0,50",
+   "9,00"
+  ],
+  "correcta": 0,
+  "porque": [
+   "9/(9 + 1) = 0,9.",
+   "Es el peso sintético.",
+   "Requeriría varianzas iguales.",
+   "Falta normalizar."
+  ]
+ },
+ {
+  "id": "31.04#t1",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "¿Qué dato local aumenta la dependencia del modelo si A permanece fija?",
+  "a": "**Una D más alta.** Reduce el peso directo.",
+  "opciones": [
+   "Una D más pequeña",
+   "Una tasa directa mayor",
+   "Una D más alta",
+   "Una predicción más baja"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Favorece el dato directo.",
+   "Modifica el nivel.",
+   "Reduce el peso directo.",
+   "Modifica el centro de contracción."
+  ]
+ },
+ {
+  "id": "31.05#0",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "¿Qué revisar si aumentan las altas de golpe?",
+  "a": "Cambios en obligaciones de registro, umbrales, plazos y depuración de bajas."
+ },
+ {
+  "id": "31.05#1",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "¿Cómo tratar dos cuentas de una empresa?",
+  "a": "Verifica su vigencia y agrega solo operaciones distintas dentro de la unidad objetivo."
+ },
+ {
+  "id": "31.05#t0",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "Dos fuentes contienen 500 y 400 unidades, con 300 comunes. ¿Cuántas aparecen solo en la primera?",
+  "a": "**200.** Se restan 300 de 500.",
+  "opciones": [
+   "100",
+   "200",
+   "600",
+   "900"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Son exclusivas de la segunda.",
+   "Se restan 300 de 500.",
+   "Es la unión.",
+   "Duplica las comunes."
+  ]
+ },
+ {
+  "id": "31.05#t1",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "¿Qué permite reproducir las cifras disponibles en el avance?",
+  "a": "**La extracción archivada.** Preserva el estado informativo de entonces.",
+  "opciones": [
+   "La extracción archivada",
+   "La última descarga revisada",
+   "El nombre del organismo",
+   "El número de variables"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Preserva el estado informativo de entonces.",
+   "Puede contener rectificaciones posteriores.",
+   "No distingue versiones.",
+   "No conserva los valores."
+  ]
+ },
+ {
+  "id": "31.06#0",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "¿Qué coste tiene exigir coincidencia perfecta?",
+  "a": "Puede excluir parejas verdaderas con errores de captura."
+ },
+ {
+  "id": "31.06#1",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "¿Por qué comprobar la cardinalidad?",
+  "a": "Una relación de uno a varios puede duplicar importes al unir ficheros."
+ },
+ {
+  "id": "31.06#t0",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "De 50 parejas aceptadas, 5 son falsas. ¿Cuál es la precisión?",
+  "a": "**90 %.** 45/50 = 0,9.",
+  "opciones": [
+   "10 %",
+   "45 %",
+   "90 %",
+   "95 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la proporción falsa.",
+   "Confunde el recuento con la tasa.",
+   "45/50 = 0,9.",
+   "Resta cinco puntos sin dividir."
+  ]
+ },
+ {
+  "id": "31.06#t1",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "Una regla de candidatos excluye a veinte parejas reales. ¿Qué magnitud limita directamente?",
+  "a": "**La sensibilidad máxima.** Esas parejas ya no podrán recuperarse.",
+  "opciones": [
+   "El número de columnas",
+   "El peso de diseño",
+   "El total de parejas reales",
+   "La sensibilidad máxima"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La estructura sigue intacta.",
+   "Depende del muestreo.",
+   "Su existencia es independiente de la regla.",
+   "Esas parejas ya no podrán recuperarse."
+  ]
+ },
+ {
+  "id": "31.07#0",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "¿Por qué puede no existir una transformación inversa única?",
+  "a": "Al fusionar dos códigos se pierde su distribución interna."
+ },
+ {
+  "id": "31.07#1",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "¿Qué conserva una matriz con filas que suman uno?",
+  "a": "El total de una magnitud aditiva sobre la misma población."
+ },
+ {
+  "id": "31.07#t0",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "Una clase con ventas de 80 se divide al 25 % y al 75 %. ¿Qué recibe el segundo destino?",
+  "a": "**60.** 80 × 0,75 = 60.",
+  "opciones": [
+   "20",
+   "40",
+   "75",
+   "60"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el primero.",
+   "Supone un reparto uniforme.",
+   "Confunde porcentaje e importe.",
+   "80 × 0,75 = 60."
+  ]
+ },
+ {
+  "id": "31.07#t1",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "¿Qué evidencia permite estimar cuotas de empleo entre códigos?",
+  "a": "**Empleo con doble código.** Permite sumar por origen y destino.",
+  "opciones": [
+   "El orden alfabético de las clases",
+   "La fecha de aprobación de la CNAE",
+   "Empleo con doble código",
+   "El número de destinos admitidos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "No informa del tamaño.",
+   "Identifica una versión.",
+   "Permite sumar por origen y destino.",
+   "Solo delimita combinaciones."
+  ]
+ },
+ {
+  "id": "31.08#0",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "¿Por qué trabajar con horas en vez de personas?",
+  "a": "Permiten comparar jornadas parciales y completas y sumar varios empleos."
+ },
+ {
+  "id": "31.08#1",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "¿Qué información reduce el riesgo de doble cómputo?",
+  "a": "Un inventario de ajustes por actividad, fuente y población ya cubierta."
+ },
+ {
+  "id": "31.08#t0",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "Faltan 100 horas con producción de 30 e insumos de 12 euros por hora. ¿Qué VAB falta?",
+  "a": "**1.800 euros.** 100 × (30 − 12).",
+  "opciones": [
+   "1.800 euros",
+   "3.000 euros",
+   "1.200 euros",
+   "4.200 euros"
+  ],
+  "correcta": 0,
+  "porque": [
+   "100 × (30 − 12).",
+   "Es la producción.",
+   "Son los insumos.",
+   "Suma producción e insumos."
+  ]
+ },
+ {
+  "id": "31.08#t1",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "¿Qué conviene hacer antes de comparar empleo de hogares y empresas?",
+  "a": "**Armonizar cobertura.** Ambas fuentes deben referirse al mismo ámbito.",
+  "opciones": [
+   "Aplicar una productividad media",
+   "Armonizar cobertura",
+   "Sumar los dos recuentos",
+   "Excluir todo el tiempo parcial"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Primero hay que delimitar la brecha.",
+   "Ambas fuentes deben referirse al mismo ámbito.",
+   "Muchas unidades están en ambos.",
+   "Eliminaría trabajo productivo."
+  ]
+ },
+ {
+  "id": "31.09#0",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "¿Qué indica una revisión media positiva con esta convención?",
+  "a": "Las tasas posteriores superan en promedio a las iniciales."
+ },
+ {
+  "id": "31.09#1",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "¿Por qué separar una revisión de referencia?",
+  "a": "Puede cambiar simultáneamente métodos y niveles de toda la serie."
+ },
+ {
+  "id": "31.09#t0",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "Una tasa pasa de −0,4 % a −0,1 %. ¿Qué revisión registra?",
+  "a": "**+0,3 puntos.** −0,1 − (−0,4) = 0,3.",
+  "opciones": [
+   "−0,3 puntos",
+   "+0,3 puntos",
+   "−0,5 puntos",
+   "+0,1 puntos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Invierte el orden.",
+   "−0,1 − (−0,4) = 0,3.",
+   "Suma las tasas.",
+   "Usa solo el último valor absoluto."
+  ]
+ },
+ {
+  "id": "31.09#t1",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "¿Qué medida evita que dos revisiones de signo contrario se compensen?",
+  "a": "**La media absoluta de revisiones.** Toma el valor absoluto antes de promediar.",
+  "opciones": [
+   "La media de tasas iniciales",
+   "El promedio de diferencias",
+   "La media absoluta de revisiones",
+   "La diferencia entre medias de ambas ediciones"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Omite los cambios.",
+   "Conserva los signos.",
+   "Toma el valor absoluto antes de promediar.",
+   "Equivale a la revisión media con signo."
+  ]
+ },
+ {
+  "id": "31.10#0",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "¿Por qué puede ser sensible una celda con muchas empresas?",
+  "a": "Una sola puede aportar casi todo su importe."
+ },
+ {
+  "id": "31.10#1",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "¿Qué coste tiene agrupar categorías?",
+  "a": "Reduce detalle y puede ocultar diferencias entre actividades."
+ },
+ {
+  "id": "31.10#t0",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "¿Qué finalidad tiene la supresión complementaria?",
+  "a": "**Evitar deducciones.** Protege la celda sensible frente a relaciones contables.",
+  "opciones": [
+   "Imputar importes ausentes",
+   "Cambiar los pesos muestrales",
+   "Evitar deducciones",
+   "Aumentar el tamaño de muestra"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La cifra original se conserva internamente.",
+   "Se actúa en la difusión.",
+   "Protege la celda sensible frente a relaciones contables.",
+   "La muestra permanece igual."
+  ]
+ },
+ {
+  "id": "31.10#t1",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "¿Qué riesgo surge al combinar tablas que por separado parecen seguras?",
+  "a": "**Divulgación por cruce.** Los márgenes comunes pueden revelar información.",
+  "opciones": [
+   "Sesgo de no respuesta",
+   "Error de selección muestral",
+   "Error de codificación",
+   "Divulgación por cruce"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Surge durante la recogida.",
+   "Procede del diseño o su ejecución.",
+   "Se produce al clasificar registros.",
+   "Los márgenes comunes pueden revelar información."
+  ]
+ },
+ {
+  "id": "31.11#0",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "¿Dónde situarías la imputación de partidas?",
+  "a": "En procesamiento, una vez comprobados los registros."
+ },
+ {
+  "id": "31.11#1",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "¿Qué conservar al repetir un cálculo?",
+  "a": "La versión anterior, la causa del cambio y las nuevas entradas y salidas."
+ },
+ {
+  "id": "31.11#t0",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "¿En qué fase se acuerdan las necesidades de los usuarios?",
+  "a": "**En especificación.** Se delimitan los objetivos.",
+  "opciones": [
+   "En difusión",
+   "Al procesar los registros",
+   "En recogida",
+   "En especificación"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se entregan los resultados.",
+   "Se transforman los datos.",
+   "Se reciben las fuentes.",
+   "Se delimitan los objetivos."
+  ]
+ },
+ {
+  "id": "31.11#t1",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "¿Qué actividad atraviesa varias fases?",
+  "a": "**Gestionar metadatos.** Las definiciones y versiones acompañan a los datos.",
+  "opciones": [
+   "Gestionar metadatos",
+   "Enviar el cuestionario",
+   "Imputar partidas omitidas",
+   "Publicar la tabla final"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Las definiciones y versiones acompañan a los datos.",
+   "Es una tarea de recogida.",
+   "Pertenece al procesamiento.",
+   "Forma parte de la difusión."
+  ]
+ },
+ {
+  "id": "31.12#0",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "¿Qué señal justificaría revisar el modelo?",
+  "a": "Por ejemplo, una caída sostenida del acierto auditado en descripciones nuevas."
+ },
+ {
+  "id": "31.12#1",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "¿Por qué guardar la regla de derivación?",
+  "a": "El mismo modelo produce mezclas distintas de decisiones automáticas y humanas según el umbral."
+ },
+ {
+  "id": "31.12#t0",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "Se aceptan 600 de 1.200 casos y se aciertan 570. ¿Cuál es la cobertura automática?",
+  "a": "**50 %.** 600/1.200 = 0,5.",
+  "opciones": [
+   "50 %",
+   "95 %",
+   "47,5 %",
+   "5 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "600/1.200 = 0,5.",
+   "Es el acierto condicionado.",
+   "Es la fracción correcta automática sobre el total.",
+   "Es el error entre aceptados."
+  ]
+ },
+ {
+  "id": "31.12#t1",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "¿Qué prueba detecta mejor una pérdida de calidad por vocabulario nuevo?",
+  "a": "**Auditar casos recientes.** Contrasta predicciones actuales con etiquetas revisadas.",
+  "opciones": [
+   "Repetir el entrenamiento original",
+   "Auditar casos recientes",
+   "Contar parámetros del modelo",
+   "Duplicar ejemplos ya evaluados"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Mantiene el vocabulario antiguo.",
+   "Contrasta predicciones actuales con etiquetas revisadas.",
+   "El tamaño del modelo puede mantenerse aunque cambie la calidad.",
+   "Repite la información antigua."
   ]
  },
  {

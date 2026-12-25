@@ -1,12 +1,18 @@
 # Grado autodidacta — Economía, Finanzas, Contabilidad y Empresa
 
-Plan de 193 temas en 19 bloques con 15 prácticas, ocho casos con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
+Plan de 257 temas en 25 bloques con 15 prácticas, ocho talleres de coyuntura, seis simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
+
+## Especialización aplicada
+
+En [los seis simuladores](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/avanzado), cambia dos parámetros, explora el gráfico o su tabla y calcula tres magnitudes. Una cuarta pregunta evalúa la interpretación. «Ver solución sin puntuar» permite explorar sin registrar intentos. Tras corregir, «Nuevo intento» borra las respuestas y conserva la mejor nota. Las 64 fichas enlazan con el caso de su bloque y contienen ejemplos didácticos adicionales.
+
+El [manual de reproducción en R y Python](practicas/avanzado/README.md) identifica las fuentes, los parámetros y las cifras iniciales. La comprobación de los 460 escenarios se ejecuta con `npm run contrastar`.
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 769 preguntas de test y 1.019 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 897 preguntas de test y 1.147 preguntas abiertas de repaso.
 
-Consulta la [revisión académica de las 193 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
+Consulta la [revisión académica de las 257 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
 
 ## Puesta en marcha
 
@@ -34,7 +40,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
-        temario.js            los 193 temas con bloques, niveles, ideas y fuentes
+        temario.js            los 257 temas con bloques, niveles, ideas y fuentes
         fichas/
           index.js            registro de fichas escritas
           f5-01.js            ficha en formato de datos
@@ -48,6 +54,10 @@ Para dejar de usarlo: Ctrl+C en la terminal.
         Plan.jsx              mapa de bloques, listado y panel lateral
         Ficha.jsx             armazón de una ficha
         secciones.jsx         los tipos de bloque y el simulador de diario
+
+## Editar la especialización
+
+Edita el bloque en `src/avanzado/b*.js` y ejecuta `npm run indices`. Este paso regenera los metadatos, las entradas de cada ficha, el índice de ejercicios y los recursos que se descargan desde los simuladores. Si cambias un modelo, actualiza sus dos programas en `practicas/avanzado`, ejecuta `npm run indices` y después `npm run contrastar`.
 
 ## Añadir una ficha
 

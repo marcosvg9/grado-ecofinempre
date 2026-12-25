@@ -4,7 +4,7 @@ import { FICHAS } from "../datos/fichas/index.js";
 
 /* Índice de un bloque.
 
-   No repite lo que ya hace el plan. El plan es un mapa de los 190 temas y
+   No repite lo que ya hace el plan. El plan es un mapa de los temas y
    responde a «dónde estoy»; esto responde a «de qué va este bloque», y por
    eso muestra la idea clave de cada tema, que en el plan solo se ve abriendo
    el panel de uno en uno. Es la vista que faltaba para poder leer un bloque
@@ -58,6 +58,7 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
       <h1 className="titular">{bloque.nombre}</h1>
       <p className="nucleo">{bloque.resumen}</p>
 
+      {bloque.area==="avance"&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+id}><span>Datos reales · Ejercicio resuelto · R y Python</span><b>Simular este caso →</b></a>}
       <div className="barraProgreso">
         <span className="cuenta">
           {hechos}

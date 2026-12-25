@@ -1,4 +1,6 @@
-/* El temario del plan, en bloques de diez temas.
+import especializacion from "./especializacion.js";
+
+/* El temario del plan, con identificadores de bloque estables.
    n = nivel (1 fundamentos, 2 nucleo, 3 avanzado, 4 especializacion). */
 
 export const NIVELES = {
@@ -354,10 +356,11 @@ export const BLOQUES = [
       { t: "Cifrado autenticado y entrega de información", n: 2, k: "Una entrega bajo embargo requiere confidencialidad, control de acceso y una versión identificable.", b: "NIST, SP 800-38D" },
     ],
   },
+  ...especializacion,
 ];
 
 
-/* Agrupación de los bloques en cinco áreas. Es solo una capa de lectura:
+/* Agrupación de los bloques por áreas. Es solo una capa de lectura:
    con 18 bloques, una lista plana ya no se abarca de un vistazo. Los códigos
    NO dependen de esto y no se tocan — el progreso guardado y los identificadores
    de repaso están indexados por código, y renumerar equivale a reasignar en
@@ -373,6 +376,7 @@ export const AREAS = [
   { id: "empresa", nombre: "Empresa", desc: "Cómo se registra, se financia, se dirige y se regula una empresa." },
   { id: "nacional", nombre: "Contabilidad nacional", desc: "El sistema con el que un país se mide a sí mismo." },
   { id: "publico", nombre: "Sector público", desc: "De dónde sale el dinero público y cómo se decide su destino." },
+  { id: "avance", nombre: "Especialización aplicada", desc: "Evaluar políticas, analizar el empleo y producir estadísticas con datos reales." },
 ];
 
 /* Los bloques de cada área, en su orden numérico. */
@@ -387,6 +391,7 @@ export const TEMAS = BLOQUES.flatMap((bl) =>
     ...tm,
     bloque: bl.id,
     bloqueNombre: bl.nombre,
+    area: bl.area,
     idx: i,
     codigo: `${bl.id}.${String(i + 1).padStart(2, "0")}`,
   }))

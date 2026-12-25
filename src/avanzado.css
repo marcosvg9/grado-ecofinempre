@@ -1,0 +1,61 @@
+.laboratorio .portadaDatos.portadaAv {background:#dcece5;color:var(--tinta);border:1px solid #aacdc0}
+.laboratorio .portadaDatos.portadaAv:hover {background:#cde4da}
+.portadaAv small {color:var(--acento)}
+.avanzado {line-height:1.55;overflow-wrap:anywhere}
+.avanzado .titular {text-wrap:balance}
+.avanzado .avanceAv {margin:25px 0;font-size:14px}
+.avanceAv progress {accent-color:var(--acento);height:9px;flex:1}
+.tarjetasAv,.controlesAv,.entradasAv,.resultadosAv {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tarjetasAv article {border-radius:5px;border:1px solid var(--linea);background:var(--papel2);display:flex;flex-direction:column}
+.tarjetasAv article:hover {border-color:var(--acento);background:white}
+.tarjetasAv a {display:flex;flex-direction:column;flex:1;padding:22px;text-decoration:none}
+.tarjetasAv .temasAv {display:block;flex:none;border-top:1px solid var(--linea);padding:14px 22px;font-size:13px}
+.temasAv:hover {text-decoration:underline}
+.tarjetasAv h2 {margin:16px 0 8px;color:var(--tinta);text-wrap:balance}
+.tarjetasAv p,.tarjetasAv small,.figuraAv p,.avanzado .nota {margin:0;color:var(--tinta2)}
+.tarjetasAv .eyebrow {margin:0;font-size:11px}
+.miniAv {margin-top:auto;padding:17px 0}
+.avanzado details {padding:10px 0;border-top:1px solid var(--linea);margin-top:16px}
+.avanzado summary {font-size:14px;color:var(--acento);cursor:pointer;font-weight:600}
+.avanzado .nota {font-size:13px}
+.controlesAv,.entradasAv,.resultadosAv {margin:18px 0}
+.entradasAv,.resultadosAv {grid-template-columns:repeat(3,minmax(0,1fr))}
+.controlesAv label,.entradasAv label,.resultadosAv>div {display:flex;flex-direction:column;gap:8px;font-size:14px}
+.controlesAv select,.entradasAv input {width:100%;margin-top:auto;padding:10px;min-height:44px;background:white;border-radius:4px;border:1px solid #8da49e;font:16px var(--sans);color:var(--tinta)}
+.entradasAv small {color:var(--alerta)}
+.avanzado .figuraAv h2 {margin:26px 0 6px;font-size:23px}
+.figuraAv svg {display:block;width:100%;height:auto}
+.figuraAv text {font:16px var(--sans);fill:var(--tinta2)}
+.figuraAv p {font:13px var(--mono);margin-bottom:14px}
+.leyendaAv,.descargasAv,.selectorAv {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.leyendaAv span {border-left:4px solid;padding-left:9px;font-size:14px}
+.cursorAv {display:flex;align-items:center;flex-wrap:wrap;gap:16px;font:13px var(--mono);margin-top:15px}
+.cursorAv input {flex:1;min-width:120px;height:32px;accent-color:var(--acento);cursor:pointer}
+.tablaAv,.avanzado pre {margin:14px 0;overflow:auto;max-height:380px}
+.tablaAv table {border-collapse:collapse;width:100%;text-align:right;font:13px var(--mono);white-space:nowrap}
+.tablaAv th,.tablaAv td {border-bottom:1px solid var(--linea);padding:8px}
+.tablaAv th:first-child {text-align:left}
+.tablaAv thead th {position:sticky;top:0;background:#e2eee8}
+.avanzado fieldset {border:0;padding:0;margin:20px 0;min-width:0}
+.avanzado legend {font-weight:600;margin-bottom:10px}
+.avanzado fieldset label {display:flex;align-items:baseline;gap:12px;cursor:pointer;padding:9px;border-radius:4px}
+.avanzado fieldset label:hover,.avanzado fieldset label:has(:checked),.resultadosAv>div {background:#e2eee8}
+.avanzado input[type=radio] {accent-color:var(--acento);flex-shrink:0}
+.avanzado button:disabled {opacity:.55;cursor:default}
+.resultadosAv>div {padding:14px;border-radius:4px}
+.resultadosAv strong {margin-top:auto;font:23px var(--serif)}
+.resultadosAv strong small {font:12px var(--mono)}
+.avanzado ol {padding-left:22px}
+.avanzado li {margin:10px 0}
+.avanzado .descargaAv,.selectorAv button {border:1px solid var(--acento);border-radius:4px;background:inherit;color:var(--acento);font:600 14px var(--sans);text-decoration:none;padding:10px 16px;cursor:pointer}
+.avanzado .descargaAv:hover,.selectorAv button[aria-pressed=true] {background:var(--acento);color:white}
+.selectorAv {margin-top:18px}
+.avanzado pre {background:#11352d;color:#eef8f3;padding:16px;font:13px/1.6 var(--mono);border-radius:4px;white-space:pre}
+@media(max-width:700px){
+ .tarjetasAv,.controlesAv,.entradasAv,.resultadosAv {grid-template-columns:minmax(0,1fr)}
+ .avanceAv progress {flex-basis:100%;order:3}
+ .avanzado .descargaAv {padding:10px}
+ .figuraAv text {font-size:20px}
+ .figuraAv svg {width:calc(100% + 16px);margin-left:-8px}
+ .avanzado .opcionesLab {flex-wrap:wrap}
+}

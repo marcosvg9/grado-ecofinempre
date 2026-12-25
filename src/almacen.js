@@ -1,6 +1,7 @@
 /* Persistencia del progreso en el navegador.
    Una sola clave con todo el estado, para evitar escrituras dispersas. */
 
+import {BLOQUES} from "./datos/temario.js";
 import {validarExamenes} from "./evaluacion.js";
 import {TALLER} from "./coyuntura.js";
 import {esEscenario} from "./arlanza.js";
@@ -21,7 +22,7 @@ export function leerProgreso() {
       else delete estado.examenes;
     }
     // Las decisiones pueden haber quedado a medio guardar en una versión anterior.
-    if("empresa" in estado || "perfil" in estado || "talleres" in estado){
+    if("empresa" in estado || "perfil" in estado || "talleres" in estado || "avanzados" in estado){
       const leidos=validarProgreso(bruto).estado;
       if(leidos?.empresa)estado.empresa=leidos.empresa;
       else delete estado.empresa;
@@ -29,6 +30,8 @@ export function leerProgreso() {
       else delete estado.perfil;
       if(leidos?.talleres)estado.talleres=leidos.talleres;
       else delete estado.talleres;
+      if(leidos?.avanzados)estado.avanzados=leidos.avanzados;
+      else delete estado.avanzados;
     }
     return estado;
   } catch (e) {
@@ -131,11 +134,13 @@ export function validarProgreso(bruto) {
     descartados+=revision.descartados;
     if(revision.validos.length)extras.examenes=revision.validos;
   }
-  if ("talleres" in datos) {
+  for(const grupo of ["talleres","avanzados"]){
+    if(!(grupo in datos))continue;
     const talleres={};
-    if(!esObjeto(datos.talleres))descartados++;
-    else for(const [id,h] of Object.entries(datos.talleres)){
-      if(!Object.hasOwn(TALLER,id)||!esObjeto(h)||!fechaValida(h.fecha)||
+    if(!esObjeto(datos[grupo]))descartados++;
+    else for(const [id,h] of Object.entries(datos[grupo])){
+      const reconocido=grupo==="talleres"?Object.hasOwn(TALLER,id):BLOQUES.some(b=>b.area==="avance"&&String(b.id)===id);
+      if(!reconocido||!esObjeto(h)||!fechaValida(h.fecha)||
          !Number.isSafeInteger(h.intentos)||h.intentos<1||
          !Number.isInteger(h.ultimo)||!Number.isInteger(h.mejor)||
          h.ultimo<0||h.mejor>4||h.ultimo>h.mejor||(h.intentos===1&&h.mejor!==h.ultimo)){
@@ -144,7 +149,7 @@ export function validarProgreso(bruto) {
       const {intentos,ultimo,mejor,fecha}=h;
       talleres[id]={intentos,ultimo,mejor,fecha};
     }
-    if(Object.keys(talleres).length)extras.talleres=talleres;
+    if(Object.keys(talleres).length)extras[grupo]=talleres;
   }
   if ("empresa" in datos) {
     if(esEscenario(datos.empresa))extras.empresa=datos.empresa;
@@ -172,7 +177,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.examenes) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.examenes) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

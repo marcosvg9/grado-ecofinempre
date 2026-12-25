@@ -4,12 +4,13 @@ El registro recoge una comprobación concreta por ficha y las correcciones o lim
 
 | Bloques | Contenido | Fichas |
 |---|---|---:|
-| 1–4 y 11 | [Fundamentos, economía, métodos cuantitativos e historia](fundamentos.md) | 50 |
+| 1–4 y 11 | [Fundamentos, economía, métodos cuantitativos e historia](fundamentos.md) | 54 |
 | 5–9 | [Contabilidad, finanzas, mercados y empresa](empresa.md) | 55 |
 | 10, 15, 16 y 19 | [Economía española, estadística e integridad de datos](estadistica.md) | 36 |
 | 12–14 y 17 | [Cuentas nacionales, derecho y fiscalidad](normativa.md) | 40 |
 | 18 | [Presupuestos y financiación pública](presupuestos.md) | 8 |
-| | **Total** | **193** |
+| 20–24 y 31 | [Especialización aplicada](ampliacion.md) | 64 |
+| | **Total** | **257** |
 
 ## Cómo interpretar las comprobaciones
 

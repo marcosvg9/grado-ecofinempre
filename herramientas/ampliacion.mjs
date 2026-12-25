@@ -1,0 +1,41 @@
+// Fuente editorial en src/avanzado/b*.js. El plan carga solo los metadatos.
+// Cada fichero de entrada conserva la ruta, el grafo y los identificadores de repaso habituales.
+import {readFile,writeFile} from "node:fs/promises";
+import assert from "node:assert/strict";
+const unidades=[
+  [20,10,"Econometría causal y evaluación de políticas públicas","Cómo construir una comparación creíble y distinguir un efecto del sesgo de selección."],
+  [21,10,"Economía laboral avanzada","Salarios, transiciones y poder de negociación. De las decisiones individuales a las rentas agregadas."],
+  [22,12,"Inteligencia artificial y aprendizaje automático en economía","Del primer modelo predictivo a la validación y supervisión de procesos estadísticos."],
+  [23,12,"Macroeconometría avanzada y predicción económica","Identificación de perturbaciones, señales no observadas y previsión con información incompleta."],
+  [24,8,"Análisis input-output y cadenas de valor","Cómo se propaga un pedido por las cadenas de producción y dónde se genera el valor."],
+  [31,12,"Estadística oficial avanzada","Del diseño de la muestra a la publicación, con registros, control de calidad y protección del secreto."],
+];
+const raiz=new URL("../src/datos/",import.meta.url);
+const bloques=[],registro=[],llaves=[];
+for(const [id,n,nombre,resumen] of unidades){
+  const {default:datos}=await import(`../src/avanzado/b${id}.js`);
+  assert.equal(datos.length,n,nombre);
+  registro.push("## "+id+". "+nombre,"","| Ficha | Ejercicio y cálculo | Interpretación o límite |","|---|---|---|");
+  const temas=[];
+  for(const [i,t] of datos.entries()){
+    const codigo=id+"."+String(i+1).padStart(2,"0");
+    assert.ok(t.titulo && t.nucleo && t.requiere && t.puente && t.caso,codigo);
+    for(const [k,min] of Object.entries({texto:3,pasos:3,errores:2,preguntas:2,test:2,fuentes:1})){
+      assert.ok(t[k]?.length>=min,codigo+" "+k);
+    }
+    const nombreJS="f"+codigo.replace(".","-")+".js";
+    llaves.push(`  "${codigo}": () => import("./${nombreJS}"),`);
+    const linea=`import temas from "../../avanzado/b${id}.js";\nimport {unidad} from "../../avanzado/unidad.js";\nexport default unidad("${codigo}",temas[${i}]);\n`;
+    await writeFile(new URL("fichas/"+nombreJS,raiz),linea);
+    temas.push({t:t.titulo,n:i<2&&id!==23?3:4,k:t.nucleo,b:t.fuentes[0][0]});
+    const limpiar=s=>s.replaceAll("|","\\|").replaceAll("\n"," ");
+    registro.push(`| ${codigo} | **${limpiar(t.caso)}**. ${limpiar(t.pasos[1][1])} | ${limpiar(t.pasos.at(-1)[1])} |`);
+  }
+  bloques.push({id,nombre,resumen,area:"avance",temas});
+  registro.push("");
+}
+const idx=new URL("fichas/index.js",raiz),s=await readFile(idx,"utf8");
+const ant=s.replace(/  \/\/ Inicio ampliación[\s\S]*?  \/\/ Fin ampliación\n/,"");
+await writeFile(idx,ant.replace("const CARGADORES = {\n",m=>m+"  // Inicio ampliación\n"+llaves.join("\n")+"\n  // Fin ampliación\n"));
+await writeFile(new URL("especializacion.js",raiz),"// Generado por herramientas/ampliacion.mjs\nexport default "+JSON.stringify(bloques,null,2)+";\n");
+await writeFile(new URL("../../revision/ampliacion.md",raiz),"# Ejercicios de especialización\n\nLas 64 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los seis [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.\n\n"+registro.join("\n"));

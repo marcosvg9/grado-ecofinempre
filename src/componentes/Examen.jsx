@@ -30,7 +30,7 @@ export function Historial({lista,indice}){
 function Configurar({bloqueInicial,iniciar}){
   const [bloque,elegir]=useState(bloqueInicial);
   const [n,cambiar]=useState(0),[reloj,modo]=useState(90);
-  const opciones=tamanos(bloque),cantidad=n||(bloque?Math.min(20,opciones.at(-1)):38);
+  const opciones=tamanos(bloque),cantidad=n||(bloque?Math.min(20,opciones.at(-1)):2*BLOQUES.length);
   const segundos=reloj*cantidad;
   return <section className="panelLab configurarEx">
     <p className="eyebrow">01 · Contenido</p>

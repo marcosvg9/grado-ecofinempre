@@ -19,21 +19,24 @@ const cerca=(x,y,tol)=>assert.ok(Math.abs(x-y)<=tol,x+" ≉ "+y);
 
 test("El registro académico cubre una vez cada ficha",async()=>{
   const codigos=[];
-  for(const nombre of ["fundamentos","empresa","estadistica","normativa","presupuestos"]){
+  const indice=await readFile(new URL("README.md",informes),"utf8");
+  for(const nombre of ["fundamentos","empresa","estadistica","normativa","presupuestos","ampliacion"]){
     const md=await readFile(new URL(nombre+".md",informes),"utf8");
+    const fila=indice.split("\n").find(l=>l.includes("]("+nombre+".md)"));
+    assert.equal(Number(fila.split("|").at(-2)),md.match(/^\| *\d+\.\d+ *\|/gm).length,nombre);
     for(const fila of md.split("\n").filter(l=>/^\|\s*\d+\.\d+\s*\|/.test(l))){
       const [,codigo,control,nota]=fila.split("|").map(s=>s.trim());
       assert.ok(control?.length&&nota?.length,fila);
       codigos.push(codigo);
     }
   }
-  assert.equal(fichas.size,193);
+  assert.equal(fichas.size,257);
   assert.deepEqual(codigos.sort(),[...fichas.keys()].sort());
 });
 
 test("El banco conserva cada opción, su explicación y la clave de la ficha",()=>{
   const preguntas=banco.filter(p=>p.opciones);
-  assert.equal(preguntas.length,769);
+  assert.equal(preguntas.length,897);
   for(const codigo of fichas.keys()){
     const originales=bloques(codigo,"test").flatMap(b=>b.items);
     const indexadas=preguntas.filter(p=>p.codigo===codigo);
@@ -49,7 +52,7 @@ test("El banco conserva cada opción, su explicación y la clave de la ficha",()
 
 test("El banco conserva las preguntas abiertas y sus respuestas de repaso",()=>{
   const abiertas=banco.filter(p=>!p.opciones);
-  assert.equal(abiertas.length,1019);
+  assert.equal(abiertas.length,1147);
   for(const codigo of fichas.keys()){
     const originales=bloques(codigo,"preguntas").flatMap(b=>b.items);
     const indexadas=abiertas.filter(p=>p.codigo===codigo);

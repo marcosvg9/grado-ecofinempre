@@ -33,10 +33,10 @@ describe("códigos", () => {
     assert.equal(vistos.size, TEMAS.length);
   });
 
-  test("los identificadores de bloque son únicos y consecutivos desde 1", () => {
+  test("los identificadores de bloque son estables, únicos y ordenados", () => {
     const ids = BLOQUES.map((bl) => bl.id);
     assert.deepEqual(ids, [...ids].sort((a, b) => a - b), "los bloques no están en orden");
-    assert.deepEqual(ids, ids.map((_, i) => i + 1), "hay un hueco o un salto en la numeración");
+    assert.deepEqual(ids,[...Array.from({length:24},(_,i)=>i+1),31],"los bloques 25 a 30 quedan reservados");
   });
 });
 

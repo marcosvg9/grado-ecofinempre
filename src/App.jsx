@@ -140,6 +140,11 @@ export default function App() {
     }}));
   }, []);
 
+  const anotarAvanzado = useCallback((id,puntos)=>{
+    const hoy=fechaLocal();
+    setEstado(prev=>({...prev,avanzados:{...prev.avanzados,[id]:registrarTaller(prev.avanzados?.[id],puntos,hoy)}}));
+  },[]);
+
   const calificar = useCallback((id, acierto) => {
     const hoy = hoyISO();
     setEstado((prev) => ({
@@ -163,6 +168,7 @@ export default function App() {
       const aviso =
         `El archivo contiene ${plural(estudiados, "ficha estudiada", "fichas estudiadas")} ` +
         `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}. Casos con intentos · ${Object.keys(r.estado.practicas || {}).length}.` +
+        ` Casos avanzados · ${Object.keys(r.estado.avanzados||{}).length}.` +
         ` Exámenes · ${r.estado.examenes?.length||0}.` +
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
@@ -241,14 +247,14 @@ export default function App() {
 
       {ruta.vista === "laboratorio" && (
         <Laboratorio key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
-          talleres={estado.talleres} anotarTaller={anotarTaller}
+          talleres={estado.talleres} anotarTaller={anotarTaller} avanzados={estado.avanzados} anotarAvanzado={anotarAvanzado}
           empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
       )}
 
       {ruta.vista === "plan" && (
         <Plan
           {...datosRuta}
-          empresa={estado.empresa} talleres={estado.talleres} examenes={estado.examenes}
+          empresa={estado.empresa} talleres={estado.talleres} examenes={estado.examenes} avanzados={estado.avanzados}
           alternar={alternar}
           irAFicha={irAFicha}
           irABloque={irABloque}
