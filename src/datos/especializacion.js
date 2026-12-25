@@ -353,6 +353,366 @@ export default [
     ]
   },
   {
+    "id": 25,
+    "nombre": "Economía internacional y geopolítica económica",
+    "resumen": "Cómo se conectan el comercio de bienes, las divisas y las decisiones de política comercial.",
+    "area": "avance",
+    "temas": [
+      {
+        "t": "Balanza comercial y tasa de cobertura",
+        "n": 3,
+        "k": "¿Puede aumentar el déficit en euros mientras mejora la cobertura de las importaciones?",
+        "b": "Secretaría de Estado de Comercio · Informe mensual"
+      },
+      {
+        "t": "Gravedad comercial y resistencia multilateral",
+        "n": 3,
+        "k": "¿Por qué puede caer el comercio entre dos socios aunque el coste de su ruta permanezca igual?",
+        "b": "OMC · Gravedad estructural"
+      },
+      {
+        "t": "Relación real de intercambio y poder de compra",
+        "n": 4,
+        "k": "Un país puede exportar más toneladas y recibir menos importaciones a cambio.",
+        "b": "Banco Mundial · Relación de intercambio"
+      },
+      {
+        "t": "Balanza de pagos y discrepancia estadística",
+        "n": 4,
+        "k": "¿Cómo se financia un país con déficit de bienes y superávit de servicios?",
+        "b": "Banco de España · Balanza de pagos"
+      },
+      {
+        "t": "Posición de inversión internacional y riesgo de valoración",
+        "n": 4,
+        "k": "Una economía con capacidad de financiación puede acabar el año con una posición exterior más deudora.",
+        "b": "Banco de España · Posición de inversión internacional"
+      },
+      {
+        "t": "Tipo de cambio efectivo real y competitividad",
+        "n": 4,
+        "k": "¿Cuánto se encarece una economía frente a socios cuyas monedas evolucionan en direcciones distintas?",
+        "b": "BPI · Tipos de cambio efectivos"
+      },
+      {
+        "t": "Moneda de facturación y transmisión cambiaria",
+        "n": 4,
+        "k": "¿Por qué una depreciación puede llegar solo en parte al precio de importación?",
+        "b": "BCE · Moneda de facturación en el comercio internacional"
+      },
+      {
+        "t": "Protección efectiva y aranceles sobre insumos",
+        "n": 4,
+        "k": "Un arancel al producto terminado puede coexistir con una caída del valor añadido del fabricante.",
+        "b": "Banco Mundial · Development, Trade, and the WTO"
+      },
+      {
+        "t": "La OMC y la medición de barreras arancelarias",
+        "n": 4,
+        "k": "Una barrera que casi elimina las compras puede pesar muy poco en el arancel medio observado.",
+        "b": "OMC · Indicadores arancelarios"
+      },
+      {
+        "t": "Geopolítica económica y seguridad de suministro",
+        "n": 4,
+        "k": "¿Qué parte de la producción queda expuesta al cierre de un corredor comercial?",
+        "b": "Comisión Europea · Análisis de sistemas de materias primas"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "nombre": "Finanzas cuantitativas avanzadas",
+    "resumen": "Cómo valorar flujos y derivados y medir el riesgo cuando las pérdidas se concentran en pocos días.",
+    "area": "avance",
+    "temas": [
+      {
+        "t": "Cartera de mínima varianza y restricciones",
+        "n": 3,
+        "k": "¿Cuándo reduce el riesgo añadir un activo más volátil que el que ya tenemos?",
+        "b": "Eric Zivot · Portfolios of Two Risky Assets"
+      },
+      {
+        "t": "Contribuciones al riesgo y descomposición de Euler",
+        "n": 3,
+        "k": "Una posición pequeña puede explicar buena parte de la volatilidad total.",
+        "b": "Eric Zivot · Portfolio Risk Budgeting"
+      },
+      {
+        "t": "VaR histórico y pérdida esperada en la cola (ES)",
+        "n": 4,
+        "k": "Dos carteras pueden compartir el umbral de pérdidas y diferir mucho en sus peores días.",
+        "b": "R Notes for QRM · Basic Concepts in Risk Management"
+      },
+      {
+        "t": "Validación retrospectiva del VaR y prueba de Kupiec",
+        "n": 4,
+        "k": "¿Importa que las cinco excepciones del año se concentren en una sola semana?",
+        "b": "Jón Daníelsson · Backtesting Risk Models"
+      },
+      {
+        "t": "Volatilidad condicional y modelos GARCH",
+        "n": 4,
+        "k": "Una sorpresa grande puede hacer más incierta la sesión de mañana aunque el rendimiento medio previsto siga igual.",
+        "b": "Financial Risk Forecasting · Univariate Volatility Models"
+      },
+      {
+        "t": "Valoración binomial y probabilidades neutrales al riesgo",
+        "n": 4,
+        "k": "¿Cómo se valora una opción sin pronosticar la probabilidad real de que suba la acción?",
+        "b": "Pricing and Hedging Derivative Securities · Binomial and Trinomial Models"
+      },
+      {
+        "t": "Sensibilidades de una opción y cobertura delta-gamma",
+        "n": 4,
+        "k": "Una posición con delta cero puede perder dinero tanto si sube la acción como si baja.",
+        "b": "Pricing and Hedging Derivative Securities · The Black-Scholes Formula"
+      },
+      {
+        "t": "Volatilidad implícita y búsqueda por bisección",
+        "n": 4,
+        "k": "El mercado cotiza una prima. ¿Qué volatilidad necesita el modelo para reproducirla?",
+        "b": "Pricing and Hedging Derivative Securities · The Black-Scholes Formula"
+      },
+      {
+        "t": "Valoración por Monte Carlo y variables antitéticas",
+        "n": 4,
+        "k": "Una simulación devuelve una prima estimada y también permite cuantificar su error numérico.",
+        "b": "Pricing and Hedging Derivative Securities · Monte Carlo Methods"
+      },
+      {
+        "t": "Riesgo de contraparte y ajuste de valoración crediticia",
+        "n": 4,
+        "k": "¿Cuánto pierde valor un contrato si la contraparte puede incumplir justo cuando nos debe dinero?",
+        "b": "Banco de Pagos Internacionales · Market risk terminology"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "nombre": "Economía del comportamiento",
+    "resumen": "Cómo influyen el contexto, los grupos de referencia y el tiempo en una decisión.",
+    "area": "avance",
+    "temas": [
+      {
+        "t": "Tasas base, composición y paradoja de Simpson",
+        "n": 3,
+        "k": "¿Cómo puede una academia superar a otra en cada examen y quedar por detrás en la clasificación general?",
+        "b": "R · UCBAdmissions"
+      },
+      {
+        "t": "Representatividad y actualización bayesiana",
+        "n": 3,
+        "k": "Una alerta acierta en el 90 % de los casos problemáticos. ¿Qué proporción de las alertas revela un problema?",
+        "b": "Comprehension and computation in Bayesian problem solving"
+      },
+      {
+        "t": "Anclaje, disponibilidad y formación de expectativas",
+        "n": 4,
+        "k": "¿Cuánto cambia una previsión cuando la primera cifra que se muestra se elige al azar?",
+        "b": "Tversky y Kahneman · Judgment under Uncertainty"
+      },
+      {
+        "t": "Teoría prospectiva y aversión a las pérdidas",
+        "n": 4,
+        "k": "Dos trayectorias que terminan con el mismo saldo pueden sentirse como una ganancia o una pérdida.",
+        "b": "Daniel Kahneman · Conferencia Nobel"
+      },
+      {
+        "t": "Sesgo de presente e inconsistencia temporal",
+        "n": 4,
+        "k": "¿Por qué cambia una decisión cuando la primera recompensa pasa a estar disponible hoy?",
+        "b": "NBER · Time-Inconsistency and Welfare Program Participation"
+      },
+      {
+        "t": "Contabilidad mental y costes hundidos",
+        "n": 4,
+        "k": "¿Cambiaría tu decisión si un gasto irrecuperable apareciera en otra partida del presupuesto?",
+        "b": "Richard Thaler · Mental Accounting Matters"
+      },
+      {
+        "t": "Opciones predeterminadas, inercia y participación",
+        "n": 4,
+        "k": "¿Puede una inscripción automática aumentar la participación sin elevar en igual proporción el ahorro medio?",
+        "b": "Madrian y Shea · The Power of Suggestion"
+      },
+      {
+        "t": "Intervenciones conductuales y bienestar social",
+        "n": 4,
+        "k": "Un recordatorio reduce el consumo eléctrico. ¿Compensa el ahorro de recursos el coste de la intervención y las molestias?",
+        "b": "Allcott y Kessler · The Welfare Effects of Nudges"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "nombre": "Economía inmobiliaria y del suelo",
+    "resumen": "Del valor de una parcela al acceso a la vivienda y la respuesta de la oferta.",
+    "area": "avance",
+    "temas": [
+      {
+        "t": "Oferta de vivienda, suelo disponible y elasticidad",
+        "n": 3,
+        "k": "Un mismo aumento de demanda puede traducirse en viviendas nuevas en una ciudad y en subidas de precios en otra.",
+        "b": "OCDE · The Price Responsiveness of Housing Supply in OECD Countries"
+      },
+      {
+        "t": "Accesibilidad de la vivienda y ratio precio/renta",
+        "n": 3,
+        "k": "Si la vivienda sube un 10 % y la renta un 5 %, ¿cuánto empeora realmente la relación entre ambas?",
+        "b": "OCDE · Precio de la vivienda"
+      },
+      {
+        "t": "Precios hedónicos y cambio de composición",
+        "n": 4,
+        "k": "La media de las ventas puede subir sin que se encarezca ninguna vivienda comparable.",
+        "b": "Eurostat y otros · Handbook on Residential Property Prices Indices"
+      },
+      {
+        "t": "Alquilar o comprar y coste de uso del capital",
+        "n": 4,
+        "k": "¿Por qué un propietario sin hipoteca sigue soportando un coste económico por habitar su vivienda?",
+        "b": "Himmelberg, Mayer y Sinai · Assessing High House Prices"
+      },
+      {
+        "t": "Valoración por rentas y tasa de capitalización",
+        "n": 4,
+        "k": "¿Qué diferencia de valoración provoca medio punto adicional de rentabilidad exigida por el mercado?",
+        "b": "Aswath Damodaran · Valuing Real Estate"
+      },
+      {
+        "t": "Valor residual del suelo y viabilidad de una promoción",
+        "n": 4,
+        "k": "¿Qué parte de una bajada del precio de venta puede absorber el valor del terreno?",
+        "b": "RICS · Valuation of development property"
+      },
+      {
+        "t": "Parque residencial, vacancia y usos de la vivienda",
+        "n": 4,
+        "k": "¿Cuántos hogares adicionales puede alojar un municipio con cien viviendas clasificadas como vacías?",
+        "b": "INE · Censos de Población y Viviendas 2021"
+      },
+      {
+        "t": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+        "n": 4,
+        "k": "¿Puede una compraventa de 300.000 € generar solo unos miles de euros de inversión agregada?",
+        "b": "Eurostat · SEC 2010, capítulo 3"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "nombre": "Economía energética y medioambiental",
+    "resumen": "De la producción de electricidad al coste social de las emisiones y la transición energética.",
+    "area": "avance",
+    "temas": [
+      {
+        "t": "Potencia, energía y factor de capacidad",
+        "n": 3,
+        "k": "Dos parques con los mismos megavatios instalados pueden entregar cantidades de electricidad muy distintas.",
+        "b": "EIA · Capacity factor"
+      },
+      {
+        "t": "Mercado eléctrico y precio marginal",
+        "n": 3,
+        "k": "¿Por qué puede cambiar el precio de toda la energía casada al aumentar el consumo en un solo MWh?",
+        "b": "OMIE · Curvas agregadas de oferta y demanda"
+      },
+      {
+        "t": "Coste nivelado de la electricidad y valor de la producción",
+        "n": 4,
+        "k": "Una planta barata por MWh puede generar justo cuando el precio es más bajo.",
+        "b": "Departamento de Energía de EE. UU. · Levelized Cost of Energy"
+      },
+      {
+        "t": "Almacenamiento, arbitraje y flexibilidad",
+        "n": 4,
+        "k": "Una batería que compra barato y vende caro puede perder dinero incluso antes de recuperar la inversión.",
+        "b": "EIA · Utility-scale batteries and pumped storage"
+      },
+      {
+        "t": "Intensidad energética y descomposición de Kaya",
+        "n": 4,
+        "k": "¿Puede crecer la producción y caer la intensidad energética mientras las emisiones siguen aumentando?",
+        "b": "IPCC · AR5, grupo III, capítulo 5"
+      },
+      {
+        "t": "Precio del carbono y derechos de emisión",
+        "n": 4,
+        "k": "Un derecho recibido gratis puede influir en el coste de producir un MWh adicional.",
+        "b": "Comisión Europea · About the EU ETS"
+      },
+      {
+        "t": "Coste marginal de reducción y diseño de políticas",
+        "n": 4,
+        "k": "¿Cuánto se ahorra al repartir un objetivo ambiental según los costes de cada instalación?",
+        "b": "US EPA · Tools of the Trade"
+      },
+      {
+        "t": "Cuentas ambientales y huella de las importaciones",
+        "n": 4,
+        "k": "El lugar donde se emite, la residencia de quien emite y el destino del producto responden a tres preguntas distintas.",
+        "b": "Eurostat · Air pollution statistics, air emissions accounts"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "nombre": "Demografía y economía del envejecimiento",
+    "resumen": "Cómo el tamaño y la estructura de las cohortes afectan al empleo y a las necesidades de gasto.",
+    "area": "avance",
+    "temas": [
+      {
+        "t": "Saldo vegetativo, migraciones y balance demográfico",
+        "n": 3,
+        "k": "¿Cómo puede crecer la población de un país donde las defunciones superan a los nacimientos?",
+        "b": "INE · Movimiento Natural de la Población 2024"
+      },
+      {
+        "t": "Fecundidad, calendario e intensidad",
+        "n": 3,
+        "k": "Si las familias retrasan el primer hijo, ¿por qué puede caer el indicador anual aunque la descendencia final se mantenga?",
+        "b": "INE · Indicadores Demográficos Básicos"
+      },
+      {
+        "t": "Tablas de mortalidad y esperanza de vida",
+        "n": 4,
+        "k": "La esperanza de vida a los 65 años se calcula entre quienes ya han alcanzado esa edad.",
+        "b": "INE · Tablas de mortalidad"
+      },
+      {
+        "t": "Mortalidad comparada y estandarización por edad",
+        "n": 4,
+        "k": "Una región puede registrar más defunciones por habitante incluso cuando presenta menor mortalidad en todos los grupos de edad.",
+        "b": "OMS · Age Standardization of Rates"
+      },
+      {
+        "t": "Proyecciones por cohortes y componentes",
+        "n": 4,
+        "k": "¿A cuántos alumnos de hoy podemos esperar en el mercado laboral dentro de diez años?",
+        "b": "INE · Proyecciones de población"
+      },
+      {
+        "t": "Envejecimiento, dependencia y apoyo económico",
+        "n": 4,
+        "k": "¿Cuántas personas en edad de trabajar hay por cada mayor y cuántas de ellas trabajan realmente?",
+        "b": "INE · Indicadores Demográficos Básicos"
+      },
+      {
+        "t": "Envejecimiento, participación laboral y horas trabajadas",
+        "n": 4,
+        "k": "La tasa de actividad agregada puede caer aunque aumente dentro de cada grupo de edad.",
+        "b": "Comisión Europea · 2024 Ageing Report, metodología"
+      },
+      {
+        "t": "Pensiones de reparto y sostenibilidad económica",
+        "n": 4,
+        "k": "¿Cómo se transmite el envejecimiento al gasto en pensiones en relación con el PIB?",
+        "b": "Comisión Europea · 2024 Ageing Report, España"
+      }
+    ]
+  },
+  {
     "id": 31,
     "nombre": "Estadística oficial avanzada",
     "resumen": "Del diseño de la muestra a la publicación, con registros, control de calidad y protección del secreto.",

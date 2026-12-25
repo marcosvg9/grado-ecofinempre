@@ -35,7 +35,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(Bloque,{id:19}),/Huellas digitales/);
   assert.match(render(Laboratorio),/Prueba mixta/);
   const avanzada=render(Laboratorio,{id:"avanzado"});
-  for(const bloque of [20,21,22,23,24,31]){
+  for(const bloque of new Set(TEMAS.filter(t=>t.area==="avance").map(t=>t.bloque))){
     const id="avanzado/"+bloque;
     assert.ok(avanzada.includes("#/laboratorio/"+id));
     const pagina=render(Laboratorio,{id});

@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useState,useRef} from "react";
 import {casos,porBloque,escenario,archivos,fmt} from "../avanzado/modelos.js";
 import {numero} from "../practica.js";
 import {resultadoTaller} from "../coyuntura.js";
@@ -12,11 +12,19 @@ const contextoGrafico={
   22:"Pronóstico frente al dato observado",
   23:"Predicción antes de cada actualización",
   24:"Al variar el peso de los vehículos en la cesta",
+  25:"Saldo comercial bajo el mismo choque cada año",
+  26:"Riesgo histórico al cambiar el peso del DAX",
+  27:"Brecha de admisión con diferentes pesos comunes",
+  28:"Evolución del precio respecto a la renta",
+  29:"Potencia necesaria según la sustitución",
+  30:"Saldo natural y crecimiento bajo el escenario migratorio",
   31:"Error según el primer estado de la muestra",
 };
 const colores=["#087268","#a45021","#60427d"];
 
 function Catalogo({historial}){
+  const [filtro,filtrar]=useState("todos");
+  const lista=casos.filter(c=>filtro==="todos"||(filtro==="nuevos"?c.id>=25&&c.id<=30:!historial[c.id]));
   const vistos=casos.filter(c=>historial[c.id]);
   return <main className="envoltorio laboratorio avanzado">
     <div className="lineaLab migasLab"><a href="#/laboratorio">← Laboratorio</a><a href="#/progreso">Mi progreso →</a></div>
@@ -26,7 +34,12 @@ function Catalogo({historial}){
     <div className="lineaLab avanceAv"><span>{vistos.length} de {casos.length} casos intentados</span>
       <progress value={vistos.length} max={casos.length} aria-label="Casos intentados"/>
       <b>{vistos.reduce((s,c)=>s+historial[c.id].mejor,0)} / {4*casos.length} puntos</b></div>
-    <div className="tarjetasAv">{casos.map(c=>{
+    <div className="selectorAv filtroAv" role="group" aria-label="Filtrar simuladores">
+      {[["todos","Todos"],["nuevos","Bloques 25–30"],["pendientes","Sin intentar"]].map(([k,t])=>
+        <button key={k} aria-pressed={filtro===k} onClick={()=>filtrar(k)}>{t}</button>)}
+      <small role="status">{lista.length?lista.length+(lista.length===1?" caso":" casos"):"Ya has probado todos los casos."}</small>
+    </div>
+    <div className="tarjetasAv">{lista.map(c=>{
       const h=historial[c.id],s=escenario(c);
       return <article key={c.id}>
         <a href={inicio+"/"+c.id}>
@@ -50,7 +63,7 @@ function Tabla({cab,filas}){
 
 function Grafico({c,s,mini=false}){
   const {filas,cab}=s;
-  const foco={21:s.seleccion[0]-5,24:s.seleccion[1]/10,31:0}[c.id]??filas.length-1;
+  const foco=s.foco??{21:s.seleccion[0]-5,24:s.seleccion[1]/10,31:0}[c.id]??filas.length-1;
   const [indice,seleccionar]=useState(null);
   const i=indice??foco;
   const series=cab.slice(1).map((_,j)=>filas.map(f=>f[j+1]));
@@ -151,7 +164,35 @@ function Entrega({c,s,guardar,solucion,mostrar}){
   </section>;
 }
 
+function Comparar({c,s}){
+  const [ref,fijar]=useState(null);
+  const igual=ref?.seleccion.every((v,i)=>v===s.seleccion[i]);
+  return <div className="compararAv">
+    <div className="lineaLab">
+      <b>Comparar escenarios</b>
+      <button className="botonMini" onClick={()=>fijar(ref?null:s)}>{ref?"Quitar referencia":"Fijar como referencia"}</button>
+    </div>
+    {c.explora&&<p>{c.explora}</p>}
+    {!ref?<p className="nota">Fija estos resultados y cambia un control para medir la diferencia.</p>:<>
+      <p>Referencia · {c.controles.map((t,i)=>t.nombre+" · "+t.etiqueta(ref.seleccion[i])).join(" / ")}</p>
+      <div aria-live="polite">
+        {igual?<p className="nota">Cambia un parámetro para comparar.</p>:<>
+          <div className="cambiosAv">{s.preguntas.map(({label,unidad,valor},i)=>{
+            const delta=valor-ref.valores[i],u=unidad==="%"?"p. p.":unidad;
+            return <div key={i}><span>{label}</span>
+              <small>{fmt(ref.valores[i])} → {fmt(valor)} {unidad}</small>
+              <strong>{delta>=.005?"+":""}{fmt(Math.abs(delta)<.005?0:delta)} {u}</strong>
+            </div>;
+          })}</div>
+          <p className="nota">Actual menos referencia, antes de redondear. La comparación se borra al salir del caso o iniciar otro intento.</p>
+        </>}
+      </div>
+    </>}
+  </div>;
+}
+
 function Caso({c,h,guardar}){
+  const controles=useRef(null);
   const base=c.controles.map(t=>t.defecto);
   const [params,cambiar]=useState(base);
   const [solucion,mostrar]=useState(null);
@@ -166,7 +207,7 @@ function Caso({c,h,guardar}){
     if(solucion)mostrar({ayuda:true});
   }
   return <main className="envoltorio laboratorio avanzado estrecho">
-    <div className="lineaLab migasLab"><a href={inicio}>← Seis simuladores</a><a href={"#/bloque/"+c.id}>Bloque {c.id} · Ver fichas →</a></div>
+    <div className="lineaLab migasLab"><a href={inicio}>← Todos los simuladores</a><a href={"#/bloque/"+c.id}>Bloque {c.id} · Ver fichas →</a></div>
     <p className="eyebrow">{c.metodo}</p>
     <h1 className="titular">{c.titulo}</h1>
     <p className="lede">{c.contexto}</p>
@@ -175,24 +216,31 @@ function Caso({c,h,guardar}){
       <div className="lineaLab"><h2>Configura el escenario</h2>
         <button className="botonMini" onClick={()=>configurar(base)} disabled={params.every((v,i)=>v===base[i])}>Restablecer</button>
       </div>
-      <div className="controlesAv">{c.controles.map((t,j)=><label key={j}>{t.nombre}
+      <div ref={controles} className="controlesAv">{c.controles.map((t,j)=><label key={j}>{t.nombre}
         <select value={params[j]} onChange={ev=>configurar(params.map((v,k)=>j===k?+ev.target.value:v))}>
           {t.valores.map(v=><option key={v} value={v}>{t.etiqueta(v)}</option>)}
         </select>
       </label>)}</div>
       <p className="nota">{solucion?"Si cambias el escenario, la solución se actualiza sin guardar otra nota.":"Cambiar los parámetros borra las respuestas sin entregar."}</p>
+      {solucion&&<Comparar c={c} s={s}/>}
       <Grafico key={clave} c={c} s={s}/>
       {s.desglose&&<details><summary>Pesos por región para esta muestra</summary>
         <Tabla cab={s.desglose[0]} filas={s.desglose.slice(1)}/></details>}
       <p>{c.datos}</p>
       <a href={s.fuente[1]} target="_blank" rel="noopener noreferrer">{s.fuente[0]} ↗</a>
       {c.id===21&&<> · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=67827" target="_blank" rel="noopener noreferrer">INE · Empleo ↗</a></>}
-      <details><summary>Ver datos originales · {filas.length-1} filas</summary>
+      <details><summary>Ver datos originales · {filas.length-1} {filas.length===2?"fila":"filas"}</summary>
         <Tabla cab={filas[0]} filas={filas.slice(1)}/></details>
     </section>
     <Entrega key={clave+'/'+intento} c={c} s={s} guardar={guardar} solucion={solucion} mostrar={mostrar}/>
     <div className="lineaLab">
-      {solucion&&<button className="boton" onClick={()=>{reiniciar(n=>n+1);mostrar(null);}}>Nuevo intento</button>}
+      {solucion&&<>
+        <button className="boton" onClick={()=>{reiniciar(n=>n+1);mostrar(null);}}>Nuevo intento</button>
+        <button className="botonMini" onClick={()=>{
+          controles.current.querySelector("select").focus({preventScroll:true});
+          controles.current.scrollIntoView({block:"center"});
+        }}>Comparar escenarios ↑</button>
+      </>}
       <a href="#/progreso">{h?"Mejor nota "+h.mejor+"/4 · "+h.intentos+(h.intentos===1?" intento":" intentos"):"Mi progreso"} →</a>
     </div>
     <Reproducir c={c} ficheros={ficheros}/>

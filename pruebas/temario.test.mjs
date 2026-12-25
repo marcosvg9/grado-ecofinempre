@@ -36,7 +36,7 @@ describe("códigos", () => {
   test("los identificadores de bloque son estables, únicos y ordenados", () => {
     const ids = BLOQUES.map((bl) => bl.id);
     assert.deepEqual(ids, [...ids].sort((a, b) => a - b), "los bloques no están en orden");
-    assert.deepEqual(ids,[...Array.from({length:24},(_,i)=>i+1),31],"los bloques 25 a 30 quedan reservados");
+    assert.deepEqual(ids,Array.from({length:31},(_,i)=>i+1),"la numeración del 1 al 31 está completa");
   });
 });
 

@@ -6,7 +6,7 @@ Cada [caso interactivo](https://marcosvg9.github.io/grado-ecofinempre/#/laborato
 
 En la web elige «Python» o «R» y guarda el programa. Por ejemplo, desde la carpeta de descarga del caso de salarios ejecuta `python3 caso-21.py` o `Rscript --vanilla caso-21.R`. Cada programa imprime tres resultados en el orden de las preguntas, antes del redondeo a dos decimales.
 
-En el repositorio los programas leen el CSV del mismo número. Desde `practicas/avanzado` puedes ejecutar `python3 21.py` y `Rscript --vanilla 21.R`. Los parámetros están al comienzo de cada archivo. Para reconstruir los seis CSV, ejecuta `Rscript --vanilla extraer.R` en esa carpeta. El script utiliza los datos de R, la copia de la CNTR que acompaña al grado y cinco multiplicadores transcritos de la nota del INE.
+En el repositorio los programas leen el CSV del mismo número. Desde `practicas/avanzado` puedes ejecutar `python3 21.py` y `Rscript --vanilla 21.R`. Los parámetros están al comienzo de cada archivo. Para reconstruir los doce CSV, ejecuta `Rscript --vanilla extraer.R` en esa carpeta. El script utiliza los datos de R, la copia de la CNTR que acompaña al grado y las series y coeficientes transcritos de las fuentes enlazadas más abajo.
 
 | Bloque | Parámetros iniciales | Resultados de referencia |
 |---|---|---|
@@ -15,6 +15,12 @@ En el repositorio los programas leen el CSV del mismo número. Desde `practicas/
 | [22 · Predicción](22.csv) | Prueba en 1960, penalización relativa 0,10 | Pendiente 0,96717. Errores absolutos medios de 25,64 y 47,83 miles de pasajeros. |
 | [23 · Filtro de Kalman](23.csv) | Q = 100, R = 900 | Ganancia 28,24 %, raíz del error cuadrático medio 42,05 y previsión 1208,39 millones de termias. |
 | [24 · Demanda final](24.csv) | 100 M€, 60 % vehículos y 40 % educación | Multiplicador 2,426. Producción total 242,60 M€ e indirecta 142,60 M€. |
+| [25 · Comercio](25.csv) | 2025 y precios importados +5 % | Saldo −79.262,12 M€, cobertura 83,00 % y aumento de las ventas de 20,48 % para igualar las compras. |
+| [26 · Riesgo](26.csv) | 60 % DAX, cola del 5 % | VaR 1,94 %, media de las diez peores pérdidas 2,61 % y máxima 2,87 %. |
+| [27 · Composición](27.csv) | A a F, mezcla a partes iguales | Brecha bruta 14,16 puntos, ajustada −3,60 puntos, diferencia 17,77 puntos antes del redondeo. |
+| [28 · Vivienda](28.csv) | 2024T4, crecimiento de la renta del 4 % | Precio sobre renta en vivienda nueva +7,98 %, en usada +6,83 %, diferencia de 1,15 puntos. |
+| [29 · Electricidad](29.csv) | Sustitución del 25 %, factor del 20 % | 8918,95 GWh, 5,08 GW adicionales y 60,20 % de cuota renovable. |
+| [30 · Población](30.csv) | 2024, migración neta de 150.000 personas | Saldo natural −116.056, migración de equilibrio +116.056 y variación simulada +33.944. |
 | [31 · Pesos regionales](31.csv) | 16 estados desde Alabama | Media simple 4678,25 USD, ajustada 4717,00 USD y error +281,20 USD. |
 
 ## Fuentes y decisiones de cálculo
@@ -24,8 +30,14 @@ En el repositorio los programas leen el CSV del mismo número. Desde `practicas/
 - **22**. [AirPassengers](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/AirPassengers.html). Regresión sobre el retardo doce, con intercepto libre y penalización igual a α veces la suma de cuadrados centrados del predictor. Reserva otro año si utilizas el de prueba para elegir α.
 - **23**. [UKgas](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UKgas.html). Nivel local sobre diferencias interanuales con estado inicial cero y varianza 10.000. El error se calcula antes de actualizar la estimación. La ventana de evaluación abarca 1984–1986.
 - **24**. [Tablas Input-Output 2024 del INE](https://www.ine.es/dyngs/Prensa/TIO2024.htm), provisionales. El incremento de la demanda es hipotético. Los coeficientes redondeados de la inversa total incluyen producción nacional e importada. Para obtener PIB se necesitarían otras magnitudes.
+- **25**. [Informe Mensual de Comercio Exterior, septiembre de 2026](https://comercio.gob.es/ImportacionExportacion/Informes_Estadisticas/Historico_Informes/Mensuales/2026/2026-09_Informe_Mensual_Comercio_Exterior.pdf#page=25). Se usan las columnas de comercio declarado de bienes de 2021 a 2025, en millones de euros. El choque solo afecta a los precios de importación.
+- **26**. [EuStockMarkets](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/EuStockMarkets.html). Los últimos 201 cierres producen 200 rendimientos simples en moneda local. Se reequilibra a diario, sin costes. El VaR histórico es el cuantil empírico de tipo 1. El ES promedia las 2, 10 o 20 observaciones peores. Es una reconstrucción histórica con supuestos simplificados.
+- **27**. [UCBAdmissions](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UCBAdmissions.html). Se mantienen las solicitudes y admisiones de Berkeley de 1973. El control de mezcla construye una distribución común de departamentos, ponderando por separado las distribuciones condicionales de hombres y mujeres. La brecha ajustada no identifica un efecto causal.
+- **28**. [IPV nacional, cuarto trimestre de 2024](https://ine.es/dyngs/Prensa/es/IPV4T24.htm). Se emplean las tasas interanuales del gráfico de vivienda nueva y de segunda mano desde 2023T1, con renta nominal hipotética. No se encadenan tasas interanuales consecutivas.
+- **29**. [Red Eléctrica, balance de 2024](https://www.ree.es/es/sala-de-prensa/actualidad/nota-de-prensa/2025/03/la-produccion-renovable-crece-en-Espana-un-10-3-por-ciento-2024-alcanza-mayores-registros). Se reconstruye la generación a partir de datos redondeados y se mantienen fijos los GWh totales. El año bisiesto tiene 8784 horas. La equivalencia energética anual no garantiza que la oferta cubra la demanda en cada hora.
+- **30**. [Movimiento Natural de la Población, INE 2024](https://www.ine.es/dyngs/Prensa/MNP2024.htm). Se transcribe el saldo vegetativo de residentes. El supuesto de migración neta se aplica por separado a cada año, con ajuste estadístico cero. La serie de variación simulada no corresponde al cambio observado de población.
 - **31**. [state.x77 y state.region](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/state.html). Media de la renta per cápita de 1974 dando igual peso a cada estado. La muestra circular es determinista. La dispersión observada entre arranques no estima un error estándar de diseño.
 
 ## Comprobar tras un cambio
 
-Desde la raíz, ejecuta `npm run indices`, `npm test` y `npm run contrastar`. La última orden ejecuta los programas que se descargan desde la web para las 460 combinaciones. Compara 1.380 resultados por lenguaje con los valores del simulador, con diferencia absoluta inferior a 10⁻⁷. La concordancia comprueba la implementación. La interpretación sigue dependiendo de los supuestos de cada ejercicio.
+Desde la raíz, ejecuta `npm run indices`, `npm test` y `npm run contrastar`. La última orden ejecuta los programas que se descargan desde la web para las 796 combinaciones. Compara 2.388 resultados por lenguaje con los valores del simulador, con diferencia absoluta inferior a 10⁻⁷. La concordancia comprueba la implementación. La interpretación sigue dependiendo de los supuestos de cada ejercicio.

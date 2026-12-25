@@ -133,9 +133,8 @@ describe("consultas sobre el temario real", () => {
   });
 
   test("buscar el título de una ficha la encuentra la primera", () => {
-    for (const c of ["8.11", "4.05", "15.09", "16.05", "2.07"]) {
-      const doc = DOCS.find((d) => d.codigo === c);
-      assert.equal(codigos(doc.titulo)[0], c, `«${doc.titulo}» debería llevar a ${c}`);
+    for (const {codigo,titulo} of DOCS) {
+      assert.equal(codigos(titulo)[0], codigo, `«${titulo}» debería llevar a ${codigo}`);
     }
   });
 

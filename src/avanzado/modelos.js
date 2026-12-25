@@ -1,12 +1,9 @@
 import fuentes from "./recursos.js";
 
-const media=x=>x.reduce((s,v)=>s+v,0)/x.length;
-const suma=x=>x.reduce((s,v)=>s+v,0);
-export const fmt=(n,d=2)=>n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
-const obs=id=>fuentes[id].csv.trim().split("\n").slice(1).map(l=>l.split(","));
-const documentacion=nombre=>"https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/"+nombre+".html";
-const intervalos=(desde,hasta,paso=1)=>Array.from({length:Math.floor((hasta-desde)/paso)+1},(_,i)=>desde+i*paso);
-const control=(nombre,variable,defecto,valores,etiqueta=String)=>({nombre,variable,defecto,valores,etiqueta});
+import nuevos from "./aplicaciones.js";
+import {media,suma,fmt,obs,documentacion,intervalos,control} from "./comun.js";
+export {fmt};
+
 const cntr=obs(21);
 const meses="ene feb mar abr may jun jul ago sep oct nov dic".split(" ");
 const referencias={
@@ -15,6 +12,7 @@ const referencias={
   22:["AirPassengers · Box y Jenkins, 1949–1960",documentacion("AirPassengers")],
   23:["UKgas · Reino Unido, 1960–1986",documentacion("UKgas")],
   24:["INE · Tablas Input-Output 2024, provisionales","https://www.ine.es/dyngs/Prensa/TIO2024.htm"],
+  ...Object.fromEntries(nuevos.map(c=>[c.id,c.fuente])),
   31:["state.x77 y state.region · Estados Unidos",documentacion("state")],
 };
 
@@ -149,6 +147,7 @@ export const casos=[
           `La producción directa son ${fmt(d)} M€. Al descontarla quedan ${fmt(total-d)} M€ de requerimientos indirectos.`]};
     }
   },
+  ...nuevos,
   {
     id:31,tema:"31.02",titulo:"¿Corregir los pesos mejora siempre la estimación?",
     metodo:"Postestratificación por región",unidad:"dólares por habitante",

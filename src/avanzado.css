@@ -59,3 +59,16 @@
  .figuraAv svg {width:calc(100% + 16px);margin-left:-8px}
  .avanzado .opcionesLab {flex-wrap:wrap}
 }
+
+.avanzado .filtroAv {margin-bottom:20px;gap:8px}
+.filtroAv small {margin-left:auto;color:var(--tinta2)}
+.compararAv {margin-top:16px;padding:14px;background:#e6f0ec;border-left:3px solid var(--acento);font-size:14px}
+.compararAv .nota {margin-top:8px}
+.cambiosAv {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cambiosAv>div {display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px;background:var(--papel2)}
+.cambiosAv small {margin-top:auto;color:var(--tinta2);font-variant-numeric:tabular-nums}
+.cambiosAv strong {font:21px var(--serif)}
+@media(max-width:700px){
+ .cambiosAv {grid-template-columns:minmax(0,1fr)}
+ .filtroAv button {font-size:13px;padding:9px 10px}
+}

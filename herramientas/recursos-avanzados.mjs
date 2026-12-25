@@ -2,7 +2,7 @@
 import {readFile,writeFile} from "node:fs/promises";
 const raiz=new URL("../practicas/avanzado/",import.meta.url);
 const recursos={};
-for(const id of [20,21,22,23,24,31]){
+for(const id of Array.from({length:12},(_,i)=>20+i)){
   const leer=ext=>readFile(new URL(id+"."+ext,raiz),"utf8");
   const [csv,py,r]=await Promise.all(["csv","py","R"].map(leer));
   const filas=csv.trim().split("\n").map(linea=>linea.split(","));

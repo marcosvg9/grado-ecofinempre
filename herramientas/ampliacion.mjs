@@ -8,6 +8,12 @@ const unidades=[
   [22,12,"Inteligencia artificial y aprendizaje automático en economía","Del primer modelo predictivo a la validación y supervisión de procesos estadísticos."],
   [23,12,"Macroeconometría avanzada y predicción económica","Identificación de perturbaciones, señales no observadas y previsión con información incompleta."],
   [24,8,"Análisis input-output y cadenas de valor","Cómo se propaga un pedido por las cadenas de producción y dónde se genera el valor."],
+  [25,10,"Economía internacional y geopolítica económica","Cómo se conectan el comercio de bienes, las divisas y las decisiones de política comercial."],
+  [26,10,"Finanzas cuantitativas avanzadas","Cómo valorar flujos y derivados y medir el riesgo cuando las pérdidas se concentran en pocos días."],
+  [27,8,"Economía del comportamiento","Cómo influyen el contexto, los grupos de referencia y el tiempo en una decisión."],
+  [28,8,"Economía inmobiliaria y del suelo","Del valor de una parcela al acceso a la vivienda y la respuesta de la oferta."],
+  [29,8,"Economía energética y medioambiental","De la producción de electricidad al coste social de las emisiones y la transición energética."],
+  [30,8,"Demografía y economía del envejecimiento","Cómo el tamaño y la estructura de las cohortes afectan al empleo y a las necesidades de gasto."],
   [31,12,"Estadística oficial avanzada","Del diseño de la muestra a la publicación, con registros, control de calidad y protección del secreto."],
 ];
 const raiz=new URL("../src/datos/",import.meta.url);
@@ -38,4 +44,4 @@ const idx=new URL("fichas/index.js",raiz),s=await readFile(idx,"utf8");
 const ant=s.replace(/  \/\/ Inicio ampliación[\s\S]*?  \/\/ Fin ampliación\n/,"");
 await writeFile(idx,ant.replace("const CARGADORES = {\n",m=>m+"  // Inicio ampliación\n"+llaves.join("\n")+"\n  // Fin ampliación\n"));
 await writeFile(new URL("especializacion.js",raiz),"// Generado por herramientas/ampliacion.mjs\nexport default "+JSON.stringify(bloques,null,2)+";\n");
-await writeFile(new URL("../../revision/ampliacion.md",raiz),"# Ejercicios de especialización\n\nLas 64 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los seis [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.\n\n"+registro.join("\n"));
+await writeFile(new URL("../../revision/ampliacion.md",raiz),"# Ejercicios de especialización\n\nLas "+llaves.length+" fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los "+bloques.length+" [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.\n\n"+registro.join("\n"));

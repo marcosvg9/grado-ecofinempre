@@ -2,6 +2,7 @@ import {pasosDeRuta,porItinerario} from "../itinerarios.js";
 import {TEMAS} from "../datos/temario.js";
 import DatosReales from "./DatosReales.jsx";
 import {TALLERES} from "../coyuntura.js";
+import {casos as avanzadosDisponibles} from "../avanzado/modelos.js";
 import Avanzado from "./Avanzado.jsx";
 import Arlanza from "./Arlanza.jsx";
 import React,{useState} from "react";
@@ -40,7 +41,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
       <span><b>Datos reales →</b>Resuelve casos con cifras del INE, Eurostat y el Banco de España. Descarga las series y comprueba tus cálculos.</span>
       <strong>{Object.keys(talleres).length} / {TALLERES.length}<small>casos intentados</small></strong>
     </a>
-    <a className="portadaDatos portadaAv" href="#/laboratorio/avanzado"><span><b>Especialización aplicada →</b>Seis simuladores con datos reales. Descarga cada escenario en R y Python.</span><strong>{Object.keys(avanzados).length} / 6<small>casos intentados</small></strong></a>
+    <a className="portadaDatos portadaAv" href="#/laboratorio/avanzado"><span><b>Especialización aplicada →</b>{avanzadosDisponibles.length} simuladores con datos reales. Descarga cada escenario en R y Python.</span><strong>{Object.keys(avanzados).length} / {avanzadosDisponibles.length}<small>casos intentados</small></strong></a>
     <div className="destinosLab">
       <a href="#/laboratorio/arlanza"><b>Distribuciones Arlanza →</b>Dirige la empresa durante cinco años y comprueba el efecto de tus decisiones en la caja.</a>
       {rutaPersonal?<a href={"#/ruta/"+rutaPersonal.id}><b>Mi itinerario →</b>{rutaPersonal.titulo}. Consulta tu diagnóstico y los pasos que te quedan.</a>:<a href="#/ruta/nivel"><b>Prueba de nivel →</b>Elige un itinerario y descubre por dónde empezar en seis preguntas.</a>}

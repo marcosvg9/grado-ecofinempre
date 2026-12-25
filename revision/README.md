@@ -9,8 +9,8 @@ El registro recoge una comprobación concreta por ficha y las correcciones o lim
 | 10, 15, 16 y 19 | [Economía española, estadística e integridad de datos](estadistica.md) | 36 |
 | 12–14 y 17 | [Cuentas nacionales, derecho y fiscalidad](normativa.md) | 40 |
 | 18 | [Presupuestos y financiación pública](presupuestos.md) | 8 |
-| 20–24 y 31 | [Especialización aplicada](ampliacion.md) | 64 |
-| | **Total** | **257** |
+| 20–31 | [Especialización aplicada](ampliacion.md) | 116 |
+| | **Total** | **309** |
 
 ## Cómo interpretar las comprobaciones
 

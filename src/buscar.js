@@ -135,9 +135,14 @@ export function consultar({ indice, claves, docs, consulta, limite = 20 }) {
   if (!punt.size) return { terminos, resultados: [] };
 
   const maxCob = Math.max(...cobertura.values());
+  // Una introducción extensa puede repetir más veces los términos de un título especializado.
+  // Al buscar el título completo, da prioridad a esa ficha antes de comparar frecuencias.
+  const comparable = s => normalizar(s).trim().replace(/ +/g, " ");
+  const buscado = comparable(consulta);
   const resultados = [...punt]
     .filter(([doc]) => cobertura.get(doc) === maxCob)
-    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+    .map(([doc, peso]) => [doc, peso, comparable(docs[doc].titulo) === buscado])
+    .sort((a, b) => b[2] - a[2] || b[1] - a[1] || a[0] - b[0])
     .slice(0, limite)
     .map(([doc, p]) => ({ ...docs[doc], punt: p, cobertura: maxCob }));
 

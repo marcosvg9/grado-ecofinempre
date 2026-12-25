@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2044 preguntas de 257 fichas: 1147 abiertas y 897 de test.
+   2252 preguntas de 309 fichas: 1251 abiertas y 1001 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -19119,6 +19119,2734 @@ export default [
   ]
  },
  {
+  "id": "25.01#0",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "¿Qué ocurre si M es cero?",
+  "a": "El saldo sigue definido. No se puede calcular la cobertura porque el divisor es cero."
+ },
+ {
+  "id": "25.01#1",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "¿Cómo mantienes la cobertura ante un aumento de M del 8 %?",
+  "a": "Con X positiva, aumentando también X un 8 %."
+ },
+ {
+  "id": "25.01#t0",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "Con X = 120 y M = 150, ¿cuál es la cobertura?",
+  "a": "**80 %.** 120/150 = 0,8.",
+  "opciones": [
+   "80 %",
+   "125 %",
+   "20 %",
+   "25 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "120/150 = 0,8.",
+   "Has invertido el cociente.",
+   "Es el déficit sobre las compras.",
+   "Es el déficit sobre las ventas."
+  ]
+ },
+ {
+  "id": "25.01#t1",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "Con exportaciones de 120 e importaciones de 150, ¿qué crecimiento de las ventas iguala las compras constantes?",
+  "a": "**25 %.** Faltan 30 sobre una base de 120.",
+  "opciones": [
+   "20 %",
+   "30 %",
+   "25 %",
+   "80 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Divide por las compras.",
+   "Se ha usado como base el valor de las compras.",
+   "Faltan 30 sobre una base de 120.",
+   "Corresponde a la cobertura inicial."
+  ]
+ },
+ {
+  "id": "25.02#0",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "¿Qué valor toma τ si llega todo lo enviado?",
+  "a": "Uno, bajo la convención iceberg."
+ },
+ {
+  "id": "25.02#1",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "¿Qué resume la resistencia multilateral entrante?",
+  "a": "La dificultad del comprador para abastecerse desde el conjunto de orígenes."
+ },
+ {
+  "id": "25.02#t0",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "En la gravedad comercial estructural con elasticidad de sustitución σ = 5, ¿cuál es el exponente del coste relativo?",
+  "a": "**−4.** Se calcula 1 − 5.",
+  "opciones": [
+   "−5",
+   "4",
+   "6",
+   "−4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Olvida el uno del exponente.",
+   "Invierte el signo.",
+   "Suma en vez de restar.",
+   "Se calcula 1 − 5."
+  ]
+ },
+ {
+  "id": "25.02#t1",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "En el modelo de gravedad, con σ = 2 y resistencias y rentas fijas, ¿qué ocurre si se duplica el coste iceberg τ?",
+  "a": "**El flujo se reduce a la mitad.** 2 elevado a −1 vale 0,5.",
+  "opciones": [
+   "El flujo se reduce a la cuarta parte",
+   "El flujo se reduce a la mitad",
+   "El flujo se duplica",
+   "El flujo permanece constante"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Exigiría un exponente de −2.",
+   "2 elevado a −1 vale 0,5.",
+   "Supone elasticidad positiva.",
+   "El coste relativo ha cambiado."
+  ]
+ },
+ {
+  "id": "25.03#0",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "¿Qué implica una RRI de 110?",
+  "a": "El precio relativo de exportación supera en un 10 % al del año base."
+ },
+ {
+  "id": "25.03#1",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "¿Por qué podría caer la RRI con exportaciones más caras?",
+  "a": "Porque los precios de importación aumentan proporcionalmente más."
+ },
+ {
+  "id": "25.03#t0",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "Con Pₓ = 120 y Pₘ = 150, ¿cuál es la RRI?",
+  "a": "**80.** 100 × 120/150 = 80.",
+  "opciones": [
+   "125",
+   "80",
+   "70",
+   "180"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Invierte los precios.",
+   "100 × 120/150 = 80.",
+   "Resta puntos al índice base.",
+   "Multiplica índices reescalados."
+  ]
+ },
+ {
+  "id": "25.03#t1",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "Con RRI = 80, ¿qué índice Qₓ permite mantener el poder de compra de la base?",
+  "a": "**125.** 125 × 0,8 = 100.",
+  "opciones": [
+   "125",
+   "120",
+   "100",
+   "80"
+  ],
+  "correcta": 0,
+  "porque": [
+   "125 × 0,8 = 100.",
+   "El resultado sería 96.",
+   "El poder de compra quedaría en 80.",
+   "Daría un índice de 64."
+  ]
+ },
+ {
+  "id": "25.04#0",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "¿Dónde se registra el gasto de un turista no residente?",
+  "a": "En los ingresos de viajes, dentro de servicios, para la economía visitada."
+ },
+ {
+  "id": "25.04#1",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "¿Qué saldo resulta si CC = −4 y CK = 6?",
+  "a": "Una capacidad de financiación de 2 por la vía no financiera."
+ },
+ {
+  "id": "25.04#t0",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "¿Qué partida integra la renta primaria?",
+  "a": "**Intereses devengados.** Remuneran un activo financiero, con los ajustes de servicios pertinentes.",
+  "opciones": [
+   "Desembolso íntegro de un préstamo",
+   "Donación corriente a un familiar",
+   "Intereses devengados",
+   "Importaciones de maquinaria"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es una operación financiera.",
+   "Corresponde a renta secundaria.",
+   "Remuneran un activo financiero, con los ajustes de servicios pertinentes.",
+   "Son bienes."
+  ]
+ },
+ {
+  "id": "25.04#t1",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "Si la adquisición neta de activos financieros es 12 y la emisión neta de pasivos es 17, ¿cuál es el saldo de la cuenta financiera?",
+  "a": "**−5.** 12 − 17 = −5.",
+  "opciones": [
+   "5",
+   "29",
+   "17",
+   "−5"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte las dos variaciones.",
+   "Suma las operaciones.",
+   "Solo incluye pasivos.",
+   "12 − 17 = −5."
+  ]
+ },
+ {
+  "id": "25.05#0",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "¿Cómo afecta una caída de 8 del precio de los pasivos con todo lo demás fijo?",
+  "a": "Mejora la posición neta en 8."
+ },
+ {
+  "id": "25.05#1",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "¿Qué riesgo oculta una PIIN nula?",
+  "a": "Puede haber deuda a corto plazo respaldada por activos ilíquidos a largo plazo."
+ },
+ {
+  "id": "25.05#t0",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "Hay activos por 100 y pasivos por 130. ¿Cuál es la PIIN?",
+  "a": "**−30.** Se restan los pasivos de los activos.",
+  "opciones": [
+   "30",
+   "230",
+   "−130",
+   "−30"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte el saldo.",
+   "Suma ambos lados del balance.",
+   "Omite los activos.",
+   "Se restan los pasivos de los activos."
+  ]
+ },
+ {
+  "id": "25.05#t1",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "La PIIN pasa de −30 a −22 con CF de +5. ¿Cuánto explican los restantes ajustes netos?",
+  "a": "**+3.** La variación es +8 y las operaciones suman +5.",
+  "opciones": [
+   "+3",
+   "+8",
+   "−3",
+   "+13"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La variación es +8 y las operaciones suman +5.",
+   "Esa es la variación total.",
+   "Invierte la contribución residual.",
+   "Suma la operación en lugar de descontarla."
+  ]
+ },
+ {
+  "id": "25.06#0",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "¿Qué ocurre con inflación idéntica en todos los países?",
+  "a": "Coinciden los factores nominal y real de variación."
+ },
+ {
+  "id": "25.06#1",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "¿Qué significa un aumento según esta convención?",
+  "a": "Una apreciación efectiva que encarece relativamente los productos nacionales con el deflactor elegido."
+ },
+ {
+  "id": "25.06#t0",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "Con tipo nominal estable e inflación nacional del 4 % y exterior nula, ¿cómo varía el índice real?",
+  "a": "**+4 %.** El factor de precios es 1,04.",
+  "opciones": [
+   "−4 %",
+   "0 %",
+   "+4 %",
+   "+8 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte el sentido de apreciación.",
+   "Solo observa el índice nominal.",
+   "El factor de precios es 1,04.",
+   "Duplica la variación nacional."
+  ]
+ },
+ {
+  "id": "25.06#t1",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "Con pesos iguales y factores nominales 1,25 y 0,80, ¿qué factor efectivo se obtiene?",
+  "a": "**1,00.** La raíz del producto es uno.",
+  "opciones": [
+   "1,025",
+   "1,00",
+   "0,80",
+   "1,25"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la media aritmética.",
+   "La raíz del producto es uno.",
+   "Usa solo el segundo socio.",
+   "Descarta el segundo socio."
+  ]
+ },
+ {
+  "id": "25.07#0",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "¿Qué dato permite medir la exposición contractual inicial?",
+  "a": "La distribución del gasto por moneda de factura y las condiciones de revisión."
+ },
+ {
+  "id": "25.07#1",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "¿Por qué el consumidor puede observar un aumento menor?",
+  "a": "El precio final puede incluir distribución local con precio estable y ajustes de margen."
+ },
+ {
+  "id": "25.07#t0",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "Un bien cuesta 200 dólares. El cambio pasa de 0,90 a 0,99 euros por dólar. ¿Cuál es su nuevo coste?",
+  "a": "**198 €.** 200 × 0,99 = 198.",
+  "opciones": [
+   "198 €",
+   "180 €",
+   "202,02 €",
+   "220 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "200 × 0,99 = 198.",
+   "Usa el cambio inicial.",
+   "Divide por la cotización.",
+   "Aplica la tasa al importe en dólares sin conversión."
+  ]
+ },
+ {
+  "id": "25.07#t1",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "El 30 % del gasto está expuesto a un alza del 20 % del dólar. Con contratos fijos, ¿cuánto aumenta el total?",
+  "a": "**6 %.** 0,30 × 20 % = 6 %.",
+  "opciones": [
+   "14 %",
+   "20 %",
+   "30 %",
+   "6 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Pondera por la parte protegida.",
+   "Trata toda la cesta como expuesta.",
+   "Es el peso en la cesta.",
+   "0,30 × 20 % = 6 %."
+  ]
+ },
+ {
+  "id": "25.08#0",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "¿Qué ocurre con un arancel uniforme t sobre ambos bienes?",
+  "a": "El valor añadido se multiplica por 1 + t y la protección efectiva es t."
+ },
+ {
+  "id": "25.08#1",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "¿Por qué puede ser extrema la tasa?",
+  "a": "Un valor añadido inicial pequeño amplifica cualquier cambio absoluto."
+ },
+ {
+  "id": "25.08#t0",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "Precio 100, piezas 50, arancel final 10 % y piezas libres. ¿Cuál es la protección efectiva?",
+  "a": "**20 %.** La mejora de 10 se divide por 50.",
+  "opciones": [
+   "10 %",
+   "20 %",
+   "5 %",
+   "50 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el arancel nominal.",
+   "La mejora de 10 se divide por 50.",
+   "Aplica el arancel al peso de las piezas.",
+   "Es la participación inicial de los insumos."
+  ]
+ },
+ {
+  "id": "25.08#t1",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "Un bien de precio P usa insumos por valor I, con P > I. Sus aranceles respectivos son t y s. ¿Cuándo es negativa la protección efectiva?",
+  "a": "**Si I × s supera a P × t.** El coste extra de insumos excede la protección en euros.",
+  "opciones": [
+   "Si t supera a s",
+   "Si ambos tipos son iguales y positivos",
+   "Si I × s supera a P × t",
+   "Si los insumos están exentos y t es positivo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Con aranceles no negativos y P > I, esto protege al fabricante.",
+   "La tasa efectiva coincide con ellos.",
+   "El coste extra de insumos excede la protección en euros.",
+   "El valor añadido aumenta."
+  ]
+ },
+ {
+  "id": "25.09#0",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "¿Qué media refleja mejor una línea sin importaciones?",
+  "a": "La simple le asigna el mismo peso que a cualquier otra línea incluida."
+ },
+ {
+  "id": "25.09#1",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "¿Qué información exige una preferencia?",
+  "a": "Origen acreditado, producto y reglas del acuerdo aplicable."
+ },
+ {
+  "id": "25.09#t0",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "Tipo consolidado del 24 % y aplicado NMF del 9 %. ¿Qué margen hay?",
+  "a": "**15 puntos porcentuales.** 24 − 9 = 15.",
+  "opciones": [
+   "33 puntos porcentuales",
+   "9 puntos porcentuales",
+   "15 puntos porcentuales",
+   "24 puntos porcentuales"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Suma techo y tipo.",
+   "Confunde tipo y margen.",
+   "24 − 9 = 15.",
+   "Es el techo."
+  ]
+ },
+ {
+  "id": "25.09#t1",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "¿Qué puede reducir la media ponderada sin cambios normativos?",
+  "a": "**Comprar más en proporción en líneas de tipo bajo.** Se redistribuyen los pesos hacia tipos menores.",
+  "opciones": [
+   "Comprar más en proporción en líneas de tipo bajo",
+   "Duplicar todas las importaciones en igual proporción",
+   "Cambiar únicamente el nombre de cada línea",
+   "Aumentar el techo manteniendo tipos y pesos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se redistribuyen los pesos hacia tipos menores.",
+   "Los pesos relativos se conservan.",
+   "Se mantienen tipos y ponderaciones.",
+   "La media aplicada permanece igual."
+  ]
+ },
+ {
+  "id": "25.10#0",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "¿Qué HHI tienen cuatro orígenes iguales?",
+  "a": "4 × 0,25² = 0,25."
+ },
+ {
+  "id": "25.10#1",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "¿Por qué conviene estudiar cada producto crítico?",
+  "a": "Un componente barato pero imprescindible puede quedar oculto en la cifra total de compras."
+ },
+ {
+  "id": "25.10#t0",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "Con cuotas del 70 % y del 30 %, ¿cuánto vale el HHI en escala 0–1?",
+  "a": "**0,58.** 0,49 + 0,09 = 0,58.",
+  "opciones": [
+   "0,40",
+   "0,58",
+   "0,21",
+   "0,70"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la diferencia de cuotas.",
+   "0,49 + 0,09 = 0,58.",
+   "Es el producto de cuotas.",
+   "Es la cuota máxima."
+  ]
+ },
+ {
+  "id": "25.10#t1",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "Se necesitan 80 piezas. Llegan 45 y quedan 20 utilizables en almacén. ¿Cuál es la brecha mínima sin más entregas?",
+  "a": "**15.** 80 − 45 − 20 = 15.",
+  "opciones": [
+   "35",
+   "55",
+   "65",
+   "15"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Olvida las reservas.",
+   "Suma el inventario al déficit.",
+   "Es la disponibilidad.",
+   "80 − 45 − 20 = 15."
+  ]
+ },
+ {
+  "id": "26.01#0",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "¿Qué representa el denominador del peso óptimo?",
+  "a": "La varianza del rendimiento de A menos el de B."
+ },
+ {
+  "id": "26.01#1",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "¿Cuándo es igualitario el reparto óptimo interior?",
+  "a": "Cuando las varianzas coinciden y la diferencia de rendimientos tiene varianza positiva."
+ },
+ {
+  "id": "26.01#t0",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "Las varianzas de A y B son 4 y 9 y la covarianza es 1. ¿Qué peso recibe A en la cartera de mínima varianza plenamente invertida?",
+  "a": "**8/11.** El numerador es 9 − 1 y el denominador 4 + 9 − 2.",
+  "opciones": [
+   "9/13",
+   "3/11",
+   "8/11",
+   "8/12"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Prescinde de la covarianza.",
+   "Es el peso de B.",
+   "El numerador es 9 − 1 y el denominador 4 + 9 − 2.",
+   "Resta la covarianza una sola vez."
+  ]
+ },
+ {
+  "id": "26.01#t1",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "Si la solución libre para A es 1,2 y se prohíben cortos, ¿qué peso minimiza la varianza?",
+  "a": "**100 %.** Es el extremo factible más cercano al mínimo libre.",
+  "opciones": [
+   "100 %",
+   "120 %",
+   "80 %",
+   "50 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es el extremo factible más cercano al mínimo libre.",
+   "Obliga a financiar un peso negativo de B.",
+   "Reflejar el exceso no minimiza la función.",
+   "El reparto uniforme ignora el mínimo calculado."
+  ]
+ },
+ {
+  "id": "26.02#0",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "¿Cómo se comprueba la descomposición?",
+  "a": "Las contribuciones absolutas suman la volatilidad y las relativas suman uno."
+ },
+ {
+  "id": "26.02#1",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "¿Qué pasa si σ es cero?",
+  "a": "La división por σ no está definida. Debe estudiarse la cartera sin esa fórmula."
+ },
+ {
+  "id": "26.02#t0",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "Una exposición de 0,4 tiene sensibilidad marginal de 0,15. ¿Qué aporta?",
+  "a": "**0,06.** El producto del peso y la derivada es 0,06.",
+  "opciones": [
+   "0,15",
+   "0,06",
+   "0,375",
+   "0,24"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la derivada sin ponderar.",
+   "El producto del peso y la derivada es 0,06.",
+   "Divide por la exposición.",
+   "Utiliza el peso incorrecto."
+  ]
+ },
+ {
+  "id": "26.02#t1",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "¿Qué implica una contribución de −1 punto si la volatilidad total es del 7 %?",
+  "a": "**El resto aporta 8 puntos.** 8 − 1 = 7 por aditividad de Euler.",
+  "opciones": [
+   "El resto aporta 6 puntos",
+   "La varianza es negativa",
+   "Los pesos suman menos de uno",
+   "El resto aporta 8 puntos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Descuenta dos veces la cobertura.",
+   "El signo de una contribución no fija el de la varianza.",
+   "La covarianza permite aportaciones negativas incluso con pesos positivos.",
+   "8 − 1 = 7 por aditividad de Euler."
+  ]
+ },
+ {
+  "id": "26.03#0",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "¿Por qué cambia el ES aunque el VaR siga igual?",
+  "a": "Un extremo puede crecer sin cambiar el orden del umbral."
+ },
+ {
+  "id": "26.03#1",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "¿Qué limita la simulación histórica?",
+  "a": "Los escenarios disponibles pueden no representar el régimen futuro o crisis aún no observadas."
+ },
+ {
+  "id": "26.03#t0",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "Con 200 pérdidas y confianza del 95 %, ¿cuántas se promedian para el ES equiprobable?",
+  "a": "**10 mayores.** 200 × 0,05 = 10.",
+  "opciones": [
+   "190 menores",
+   "5 mayores",
+   "11 mayores",
+   "10 mayores"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la parte anterior a la cola.",
+   "Confunde un porcentaje con un número de días.",
+   "Incluye una observación extra en el corte.",
+   "200 × 0,05 = 10."
+  ]
+ },
+ {
+  "id": "26.03#t1",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "En 100 pérdidas distintas ordenadas, ¿dónde está el VaR empírico al 99 %?",
+  "a": "**En el puesto 99.** Es el primer puesto que alcanza el 99 % acumulado.",
+  "opciones": [
+   "En el puesto 100",
+   "Entre los puestos 99 y 100",
+   "En el puesto 99",
+   "En el puesto 1"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la pérdida máxima.",
+   "Eso exigiría interpolar.",
+   "Es el primer puesto que alcanza el 99 % acumulado.",
+   "Es la pérdida menor."
+  ]
+ },
+ {
+  "id": "26.04#0",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "¿Qué cambia al reordenar las excepciones?",
+  "a": "La agrupación temporal puede cambiar. El estadístico de Kupiec conserva el recuento."
+ },
+ {
+  "id": "26.04#1",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "¿Por qué evitar horizontes solapados al aplicar la prueba simple?",
+  "a": "Compartir días entre pérdidas puede inducir dependencia incluso si los retornos diarios son independientes."
+ },
+ {
+  "id": "26.04#t0",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "¿Cuántas excepciones se esperan en 400 sesiones con confianza del 97,5 %?",
+  "a": "**10.** 400 × 0,025 = 10.",
+  "opciones": [
+   "10",
+   "390",
+   "25",
+   "4"
+  ],
+  "correcta": 0,
+  "porque": [
+   "400 × 0,025 = 10.",
+   "Es el número esperado de sesiones sin excepción.",
+   "El porcentaje debe aplicarse a las 400 sesiones.",
+   "Corresponde al 99 %."
+  ]
+ },
+ {
+  "id": "26.04#t1",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "Con la misma muestra y confianza, ¿qué deja igual el estadístico de Kupiec?",
+  "a": "**Permutar los indicadores diarios.** Solo utiliza el recuento total.",
+  "opciones": [
+   "Duplicar el número de excepciones desde el valor esperado",
+   "Permutar los indicadores diarios",
+   "Añadir una sesión sin excepción a una muestra con frecuencia exacta",
+   "Convertir una excepción en acierto desde la frecuencia prevista"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Cambia la frecuencia observada respecto a la hipótesis.",
+   "Solo utiliza el recuento total.",
+   "Modifica la frecuencia si p es positiva.",
+   "Desplaza la proporción respecto al valor nulo."
+  ]
+ },
+ {
+  "id": "26.05#0",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "¿Qué suma controla la persistencia esperada de la varianza?",
+  "a": "α + β en el GARCH(1,1) estándar."
+ },
+ {
+  "id": "26.05#1",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "¿Qué ocurre si α + β alcanza uno con ω positiva?",
+  "a": "La fórmula de varianza incondicional finita deja de ser aplicable."
+ },
+ {
+  "id": "26.05#t0",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "En un GARCH(1,1) con ω = 0,02 y α + β = 0,98, ¿cuál es la varianza de largo plazo?",
+  "a": "**1.** 0,02/(1 − 0,98) = 1.",
+  "opciones": [
+   "0,02",
+   "1",
+   "0,98",
+   "50"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la constante.",
+   "0,02/(1 − 0,98) = 1.",
+   "Es la persistencia.",
+   "Falta multiplicar por ω."
+  ]
+ },
+ {
+  "id": "26.05#t1",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "¿Qué residuo usarías para buscar agrupación de volatilidad pendiente?",
+  "a": "**El cuadrado del residuo estandarizado.** Permite detectar estructura restante en el segundo momento.",
+  "opciones": [
+   "El cuadrado del residuo estandarizado",
+   "El precio de cierre",
+   "La media incondicional",
+   "La varianza pronosticada sin comparar con datos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Permite detectar estructura restante en el segundo momento.",
+   "Está en niveles y conserva la tendencia del activo.",
+   "Es una constante.",
+   "No mide el error de especificación restante."
+  ]
+ },
+ {
+  "id": "26.06#0",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "¿Qué pasa si R es mayor que u?",
+  "a": "La venta en corto de la acción financiando una posición segura proporciona arbitraje bajo los supuestos del árbol."
+ },
+ {
+  "id": "26.06#1",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "¿Qué comparación introduce una opción americana?",
+  "a": "En cada nodo admisible se elige el mayor valor entre ejercicio inmediato y continuación."
+ },
+ {
+  "id": "26.06#t0",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "En un árbol binomial sin dividendos, con factores u = 1,3, d = 0,9 y factor libre de riesgo R = 1, ¿cuál es la probabilidad neutral de subida?",
+  "a": "**0,25.** (1 − 0,9)/(1,3 − 0,9) = 0,25.",
+  "opciones": [
+   "0,75",
+   "0,50",
+   "0,10",
+   "0,25"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el peso del estado bajo.",
+   "Supone estados equiprobables sin justificarlo.",
+   "Es el numerador sin normalizar.",
+   "(1 − 0,9)/(1,3 − 0,9) = 0,25."
+  ]
+ },
+ {
+  "id": "26.06#t1",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "Si los pagos difieren en 15 € y los precios finales en 60 €, ¿cuál es la delta de réplica?",
+  "a": "**0,25 acciones.** 15/60 = 0,25.",
+  "opciones": [
+   "4 acciones",
+   "15 acciones",
+   "0,25 acciones",
+   "0,75 acciones"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte el cociente.",
+   "Toma la diferencia de pagos como cantidad.",
+   "15/60 = 0,25.",
+   "No se calcula como complemento de la delta."
+  ]
+ },
+ {
+  "id": "26.07#0",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "¿Por qué una acción tiene gamma cero?",
+  "a": "Su valor coincide linealmente con el precio del subyacente."
+ },
+ {
+  "id": "26.07#1",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "¿Qué sensibilidad mide los cambios de volatilidad implícita?",
+  "a": "La vega. Hay que declarar si se expresa por unidad de volatilidad o por punto porcentual."
+ },
+ {
+  "id": "26.07#t0",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "Con delta cero, gamma 3 y movimiento de −2 €, ¿qué cambio de segundo orden estimas?",
+  "a": "**+6 €.** 3 × 4/2 = 6.",
+  "opciones": [
+   "−6 €",
+   "+12 €",
+   "+6 €",
+   "0 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El cuadrado elimina el signo del movimiento.",
+   "Falta dividir entre dos.",
+   "3 × 4/2 = 6.",
+   "Ignora la curvatura."
+  ]
+ },
+ {
+  "id": "26.07#t1",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "¿Qué operación compensa una gamma de +5 si cada opción auxiliar tiene gamma +0,1?",
+  "a": "**Vender 50 opciones.** −50 × 0,1 = −5.",
+  "opciones": [
+   "Comprar 50 opciones",
+   "Vender 50 opciones",
+   "Vender cinco acciones",
+   "Comprar cinco opciones"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Aumenta la gamma.",
+   "−50 × 0,1 = −5.",
+   "Las acciones tienen gamma cero.",
+   "Añade 0,5 de gamma."
+  ]
+ },
+ {
+  "id": "26.08#0",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "¿Cuándo falla un intervalo inicial?",
+  "a": "Cuando los dos precios calculados quedan del mismo lado de la prima buscada."
+ },
+ {
+  "id": "26.08#1",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "¿Qué hace una vega reducida?",
+  "a": "Aumenta la sensibilidad de la volatilidad inferida a pequeños errores de cotización."
+ },
+ {
+  "id": "26.08#t0",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "Una banda inicial de 16 puntos porcentuales pasa por tres bisecciones. ¿Qué anchura queda?",
+  "a": "**2 puntos.** 16/2³ = 2.",
+  "opciones": [
+   "2 puntos",
+   "8 puntos",
+   "4 puntos",
+   "1 punto"
+  ],
+  "correcta": 0,
+  "porque": [
+   "16/2³ = 2.",
+   "Solo se hizo un corte.",
+   "Corresponde a dos cortes.",
+   "Ese sería el semiancho final."
+  ]
+ },
+ {
+  "id": "26.08#t1",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "Buscas la volatilidad implícita por bisección. El precio crece con la volatilidad y en el punto medio supera la prima observada. ¿Qué haces?",
+  "a": "**Reducir el extremo superior al punto medio.** La raíz queda en la mitad inferior.",
+  "opciones": [
+   "Elevar el extremo inferior al punto medio",
+   "Aumentar los dos extremos por igual",
+   "Tomar la volatilidad media como definitiva",
+   "Reducir el extremo superior al punto medio"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Excluiría la raíz.",
+   "Alejaría el intervalo del objetivo.",
+   "No se ha comprobado la tolerancia.",
+   "La raíz queda en la mitad inferior."
+  ]
+ },
+ {
+  "id": "26.09#0",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "¿Qué garantiza usar la misma semilla y el mismo generador con idéntico código?",
+  "a": "Reproducir la secuencia pseudoaleatoria en el mismo entorno. No garantiza una simulación precisa."
+ },
+ {
+  "id": "26.09#1",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "¿Cuándo aporta poco la pareja antitética?",
+  "a": "Si los pagos de los dos miembros apenas tienen correlación negativa. Con correlación positiva puede empeorar la precisión."
+ },
+ {
+  "id": "26.09#t0",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "Con s = 6 y 900 observaciones independientes, ¿qué error estándar estimas?",
+  "a": "**0,20.** 6/30 = 0,20.",
+  "opciones": [
+   "0,04",
+   "0,0067",
+   "6",
+   "0,20"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la varianza estimada de la media.",
+   "Divide por n en vez de √n.",
+   "Es la desviación de cada observación.",
+   "6/30 = 0,20."
+  ]
+ },
+ {
+  "id": "26.09#t1",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "Si multiplicas por nueve las parejas independientes manteniendo su varianza, ¿qué pasa con el error estándar?",
+  "a": "**Se divide por tres.** La raíz de nueve es tres.",
+  "opciones": [
+   "Se divide por tres",
+   "Se divide por nueve",
+   "Se multiplica por tres",
+   "Permanece constante"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La raíz de nueve es tres.",
+   "Esa es la reducción de la varianza de la media.",
+   "Invierte el efecto del tamaño muestral.",
+   "Confunde la media con una única pareja."
+  ]
+ },
+ {
+  "id": "26.10#0",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "¿Qué efecto tiene una garantía efectiva mayor, manteniendo el resto fijo?",
+  "a": "Reduce la exposición positiva o la mantiene en cero si la posición ya estaba cubierta."
+ },
+ {
+  "id": "26.10#1",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "¿Qué diferencia hay entre probabilidad marginal y condicional de incumplimiento?",
+  "a": "La marginal del intervalo equivale a la condicional multiplicada por la probabilidad de sobrevivir hasta su inicio."
+ },
+ {
+  "id": "26.10#t0",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "Si la recuperación alcanza el 35 %, ¿qué LGD corresponde?",
+  "a": "**65 %.** Es el complemento de la recuperación.",
+  "opciones": [
+   "35 %",
+   "65 %",
+   "100 %",
+   "0 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la parte recuperada.",
+   "Es el complemento de la recuperación.",
+   "Ignora los cobros tras el impago.",
+   "Solo valdría con recuperación total."
+  ]
+ },
+ {
+  "id": "26.10#t1",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "Con valor de reemplazo de 70 y garantía de 90, ¿qué exposición positiva queda?",
+  "a": "**0.** El máximo entre −20 y cero vale cero.",
+  "opciones": [
+   "−20",
+   "70",
+   "0",
+   "20"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta truncar la exposición.",
+   "Ignora la garantía.",
+   "El máximo entre −20 y cero vale cero.",
+   "Toma el valor absoluto del exceso."
+  ]
+ },
+ {
+  "id": "27.01#0",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "¿Qué impide la inversión si un grupo gana en todos los estratos?",
+  "a": "Usar exactamente las mismas ponderaciones positivas en ambos grupos."
+ },
+ {
+  "id": "27.01#1",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "¿Qué mide la tasa bruta?",
+  "a": "El resultado observado para la mezcla concreta de personas y pruebas de cada grupo."
+ },
+ {
+  "id": "27.01#t0",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "Se aprueba el 80 % en un examen y el 20 % en otro. Con pesos 25 % y 75 %, ¿qué tasa resulta?",
+  "a": "**35 %.** 0,25 × 80 + 0,75 × 20 = 35.",
+  "opciones": [
+   "35 %",
+   "50 %",
+   "65 %",
+   "60 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,25 × 80 + 0,75 × 20 = 35.",
+   "Usa pesos iguales.",
+   "Invierte las ponderaciones.",
+   "Es una diferencia en puntos."
+  ]
+ },
+ {
+  "id": "27.01#t1",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "¿Qué mantiene fijo una estandarización directa por departamento?",
+  "a": "**El peso de cada departamento.** Se aplica una composición común a las tasas propias.",
+  "opciones": [
+   "La cantidad de aprobados observados",
+   "La tasa interna de todos los grupos en un mismo valor",
+   "El peso de cada departamento",
+   "El efecto causal de estudiar en cada centro"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Los recuentos implícitos pueden cambiar.",
+   "Se conservan las diferencias internas.",
+   "Se aplica una composición común a las tasas propias.",
+   "El ajuste es descriptivo."
+  ]
+ },
+ {
+  "id": "27.02#0",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "¿Qué ocurre al bajar p con s y f positivos y constantes?",
+  "a": "Disminuye la proporción de alertas que corresponde a incidencias."
+ },
+ {
+  "id": "27.02#1",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "¿Qué debes muestrear para estimar omisiones?",
+  "a": "También los registros que el filtro deja pasar."
+ },
+ {
+  "id": "27.02#t0",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "Sobre 500 registros correctos hay un 4 % de falsos positivos. ¿Cuántas alertas falsas se esperan?",
+  "a": "**20.** 0,04 × 500 = 20.",
+  "opciones": [
+   "4",
+   "480",
+   "125",
+   "20"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la cifra porcentual.",
+   "Son los correctos sin alerta.",
+   "Divide el total por cuatro.",
+   "0,04 × 500 = 20."
+  ]
+ },
+ {
+  "id": "27.02#t1",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "Se detectan 40 de 50 errores y se producen 60 alertas falsas. ¿Cuál es la precisión entre las alertas?",
+  "a": "**40 %.** 40/(40 + 60) = 0,40.",
+  "opciones": [
+   "80 %",
+   "40 %",
+   "60 %",
+   "50 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la sensibilidad.",
+   "40/(40 + 60) = 0,40.",
+   "Es la proporción de falsas alertas entre las alertas.",
+   "Usa el total de errores como numerador."
+  ]
+ },
+ {
+  "id": "27.03#0",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "¿Qué añade una versión sin ancla?",
+  "a": "Una referencia para estimar por separado el desplazamiento causado por cada cifra."
+ },
+ {
+  "id": "27.03#1",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "¿Qué mecanismo sugiere recordar sobre todo la última subida de carburantes?",
+  "a": "Disponibilidad, si la facilidad de recuerdo domina la valoración de frecuencias."
+ },
+ {
+  "id": "27.03#t0",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "El grupo alto prevé 5,1 % y el bajo 3,8 %. ¿Cuál es la diferencia en puntos?",
+  "a": "**1,3.** 5,1 − 3,8 = 1,3.",
+  "opciones": [
+   "8,9",
+   "1,3",
+   "34,2",
+   "−1,3"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Suma las previsiones.",
+   "5,1 − 3,8 = 1,3.",
+   "Expresa una variación porcentual relativa.",
+   "Invierte alto y bajo."
+  ]
+ },
+ {
+  "id": "27.03#t1",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "¿Qué diseño separa mejor el efecto de una cifra arbitraria de las diferencias entre personas?",
+  "a": "**Asignarla al azar.** En promedio equilibra las características previas.",
+  "opciones": [
+   "Asignarla al azar",
+   "Permitir que cada persona elija la cifra",
+   "Dar la cifra alta a quienes pagan más alquiler",
+   "Comparar encuestas de dos años distintos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "En promedio equilibra las características previas.",
+   "Introduce selección.",
+   "Confunde el efecto con la exposición al alquiler.",
+   "Pueden cambiar a la vez las condiciones económicas."
+  ]
+ },
+ {
+  "id": "27.04#0",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "¿Qué hace λ = 1 en este ejemplo?",
+  "a": "Elimina la asimetría y deja la esperanza monetaria con los pesos especificados."
+ },
+ {
+  "id": "27.04#1",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "¿Qué cambia si se eleva la referencia manteniendo fijo el resultado?",
+  "a": "Disminuye la ganancia relativa o aumenta la pérdida percibida."
+ },
+ {
+  "id": "27.04#t0",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "Con λ = 1,5, ¿qué valor toma una pérdida de 40 en el modelo lineal por tramos?",
+  "a": "**−60.** 1,5 × (−40) = −60.",
+  "opciones": [
+   "−40",
+   "60",
+   "−60",
+   "−26,67"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ignora el peso de las pérdidas.",
+   "Cambia el signo.",
+   "1,5 × (−40) = −60.",
+   "Divide entre el parámetro."
+  ]
+ },
+ {
+  "id": "27.04#t1",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "Con λ = 2 y dos resultados equiprobables, ¿qué ganancia compensa una pérdida de 30?",
+  "a": "**60.** La pérdida ponderada vale −60.",
+  "opciones": [
+   "30",
+   "15",
+   "90",
+   "60"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Solo equilibraría euros.",
+   "Divide por λ.",
+   "Incluye una pérdida adicional.",
+   "La pérdida ponderada vale −60."
+  ]
+ },
+ {
+  "id": "27.05#0",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "¿Qué mide δ?",
+  "a": "El factor de descuento por periodo entre fechas futuras."
+ },
+ {
+  "id": "27.05#1",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "¿Qué coste puede tener un compromiso?",
+  "a": "Perder flexibilidad ante una necesidad inesperada."
+ },
+ {
+  "id": "27.05#t0",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "En el descuento cuasihiperbólico con β = 0,8 y δ = 0,9, ¿cuál es el peso del segundo periodo futuro?",
+  "a": "**0,648.** 0,8 × 0,9² = 0,648.",
+  "opciones": [
+   "0,72",
+   "0,81",
+   "0,5184",
+   "0,648"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el peso del primer periodo.",
+   "Omite β.",
+   "Eleva ambos factores al cuadrado.",
+   "0,8 × 0,9² = 0,648."
+  ]
+ },
+ {
+  "id": "27.05#t1",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "¿Qué parámetro desaparece al comparar únicamente dos recompensas futuras aisladas?",
+  "a": "**β.** Escala por igual ambos valores.",
+  "opciones": [
+   "β",
+   "δ",
+   "La cuantía del cobro",
+   "La duración de la espera entre ambas fechas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Escala por igual ambos valores.",
+   "Su potencia depende de cada fecha.",
+   "Sigue afectando a la utilidad.",
+   "Determina el descuento relativo."
+  ]
+ },
+ {
+  "id": "27.06#0",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "¿Cuándo deja de ser hundido un pago previo?",
+  "a": "La parte recuperable si cancelas influye en la elección actual."
+ },
+ {
+  "id": "27.06#1",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "¿Qué consigue un presupuesto por categorías?",
+  "a": "Puede facilitar el autocontrol a costa de reducir la flexibilidad entre usos."
+ },
+ {
+  "id": "27.06#t0",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "Una sesión aporta 45, requiere un viaje de 9 y sustituye una alternativa de 20. ¿Cuál es la ventaja incremental?",
+  "a": "**16.** 45 − 9 − 20 = 16.",
+  "opciones": [
+   "36",
+   "25",
+   "16",
+   "74"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ignora la alternativa perdida.",
+   "Omite el viaje.",
+   "45 − 9 − 20 = 16.",
+   "Suma los costes al beneficio."
+  ]
+ },
+ {
+  "id": "27.06#t1",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "¿Qué importe cambia la decisión de utilizar hoy una entrada ya pagada?",
+  "a": "**Su precio neto de reventa disponible.** Es ingreso al que se renuncia si se utiliza.",
+  "opciones": [
+   "El pago inicial íntegramente irrecuperable",
+   "Su precio neto de reventa disponible",
+   "El coste histórico del viaje de ayer",
+   "El antiguo precio de catálogo ya retirado"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es común a ambas opciones.",
+   "Es ingreso al que se renuncia si se utiliza.",
+   "No depende de la decisión actual.",
+   "No genera ingresos disponibles hoy."
+  ]
+ },
+ {
+  "id": "27.07#0",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "¿Qué grupo sirve de denominador para la participación?",
+  "a": "Todas las personas asignadas al diseño correspondiente."
+ },
+ {
+  "id": "27.07#1",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "¿Cómo investigar el mecanismo de atención?",
+  "a": "Por ejemplo, cruzando la asignación del diseño con un recordatorio aleatorio de las opciones."
+ },
+ {
+  "id": "27.07#t0",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "Participa el 60 % y aporta 50 € de media. Los demás aportan cero. ¿Cuál es la media global?",
+  "a": "**30 €.** 0,60 × 50 = 30.",
+  "opciones": [
+   "30 €",
+   "50 €",
+   "20 €",
+   "83,33 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,60 × 50 = 30.",
+   "Es la media de participantes.",
+   "Aplica la fracción de no inscritos.",
+   "Divide por la tasa."
+  ]
+ },
+ {
+  "id": "27.07#t1",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "¿Qué comparación conserva la asignación aleatoria?",
+  "a": "**Todos los asignados a cada diseño.** Respeta los grupos originales.",
+  "opciones": [
+   "Solo inscritos automáticos frente a inscritos voluntarios",
+   "Solo quienes siguieron la opción inicial",
+   "Quienes ahorraron más que la media de cada grupo",
+   "Todos los asignados a cada diseño"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Condiciona por la decisión posterior.",
+   "Selecciona por cumplimiento.",
+   "Selecciona por el propio resultado.",
+   "Respeta los grupos originales."
+  ]
+ },
+ {
+  "id": "27.08#0",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "¿Qué comparación sirve para medir el ahorro atribuible?",
+  "a": "El consumo de un grupo de control comparable durante el mismo periodo."
+ },
+ {
+  "id": "27.08#1",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "¿Qué revela el umbral de molestias?",
+  "a": "La valoración media máxima compatible con un saldo social no negativo, dados los demás supuestos."
+ },
+ {
+  "id": "27.08#t0",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "Si el beneficio social es 900 € y la campaña cuesta 300 €, ¿qué molestia media máxima admiten 200 hogares para un saldo no negativo?",
+  "a": "**3 €.** (900 − 300)/200 = 3.",
+  "opciones": [
+   "4,50 €",
+   "3 €",
+   "1,50 €",
+   "6 €"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Omite el coste de campaña.",
+   "(900 − 300)/200 = 3.",
+   "Es el coste de campaña por hogar.",
+   "Suma la campaña al beneficio."
+  ]
+ },
+ {
+  "id": "27.08#t1",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "¿Qué indica una reducción causal del consumo con costes de confort desconocidos?",
+  "a": "**El efecto físico está estimado.** El balance social sigue dependiendo de los costes omitidos.",
+  "opciones": [
+   "Todos los hogares mejoran necesariamente",
+   "El beneficio social coincide con la factura evitada",
+   "El efecto físico está estimado",
+   "La campaña genera siempre ahorro presupuestario"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El efecto medio no describe a cada persona.",
+   "Faltan contrapartidas y costes de bienestar.",
+   "El balance social sigue dependiendo de los costes omitidos.",
+   "Depende de quién financia y de los gastos."
+  ]
+ },
+ {
+  "id": "28.01#0",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "¿Qué ocurre si ε = 0 y η es positiva?",
+  "a": "La cantidad ofrecida queda fija y el precio absorbe el desplazamiento de la demanda."
+ },
+ {
+  "id": "28.01#1",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "¿Por qué cambia la elasticidad con el horizonte?",
+  "a": "A largo plazo pueden completarse obras y habilitarse suelo que a corto plazo permanece indisponible."
+ },
+ {
+  "id": "28.01#t0",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "La demanda aumenta cuatro puntos logarítmicos a precio constante. Las elasticidades de oferta y demanda valen uno en valor absoluto. ¿Cuántos puntos logarítmicos sube el precio de equilibrio?",
+  "a": "**2.** 4/(1 + 1) = 2.",
+  "opciones": [
+   "4",
+   "8",
+   "2",
+   "0"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ignora el ajuste de la oferta.",
+   "Multiplica por la suma de elasticidades.",
+   "4/(1 + 1) = 2.",
+   "Elasticidades iguales no anulan el impulso."
+  ]
+ },
+ {
+  "id": "28.01#t1",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "Para un mismo aumento de demanda, ¿qué causa una mayor elasticidad de oferta en este modelo?",
+  "a": "**Menor alza del precio.** Crece el denominador de a/(η + ε).",
+  "opciones": [
+   "Menor alza del precio",
+   "Mayor aumento del precio",
+   "Misma subida de precios en todas las zonas",
+   "Menos viviendas que antes del cambio"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Crece el denominador de a/(η + ε).",
+   "Invierte el efecto de la elasticidad.",
+   "Ignora las diferencias de oferta.",
+   "Con oferta creciente el nuevo equilibrio aumenta la cantidad."
+  ]
+ },
+ {
+  "id": "28.02#0",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "¿Cuándo queda estable la ratio precio/renta?",
+  "a": "Cuando precio y renta crecen a la misma tasa y la renta final sigue siendo positiva."
+ },
+ {
+  "id": "28.02#1",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "¿Puede subir la cuota hipotecaria con P/Y constante?",
+  "a": "Sí. Un mayor tipo de interés o un plazo más corto pueden elevar la cuota para el mismo préstamo."
+ },
+ {
+  "id": "28.02#t0",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "Si P crece un 8 % e Y un 2 %, ¿cómo varía P/Y?",
+  "a": "**+5,88 %.** 100 × (1,08/1,02 − 1) ≈ 5,88.",
+  "opciones": [
+   "+6,00 %",
+   "+5,88 %",
+   "+10,00 %",
+   "−5,56 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La resta solo aproxima el cambio.",
+   "100 × (1,08/1,02 − 1) ≈ 5,88.",
+   "Suma las tasas en vez de dividir factores.",
+   "Invierte el cociente."
+  ]
+ },
+ {
+  "id": "28.02#t1",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "¿Qué se necesita para traducir una ratio indexada a años de renta?",
+  "a": "**Una ratio en años en la fecha base.** Permite multiplicar el nivel inicial por la variación relativa.",
+  "opciones": [
+   "Un tipo de interés hipotecario de referencia",
+   "La inflación del último mes",
+   "El número anual de compraventas",
+   "Una ratio en años en la fecha base"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se usa para cuotas, no para recuperar la escala.",
+   "Falta conocer el nivel de partida.",
+   "No aporta la relación de precios y rentas monetarias.",
+   "Permite multiplicar el nivel inicial por la variación relativa."
+  ]
+ },
+ {
+  "id": "28.03#0",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "¿Qué mide δ si D distingue dos periodos?",
+  "a": "Una diferencia condicional en el logaritmo del precio, controlando por las características incluidas."
+ },
+ {
+  "id": "28.03#1",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "¿Por qué importa el soporte común?",
+  "a": "Sin viviendas de características comparables, la comparación temporal depende mucho de la extrapolación funcional."
+ },
+ {
+  "id": "28.03#t0",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "Si el coeficiente temporal de un modelo hedónico de logaritmo del precio es ln(1,12), ¿qué aumento corresponde a calidad constante?",
+  "a": "**12 %.** exp(δ) = 1,12.",
+  "opciones": [
+   "11,33 %",
+   "112 %",
+   "1,12 %",
+   "12 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es aproximadamente 100δ, antes de transformar.",
+   "Confunde el índice con la variación.",
+   "Interpreta el factor como porcentaje de aumento.",
+   "exp(δ) = 1,12."
+  ]
+ },
+ {
+  "id": "28.03#t1",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "Si cada tipo de vivienda conserva su precio y crece el peso del tipo caro, ¿qué sucede con la media simple de ventas?",
+  "a": "**Sube por composición.** Se pondera más el precio alto.",
+  "opciones": [
+   "Permanece estable por definición",
+   "Baja al vender más viviendas caras",
+   "Sube por composición",
+   "Mide exactamente la inflación de cada tipo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Las ponderaciones de las ventas cambian.",
+   "El mayor peso empuja la media hacia arriba.",
+   "Se pondera más el precio alto.",
+   "Cada tipo conserva su precio en el supuesto."
+  ]
+ },
+ {
+  "id": "28.04#0",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "¿Por qué no se añade el principal amortizado al coste de uso?",
+  "a": "Porque sustituye efectivo por una reducción del pasivo, aunque restringe el presupuesto mensual."
+ },
+ {
+  "id": "28.04#1",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "¿Qué ocurre al aumentar la movilidad prevista?",
+  "a": "Hay menos años para repartir los costes de adquisición y venta."
+ },
+ {
+  "id": "28.04#t0",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "Si la apreciación anual esperada sube un punto porcentual con un precio de 300.000 €, ¿cómo cambia el coste de uso anual manteniendo lo demás fijo?",
+  "a": "**Disminuye 3.000 €.** El término de apreciación se resta y 0,01 × 300.000 = 3.000.",
+  "opciones": [
+   "Disminuye 3.000 €",
+   "Aumenta 3.000 €",
+   "Disminuye 300 €",
+   "Se mantiene constante"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El término de apreciación se resta y 0,01 × 300.000 = 3.000.",
+   "Cambia el signo de la apreciación.",
+   "Aplica una décima de punto.",
+   "El modelo incluye la apreciación esperada."
+  ]
+ },
+ {
+  "id": "28.04#t1",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "¿Qué coste sigue presente tras cancelar toda la hipoteca?",
+  "a": "**El rendimiento alternativo de los fondos propios.** El capital inmovilizado conserva un uso alternativo.",
+  "opciones": [
+   "Los intereses futuros del préstamo cancelado",
+   "El rendimiento alternativo de los fondos propios",
+   "La amortización mensual del principal anterior",
+   "La comisión de apertura de una nueva hipoteca obligatoria"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El contrato ya se ha extinguido.",
+   "El capital inmovilizado conserva un uso alternativo.",
+   "La deuda se saldó.",
+   "No se ha planteado contratar otro préstamo."
+  ]
+ },
+ {
+  "id": "28.05#0",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "¿Puede aumentar el valor sin cambiar la renta inicial?",
+  "a": "Sí. Una tasa de capitalización menor elevaría la valoración para un mismo ingreso."
+ },
+ {
+  "id": "28.05#1",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "¿Por qué se excluye el principal de la hipoteca?",
+  "a": "Se está valorando el activo antes de repartir sus flujos entre acreedores y propietarios."
+ },
+ {
+  "id": "28.05#t0",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "Con 60.000 € netos anuales y tasa del 6 %, ¿qué valor resulta?",
+  "a": "**1.000.000 €.** 60.000/0,06 = 1.000.000.",
+  "opciones": [
+   "3.600 €",
+   "1.000.000 €",
+   "100.000 €",
+   "3.600.000 €"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se multiplica en lugar de capitalizar.",
+   "60.000/0,06 = 1.000.000.",
+   "Aplica un 60 % como tasa.",
+   "Confunde el porcentaje con un multiplicador."
+  ]
+ },
+ {
+  "id": "28.05#t1",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "Si r = 7 % y g = 2 % en la perpetuidad creciente, ¿qué tasa capitaliza el flujo del próximo año?",
+  "a": "**5 %.** 7 − 2 = 5 puntos porcentuales.",
+  "opciones": [
+   "5 %",
+   "9 %",
+   "7 %",
+   "2 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "7 − 2 = 5 puntos porcentuales.",
+   "El crecimiento se resta.",
+   "Sería el caso sin crecimiento.",
+   "Es la tasa de crecimiento, no el diferencial."
+  ]
+ },
+ {
+  "id": "28.06#0",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "¿Qué dato falta si solo conocemos superficie de suelo y precio por metro vendido?",
+  "a": "La superficie comercializable permitida y viable, además de los costes de desarrollarla."
+ },
+ {
+  "id": "28.06#1",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "¿Por qué reacciona tanto el residual a las ventas?",
+  "a": "Es la diferencia entre magnitudes grandes y gran parte de los costes puede permanecer fija."
+ },
+ {
+  "id": "28.06#t0",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "Ventas de 10 millones, costes sin suelo de 7 y margen del 15 % sobre ventas. ¿Qué residual queda?",
+  "a": "**1,5 millones.** 10 − 7 − 1,5 = 1,5.",
+  "opciones": [
+   "3 millones",
+   "1,95 millones",
+   "8,5 millones",
+   "1,5 millones"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta el margen del promotor.",
+   "Aplica el 15 % a costes sin suelo.",
+   "Falta descontar la construcción.",
+   "10 − 7 − 1,5 = 1,5."
+  ]
+ },
+ {
+  "id": "28.06#t1",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "Con precios constantes y margen fijo sobre ventas, ¿qué hace un sobrecoste de obra de 50.000 € en el modelo estático?",
+  "a": "**Resta 50.000 € al residual.** La diferencia cae euro por euro.",
+  "opciones": [
+   "Suma 50.000 € al valor del suelo",
+   "Reduce el residual en el porcentaje de margen",
+   "Resta 50.000 € al residual",
+   "Deja inalterado el precio máximo del terreno"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El coste adicional reduce el importe disponible.",
+   "El margen se calcula sobre ventas constantes.",
+   "La diferencia cae euro por euro.",
+   "El criterio exige recuperar los costes."
+  ]
+ },
+ {
+  "id": "28.07#0",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "¿Qué efecto tiene convertir una oficina en dos viviendas sobre el parque residencial?",
+  "a": "Añade dos unidades residenciales si antes no existía ninguna en esa oficina."
+ },
+ {
+  "id": "28.07#1",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "¿Por qué conviene separar las zonas de un municipio?",
+  "a": "Una unidad vacía puede estar lejos del área donde se concentra la demanda insatisfecha."
+ },
+ {
+  "id": "28.07#t0",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "Con 80 viviendas vacías entre 4.000, ¿cuál es la tasa de vacancia?",
+  "a": "**2 %.** 100 × 80/4.000 = 2.",
+  "opciones": [
+   "0,02 %",
+   "5 %",
+   "2 %",
+   "98 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta convertir el cociente a porcentaje.",
+   "Correspondería a 200 viviendas vacías.",
+   "100 × 80/4.000 = 2.",
+   "Es la fracción complementaria."
+  ]
+ },
+ {
+  "id": "28.07#t1",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "¿Qué operación incrementa directamente el número de viviendas del parque?",
+  "a": "**Dividir una vivienda en dos unidades independientes.** Hay una unidad adicional tras la división.",
+  "opciones": [
+   "Revender un piso a otra familia",
+   "Dividir una vivienda en dos unidades independientes",
+   "Alquilar una vivienda desocupada",
+   "Sustituir el ascensor de un edificio"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Solo cambia la titularidad.",
+   "Hay una unidad adicional tras la división.",
+   "Cambia su uso, no su existencia física.",
+   "Mejora el edificio manteniendo las unidades."
+  ]
+ },
+ {
+  "id": "28.08#0",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "¿Por qué se imputa alojamiento a propietarios ocupantes?",
+  "a": "Para registrar el servicio consumido aunque no se observe un alquiler pagado entre dos unidades."
+ },
+ {
+  "id": "28.08#1",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "¿Qué cambia al pasar una vivienda usada de un sector residente a otro?",
+  "a": "Cada sector puede registrar una adquisición o disposición, que se compensan para el total nacional salvo costes de transmisión."
+ },
+ {
+  "id": "28.08#t0",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "Dos residentes intercambian una vivienda usada por 180.000 € con 6.000 € de gastos capitalizables y sin obras. ¿Qué formación bruta de capital fijo agregada genera la operación?",
+  "a": "**6.000 €.** Los gastos permanecen tras compensar adquisición y disposición.",
+  "opciones": [
+   "6.000 €",
+   "186.000 €",
+   "180.000 €",
+   "0 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Los gastos permanecen tras compensar adquisición y disposición.",
+   "Suma la compra sin restar la venta.",
+   "Confunde el precio del activo con la inversión agregada.",
+   "Ignora los servicios de transmisión capitalizables."
+  ]
+ },
+ {
+  "id": "28.08#t1",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "¿Qué flujo corresponde al uso de una vivienda propia habitada por su dueño?",
+  "a": "**Servicio de alquiler imputado.** Se estima el servicio que produce y consume el hogar.",
+  "opciones": [
+   "Amortización del préstamo pendiente",
+   "Plusvalía anual del terreno",
+   "Precio total de mercado del edificio",
+   "Servicio de alquiler imputado"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es una reducción del pasivo financiero.",
+   "Es una ganancia de tenencia.",
+   "Es un valor de balance.",
+   "Se estima el servicio que produce y consume el hogar."
+  ]
+ },
+ {
+  "id": "29.01#0",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "¿Qué son las horas equivalentes de una planta estable?",
+  "a": "La energía dividida por su potencia nominal. Expresan el tiempo que habría requerido esa generación a plena potencia."
+ },
+ {
+  "id": "29.01#1",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "¿Cómo agregas los factores de varias plantas?",
+  "a": "Ponderando por su energía máxima teórica en el periodo, con el mismo criterio bruto o neto."
+ },
+ {
+  "id": "29.01#t0",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "¿Qué entrega una máquina a 12 MW durante 15 minutos?",
+  "a": "**3 MWh.** 12 × 0,25 = 3.",
+  "opciones": [
+   "3 MWh",
+   "48 MWh",
+   "12 MWh",
+   "180 MWh"
+  ],
+  "correcta": 0,
+  "porque": [
+   "12 × 0,25 = 3.",
+   "Has dividido por el tiempo.",
+   "Corresponde a una hora completa.",
+   "Debes convertir minutos a horas."
+  ]
+ },
+ {
+  "id": "29.01#t1",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "Un parque de 20 MW produce 60 MWh en 10 horas. ¿Cuál es su factor?",
+  "a": "**30 %.** 60/(20 × 10) = 0,30.",
+  "opciones": [
+   "3 %",
+   "60 %",
+   "30 %",
+   "33,3 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El cociente 60/20 son horas equivalentes.",
+   "El denominador es 200 MWh.",
+   "60/(20 × 10) = 0,30.",
+   "La fracción relevante es 60/200."
+  ]
+ },
+ {
+  "id": "29.02#0",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "¿Qué pasa si aparece una oferta barata adicional?",
+  "a": "Puede desplazar a la oferta marginal y bajar el precio, o dejar el mismo escalón marginal."
+ },
+ {
+  "id": "29.02#1",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "¿Por qué una hora de precio elevado puede aportar poco al promedio pagado?",
+  "a": "El precio medio de compra pondera cada hora por la energía adquirida y la exposición contractual puede ser reducida."
+ },
+ {
+  "id": "29.02#t0",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "Hay 50 MWh a 20 €/MWh y 30 a 60. ¿Qué precio uniforme cubre 65 MWh?",
+  "a": "**60 €/MWh.** La segunda oferta entra parcialmente.",
+  "opciones": [
+   "20 €/MWh",
+   "60 €/MWh",
+   "40 €/MWh",
+   "80 €/MWh"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Faltan 15 MWh a ese precio.",
+   "La segunda oferta entra parcialmente.",
+   "Es la media simple de ofertas.",
+   "Los precios ofertados no se suman."
+  ]
+ },
+ {
+  "id": "29.02#t1",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "Una unidad vende 10 MWh a 70 €/MWh y su coste variable es 45 €/MWh. ¿Qué margen obtiene?",
+  "a": "**250 €.** 10 × (70 − 45) = 250.",
+  "opciones": [
+   "700 €",
+   "450 €",
+   "25 €",
+   "250 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el ingreso bruto.",
+   "Es el coste variable.",
+   "Es el margen por MWh.",
+   "10 × (70 − 45) = 250."
+  ]
+ },
+ {
+  "id": "29.03#0",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "¿Cómo afecta una reducción de vertidos a costes constantes?",
+  "a": "Aumenta la energía vendible y baja el coste por MWh entregado si las ventas adicionales no requieren otros desembolsos."
+ },
+ {
+  "id": "29.03#1",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "¿Cómo compararías dos plantas con distinta hora de producción?",
+  "a": "Con precios y generación simultáneos para calcular los ingresos de cada perfil y con costes de conexión comparables."
+ },
+ {
+  "id": "29.03#t0",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "Costes actualizados de 90.000 € y energía actualizada de 1.500 MWh. ¿Qué LCOE resulta?",
+  "a": "**60 €/MWh.** 90.000/1.500 = 60.",
+  "opciones": [
+   "16,67 €/MWh",
+   "90 €/MWh",
+   "135 €/MWh",
+   "60 €/MWh"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Has invertido la razón y cambiado de escala.",
+   "Esto exigiría 1.000 MWh.",
+   "Hay que dividir costes entre energía.",
+   "90.000/1.500 = 60."
+  ]
+ },
+ {
+  "id": "29.03#t1",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "Se vende 1 MWh a 100 € y 3 MWh a 20 € cada uno. ¿Cuál es el precio capturado?",
+  "a": "**40 €/MWh.** 160 € entre 4 MWh.",
+  "opciones": [
+   "40 €/MWh",
+   "60 €/MWh",
+   "80 €/MWh",
+   "160 €/MWh"
+  ],
+  "correcta": 0,
+  "porque": [
+   "160 € entre 4 MWh.",
+   "Promedias horas sin ponderarlas.",
+   "Es la diferencia entre precios.",
+   "Es el ingreso total en euros."
+  ]
+ },
+ {
+  "id": "29.04#0",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "¿Cuándo bastaría una pequeña diferencia de precios?",
+  "a": "Con rendimiento cercano al 100 %, escaso desgaste y suficiente duración de la oportunidad."
+ },
+ {
+  "id": "29.04#1",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "¿Por qué exigir igual carga inicial y final?",
+  "a": "Una descarga de energía acumulada antes del periodo inflaría la eficiencia estimada."
+ },
+ {
+  "id": "29.04#t0",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "¿Qué debe comprarse para entregar 90 MWh con rendimiento del 75 %?",
+  "a": "**120 MWh.** 90/0,75 = 120.",
+  "opciones": [
+   "67,5 MWh",
+   "90 MWh",
+   "120 MWh",
+   "112,5 MWh"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Has aplicado el rendimiento a la salida.",
+   "Omites las pérdidas.",
+   "90/0,75 = 120.",
+   "El 25 % se pierde sobre la entrada."
+  ]
+ },
+ {
+  "id": "29.04#t1",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "¿Cuánto dura una batería de 24 MWh entregables a 8 MW constantes?",
+  "a": "**3 horas.** 24/8 = 3.",
+  "opciones": [
+   "192 horas",
+   "3 horas",
+   "8 horas",
+   "0,33 horas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Debes dividir, no multiplicar.",
+   "24/8 = 3.",
+   "Es la cifra de potencia.",
+   "Has invertido el cociente."
+  ]
+ },
+ {
+  "id": "29.05#0",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "¿Qué ocurre si se duplica el PIB y se reduce a la mitad la intensidad energética?",
+  "a": "El consumo energético permanece constante."
+ },
+ {
+  "id": "29.05#1",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "¿Puede bajar la intensidad al externalizar una industria pesada?",
+  "a": "Sí. Las importaciones pueden sustituir producción local y desplazar las emisiones al exterior."
+ },
+ {
+  "id": "29.05#t0",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "El PIB real crece un 10 % y la energía cae un 1 %. ¿Qué ocurre con la energía por unidad de PIB?",
+  "a": "**Cae un 10 %.** 0,99/1,10 = 0,90.",
+  "opciones": [
+   "Cae un 11 %",
+   "Cae un 10 %",
+   "Cae un 1 %",
+   "Sube un 9 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La resta de tasas es aproximada.",
+   "0,99/1,10 = 0,90.",
+   "Omites el crecimiento del PIB.",
+   "Has multiplicado en lugar de dividir."
+  ]
+ },
+ {
+  "id": "29.05#t1",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "Si el PIB sube un 4 % y las emisiones suben un 2 %, ¿qué se observa?",
+  "a": "**Desacoplamiento relativo.** Las emisiones crecen menos que el PIB.",
+  "opciones": [
+   "Desacoplamiento absoluto",
+   "Intensidad constante",
+   "Menor consumo energético",
+   "Desacoplamiento relativo"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Las emisiones aumentan.",
+   "Los factores de crecimiento difieren.",
+   "Se desconoce el contenido de carbono.",
+   "Las emisiones crecen menos que el PIB."
+  ]
+ },
+ {
+  "id": "29.06#0",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "¿Importa una asignación gratuita fija para el patrimonio de la empresa?",
+  "a": "Sí. Recibe un activo con valor, aunque utilizarlo implique renunciar a venderlo."
+ },
+ {
+  "id": "29.06#1",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "¿Cuándo no cambia el orden de dos centrales por el carbono?",
+  "a": "Si emiten lo mismo por MWh y afrontan el mismo precio, sus costes aumentan igual."
+ },
+ {
+  "id": "29.06#t0",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "Una planta emite 0,4 t/MWh y el permiso vale 75 €/t. ¿Qué coste añade?",
+  "a": "**30 €/MWh.** 0,4 × 75 = 30.",
+  "opciones": [
+   "30 €/MWh",
+   "75 €/MWh",
+   "187,50 €/MWh",
+   "3 €/MWh"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,4 × 75 = 30.",
+   "Presupones una tonelada por MWh.",
+   "Has dividido por la intensidad.",
+   "Has desplazado un decimal."
+  ]
+ },
+ {
+  "id": "29.06#t1",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "En un sistema básico de derechos negociables con tope fijo, ¿qué determina el mercado?",
+  "a": "**El precio de los derechos.** Se ajusta según oferta y demanda.",
+  "opciones": [
+   "El volumen de derechos emitidos",
+   "El daño futuro exacto",
+   "El precio de los derechos",
+   "El impuesto legal por tonelada"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El regulador establece la oferta total.",
+   "La negociación no estima ese daño.",
+   "Se ajusta según oferta y demanda.",
+   "Ese es otro instrumento."
+  ]
+ },
+ {
+  "id": "29.07#0",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "¿Qué ocurre en el ejemplo si A solo puede evitar 12 toneladas?",
+  "a": "A reduce 12 y B las 18 restantes. El coste marginal de A queda por debajo del de B porque el límite impide trasladarle más esfuerzo."
+ },
+ {
+  "id": "29.07#1",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "¿Qué mide el multiplicador de la restricción de reducción?",
+  "a": "El incremento marginal del coste mínimo al endurecer en una unidad la meta, con el signo según la convención adoptada."
+ },
+ {
+  "id": "29.07#t0",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "Reducir una tonelada adicional cuesta 20 € en A y 50 € en B. Con costes localmente constantes, ¿qué ahorra trasladar una tonelada de B a A?",
+  "a": "**30 €.** El ahorro neto es 50 − 20.",
+  "opciones": [
+   "70 €",
+   "20 €",
+   "50 €",
+   "30 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Has sumado ambos costes.",
+   "Es el coste añadido en A.",
+   "Es el coste evitado en B.",
+   "El ahorro neto es 50 − 20."
+  ]
+ },
+ {
+  "id": "29.07#t1",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "Si reducir q toneladas cuesta 3q² euros, ¿cuál es el coste marginal en q = 4?",
+  "a": "**24 €/t.** La derivada es 6q.",
+  "opciones": [
+   "48 €/t",
+   "24 €/t",
+   "12 €/t",
+   "27 €/t"
+  ],
+  "correcta": 1,
+  "porque": [
+   "48 € es el coste total.",
+   "La derivada es 6q.",
+   "Es el coste medio.",
+   "Es el incremento discreto de cuatro a cinco toneladas."
+  ]
+ },
+ {
+  "id": "29.08#0",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "¿A qué economía se asignan las emisiones de una aerolínea residente cuando opera fuera en las cuentas por residencia?",
+  "a": "A la economía donde reside la unidad que opera el vuelo."
+ },
+ {
+  "id": "29.08#1",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "¿Cómo podría bajar la emisión residente con una huella constante?",
+  "a": "Si se sustituye producción local por importaciones con igual contenido de emisiones para la misma demanda."
+ },
+ {
+  "id": "29.08#t0",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "Se observan 80 kt interiores, 6 de ellas de no residentes, y 10 de residentes fuera. Sin otros ajustes, ¿cuántas corresponden a residentes?",
+  "a": "**84 kt.** 80 − 6 + 10 = 84.",
+  "opciones": [
+   "76 kt",
+   "96 kt",
+   "84 kt",
+   "74 kt"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se han invertido los signos.",
+   "Las 6 kt ya están en el total interior.",
+   "80 − 6 + 10 = 84.",
+   "Faltan las de residentes fuera."
+  ]
+ },
+ {
+  "id": "29.08#t1",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "¿Qué información permite diferenciar las emisiones incorporadas de dos proveedores internacionales que venden el mismo importe?",
+  "a": "**Sus intensidades y cadenas de suministro.** El mismo valor puede proceder de tecnologías distintas.",
+  "opciones": [
+   "Sus intensidades y cadenas de suministro",
+   "El importe total facturado",
+   "La moneda de facturación",
+   "El saldo comercial agregado"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El mismo valor puede proceder de tecnologías distintas.",
+   "La facturación ya es idéntica.",
+   "La moneda no identifica la tecnología.",
+   "No permite separar sectores y orígenes."
+  ]
+ },
+ {
   "id": "3.01#0",
   "codigo": "3.01",
   "bloque": 3,
@@ -20579,6 +23307,502 @@ export default [
    "Un déficit total nulo ya incluye los intereses, así que es una condición distinta y en general más exigente que la necesaria.",
    "Recortar en la cuantía de los intereses es una regla arbitraria que no se corresponde con la condición de estabilización.",
    "Las compras del banco central abaratan la financiación y bajan $r$, pero no sustituyen a la condición aritmética."
+  ]
+ },
+ {
+  "id": "30.01#0",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "¿Qué ocurre con el saldo nacional si una persona cambia Madrid por Málaga?",
+  "a": "No hay migración exterior. La salida de una región coincide con la entrada en otra."
+ },
+ {
+  "id": "30.01#1",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "¿Cómo calcular el saldo migratorio necesario para crecer en 10.000 personas con saldo natural de −2.000 y sin ajuste?",
+  "a": "Se necesitan 12.000 entradas netas."
+ },
+ {
+  "id": "30.01#t0",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "Con 800 nacimientos, 950 defunciones y 240 entradas netas, ¿cuál es la variación sin ajuste?",
+  "a": "**+90.** 800 − 950 + 240 = 90.",
+  "opciones": [
+   "−150",
+   "+90",
+   "+390",
+   "+240"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Ese es solo el saldo natural.",
+   "800 − 950 + 240 = 90.",
+   "Has cambiado el signo del saldo natural.",
+   "Faltan los sucesos vitales."
+  ]
+ },
+ {
+  "id": "30.01#t1",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "Las entradas son 700 y las salidas 500. ¿Qué pasaría con el saldo si ambas se duplicaran?",
+  "a": "**Pasaría a 400.** 1.400 − 1.000 = 400.",
+  "opciones": [
+   "Sería cero",
+   "Seguiría en 200",
+   "Pasaría a 2.400",
+   "Pasaría a 400"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Los dos flujos siguen siendo diferentes.",
+   "Duplicar ambos flujos duplica su diferencia.",
+   "Es la suma de los flujos duplicados.",
+   "1.400 − 1.000 = 400."
+  ]
+ },
+ {
+  "id": "30.02#0",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "¿Qué puede explicar más nacimientos con tasas específicas constantes?",
+  "a": "Una mayor exposición de mujeres en edades de fecundidad alta."
+ },
+ {
+  "id": "30.02#1",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "¿Cómo se distingue un indicador de periodo de uno de cohorte?",
+  "a": "El primero combina edades observadas en una misma fecha. El segundo reúne observaciones de una generación a lo largo de los años."
+ },
+ {
+  "id": "30.02#t0",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "Una tasa de 80 por mil mujeres y año se mantiene en cinco edades. ¿Qué aporta al indicador?",
+  "a": "**0,40 hijos por mujer.** 5 × 80/1.000 = 0,40.",
+  "opciones": [
+   "0,08 hijos por mujer",
+   "4 hijos por mujer",
+   "0,40 hijos por mujer",
+   "0,016 hijos por mujer"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Correspondería a una sola edad.",
+   "Hay que dividir entre mil.",
+   "5 × 80/1.000 = 0,40.",
+   "La amplitud multiplica la tasa."
+  ]
+ },
+ {
+  "id": "30.02#t1",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "¿Qué mide la descendencia final de una cohorte?",
+  "a": "**Hijos medios de una generación al terminar su etapa fértil.** Sigue a la misma generación.",
+  "opciones": [
+   "Hijos medios de una generación al terminar su etapa fértil",
+   "Nacimientos anuales por habitante",
+   "Edad media de las madres",
+   "Tasas por edad de un solo año sumadas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Sigue a la misma generación.",
+   "Es una tasa bruta de natalidad.",
+   "Describe el calendario.",
+   "Define una medida de periodo."
+  ]
+ },
+ {
+  "id": "30.03#0",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "¿Cómo afecta duplicar todos los supervivientes de la tabla manteniendo las probabilidades?",
+  "a": "Se duplican los años-persona, por lo que la esperanza de vida permanece igual."
+ },
+ {
+  "id": "30.03#1",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "¿Puede una generación vivir más que lo indicado por una tabla de periodo?",
+  "a": "Sí, si las condiciones futuras de supervivencia mejoran suficientemente."
+ },
+ {
+  "id": "30.03#t0",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "Con lₓ = 5.000 y qₓ = 0,04, ¿cuántas personas llegan a x + 1?",
+  "a": "**4.800.** 5.000 × 0,96 = 4.800.",
+  "opciones": [
+   "200",
+   "5.200",
+   "4.980",
+   "4.800"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el número de defunciones.",
+   "Las defunciones se restan.",
+   "Eso supondría una probabilidad de 0,004.",
+   "5.000 × 0,96 = 4.800."
+  ]
+ },
+ {
+  "id": "30.03#t1",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "Si Tₓ = 60.000 años-persona y lₓ = 3.000, ¿cuánto vale eₓ?",
+  "a": "**20 años.** 60.000/3.000 = 20.",
+  "opciones": [
+   "0,05 años",
+   "20 años",
+   "57.000 años",
+   "3.000 años"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Has invertido la división.",
+   "60.000/3.000 = 20.",
+   "No se restan ambas magnitudes.",
+   "Es el tamaño de la cohorte superviviente."
+  ]
+ },
+ {
+  "id": "30.04#0",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "¿Por qué especificar el estándar utilizado?",
+  "a": "Porque sus pesos determinan el valor de la tasa ajustada y, a veces, el orden de los territorios."
+ },
+ {
+  "id": "30.04#1",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "¿Qué significa una razón observados/esperados de 1,20?",
+  "a": "Se observan un 20 % más de defunciones que las esperadas con las tasas de referencia."
+ },
+ {
+  "id": "30.04#t0",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "Con pesos comunes del 75 % y 25 % y tasas de 4 y 12 por mil, ¿qué tasa directa resulta?",
+  "a": "**6 por mil.** 0,75 × 4 + 0,25 × 12 = 6.",
+  "opciones": [
+   "6 por mil",
+   "8 por mil",
+   "10 por mil",
+   "16 por mil"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,75 × 4 + 0,25 × 12 = 6.",
+   "Das el mismo peso a ambos grupos.",
+   "Inviertes los pesos.",
+   "Sumas tasas sin ponderar."
+  ]
+ },
+ {
+  "id": "30.04#t1",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "¿Qué conserva la estandarización directa?",
+  "a": "**Las tasas específicas de cada población.** Se aplican a una estructura común.",
+  "opciones": [
+   "Los pesos originales de cada población",
+   "Las defunciones totales observadas",
+   "Las tasas específicas de cada población",
+   "Una tasa bruta idéntica en cada región"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se sustituyen por un estándar.",
+   "La operación construye una comparación hipotética.",
+   "Se aplican a una estructura común.",
+   "Los riesgos por grupo pueden diferir."
+  ]
+ },
+ {
+  "id": "30.05#0",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "¿Cómo se maneja el grupo de 100 y más años?",
+  "a": "Suma supervivientes de 99 y de 100 o más, con sus respectivas probabilidades y los ajustes migratorios."
+ },
+ {
+  "id": "30.05#1",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "¿Es una horquilla de escenarios un intervalo de confianza?",
+  "a": "Solo cabe una interpretación probabilística si se ha especificado y estimado un modelo de incertidumbre adecuado."
+ },
+ {
+  "id": "30.05#t0",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "Con 1.000 personas, supervivencia 0,98 y saldo al cierre de −15, ¿cuál es el efectivo final?",
+  "a": "**965.** 1.000 × 0,98 − 15 = 965.",
+  "opciones": [
+   "995",
+   "980",
+   "965,3",
+   "965"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Has sumado las salidas netas.",
+   "Falta la migración.",
+   "Aplicas el saldo antes de la supervivencia.",
+   "1.000 × 0,98 − 15 = 965."
+  ]
+ },
+ {
+  "id": "30.05#t1",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "¿Qué información permite estimar nacimientos en una proyección por edades?",
+  "a": "**Exposición y fecundidad específicas.** Sus productos se suman por edad.",
+  "opciones": [
+   "Exposición y fecundidad específicas",
+   "Solo la población total",
+   "Solo el saldo migratorio",
+   "El número de hogares"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Sus productos se suman por edad.",
+   "Falta la composición y el patrón de fecundidad.",
+   "Faltan los nacimientos de la población ya residente.",
+   "No identifica las exposiciones relevantes."
+  ]
+ },
+ {
+  "id": "30.06#0",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "¿Cómo se obtiene la razón de apoyo a partir de una dependencia de mayores de 40 por cien?",
+  "a": "100/40 = 2,5 personas en el grupo de 16 a 64 por cada mayor."
+ },
+ {
+  "id": "30.06#1",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "¿Por qué una entrada de adultos jóvenes puede reducir la dependencia a corto plazo?",
+  "a": "Aumenta el denominador si los demás grupos se mantienen constantes."
+ },
+ {
+  "id": "30.06#t0",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "Con 40 menores, 160 adultos de 16 a 64 y 40 mayores, ¿cuál es la dependencia total por cien?",
+  "a": "**50.** 100 × (40 + 40)/160 = 50.",
+  "opciones": [
+   "25",
+   "33,33",
+   "50",
+   "80"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Corresponde a una de las dos dependencias parciales.",
+   "Has dividido por toda la población.",
+   "100 × (40 + 40)/160 = 50.",
+   "Es el número de menores y mayores."
+  ]
+ },
+ {
+  "id": "30.06#t1",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "En dos países con idéntica pirámide, ¿qué puede cambiar la razón de ocupados por mayor?",
+  "a": "**La tasa de empleo por edad.** Modifica el número de ocupados.",
+  "opciones": [
+   "El nombre de los grupos de edad",
+   "La tasa de empleo por edad",
+   "La unidad monetaria",
+   "Expresar todas las cifras en miles"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Cambiar una etiqueta deja iguales los recuentos.",
+   "Modifica el número de ocupados.",
+   "La razón se mide en personas.",
+   "El factor de escala se cancela."
+  ]
+ },
+ {
+  "id": "30.07#0",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "¿Cómo obtener una descomposición simétrica?",
+  "a": "Promedia las contribuciones de los dos órdenes de sustitución, repartiendo el término de interacción por mitades."
+ },
+ {
+  "id": "30.07#1",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "¿Puede aumentar el total de horas con menos ocupados?",
+  "a": "Sí, si las horas por ocupado crecen lo suficiente para compensarlo."
+ },
+ {
+  "id": "30.07#t0",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "De 500 adultos participa un 80 % y está en paro el 10 % de los activos. ¿Cuántos trabajan?",
+  "a": "**360.** 500 × 0,8 × 0,9 = 360.",
+  "opciones": [
+   "400",
+   "360",
+   "350",
+   "450"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Son los activos.",
+   "500 × 0,8 × 0,9 = 360.",
+   "Has restado el paro como porcentaje de toda la población.",
+   "Has aplicado el paro a todos los adultos."
+  ]
+ },
+ {
+  "id": "30.07#t1",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "¿Qué asegura que un cambio de pesos no altere la tasa agregada si las tasas de cada grupo permanecen fijas?",
+  "a": "**Tasas idénticas en todos los grupos.** Cualquier media ponderada dará la misma tasa.",
+  "opciones": [
+   "Igual tamaño inicial de los grupos",
+   "Una población total constante",
+   "Tasas idénticas en todos los grupos",
+   "Una tasa de paro común"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Los pesos finales pueden variar.",
+   "Puede variar su composición.",
+   "Cualquier media ponderada dará la misma tasa.",
+   "El paro no determina la participación."
+  ]
+ },
+ {
+  "id": "30.08#0",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "¿Cuándo compensaría una base media más alta el aumento de pensiones?",
+  "a": "Con tipo fijo, si la masa de bases creciera al menos tan deprisa como el gasto, partiendo del equilibrio."
+ },
+ {
+  "id": "30.08#1",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "¿Basta la dependencia demográfica para proyectar el tipo de equilibrio?",
+  "a": "Faltan, entre otros datos, participación, empleo, cobertura de pensiones y relación entre prestación y base media."
+ },
+ {
+  "id": "30.08#t0",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "Hay una pensión por cada tres cotizantes y la prestación media es el 60 % de la base media. ¿Qué tipo equilibraría el modelo?",
+  "a": "**20 %.** 0,60 × 1/3 = 0,20.",
+  "opciones": [
+   "20 %",
+   "60 %",
+   "33,33 %",
+   "180 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "0,60 × 1/3 = 0,20.",
+   "Omites la relación entre pensiones y cotizantes.",
+   "Omites la relación de importes medios.",
+   "Has invertido la relación de efectivos."
+  ]
+ },
+ {
+  "id": "30.08#t1",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "Si el gasto en pensiones y el PIB nominal aumentan ambos un 5 %, ¿qué pasa con el gasto sobre PIB?",
+  "a": "**Se mantiene.** El factor 1,05 se cancela.",
+  "opciones": [
+   "Sube cinco puntos",
+   "Se reduce un 5 %",
+   "Aumenta un 10 %",
+   "Se mantiene"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se confunde una variación de nivel con una diferencia de ratios.",
+   "También aumenta el numerador.",
+   "Los factores se dividen.",
+   "El factor 1,05 se cancela."
   ]
  },
  {
