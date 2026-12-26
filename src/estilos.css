@@ -452,3 +452,7 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .curvaCurso svg { display:block; width:100%; font:12px var(--mono); fill:currentColor; }
 .simulacionCuentas .tabla { font-size:14px; text-align:right; }
 .simulacionCuentas .tabla th:first-child { text-align:left; }
+.proyectoAplicado select { display:block; max-width:100%; margin:6px 0 16px; font-family:inherit; }
+.proyectoAplicado { overflow-wrap:anywhere; }
+.proyectoAplicado .tabla { overflow-wrap:normal; }
+.proyectoAplicado .botonMini:disabled { cursor:default; }

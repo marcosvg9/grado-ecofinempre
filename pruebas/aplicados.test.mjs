@@ -1,0 +1,84 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {cargarFicha} from "../src/datos/fichas/index.js";
+import {corregir} from "../src/avanzado/correccion.js";
+import {predecir,serie,validacion,prueba} from "../src/avanzado/prevision22.js";
+import {impacto,ramas} from "../src/avanzado/impacto24.js";
+
+const claves={
+  22:[
+    [[.16,-.09],[.33,.08],[.41,.16]],
+    [[1,1.33],[.5,0],[1.5,-.63]],
+    [[19,10],[70.6,70],[100,100]],
+    [[2,8],[-1,3],[0,0]],
+    [[-24,1.24],[16,.84],[0,1]],
+    [[.5,5],[.8,6.8],[.25,3.5]],
+    [[34,9],[25,0],[16,-9]],
+    [[-6,62.5],[0,25],[30,6.25]],
+    [[6,4],[4,2],[1.5,-.5]],
+    [[0,50],[3,25],[-5,-25]],
+    [[4,1.15],[0,1.73],[-2,.58]],
+    [[-40,4960],[0,5000],[150,5150]]
+  ],
+  24:[
+    [[116,124],[105,117],[105,125]],
+    [[.2,.5],[.3,.3],[-.05,.45]],
+    [[10,62.5],[30,50],[15,57.5]],
+    [[80,40],[100,50],[200,150]],
+    [[30,66.67],[65,7.69],[10,100]],
+    [[44,104],[80,80],[116,56]],
+    [[2,-5],[1,-10],[.5,-20]],
+    [[70,50],[75,60],[30,12.5]]
+  ]
+};
+for(const [bloque,temas] of Object.entries(claves)){
+  test(bloque+" · talleres y autoevaluación",async()=>{
+    for(const [i,pares] of temas.entries()){
+      const codigo=bloque+"."+String(i+1).padStart(2,"0");
+      const ficha=await cargarFicha(codigo);
+      const partes=ficha.secciones.flatMap(s=>s.contenido);
+      const {casos}=partes.find(p=>p.tipo==="seminario");
+      assert.equal(casos.length,3);
+      assert.equal(new Set(casos.map(c=>c.nombre)).size,3);
+      for(const tipo of ["test","preguntas"])assert.equal(partes.find(p=>p.tipo===tipo).items.length,4);
+      assert.equal(partes.filter(p=>p.tipo==="replica").length,["22.10","24.05"].includes(codigo)?1:0);
+      casos.forEach((c,j)=>{
+        assert.ok(c.pista && c.solucion.length>=2);
+        assert.equal(c.campos.length,2);
+        c.campos.forEach(([nombre,v,ayuda],k)=>{
+          assert.ok(nombre && ayuda && (v>=0 || c.negativos));
+          assert.equal(corregir(String(pares[j][k]).replace(".",","),v),"acierto",codigo+" "+c.nombre+" "+nombre);
+        });
+      });
+    }
+  });
+}
+test("22 · la predicción solo usa observaciones disponibles en su origen",()=>{
+  assert.equal(serie.length,144);
+  assert.equal(prueba.k,12);
+  assert.equal(prueba.mae.toFixed(5),"13.47725");
+  assert.equal(prueba.referencia.toFixed(5),"47.58333");
+  for(const grupo of [...validacion,prueba]){
+    assert.equal(grupo.filas.length,24);
+    for(const f of grupo.filas){
+      const t=serie.findIndex(d=>d.mes===f.mes);
+      assert.ok(f.vecinos.every(v=>v<f.mes));
+      assert.equal(predecir(serie.slice(0,t),t,grupo.k).pronostico,f.pronostico);
+    }
+  }
+});
+test("24 · 64 multiplicadores INE y balance de cada producto",()=>{
+  assert.equal(ramas.length,64);
+  assert.equal(new Set(ramas.map(r=>r.id)).size,64);
+  for(const [j,rama] of ramas.entries()){
+    const {total,efectos}=impacto(j);
+    assert.ok(Math.abs(efectos[0][1]-rama.control)<1e-10);
+    for(const [i,{a}] of ramas.entries()){
+      assert.equal(a.length,64);
+      const compras=a.reduce((s,v,k)=>s+v*total[k],0);
+      assert.ok(Math.abs(total[i]-compras-Number(i===j))<1e-11);
+    }
+    if(rama.id==="20")assert.deepEqual(efectos.map(e=>(e[1]*10).toFixed(3)),["18.768","5.169","2.616","57.683"]);
+    if(rama.id==="55")assert.equal((efectos[3][1]*10).toFixed(2),"184.32");
+  }
+});

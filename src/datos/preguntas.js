@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2476 preguntas de 321 fichas: 1363 abiertas y 1113 de test.
+   2556 preguntas de 321 fichas: 1403 abiertas y 1153 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -19385,6 +19385,24 @@ export default [
   "a": "Repetiría el ajuste con distintas semillas y submuestras y compararía las asignaciones."
  },
  {
+  "id": "22.01#2",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Cómo asignas una empresa nueva sin conocer sus altas?",
+  "a": "Transformo sus variables con la escala aprendida y busco el centro más cercano. Uso después la tasa histórica de ese grupo."
+ },
+ {
+  "id": "22.01#3",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Qué oculta un Brier agregado estable?",
+  "a": "La mejora de un grupo puede compensar el deterioro de otro. Desglosaría tamaños, tasas y errores por estrato."
+ },
+ {
   "id": "22.01#t0",
   "codigo": "22.01",
   "bloque": 22,
@@ -19429,6 +19447,50 @@ export default [
   ]
  },
  {
+  "id": "22.01#t2",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "¿Qué minimiza la pérdida cuadrática media dentro de un grupo binario?",
+  "a": "**La frecuencia de unos.** La media minimiza la pérdida cuadrática.",
+  "opciones": [
+   "La etiqueta mayoritaria",
+   "La mayor distancia al centro",
+   "La frecuencia de unos",
+   "La mediana de la plantilla"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Minimiza el error de clasificación 0–1.",
+   "Describe la geometría del grupo.",
+   "La media minimiza la pérdida cuadrática.",
+   "Es otra variable."
+  ]
+ },
+ {
+  "id": "22.01#t3",
+  "codigo": "22.01",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Aprendizaje supervisado y no supervisado",
+  "q": "Si todos reciben p = 0,8 y nadie contrata, ¿cuál es el Brier?",
+  "a": "**0,64.** Cada residuo es −0,8.",
+  "opciones": [
+   "0,64",
+   "0,04",
+   "0,80",
+   "0,16"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Cada residuo es −0,8.",
+   "Correspondería a que todos contratasen.",
+   "Falta elevar al cuadrado.",
+   "Es la varianza Bernoulli supuesta."
+  ]
+ },
+ {
   "id": "22.02#0",
   "codigo": "22.02",
   "bloque": 22,
@@ -19445,6 +19507,24 @@ export default [
   "titulo": "Regularización con Ridge, Lasso y Elastic Net",
   "q": "¿Qué recuperas con λ = 0?",
   "a": "El criterio ordinario de mínimos cuadrados."
+ },
+ {
+  "id": "22.02#2",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "¿Por qué aparece un dos en el umbral?",
+  "a": "La derivada de la suma de cuadrados aporta un factor dos que no acompaña al término absoluto."
+ },
+ {
+  "id": "22.02#3",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "¿Qué cambia al duplicar toda la muestra sin modificar λ en el coste sin normalizar?",
+  "a": "Se duplica la pérdida de ajuste y la penalización relativa se reduce a la mitad."
  },
  {
   "id": "22.02#t0",
@@ -19491,6 +19571,50 @@ export default [
   ]
  },
  {
+  "id": "22.02#t2",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "Con λ = 6 y α = 1, ¿qué z queda anulado bajo esta convención?",
+  "a": "**−2.** Está dentro del umbral.",
+  "opciones": [
+   "−4",
+   "−2",
+   "3,5",
+   "6"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Su magnitud supera tres.",
+   "Está dentro del umbral.",
+   "Queda una pendiente positiva.",
+   "Coincide con λ, no con el umbral."
+  ]
+ },
+ {
+  "id": "22.02#t3",
+  "codigo": "22.02",
+  "bloque": 22,
+  "nivel": 3,
+  "titulo": "Regularización con Ridge, Lasso y Elastic Net",
+  "q": "Al actualizar un predictor correlacionado, ¿qué se proyecta sobre él?",
+  "a": "**El residuo parcial.** Retira las demás contribuciones.",
+  "opciones": [
+   "El vector de unos",
+   "Solo el otro predictor",
+   "El error del conjunto de prueba",
+   "El residuo parcial"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No recoge el objetivo.",
+   "Falta la respuesta.",
+   "Introduciría información reservada.",
+   "Retira las demás contribuciones."
+  ]
+ },
+ {
   "id": "22.03#0",
   "codigo": "22.03",
   "bloque": 22,
@@ -19507,6 +19631,24 @@ export default [
   "titulo": "Árboles de decisión y Random Forest",
   "q": "¿Qué cambia al exigir hojas mayores?",
   "a": "Se suavizan las predicciones y pueden perderse patrones de grupos pequeños."
+ },
+ {
+  "id": "22.03#2",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Cómo acercarías la evaluación al despliegue en una provincia nueva?",
+  "a": "Reservaría provincias enteras y comprobaría si las covariables de la nueva zona están representadas."
+ },
+ {
+  "id": "22.03#3",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Basta reducir la correlación para elegir el bosque?",
+  "a": "También pueden cambiar el sesgo y la varianza individual. Compararía la pérdida final en idénticas particiones."
  },
  {
   "id": "22.03#t0",
@@ -19553,6 +19695,50 @@ export default [
   ]
  },
  {
+  "id": "22.03#t2",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "¿Cuántas covarianzas fuera de la diagonal suma una matriz de cuatro árboles contando ambos órdenes?",
+  "a": "**Doce.** Cuatro por tres.",
+  "opciones": [
+   "Cuatro",
+   "Seis",
+   "Dieciséis",
+   "Doce"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la diagonal.",
+   "Solo cuenta un triángulo.",
+   "Incluye la diagonal.",
+   "Cuatro por tres."
+  ]
+ },
+ {
+  "id": "22.03#t3",
+  "codigo": "22.03",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Árboles de decisión y Random Forest",
+  "q": "Si ρ es cero y B se duplica con igual v, ¿qué sucede con la varianza de la media?",
+  "a": "**Cae a la mitad.** Es v dividida por B.",
+  "opciones": [
+   "Queda igual",
+   "Cae a la mitad",
+   "Cae a una cuarta parte",
+   "Se anula exactamente"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Eso ocurre con correlación uno.",
+   "Es v dividida por B.",
+   "La suma de varianzas también crece.",
+   "B sigue siendo finito."
+  ]
+ },
+ {
   "id": "22.04#0",
   "codigo": "22.04",
   "bloque": 22,
@@ -19569,6 +19755,24 @@ export default [
   "titulo": "Boosting y XGBoost",
   "q": "¿Qué coste puede tener un árbol demasiado profundo?",
   "a": "Puede ajustar particularidades de muy pocos trimestres."
+ },
+ {
+  "id": "22.04#2",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "¿Qué evita λ cuando H es muy pequeña?",
+  "a": "Estabiliza el denominador y limita el tamaño del paso si el gradiente sigue siendo apreciable."
+ },
+ {
+  "id": "22.04#3",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "¿Cuándo pierde una división con hijas que mejoran la pérdida?",
+  "a": "Cuando la suma de ambas mejoras no supera lo ya conseguido por el padre más el coste adicional."
  },
  {
   "id": "22.04#t0",
@@ -19615,6 +19819,50 @@ export default [
   ]
  },
  {
+  "id": "22.04#t2",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "Con p = 0,5 e y = 1, ¿qué gradiente logístico corresponde a la puntuación?",
+  "a": "**−0,5.** Es p menos y.",
+  "opciones": [
+   "−0,5",
+   "0,25",
+   "0,5",
+   "−1,0"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es p menos y.",
+   "Es la curvatura.",
+   "Es el gradiente con signo opuesto.",
+   "Omite la probabilidad."
+  ]
+ },
+ {
+  "id": "22.04#t3",
+  "codigo": "22.04",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Boosting y XGBoost",
+  "q": "Si las hijas ahorran 8 y 5, el padre 10 y la división cuesta 4, ¿cuál es la ganancia?",
+  "a": "**−1.** Trece menos diez menos cuatro.",
+  "opciones": [
+   "13",
+   "3",
+   "−1",
+   "9"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta descontar la alternativa.",
+   "Falta el coste adicional.",
+   "Trece menos diez menos cuatro.",
+   "Falta restar el padre."
+  ]
+ },
+ {
   "id": "22.05#0",
   "codigo": "22.05",
   "bloque": 22,
@@ -19631,6 +19879,24 @@ export default [
   "titulo": "Redes neuronales",
   "q": "¿Cómo detectarías sobreajuste?",
   "a": "El error de entrenamiento sigue cayendo mientras empeora el de validación."
+ },
+ {
+  "id": "22.05#2",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Por qué comprobar el gradiente lejos del umbral?",
+  "a": "Una diferencia centrada que cruce el quiebro combina pendientes de dos regiones."
+ },
+ {
+  "id": "22.05#3",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Qué parámetro aún recibe señal si h vale cero y hay error?",
+  "a": "El sesgo de salida c, puesto que la predicción cambia una unidad por cada unidad de c."
  },
  {
   "id": "22.05#t0",
@@ -19677,6 +19943,50 @@ export default [
   ]
  },
  {
+  "id": "22.05#t2",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "Si h = 3 y el residuo p − y vale 2, ¿cuánto vale la derivada respecto de v?",
+  "a": "**Seis.** Multiplica residuo por activación.",
+  "opciones": [
+   "Dos",
+   "Tres",
+   "Seis",
+   "Doce"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la derivada respecto de c.",
+   "Es la activación.",
+   "Multiplica residuo por activación.",
+   "La mitad de la pérdida cancela el dos."
+  ]
+ },
+ {
+  "id": "22.05#t3",
+  "codigo": "22.05",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Redes neuronales",
+  "q": "¿Qué conserva una actualización simultánea?",
+  "a": "**Un punto de derivación común.** Las derivadas usan los pesos previos.",
+  "opciones": [
+   "El valor de la pérdida",
+   "Un punto de derivación común",
+   "Todas las activaciones positivas",
+   "La escala original de cada peso"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El entrenamiento pretende cambiarlo.",
+   "Las derivadas usan los pesos previos.",
+   "Pueden cruzar un umbral.",
+   "Los pesos cambian."
+  ]
+ },
+ {
   "id": "22.06#0",
   "codigo": "22.06",
   "bloque": 22,
@@ -19693,6 +20003,24 @@ export default [
   "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
   "q": "¿Qué representa una clave?",
   "a": "La información que se compara con una consulta para asignar peso."
+ },
+ {
+  "id": "22.06#2",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Qué ocurre con dos puntuaciones finitas al crecer T sin límite?",
+  "a": "La diferencia dividida por T tiende a cero y ambas posiciones permitidas comparten el peso por igual."
+ },
+ {
+  "id": "22.06#3",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Por qué una máscara causal puede dejar pasar una revisión posterior?",
+  "a": "Controla posiciones de la secuencia. La fecha económica de los documentos se debe filtrar por separado."
  },
  {
   "id": "22.06#t0",
@@ -19739,6 +20067,50 @@ export default [
   ]
  },
  {
+  "id": "22.06#t2",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "Si sumas 100 a todas las puntuaciones permitidas, ¿qué cambia en el softmax exacto?",
+  "a": "**Nada.** El factor común se cancela.",
+  "opciones": [
+   "Se invierte el orden",
+   "Gana la última posición",
+   "Disminuye la temperatura",
+   "Nada"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Las diferencias se conservan.",
+   "No cambia el orden temporal.",
+   "La escala relativa sigue igual.",
+   "El factor común se cancela."
+  ]
+ },
+ {
+  "id": "22.06#t3",
+  "codigo": "22.06",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Transformers y grandes modelos de lenguaje (LLM)",
+  "q": "¿Qué operación recupera el contexto de una cabeza de atención?",
+  "a": "**Ponderar los valores.** Las ponderaciones proceden de consultas y claves.",
+  "opciones": [
+   "Ponderar los valores",
+   "Sumar los índices temporales",
+   "Elegir el documento más largo",
+   "Eliminar la consulta antes de puntuar"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Las ponderaciones proceden de consultas y claves.",
+   "Codifican posición.",
+   "La longitud no define la selección.",
+   "Es necesaria para puntuar."
+  ]
+ },
+ {
   "id": "22.07#0",
   "codigo": "22.07",
   "bloque": 22,
@@ -19755,6 +20127,24 @@ export default [
   "titulo": "Procesamiento del lenguaje natural",
   "q": "¿Qué pierde una bolsa de palabras simple?",
   "a": "El orden y parte del contexto de cada término."
+ },
+ {
+  "id": "22.07#2",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Qué ocurre si desaparece una cabecera con peso base positivo?",
+  "a": "Falta su tasa contemporánea. Documentaría una imputación o construiría una serie comparable con el panel común."
+ },
+ {
+  "id": "22.07#3",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Qué sesgo introduce preparar el vocabulario con textos futuros?",
+  "a": "La selección de términos puede anticipar temas cuya importancia se desconocía en el origen de la previsión."
  },
  {
   "id": "22.07#t0",
@@ -19801,6 +20191,50 @@ export default [
   ]
  },
  {
+  "id": "22.07#t2",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "Si ambos medios registran un 12 %, ¿cuánto aporta la mezcla al cambiar sus cuotas?",
+  "a": "**Cero puntos.** La tasa común elimina el efecto.",
+  "opciones": [
+   "Doce puntos",
+   "Cero puntos",
+   "Seis puntos",
+   "Depende del número de palabras"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el nivel.",
+   "La tasa común elimina el efecto.",
+   "No hay que dividir la tasa.",
+   "Aquí se ponderan artículos."
+  ]
+ },
+ {
+  "id": "22.07#t3",
+  "codigo": "22.07",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Procesamiento del lenguaje natural",
+  "q": "¿Qué evidencia detecta mejor un cambio de significado de un término?",
+  "a": "**Reetiquetar por periodo.** Permite observar falsos positivos nuevos.",
+  "opciones": [
+   "El tamaño del archivo",
+   "El número de cabeceras",
+   "Reetiquetar por periodo",
+   "El total de caracteres del corpus"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Solo informa del volumen.",
+   "Mide cobertura.",
+   "Permite observar falsos positivos nuevos.",
+   "No comprueba el significado."
+  ]
+ },
+ {
   "id": "22.08#0",
   "codigo": "22.08",
   "bloque": 22,
@@ -19817,6 +20251,24 @@ export default [
   "titulo": "Detección de anomalías",
   "q": "¿Por qué revisar la estacionalidad?",
   "a": "Un pico recurrente en diciembre puede ser esperable."
+ },
+ {
+  "id": "22.08#2",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "¿Cómo influye una menor tasa de respuesta telefónica?",
+  "a": "Si reduce la pérdida recuperable, disminuye q y sube el umbral requerido para justificar la llamada."
+ },
+ {
+  "id": "22.08#3",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "¿Para qué registrar la probabilidad de inclusión en la auditoría?",
+  "a": "Permite corregir la sobrerrepresentación de estratos revisados con mayor intensidad, si todos tienen probabilidad positiva."
  },
  {
   "id": "22.08#t0",
@@ -19863,6 +20315,50 @@ export default [
   ]
  },
  {
+  "id": "22.08#t2",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "A igual coste y recuperación, ¿qué orden maximiza el beneficio con llamadas de igual duración?",
+  "a": "**Producto pD.** Es proporcional al beneficio bruto.",
+  "opciones": [
+   "Producto pD",
+   "Probabilidad de error exclusivamente",
+   "Orden de llegada de la declaración",
+   "Distancia respecto a la media"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es proporcional al beneficio bruto.",
+   "Ignora el tamaño del daño.",
+   "No prioriza pérdida.",
+   "No refleja necesariamente un error."
+  ]
+ },
+ {
+  "id": "22.08#t3",
+  "codigo": "22.08",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Detección de anomalías",
+  "q": "Si q vale cero y revisar cuesta cinco, ¿qué ganancia neta se espera?",
+  "a": "**−5.** Solo se incurre en el coste.",
+  "opciones": [
+   "Cinco",
+   "Cero",
+   "La pérdida completa",
+   "−5"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el coste con signo opuesto.",
+   "Falta descontar el coste.",
+   "No se recupera nada.",
+   "Solo se incurre en el coste."
+  ]
+ },
+ {
   "id": "22.09#0",
   "codigo": "22.09",
   "bloque": 22,
@@ -19879,6 +20375,24 @@ export default [
   "titulo": "Explicabilidad y valores SHAP",
   "q": "¿Qué resume la media de valores absolutos SHAP?",
   "a": "La magnitud habitual de la atribución, sin conservar su dirección."
+ },
+ {
+  "id": "22.09#2",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "¿Una contribución de 0,3 en logaritmo de odds equivale a treinta puntos de probabilidad?",
+  "a": "La transformación logística es no lineal. La diferencia de probabilidad depende del nivel inicial."
+ },
+ {
+  "id": "22.09#3",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "¿Cuándo coinciden las dos aportaciones marginales de A?",
+  "a": "Cuando la interacción es cero, incluir B antes de A no cambia el incremento de A."
  },
  {
   "id": "22.09#t0",
@@ -19925,6 +20439,50 @@ export default [
   ]
  },
  {
+  "id": "22.09#t2",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "Si A aporta 6 al entrar primero y −2 al entrar después, ¿qué valor recibe?",
+  "a": "**Dos.** Es el promedio de ambos incrementos.",
+  "opciones": [
+   "Ocho",
+   "Cuatro",
+   "Seis",
+   "Dos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la diferencia entre órdenes.",
+   "Es la suma sin promediar.",
+   "Solo recoge un orden.",
+   "Es el promedio de ambos incrementos."
+  ]
+ },
+ {
+  "id": "22.09#t3",
+  "codigo": "22.09",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Explicabilidad y valores SHAP",
+  "q": "Si solo cambia la población de fondo, ¿qué puede variar para una entrada fija del mismo predictor?",
+  "a": "**El valor base.** La expectativa usa otra distribución.",
+  "opciones": [
+   "Los pesos ya estimados",
+   "El valor base",
+   "La entrada observada",
+   "La salida completa del predictor"
+  ],
+  "correcta": 1,
+  "porque": [
+   "No se reentrena.",
+   "La expectativa usa otra distribución.",
+   "Se mantiene fija.",
+   "No cambia el modelo."
+  ]
+ },
+ {
   "id": "22.10#0",
   "codigo": "22.10",
   "bloque": 22,
@@ -19941,6 +20499,24 @@ export default [
   "titulo": "Validación temporal y fugas de información",
   "q": "¿Cuándo conviene separar entrenamiento y prueba con un intervalo?",
   "a": "Cuando hay retrasos de publicación o etiquetas que abarcan períodos futuros."
+ },
+ {
+  "id": "22.10#2",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Qué reservarías tras consultar la prueba para modificar k?",
+  "a": "Un periodo posterior intacto o una evaluación prospectiva de la nueva regla."
+ },
+ {
+  "id": "22.10#3",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Por qué guardar la edición inicial de una serie?",
+  "a": "Permite reconstruir qué conocía realmente el analista y distinguir el error de previsión de la revisión posterior."
  },
  {
   "id": "22.10#t0",
@@ -19987,6 +20563,50 @@ export default [
   ]
  },
  {
+  "id": "22.10#t2",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "¿Qué fase permite elegir la complejidad antes de evaluar el sistema final?",
+  "a": "**La validación interna.** Compara candidatos antes de la prueba.",
+  "opciones": [
+   "La prueba definitiva",
+   "La revisión futura del objetivo",
+   "La validación interna",
+   "El registro del último error externo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Contaminaría la estimación final.",
+   "Puede no estar disponible.",
+   "Compara candidatos antes de la prueba.",
+   "Ya forma parte de la prueba."
+  ]
+ },
+ {
+  "id": "22.10#t3",
+  "codigo": "22.10",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Validación temporal y fugas de información",
+  "q": "Si el MAE baja de 10 a 8, ¿qué mejora relativa supone?",
+  "a": "**20 %.** La base es diez.",
+  "opciones": [
+   "20 %",
+   "25 %",
+   "80 %",
+   "2 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La base es diez.",
+   "Usa ocho como base.",
+   "Es la fracción de error restante.",
+   "Dos es la caída en niveles."
+  ]
+ },
+ {
   "id": "22.11#0",
   "codigo": "22.11",
   "bloque": 22,
@@ -20003,6 +20623,24 @@ export default [
   "titulo": "IA generativa y agentes económicos",
   "q": "¿Qué aporta una regla de referencia?",
   "a": "Permite medir si la complejidad adicional mejora un criterio definido."
+ },
+ {
+  "id": "22.11#2",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Por qué más réplicas no corrigen un agente mal calibrado?",
+  "a": "Reducen el ruido de Monte Carlo alrededor de una conducta que puede estar sistemáticamente equivocada."
+ },
+ {
+  "id": "22.11#3",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Cómo compararías un generador con una regla sencilla?",
+  "a": "Usaría los mismos mercados y shocks y contrastaría ambas distribuciones con momentos reservados de datos observados."
  },
  {
   "id": "22.11#t0",
@@ -20049,6 +20687,50 @@ export default [
   ]
  },
  {
+  "id": "22.11#t2",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "Si se cuadruplica el número de pares independientes y se mantiene la dispersión, el error estándar…",
+  "a": "**Se reduce a la mitad.** Depende de la raíz del tamaño.",
+  "opciones": [
+   "Se cuadruplica",
+   "Se reduce a la mitad",
+   "Se divide entre cuatro",
+   "No cambia"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La precisión aumenta.",
+   "Depende de la raíz del tamaño.",
+   "Eso ocurre con la varianza.",
+   "Hay nuevas réplicas independientes."
+  ]
+ },
+ {
+  "id": "22.11#t3",
+  "codigo": "22.11",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA generativa y agentes económicos",
+  "q": "¿Qué covarianza favorece la comparación emparejada frente a dos muestras independientes de igual tamaño?",
+  "a": "**Positiva.** Se resta dos veces.",
+  "opciones": [
+   "Negativa",
+   "Nula",
+   "Siempre unitaria",
+   "Positiva"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Aumenta la varianza de la diferencia.",
+   "No produce ganancia.",
+   "No se exige tal valor.",
+   "Se resta dos veces."
+  ]
+ },
+ {
   "id": "22.12#0",
   "codigo": "22.12",
   "bloque": 22,
@@ -20065,6 +20747,24 @@ export default [
   "titulo": "IA en la estadística oficial",
   "q": "¿Qué revela una matriz de confusión?",
   "a": "En qué categorías terminan los registros de cada clase real."
+ },
+ {
+  "id": "22.12#2",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Por qué fijar el clasificador antes de extraer la auditoría?",
+  "a": "Si aprende de las mismas etiquetas auditadas, los residuos observados pueden ser artificialmente pequeños y cambia la justificación del estimador."
+ },
+ {
+  "id": "22.12#3",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Cómo puede ser nulo el ajuste con muchos fallos?",
+  "a": "Las entradas y salidas ponderadas se compensan. Inspeccionaría por separado los flujos brutos y su distribución por tamaño."
  },
  {
   "id": "22.12#t0",
@@ -20108,6 +20808,50 @@ export default [
    "La población puede cambiar.",
    "Ambos métodos podrían equivocarse.",
    "Ambos procesan la misma realidad temporal."
+  ]
+ },
+ {
+  "id": "22.12#t2",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "Si se revisa el 4 % de un estrato al azar, ¿qué factor expande sus residuos?",
+  "a": "**25.** Es el inverso de 0,04.",
+  "opciones": [
+   "25",
+   "4",
+   "0,04",
+   "96"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es el inverso de 0,04.",
+   "Es el porcentaje sin invertir.",
+   "Reduciría la suma observada.",
+   "Es el porcentaje restante."
+  ]
+ },
+ {
+  "id": "22.12#t3",
+  "codigo": "22.12",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "IA en la estadística oficial",
+  "q": "¿Qué componente desaparece al revisar todas las unidades de un estrato?",
+  "a": "**La varianza de muestreo.** La fracción es uno.",
+  "opciones": [
+   "El error del revisor",
+   "La discrepancia entre clasificadores",
+   "La varianza de muestreo",
+   "La necesidad de confidencialidad"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Puede persistir.",
+   "Puede observarse directamente.",
+   "La fracción es uno.",
+   "Sigue vigente."
   ]
  },
  {
@@ -21617,6 +22361,24 @@ export default [
   "a": "La producción menos los consumos intermedios mide el VAB de esa rama."
  },
  {
+  "id": "24.01#2",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "Si aumentas un consumo intermedio en 3 con producción fija, ¿qué ocurre en la columna?",
+  "a": "El VAB de esa rama disminuye en 3. Comprueba también el uso de la fila afectada."
+ },
+ {
+  "id": "24.01#3",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "¿Por qué distinguir el IVA deducible?",
+  "a": "El comprador puede recuperarlo, por lo que incluirlo como coste de adquisición sobrevaloraría el uso."
+ },
+ {
   "id": "24.01#t0",
   "codigo": "24.01",
   "bloque": 24,
@@ -21661,6 +22423,50 @@ export default [
   ]
  },
  {
+  "id": "24.01#t2",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "¿Cuánto suma la reasignación completa de márgenes entre productos?",
+  "a": "**Cero.** Las contrapartidas se compensan.",
+  "opciones": [
+   "El total de impuestos",
+   "El doble del margen",
+   "Cero",
+   "El valor del comercio minorista"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es otro puente.",
+   "Eso duplicaría el servicio.",
+   "Las contrapartidas se compensan.",
+   "El margen ya figura como producción."
+  ]
+ },
+ {
+  "id": "24.01#t3",
+  "codigo": "24.01",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Tablas de origen y destino",
+  "q": "Con un impuesto de 3 y subvención de 7 sobre un producto, ¿qué ajuste fiscal aplicas?",
+  "a": "**−4.** Se resta la subvención.",
+  "opciones": [
+   "−4",
+   "10",
+   "4",
+   "−7"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se resta la subvención.",
+   "No se suman ambos importes.",
+   "Invierte los signos.",
+   "Omite el impuesto."
+  ]
+ },
+ {
   "id": "24.02#0",
   "codigo": "24.02",
   "bloque": 24,
@@ -21677,6 +22483,24 @@ export default [
   "titulo": "Construcción de tablas simétricas",
   "q": "¿Qué tecnología usaría una receta única para todas las reparaciones?",
   "a": "La tecnología de producto, incluso si las realizan ramas distintas."
+ },
+ {
+  "id": "24.02#2",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "¿Qué ocurre si las dos ramas producen siempre en la misma proporción?",
+  "a": "Las columnas de oferta son proporcionales. No se identifican las dos recetas por separado."
+ },
+ {
+  "id": "24.02#3",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "¿Qué evidencia puede guiar un tratamiento híbrido?",
+  "a": "Costes desglosados de establecimientos especializados y registros de procesos secundarios permiten repartir partidas concretas."
  },
  {
   "id": "24.02#t0",
@@ -21723,6 +22547,50 @@ export default [
   ]
  },
  {
+  "id": "24.02#t2",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "En U = AV con V invertible, ¿qué operación recupera A?",
+  "a": "**UV⁻¹.** Cancela V por la derecha.",
+  "opciones": [
+   "V⁻¹U",
+   "UV⁻¹",
+   "VU",
+   "U + V"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El orden de multiplicación importa.",
+   "Cancela V por la derecha.",
+   "No elimina la oferta.",
+   "Las matrices representan flujos distintos."
+  ]
+ },
+ {
+  "id": "24.02#t3",
+  "codigo": "24.02",
+  "bloque": 24,
+  "nivel": 3,
+  "titulo": "Construcción de tablas simétricas",
+  "q": "Con cestas casi proporcionales, ¿qué riesgo aparece al invertir?",
+  "a": "**Amplificar errores pequeños.** La matriz está mal condicionada.",
+  "opciones": [
+   "Pérdida de toda la demanda final",
+   "Igualdad forzosa de recetas",
+   "Desaparición del consumo intermedio",
+   "Amplificar errores pequeños"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La transformación usa oferta y consumos.",
+   "No es una restricción del modelo.",
+   "Los flujos siguen observados.",
+   "La matriz está mal condicionada."
+  ]
+ },
+ {
   "id": "24.03#0",
   "codigo": "24.03",
   "bloque": 24,
@@ -21739,6 +22607,24 @@ export default [
   "titulo": "Matrices de coeficientes técnicos",
   "q": "¿Por qué separar el origen?",
   "a": "Aplicar a compras importadas la tecnología interior atribuiría actividad al país equivocado."
+ },
+ {
+  "id": "24.03#2",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "¿Por qué el peso de importaciones en compras difiere de su coeficiente técnico?",
+  "a": "El primero divide por compras y el segundo por producción. Cambia la base del cociente."
+ },
+ {
+  "id": "24.03#3",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "¿Qué compruebas antes de reemplazar un coeficiente ausente por cero?",
+  "a": "Que se trate de un flujo realmente nulo con producción positiva, y que no sea un dato confidencial o sin cobertura."
  },
  {
   "id": "24.03#t0",
@@ -21785,6 +22671,50 @@ export default [
   ]
  },
  {
+  "id": "24.03#t2",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "¿Dónde se incluyen los otros impuestos netos sobre la producción al cerrar la columna?",
+  "a": "**En el VAB.** Son parte de su distribución.",
+  "opciones": [
+   "En el VAB",
+   "En la matriz de importaciones",
+   "En los márgenes de transporte",
+   "En el consumo final de hogares"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Son parte de su distribución.",
+   "No son compras externas.",
+   "Son conceptos distintos.",
+   "La columna describe producción."
+  ]
+ },
+ {
+  "id": "24.03#t3",
+  "codigo": "24.03",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Matrices de coeficientes técnicos",
+  "q": "Si compras y producción nominal se duplican, el coeficiente técnico monetario…",
+  "a": "**Se conserva.** Ambos factores se cancelan.",
+  "opciones": [
+   "Se duplica",
+   "Se reduce a la mitad",
+   "Se conserva",
+   "Pasa necesariamente a uno"
+  ],
+  "correcta": 2,
+  "porque": [
+   "También crece la base.",
+   "También crece el numerador.",
+   "Ambos factores se cancelan.",
+   "Se mantiene el cociente inicial."
+  ]
+ },
+ {
   "id": "24.04#0",
   "codigo": "24.04",
   "bloque": 24,
@@ -21801,6 +22731,24 @@ export default [
   "titulo": "La inversa de Leontief",
   "q": "¿Qué ocurre si A es nula?",
   "a": "L coincide con I. Toda la producción se entrega a demanda final."
+ },
+ {
+  "id": "24.04#2",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "¿Por qué puede aparecer producción indirecta en la rama del pedido?",
+  "a": "Los proveedores pueden comprar de vuelta a la rama inicial aunque su coeficiente diagonal sea cero."
+ },
+ {
+  "id": "24.04#3",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "¿Qué significa un residuo de sistema pequeño?",
+  "a": "La solución satisface numéricamente las ecuaciones. Todavía se deben evaluar tecnología, restricciones y validez del escenario."
  },
  {
   "id": "24.04#t0",
@@ -21847,6 +22795,50 @@ export default [
   ]
  },
  {
+  "id": "24.04#t2",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "Si ab = 0,25, ¿cuál es el radio espectral del sistema cruzado?",
+  "a": "**0,50.** Es la raíz de 0,25.",
+  "opciones": [
+   "0,25",
+   "0,75",
+   "1,25",
+   "0,50"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la razón de dos rondas.",
+   "Es el denominador de la solución.",
+   "Suma el primer retorno a la unidad.",
+   "Es la raíz de 0,25."
+  ]
+ },
+ {
+  "id": "24.04#t3",
+  "codigo": "24.04",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "La inversa de Leontief",
+  "q": "¿Qué mide A²d en la expansión de Leontief?",
+  "a": "**La segunda ronda de compras.** Aplica A a la primera.",
+  "opciones": [
+   "La demanda final inicial",
+   "La segunda ronda de compras",
+   "Toda la producción indirecta",
+   "El valor añadido acumulado"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Corresponde a d.",
+   "Aplica A a la primera.",
+   "Faltan las demás rondas.",
+   "Faltan las intensidades de valor añadido."
+  ]
+ },
+ {
   "id": "24.05#0",
   "codigo": "24.05",
   "bloque": 24,
@@ -21863,6 +22855,24 @@ export default [
   "titulo": "Multiplicadores de producción, empleo y rentas",
   "q": "¿Cómo calcularías la renta de los asalariados indirectos?",
   "a": "Resta a 32 la remuneración directa de 0,3 × 40. Quedan 20 millones."
+ },
+ {
+  "id": "24.05#2",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "¿Cómo cambiaría el ejercicio si el objetivo fueran horas?",
+  "a": "Construiría una intensidad de horas efectivas por millón para cada rama y la aplicaría al mismo vector de producción."
+ },
+ {
+  "id": "24.05#3",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "¿Por qué no sumar remuneración de asalariados al VAB calculado?",
+  "a": "Ya forma parte de su distribución. La suma contaría dos veces esa renta."
  },
  {
   "id": "24.05#t0",
@@ -21909,6 +22919,50 @@ export default [
   ]
  },
  {
+  "id": "24.05#t2",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "Con 3 ETC directos y 9 totales por millón, ¿qué multiplicador relativo de tipo I resulta?",
+  "a": "**Tres.** Es el cociente de nueve entre tres.",
+  "opciones": [
+   "Seis",
+   "Tres",
+   "Nueve",
+   "Un tercio"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el efecto indirecto en ETC por millón.",
+   "Es el cociente de nueve entre tres.",
+   "Es el efecto total por millón.",
+   "Es la cuota directa."
+  ]
+ },
+ {
+  "id": "24.05#t3",
+  "codigo": "24.05",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Multiplicadores de producción, empleo y rentas",
+  "q": "¿Qué magnitud permite pasar de producción por rama a remuneración asociada?",
+  "a": "**D.1 por producción.** Se aplica a cada rama por separado.",
+  "opciones": [
+   "Sueldos medios por hogar",
+   "PIB por habitante",
+   "Número de contratos",
+   "D.1 por producción"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta la estructura productiva.",
+   "Es un promedio poblacional.",
+   "No mide el coste salarial completo.",
+   "Se aplica a cada rama por separado."
+  ]
+ },
+ {
   "id": "24.06#0",
   "codigo": "24.06",
   "bloque": 24,
@@ -21925,6 +22979,24 @@ export default [
   "titulo": "Encadenamientos hacia delante y hacia atrás",
   "q": "¿Qué rama tiene mayor arrastre en el ejemplo?",
   "a": "Transporte, cuya columna suma 2,5 y supera la media de 1,875."
+ },
+ {
+  "id": "24.06#2",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "¿Cómo interpretarías una pendiente negativa al variar p?",
+  "a": "El proveedor vende más por unidad final de B que de A y pierde producción cuando el gasto pasa a A."
+ },
+ {
+  "id": "24.06#3",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "¿Qué significa un umbral de cruce de 1,2?",
+  "a": "Está fuera de las cestas con ponderaciones no negativas que suman uno. No habría inversión del orden en ese intervalo."
  },
  {
   "id": "24.06#t0",
@@ -21971,6 +23043,50 @@ export default [
   ]
  },
  {
+  "id": "24.06#t2",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "Si las dos entradas de una fila coinciden, ¿qué cambia en esa rama al redistribuir un presupuesto fijo?",
+  "a": "**Nada.** La pendiente es cero.",
+  "opciones": [
+   "Nada",
+   "Se duplica su producción",
+   "Desaparece su demanda derivada",
+   "Solo cambia el precio básico"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La pendiente es cero.",
+   "No aumenta el gasto.",
+   "El nivel puede ser positivo.",
+   "Los precios se mantienen fijos."
+  ]
+ },
+ {
+  "id": "24.06#t3",
+  "codigo": "24.06",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Encadenamientos hacia delante y hacia atrás",
+  "q": "Con tres ramas, ¿qué peso recibe cada una en una cesta uniforme de un millón total?",
+  "a": "**Un tercio de millón.** Los pesos suman uno.",
+  "opciones": [
+   "Un millón",
+   "Tres millones",
+   "Un tercio de millón",
+   "La cuota de su producción"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Triplicaría el presupuesto.",
+   "Confunde total y cuota.",
+   "Los pesos suman uno.",
+   "Sería otro escenario."
+  ]
+ },
+ {
   "id": "24.07#0",
   "codigo": "24.07",
   "bloque": 24,
@@ -21987,6 +23103,24 @@ export default [
   "titulo": "Actualización de matrices con RAS y GRAS",
   "q": "¿Qué hace GRAS con −8 si el factor es 2?",
   "a": "La magnitud se divide por 2 y la celda queda en −4."
+ },
+ {
+  "id": "24.07#2",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "¿Por qué no usar el cociente de la meta y el saldo inicial cuando este es cero?",
+  "a": "El cociente no existe y oculta flujos positivos y negativos que sí pueden ajustarse por separado."
+ },
+ {
+  "id": "24.07#3",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "¿Qué comprueba una razón cruzada que cambia tras aplicar RAS puro a cuatro celdas positivas?",
+  "a": "Sugiere redondeo, restricciones adicionales o un error de implementación. Los factores multiplicativos deberían cancelarse."
  },
  {
   "id": "24.07#t0",
@@ -22033,6 +23167,50 @@ export default [
   ]
  },
  {
+  "id": "24.07#t2",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "¿Qué razón cruzada conserva RAS para filas (2, 4) y (3, 12)?",
+  "a": "**Dos.** 24 dividido por 12.",
+  "opciones": [
+   "Ocho",
+   "Uno",
+   "Un medio",
+   "Dos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es un producto de fila.",
+   "Supondría independencia en esta tabla.",
+   "Invierte la razón definida.",
+   "24 dividido por 12."
+  ]
+ },
+ {
+  "id": "24.07#t3",
+  "codigo": "24.07",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Actualización de matrices con RAS y GRAS",
+  "q": "En GRAS, si P = 0 y N = 8, ¿qué factor logra una meta de −4?",
+  "a": "**2.** −8 dividido por dos es −4.",
+  "opciones": [
+   "0,5",
+   "2",
+   "−2",
+   "4"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Llevaría el saldo a −16.",
+   "−8 dividido por dos es −4.",
+   "Cambiaría el signo.",
+   "Dejaría un saldo de −2."
+  ]
+ },
+ {
   "id": "24.08#0",
   "codigo": "24.08",
   "bloque": 24,
@@ -22049,6 +23227,24 @@ export default [
   "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
   "q": "¿Qué bloque recoge ventas de A a B?",
   "a": "El situado en filas de proveedores de A y columnas de usuarios de B."
+ },
+ {
+  "id": "24.08#2",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "¿Por qué el último país expedidor puede no ser el principal origen del VAB?",
+  "a": "Puede limitarse al ensamblaje o la distribución de componentes producidos en otros territorios."
+ },
+ {
+  "id": "24.08#3",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "¿Qué cambia al sustituir la inversa mundial por una interior?",
+  "a": "La cadena se corta en los insumos importados. Pierdes las rondas extranjeras y posibles retornos de valor nacional."
  },
  {
   "id": "24.08#t0",
@@ -22092,6 +23288,50 @@ export default [
    "El cálculo mantiene coeficientes dados.",
    "Las ramas agregan empresas.",
    "Los flujos se agregan por periodo."
+  ]
+ },
+ {
+  "id": "24.08#t2",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "Si A exporta 40 y reimporta el mismo componente tras añadir B otros 10, ¿qué fracción de la factura de vuelta se originó en A?",
+  "a": "**80 %.** Cuarenta sobre cincuenta.",
+  "opciones": [
+   "20 %",
+   "40 %",
+   "80 %",
+   "100 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la aportación de B.",
+   "Es el valor inicial confundido con porcentaje.",
+   "Cuarenta sobre cincuenta.",
+   "B también añadió valor."
+  ]
+ },
+ {
+  "id": "24.08#t3",
+  "codigo": "24.08",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Modelos multirregionales y comercio en valor añadido (TiVA)",
+  "q": "¿Qué vector usarías para estudiar el origen de las rentas absorbidas por hogares de C?",
+  "a": "**Consumo final de esos hogares por origen.** Activa las cadenas que abastecen ese gasto.",
+  "opciones": [
+   "Consumo final de esos hogares por origen",
+   "Todas las exportaciones brutas de C",
+   "Solo compras intermedias de C",
+   "Importaciones mundiales agregadas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Activa las cadenas que abastecen ese gasto.",
+   "Pueden abastecer a otros países.",
+   "Falta el destino final.",
+   "Se pierde el consumidor de destino."
   ]
  },
  {

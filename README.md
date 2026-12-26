@@ -25,7 +25,11 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.113 preguntas de test y 1.363 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.153 preguntas de test y 1.403 preguntas abiertas de repaso.
+
+[IA aplicada a la economía](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/22) incluye doce seminarios y 36 ejercicios. En el [proyecto de pasajeros](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/22.10) se elige el número de vecinos en 1957–1958 y se auditan las previsiones de los 24 meses siguientes.
+
+[Análisis input-output](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/24) incluye ocho seminarios y 24 ejercicios. El [proyecto de producción y empleo](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/24.05) permite cambiar el pedido de 64 productos nacionales y contrastar la producción con la inversa interior del INE. Ambos proyectos incluyen datos, R base y Python sin dependencias externas.
 
 [Macroeconometría avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/23) incorpora doce seminarios y 36 ejercicios. En el [proyecto de previsión del PIB](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.11) se reconstruyen siete fechas de previsión con 33 notas del INE. La ficha incluye el archivo de publicaciones de 2024T1 a 2026T3, el CSV y los programas en R y Python. La serie se mantiene fija para replicar los resultados.
 

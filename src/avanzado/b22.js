@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios22.js";
+const temas=[
   {
     titulo: "Aprendizaje supervisado y no supervisado",
     nucleo: "Agrupar empresas por tamaño y anticipar cuáles contratarán son problemas distintos, aunque partan del mismo fichero.",
@@ -388,3 +389,9 @@ export default [
     ]
   }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

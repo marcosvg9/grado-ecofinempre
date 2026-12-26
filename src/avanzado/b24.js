@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios24.js";
+const temas=[
   {
     titulo: "Tablas de origen y destino",
     nucleo: "El pan sale de la fábrica a un precio y llega al hogar a otro. Para cuadrar la fila hay que explicar la diferencia.",
@@ -192,3 +193,9 @@ export default [
     fuentes: [["OCDE · Trade in value-added", "https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html", "Tablas interpaíses e indicadores TiVA de exportaciones y demanda final."]]
   }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

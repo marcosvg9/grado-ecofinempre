@@ -1,3 +1,4 @@
+import {Viajeros, PedidoInterior} from "./ProyectosAplicados.jsx";
 import EscenarioCuentas from "./EscenarioCuentas.jsx";
 import PrediccionPIB from "./PrediccionPIB.jsx";
 import Sensibilidad from "./Sensibilidad.jsx";
@@ -688,6 +689,8 @@ const REGISTRO = {
   replica: Replica,
   sensibilidad: Sensibilidad,
   escenarioCuentas: EscenarioCuentas,
+  viajeros: Viajeros,
+  pedidoInterior: PedidoInterior,
   prediccionPIB: PrediccionPIB,
   parrafos: Parrafos,
   rejilla: Rejilla,

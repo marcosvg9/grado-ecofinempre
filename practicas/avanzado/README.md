@@ -41,3 +41,17 @@ En el repositorio los programas leen el CSV del mismo número. Desde `practicas/
 ## Comprobar tras un cambio
 
 Desde la raíz, ejecuta `npm run indices`, `npm test` y `npm run contrastar`. La última orden ejecuta los programas que se descargan desde la web para las 796 combinaciones. Compara 2.388 resultados por lenguaje con los valores del simulador, con diferencia absoluta inferior a 10⁻⁷. La concordancia comprueba la implementación. La interpretación sigue dependiendo de los supuestos de cada ejercicio.
+
+## Proyectos de los bloques 22 y 24
+
+En las fichas 22.10 y 24.05, abre **Proyecto** y descarga los programas y los datos. Ambos scripts llevan dentro el CSV. La orden `npm run contrastar` ejecuta exactamente esas descargas y coteja cada fila con la aplicación.
+
+### Predicción de pasajeros
+
+La serie de [R datasets](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/AirPassengers.html) está en `22.csv`. La réplica de la ficha produce 96 filas de validación y 24 de prueba. En cada fila aparecen fase, mes, k, pasajeros observados, referencia estacional y previsión por vecinos, en miles. Se minimiza el error absoluto medio de validación. Con k = 12 el MAE de prueba es 13,477 miles y el estacional 47,583. La prueba simula 24 previsiones a un paso.
+
+### Empleo y producción interior
+
+La fuente de `tio2022.csv` es el [libro de 2022 del INE](https://www.ine.es/daco/daco42/cne24/cne_tio_22.xlsx), revisión estadística 2024. Desde la raíz del proyecto, con ese libro descargado, ejecuta `python3 herramientas/extraer-tio.py cne_tio_22.xlsx > /tmp/tio2022.csv` y compara con `cmp /tmp/tio2022.csv practicas/avanzado/tio2022.csv`. El extractor verifica la edición y la identidad matricial de las tablas 5 y 7.
+
+La tabla 1 aporta producción, VAB, D.1 y miles de ETC de las filas 87, 86, 81 y 98. La tabla 5 aporta la matriz interior por filas, con columna a_j para la rama compradora j. El control es la suma por columna de la tabla 7. Las 64 ramas activas incluyen 44 y 44a. Se omite la rama 64 sin producción. Cada salida se refiere a un millón de demanda final de producto interior a precios básicos. Multiplica por el importe elegido en millones. La inversa total de 2024 del ejercicio corto de `24.csv` tiene otro perímetro.

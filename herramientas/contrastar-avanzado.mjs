@@ -157,3 +157,26 @@ for(const [codigo,[n,columna,valor]] of Object.entries(controles)){
   }
   console.log(codigo+" · R y Python · "+n+(n===1?" fila coincidente":" filas coincidentes"));
 }
+
+// Proyectos de IA y de requerimientos interiores. Las tres implementaciones
+// deben coincidir en cada mes y en las cuatro magnitudes de cada producto.
+const ia=await import("../src/avanzado/prevision22.js");
+const io=await import("../src/avanzado/impacto24.js");
+const meses=[...ia.validacion,ia.prueba].flatMap(({k,filas},i)=>
+  filas.map(f=>[i===ia.validacion.length?"P":"V",f.mes,k,f.y,f.base,f.pronostico]));
+const pedidos=io.ramas.map(({id},j)=>[id,...io.impacto(j).efectos.map(par=>par[1])]);
+for(const [nombre,{py,R},filas] of [["Viajeros",ia.replica,meses],["TIO",io.replica,pedidos]]){
+  for(const [cmd,args,input] of [["python3",["-"],py],["Rscript",["--vanilla","-"],R]]){
+    const res=spawnSync(cmd,args,{input,encoding:"utf8"});
+    assert.equal(res.status,0,res.stderr.slice(-800));
+    const salida=res.stdout.trim().split(/\r?\n/).slice(1);
+    assert.equal(salida.length,filas.length);
+    filas.forEach((fila,i)=>{
+      const partes=salida[i].trim().split(/\s+/);
+      assert.equal(partes.length,fila.length);
+      fila.forEach((v,j)=>typeof v==="string"?assert.equal(partes[j],v):
+        assert.ok(Math.abs(+partes[j]-v)<1e-8,cmd+" "+nombre+" "+salida[i]));
+    });
+    console.log(cmd+" · "+nombre+" · "+filas.length+" filas coincidentes");
+  }
+}

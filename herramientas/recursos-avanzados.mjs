@@ -11,3 +11,6 @@ for(const id of Array.from({length:12},(_,i)=>20+i)){
 }
 await writeFile(new URL("../src/avanzado/recursos.js",import.meta.url),
   "// Generado por herramientas/recursos-avanzados.mjs\nexport default "+JSON.stringify(recursos,null,2)+";\n");
+const tio=await readFile(new URL("tio2022.csv",raiz),"utf8");
+await writeFile(new URL("../src/avanzado/tio2022.js",import.meta.url),
+  "// Generado por herramientas/recursos-avanzados.mjs\nexport default "+JSON.stringify(tio)+";\n");
