@@ -58,6 +58,11 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
       <h1 className="titular">{bloque.nombre}</h1>
       <p className="nucleo">{bloque.resumen}</p>
 
+      {bloque.id===10 && <div className="enlacesCaso enlacesFicha">
+        <a href="#/ficha/10.12">Simular la doble deflactación →</a>
+        <a href="#/ficha/10.13">Conciliar el PIB regional →</a>
+        <a href="#/ficha/10.14">Medir el turismo →</a>
+      </div>}
       {bloque.id===23 && <a className="abrirPractica" href="#/ficha/23.11"><span>12 seminarios · 36 ejercicios de cálculo</span><b>Proyecto de previsión del PIB español →</b></a>}
       {bloque.id===20 && <a className="abrirPractica" href="#/ficha/20.04"><span>10 seminarios · 30 ejercicios de cálculo</span><b>Proyecto de evaluación del cinturón →</b></a>}
       {bloque.id===21 && <a className="abrirPractica" href="#/ficha/21.04"><span>10 seminarios · 30 ejercicios de cálculo</span><b>Proyecto salarial de la CNTR →</b></a>}

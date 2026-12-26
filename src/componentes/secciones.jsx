@@ -1,3 +1,4 @@
+import EscenarioCuentas from "./EscenarioCuentas.jsx";
 import PrediccionPIB from "./PrediccionPIB.jsx";
 import Sensibilidad from "./Sensibilidad.jsx";
 import Seminario, { Replica } from "./Seminario.jsx";
@@ -686,6 +687,7 @@ const REGISTRO = {
   seminario: Seminario,
   replica: Replica,
   sensibilidad: Sensibilidad,
+  escenarioCuentas: EscenarioCuentas,
   prediccionPIB: PrediccionPIB,
   parrafos: Parrafos,
   rejilla: Rejilla,

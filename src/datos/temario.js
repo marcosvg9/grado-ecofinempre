@@ -199,6 +199,9 @@ export const BLOQUES = [
       { t: "Coste laboral unitario, productividad y competitividad", n: 4, k: "El CLU relaciona remuneración por asalariado con productividad. Su evolución explica los ajustes de precios relativos.", b: "Eurostat, metodología de cuentas nacionales" },
       { t: "Cuentas trimestrales, revisiones y datos en tiempo real", n: 4, k: "El primer dato publicado y el definitivo pueden contar historias distintas del mismo trimestre.", b: "Manual de cuentas trimestrales de Eurostat" },
       { t: "Distribución de la renta y desigualdad", n: 3, k: "Medir la desigualdad obliga a decidir antes qué renta se mide y entre quiénes. La misma economía da cifras muy distintas según dónde se ponga el corte.", b: "Atkinson, Desigualdad: ¿qué podemos hacer?" },
+      { t: "Doble deflactación del VAB", n: 4, k: "La producción y los consumos intermedios pueden encarecerse a ritmos distintos. Reconstruye el volumen de las manufacturas en tres países.", b: "Eurostat, Handbook on prices and volume measures in national accounts" },
+      { t: "Contabilidad regional y distribución territorial del PIB", n: 4, k: "Localiza la producción, reparte empresas multirregionales y concilia las aportaciones de cada territorio con el total de España.", b: "INE, Contabilidad Regional de España" },
+      { t: "Cuentas satélite y medición del turismo", n: 4, k: "Conecta el gasto de los visitantes con la producción por ramas y distingue el PIB directo de la medida amplia del turismo.", b: "INE, Cuenta Satélite del Turismo de España" },
     ],
   },
   {

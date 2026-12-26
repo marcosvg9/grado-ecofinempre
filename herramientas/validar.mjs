@@ -42,7 +42,7 @@ import { partir, revisar } from "../src/formula.js";
 
 const TIPOS = new Set([
   "parrafos", "rejilla", "pasos", "tabla", "acordeon",
-  "prediccionPIB", "seminario", "replica", "sensibilidad", "preguntas", "destacado", "fuentes", "diario", "grafico", "test",
+  "escenarioCuentas", "prediccionPIB", "seminario", "replica", "sensibilidad", "preguntas", "destacado", "fuentes", "diario", "grafico", "test",
 ]);
 const SECCIONES = ["Errores típicos", "Compruébate", "Para profundizar", "Puente con la contabilidad nacional"];
 const CAMPOS = ["tiempo", "nucleo", "requiere", "abre"];
@@ -116,7 +116,11 @@ for (const archivo of archivos) {
         if (e) err(`fórmula inválida en ${ruta}\n     ${e.split("\n")[0]}\n     ${t.latex}`);
       }
     } else if (Array.isArray(v)) v.forEach((x, i) => revisarTextos(x, `${ruta}[${i}]`));
-    else if (v && typeof v === "object") for (const k of Object.keys(v)) revisarTextos(v[k], `${ruta}.${k}`);
+    else if (v && typeof v === "object") for (const k of Object.keys(v)) {
+      // Los programas y CSV se muestran literalmente. En R, $ selecciona una columna.
+      if (v.tipo === "replica" && k === "archivos") continue;
+      revisarTextos(v[k], `${ruta}.${k}`);
+    }
   };
   revisarTextos(f, f.codigo);
 

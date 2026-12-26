@@ -441,3 +441,9 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .modelosPIB { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:10px; margin:18px 0; }
 .modelosPIB div { padding:12px; background:var(--papel); display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between; align-items:center; font-size:14px; }
 .modelosPIB b { font:18px var(--mono); color:var(--acento); }
+
+.simulacionCuentas input { display:block; width:100%; margin:8px 0; min-height:32px; accent-color:var(--acento); }
+.simulacionCuentas dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:14px; }
+.simulacionCuentas dl div { border-left:3px solid var(--acento); padding-left:12px; }
+.simulacionCuentas dt { font-size:15px; }
+.simulacionCuentas dd { margin:6px 0 0; color:var(--acento); font:600 22px var(--mono); }

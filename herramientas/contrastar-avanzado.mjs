@@ -90,3 +90,33 @@ for(const [cmd,args,input] of [["python3",["-"],pib.py],["Rscript",["--vanilla",
   }
   console.log(cmd+" · Proyecto PIB · 21 previsiones y 18 métricas coincidentes");
 }
+
+// Cuentas nacionales. Verifica cada fila y conserva explícitamente el dato ausente.
+const {industria,regional,turismo}=await import("../src/avanzado/replicas10.js");
+const filasCSV=archivo=>archivo.csv.trim().split("\n").slice(1).map(l=>l.split(","));
+const resultados=[
+  ["Manufacturas",industria,filasCSV(industria).map(([k,p,c,n,m,x,y])=>
+    [k,p-c,n-m,x-y,100*((x-y)/(p-c)-1),100*((n-m)/(x-y)-1)])],
+  ["CRE",regional,[...filasCSV(regional).map(([k,a,b])=>
+    [k,100*b/1690012,100*(b/a-1),100*(b-a)/1598588]),["residuos_MEUR",-2,0]]],
+  ["CSTE",turismo,[
+    ["2024",28069,100*215178.1/1598588,100*109412.5/1598588],
+    ["2025",26846,100*229384.3/1690012,"NA"],
+    ["tasas_pct",100*(229384.3/215178.1-1),100*(2970.9/2942.4-1)]
+  ]]
+];
+for(const [nombre,archivo,esperadas] of resultados){
+  for(const [cmd,args,input] of [["python3",["-"],archivo.py],["Rscript",["--vanilla","-"],archivo.R]]){
+    const res=spawnSync(cmd,args,{input,encoding:"utf8"});
+    assert.equal(res.status,0,res.stderr);
+    const filas=res.stdout.trim().split(/\r?\n/).slice(1);
+    assert.equal(filas.length,esperadas.length);
+    filas.forEach((f,i)=>{
+      const columnas=f.trim().split(/\s+/);
+      assert.equal(columnas.length,esperadas[i].length);
+      esperadas[i].forEach((v,j)=>typeof v==="string" ? assert.equal(columnas[j],v) :
+        assert.ok(Math.abs(+columnas[j]-v)<1e-7,cmd+" "+f));
+    });
+    console.log(cmd+" · "+nombre+" · "+filas.length+" filas coincidentes");
+  }
+}

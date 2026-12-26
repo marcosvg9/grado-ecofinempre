@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2380 preguntas de 309 fichas: 1315 abiertas y 1065 de test.
+   2404 preguntas de 312 fichas: 1327 abiertas y 1077 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -3017,6 +3017,378 @@ export default [
    "No se sigue: el Gini baja tanto si suben las rentas bajas como si caen las altas. Una recesión que golpee sobre todo a las rentas del capital reduce la desigualdad y empobrece al país. Las dos cosas no son equivalentes y el índice no las distingue.",
    "Sí es comparable; lo que hace falta es mirar también qué ha pasado con los niveles.",
    "El indicador mide dispersión, no nivel: puede mejorar mientras todo el mundo empeora."
+  ]
+ },
+ {
+  "id": "10.12#0",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "¿Qué precio corresponde al consumo intermedio?",
+  "a": "El de adquisición del usuario, con el tratamiento correspondiente de márgenes e impuestos deducibles."
+ },
+ {
+  "id": "10.12#1",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "¿Por qué puede caer el deflactor del VAB con ambos índices al alza?",
+  "a": "La subida del coste de los insumos puede dominar en el saldo. En el ejemplo, 75/80 = 0,9375."
+ },
+ {
+  "id": "10.12#2",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "¿Cómo contrastarías un indicador trimestral de producción?",
+  "a": "Compararía su crecimiento con el del VAB anual a precios previos y examinaría cambios de coeficientes técnicos."
+ },
+ {
+  "id": "10.12#3",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "¿Qué se encadena después de calcular V*?",
+  "a": "El cociente de V* sobre el VAB corriente del año previo se aplica al nivel encadenado anterior."
+ },
+ {
+  "id": "10.12#t0",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "Con P = 120, C = 60 y factores 1,2 y 1, ¿qué volumen resulta?",
+  "a": "**40.** 120/1,2 − 60 = 40.",
+  "opciones": [
+   "50",
+   "40",
+   "60",
+   "100"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Has deflactado todo el saldo por 1,2.",
+   "120/1,2 − 60 = 40.",
+   "Es el saldo nominal.",
+   "Es solo la producción."
+  ]
+ },
+ {
+  "id": "10.12#t1",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "Si los insumos se encarecen más que el producto, deflactar todo por el índice de producción…",
+  "a": "**Infravalora el volumen.** Resta un consumo demasiado alto.",
+  "opciones": [
+   "Sobrevalora el volumen",
+   "Siempre coincide",
+   "Infravalora el volumen",
+   "Elimina la variación de cantidades"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Has invertido el signo del consumo.",
+   "Haría falta igualdad de factores con consumos positivos.",
+   "Resta un consumo demasiado alto.",
+   "Persiste la variación de los flujos."
+  ]
+ },
+ {
+  "id": "10.12#t2",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "¿Qué par permite una resta aditiva para el eslabón anual?",
+  "a": "**P.1 y P.2 a precios del año anterior.** Ambos se valoran al mismo periodo de precios.",
+  "opciones": [
+   "P.1 y P.2 a precios del año anterior",
+   "Dos índices base 100",
+   "P.1 corriente y P.2 en volumen",
+   "Dos tasas de crecimiento"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Ambos se valoran al mismo periodo de precios.",
+   "Faltan las escalas.",
+   "Se mezclan valoraciones.",
+   "Faltan los pesos y el saldo inicial."
+  ]
+ },
+ {
+  "id": "10.12#t3",
+  "codigo": "10.12",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Doble deflactación del VAB",
+  "q": "Si C₀/V₀ = 3 y gC se revisa en +0,2 puntos, con gP fijo, ¿cuánto cambia gV?",
+  "a": "**−0,6 puntos.** La derivada es −3.",
+  "opciones": [
+   "+0,6 puntos",
+   "−0,2 puntos",
+   "Cero",
+   "−0,6 puntos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El consumo se resta.",
+   "El peso es tres.",
+   "La revisión afecta al saldo.",
+   "La derivada es −3."
+  ]
+ },
+ {
+  "id": "10.13#0",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "¿Qué unidad ayuda a distribuir una empresa con varias plantas?",
+  "a": "La unidad de actividad económica local, identificada por su localización y actividad."
+ },
+ {
+  "id": "10.13#1",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "¿Qué falla si se reparte el VAB industrial solo por horas?",
+  "a": "Se supone idéntico VAB por hora y pueden ignorarse diferencias de capital y tecnología."
+ },
+ {
+  "id": "10.13#2",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "¿Por qué incluir el territorio extrarregional?",
+  "a": "Parte de la producción interior pertenece al territorio económico sin encajar en una región concreta."
+ },
+ {
+  "id": "10.13#3",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "¿Qué dato pedirías para aproximar recursos de los residentes?",
+  "a": "La renta disponible de los hogares por habitante de la región de residencia."
+ },
+ {
+  "id": "10.13#t0",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "En el reparto de 120 millones con pesos 3 y 1, ¿qué obtiene el centro de peso 1?",
+  "a": "**30.** 120 × 1/4 = 30.",
+  "opciones": [
+   "40",
+   "90",
+   "30",
+   "60"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El denominador suma los dos pesos.",
+   "Corresponde al otro centro.",
+   "120 × 1/4 = 30.",
+   "Eso supondría pesos iguales."
+  ]
+ },
+ {
+  "id": "10.13#t1",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "¿Qué magnitud refleja directamente el trabajo utilizado en la producción regional?",
+  "a": "**Horas en las unidades productivas de la región.** Se alinean con la actividad interior.",
+  "opciones": [
+   "Horas en las unidades productivas de la región",
+   "Población residente",
+   "Ocupados residentes en cualquier destino",
+   "Declarantes de renta"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se alinean con la actividad interior.",
+   "Incluye personas que no trabajan.",
+   "Algunos producen fuera.",
+   "El criterio fiscal no mide horas."
+  ]
+ },
+ {
+  "id": "10.13#t2",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "Una región pesa el 8 % inicialmente y crece el 5 % nominal. ¿Cuánto aporta al crecimiento nominal?",
+  "a": "**0,4 puntos.** 0,08 × 5 = 0,4.",
+  "opciones": [
+   "5 puntos",
+   "8 puntos",
+   "0,04 puntos",
+   "0,4 puntos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta ponderar.",
+   "Es el peso inicial.",
+   "Se ha desplazado una cifra decimal.",
+   "0,08 × 5 = 0,4."
+  ]
+ },
+ {
+  "id": "10.13#t3",
+  "codigo": "10.13",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Contabilidad regional y distribución territorial del PIB",
+  "q": "Al conciliar las comunidades y ciudades con España falta una partida de 1.514 millones en 2025. ¿Qué compruebas primero?",
+  "a": "**El territorio extrarregional.** El avance incluye esa partida.",
+  "opciones": [
+   "El IPC de Madrid",
+   "El territorio extrarregional",
+   "La población europea",
+   "Los tipos de cambio"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La conciliación es a precios corrientes.",
+   "El avance incluye esa partida.",
+   "Se suman niveles de PIB.",
+   "Todas las partidas están en euros."
+  ]
+ },
+ {
+  "id": "10.14#0",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "¿Puede ser visitante quien no pernocta?",
+  "a": "Sí. El excursionista realiza una visita sin pernoctación y debe cumplir los demás criterios."
+ },
+ {
+  "id": "10.14#1",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "¿Dónde se refleja el alojamiento imputado en una vivienda vacacional propia?",
+  "a": "Puede ampliar el consumo turístico más allá del gasto monetario observado."
+ },
+ {
+  "id": "10.14#2",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "¿Por qué evitar sumar el PIB turístico al nacional?",
+  "a": "La actividad correspondiente ya está incluida en la producción de la economía."
+ },
+ {
+  "id": "10.14#3",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "¿Qué dato pedirías para medir productividad directa turística?",
+  "a": "VAB directo en volumen y horas de trabajo con la misma delimitación, periodo y edición."
+ },
+ {
+  "id": "10.14#t0",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "Una persona come a diario junto a su oficina dentro del entorno habitual. ¿Qué ocurre con esa venta?",
+  "a": "**Cuenta en restauración y queda fuera de la demanda turística.** El consumo se produce en el entorno habitual.",
+  "opciones": [
+   "Se registra como turismo receptor",
+   "Se excluye de la producción",
+   "Es turística por la rama",
+   "Cuenta en restauración y queda fuera de la demanda turística"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No hay viaje de un no residente.",
+   "El servicio existe.",
+   "La rama también sirve a locales.",
+   "El consumo se produce en el entorno habitual."
+  ]
+ },
+ {
+  "id": "10.14#t1",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "Con producción 200, cuota visitante 25 % y coeficiente de VAB 40 %, ¿qué VAB se atribuye?",
+  "a": "**20.** 200 × 0,25 × 0,40 = 20.",
+  "opciones": [
+   "50",
+   "20",
+   "80",
+   "130"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es producción atribuida.",
+   "200 × 0,25 × 0,40 = 20.",
+   "Incluye a todos los clientes.",
+   "Suma magnitudes que se solapan."
+  ]
+ },
+ {
+  "id": "10.14#t2",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "¿Cómo guardar el PIB directo turístico ausente del avance de 2025?",
+  "a": "**Como dato ausente.** La tabla no ofrece una estimación.",
+  "opciones": [
+   "Como dato ausente",
+   "Como cero",
+   "Como 229.384,3",
+   "Como el dato de 2024"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La tabla no ofrece una estimación.",
+   "Afirmaría que no hubo actividad.",
+   "Esa fila tiene otra cobertura.",
+   "Sería una imputación sin justificar."
+  ]
+ },
+ {
+  "id": "10.14#t3",
+  "codigo": "10.14",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Cuentas satélite y medición del turismo",
+  "q": "¿Qué permite pasar del VAB directo turístico al PIB directo turístico?",
+  "a": "**Añadir impuestos netos sobre productos atribuibles.** Es el ajuste de valoración.",
+  "opciones": [
+   "Añadir empleo",
+   "Sumar todo el gasto receptor",
+   "Añadir impuestos netos sobre productos atribuibles",
+   "Restar el VAB de todas las ramas"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Los puestos se miden en otra unidad.",
+   "Duplicaría actividad.",
+   "Es el ajuste de valoración.",
+   "Se perdería la cobertura directa."
   ]
  },
  {
