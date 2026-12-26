@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios27.js";
+const temas=[
 {
   titulo: "Tasas base, composición y paradoja de Simpson",
   nucleo: "¿Cómo puede una academia superar a otra en cada examen y quedar por detrás en la clasificación general?",
@@ -258,3 +259,9 @@ export default [
   ]
 }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

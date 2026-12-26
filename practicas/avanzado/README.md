@@ -77,3 +77,19 @@ write.csv(d, "practicas/avanzado/indices1998.csv", row.names=FALSE, quote=FALSE)
 ```
 
 La serie incluye las últimas 201 filas de la práctica corta. El proyecto 26.04 usa las sesiones 1361 a 1860 en todas las configuraciones. Cada fila identifica el peso porcentual del DAX, la ventana, la confianza y la sesión. Le siguen pérdida, VaR y ES en porcentaje, indicador de excepción y resumen de la configuración. Con peso 60, ventana 200 y confianza 95 se obtienen 36 excepciones, racha máxima de dos y estadístico de Kupiec 4,511.
+
+## 27.07 · Inscripción automática y ahorro
+
+[ahorro.csv](ahorro.csv) transcribe doce estimaciones redondeadas de la [tabla 1 de Blumenstock, Callen y Ghani (2018), p. 2878](https://www.jblumenstock.com/files/papers/bcg_2018_aer.pdf). Consulta también la [descripción de la intervención de J-PAL](https://www.povertyactionlab.org/evaluation/impact-defaults-and-financial-incentives-savings-decisions-mobile-money-platform). Cada fila identifica panel, complemento, tamaño de muestra, constante, coeficiente y error estándar robusto. La columna conjunta incluye los tres grupos. Evita sumarla a los subtotales.
+
+El panel A expresa participación en porcentaje tras multiplicar por cien las cifras originales de proporción. El B usa el porcentaje del salario aportado, incluidos los ceros. Los efectos y errores de ambos se expresan en puntos porcentuales. El C usa afganis antes de abonar el complemento y descuenta las retiradas. Respeta las distintas fechas y muestras. La réplica reconstruye medias e intervalos normales individuales del efecto a partir de resultados publicados. Los agregados no permiten reestimar las regresiones ni recuperar la covarianza entre coeficientes.
+
+En la ficha descarga y ejecuta `python3 ahorro-automatico.py` o `Rscript --vanilla ahorro-automatico.R`. Cada programa imprime 36 filas. Para A, total y 95 %, comprueba la media del 68 % y el intervalo del efecto de 34,12 a 45,88 puntos.
+
+## 28.02 · Acceso a la vivienda
+
+[acceso.csv](acceso.csv) contiene España y las 17 comunidades. Las columnas de cada año recogen euros por m², salario bruto mensual del empleo principal en euros y tipo inicial en porcentaje anual. Los precios medios y tipos generales proceden de los anuarios de Registradores de [2024](https://www.registradores.org/documents/33383/148210/ERI%2BAnuario%2B2024.pdf/9f9ab5b0-d889-6d2c-9ae2-943ee6dd8ea8) y [2025](https://www.registradores.org/documents/d/guest/eri-anuario-2025). Los salarios proceden de la EPA del INE de [2024](https://www.ine.es/dyngs/Prensa/dsEPA2024.htm) y [2025](https://www.ine.es/dyngs/Prensa/dsEPA2025.htm). España usa los agregados publicados. Se combinan medias territoriales de poblaciones distintas en un ejercicio hipotético.
+
+Ejecuta `python3 esfuerzo-vivienda.py` o `Rscript --vanilla esfuerzo-vivienda.R`. Se cruzan 18 territorios, tres superficies, uno o dos salarios, tres porcentajes financiados, tres plazos y tres incrementos de tipo en 2025. En las 2916 filas el tipo inicial se mantiene constante durante el préstamo. No se incluyen gastos, impuestos ni otras deudas. Las tres últimas columnas expresan contribuciones en puntos porcentuales según el promedio de los seis órdenes de sustitución. Comprueba que suman la variación de la cuota sobre salario bruto antes del redondeo.
+
+Los cuatro programas incorporan los datos y funcionan sin conexión. Desde la raíz, `npm run contrastar` ejecuta ambas versiones de cada proyecto y compara cada fila con los cálculos de la aplicación.

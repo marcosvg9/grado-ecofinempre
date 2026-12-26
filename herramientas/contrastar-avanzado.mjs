@@ -180,7 +180,21 @@ for(const w of pesos)for(const m of ventanas)for(const c of niveles){
   const a=auditoria(riesgo.indices,w,m,c);
   for(const f of a.filas)sesiones.push([w,m,c,f.sesion,f.perdida,f.umbral,f.es,f.excepcion,a.x,a.maxima,a.lr]);
 }
+const ahorro=await import("../src/avanzado/datos27.js");
+const acceso=await import("../src/avanzado/datos28.js");
+const {criticos,intervalo,comparar,superficies,salarios,porcentajes,plazos,choques}=await import("../src/avanzado/calculos2728.js");
+const estimaciones=[],viviendas=[];
+for(const f of ahorro.ensayo)for(const nivel of Object.keys(criticos)){
+  const r=intervalo(f,nivel);
+  estimaciones.push([f.panel,f.complemento,f.n,nivel,f.base,r.automatica,f.efecto,f.error,r.inf,r.sup]);
+}
+for(const f of acceso.territorios)for(const m of superficies)for(const s of salarios)
+  for(const p of porcentajes)for(const t of plazos)for(const c of choques){
+    const {antes:a,despues:b,cambio,aportes}=comparar(f,m,s,p,t,c);
+    viviendas.push([f.id,m,s,p,t,c,a.cuota,b.cuota,b.entrada,b.anualidades,a.esfuerzo,b.esfuerzo,cambio,...aportes]);
+  }
 for(const [nombre,{py,R},filas] of [
+  ["Ahorro",ahorro.replica,estimaciones],["Vivienda",acceso.replica,viviendas],
   ["Viajeros",ia.replica,meses],["TIO",io.replica,pedidos],
   ["Gas",gas.replica,cortes],["Riesgo",riesgo.replica,sesiones]
 ]){

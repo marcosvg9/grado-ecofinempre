@@ -464,3 +464,16 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .serieRiesgo { margin:18px 0; }
 .serieRiesgo svg { width:100%; display:block; font:14px var(--sans); fill:currentColor; }
 .serieRiesgo figcaption { color:var(--tinta2); font-size:13px; }
+.bandasEnsayo { margin:20px 0 0; font-size:14px; }
+.bandasEnsayo > div { padding:8px; }
+.bandasEnsayo > div[data-elegido=true] { background:var(--papel); font-weight:600; }
+.detalleBanda,.filaEsfuerzo { display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.rielEnsayo { position:relative; height:18px; margin:4px 6px; }
+.rielEnsayo i,.rielEnsayo b,.rielEnsayo em { position:absolute; }
+.rielEnsayo i { height:100%; border-left:1px dashed var(--tinta2); }
+.rielEnsayo b { background:var(--acento); height:4px; top:7px; }
+.rielEnsayo em { border-radius:50%; width:12px; height:12px; top:3px; margin-left:-6px; background:var(--tinta); }
+.filaEsfuerzo { display:grid; align-items:center; grid-template-columns:58px 1fr 68px; font-size:14px; }
+.filaEsfuerzo b { text-align:right; font-family:var(--mono); }
+.barraEsfuerzo { height:27px; position:relative; background:linear-gradient(to right,transparent 49.6%,var(--tinta2) 49.6% 50.4%,transparent 50.4%); }
+.barraEsfuerzo i { position:absolute; top:5px; height:17px; }

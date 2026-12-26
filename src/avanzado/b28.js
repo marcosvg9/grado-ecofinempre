@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios28.js";
+const temas=[
 {
   titulo: "Oferta de vivienda, suelo disponible y elasticidad",
   nucleo: "Un mismo aumento de demanda puede traducirse en viviendas nuevas en una ciudad y en subidas de precios en otra.",
@@ -257,3 +258,9 @@ export default [
   ]
 }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

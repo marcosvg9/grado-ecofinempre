@@ -25,7 +25,11 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.193 preguntas de test y 1.443 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.225 preguntas de test y 1.475 preguntas abiertas de repaso.
+
+[Economía del comportamiento](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/27) incorpora ocho seminarios y 24 ejercicios. En el [experimento de ahorro](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/27.07) se reconstruyen efectos e intervalos de confianza a partir de resultados publicados.
+
+[Economía inmobiliaria y del suelo](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/28) incorpora ocho seminarios y 24 ejercicios. El [simulador de acceso a la vivienda](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/28.02) descompone el cambio de esfuerzo entre 2024 y 2025 en España y las 17 comunidades autónomas.
 
 [Economía internacional y geopolítica económica](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/25) incorpora diez seminarios y 30 ejercicios. El [proyecto de suministro de gas](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.10) permite comparar las importaciones españolas de 2025 y diciembre, simular interrupciones y medir la reserva necesaria.
 

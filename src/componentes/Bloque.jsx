@@ -71,6 +71,8 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
       {accesos[id] && <div className="enlacesCaso enlacesFicha">
         {accesos[id].map(([codigo,titulo])=><a key={codigo} href={"#/ficha/"+codigo}>{titulo} →</a>)}
       </div>}
+      {bloque.id===27 && <a className="abrirPractica" href="#/ficha/27.07"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de ahorro automático →</b></a>}
+      {bloque.id===28 && <a className="abrirPractica" href="#/ficha/28.02"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de acceso a la vivienda →</b></a>}
       {bloque.id===25 && <a className="abrirPractica" href="#/ficha/25.10"><span>10 seminarios · 30 ejercicios de cálculo</span><b>Proyecto de suministro de gas →</b></a>}
       {bloque.id===26 && <a className="abrirPractica" href="#/ficha/26.04"><span>10 seminarios · 30 ejercicios de cálculo</span><b>Proyecto de validación del VaR →</b></a>}
       {bloque.id===22 && <a className="abrirPractica" href="#/ficha/22.10"><span>12 seminarios · 36 ejercicios de cálculo</span><b>Proyecto de predicción de pasajeros →</b></a>}

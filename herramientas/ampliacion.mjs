@@ -47,6 +47,10 @@ Las veinte fichas de los bloques 22 y 24 añaden sesenta casos y ochenta pregunt
 ### Profundización de comercio exterior y finanzas cuantitativas
 
 En las veinte fichas de los bloques 25 y 26 se comprueban 120 resultados numéricos. En 25.10 se reconcilian las filas de CORES y se verifica cada balance de volumen. En 26.04 se comprueban la cronología de las ventanas, las excepciones y el estadístico de Kupiec. El [manual](../practicas/avanzado/README.md) documenta las réplicas de los 336 escenarios de suministro y las 6000 previsiones diarias.
+
+### Profundización de comportamiento y vivienda
+
+Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 preguntas. En 27.07 se contrastan las estimaciones de tres paneles y 36 intervalos. En 28.02 se verifican la cuota y la descomposición del cambio de esfuerzo en 2916 escenarios. El [manual](../practicas/avanzado/README.md) explica las fuentes, los supuestos y las réplicas en R y Python.
 `);
 const idx=new URL("fichas/index.js",raiz),s=await readFile(idx,"utf8");
 const ant=s.replace(/  \/\/ Inicio ampliación[\s\S]*?  \/\/ Fin ampliación\n/,"");

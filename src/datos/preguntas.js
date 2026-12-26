@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2636 preguntas de 321 fichas: 1443 abiertas y 1193 de test.
+   2700 preguntas de 321 fichas: 1475 abiertas y 1225 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -25833,6 +25833,24 @@ export default [
   "a": "El resultado observado para la mezcla concreta de personas y pruebas de cada grupo."
  },
  {
+  "id": "27.01#2",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "¿Qué aporta promediar ponderaciones frente a elegir la cohorte inicial?",
+  "a": "Se distribuye la interacción de forma simétrica y al invertir el tiempo cada componente cambia de signo."
+ },
+ {
+  "id": "27.01#3",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "¿Qué harías si un itinerario carece de solicitudes al inicio?",
+  "a": "Su tasa inicial queda indefinida. Buscaría estratos comparables o separaría la entrada del nuevo itinerario y explicaría cualquier imputación."
+ },
+ {
   "id": "27.01#t0",
   "codigo": "27.01",
   "bloque": 27,
@@ -25877,6 +25895,50 @@ export default [
   ]
  },
  {
+  "id": "27.01#t2",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "Si todos los pesos se mantienen, ¿qué componente desaparece?",
+  "a": "**El de composición.** Todos los cambios de peso son cero.",
+  "opciones": [
+   "El de tasas",
+   "El cambio total",
+   "El de composición",
+   "La tasa inicial"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Pueden cambiar.",
+   "Depende de las tasas.",
+   "Todos los cambios de peso son cero.",
+   "Los pesos siguen sumando uno."
+  ]
+ },
+ {
+  "id": "27.01#t3",
+  "codigo": "27.01",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Tasas base, composición y paradoja de Simpson",
+  "q": "Con una brecha media de 40 puntos, trasladar un 15 % del total del estrato alto al bajo aporta…",
+  "a": "**−6 puntos.** −0,15 por 40.",
+  "opciones": [
+   "−6 puntos",
+   "6 puntos",
+   "−15 puntos",
+   "−40 puntos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "−0,15 por 40.",
+   "Se pierde peso en el alto.",
+   "Es el cambio de peso.",
+   "Solo se mueve una fracción."
+  ]
+ },
+ {
   "id": "27.02#0",
   "codigo": "27.02",
   "bloque": 27,
@@ -25893,6 +25955,24 @@ export default [
   "titulo": "Representatividad y actualización bayesiana",
   "q": "¿Qué debes muestrear para estimar omisiones?",
   "a": "También los registros que el filtro deja pasar."
+ },
+ {
+  "id": "27.02#2",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "¿Qué razón condicional tiene la copia exacta de una alerta ya observada?",
+  "a": "Uno si ambas clases están presentes. La copia se activa con certeza en las dos."
+ },
+ {
+  "id": "27.02#3",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "¿Por qué puede caer la precisión positiva al aplicar el mismo algoritmo en otro sector?",
+  "a": "Con sensibilidad y especificidad constantes, una prevalencia menor reduce las posibilidades previas y posteriores."
  },
  {
   "id": "27.02#t0",
@@ -25939,6 +26019,50 @@ export default [
   ]
  },
  {
+  "id": "27.02#t2",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "Una señal con razón 0,5 aplicada a posibilidades de 2 a 1 deja una probabilidad del…",
+  "a": "**50 %.** Las posibilidades se igualan.",
+  "opciones": [
+   "25 %",
+   "50 %",
+   "67 %",
+   "100 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se operó sobre probabilidades.",
+   "Las posibilidades se igualan.",
+   "Es la probabilidad previa redondeada.",
+   "Uno es la razón final."
+  ]
+ },
+ {
+  "id": "27.02#t3",
+  "codigo": "27.02",
+  "bloque": 27,
+  "nivel": 3,
+  "titulo": "Representatividad y actualización bayesiana",
+  "q": "¿Qué diseño permite estimar la sensibilidad de un filtro?",
+  "a": "**Auditar una muestra aleatoria del universo.** Se identifica la fracción de errores detectados.",
+  "opciones": [
+   "Contar alertas",
+   "Verificar solo positivos",
+   "Repetir el algoritmo",
+   "Auditar una muestra aleatoria del universo"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta conocer errores.",
+   "Se omiten errores sin alerta.",
+   "No verifica la verdad.",
+   "Se identifica la fracción de errores detectados."
+  ]
+ },
+ {
   "id": "27.03#0",
   "codigo": "27.03",
   "bloque": 27,
@@ -25955,6 +26079,24 @@ export default [
   "titulo": "Anclaje, disponibilidad y formación de expectativas",
   "q": "¿Qué mecanismo sugiere recordar sobre todo la última subida de carburantes?",
   "a": "Disponibilidad, si la facilidad de recuerdo domina la valoración de frecuencias."
+ },
+ {
+  "id": "27.03#2",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "¿Por qué conviene preguntar si la cifra inicial se consideró informativa?",
+  "a": "Si se interpreta como una previsión experta, la respuesta podría reflejar aprendizaje. La asignación identifica el efecto de la pregunta, y el mecanismo requiere otra comparación."
+ },
+ {
+  "id": "27.03#3",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "¿Qué implica una respuesta diferencial a la encuesta tras ver el ancla?",
+  "a": "Los grupos de participantes observados podrían diferir en sus previsiones iniciales. Compararía tasas de respuesta y estudiaría cotas de sensibilidad."
  },
  {
   "id": "27.03#t0",
@@ -26001,6 +26143,50 @@ export default [
   ]
  },
  {
+  "id": "27.03#t2",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "Cuadruplicar ambas muestras manteniendo las varianzas hace que el error estándar…",
+  "a": "**Se reduzca a la mitad.** Depende de la raíz del tamaño.",
+  "opciones": [
+   "Se duplique",
+   "Se divida por cuatro",
+   "Se reduzca a la mitad",
+   "Quede igual"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Aumenta la precisión.",
+   "Eso ocurre con la varianza.",
+   "Depende de la raíz del tamaño.",
+   "El tamaño entra en el cálculo."
+  ]
+ },
+ {
+  "id": "27.03#t3",
+  "codigo": "27.03",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Anclaje, disponibilidad y formación de expectativas",
+  "q": "Un índice de 1,2 en escala unitaria significa que…",
+  "a": "**El efecto supera en un 20 % la distancia.** La diferencia es 1,2 veces la separación.",
+  "opciones": [
+   "Hay un error seguro",
+   "El efecto supera en un 20 % la distancia",
+   "Responde el 12 %",
+   "El valor p supera uno"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El índice carece de cota superior.",
+   "La diferencia es 1,2 veces la separación.",
+   "No mide respuesta.",
+   "Son magnitudes distintas."
+  ]
+ },
+ {
   "id": "27.04#0",
   "codigo": "27.04",
   "bloque": 27,
@@ -26017,6 +26203,24 @@ export default [
   "titulo": "Teoría prospectiva y aversión a las pérdidas",
   "q": "¿Qué cambia si se eleva la referencia manteniendo fijo el resultado?",
   "a": "Disminuye la ganancia relativa o aumenta la pérdida percibida."
+ },
+ {
+  "id": "27.04#2",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "¿Qué cambia si el trabajador ya considera el premio parte de su salario?",
+  "a": "El cobro puede situarse en la referencia y su ausencia percibirse como pérdida. Hay que recodificar los resultados respecto al ingreso esperado."
+ },
+ {
+  "id": "27.04#3",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "¿Cómo explorarías si λ es estable entre apuestas?",
+  "a": "Elicitaría umbrales con varias pérdidas y probabilidades. Con pesos iguales y raíz, el cociente G/L debería ser constante."
  },
  {
   "id": "27.04#t0",
@@ -26063,6 +26267,50 @@ export default [
   ]
  },
  {
+  "id": "27.04#t2",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "Con raíz y pesos iguales, duplicar λ a pérdida fija multiplica el umbral por…",
+  "a": "**Cuatro.** El umbral contiene λ al cuadrado.",
+  "opciones": [
+   "Uno",
+   "Dos",
+   "Ocho",
+   "Cuatro"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Sí depende de λ.",
+   "Corresponde al modelo lineal.",
+   "La potencia es dos.",
+   "El umbral contiene λ al cuadrado."
+  ]
+ },
+ {
+  "id": "27.04#t3",
+  "codigo": "27.04",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Teoría prospectiva y aversión a las pérdidas",
+  "q": "Con λ = 1 y pesos iguales, ¿qué premio equilibra una pérdida de 49 €?",
+  "a": "**49 €.** Las magnitudes se compensan.",
+  "opciones": [
+   "49 €",
+   "7 €",
+   "98 €",
+   "2401 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Las magnitudes se compensan.",
+   "Es la valoración de 49.",
+   "Se duplicó la pérdida.",
+   "Se cuadró dos veces."
+  ]
+ },
+ {
   "id": "27.05#0",
   "codigo": "27.05",
   "bloque": 27,
@@ -26079,6 +26327,24 @@ export default [
   "titulo": "Sesgo de presente e inconsistencia temporal",
   "q": "¿Qué coste puede tener un compromiso?",
   "a": "Perder flexibilidad ante una necesidad inesperada."
+ },
+ {
+  "id": "27.05#2",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "¿Por qué un agente ingenuo puede rechazar un compromiso valioso?",
+  "a": "Cree que mañana cumplirá voluntariamente. Al sobrestimar el resultado sin contrato infravalora el cambio de conducta."
+ },
+ {
+  "id": "27.05#3",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "¿Qué riesgo introduce un coste futuro incierto?",
+  "a": "La obligación elimina la posibilidad de abandonar ante un coste excepcional. El valor de esa flexibilidad reduce la disposición a pagar."
  },
  {
   "id": "27.05#t0",
@@ -26125,6 +26391,50 @@ export default [
   ]
  },
  {
+  "id": "27.05#t2",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "Si β = 1 y δ es constante, en este modelo determinista…",
+  "a": "**Se conserva la ordenación temporal.** Ambos criterios usan δB frente a C.",
+  "opciones": [
+   "Desaparece toda impaciencia",
+   "Se conserva la ordenación temporal",
+   "Siempre se abandona",
+   "El contrato vale B"
+  ],
+  "correcta": 1,
+  "porque": [
+   "δ puede ser menor que uno.",
+   "Ambos criterios usan δB frente a C.",
+   "Depende de los pagos.",
+   "No añade cumplimiento."
+  ]
+ },
+ {
+  "id": "27.05#t3",
+  "codigo": "27.05",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Sesgo de presente e inconsistencia temporal",
+  "q": "¿Qué flujo pesa βδ² en la fecha 0?",
+  "a": "**El beneficio en 2.** Se aplican dos periodos y un factor presente.",
+  "opciones": [
+   "La comisión actual",
+   "El coste en 1",
+   "El beneficio en 2",
+   "El saldo en 1 visto desde 1"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es inmediata.",
+   "Pesa βδ.",
+   "Se aplican dos periodos y un factor presente.",
+   "Se valora en esa fecha."
+  ]
+ },
+ {
   "id": "27.06#0",
   "codigo": "27.06",
   "bloque": 27,
@@ -26141,6 +26451,24 @@ export default [
   "titulo": "Contabilidad mental y costes hundidos",
   "q": "¿Qué consigue un presupuesto por categorías?",
   "a": "Puede facilitar el autocontrol a costa de reducir la flexibilidad entre usos."
+ },
+ {
+  "id": "27.06#2",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "¿Qué pasa si se ofrece un reembolso garantizado parcial?",
+  "a": "El importe recuperable entra como alternativa actual. Al asistir se renuncia a él."
+ },
+ {
+  "id": "27.06#3",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "¿Cómo separar el efecto del precio pagado del interés por el evento?",
+  "a": "Asignaría descuentos aleatorios tras una compra vinculante, igualando información y posibilidades de reventa. Controlaría los posibles efectos renta."
  },
  {
   "id": "27.06#t0",
@@ -26187,6 +26515,50 @@ export default [
   ]
  },
  {
+  "id": "27.06#t2",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "Si el intento fallido permite asistir y asistir vale 20, ¿qué se suma a pR − F?",
+  "a": "**(1 − p) × 20.** Solo se asiste al fallar.",
+  "opciones": [
+   "(1 − p) × 20",
+   "20",
+   "p × 20",
+   "El precio histórico"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Solo se asiste al fallar.",
+   "Se pondera por la probabilidad.",
+   "Es la rama de venta.",
+   "Es común."
+  ]
+ },
+ {
+  "id": "27.06#t3",
+  "codigo": "27.06",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Contabilidad mental y costes hundidos",
+  "q": "Una comisión de 4 solo al vender, con éxito del 25 %, cuesta en esperanza…",
+  "a": "**1 €.** Un cuarto de cuatro.",
+  "opciones": [
+   "4 €",
+   "3 €",
+   "16 €",
+   "1 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Sería fija.",
+   "Pondera por el fracaso.",
+   "Divide por la probabilidad.",
+   "Un cuarto de cuatro."
+  ]
+ },
+ {
   "id": "27.07#0",
   "codigo": "27.07",
   "bloque": 27,
@@ -26203,6 +26575,24 @@ export default [
   "titulo": "Opciones predeterminadas, inercia y participación",
   "q": "¿Cómo investigar el mecanismo de atención?",
   "a": "Por ejemplo, cruzando la asignación del diseño con un recordatorio aleatorio de las opciones."
+ },
+ {
+  "id": "27.07#2",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "¿Puede caer la media condicionada sin que ningún ahorrador inicial reduzca su tasa?",
+  "a": "Sí. Basta con incorporar personas con tasas inferiores a la media anterior."
+ },
+ {
+  "id": "27.07#3",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "¿Qué información falta para inferir la cantidad total aportada a partir de la tasa individual media?",
+  "a": "Los salarios y su asociación con las tasas. Se necesitan los productos salario por tasa o una media ponderada por salario y la masa salarial."
  },
  {
   "id": "27.07#t0",
@@ -26249,6 +26639,50 @@ export default [
   ]
  },
  {
+  "id": "27.07#t2",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "¿Qué comparación conserva la asignación experimental del valor inicial?",
+  "a": "**Todos según su grupo asignado.** Se conserva el contraste inicial si hay seguimiento completo.",
+  "opciones": [
+   "Solo quienes mantienen el 5 %",
+   "Solo participantes",
+   "Los saldos más altos",
+   "Todos según su grupo asignado"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El cumplimiento se elige.",
+   "Participar depende del tratamiento.",
+   "Se selecciona por resultado.",
+   "Se conserva el contraste inicial si hay seguimiento completo."
+  ]
+ },
+ {
+  "id": "27.07#t3",
+  "codigo": "27.07",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Opciones predeterminadas, inercia y participación",
+  "q": "Si participa el 25 % con una tasa media del 6 %, la media individual incluyendo ceros es…",
+  "a": "**1,5 %.** 0,25 × 6.",
+  "opciones": [
+   "6 %",
+   "1,5 %",
+   "24 %",
+   "3 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Excluye ceros.",
+   "0,25 × 6.",
+   "Se dividió por el peso.",
+   "Supone que participa la mitad."
+  ]
+ },
+ {
   "id": "27.08#0",
   "codigo": "27.08",
   "bloque": 27,
@@ -26265,6 +26699,24 @@ export default [
   "titulo": "Intervenciones conductuales y bienestar social",
   "q": "¿Qué revela el umbral de molestias?",
   "a": "La valoración media máxima compatible con un saldo social no negativo, dados los demás supuestos."
+ },
+ {
+  "id": "27.08#2",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "¿Cuánto pagarías por segmentar si también puedes renunciar al programa?",
+  "a": "Como máximo la diferencia entre el bienestar focalizado y el mejor de los valores de cobertura universal y ausencia de intervención."
+ },
+ {
+  "id": "27.08#3",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "¿Qué medirías para detectar fatiga acumulada?",
+  "a": "Sortearía frecuencias de envío y seguiría bajas, atención a futuros avisos, costes declarados y resultados finales durante varios periodos."
  },
  {
   "id": "27.08#t0",
@@ -26311,6 +26763,50 @@ export default [
   ]
  },
  {
+  "id": "27.08#t2",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "Si sube el coste unitario y lo demás permanece fijo, el umbral de probabilidad…",
+  "a": "**Aumenta.** Hace falta más beneficio esperado.",
+  "opciones": [
+   "Aumenta",
+   "Disminuye",
+   "Permanece fijo",
+   "Se vuelve negativo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Hace falta más beneficio esperado.",
+   "El coste entra sumando.",
+   "El coste sí cuenta.",
+   "Con costes positivos el numerador es positivo."
+  ]
+ },
+ {
+  "id": "27.08#t3",
+  "codigo": "27.08",
+  "bloque": 27,
+  "nivel": 4,
+  "titulo": "Intervenciones conductuales y bienestar social",
+  "q": "Con capacidad para 100 avisos y solo 60 excedentes positivos, si los demás son negativos conviene enviar…",
+  "a": "**60.** La capacidad es un máximo.",
+  "opciones": [
+   "100",
+   "40",
+   "60",
+   "Ninguno"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Los últimos destruyen valor.",
+   "Es la capacidad sobrante.",
+   "La capacidad es un máximo.",
+   "Se perderían beneficios."
+  ]
+ },
+ {
   "id": "28.01#0",
   "codigo": "28.01",
   "bloque": 28,
@@ -26327,6 +26823,24 @@ export default [
   "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
   "q": "¿Por qué cambia la elasticidad con el horizonte?",
   "a": "A largo plazo pueden completarse obras y habilitarse suelo que a corto plazo permanece indisponible."
+ },
+ {
+  "id": "28.01#2",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "¿Por qué puede ser mayor la elasticidad a cinco años?",
+  "a": "En ese plazo pueden tramitarse licencias, urbanizar suelo y finalizar proyectos. A meses vista gran parte de la capacidad ya está decidida."
+ },
+ {
+  "id": "28.01#3",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "¿Cómo distinguirías empíricamente un techo de una oferta poco elástica?",
+  "a": "Buscaría evidencia de capacidad agotada y compararía respuestas ante cambios exógenos en el límite en mercados comparables, vigilando anticipación y desplazamientos."
  },
  {
   "id": "28.01#t0",
@@ -26373,6 +26887,50 @@ export default [
   ]
  },
  {
+  "id": "28.01#t2",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "Con techo estrictamente vinculante, un pequeño aumento de demanda eleva…",
+  "a": "**Solo el precio.** La demanda se ajusta al máximo.",
+  "opciones": [
+   "Solo la cantidad",
+   "Ambas variables",
+   "Solo el precio",
+   "Solo la capacidad"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La cantidad está acotada.",
+   "Sigue vinculando.",
+   "La demanda se ajusta al máximo.",
+   "La capacidad es exógena."
+  ]
+ },
+ {
+  "id": "28.01#t3",
+  "codigo": "28.01",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Oferta de vivienda, suelo disponible y elasticidad",
+  "q": "Si ambos desplazamientos son de 6 puntos y el techo es holgado, el precio cambia…",
+  "a": "**Cero.** Se cancelan en el numerador.",
+  "opciones": [
+   "6 puntos",
+   "Cero",
+   "12 puntos",
+   "Según el techo"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el cambio de cantidad.",
+   "Se cancelan en el numerador.",
+   "Importa la diferencia.",
+   "Está inactivo."
+  ]
+ },
+ {
   "id": "28.02#0",
   "codigo": "28.02",
   "bloque": 28,
@@ -26389,6 +26947,24 @@ export default [
   "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
   "q": "¿Puede subir la cuota hipotecaria con P/Y constante?",
   "a": "Sí. Un mayor tipo de interés o un plazo más corto pueden elevar la cuota para el mismo préstamo."
+ },
+ {
+  "id": "28.02#2",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "¿Qué cambia si el porcentaje financiable se aplica al menor de precio y tasación?",
+  "a": "Una tasación inferior reduce el límite de garantía. Si queda por debajo del límite por cuota, hay que aportar más fondos."
+ },
+ {
+  "id": "28.02#3",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "¿Puede mejorar la ratio de cuota mensual y empeorar el acceso?",
+  "a": "Una bajada de tipos puede reducir la cuota mientras el precio sube. A porcentaje financiado fijo crece la entrada exigida."
  },
  {
   "id": "28.02#t0",
@@ -26435,6 +27011,50 @@ export default [
   ]
  },
  {
+  "id": "28.02#t2",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "Si solo vincula la cuota, elevar ligeramente el porcentaje máximo financiable…",
+  "a": "**Deja igual el préstamo máximo.** Sigue mandando la renta.",
+  "opciones": [
+   "Deja igual el préstamo máximo",
+   "Reduce el préstamo",
+   "Elimina los gastos",
+   "Eleva siempre el préstamo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Sigue mandando la renta.",
+   "Relaja una restricción.",
+   "Se pagan al contado.",
+   "La cuota sigue limitando."
+  ]
+ },
+ {
+  "id": "28.02#t3",
+  "codigo": "28.02",
+  "bloque": 28,
+  "nivel": 3,
+  "titulo": "Accesibilidad de la vivienda y ratio precio/renta",
+  "q": "Con un coste mensual de 6 € por mil, liberar 60 € mensuales amplía el límite por ingresos en…",
+  "a": "**10.000 €.** Diez miles a seis euros cada uno.",
+  "opciones": [
+   "360 €",
+   "60.000 €",
+   "1000 €",
+   "10.000 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se multiplicó en vez de dividir.",
+   "Se omitió el factor seis.",
+   "Costaría seis euros.",
+   "Diez miles a seis euros cada uno."
+  ]
+ },
+ {
   "id": "28.03#0",
   "codigo": "28.03",
   "bloque": 28,
@@ -26451,6 +27071,24 @@ export default [
   "titulo": "Precios hedónicos y cambio de composición",
   "q": "¿Por qué importa el soporte común?",
   "a": "Sin viviendas de características comparables, la comparación temporal depende mucho de la extrapolación funcional."
+ },
+ {
+  "id": "28.03#2",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "¿Cuándo se cancela el factor en la variación de un perfil?",
+  "a": "Cuando coincide en las dos fechas. Sigue siendo necesario para estimar cada nivel en euros."
+ },
+ {
+  "id": "28.03#3",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "¿Por qué evitar predecir un ático de lujo en una zona donde solo se observan estudios?",
+  "a": "El perfil queda fuera del soporte observado. Tanto la función hedónica como la distribución residual se estarían extrapolando."
  },
  {
   "id": "28.03#t0",
@@ -26497,6 +27135,50 @@ export default [
   ]
  },
  {
+  "id": "28.03#t2",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "¿Qué se promedia para calcular el factor de Duan?",
+  "a": "**Las exponenciales de los residuos.** Recuperan el componente multiplicativo.",
+  "opciones": [
+   "Los residuos",
+   "Las exponenciales de los residuos",
+   "Los precios sin ajustar",
+   "Los logaritmos del tiempo"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Su media puede ser cero.",
+   "Recuperan el componente multiplicativo.",
+   "Mezclan perfiles.",
+   "No miden el error."
+  ]
+ },
+ {
+  "id": "28.03#t3",
+  "codigo": "28.03",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Precios hedónicos y cambio de composición",
+  "q": "Con predicción geométrica constante y factor creciente, la media aritmética estimada…",
+  "a": "**Aumenta.** El precio es positivo.",
+  "opciones": [
+   "Cae",
+   "Es constante",
+   "Aumenta",
+   "Se hace negativa"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El factor multiplica.",
+   "Cambió el factor.",
+   "El precio es positivo.",
+   "Ambos términos son positivos."
+  ]
+ },
+ {
   "id": "28.04#0",
   "codigo": "28.04",
   "bloque": 28,
@@ -26513,6 +27195,24 @@ export default [
   "titulo": "Alquilar o comprar y coste de uso del capital",
   "q": "¿Qué ocurre al aumentar la movilidad prevista?",
   "a": "Hay menos años para repartir los costes de adquisición y venta."
+ },
+ {
+  "id": "28.04#2",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "¿Cómo introducirías una derrama al final del primer año?",
+  "a": "Reduciría el ahorro de ese año y elevaría la reventa neta necesaria en la derrama capitalizada un periodo."
+ },
+ {
+  "id": "28.04#3",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "¿Por qué distinguir una reforma de mantenimiento de una mejora?",
+  "a": "Ambas generan pagos, pero la mejora puede alterar el servicio y el precio de reventa. Habría que ajustar el comparable de alquiler."
  },
  {
   "id": "28.04#t0",
@@ -26559,6 +27259,50 @@ export default [
   ]
  },
  {
+  "id": "28.04#t2",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "¿Qué flujo se capitaliza un año al comparar en la fecha 2?",
+  "a": "**El primer ahorro anual.** Transcurre un año.",
+  "opciones": [
+   "El desembolso inicial",
+   "La venta",
+   "El segundo alquiler evitado",
+   "El primer ahorro anual"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se capitaliza dos.",
+   "Es contemporánea.",
+   "Es contemporáneo.",
+   "Transcurre un año."
+  ]
+ },
+ {
+  "id": "28.04#t3",
+  "codigo": "28.04",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Alquilar o comprar y coste de uso del capital",
+  "q": "Si se necesitan 190 mil netos y vender cuesta el 5 %, el precio mínimo es…",
+  "a": "**200 mil.** El 95 % son 190.",
+  "opciones": [
+   "200 mil",
+   "199,5 mil",
+   "180,5 mil",
+   "190 mil"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El 95 % son 190.",
+   "Añadir el 5 % al neto queda corto.",
+   "Descuenta dos veces.",
+   "Falta la comisión."
+  ]
+ },
+ {
   "id": "28.05#0",
   "codigo": "28.05",
   "bloque": 28,
@@ -26575,6 +27319,24 @@ export default [
   "titulo": "Valoración por rentas y tasa de capitalización",
   "q": "¿Por qué se excluye el principal de la hipoteca?",
   "a": "Se está valorando el activo antes de repartir sus flujos entre acreedores y propietarios."
+ },
+ {
+  "id": "28.05#2",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "¿Qué sesgo introduce sumar el ingreso del tercer año a la venta en este cálculo?",
+  "a": "Se cuenta dos veces un flujo que corresponde al comprador y ya sustenta el precio terminal."
+ },
+ {
+  "id": "28.05#3",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "¿Cómo mostrarías la fragilidad de una valoración dominada por el valor terminal?",
+  "a": "Presentaría el peso descontado de la salida y una tabla variando conjuntamente renta estabilizada y tasa de capitalización."
  },
  {
   "id": "28.05#t0",
@@ -26621,6 +27383,50 @@ export default [
   ]
  },
  {
+  "id": "28.05#t2",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "Si k sube del 4 al 5 % con renta fija, la venta prevista cae…",
+  "a": "**20 %.** El valor se multiplica por 4/5.",
+  "opciones": [
+   "1 %",
+   "25 %",
+   "20 %",
+   "5 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es el cambio en puntos del tipo.",
+   "Es el aumento relativo de k.",
+   "El valor se multiplica por 4/5.",
+   "Es el tipo final."
+  ]
+ },
+ {
+  "id": "28.05#t3",
+  "codigo": "28.05",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valoración por rentas y tasa de capitalización",
+  "q": "¿Qué se resta para obtener el ingreso operativo del inmueble antes de deuda?",
+  "a": "**Los gastos ordinarios de gestión.** Son costes de explotación.",
+  "opciones": [
+   "El principal amortizado",
+   "Los gastos ordinarios de gestión",
+   "Los dividendos",
+   "El precio del terreno"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es financiación.",
+   "Son costes de explotación.",
+   "Son distribuciones.",
+   "Es adquisición de un activo."
+  ]
+ },
+ {
   "id": "28.06#0",
   "codigo": "28.06",
   "bloque": 28,
@@ -26637,6 +27443,24 @@ export default [
   "titulo": "Valor residual del suelo y viabilidad de una promoción",
   "q": "¿Por qué reacciona tanto el residual a las ventas?",
   "a": "Es la diferencia entre magnitudes grandes y gran parte de los costes puede permanecer fija."
+ },
+ {
+  "id": "28.06#2",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "¿Cómo cambia el residual si el coste de obra aumenta 11 mil pagaderos en un año al 10 %?",
+  "a": "Cae 10 mil hoy, manteniendo el resto fijo."
+ },
+ {
+  "id": "28.06#3",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "¿Qué diferencia hay entre el retraso de una venta acordada y el aplazamiento voluntario de una promoción?",
+  "a": "El segundo puede permitir incorporar nueva información y renunciar a construir. Ese derecho de decisión requiere valorar la opción de esperar."
  },
  {
   "id": "28.06#t0",
@@ -26683,6 +27507,50 @@ export default [
   ]
  },
  {
+  "id": "28.06#t2",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "Al máximo precio residual y sin otros pagos, el VAN del promotor es…",
+  "a": "**Cero.** La tasa ya exige rentabilidad.",
+  "opciones": [
+   "Cero",
+   "El coste de obra",
+   "La venta",
+   "Siempre negativo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La tasa ya exige rentabilidad.",
+   "Ya se dedujo.",
+   "Ignora pagos y tiempo.",
+   "El residual iguala valores actuales."
+  ]
+ },
+ {
+  "id": "28.06#t3",
+  "codigo": "28.06",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Valor residual del suelo y viabilidad de una promoción",
+  "q": "Con tipo positivo, aplazar solo un pago de cuantía fija hace que el residual…",
+  "a": "**Aumente.** Cae el coste actualizado.",
+  "opciones": [
+   "Disminuya",
+   "Se anule",
+   "Sea idéntico",
+   "Aumente"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El pago pesa menos.",
+   "Depende del resto.",
+   "El calendario importa.",
+   "Cae el coste actualizado."
+  ]
+ },
+ {
   "id": "28.07#0",
   "codigo": "28.07",
   "bloque": 28,
@@ -26699,6 +27567,24 @@ export default [
   "titulo": "Parque residencial, vacancia y usos de la vivienda",
   "q": "¿Por qué conviene separar las zonas de un municipio?",
   "a": "Una unidad vacía puede estar lejos del área donde se concentra la demanda insatisfecha."
+ },
+ {
+  "id": "28.07#2",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "¿Qué ocurre al duplicar ambas tasas si siguen siendo factibles y el parque parte del equilibrio?",
+  "a": "La fracción estacionaria queda igual y se duplican los flujos entre estados."
+ },
+ {
+  "id": "28.07#3",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "¿Por qué una segunda residencia puede exigir un tercer estado?",
+  "a": "Puede pasar meses sin ocupantes y permanecer fuera del mercado. Mezclarla con la oferta disponible altera la interpretación de la absorción."
  },
  {
   "id": "28.07#t0",
@@ -26745,6 +27631,50 @@ export default [
   ]
  },
  {
+  "id": "28.07#t2",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "¿Qué dato permite medir la transición individual de vacante a ocupada?",
+  "a": "**Registros enlazados de las mismas viviendas.** Permiten seguir el estado inicial y final.",
+  "opciones": [
+   "Dos totales nacionales",
+   "Registros enlazados de las mismas viviendas",
+   "La renta media",
+   "Las licencias"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Solo informan del saldo.",
+   "Permiten seguir el estado inicial y final.",
+   "Es un precio.",
+   "Informan sobre posibles altas."
+  ]
+ },
+ {
+  "id": "28.07#t3",
+  "codigo": "28.07",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Parque residencial, vacancia y usos de la vivienda",
+  "q": "Si a + b = 1 en proporciones y las tasas son constantes, la fracción estacionaria se alcanza…",
+  "a": "**En un periodo.** El multiplicador de la distancia es cero.",
+  "opciones": [
+   "Nunca",
+   "En diez periodos",
+   "En un periodo",
+   "Solo con parque creciente"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se anula la distancia.",
+   "No hay tal retardo.",
+   "El multiplicador de la distancia es cero.",
+   "El modelo fija el parque."
+  ]
+ },
+ {
   "id": "28.08#0",
   "codigo": "28.08",
   "bloque": 28,
@@ -26761,6 +27691,24 @@ export default [
   "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
   "q": "¿Qué cambia al pasar una vivienda usada de un sector residente a otro?",
   "a": "Cada sector puede registrar una adquisición o disposición, que se compensan para el total nacional salvo costes de transmisión."
+ },
+ {
+  "id": "28.08#2",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "¿Qué comprobarías si apenas hay alquileres comparables en un estrato rural?",
+  "a": "Revisaría cobertura y representatividad, probaría estratos próximos con ajustes explícitos y contrastaría la sensibilidad con una estimación por costes de uso."
+ },
+ {
+  "id": "28.08#3",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "¿Cómo aislarías el efecto del cambio de composición del parque sobre el servicio medio?",
+  "a": "Mantendría fijos los alquileres por estrato y cambiaría solo los pesos de los meses de servicio. Documentaría el periodo de valoración."
  },
  {
   "id": "28.08#t0",
@@ -26804,6 +27752,50 @@ export default [
    "Es una ganancia de tenencia.",
    "Es un valor de balance.",
    "Se estima el servicio que produce y consume el hogar."
+  ]
+ },
+ {
+  "id": "28.08#t2",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "¿Qué pondera las rentas de referencia al estimar la producción imputada de vivienda propia?",
+  "a": "**Los meses de servicio de las viviendas propias.** Recogen cantidad y duración.",
+  "opciones": [
+   "Las compraventas",
+   "Las hipotecas",
+   "Solo los contratos de alquiler",
+   "Los meses de servicio de las viviendas propias"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Miden transacciones del activo.",
+   "Excluyen viviendas sin deuda.",
+   "Su distribución puede ser distinta.",
+   "Recogen cantidad y duración."
+  ]
+ },
+ {
+  "id": "28.08#t3",
+  "codigo": "28.08",
+  "bloque": 28,
+  "nivel": 4,
+  "titulo": "Vivienda, alquiler imputado e inversión en las cuentas nacionales",
+  "q": "Con producción de 500, consumos intermedios de 70 y consumo de capital fijo de 40, el VAB es…",
+  "a": "**430.** Se restan 70.",
+  "opciones": [
+   "430",
+   "390",
+   "460",
+   "500"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se restan 70.",
+   "Es el valor añadido neto.",
+   "Solo se restó depreciación.",
+   "Es la producción."
   ]
  },
  {

@@ -6,6 +6,26 @@ import {predecir,serie,validacion,prueba} from "../src/avanzado/prevision22.js";
 import {impacto,ramas} from "../src/avanzado/impacto24.js";
 
 const claves={
+  27:[
+    [[-5,-1],[15,17],[-20,-12]],
+    [[10,10],[30.77,47.06],[40,25]],
+    [[6,-0.38],[30,2.51],[-10,-1.98]],
+    [[36,24],[144,72],[100,80]],
+    [[-25,9],[12,0],[-32,0]],
+    [[7,25],[45,-13],[-1,32]],
+    [[2.4,-2.1],[1.6,0.6],[-0.8,0.6]],
+    [[660,7.6],[200,2],[-420,-0.4]]
+  ],
+  28:[
+    [[8,4],[13,11],[4,5]],
+    [[130,21],[160,6],[160,0]],
+    [[226.8,8],[231,10],[206.04,-1.89]],
+    [[208.2,208.2],[208.2,216.88],[200,210.53]],
+    [[150,140.41],[200,181.74],[300,264.38]],
+    [[180,152.73],[0,-18.18],[-20,-38.18]],
+    [[88,6.25],[100,10],[140,30]],
+    [[696,612],[840,744],[984,876]]
+  ],
   25:[
     [[-45,25],[22,-18],[-24,-44]],
     [[22.14,97.71],[-25.92,59.27],[0,80]],
@@ -65,7 +85,7 @@ for(const [bloque,temas] of Object.entries(claves)){
       assert.equal(casos.length,3);
       assert.equal(new Set(casos.map(c=>c.nombre)).size,3);
       for(const tipo of ["test","preguntas"])assert.equal(partes.find(p=>p.tipo===tipo).items.length,4);
-      assert.equal(partes.filter(p=>p.tipo==="replica").length,["22.10","24.05","25.10","26.04"].includes(codigo)?1:0);
+      assert.equal(partes.filter(p=>p.tipo==="replica").length,["22.10","24.05","25.10","26.04","27.07","28.02"].includes(codigo)?1:0);
       casos.forEach((c,j)=>{
         assert.ok(c.pista && c.solucion.length>=2);
         assert.equal(c.campos.length,2);
