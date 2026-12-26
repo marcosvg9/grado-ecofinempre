@@ -36,7 +36,7 @@ test("El registro académico cubre una vez cada ficha",async()=>{
 
 test("El banco conserva cada opción, su explicación y la clave de la ficha",()=>{
   const preguntas=banco.filter(p=>p.opciones);
-  assert.equal(preguntas.length,1041);
+  assert.equal(preguntas.length,1065);
   for(const codigo of fichas.keys()){
     const originales=bloques(codigo,"test").flatMap(b=>b.items);
     const indexadas=preguntas.filter(p=>p.codigo===codigo);
@@ -52,7 +52,7 @@ test("El banco conserva cada opción, su explicación y la clave de la ficha",()
 
 test("El banco conserva las preguntas abiertas y sus respuestas de repaso",()=>{
   const abiertas=banco.filter(p=>!p.opciones);
-  assert.equal(abiertas.length,1291);
+  assert.equal(abiertas.length,1315);
   for(const codigo of fichas.keys()){
     const originales=bloques(codigo,"preguntas").flatMap(b=>b.items);
     const indexadas=abiertas.filter(p=>p.codigo===codigo);

@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2332 preguntas de 309 fichas: 1291 abiertas y 1041 de test.
+   2380 preguntas de 309 fichas: 1315 abiertas y 1065 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -19137,6 +19137,24 @@ export default [
   "a": "Para evaluar la dependencia de los resultados respecto a las restricciones."
  },
  {
+  "id": "23.01#2",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "¿Por qué puede cambiar una respuesta estructural sin cambiar la previsión media?",
+  "a": "Una rotación de las innovaciones puede conservar la covarianza reducida y los coeficientes predictivos, pero cambia el significado de una perturbación aislada."
+ },
+ {
+  "id": "23.01#3",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "¿Qué revisarías si el mayor módulo estimado es 0,999?",
+  "a": "La persistencia hace muy incierta la dinámica lejana. Examinaría raíces unitarias, rupturas, sensibilidad a la muestra y, si procede, cointegración."
+ },
+ {
   "id": "23.01#t0",
   "codigo": "23.01",
   "bloque": 23,
@@ -19181,6 +19199,50 @@ export default [
   ]
  },
  {
+  "id": "23.01#t2",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "Un VAR(1) sin constante tiene autovalores 0,8 y −1,1. ¿Qué indica el segundo?",
+  "a": "**Inestabilidad oscilante.** El signo alterna y la magnitud crece.",
+  "opciones": [
+   "Convergencia monótona",
+   "Inestabilidad oscilante",
+   "Estabilidad por ser menor que uno",
+   "Independencia contemporánea"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es negativo y su módulo supera uno.",
+   "El signo alterna y la magnitud crece.",
+   "Se comprueba el valor absoluto.",
+   "Las raíces describen la dinámica."
+  ]
+ },
+ {
+  "id": "23.01#t3",
+  "codigo": "23.01",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
+  "q": "Con dos variables y choques de covarianza identidad, ¿cuántas entradas distintas tiene la covarianza reducida simétrica?",
+  "a": "**Tres.** Dos varianzas y una covarianza.",
+  "opciones": [
+   "Cuatro entradas independientes",
+   "Dos varianzas sin covarianza",
+   "Una",
+   "Tres"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Los elementos fuera de la diagonal coinciden.",
+   "Los residuos pueden estar correlacionados.",
+   "Cada ecuación puede tener varianza distinta.",
+   "Dos varianzas y una covarianza."
+  ]
+ },
+ {
   "id": "23.02#0",
   "codigo": "23.02",
   "bloque": 23,
@@ -19197,6 +19259,24 @@ export default [
   "titulo": "Cointegración y modelo de corrección del error (VECM)",
   "q": "¿Qué representa β?",
   "a": "Los vectores que generan combinaciones estacionarias de niveles."
+ },
+ {
+  "id": "23.02#2",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "¿Permite un coeficiente de ajuste de renta igual a cero concluir que la renta es estrictamente exógena?",
+  "a": "No. Solo excluye la respuesta directa de esa ecuación al desequilibrio. Puede haber otros canales de realimentación y correlación de innovaciones."
+ },
+ {
+  "id": "23.02#3",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "¿Qué se pierde al diferenciar todas las variables y omitir la relación estacionaria?",
+  "a": "Se excluye el mecanismo por el que el alejamiento del equilibrio de largo plazo predice los cambios posteriores."
  },
  {
   "id": "23.02#t0",
@@ -19243,6 +19323,50 @@ export default [
   ]
  },
  {
+  "id": "23.02#t2",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "Si z = c − 2y y los ajustes respectivos son −0,1 y 0,2, ¿cuál es ρ sin otros retardos?",
+  "a": "**0,5.** 1 − 0,1 − 2 × 0,2.",
+  "opciones": [
+   "0,5",
+   "0,7",
+   "1,3",
+   "−0,5 por periodo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "1 − 0,1 − 2 × 0,2.",
+   "Falta ponderar la renta por dos.",
+   "Invierte el signo de la renta.",
+   "Es el cambio relativo, no el nivel heredado."
+  ]
+ },
+ {
+  "id": "23.02#t3",
+  "codigo": "23.02",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Cointegración y modelo de corrección del error (VECM)",
+  "q": "Si se invierte el signo del vector de cointegración, ¿cómo conservar el término de corrección?",
+  "a": "**Invertir también los ajustes.** Los dos signos se cancelan.",
+  "opciones": [
+   "Dejar iguales los ajustes",
+   "Duplicar la varianza residual",
+   "Invertir también los ajustes",
+   "Anular las dos ecuaciones"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se invertiría la corrección.",
+   "No modifica la media.",
+   "Los dos signos se cancelan.",
+   "Desaparecería el mecanismo."
+  ]
+ },
+ {
   "id": "23.03#0",
   "codigo": "23.03",
   "bloque": 23,
@@ -19259,6 +19383,24 @@ export default [
   "titulo": "Funciones de impulso-respuesta",
   "q": "¿Para qué sirven las bandas?",
   "a": "Para mostrar incertidumbre de estimación bajo los supuestos adoptados."
+ },
+ {
+  "id": "23.03#2",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "¿Por qué sumar respuestas de la tasa interanual trimestral puede contar el mismo cambio más de una vez?",
+  "a": "Los crecimientos de cuatro trimestres consecutivos comparten observaciones. Reconstruiría los incrementos de un periodo o estimaría directamente el nivel acumulado."
+ },
+ {
+  "id": "23.03#3",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "¿Cuándo deja de ser válida la regla de duplicar la respuesta al duplicar el choque?",
+  "a": "En modelos no lineales, con restricciones ocasionalmente vinculantes o respuestas que dependen del signo o del estado inicial."
  },
  {
   "id": "23.03#t0",
@@ -19305,6 +19447,50 @@ export default [
   ]
  },
  {
+  "id": "23.03#t2",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "Una tasa logarítmica responde −0,5 al impacto y +0,5 al periodo siguiente. ¿Cómo queda el nivel al final de ese segundo periodo?",
+  "a": "**En la referencia.** Los cambios logarítmicos se cancelan.",
+  "opciones": [
+   "Medio punto por debajo",
+   "Sube un 0,5 %",
+   "Un punto por debajo de la referencia",
+   "En la referencia"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Omite la recuperación.",
+   "Solo considera la segunda respuesta.",
+   "Suma magnitudes absolutas.",
+   "Los cambios logarítmicos se cancelan."
+  ]
+ },
+ {
+  "id": "23.03#t3",
+  "codigo": "23.03",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Funciones de impulso-respuesta",
+  "q": "El impacto es 0,3 y cada respuesta posterior equivale al 40 % de la anterior. ¿Cuánto suma la serie infinita?",
+  "a": "**0,5.** 0,3/0,6.",
+  "opciones": [
+   "0,12",
+   "0,5",
+   "0,75 unidades",
+   "0,3 unidades acumuladas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el primer retardo.",
+   "0,3/0,6.",
+   "Divide por la persistencia.",
+   "Solo cuenta el impacto."
+  ]
+ },
+ {
   "id": "23.04#0",
   "codigo": "23.04",
   "bloque": 23,
@@ -19321,6 +19507,24 @@ export default [
   "titulo": "Descomposición de la varianza del error de previsión",
   "q": "¿Qué distingue la FEVD de una descomposición histórica?",
   "a": "La segunda atribuye una trayectoria observada a perturbaciones realizadas."
+ },
+ {
+  "id": "23.04#2",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Qué ocurre con la cuota si se invierte el signo de toda una columna de impacto?",
+  "a": "Cada respuesta cambia de signo, pero sus cuadrados y la cuota permanecen iguales."
+ },
+ {
+  "id": "23.04#3",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Qué haría falta para atribuir un episodio histórico a una perturbación?",
+  "a": "Estimar la secuencia concreta de choques y sus contribuciones, separando las condiciones iniciales y los términos deterministas."
  },
  {
   "id": "23.04#t0",
@@ -19367,6 +19571,50 @@ export default [
   ]
  },
  {
+  "id": "23.04#t2",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "Una aportación absoluta pasa de 4 a 6 y la varianza total de 8 a 15. ¿Cómo cambia la cuota?",
+  "a": "**Baja 10 puntos.** Pasa de 50 % a 40 %.",
+  "opciones": [
+   "Baja 10 puntos",
+   "Sube un 50 %",
+   "Sube dos puntos porcentuales",
+   "No puede bajar"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Pasa de 50 % a 40 %.",
+   "Es el cambio de la aportación absoluta.",
+   "Confunde unidades de varianza con puntos.",
+   "La varianza total crece más deprisa."
+  ]
+ },
+ {
+  "id": "23.04#t3",
+  "codigo": "23.04",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Descomposición de la varianza del error de previsión",
+  "q": "¿Qué retardos de las respuestas entran en la descomposición a tres pasos?",
+  "a": "**0, 1 y 2.** Hay tres innovaciones futuras por choque.",
+  "opciones": [
+   "1, 2 y 3",
+   "0, 1, 2 y 3",
+   "0, 1 y 2",
+   "Solo el retardo 3"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta el impacto.",
+   "Incluye una perturbación adicional.",
+   "Hay tres innovaciones futuras por choque.",
+   "Se omiten perturbaciones posteriores al origen."
+  ]
+ },
+ {
   "id": "23.05#0",
   "codigo": "23.05",
   "bloque": 23,
@@ -19383,6 +19631,24 @@ export default [
   "titulo": "Proyecciones locales",
   "q": "¿Qué se pierde al ampliar h?",
   "a": "Observaciones al final de la muestra y, a menudo, precisión."
+ },
+ {
+  "id": "23.05#2",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Por qué puede cambiar la respuesta al mantener una muestra común en todos los horizontes?",
+  "a": "Los horizontes breves suelen aprovechar observaciones recientes que los largos no tienen. Una ruptura en esas fechas altera la comparación."
+ },
+ {
+  "id": "23.05#3",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Qué problema plantea controlar por el crédito posterior a una decisión de tipos?",
+  "a": "Si la política afecta a la actividad a través del crédito, condicionar en él puede eliminar parte del efecto total."
  },
  {
   "id": "23.05#t0",
@@ -19429,6 +19695,50 @@ export default [
   ]
  },
  {
+  "id": "23.05#t2",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "Con pendiente −0,6 y sorpresa de −50 puntos básicos, ¿qué respuesta puntual se predice?",
+  "a": "**+0,3 puntos.** −0,6 × (−0,5).",
+  "opciones": [
+   "−0,3 puntos",
+   "+0,3 puntos",
+   "+30 puntos porcentuales",
+   "−1,2 puntos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Ambos signos son negativos.",
+   "−0,6 × (−0,5).",
+   "Falta convertir puntos básicos.",
+   "Divide en lugar de multiplicar."
+  ]
+ },
+ {
+  "id": "23.05#t3",
+  "codigo": "23.05",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Proyecciones locales",
+  "q": "¿Qué dependiente recoge el efecto logarítmico acumulado desde el impacto hasta h = 3?",
+  "a": "**ln Y(t+3) − ln Y(t−1).** Incluye los cuatro cambios.",
+  "opciones": [
+   "ln Y(t+3) − ln Y(t+2)",
+   "ln Y(t+3) − ln Y(t)",
+   "ln Y(t+2) − ln Y(t−1)",
+   "ln Y(t+3) − ln Y(t−1)"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Solo recoge el último periodo.",
+   "Excluye el impacto.",
+   "Falta el último periodo.",
+   "Incluye los cuatro cambios."
+  ]
+ },
+ {
   "id": "23.06#0",
   "codigo": "23.06",
   "bloque": 23,
@@ -19445,6 +19755,24 @@ export default [
   "titulo": "Modelos en espacio de estados",
   "q": "¿Qué ocurre sin medición nueva?",
   "a": "Se propaga la distribución prevista del estado mediante la transición."
+ },
+ {
+  "id": "23.06#2",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Por qué la varianza del cambio observado puede superar a la del cambio genuino?",
+  "a": "El cambio observado incluye la diferencia de dos errores de medida. Con independencia, ambos aportan varianza."
+ },
+ {
+  "id": "23.06#3",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Qué se rompe si la oficina estadística arrastra errores de medida de un trimestre al siguiente?",
+  "a": "Los errores dejan de ser independientes. Sus covarianzas pasan a formar parte de los momentos de las diferencias y las fórmulas simples dejan de identificar Q y R."
  },
  {
   "id": "23.06#t0",
@@ -19491,6 +19819,50 @@ export default [
   ]
  },
  {
+  "id": "23.06#t2",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "Con P = 1, Q = 2 y R = 5, ¿cuál es la varianza de la publicación dentro de tres periodos?",
+  "a": "**12.** 1 + 3 × 2 + 5.",
+  "opciones": [
+   "7",
+   "22 unidades cuadradas",
+   "12",
+   "8 unidades cuadradas"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Solo incorpora la señal.",
+   "Añade R en todos los pasos.",
+   "1 + 3 × 2 + 5.",
+   "Solo avanza un periodo."
+  ]
+ },
+ {
+  "id": "23.06#t3",
+  "codigo": "23.06",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos en espacio de estados",
+  "q": "¿Qué autocovarianza de primer orden tienen las diferencias si R = 4 y los errores son independientes?",
+  "a": "**−4.** La medición compartida cambia de signo.",
+  "opciones": [
+   "−4",
+   "+4 unidades cuadradas",
+   "Cero para cualquier Q",
+   "−8"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La medición compartida cambia de signo.",
+   "Olvida el cambio de signo.",
+   "Las diferencias comparten un error.",
+   "Cuenta dos veces la observación común."
+  ]
+ },
+ {
   "id": "23.07#0",
   "codigo": "23.07",
   "bloque": 23,
@@ -19507,6 +19879,24 @@ export default [
   "titulo": "Filtro de Kalman",
   "q": "¿Por qué sumar Q antes de medir?",
   "a": "El estado pudo cambiar desde la última actualización."
+ },
+ {
+  "id": "23.07#2",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "¿Cuándo deja una observación sin cambios la media filtrada y, aun así, reduce la varianza?",
+  "a": "Cuando coincide con la predicción y aporta información independiente de precisión positiva. La sorpresa vale cero, pero la precisión aumenta."
+ },
+ {
+  "id": "23.07#3",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "¿Cómo actuarías si un mes no llega el indicador?",
+  "a": "Avanzaría el estado y su varianza según la transición sin corregir con una observación ficticia. Si faltase solo una serie, actualizaría con las restantes."
  },
  {
   "id": "23.07#t0",
@@ -19553,6 +19943,50 @@ export default [
   ]
  },
  {
+  "id": "23.07#t2",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "Con varianza previa 6 y ruido de varianza 2, ¿cuál es la ganancia para una medición directa?",
+  "a": "**0,75.** 6/8 = 0,75.",
+  "opciones": [
+   "0,25",
+   "3 unidades",
+   "1,50",
+   "0,75"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Intercambia las varianzas.",
+   "Divide por el ruido en vez de por la suma.",
+   "Es la varianza posterior.",
+   "6/8 = 0,75."
+  ]
+ },
+ {
+  "id": "23.07#t3",
+  "codigo": "23.07",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Filtro de Kalman",
+  "q": "¿Qué estimación de marzo podría incorporar datos de junio?",
+  "a": "**La suavizada en junio.** Usa observaciones posteriores.",
+  "opciones": [
+   "La predicción hecha en febrero",
+   "La suavizada en junio",
+   "La filtrada al cierre de marzo",
+   "La primera publicación de marzo por definición"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Junio todavía era futuro.",
+   "Usa observaciones posteriores.",
+   "Se limita a lo conocido entonces.",
+   "No dispone de observaciones futuras."
+  ]
+ },
+ {
   "id": "23.08#0",
   "codigo": "23.08",
   "bloque": 23,
@@ -19569,6 +20003,24 @@ export default [
   "titulo": "Modelos de factores dinámicos",
   "q": "¿Por qué admitir componentes específicos?",
   "a": "Una rama puede experimentar cambios que las demás no comparten."
+ },
+ {
+  "id": "23.08#2",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "¿Por qué sustituir automáticamente una publicación ausente por cero es problemático?",
+  "a": "Una observación estandarizada igual a cero afirma que el dato coincide con su media. Se le estaría asignando una precisión que la ausencia no aporta."
+ },
+ {
+  "id": "23.08#3",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "¿Puede un factor estimado con crecimiento industrial tener unidades de crecimiento del PIB?",
+  "a": "Solo tras fijar una escala o estimar una ecuación de enlace con el PIB. La normalización habitual por sí sola no convierte el factor en una tasa de PIB."
  },
  {
   "id": "23.08#t0",
@@ -19615,6 +20067,50 @@ export default [
   ]
  },
  {
+  "id": "23.08#t2",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "Una carga de 2 y varianza específica 4, ¿cuánta precisión aportan sobre un factor escalar?",
+  "a": "**1.** 2²/4 = 1.",
+  "opciones": [
+   "1",
+   "0,5 unidades",
+   "4",
+   "8 unidades de precisión"
+  ],
+  "correcta": 0,
+  "porque": [
+   "2²/4 = 1.",
+   "Falta elevar la carga al cuadrado.",
+   "Omite la varianza.",
+   "La varianza divide en vez de multiplicar."
+  ]
+ },
+ {
+  "id": "23.08#t3",
+  "codigo": "23.08",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Modelos de factores dinámicos",
+  "q": "Se cambia f por −2f. ¿Qué debe hacerse con la carga 0,8 para conservar la predicción?",
+  "a": "**Pasarla a −0,4.** El producto se conserva.",
+  "opciones": [
+   "Convertirla en −1,6",
+   "Dejarla en 0,8",
+   "Pasarla a −0,4",
+   "Convertirla en 0,4"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Multiplica las dos escalas.",
+   "Cambiaría la señal predicha.",
+   "El producto se conserva.",
+   "Se invertiría el signo de la señal."
+  ]
+ },
+ {
   "id": "23.09#0",
   "codigo": "23.09",
   "bloque": 23,
@@ -19631,6 +20127,24 @@ export default [
   "titulo": "MIDAS y regresiones con frecuencias mixtas",
   "q": "¿Qué riesgo introduce la restricción?",
   "a": "Puede ocultar un patrón de retardos diferente del supuesto."
+ },
+ {
+  "id": "23.09#2",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "¿Qué problema tiene ordenar los retardos solo por la última fecha disponible?",
+  "a": "Cuando cambia el calendario, el mismo peso podría recaer en meses distintos del trimestre. Hay que documentar cómo se alinea el indicador con el objetivo."
+ },
+ {
+  "id": "23.09#3",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "¿Cómo recogerías una respuesta de signo distinto en dos meses?",
+  "a": "Estimaría coeficientes mensuales libres o una función de retardos que permita cambio de signo y compararía fuera de muestra."
  },
  {
   "id": "23.09#t0",
@@ -19677,6 +20191,50 @@ export default [
   ]
  },
  {
+  "id": "23.09#t2",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "Las puntuaciones de tres retardos son 4, 2 y 2. ¿Cuánto pesa el primero tras normalizar?",
+  "a": "**50 %.** 4/8 = 0,5.",
+  "opciones": [
+   "4 unidades",
+   "Un tercio",
+   "Dos tercios",
+   "50 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta dividir por el total.",
+   "Impone igualdad.",
+   "Excluye un retardo.",
+   "4/8 = 0,5."
+  ]
+ },
+ {
+  "id": "23.09#t3",
+  "codigo": "23.09",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "MIDAS y regresiones con frecuencias mixtas",
+  "q": "Se revisa un indicador en −2 unidades. Su peso es 0,25 y la pendiente −0,4. ¿Qué aporta?",
+  "a": "**+0,2 puntos.** −2 × 0,25 × (−0,4).",
+  "opciones": [
+   "−0,2 puntos",
+   "+0,2 puntos",
+   "+0,8 puntos porcentuales",
+   "−0,5 unidades de previsión"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El producto de dos negativos es positivo.",
+   "−2 × 0,25 × (−0,4).",
+   "Omite el peso.",
+   "Falta aplicar la pendiente."
+  ]
+ },
+ {
   "id": "23.10#0",
   "codigo": "23.10",
   "bloque": 23,
@@ -19693,6 +20251,24 @@ export default [
   "titulo": "Vectores autorregresivos bayesianos (BVAR)",
   "q": "¿Cómo evaluarías la sensibilidad?",
   "a": "Compararía predicciones y bandas bajo varias previas plausibles."
+ },
+ {
+  "id": "23.10#2",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "¿Por qué puede ser inadecuado centrar todos los primeros retardos propios en uno?",
+  "a": "Una tasa estacionaria y una variable persistente en niveles no tienen la misma dinámica de referencia. La previa debe ser coherente con la transformación elegida."
+ },
+ {
+  "id": "23.10#3",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "¿Qué incertidumbre omites si solo simulas choques con los coeficientes fijados en su media?",
+  "a": "Se pierde la variación de las trayectorias que resulta de desconocer los parámetros. A varios pasos, el efecto puede ser no lineal."
  },
  {
   "id": "23.10#t0",
@@ -19739,6 +20315,50 @@ export default [
   ]
  },
  {
+  "id": "23.10#t2",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "Si las varianzas de la previa y de la estimación muestral son iguales, ¿qué peso recibe cada media bajo el modelo normal escalar?",
+  "a": "**La mitad.** Las precisiones coinciden.",
+  "opciones": [
+   "La mitad",
+   "Todo el peso para la muestra",
+   "Depende solo del signo de b",
+   "El doble para la previa"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Las precisiones coinciden.",
+   "La previa sigue siendo informativa.",
+   "El peso depende de varianzas.",
+   "No hay diferencia de precisión."
+  ]
+ },
+ {
+  "id": "23.10#t3",
+  "codigo": "23.10",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Vectores autorregresivos bayesianos (BVAR)",
+  "q": "Una ecuación tiene siete variables con cuatro retardos y una constante. ¿Cuántos parámetros de media tiene?",
+  "a": "**29.** 7 × 4 + 1.",
+  "opciones": [
+   "28 coeficientes",
+   "203 parámetros",
+   "29",
+   "12 coeficientes de media"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta la constante.",
+   "Cuenta las siete ecuaciones.",
+   "7 × 4 + 1.",
+   "Los retardos se multiplican por el número de variables."
+  ]
+ },
+ {
   "id": "23.11#0",
   "codigo": "23.11",
   "bloque": 23,
@@ -19755,6 +20375,24 @@ export default [
   "titulo": "Nowcasting y estimación en tiempo real",
   "q": "¿Cómo aislarías el efecto de reestimar?",
   "a": "Aplicaría parámetros viejos y nuevos al mismo conjunto de datos actualizado."
+ },
+ {
+  "id": "23.11#2",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "¿Por qué puede haber información futura incluso cuando has eliminado las filas posteriores al origen?",
+  "a": "Una serie descargada hoy puede incluir revisiones de periodos anteriores o ajustes estacionales recalculados con observaciones posteriores. Se necesitan las ediciones históricas."
+ },
+ {
+  "id": "23.11#3",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "¿Qué guardarías para reproducir una nota de previsión publicada ayer?",
+  "a": "Las fechas y versiones de las fuentes, los datos utilizados, las transformaciones y su muestra de ajuste, el código, los parámetros, la hora de corte y las salidas sin redondear."
  },
  {
   "id": "23.11#t0",
@@ -19801,6 +20439,50 @@ export default [
   ]
  },
  {
+  "id": "23.11#t2",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "Un avance de 0,4 % pasa a 0,7 %. Para una predicción congelada, ¿cómo cambia el error observado menos previsto?",
+  "a": "**Sube 0,3 puntos.** La referencia aumenta en 0,3.",
+  "opciones": [
+   "Baja 0,3 puntos",
+   "Depende de la predicción original",
+   "Sube 0,3 puntos",
+   "Aumenta el error absoluto necesariamente"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte el signo del error.",
+   "Se cancela al restar.",
+   "La referencia aumenta en 0,3.",
+   "Dependerá de la posición del pronóstico."
+  ]
+ },
+ {
+  "id": "23.11#t3",
+  "codigo": "23.11",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Nowcasting y estimación en tiempo real",
+  "q": "El IPI publicado es exactamente el esperado y no cambia ninguna otra cifra ni parámetro. ¿Cuánto cambia la media en una actualización lineal?",
+  "a": "**Cero.** La innovación es nula.",
+  "opciones": [
+   "Cero",
+   "El valor observado por su peso",
+   "La varianza del indicador",
+   "Un punto por publicación"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La innovación es nula.",
+   "Falta descontar lo anticipado.",
+   "La varianza afecta a la ganancia.",
+   "El calendario no fija la magnitud."
+  ]
+ },
+ {
   "id": "23.12#0",
   "codigo": "23.12",
   "bloque": 23,
@@ -19817,6 +20499,24 @@ export default [
   "titulo": "Combinación y evaluación de previsiones",
   "q": "¿Cuándo coinciden MAE y RMSE?",
   "a": "Cuando todas las magnitudes de error son iguales."
+ },
+ {
+  "id": "23.12#2",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "¿Cuándo una previsión menos precisa puede aportar valor al combinarla?",
+  "a": "Cuando sus fallos compensan los del otro modelo lo suficiente para reducir la pérdida conjunta. Importa el producto cruzado de los errores."
+ },
+ {
+  "id": "23.12#3",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "¿Qué diferencia hay entre una ventana móvil de longitud fija y una expansiva?",
+  "a": "La primera descarta observaciones antiguas al incorporar otras nuevas. La segunda conserva toda la historia disponible. La elección equilibra precisión de estimación y adaptación a rupturas."
  },
  {
   "id": "23.12#t0",
@@ -19860,6 +20560,50 @@ export default [
    "La raíz recupera la unidad inicial.",
    "También se expresa en unidades cuadradas.",
    "Es adimensional."
+  ]
+ },
+ {
+  "id": "23.12#t2",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "Con errores centrados de varianzas 2 y 6 y covarianza cero, ¿cuál es el peso óptimo del primer modelo?",
+  "a": "**75 %.** 6/(2 + 6) = 0,75.",
+  "opciones": [
+   "25 %",
+   "75 %",
+   "50 % en ambos modelos",
+   "100 % del primero"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el peso del segundo.",
+   "6/(2 + 6) = 0,75.",
+   "Las precisiones difieren.",
+   "La diversificación reduce la varianza."
+  ]
+ },
+ {
+  "id": "23.12#t3",
+  "codigo": "23.12",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Combinación y evaluación de previsiones",
+  "q": "Dos previsiones tienen exactamente los mismos errores en cada fecha. ¿Qué ocurre si se promedian?",
+  "a": "**El error se conserva.** Cada par de valores es idéntico.",
+  "opciones": [
+   "Se reduce el MAE a la mitad",
+   "Desaparece el sesgo medio",
+   "El RMSE cae siempre",
+   "El error se conserva"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Los errores no se compensan.",
+   "Se conserva el mismo sesgo.",
+   "No hay diversificación.",
+   "Cada par de valores es idéntico."
   ]
  },
  {

@@ -1,3 +1,4 @@
+import PrediccionPIB from "./PrediccionPIB.jsx";
 import Sensibilidad from "./Sensibilidad.jsx";
 import Seminario, { Replica } from "./Seminario.jsx";
 import React, { useState, useMemo } from "react";
@@ -685,6 +686,7 @@ const REGISTRO = {
   seminario: Seminario,
   replica: Replica,
   sensibilidad: Sensibilidad,
+  prediccionPIB: PrediccionPIB,
   parrafos: Parrafos,
   rejilla: Rejilla,
   pasos: Pasos,

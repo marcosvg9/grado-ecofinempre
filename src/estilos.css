@@ -431,3 +431,13 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .ejeCausal { position:relative; flex-basis:100%; height:18px; margin-top:5px; background:var(--papel); }
 .ejeCausal::after { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:var(--tinta); }
 .ejeCausal i { position:absolute; inset-block:3px; min-width:1px; }
+
+.previsionPIB { margin:20px 0; }
+.previsionPIB select { padding:9px; margin:4px 10px; border:1px solid var(--tinta2); background:var(--papel2); color:var(--tinta); font:16px var(--mono); }
+.previsionPIB small { display:block; margin-top:12px; }
+.previsionPIB caption { text-align:left; font-size:14px; margin-bottom:8px; }
+.previsionPIB .tabla { font-size:14px; }
+.previsionPIB .tabla th { text-align:left; }
+.modelosPIB { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:10px; margin:18px 0; }
+.modelosPIB div { padding:12px; background:var(--papel); display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between; align-items:center; font-size:14px; }
+.modelosPIB b { font:18px var(--mono); color:var(--acento); }

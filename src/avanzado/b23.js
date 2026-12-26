@@ -1,4 +1,6 @@
-export default [
+import seminarios from "./seminarios23.js";
+
+const temas = [
   {
     titulo: "Vectores autorregresivos (VAR) y modelos estructurales (SVAR)",
     nucleo: "Predecir juntas la inflación y la actividad exige menos supuestos que atribuir sus movimientos a una perturbación de oferta.",
@@ -390,3 +392,9 @@ export default [
     ]
   }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

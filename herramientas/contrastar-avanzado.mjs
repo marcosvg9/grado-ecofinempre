@@ -69,3 +69,24 @@ for(const [cmd,args,input] of [["python3",["-"],cinturon.py],["Rscript",["--vani
   }
   console.log(cmd+" · Proyecto Seatbelts · 12 filas y 36 cifras coincidentes");
 }
+
+// Siete fechas de corte y dos objetivos con pronósticos congelados.
+const {replica:pib}=await import("../src/avanzado/replica23.js");
+const {origenes,metodos,evaluar}=await import("../src/avanzado/pib23.js");
+for(const [cmd,args,input] of [["python3",["-"],pib.py],["Rscript",["--vanilla","-"],pib.R]]){
+  const res=spawnSync(cmd,args,{input,encoding:"utf8"});
+  assert.equal(res.status,0,res.stderr);
+  const filas=res.stdout.trim().split(/\r?\n/);
+  const comprobarFila=(fila,etiqueta,esperados)=>{
+    assert.ok(fila.startsWith(etiqueta+" "),fila);
+    const v=fila.slice(etiqueta.length).trim().split(/\s+/).map(Number);
+    assert.equal(v.length,esperados.length);
+    esperados.forEach((x,j)=>assert.ok(Math.abs(v[j]-x)<1e-7,cmd+" "+fila));
+  };
+  assert.equal(filas.length,15);
+  origenes.forEach((f,i)=>comprobarFila(filas[i+1],f.periodo,metodos.map(([k])=>f[k])));
+  for(const [i,t] of ["avance","posterior"].entries()){
+    metodos.forEach(([k],j)=>comprobarFila(filas[9+3*i+j],t+" "+["media","ipi","combinada"][j],evaluar(origenes,k,t)));
+  }
+  console.log(cmd+" · Proyecto PIB · 21 previsiones y 18 métricas coincidentes");
+}
