@@ -1,8 +1,19 @@
 # Grado autodidacta — Economía, Finanzas, Contabilidad y Empresa
 
-Plan de 312 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
+Plan de 321 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
 
 Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12), [10.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.13) y [10.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.14) incluyen laboratorios de doble deflactación, PIB regional y turismo. Cada uno distingue la simulación didáctica de la réplica con datos oficiales de Eurostat o del INE y permite descargar los datos, el código de R y el de Python.
+
+## Seminarios con datos y simulación
+
+Los bloques 2, 3, 4, 10, 12 y 13 incorporan nueve seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+
+| Bloque | Seminarios |
+|---|---|
+| Microeconomía | [Utilidad esperada](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13) y [equilibrio general](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14) |
+| Macroeconomía | [Elección intertemporal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.12) y [modelo neokeynesiano](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.13) |
+| Métodos cuantitativos | [Máxima verosimilitud](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) y [logit y probit](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) |
+| Contabilidad nacional | [Empleo](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.15), [cuentas financieras](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/12.11) y [SCN 2025 y propuesta de SEC 2030](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/13.11) |
 
 ## Especialización aplicada
 
@@ -14,7 +25,7 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.077 preguntas de test y 1.327 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.113 preguntas de test y 1.363 preguntas abiertas de repaso.
 
 [Macroeconometría avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/23) incorpora doce seminarios y 36 ejercicios. En el [proyecto de previsión del PIB](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.11) se reconstruyen siete fechas de previsión con 33 notas del INE. La ficha incluye el archivo de publicaciones de 2024T1 a 2026T3, el CSV y los programas en R y Python. La serie se mantiene fija para replicar los resultados.
 
@@ -22,7 +33,7 @@ Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para pr
 
 [Economía laboral avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/21) incluye diez seminarios con ejercicios autocorregibles. El [proyecto de la CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.04) permite contrastar los cálculos con el laboratorio en R y Python y valorar el informe sobre diez puntos.
 
-Consulta la [revisión académica de las 312 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
+Consulta la [revisión académica de las 321 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
 
 ## Puesta en marcha
 
@@ -50,7 +61,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
-        temario.js            los 312 temas con bloques, niveles, ideas y fuentes
+        temario.js            los 321 temas con bloques, niveles, ideas y fuentes
         fichas/
           index.js            registro de fichas escritas
           f5-01.js            ficha en formato de datos

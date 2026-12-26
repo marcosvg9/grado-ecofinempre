@@ -30,13 +30,13 @@ test("El registro académico cubre una vez cada ficha",async()=>{
       codigos.push(codigo);
     }
   }
-  assert.equal(fichas.size,312);
+  assert.equal(fichas.size,321);
   assert.deepEqual(codigos.sort(),[...fichas.keys()].sort());
 });
 
 test("El banco conserva cada opción, su explicación y la clave de la ficha",()=>{
   const preguntas=banco.filter(p=>p.opciones);
-  assert.equal(preguntas.length,1077);
+  assert.equal(preguntas.length,1113);
   for(const codigo of fichas.keys()){
     const originales=bloques(codigo,"test").flatMap(b=>b.items);
     const indexadas=preguntas.filter(p=>p.codigo===codigo);
@@ -52,7 +52,7 @@ test("El banco conserva cada opción, su explicación y la clave de la ficha",()
 
 test("El banco conserva las preguntas abiertas y sus respuestas de repaso",()=>{
   const abiertas=banco.filter(p=>!p.opciones);
-  assert.equal(abiertas.length,1327);
+  assert.equal(abiertas.length,1363);
   for(const codigo of fichas.keys()){
     const originales=bloques(codigo,"preguntas").flatMap(b=>b.items);
     const indexadas=abiertas.filter(p=>p.codigo===codigo);

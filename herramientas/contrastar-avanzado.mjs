@@ -120,3 +120,40 @@ for(const [nombre,archivo,esperadas] of resultados){
     console.log(cmd+" · "+nombre+" · "+filas.length+" filas coincidentes");
   }
 }
+
+// Seminarios. Comparamos todas las columnas impresas por los dos lenguajes
+// y un resultado independiente de cada práctica, incluido el signo.
+const {replicas}=await import("../src/avanzado/replicasUniversidad.js");
+const controles={
+  "2.13":[1,3,0.0085217611],
+  "2.14":[5,2,86.8/46.2],
+  "3.12":[2,2,-23102.5],
+  "3.13":[3,2,3.6],
+  "4.11":[1,6,2.83544373],
+  "4.12":[1,4,(557/1278)/(1198/1493)],
+  "10.15":[4,4,9509930.6/21301.1],
+  "12.11":[1,1,197.1],
+  "13.11":[3,1,36435]
+};
+for(const [codigo,[n,columna,valor]] of Object.entries(controles)){
+  const {py,R}=replicas[codigo];
+  const [python,r]=[["python3",["-"],py],["Rscript",["--vanilla","-"],R]].map(([cmd,args,input])=>{
+    const res=spawnSync(cmd,args,{input,encoding:"utf8"});
+    assert.equal(res.status,0,res.stderr);
+    const lineas=res.stdout.trim().split(/\r?\n/).map(l=>l.trim().split(/\s+/));
+    assert.equal(lineas.length,n+1,codigo);
+    assert.ok(Math.abs(+lineas[n][columna]-valor)<1e-7,codigo);
+    return lineas;
+  });
+  assert.deepEqual(python[0],r[0]);
+  for(let i=1;i<=n;i++){
+    assert.equal(python[i].length,python[0].length);
+    assert.equal(r[i].length,python[0].length);
+    python[i].forEach((v,j)=>{
+      const w=r[i][j];
+      if(Number.isFinite(+v))assert.ok(Math.abs(+w-v)<1e-7,codigo+" "+v+" "+w);
+      else assert.equal(w,v);
+    });
+  }
+  console.log(codigo+" · R y Python · "+n+(n===1?" fila coincidente":" filas coincidentes"));
+}

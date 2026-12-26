@@ -447,3 +447,8 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .simulacionCuentas dl div { border-left:3px solid var(--acento); padding-left:12px; }
 .simulacionCuentas dt { font-size:15px; }
 .simulacionCuentas dd { margin:6px 0 0; color:var(--acento); font:600 22px var(--mono); }
+.curvaCurso { margin:12px auto; max-width:480px; color:var(--tinta2); }
+.curvaCurso figcaption, .simulacionCuentas caption { font-size:14px; text-align:left; margin-bottom:8px; }
+.curvaCurso svg { display:block; width:100%; font:12px var(--mono); fill:currentColor; }
+.simulacionCuentas .tabla { font-size:14px; text-align:right; }
+.simulacionCuentas .tabla th:first-child { text-align:left; }

@@ -48,6 +48,8 @@ export const BLOQUES = [
       { t: "Fallos de mercado: externalidades, bienes públicos, información", n: 3, k: "Selección adversa y riesgo moral explican por qué muchos mercados no existen.", b: "Stiglitz, La economía del sector público" },
       { t: "Ventaja comparativa y ganancias del comercio", n: 2, k: "Dos países ganan intercambiando aunque uno sea más productivo en todo, porque lo que ordena el comercio no es la productividad sino el coste de oportunidad.", b: "Krugman y Obstfeld, Economía internacional" },
       { t: "Política comercial: aranceles, cuotas y uniones aduaneras", n: 3, k: "Un arancel reparte: el consumidor pierde más de lo que ganan el productor y el Estado juntos, y la diferencia no se la queda nadie.", b: "Krugman y Obstfeld, Economía internacional" },
+      { t: "Incertidumbre, utilidad esperada y demanda de seguro", n: 4, k: "Dos contratos con el mismo pago medio pueden dejarte con riquezas muy distintas en el peor estado. ¿Cuánto pagarías por eliminar esa dispersión?", b: "MIT, Uncertainty y EuStockMarkets" },
+      { t: "Equilibrio general, intercambio y bienestar", n: 4, k: "Al cambiar el precio de un bien cambia también el valor de lo que posee cada hogar. Los mercados se vacían conjuntamente cuando los planes individuales son compatibles.", b: "MIT, Microeconomic Theory y USPersonalExpenditure" },
     ],
   },
   {
@@ -67,6 +69,8 @@ export const BLOQUES = [
       { t: "Crecimiento económico: Solow, capital humano y productividad", n: 3, k: "El nivel de vida a largo plazo lo decide la productividad total de los factores, no la acumulación.", b: "Jones, Introducción al crecimiento económico" },
       { t: "Economía abierta: tipo de cambio, balanza de pagos, Mundell-Fleming", n: 3, k: "No puedes tener a la vez tipo fijo, libre movilidad de capital y política monetaria propia.", b: "Krugman y Obstfeld, Economía internacional" },
       { t: "Deuda pública y sostenibilidad fiscal", n: 3, k: "La sostenibilidad no es un nivel de deuda sino una trayectoria, y quien decide la pendiente es la diferencia entre el tipo de interés y el crecimiento.", b: "Blanchard, Macroeconomía" },
+      { t: "Consumo, ahorro e inversión intertemporales", n: 4, k: "Una subida de renta futura puede elevar el consumo de hoy si el hogar consigue crédito. El mismo tipo real que permite trasladar recursos entre fechas fija el coste de oportunidad de invertir.", b: "Carroll, Two-Period Model e INE, CTNFSI" },
+      { t: "Modelo neokeynesiano y regla de Taylor", n: 4, k: "Una subida de tipos puede coincidir con una inflación elevada porque el banco central reacciona al mismo choque que mueve los precios. Resuelve demanda, inflación y política conjuntamente.", b: "Wieland, UC San Diego y Eurostat, IPCA" },
     ],
   },
   {
@@ -85,6 +89,8 @@ export const BLOQUES = [
       { t: "Datos de panel: efectos fijos y aleatorios", n: 4, k: "Observar la misma unidad en el tiempo permite barrer la heterogeneidad no observada constante.", b: "Wooldridge, Econometric Analysis of Cross Section and Panel Data" },
       { t: "Series temporales: estacionariedad, ARIMA y cointegración", n: 4, k: "Regresar dos series no estacionarias produce relaciones espurias con R² excelentes.", b: "Enders, Applied Econometric Time Series" },
       { t: "Desestacionalización y extracción de señal", n: 4, k: "X-13 y TRAMO/SEATS descomponen una serie en tendencia, estacionalidad e irregular bajo supuestos explícitos.", b: "Dagum y Bianconcini, Seasonal Adjustment Methods" },
+      { t: "Máxima verosimilitud e inferencia", n: 4, k: "Una vez observados los datos, ¿qué parámetro hace más verosímil esa muestra bajo el modelo elegido?", b: "R, UCBAdmissions y distribución binomial" },
+      { t: "Logit, probit y efectos marginales", n: 4, k: "Una diferencia en el índice lineal, una razón de odds y un cambio en puntos porcentuales describen magnitudes distintas. Tradúcelas al perfil que interesa.", b: "R, UCBAdmissions y glm" },
     ],
   },
   {
@@ -202,6 +208,7 @@ export const BLOQUES = [
       { t: "Doble deflactación del VAB", n: 4, k: "La producción y los consumos intermedios pueden encarecerse a ritmos distintos. Reconstruye el volumen de las manufacturas en tres países.", b: "Eurostat, Handbook on prices and volume measures in national accounts" },
       { t: "Contabilidad regional y distribución territorial del PIB", n: 4, k: "Localiza la producción, reparte empresas multirregionales y concilia las aportaciones de cada territorio con el total de España.", b: "INE, Contabilidad Regional de España" },
       { t: "Cuentas satélite y medición del turismo", n: 4, k: "Conecta el gasto de los visitantes con la producción por ramas y distingue el PIB directo de la medida amplia del turismo.", b: "INE, Cuenta Satélite del Turismo de España" },
+      { t: "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR", n: 4, k: "Una persona puede aportar dos puestos, menos de un equivalente a tiempo completo y cero horas en una semana de vacaciones. La unidad elegida determina la historia que cuenta el empleo.", b: "INE, CNTR y EPA. SEC 2010, capítulo 11" },
     ],
   },
   {
@@ -238,6 +245,7 @@ export const BLOQUES = [
       { t: "Consumo final: gasto, consumo efectivo y transferencias en especie", n: 3, k: "Quién paga y quién consume no coinciden. La sanidad pública la paga el Estado y la consumen los hogares, y el sistema lo registra dos veces.", b: "SEC 2010, capítulo 3 (P.3, P.4) y capítulo 4 (D.63)" },
       { t: "Cuentas de acumulación: capital, transferencias y capacidad de financiación", n: 3, k: "Comprar una vivienda no es consumo sino inversión, y por eso no reduce el ahorro del hogar. El saldo final dice quién presta a quién.", b: "SEC 2010, capítulos 6 y 8 (P.5, NP, D.9, B.9)" },
       { t: "El resto del mundo (S.2) y el puente con la balanza de pagos", n: 4, k: "Un recurso para el resto del mundo es un empleo para la economía nacional. Todo el sector es un espejo, y equivocarse de signo arruina el análisis.", b: "SEC 2010, capítulo 18; FMI, Manual de Balanza de Pagos (MBP6)" },
+      { t: "Cuentas financieras · instrumentos y matrices de quién a quién", n: 4, k: "Dos sectores pueden mostrar la misma capacidad de financiación y asumir riesgos muy distintos. Identifica el instrumento, la contraparte y el motivo de la variación del saldo.", b: "Banco de España, Cuentas Financieras de la Economía Española" },
     ],
   },
   {
@@ -256,6 +264,7 @@ export const BLOQUES = [
       { t: "La formación de capital (P.5): activos fijos, existencias y objetos valiosos", n: 3, k: "Un cuadro en el vestíbulo no es inversión productiva pero sí formación de capital. Y las existencias son la partida más volátil del sistema.", b: "SEC 2010, capítulos 3 y 7 (P.51g, P.52, P.53)" },
       { t: "Activos no producidos (NP): terrenos, espectro y derechos de emisión", n: 4, k: "Vender licencias de telefonía sacó a un país del déficit en un solo año. Vender un terreno entre residentes no cambia nada.", b: "SEC 2010, capítulos 6 y 7 (AN.2, NP); Eurostat, MGDD" },
       { t: "Balances, revalorizaciones y consumo de capital fijo", n: 4, k: "El patrimonio de un hogar puede crecer el doble de lo que ahorra. Lo que aparece de más no está en el PIB ni en la renta de nadie.", b: "SEC 2010, capítulos 6, 7 y 13 (K.1, K.7, B.90)" },
+      { t: "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030", n: 4, k: "Una revisión puede modificar el nivel del PIB de un año ya cerrado. Distingue el cambio de definición, la incorporación de fuentes y la revisión ordinaria antes de interpretar el crecimiento.", b: "Naciones Unidas, SCN 2025 y Comisión Europea, COM(2026) 663" },
     ],
   },
   {

@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2404 preguntas de 312 fichas: 1327 abiertas y 1077 de test.
+   2476 preguntas de 321 fichas: 1363 abiertas y 1113 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -3392,6 +3392,130 @@ export default [
   ]
  },
  {
+  "id": "10.15#0",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "¿Puede una baja conservar un puesto con cero horas?",
+  "a": "Sí, mientras persista el vínculo según los criterios aplicables. El trabajo efectivo se mide aparte."
+ },
+ {
+  "id": "10.15#1",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "¿Qué distingue el empleo interior del nacional?",
+  "a": "La residencia de la unidad productora frente a la de la persona ocupada."
+ },
+ {
+  "id": "10.15#2",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "¿Cuándo aumenta J/N sin que aumente N?",
+  "a": "Si personas ya ocupadas añaden puestos secundarios sin perder otros."
+ },
+ {
+  "id": "10.15#3",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "¿Qué investigarías si las horas suben más que los ETC?",
+  "a": "La jornada de referencia, el peso de ramas, las ausencias y la coherencia de las series y sus ajustes."
+ },
+ {
+  "id": "10.15#t0",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "Una persona tiene tres puestos interiores. ¿Qué aporta al recuento total?",
+  "a": "**Una persona y tres puestos.** Hay tres relaciones y un individuo.",
+  "opciones": [
+   "Tres personas",
+   "Una persona y tres puestos",
+   "Un ETC exacto",
+   "Tres ETC exactos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se duplicaría al trabajador.",
+   "Hay tres relaciones y un individuo.",
+   "Faltan las horas.",
+   "La jornada puede variar."
+  ]
+ },
+ {
+  "id": "10.15#t1",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "¿Qué tiempo entra en las horas efectivas?",
+  "a": "**Preparación necesaria de maquinaria.** Forma parte de la actividad.",
+  "opciones": [
+   "Vacaciones pagadas",
+   "Trayecto habitual al centro",
+   "Preparación necesaria de maquinaria",
+   "Baja médica sin trabajo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "No hay prestación.",
+   "Es desplazamiento personal.",
+   "Forma parte de la actividad.",
+   "El vínculo no genera horas."
+  ]
+ },
+ {
+  "id": "10.15#t2",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "Para calcular remuneración por hora asalariada, ¿qué divisor acompaña a D.1?",
+  "a": "**Horas de asalariados.** Comparte la cobertura laboral.",
+  "opciones": [
+   "Horas de asalariados",
+   "Horas de autónomos",
+   "Puestos totales",
+   "Población activa"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Comparte la cobertura laboral.",
+   "Tienen otra renta.",
+   "Falla unidad y cobertura.",
+   "Incluye a parados."
+  ]
+ },
+ {
+  "id": "10.15#t3",
+  "codigo": "10.15",
+  "bloque": 10,
+  "nivel": 4,
+  "titulo": "Empleo en Contabilidad Nacional · de la EPA y la afiliación a la CNTR",
+  "q": "Las horas aumentan un 5 % y los ETC un 2 %. ¿Cuánto cambia H/E?",
+  "a": "**2,94 %.** 1,05/1,02 − 1.",
+  "opciones": [
+   "7 %",
+   "3 % exacto",
+   "−2,86 %",
+   "2,94 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Has sumado tasas.",
+   "Es una aproximación.",
+   "Has invertido el cociente.",
+   "1,05/1,02 − 1."
+  ]
+ },
+ {
   "id": "11.01#0",
   "codigo": "11.01",
   "bloque": 11,
@@ -6232,6 +6356,130 @@ export default [
   ]
  },
  {
+  "id": "12.11#0",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿Cómo se clasifica una factura comercial pendiente?",
+  "a": "En F.8, normalmente crédito comercial F.81."
+ },
+ {
+  "id": "12.11#1",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿Qué cambia en una compraventa secundaria de bonos?",
+  "a": "El titular cambia y el emisor puede mantener la misma deuda."
+ },
+ {
+  "id": "12.11#2",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿Por qué consolidar?",
+  "a": "Para eliminar relaciones internas y observar las posiciones del conjunto frente a terceros."
+ },
+ {
+  "id": "12.11#3",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿Basta B.9F para identificar al acreedor?",
+  "a": "Hace falta la matriz por contraparte e instrumento. Distintas redes producen los mismos saldos."
+ },
+ {
+  "id": "12.11#t0",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿Qué registra un hogar al comprar participaciones de un fondo de bonos?",
+  "a": "**F.5.** Su contraparte es el fondo.",
+  "opciones": [
+   "F.5",
+   "F.3",
+   "F.4",
+   "F.6"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Su contraparte es el fondo.",
+   "El fondo posee esos bonos.",
+   "No concede un préstamo.",
+   "No se describe un derecho de seguro."
+  ]
+ },
+ {
+  "id": "12.11#t1",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿En qué instrumento se registra una hipoteca bancaria ordinaria?",
+  "a": "**F.4.** Es un préstamo.",
+  "opciones": [
+   "F.1",
+   "F.2",
+   "F.4",
+   "F.7"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Son activos de reserva específicos.",
+   "Corresponde a efectivo o depósitos.",
+   "Es un préstamo.",
+   "La garantía no lo convierte en derivado."
+  ]
+ },
+ {
+  "id": "12.11#t2",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "¿Qué movimiento eleva el saldo de acciones sin modificar B.9F por sí solo?",
+  "a": "**Subida de cotización.** Es revalorización.",
+  "opciones": [
+   "Nueva emisión adquirida",
+   "Subida de cotización",
+   "Venta de títulos",
+   "Amortización de un préstamo"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Existe una operación.",
+   "Es revalorización.",
+   "Se registra desinversión.",
+   "Pertenece a otra categoría."
+  ]
+ },
+ {
+  "id": "12.11#t3",
+  "codigo": "12.11",
+  "bloque": 12,
+  "nivel": 4,
+  "titulo": "Cuentas financieras · instrumentos y matrices de quién a quién",
+  "q": "Activos netos adquiridos por 8 y pasivos netos contraídos por 12 implican…",
+  "a": "**−4.** Hay necesidad de financiación.",
+  "opciones": [
+   "20",
+   "4",
+   "−12",
+   "−4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se restan.",
+   "El signo está invertido.",
+   "Faltan los activos.",
+   "Hay necesidad de financiación."
+  ]
+ },
+ {
   "id": "13.01#0",
   "codigo": "13.01",
   "bloque": 13,
@@ -7649,6 +7897,130 @@ export default [
    "Los financieros son justamente los que desaparecen al agregar dentro del país.",
    "Sumar todos los activos sin restar los pasivos contaría varias veces la misma riqueza.",
    "Los activos financieros entre residentes se cancelan: el activo de uno es el pasivo de otro. Lo que sobrevive es lo real y lo que se tiene frente a fuera."
+  ]
+ },
+ {
+  "id": "13.11#0",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "¿Qué norma rige las series europeas al corte de esta ficha?",
+  "a": "El SEC 2010. La iniciativa del SEC 2030 es una propuesta."
+ },
+ {
+  "id": "13.11#1",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "¿Por qué inventariar software antes de valorar datos?",
+  "a": "Para identificar costes o activos ya capitalizados."
+ },
+ {
+  "id": "13.11#2",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "¿Qué pasa con el crecimiento si todos los niveles se multiplican por 1,04?",
+  "a": "Los factores se cancelan y las tasas permanecen iguales."
+ },
+ {
+  "id": "13.11#3",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "¿Qué revela el agotamiento?",
+  "a": "La reducción económica atribuible al uso del recurso en producción, separada de pérdidas extraordinarias y precios."
+ },
+ {
+  "id": "13.11#t0",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "¿Qué representa septiembre de 2030 en el texto examinado?",
+  "a": "**Una fecha propuesta para las transmisiones.** Así lo plantea el artículo 12.",
+  "opciones": [
+   "El inicio de todas las series",
+   "La adopción del SCN",
+   "Una fecha propuesta para las transmisiones",
+   "La aprobación definitiva"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Pueden reconstruirse hacia atrás.",
+   "Tuvo lugar en 2025.",
+   "Así lo plantea el artículo 12.",
+   "El procedimiento seguía abierto al corte."
+  ]
+ },
+ {
+  "id": "13.11#t1",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "Si se identifican 80 de datos y 25 ya estaban en software, la adición bajo el supuesto del ejemplo es…",
+  "a": "**55.** Se excluye el solapamiento.",
+  "opciones": [
+   "55",
+   "105",
+   "80",
+   "25"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se excluye el solapamiento.",
+   "Se contaría dos veces.",
+   "Ignora el registro anterior.",
+   "Es la porción ya medida."
+  ]
+ },
+ {
+  "id": "13.11#t2",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "Una tasa de volumen pasa del 2 % al 2,4 %. ¿Qué revisión expresa en puntos?",
+  "a": "**0,4.** Diferencia entre ambas tasas.",
+  "opciones": [
+   "20",
+   "2,4",
+   "−0,4",
+   "0,4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el cambio relativo en porcentaje.",
+   "Es la tasa final.",
+   "Se ha invertido la resta.",
+   "Diferencia entre ambas tasas."
+  ]
+ },
+ {
+  "id": "13.11#t3",
+  "codigo": "13.11",
+  "bloque": 13,
+  "nivel": 4,
+  "titulo": "Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  "q": "¿Qué permite medir directamente la RE-2024 española?",
+  "a": "**La diferencia entre dos ediciones del SEC 2010.** Se observan ambas series.",
+  "opciones": [
+   "El coste del SEC 2030",
+   "La diferencia entre dos ediciones del SEC 2010",
+   "El efecto puro de los datos como activo",
+   "La productividad por hora sin datos laborales"
+  ],
+  "correcta": 1,
+  "porque": [
+   "No se había implantado.",
+   "Se observan ambas series.",
+   "Confluyen varios cambios.",
+   "Faltan las horas."
   ]
  },
  {
@@ -16264,6 +16636,254 @@ export default [
    "Que los insumos entren libres es precisamente lo que amplifica la protección del ensamblaje nacional.",
    "Mucho más: el arancel protege el valor añadido, que aquí es solo el 20 % del precio. Si el precio sube 10 y el valor añadido nacional era 20, la protección efectiva sobre ese valor añadido es del 50 %. Juzgar la protección por el arancel nominal la subestima sistemáticamente en las cadenas de valor largas.",
    "Ponderar a la baja invierte el efecto: cuanto más pesan los insumos libres, mayor es la protección efectiva, no menor."
+  ]
+ },
+ {
+  "id": "2.13#0",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "¿Cómo se recupera el EC?",
+  "a": "Invierte la utilidad media sobre la escala de riqueza."
+ },
+ {
+  "id": "2.13#1",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "¿Cuándo se anula la prima con logaritmos?",
+  "a": "Cuando la riqueza es segura."
+ },
+ {
+  "id": "2.13#2",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "¿Qué mide la aversión relativa?",
+  "a": "La curvatura normalizada por la riqueza, −wu″/u′."
+ },
+ {
+  "id": "2.13#3",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "¿Qué puede justificar la cobertura parcial?",
+  "a": "Un recargo que reduzca la media de riqueza al aumentar la cobertura."
+ },
+ {
+  "id": "2.13#t0",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "Con logaritmos y dos estados equiprobables positivos, el EC es la media…",
+  "a": "**Geométrica.** Se promedian logaritmos y se exponencia.",
+  "opciones": [
+   "Aritmética",
+   "Geométrica",
+   "Armónica",
+   "Cuadrática"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Corresponde a utilidad lineal.",
+   "Se promedian logaritmos y se exponencia.",
+   "Usa inversos.",
+   "Da peso extra a estados altos."
+  ]
+ },
+ {
+  "id": "2.13#t1",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "Si E[W] = 90 y EC = 85, la prima de riesgo vale…",
+  "a": "**5.** 90 − 85.",
+  "opciones": [
+   "85",
+   "90",
+   "−5",
+   "5"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el equivalente.",
+   "Es la media.",
+   "Invierte la resta.",
+   "90 − 85."
+  ]
+ },
+ {
+  "id": "2.13#t2",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "¿Qué transformación preserva la utilidad esperada como representación de preferencias?",
+  "a": "**2u + 3.** Es afín positiva.",
+  "opciones": [
+   "2u + 3",
+   "−u",
+   "u² siempre",
+   "Una constante"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es afín positiva.",
+   "Invierte el orden.",
+   "Altera la curvatura.",
+   "Elimina las diferencias."
+  ]
+ },
+ {
+  "id": "2.13#t3",
+  "codigo": "2.13",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Incertidumbre, utilidad esperada y demanda de seguro",
+  "q": "Con seguro justo, cobertura libre y aversión estricta, la cobertura total…",
+  "a": "**Iguala la riqueza de los estados.** Jensen justifica la elección.",
+  "opciones": [
+   "Maximiza la varianza",
+   "Aumenta la media",
+   "Iguala la riqueza de los estados",
+   "Exige neutralidad al riesgo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La elimina.",
+   "La mantiene.",
+   "Jensen justifica la elección.",
+   "La aversión motiva la elección."
+  ]
+ },
+ {
+  "id": "2.14#0",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "¿Qué fija el numerario?",
+  "a": "La unidad de valor. Los precios relativos determinan las elecciones."
+ },
+ {
+  "id": "2.14#1",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "¿De dónde procede la ley de Walras?",
+  "a": "De sumar los presupuestos agotados de todos los agentes."
+ },
+ {
+  "id": "2.14#2",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "¿Qué caracteriza un óptimo interior de intercambio?",
+  "a": "La igualdad de las relaciones marginales de sustitución para preferencias regulares."
+ },
+ {
+  "id": "2.14#3",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "¿Puede ser muy desigual un equilibrio eficiente?",
+  "a": "Sí. La eficiencia no selecciona una distribución concreta."
+ },
+ {
+  "id": "2.14#t0",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "Si se duplican todos los precios y se revalúan las dotaciones, las demandas…",
+  "a": "**Se mantienen.** El conjunto presupuestario real es idéntico.",
+  "opciones": [
+   "Se duplican",
+   "Se reducen a la mitad",
+   "Se mantienen",
+   "Son cero"
+  ],
+  "correcta": 2,
+  "porque": [
+   "También se duplican los precios.",
+   "También cambia la renta.",
+   "El conjunto presupuestario real es idéntico.",
+   "Los recursos permanecen."
+  ]
+ },
+ {
+  "id": "2.14#t1",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "Si p = 3 y zₓ = −2, Walras implica zᵧ igual a…",
+  "a": "**6.** Tres por menos dos más seis da cero.",
+  "opciones": [
+   "−6",
+   "6",
+   "2",
+   "0"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Debe compensar el signo.",
+   "Tres por menos dos más seis da cero.",
+   "Falta el precio.",
+   "X no se ha vaciado."
+  ]
+ },
+ {
+  "id": "2.14#t2",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "¿Qué representa un punto en la caja de Edgeworth?",
+  "a": "**Una asignación factible.** Respeta los recursos.",
+  "opciones": [
+   "Una tasa de interés",
+   "Un precio único",
+   "Una asignación siempre eficiente",
+   "Una asignación factible"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se representan cantidades.",
+   "Falta una pendiente.",
+   "La eficiencia exige más condiciones.",
+   "Respeta los recursos."
+  ]
+ },
+ {
+  "id": "2.14#t3",
+  "codigo": "2.14",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Equilibrio general, intercambio y bienestar",
+  "q": "¿Qué cambia al transferir dotaciones sin alterar totales con α común?",
+  "a": "**Puede cambiar el reparto del consumo.** Cada renta depende de su dotación.",
+  "opciones": [
+   "Puede cambiar el reparto del consumo",
+   "Cambia necesariamente p",
+   "Desaparece Walras",
+   "Se pierde factibilidad"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Cada renta depende de su dotación.",
+   "La fórmula solo usa totales.",
+   "Siguen los presupuestos.",
+   "Los recursos no cambian."
   ]
  },
  {
@@ -25666,6 +26286,254 @@ export default [
   ]
  },
  {
+  "id": "3.12#0",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "¿Qué mide β?",
+  "a": "El peso relativo de la utilidad futura."
+ },
+ {
+  "id": "3.12#1",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "¿Qué indica s negativo?",
+  "a": "Consumo inicial financiado en parte con deuda."
+ },
+ {
+  "id": "3.12#2",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "¿Qué iguala F′(I) al factor bruto de interés?",
+  "a": "La condición de máximo interior del VAN."
+ },
+ {
+  "id": "3.12#3",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "¿Por qué puede romperse la separación?",
+  "a": "Una restricción financiera puede obligar a sacrificar consumo presente para financiar inversión rentable."
+ },
+ {
+  "id": "3.12#t0",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "Con β = 1 y r = 0, utilidad logarítmica y libre acceso al crédito, c₁ equivale a…",
+  "a": "**La mitad de W.** Se igualan consumos.",
+  "opciones": [
+   "La mitad de W",
+   "Toda W",
+   "Siempre y₁",
+   "Siempre y₂"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se igualan consumos.",
+   "Deja consumo futuro nulo.",
+   "Puede haber deuda.",
+   "Puede haber ahorro."
+  ]
+ },
+ {
+  "id": "3.12#t1",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "Si se desea pedir 10 y está prohibido endeudarse, el ahorro óptimo es…",
+  "a": "**0.** Se alcanza la frontera.",
+  "opciones": [
+   "−10",
+   "10",
+   "−1",
+   "0"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No es factible.",
+   "No hay obligación de ahorrar.",
+   "También viola el límite.",
+   "Se alcanza la frontera."
+  ]
+ },
+ {
+  "id": "3.12#t2",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "¿Qué proyecto marginal amplía riqueza si el tipo es 5 %?",
+  "a": "**Cuesta 100 y devuelve 110.** Su VAN es positivo.",
+  "opciones": [
+   "Cuesta 100 y devuelve 104",
+   "Cuesta 100 y devuelve 110",
+   "Cuesta 100 y devuelve 105",
+   "Cuesta 100 y devuelve 100"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Rinde menos que el tipo.",
+   "Su VAN es positivo.",
+   "Su VAN es nulo.",
+   "Pierde valor al descontar."
+  ]
+ },
+ {
+  "id": "3.12#t3",
+  "codigo": "3.12",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Consumo, ahorro e inversión intertemporales",
+  "q": "¿Qué precio tiene hoy una unidad futura segura con r = 25 %?",
+  "a": "**0,80.** Una unidad dividida por 1,25.",
+  "opciones": [
+   "1,25",
+   "0,75",
+   "0,80",
+   "1"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es el factor futuro.",
+   "La resta es incorrecta.",
+   "Una unidad dividida por 1,25.",
+   "Ignora el interés."
+  ]
+ },
+ {
+  "id": "3.13#0",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "¿Qué mide u?",
+  "a": "Una perturbación de costes en la ecuación de inflación."
+ },
+ {
+  "id": "3.13#1",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "¿Qué cambia al fijar expectativas futuras a cero?",
+  "a": "Se obtiene un ejercicio de impacto que omite la propagación esperada."
+ },
+ {
+  "id": "3.13#2",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "¿Por qué un choque de oferta plantea un dilema?",
+  "a": "Contener el aumento de inflación puede profundizar la caída de actividad."
+ },
+ {
+  "id": "3.13#3",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "¿Por qué usar el tipo natural?",
+  "a": "Permite evaluar el coste real de financiación respecto al equilibrio de precios flexibles."
+ },
+ {
+  "id": "3.13#t0",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "Con expectativas fijas y rⁿ constante, una subida de i en la IS…",
+  "a": "**Reduce la brecha.** Desplaza demanda al futuro.",
+  "opciones": [
+   "Eleva la brecha",
+   "No afecta",
+   "Fija la inflación",
+   "Reduce la brecha"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El signo es negativo.",
+   "El tipo real aumenta.",
+   "Falta la Phillips.",
+   "Desplaza demanda al futuro."
+  ]
+ },
+ {
+  "id": "3.13#t1",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "Con x = −2, κ = 0,25 y u = 1, sin desviación esperada, π vale…",
+  "a": "**0,5.** 1 − 0,5.",
+  "opciones": [
+   "−0,5",
+   "0,5",
+   "1,5",
+   "2"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Falta el choque.",
+   "1 − 0,5.",
+   "El signo de x es negativo.",
+   "Se ha ignorado κ."
+  ]
+ },
+ {
+  "id": "3.13#t2",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "¿Qué parámetro mide la reacción sistemática a la inflación?",
+  "a": "**φπ.** Multiplica su desviación.",
+  "opciones": [
+   "φπ",
+   "v",
+   "κ",
+   "σ"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Multiplica su desviación.",
+   "Es una perturbación.",
+   "Es la pendiente de Phillips.",
+   "Regula la sensibilidad intertemporal."
+  ]
+ },
+ {
+  "id": "3.13#t3",
+  "codigo": "3.13",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Modelo neokeynesiano y regla de Taylor",
+  "q": "¿Qué se necesita para evaluar una regla en tiempo real?",
+  "a": "**Datos y estimaciones disponibles en la fecha.** Respetan el conjunto de información.",
+  "opciones": [
+   "PIB revisado años después",
+   "Solo el último tipo",
+   "Datos y estimaciones disponibles en la fecha",
+   "Solo inflación final"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Incorpora información futura.",
+   "Faltan los determinantes.",
+   "Respetan el conjunto de información.",
+   "La brecha también importa."
+  ]
+ },
+ {
   "id": "30.01#0",
   "codigo": "30.01",
   "bloque": 30,
@@ -28323,6 +29191,254 @@ export default [
    "Cada componente tiene su propio patrón estacional y la suma de los ajustados no coincide con el agregado ajustado. Por eso los institutos publican el agregado ajustado directamente, y advierten de la discrepancia con la suma de sus partes.",
    "Usar el mismo programa no basta: cada serie recibe su propio modelo, sus propios atípicos y sus propios filtros.",
    "El ajuste no es lineal: los factores estacionales se estiman por separado para cada serie y no se conservan al sumar."
+  ]
+ },
+ {
+  "id": "4.11#0",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "¿Qué conserva el logaritmo?",
+  "a": "La ordenación de verosimilitudes positivas y la posición del máximo."
+ },
+ {
+  "id": "4.11#1",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "¿Cómo cambia el error típico si cuadruplicas n manteniendo p?",
+  "a": "Se reduce a la mitad con independencia."
+ },
+ {
+  "id": "4.11#2",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "¿Qué ocurre con cero éxitos?",
+  "a": "El máximo está en p = 0 y el intervalo normal convencional degenera."
+ },
+ {
+  "id": "4.11#3",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "¿Cuándo se cancela la constante binomial?",
+  "a": "Al comparar valores del parámetro con los mismos recuentos y la misma representación."
+ },
+ {
+  "id": "4.11#t0",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "Tres éxitos en doce ensayos dan un máximo en…",
+  "a": "**0,25.** La proporción es 3/12.",
+  "opciones": [
+   "0,75",
+   "3",
+   "0,25",
+   "0,50"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la fracción de fracasos.",
+   "Queda fuera del dominio.",
+   "La proporción es 3/12.",
+   "Presupondría seis éxitos."
+  ]
+ },
+ {
+  "id": "4.11#t1",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "Si ℓ pasa de −20 a −17 al liberar una restricción, LR vale…",
+  "a": "**6.** Dos veces tres.",
+  "opciones": [
+   "−6",
+   "3",
+   "37",
+   "6"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte el orden.",
+   "Falta duplicar.",
+   "Se comparan diferencias.",
+   "Dos veces tres."
+  ]
+ },
+ {
+  "id": "4.11#t2",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "¿Qué proporciona el score?",
+  "a": "**La pendiente de ℓ.** Es su primera derivada.",
+  "opciones": [
+   "El tamaño muestral",
+   "La pendiente de ℓ",
+   "La probabilidad posterior",
+   "El valor crítico"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Depende también del parámetro.",
+   "Es su primera derivada.",
+   "Falta la previa.",
+   "Depende de la distribución de referencia."
+  ]
+ },
+ {
+  "id": "4.11#t3",
+  "codigo": "4.11",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Máxima verosimilitud e inferencia",
+  "q": "¿Qué condición exige cautela al aplicar el contraste asintótico habitual?",
+  "a": "**Parámetro en la frontera.** Puede cambiar la ley límite.",
+  "opciones": [
+   "Parámetro en la frontera",
+   "Uso de logaritmos naturales",
+   "Mismo conjunto de observaciones",
+   "Restricciones independientes"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Puede cambiar la ley límite.",
+   "Es la definición habitual.",
+   "Favorece una comparación coherente.",
+   "Permiten contar dimensiones."
+  ]
+ },
+ {
+  "id": "4.12#0",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "¿Qué representa exp(β) en logit simple?",
+  "a": "El factor multiplicativo de las odds por unidad."
+ },
+ {
+  "id": "4.12#1",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "¿Por qué difieren los coeficientes de probit y logit?",
+  "a": "La forma y la escala de la distribución de enlace difieren."
+ },
+ {
+  "id": "4.12#2",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "¿Cómo tratar un indicador binario?",
+  "a": "Compara las dos probabilidades predichas para el mismo perfil."
+ },
+ {
+  "id": "4.12#3",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "¿Qué señala una separación completa?",
+  "a": "Que existe una clasificación perfecta y el máximo finito puede no existir."
+ },
+ {
+  "id": "4.12#t0",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "Con p = 0,75, las odds valen…",
+  "a": "**3.** 0,75 dividido por 0,25.",
+  "opciones": [
+   "0,25",
+   "0,75",
+   "1,33",
+   "3"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la probabilidad complementaria.",
+   "Es la probabilidad.",
+   "Has invertido p.",
+   "0,75 dividido por 0,25."
+  ]
+ },
+ {
+  "id": "4.12#t1",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "¿Dónde alcanza Λ su máxima pendiente respecto a η?",
+  "a": "**En η = 0.** p(1−p) alcanza 0,25.",
+  "opciones": [
+   "En η = 0",
+   "En la cola derecha",
+   "En la cola izquierda",
+   "Es constante"
+  ],
+  "correcta": 0,
+  "porque": [
+   "p(1−p) alcanza 0,25.",
+   "Allí se aplana.",
+   "La probabilidad se aproxima a cero.",
+   "La función es sigmoide."
+  ]
+ },
+ {
+  "id": "4.12#t2",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "¿Cómo estimas el cambio medio asociado a D binaria?",
+  "a": "**Promediando diferencias de predicciones.** Se conserva cada perfil.",
+  "opciones": [
+   "Promediando las odds",
+   "Usando solo β",
+   "Promediando diferencias de predicciones",
+   "Dividiendo β por la media de D"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Están en otra escala.",
+   "Falta aplicar el enlace.",
+   "Se conserva cada perfil.",
+   "Carece de esa interpretación."
+  ]
+ },
+ {
+  "id": "4.12#t3",
+  "codigo": "4.12",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Logit, probit y efectos marginales",
+  "q": "Dos grupos con tasas interiores e intercepto e indicador libre producen…",
+  "a": "**Mismas probabilidades ajustadas en ambos enlaces.** Hay dos parámetros para dos tasas.",
+  "opciones": [
+   "Pendientes idénticas",
+   "Mismas probabilidades ajustadas en ambos enlaces",
+   "Un efecto causal",
+   "Separación completa"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Cambian las escalas.",
+   "Hay dos parámetros para dos tasas.",
+   "La selección sigue presente.",
+   "Cada grupo tiene éxitos y fracasos."
   ]
  },
  {

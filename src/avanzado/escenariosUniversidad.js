@@ -1,0 +1,42 @@
+// En cada simulación se mueve un solo supuesto y se mantienen fijos los demás.
+function escenario(texto,control,unidad,min,max,inicio,etiquetas,calcular,interpretar){
+  return {texto,control,unidad,min,max,inicio,etiquetas,calcular,interpretar};
+}
+export const modelos={
+  "10.15":escenario("En una rama hay 800 personas con un puesto de 400 horas y 200 con uno de 200 horas. Algunas de las primeras añaden un segundo puesto de 100 horas. El patrón a jornada completa es 400. ¿Qué cambia sin incorporar a nadie?",
+    "Personas con segundo puesto","personas",0,800,100,["Puestos","ETC","Horas por persona"],
+    x=>[1000+x,900+x/4,360+x/10],
+    x=>"El recuento sigue en 1.000 personas. Los segundos puestos suman "+(100*x).toLocaleString("es-ES")+" horas. Cada cuatro de esos puestos añaden un ETC."),
+  "4.11":escenario("En una muestra de 100 solicitudes hay 40 admisiones. Busca el máximo. La distancia LR compara cada candidato con el mejor ajuste.",
+    "Probabilidad candidata","%",1,99,30,["Log-verosimilitud","Distancia LR"],
+    x=>{const l=p=>40*Math.log(p)+60*Math.log1p(-p);return [l(x/100),2*(l(.4)-l(x/100))];},
+    x=>x===40?"El score se anula y la curvatura es negativa.":x<40?"La pendiente es positiva. Aumenta la probabilidad.":"La pendiente es negativa. Reduce la probabilidad."),
+  "4.12":escenario("Una característica duplica las odds, manteniendo fijas las demás variables. Compara el efecto sobre perfiles con probabilidades iniciales distintas.",
+    "Probabilidad inicial","%",1,99,20,["Probabilidad final (%)","Cambio (puntos)"],
+    x=>[200*x/(100+x),200*x/(100+x)-x],
+    ()=>"La razón de odds sigue en dos. El cambio en puntos depende del riesgo de partida y se reduce al acercarse a los extremos."),
+  "12.11":escenario("Hogares compran 100 en activos. Eligen entre bonos nuevos de empresas y depósitos. La banca presta a las empresas exactamente lo captado. Sigue la financiación directa y la intermediada.",
+    "Compra directa de bonos","M€",0,100,35,["F.3 de hogares","F.2 de hogares","F.4 de la banca","B.9F de empresas"],
+    x=>[x,100-x,100-x,-100],
+    x=>"Las empresas reciben 100 millones. El banco registra "+(100-x)+" en cada lado, con saldo financiero nulo. Sumar todos los activos confundiría intermediación con financiación final."),
+  "13.11":escenario("Una economía de mercado con PIB 1.000 y depreciación 100 identifica producción propia de datos por 50. Una parte ya está incluida en software. El agotamiento asciende a 20. Supón que la nueva inversión se pone en servicio al cierre y no se deprecia aún.",
+    "Costes ya contabilizados","%",0,100,40,["Inversión adicional","Nuevo PIB","Nuevo producto neto"],
+    x=>[50-x/2,1050-x/2,930-x/2],
+    ()=>"Los costes solapados solo cambian de rúbrica. El agotamiento reduce la medida neta. El ejemplo no estima el efecto de una reforma en España."),
+  "2.13":escenario("Con riqueza 100 y utilidad logarítmica, un siniestro deja 64. Calcula el precio máximo de un seguro que elimina toda la pérdida.",
+    "Probabilidad de pérdida","%",0,100,50,["Equivalente cierto","Prima pura","Pago máximo"],
+    x=>[100*Math.pow(.64,x/100),.36*x,100*(1-Math.pow(.64,x/100))],
+    x=>x===0||x===100?"El resultado es seguro. La prima de riesgo es cero.":"La diferencia entre el pago máximo y la pérdida esperada es la prima de riesgo. Compárala en ambos extremos."),
+  "2.14":escenario("Cada hogar dedica la mitad del presupuesto a X. Hay diez unidades de cada bien y el precio de Y vale uno. Mueve el precio de X hasta vaciar ambos mercados.",
+    "Precio de X en centésimas de Y","céntimos",25,250,150,["Exceso de demanda X","Exceso de demanda Y","Valor total del exceso"],
+    x=>[500/x-5,x/20-5,(x/100)*(500/x-5)+(x/20-5)],
+    x=>x===100?"Ambos mercados se vacían.":"El valor de los excesos se anula por la ley de Walras, aunque las cantidades no encajen."),
+  "3.12":escenario("Hoy recibes 100 y mañana 132. Maximiza log c₁ + log c₂. Compara una economía con crédito libre y otra en la que solo se puede ahorrar.",
+    "Tipo real","%",0,50,10,["Consumo inicial libre","Ahorro inicial libre","Consumo inicial sin crédito"],
+    x=>{const c=(100+132/(1+x/100))/2;return [c,100-c,Math.min(c,100)];},
+    x=>x<32?"El hogar querría endeudarse. Con el límite consume su renta inicial.":"El hogar puede alcanzar su óptimo sin deuda. El valor actual de la renta futura cae al subir el tipo."),
+  "3.13":escenario("Choque de costes de un punto con expectativas ancladas. Usa σ = 1, κ = 0,25 y φₓ = 0,5. Cambia la reacción del banco central a la inflación.",
+    "Respuesta a un punto de inflación","puntos básicos",0,300,150,["Brecha de producción (%)","Desviación de inflación (pp)","Subida del tipo (pp)"],
+    x=>{const gap=x===0?0:-x/(150+.25*x);return [gap,1+.25*gap,Math.abs(gap)];},
+    ()=>"Una reacción más intensa contiene parte del aumento de precios a costa de una brecha más negativa. Es un impacto de un periodo con expectativas fijadas.")
+};

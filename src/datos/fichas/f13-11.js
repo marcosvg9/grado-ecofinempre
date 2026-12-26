@@ -1,0 +1,49 @@
+import {caso,ficha} from "../../avanzado/curso.js";
+
+export default ficha("13.11",{
+  titulo:"Del SEC 2010 al SCN 2025 y la propuesta de SEC 2030",
+  requiere:"13.08 Formación de capital · 13.10 Balances, revalorizaciones y consumo de capital fijo",
+  nucleo:"Una revisión puede modificar el nivel del PIB de un año ya cerrado. Distingue el cambio de definición, la incorporación de fuentes y la revisión ordinaria antes de interpretar el crecimiento.",
+  objetivo:"Leer el calendario normativo, construir un puente entre dos ediciones y anticipar qué operaciones cambiarían al reconocer un activo nuevo.",
+  texto:[
+    "**Situación a 26 de diciembre de 2026.** La Comisión de Estadística de Naciones Unidas adoptó el SCN 2025 en marzo de 2025. El SCN es el marco estadístico internacional. En la UE sigue aplicándose el SEC 2010. La Comisión Europea adoptó el 14 de diciembre de 2026 la propuesta COM(2026) 663 para el SEC 2030, pendiente del proceso legislativo.",
+    "La ventana internacional de 2029–2030 orienta la implantación. El artículo 12 de la propuesta europea contempla aplicar el nuevo marco por primera vez a los datos y metadatos sujetos al anexo II que se transmitan desde el 1 de septiembre de 2030. Esa fecha propuesta no fija el primer año de las series históricas ni garantiza que cada país publique ese día. Comprueba el expediente legislativo antes de actualizar la ficha.",
+    "**Datos como activo producido.** Analiza qué información se obtiene, procesa y organiza mediante producción, quién controla su utilización y durante cuánto tiempo prestará servicios. Separa el contenido de datos del software, de las bases de datos ya medidas y de usos corrientes. En la producción propia de mercado, reconocer inversión adicional puede elevar producción y formación bruta de capital fijo por el mismo importe.",
+    "**Recursos naturales.** La propuesta amplía el tratamiento de los recursos, incluidos los energéticos renovables, e incorpora el agotamiento como coste en las magnitudes netas. Para un yacimiento separa las extracciones de los descubrimientos y de los cambios de precio. La pérdida inesperada por una catástrofe recibe otro tratamiento."
+  ],
+  metodo:"Puente de revisiones y contabilidad neta",
+  modelo:[
+    "Para cada año t define rₜ = nuevoₜ/anteriorₜ − 1. Para dos series comparables, 1 + g nuevo = (1 + g anterior) × (1 + rₜ)/(1 + rₜ₋₁). Si r es constante, el salto en el nivel deja intacta la tasa. Aplica la igualdad a niveles nominales para obtener crecimiento nominal. Para volumen necesitas las series de volumen correspondientes.",
+    "Separa sucesivamente clasificaciones, fuentes, métodos y definiciones. Una descomposición secuencial depende del orden si hay interacciones. Cuantifica el residuo y conserva versiones intermedias. Cambiar de clasificación de actividades puede trasladar valor entre ramas sin cambiar el total.",
+    "En un ejemplo de mercado sin otros ajustes, producto interior neto bajo el nuevo tratamiento = PIB − depreciación − agotamiento. Valora el agotamiento en términos económicos y evita descontarlo dos veces. Una revalorización del recurso afecta al balance por otra vía."
+  ],
+  caso:"Datos producidos por cuenta propia",
+  pasos:[["Inventario","Supón 50 de producción de datos elegible en una empresa de mercado. Ya están reconocidos 20 dentro del software. El resto figura como costes corrientes de producción."],["Evita el solapamiento","Reclasifica los 20 sin afectar al total y registra 30 adicionales de producción por cuenta propia y FBCF. Si todo lo demás permanece constante, el PIB pasa de 1.000 a 1.030."],["Calcula el neto","Con depreciación 100, sin depreciación del activo nuevo hasta el periodo siguiente, y agotamiento 20, el neto es 910. Frente al neto anterior de 900, el cambio es de 10. Es una economía simulada."]],
+  aplicacion:"España · aprende a leer la Revisión Estadística 2024",
+  analisis:[["Localiza el corte","La nota de la Contabilidad Nacional Anual de septiembre de 2024 compara la RE-2019 con la RE-2024. Las dos pertenecen al SEC 2010. Este precedente sirve para estudiar revisiones, sin anticipar el impacto cuantitativo del SEC 2030."],["Valida las cifras","Para 2023 utiliza la tabla comparativa de niveles y el resumen. 1.498.324 − 1.461.889 = 36.435 millones, un 2,49 %. Otro párrafo de la nota en PDF imprime 1.498.234. Ese valor no concilia con la diferencia publicada. Registra la discrepancia."],["Distingue tasas","El crecimiento en volumen de 2023 cambia de 2,5 % a 2,7 %, una revisión de +0,2 puntos. La elevación nominal de nivel incluye revisiones de años anteriores y de precios. En los últimos ejercicios confluyen además revisiones ordinarias."]],
+  casos:[
+    caso("Nivel y tasa","Una serie nominal pasa de 100 a 105. La nueva metodología eleva el primer nivel un 2 % y el segundo un 3 %. Calcula la nueva tasa y su revisión.",
+      ["Tasa nueva (%)",100*(108.15/102-1),"Divide 108,15 por 102 antes de restar uno."],["Revisión (puntos)",100*(108.15/102-1)-5,"Resta el 5 % inicial."],"Los factores de revisión se aplican a ambos años.","Los niveles son 102 y 108,15. El crecimiento es 6,03 %.","La revisión de la tasa es +1,03 puntos. No coincide exactamente con restar ambos porcentajes de revisión."),
+    caso("Datos y agotamiento","PIB previo 800. Producción propia elegible de datos por 40 con 12 ya registrados. La depreciación total es 70 y el agotamiento 8. Aplica los supuestos del ejemplo.",
+      ["PIB revisado",828,"Excluye los 12 ya registrados."],["Producto neto",750,"Deduce ambos costes del PIB revisado."],"Los costes netos se deducen una sola vez.","La inversión adicional son 28 y el PIB asciende a 828.","828 − 70 − 8 = 750."),
+    caso("Revisión española","En 2021 el PIB corriente se revisó de 1.222.290 a 1.235.474 millones y la tasa de volumen del 6,4 % al 6,7 %. Calcula ambos cambios.",
+      ["Nivel (%)",100*13184/1222290,"Usa el nivel antiguo como base."],["Tasa de volumen (puntos)",.3,"Resta las tasas publicadas."],"Un cambio relativo y una diferencia en puntos responden a preguntas distintas.","El nivel sube 13.184 millones, un 1,08 %.","La tasa de volumen aumenta 0,30 puntos.")
+  ],
+  practica:"Auditar dos ediciones",archivo:"puente-revision",
+  datos:[["Año","PIB anterior","PIB revisado","Volumen anterior / revisado"],[["2021","1.222.290","1.235.474","6,4 / 6,7"],["2022","1.346.377","1.373.629","5,8 / 6,2"],["2023","1.461.889","1.498.324","2,5 / 2,7"]],"INE, comparación RE-2019 y RE-2024. Millones corrientes y tasas de volumen en porcentaje."],
+  encargo:"Identifica el año de mayor revisión porcentual del nivel y el de mayor revisión de la tasa en volumen. Documenta el cuadro usado y separa los cambios normativos de los cambios de fuente.",
+  resultado:"El mayor cambio relativo de nivel corresponde a 2023, un 2,49 %. El de la tasa de volumen fue el de 2022, +0,4 puntos. El cuadro no permite atribuir los cambios a una reforma futura.",
+  errores:[["Leer una propuesta como norma vigente","Comprueba el estado del procedimiento, la publicación en el Diario Oficial y la fecha de aplicación."],["Comparar un año revisado con otro sin revisar","La tasa híbrida incluye una ruptura. Reconstruye todo el intervalo según el mismo criterio."]],
+  puente:"En una transición de la CNTR conserva pares de series antiguas y nuevas por rama. Examina VAB, horas, ETC y D.1 conjuntamente. Una reclasificación de empleo puede mover la productividad de dos ramas en sentidos opuestos y preservar el total.",
+  preguntas:[["¿Qué norma rige las series europeas al corte de esta ficha?","El SEC 2010. La iniciativa del SEC 2030 es una propuesta."],["¿Por qué inventariar software antes de valorar datos?","Para identificar costes o activos ya capitalizados."],["¿Qué pasa con el crecimiento si todos los niveles se multiplican por 1,04?","Los factores se cancelan y las tasas permanecen iguales."],["¿Qué revela el agotamiento?","La reducción económica atribuible al uso del recurso en producción, separada de pérdidas extraordinarias y precios."]],
+  test:[
+    ["¿Qué representa septiembre de 2030 en el texto examinado?",2,["El inicio de todas las series","Pueden reconstruirse hacia atrás."],["La adopción del SCN","Tuvo lugar en 2025."],["Una fecha propuesta para las transmisiones","Así lo plantea el artículo 12."],["La aprobación definitiva","El procedimiento seguía abierto al corte."]],
+    ["Si se identifican 80 de datos y 25 ya estaban en software, la adición bajo el supuesto del ejemplo es…",0,["55","Se excluye el solapamiento."],["105","Se contaría dos veces."],["80","Ignora el registro anterior."],["25","Es la porción ya medida."]],
+    ["Una tasa de volumen pasa del 2 % al 2,4 %. ¿Qué revisión expresa en puntos?",3,["20","Es el cambio relativo en porcentaje."],["2,4","Es la tasa final."],["−0,4","Se ha invertido la resta."],["0,4","Diferencia entre ambas tasas."]],
+    ["¿Qué permite medir directamente la RE-2024 española?",1,["El coste del SEC 2030","No se había implantado."],["La diferencia entre dos ediciones del SEC 2010","Se observan ambas series."],["El efecto puro de los datos como activo","Confluyen varios cambios."],["La productividad por hora sin datos laborales","Faltan las horas."]]],
+  fuentes:[
+    ["Eurostat · Towards ESA 2030","https://ec.europa.eu/eurostat/web/esa-2010/towards-esa-2030","Estado, cronología y principales cambios."],
+    ["EUR-Lex · COM(2026) 663","https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52026PC0663","Consulta el artículo 12 y el expediente de la propuesta."],
+    ["Naciones Unidas · Hoja de ruta del SCN","https://unstats.un.org/unsd/nationalaccount/docs/Implementation_Strategy_UNSC_ENDORSED.pdf#page=10","La ventana internacional es orientativa."],
+    ["INE · Revisión Estadística 2024","https://www.ine.es/dyngs/Prensa/es/CNA2023.pdf#page=5","Tabla comparativa de niveles y tasas de 2021 a 2023."]]
+});

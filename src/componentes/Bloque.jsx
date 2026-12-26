@@ -2,6 +2,16 @@ import React, { useMemo } from "react";
 import { BLOQUES, AREAS, TEMAS, NIVELES } from "../datos/temario.js";
 import { FICHAS } from "../datos/fichas/index.js";
 
+const accesos={
+  2:[["2.13","Valorar un seguro"],["2.14","Equilibrar dos mercados"]],
+  3:[["3.12","Simular consumo y ahorro"],["3.13","Probar la regla de Taylor"]],
+  4:[["4.11","Maximizar la verosimilitud"],["4.12","Comparar logit y probit"]],
+  10:[["10.12","Simular la doble deflactación"],["10.13","Conciliar el PIB regional"],
+      ["10.14","Medir el turismo"],["10.15","Delimitar el empleo de la CNTR"]],
+  12:[["12.11","Explorar quién financia a quién"]],
+  13:[["13.11","Del SCN 2025 a la propuesta de SEC 2030"]]
+};
+
 /* Índice de un bloque.
 
    No repite lo que ya hace el plan. El plan es un mapa de los temas y
@@ -58,10 +68,8 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
       <h1 className="titular">{bloque.nombre}</h1>
       <p className="nucleo">{bloque.resumen}</p>
 
-      {bloque.id===10 && <div className="enlacesCaso enlacesFicha">
-        <a href="#/ficha/10.12">Simular la doble deflactación →</a>
-        <a href="#/ficha/10.13">Conciliar el PIB regional →</a>
-        <a href="#/ficha/10.14">Medir el turismo →</a>
+      {accesos[id] && <div className="enlacesCaso enlacesFicha">
+        {accesos[id].map(([codigo,titulo])=><a key={codigo} href={"#/ficha/"+codigo}>{titulo} →</a>)}
       </div>}
       {bloque.id===23 && <a className="abrirPractica" href="#/ficha/23.11"><span>12 seminarios · 36 ejercicios de cálculo</span><b>Proyecto de previsión del PIB español →</b></a>}
       {bloque.id===20 && <a className="abrirPractica" href="#/ficha/20.04"><span>10 seminarios · 30 ejercicios de cálculo</span><b>Proyecto de evaluación del cinturón →</b></a>}

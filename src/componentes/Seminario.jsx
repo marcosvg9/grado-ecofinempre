@@ -55,7 +55,7 @@ export default function Seminario({ casos, codigo }) {
 
 export function Replica({ archivos, nombre="proyecto-cntr", bloque=21, etiqueta="Abrir simulador" }) {
   return <div className="replicaTaller">
-    <p className="parrafo">Los dos programas incluyen todos los datos del ejercicio. Puedes ejecutarlos sin conexión con Python 3 o R base.</p>
+    <p className="parrafo">Los dos programas incluyen todos los datos del ejercicio. Puedes ejecutarlos sin conexión con Python {nombre==="logit-probit" ? "3.8 o posterior" : "3"} o R base.</p>
     <div className="descargasAv">
       {["py","R","csv"].map(ext=><a key={ext} className="descargaAv" download={nombre+"."+ext}
         href={"data:"+(ext==="csv"?"text/csv":"text/plain")+";charset=utf-8,"+encodeURIComponent(archivos[ext])}>
