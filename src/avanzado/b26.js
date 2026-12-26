@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios26.js";
+const temas=[
 {
   titulo: "Cartera de mínima varianza y restricciones",
   nucleo: "¿Cuándo reduce el riesgo añadir un activo más volátil que el que ya tenemos?",
@@ -321,3 +322,9 @@ export default [
   ]
 }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

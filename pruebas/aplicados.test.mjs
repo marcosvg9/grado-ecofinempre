@@ -6,6 +6,30 @@ import {predecir,serie,validacion,prueba} from "../src/avanzado/prevision22.js";
 import {impacto,ramas} from "../src/avanzado/impacto24.js";
 
 const claves={
+  25:[
+    [[-45,25],[22,-18],[-24,-44]],
+    [[22.14,97.71],[-25.92,59.27],[0,80]],
+    [[120,-30],[180,30],[150,0]],
+    [[35,-5],[35,-17],[23,4]],
+    [[5,-22],[-5,-26],[0,-24]],
+    [[5,5.13],[0,0],[-6,-5.82]],
+    [[120,25.2],[122.4,27.6],[124.8,30]],
+    [[36,-10],[40,0],[46,15]],
+    [[6,-7.5],[6,0],[6,7.5]],
+    [[.38,.50],[.38,.68],[.36,.68]]
+  ],
+  26:[
+    [[40,.9],[70,0],[90,.4]],
+    [[4,-.4],[4,0],[4,.4]],
+    [[12,12],[6,9.2],[6,10]],
+    [[5.56,50],[11.11,0],[20,20]],
+    [[7,5.74],[4,3.46],[3.25,2.60]],
+    [[15.24,20],[7.14,7.14],[1.43,1.43]],
+    [[18,-18],[-9,0],[3,12]],
+    [[.5,.5],[2,.13],[10,.03]],
+    [[1.33,.30],[-1.33,.30],[0,.50]],
+    [[2.76,.96],[1.80,0],[.84,-.96]]
+  ],
   22:[
     [[.16,-.09],[.33,.08],[.41,.16]],
     [[1,1.33],[.5,0],[1.5,-.63]],
@@ -41,7 +65,7 @@ for(const [bloque,temas] of Object.entries(claves)){
       assert.equal(casos.length,3);
       assert.equal(new Set(casos.map(c=>c.nombre)).size,3);
       for(const tipo of ["test","preguntas"])assert.equal(partes.find(p=>p.tipo===tipo).items.length,4);
-      assert.equal(partes.filter(p=>p.tipo==="replica").length,["22.10","24.05"].includes(codigo)?1:0);
+      assert.equal(partes.filter(p=>p.tipo==="replica").length,["22.10","24.05","25.10","26.04"].includes(codigo)?1:0);
       casos.forEach((c,j)=>{
         assert.ok(c.pista && c.solucion.length>=2);
         assert.equal(c.campos.length,2);

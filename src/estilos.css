@@ -456,3 +456,11 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .proyectoAplicado { overflow-wrap:anywhere; }
 .proyectoAplicado .tabla { overflow-wrap:normal; }
 .proyectoAplicado .botonMini:disabled { cursor:default; }
+.controlesProyecto { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr)); gap:0 12px; }
+.controlesProyecto select { width:100%; }
+.saldoProyecto { padding:12px; margin:12px 0; border-left:3px solid var(--acento); background:var(--papel); }
+.cuotaOrigen { display:grid; grid-template-columns:1.6fr 1fr auto; align-items:center; gap:8px; margin-top:10px; font-size:14px; }
+.cuotaOrigen meter { width:100%; min-width:0; }
+.serieRiesgo { margin:18px 0; }
+.serieRiesgo svg { width:100%; display:block; font:14px var(--sans); fill:currentColor; }
+.serieRiesgo figcaption { color:var(--tinta2); font-size:13px; }

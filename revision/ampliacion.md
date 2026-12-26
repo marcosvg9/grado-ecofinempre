@@ -181,3 +181,7 @@ Las 116 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 ### Profundización de IA e input-output
 
 Las veinte fichas de los bloques 22 y 24 añaden sesenta casos y ochenta preguntas. Las soluciones numéricas se contrastan con claves separadas en `pruebas/aplicados.test.mjs`. En 22.10 se reconstruye cada pronóstico con la serie truncada antes del mes objetivo. En 24.05 se comprueba cada balance de producto y el multiplicador de la tabla 7 del INE. Los supuestos, unidades y procedimientos de reproducción se describen en el [manual de prácticas](../practicas/avanzado/README.md).
+
+### Profundización de comercio exterior y finanzas cuantitativas
+
+En las veinte fichas de los bloques 25 y 26 se comprueban 120 resultados numéricos. En 25.10 se reconcilian las filas de CORES y se verifica cada balance de volumen. En 26.04 se comprueban la cronología de las ventanas, las excepciones y el estadístico de Kupiec. El [manual](../practicas/avanzado/README.md) documenta las réplicas de los 336 escenarios de suministro y las 6000 previsiones diarias.

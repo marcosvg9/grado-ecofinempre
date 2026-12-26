@@ -55,3 +55,25 @@ La serie de [R datasets](https://stat.ethz.ch/R-manual/R-patched/library/dataset
 La fuente de `tio2022.csv` es el [libro de 2022 del INE](https://www.ine.es/daco/daco42/cne24/cne_tio_22.xlsx), revisión estadística 2024. Desde la raíz del proyecto, con ese libro descargado, ejecuta `python3 herramientas/extraer-tio.py cne_tio_22.xlsx > /tmp/tio2022.csv` y compara con `cmp /tmp/tio2022.csv practicas/avanzado/tio2022.csv`. El extractor verifica la edición y la identidad matricial de las tablas 5 y 7.
 
 La tabla 1 aporta producción, VAB, D.1 y miles de ETC de las filas 87, 86, 81 y 98. La tabla 5 aporta la matriz interior por filas, con columna a_j para la rama compradora j. El control es la suma por columna de la tabla 7. Las 64 ramas activas incluyen 44 y 44a. Se omite la rama 64 sin producción. Cada salida se refiere a un millón de demanda final de producto interior a precios básicos. Multiplica por el importe elegido en millones. La inversa total de 2024 del ejercicio corto de `24.csv` tiene otro perímetro.
+
+## Proyectos de los bloques 25 y 26
+
+En cada ficha, **Proyecto** abre la práctica con las descargas autocontenidas. Los dos programas escriben las columnas en el mismo orden y sin redondear a la precisión de pantalla. Se cotejan con la web mediante `npm run contrastar`.
+
+### Gas natural en España
+
+El archivo [gas2025.csv](gas2025.csv) transcribe importaciones brutas en GWh de la página 2 del [informe de CORES de diciembre de 2025](https://www.cores.es/sites/default/files/archivos/icores/i-cores-imp-export-gn-dic25.pdf), actualizado el 6 de febrero de 2026. Se conservan las 17 procedencias positivas del año. En diciembre hay 11 positivas. Las columnas contienen el acumulado anual y el flujo de diciembre. Las cuotas se normalizan sobre la suma de las filas, 371.729 y 31.215 GWh respectivamente. El total anual publicado es 371.727 GWh. Se usa el agregado de cada país sin sumar otra vez sus desgloses GN y GNL.
+
+La salida de 25.10 recorre las procedencias con flujo positivo, cuatro tasas de reposición y tres dotaciones de reserva para cada periodo. En diciembre, con DZ, 50 % y tres días, faltan 1476,19 GWh. Las simulaciones son supuestos de aula independientes del inventario y los contratos reales.
+
+### Validación retrospectiva del riesgo
+
+[indices1998.csv](indices1998.csv) se extrae de [EuStockMarkets](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/EuStockMarkets.html) mediante R base. Desde la raíz del proyecto se reproduce con
+
+```r
+s <- 1160:1860
+d <- data.frame(sesion=s, EuStockMarkets[s,c("DAX","CAC")])
+write.csv(d, "practicas/avanzado/indices1998.csv", row.names=FALSE, quote=FALSE)
+```
+
+La serie incluye las últimas 201 filas de la práctica corta. El proyecto 26.04 usa las sesiones 1361 a 1860 en todas las configuraciones. Cada fila identifica el peso porcentual del DAX, la ventana, la confianza y la sesión. Le siguen pérdida, VaR y ES en porcentaje, indicador de excepción y resumen de la configuración. Con peso 60, ventana 200 y confianza 95 se obtienen 36 excepciones, racha máxima de dos y estadístico de Kupiec 4,511.

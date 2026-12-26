@@ -1,0 +1,2 @@
+// Generado por herramientas/recursos-avanzados.mjs
+export default "id,pais,anual,diciembre\nDZ,Argelia,128502,8994\nUS,Estados Unidos,111696,6050\nRU,Rusia,42629,6609\nNG,Nigeria,27157,1880\nAO,Angola,20659,2054\nFR,Francia GN,9185,2094\nPE,Perú,6549,1105\nQA,Qatar,6403,767\nPT,Portugal GN,6369,492\nNO,Noruega,3011,84\nTT,Trinidad y Tobago,2673,0\nCG,Congo,2490,0\nGQ,Guinea Ecuatorial,2215,1086\nEG,Egipto,1034,0\nCM,Camerún,979,0\nJM,Jamaica,168,0\nNL,Países Bajos,10,0\n";

@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2556 preguntas de 321 fichas: 1403 abiertas y 1153 de test.
+   2636 preguntas de 321 fichas: 1443 abiertas y 1193 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -23353,6 +23353,24 @@ export default [
   "a": "Con X positiva, aumentando también X un 8 %."
  },
  {
+  "id": "25.01#2",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "¿Qué ocurre con la interacción al invertir el orden de valoración?",
+  "a": "Cambia de componente. La media de los órdenes distribuye la mitad a cada factor."
+ },
+ {
+  "id": "25.01#3",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "¿Qué revisarías si crece el valor unitario sin cambios en las tarifas?",
+  "a": "Las cuotas de variedades y destinos. Un desplazamiento hacia productos caros eleva la media sin inflación individual."
+ },
+ {
   "id": "25.01#t0",
   "codigo": "25.01",
   "bloque": 25,
@@ -23397,6 +23415,50 @@ export default [
   ]
  },
  {
+  "id": "25.01#t2",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "Una menor cantidad importada a precio fijo positivo aporta al saldo un efecto…",
+  "a": "**Positivo.** Disminuye la factura.",
+  "opciones": [
+   "Nulo",
+   "Positivo",
+   "Negativo",
+   "Indeterminado con déficit"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Ha cambiado el gasto.",
+   "Disminuye la factura.",
+   "Sería así para ventas.",
+   "El nivel previo no cambia el signo."
+  ]
+ },
+ {
+  "id": "25.01#t3",
+  "codigo": "25.01",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Balanza comercial y tasa de cobertura",
+  "q": "Si precio y cantidad aumentan en 2 y 6 unidades, ¿cuánta interacción recibe cada factor en el reparto simétrico?",
+  "a": "**Seis.** Se reparte el producto por igual.",
+  "opciones": [
+   "Doce",
+   "Ocho",
+   "Tres",
+   "Seis"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es el término completo.",
+   "Suma los cambios.",
+   "Es la mitad del cambio de cantidad.",
+   "Se reparte el producto por igual."
+  ]
+ },
+ {
   "id": "25.02#0",
   "codigo": "25.02",
   "bloque": 25,
@@ -23413,6 +23475,24 @@ export default [
   "titulo": "Gravedad comercial y resistencia multilateral",
   "q": "¿Qué resume la resistencia multilateral entrante?",
   "a": "La dificultad del comprador para abastecerse desde el conjunto de orígenes."
+ },
+ {
+  "id": "25.02#2",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "¿Qué comparación desaparece al incluir un efecto fijo de pareja?",
+  "a": "La variación permanente entre parejas, incluida la distancia invariable."
+ },
+ {
+  "id": "25.02#3",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "¿Por qué agrupar errores por pareja en un panel?",
+  "a": "Los shocks bilaterales pueden persistir entre años. Revisaría además si la política se asigna a un nivel más agregado."
  },
  {
   "id": "25.02#t0",
@@ -23459,6 +23539,50 @@ export default [
   ]
  },
  {
+  "id": "25.02#t2",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "Con enlace exponencial, ¿qué factor produce β = ln(2) en una variable que pasa de cero a uno?",
+  "a": "**2.** La exponencial deshace el logaritmo.",
+  "opciones": [
+   "2",
+   "0,693",
+   "1,693",
+   "0,5"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La exponencial deshace el logaritmo.",
+   "Es el coeficiente.",
+   "Es una aproximación lineal.",
+   "Invierte el cambio."
+  ]
+ },
+ {
+  "id": "25.02#t3",
+  "codigo": "25.02",
+  "bloque": 25,
+  "nivel": 3,
+  "titulo": "Gravedad comercial y resistencia multilateral",
+  "q": "¿Qué tratamiento inicial merece un flujo sin declaración?",
+  "a": "**Verificar cobertura.** Primero hay que clasificar la ausencia.",
+  "opciones": [
+   "Imputar siempre cero",
+   "Duplicar el año previo",
+   "Verificar cobertura",
+   "Aplicar un logaritmo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ausencia de información y de comercio difieren.",
+   "Presupone estabilidad.",
+   "Primero hay que clasificar la ausencia.",
+   "La observación sigue faltando."
+  ]
+ },
+ {
   "id": "25.03#0",
   "codigo": "25.03",
   "bloque": 25,
@@ -23475,6 +23599,24 @@ export default [
   "titulo": "Relación real de intercambio y poder de compra",
   "q": "¿Por qué podría caer la RRI con exportaciones más caras?",
   "a": "Porque los precios de importación aumentan proporcionalmente más."
+ },
+ {
+  "id": "25.03#2",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "¿Qué desaparece algebraicamente al usar Pm como precio común?",
+  "a": "Se cancelan los dos términos de importaciones, valorados con idéntico deflactor."
+ },
+ {
+  "id": "25.03#3",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "¿Cuándo deja de importar la elección del precio común para el saldo corriente deflactado?",
+  "a": "Cuando el saldo nominal es cero, dividirlo por cualquier deflactor positivo sigue dando cero."
  },
  {
   "id": "25.03#t0",
@@ -23521,6 +23663,50 @@ export default [
   ]
  },
  {
+  "id": "25.03#t2",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "Con idénticos deflactores de ambos flujos y ese mismo numerario, ¿qué ganancia de intercambio surge?",
+  "a": "**Cero.** Coinciden las dos medidas del saldo.",
+  "opciones": [
+   "El saldo comercial",
+   "El volumen exportado",
+   "La inflación común",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Puede ser distinto de cero.",
+   "Falta comparar valoraciones.",
+   "Se elimina al deflactar.",
+   "Coinciden las dos medidas del saldo."
+  ]
+ },
+ {
+  "id": "25.03#t3",
+  "codigo": "25.03",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Relación real de intercambio y poder de compra",
+  "q": "¿Qué mide X/Pm si X son ventas nominales?",
+  "a": "**Capacidad de compra exterior.** Se expresa en la cesta importada.",
+  "opciones": [
+   "El volumen físico vendido",
+   "Capacidad de compra exterior",
+   "La tasa de cobertura",
+   "El deflactor nacional"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Requeriría Px.",
+   "Se expresa en la cesta importada.",
+   "Necesita compras nominales.",
+   "Es un nivel real."
+  ]
+ },
+ {
   "id": "25.04#0",
   "codigo": "25.04",
   "bloque": 25,
@@ -23537,6 +23723,24 @@ export default [
   "titulo": "Balanza de pagos y discrepancia estadística",
   "q": "¿Qué saldo resulta si CC = −4 y CK = 6?",
   "a": "Una capacidad de financiación de 2 por la vía no financiera."
+ },
+ {
+  "id": "25.04#2",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "¿Qué información buscarías ante residuos mensuales opuestos?",
+  "a": "Fechas de devengo y cobro, créditos comerciales y desfases de incorporación de las fuentes."
+ },
+ {
+  "id": "25.04#3",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "¿Por qué un cobro exterior puede dejar CF sin cambios?",
+  "a": "Un aumento de depósitos puede compensar exactamente la reducción de otro activo exterior."
  },
  {
   "id": "25.04#t0",
@@ -23583,6 +23787,50 @@ export default [
   ]
  },
  {
+  "id": "25.04#t2",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "Se añade una exportación de 7 ya recogida en CF. ¿Cómo varía EO?",
+  "a": "**Disminuye en 7.** Se resta la corrección corriente.",
+  "opciones": [
+   "Aumenta en 7",
+   "Permanece fijo",
+   "Disminuye en 7",
+   "Disminuye en 14"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La revisión es corriente.",
+   "Solo cambiaría así con contrapartida simultánea.",
+   "Se resta la corrección corriente.",
+   "La venta se registra una sola vez."
+  ]
+ },
+ {
+  "id": "25.04#t3",
+  "codigo": "25.04",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Balanza de pagos y discrepancia estadística",
+  "q": "¿Qué instrumento nace al vender a un no residente con pago aplazado por el proveedor?",
+  "a": "**Crédito comercial.** Existe un derecho de cobro.",
+  "opciones": [
+   "Crédito comercial",
+   "Inversión de cartera en acciones",
+   "Transferencia de capital",
+   "Activo de reserva oficial"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Existe un derecho de cobro.",
+   "No se adquiere capital.",
+   "Hay contraprestación.",
+   "Es un crédito privado."
+  ]
+ },
+ {
   "id": "25.05#0",
   "codigo": "25.05",
   "bloque": 25,
@@ -23599,6 +23847,24 @@ export default [
   "titulo": "Posición de inversión internacional y riesgo de valoración",
   "q": "¿Qué riesgo oculta una PIIN nula?",
   "a": "Puede haber deuda a corto plazo respaldada por activos ilíquidos a largo plazo."
+ },
+ {
+  "id": "25.05#2",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "¿Por qué un activo puede revalorizarse sin ingreso financiero nuevo?",
+  "a": "La cotización cambia el valor del saldo existente. La variación por precio o divisa se separa de las transacciones."
+ },
+ {
+  "id": "25.05#3",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "¿Qué omite la exposición neta agregada por moneda?",
+  "a": "Los vencimientos y la distribución entre sectores. Dos posiciones opuestas pueden pertenecer a unidades sin acceso mutuo a liquidez."
  },
  {
   "id": "25.05#t0",
@@ -23645,6 +23911,50 @@ export default [
   ]
  },
  {
+  "id": "25.05#t2",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "Un activo en divisa sube un 10 % y la divisa otro 10 % en euros. ¿Cuánto sube su valor en euros?",
+  "a": "**21 %.** El factor es 1,1 al cuadrado.",
+  "opciones": [
+   "20 %",
+   "21 %",
+   "1 %",
+   "0 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Falta el producto cruzado.",
+   "El factor es 1,1 al cuadrado.",
+   "Es solo la interacción.",
+   "Ambos cambios se refuerzan."
+  ]
+ },
+ {
+  "id": "25.05#t3",
+  "codigo": "25.05",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Posición de inversión internacional y riesgo de valoración",
+  "q": "Si el PIB nominal crece y la PIIN negativa queda fija, su ratio sobre PIB…",
+  "a": "**Se acerca a cero.** Cae la magnitud relativa.",
+  "opciones": [
+   "Se hace más negativa",
+   "Se vuelve positiva",
+   "Permanece constante",
+   "Se acerca a cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La base aumenta.",
+   "El signo se conserva.",
+   "Cambió el denominador.",
+   "Cae la magnitud relativa."
+  ]
+ },
+ {
   "id": "25.06#0",
   "codigo": "25.06",
   "bloque": 25,
@@ -23661,6 +23971,24 @@ export default [
   "titulo": "Tipo de cambio efectivo real y competitividad",
   "q": "¿Qué significa un aumento según esta convención?",
   "a": "Una apreciación efectiva que encarece relativamente los productos nacionales con el deflactor elegido."
+ },
+ {
+  "id": "25.06#2",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "¿Qué ocurre si inviertes la cotización sin cambiar la fórmula?",
+  "a": "Cambias el signo del componente nominal. Debes invertir también el uso del factor para conservar la convención."
+ },
+ {
+  "id": "25.06#3",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "¿Para qué incorporar terceros mercados en los pesos?",
+  "a": "Dos productores pueden competir intensamente en un destino aunque comercien poco entre ellos."
  },
  {
   "id": "25.06#t0",
@@ -23707,6 +24035,50 @@ export default [
   ]
  },
  {
+  "id": "25.06#t2",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "Con pesos normalizados, ¿qué coeficiente recibe la inflación nacional común en la suma logarítmica?",
+  "a": "**Uno.** Los pesos suman uno.",
+  "opciones": [
+   "Uno",
+   "El número de socios",
+   "Cero",
+   "El mayor peso"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Los pesos suman uno.",
+   "Duplicaría la inflación común.",
+   "Solo se anula con idéntica inflación externa.",
+   "Todos participan."
+  ]
+ },
+ {
+  "id": "25.06#t3",
+  "codigo": "25.06",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Tipo de cambio efectivo real y competitividad",
+  "q": "¿Qué factor bilateral compensa exactamente a 1,25 con pesos iguales?",
+  "a": "**0,80.** Su producto es uno.",
+  "opciones": [
+   "0,75",
+   "1,25",
+   "0,80",
+   "0,25"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Compensa diferencias aritméticas.",
+   "Refuerza la variación.",
+   "Su producto es uno.",
+   "Es la subida del primer factor."
+  ]
+ },
+ {
   "id": "25.07#0",
   "codigo": "25.07",
   "bloque": 25,
@@ -23723,6 +24095,24 @@ export default [
   "titulo": "Moneda de facturación y transmisión cambiaria",
   "q": "¿Por qué el consumidor puede observar un aumento menor?",
   "a": "El precio final puede incluir distribución local con precio estable y ajustes de margen."
+ },
+ {
+  "id": "25.07#2",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "¿Por qué la procedencia geográfica predice mal la exposición cambiaria?",
+  "a": "Un proveedor puede facturar en la moneda del cliente o en una tercera moneda."
+ },
+ {
+  "id": "25.07#3",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "¿Cómo separar el efecto de una cobertura financiera?",
+  "a": "Registraría el coste comercial y el resultado del instrumento por separado, con importes y vencimientos compatibles."
  },
  {
   "id": "25.07#t0",
@@ -23769,6 +24159,50 @@ export default [
   ]
  },
  {
+  "id": "25.07#t2",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "Si las importaciones pesan el 40 % del coste y la mitad se factura en dólares, ¿qué parte del coste queda expuesta al dólar?",
+  "a": "**20 %.** Multiplica ambas proporciones.",
+  "opciones": [
+   "40 %",
+   "50 %",
+   "90 %",
+   "20 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Incluye otras monedas.",
+   "Es la proporción dentro de las compras externas.",
+   "Las cuotas están anidadas.",
+   "Multiplica ambas proporciones."
+  ]
+ },
+ {
+  "id": "25.07#t3",
+  "codigo": "25.07",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Moneda de facturación y transmisión cambiaria",
+  "q": "Si se repercute todo el incremento monetario del coste a igual volumen, ¿qué queda constante?",
+  "a": "**El margen en euros por unidad.** Precio y coste aumentan por igual.",
+  "opciones": [
+   "El precio final",
+   "El margen en euros por unidad",
+   "El margen porcentual sobre ventas",
+   "La factura en moneda nacional"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Aumenta con el coste.",
+   "Precio y coste aumentan por igual.",
+   "Cambia su denominador.",
+   "Es el origen del incremento."
+  ]
+ },
+ {
   "id": "25.08#0",
   "codigo": "25.08",
   "bloque": 25,
@@ -23785,6 +24219,24 @@ export default [
   "titulo": "Protección efectiva y aranceles sobre insumos",
   "q": "¿Por qué puede ser extrema la tasa?",
   "a": "Un valor añadido inicial pequeño amplifica cualquier cambio absoluto."
+ },
+ {
+  "id": "25.08#2",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "¿Qué cambia si se devuelve todo el derecho de un componente?",
+  "a": "Su carga efectiva se anula bajo devolución completa sin costes ni retrasos. Baja el arancel final neutral."
+ },
+ {
+  "id": "25.08#3",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "¿Por qué se exige valor añadido inicial positivo para esta interpretación?",
+  "a": "Con base cero la tasa no existe y con base negativa se invierte la lectura del signo."
  },
  {
   "id": "25.08#t0",
@@ -23831,6 +24283,50 @@ export default [
   ]
  },
  {
+  "id": "25.08#t2",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "Un insumo pesa 60 % del precio mundial y paga 10 %. Si es el único, ¿cuál es el arancel final neutral?",
+  "a": "**6 %.** La carga es 0,6 por 0,1.",
+  "opciones": [
+   "10 %",
+   "4 %",
+   "6 %",
+   "16 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es el arancel del insumo.",
+   "Pondera por la cuota de VAB.",
+   "La carga es 0,6 por 0,1.",
+   "No se suman los porcentajes."
+  ]
+ },
+ {
+  "id": "25.08#t3",
+  "codigo": "25.08",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Protección efectiva y aranceles sobre insumos",
+  "q": "¿Qué aumenta al reducirse el VAB inicial manteniendo fija una ganancia positiva en euros?",
+  "a": "**La tasa efectiva.** Se divide por una base menor.",
+  "opciones": [
+   "La tasa efectiva",
+   "El arancel legal necesariamente",
+   "La ganancia monetaria",
+   "El número de insumos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se divide por una base menor.",
+   "Puede seguir igual.",
+   "Se ha mantenido fija.",
+   "No se deduce."
+  ]
+ },
+ {
   "id": "25.09#0",
   "codigo": "25.09",
   "bloque": 25,
@@ -23847,6 +24343,24 @@ export default [
   "titulo": "La OMC y la medición de barreras arancelarias",
   "q": "¿Qué información exige una preferencia?",
   "a": "Origen acreditado, producto y reglas del acuerdo aplicable."
+ },
+ {
+  "id": "25.09#2",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "¿Qué comparabilidad exige una cesta fija entre dos nomenclaturas?",
+  "a": "Una correspondencia de líneas y una regla explícita para aperturas, fusiones y productos nuevos."
+ },
+ {
+  "id": "25.09#3",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "¿Por qué varía el equivalente porcentual de un derecho fijo por kilo?",
+  "a": "Su denominador es el precio por kilo. Al bajar el precio, aumenta la carga relativa del mismo derecho."
  },
  {
   "id": "25.09#t0",
@@ -23893,6 +24407,50 @@ export default [
   ]
  },
  {
+  "id": "25.09#t2",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "¿Qué media puede dejar de reflejar una línea prohibitiva sin compras?",
+  "a": "**La de pesos corrientes.** La línea recibe peso cero.",
+  "opciones": [
+   "La simple con todas las líneas",
+   "La de pesos corrientes",
+   "La de pesos iniciales positivos",
+   "La media simple de techos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Cada línea conserva su peso.",
+   "La línea recibe peso cero.",
+   "La línea sigue ponderando.",
+   "Usa compromisos y no flujos."
+  ]
+ },
+ {
+  "id": "25.09#t3",
+  "codigo": "25.09",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "La OMC y la medición de barreras arancelarias",
+  "q": "Un derecho de 2 euros por kilo sobre un valor de 8 euros por kilo equivale a…",
+  "a": "**25 %.** Se divide dos entre ocho.",
+  "opciones": [
+   "4 %",
+   "16 %",
+   "20 %",
+   "25 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte el cociente.",
+   "Multiplica magnitudes.",
+   "Usa el precio con derecho incluido.",
+   "Se divide dos entre ocho."
+  ]
+ },
+ {
   "id": "25.10#0",
   "codigo": "25.10",
   "bloque": 25,
@@ -23909,6 +24467,24 @@ export default [
   "titulo": "Geopolítica económica y seguridad de suministro",
   "q": "¿Por qué conviene estudiar cada producto crítico?",
   "a": "Un componente barato pero imprescindible puede quedar oculto en la cifra total de compras."
+ },
+ {
+  "id": "25.10#2",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "¿Qué información permite estimar el máximo déficit acumulado?",
+  "a": "Consumo, entregas, existencias iniciales y límites de retirada por día, junto con los plazos de reposición."
+ },
+ {
+  "id": "25.10#3",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "¿Qué error supone sumar los volúmenes expuestos a dos estrechos consecutivos?",
+  "a": "Se contarían dos veces las cargas que atraviesan ambos. Hay que restar su intersección."
  },
  {
   "id": "25.10#t0",
@@ -23955,6 +24531,50 @@ export default [
   ]
  },
  {
+  "id": "25.10#t2",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "Al agrupar dos cuotas positivas en una ruta común, el HHI…",
+  "a": "**Aumenta.** Aparece el término cruzado positivo.",
+  "opciones": [
+   "Aumenta",
+   "Disminuye siempre",
+   "Sigue igual",
+   "Se hace necesariamente uno"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Aparece el término cruzado positivo.",
+   "Hay menos grupos independientes.",
+   "Cambian los cuadrados.",
+   "Puede haber otras rutas."
+  ]
+ },
+ {
+  "id": "25.10#t3",
+  "codigo": "25.10",
+  "bloque": 25,
+  "nivel": 4,
+  "titulo": "Geopolítica económica y seguridad de suministro",
+  "q": "Si el déficit acumulado llega a 70 y termina en 40, ¿qué reserva mínima evita faltantes con retirada libre y máximo acumulado de 70?",
+  "a": "**Setenta.** Cubre el máximo de la trayectoria.",
+  "opciones": [
+   "Cuarenta",
+   "Treinta",
+   "Setenta",
+   "Ciento diez"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Solo cubre el saldo final.",
+   "Es la recuperación posterior.",
+   "Cubre el máximo de la trayectoria.",
+   "Suma saldos acumulados."
+  ]
+ },
+ {
   "id": "26.01#0",
   "codigo": "26.01",
   "bloque": 26,
@@ -23971,6 +24591,24 @@ export default [
   "titulo": "Cartera de mínima varianza y restricciones",
   "q": "¿Cuándo es igualitario el reparto óptimo interior?",
   "a": "Cuando las varianzas coinciden y la diferencia de rendimientos tiene varianza positiva."
+ },
+ {
+  "id": "26.01#2",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "¿Cuándo deja de ser único el mínimo de dos activos con inversión total?",
+  "a": "Si la varianza de su diferencia es cero, la volatilidad es independiente de los pesos."
+ },
+ {
+  "id": "26.01#3",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "¿Qué comprobarías si dos estimaciones dan pesos muy distintos y riesgos casi iguales?",
+  "a": "Examinaría la curvatura D y la incertidumbre de la covarianza. Una función casi plana admite soluciones cercanas en riesgo."
  },
  {
   "id": "26.01#t0",
@@ -24017,6 +24655,50 @@ export default [
   ]
  },
  {
+  "id": "26.01#t2",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "Con D constante y positiva, si se duplica la distancia al óptimo, el exceso de varianza…",
+  "a": "**Se cuadruplica.** El cuadrado de dos es cuatro.",
+  "opciones": [
+   "Se duplica",
+   "Se mantiene fijo",
+   "Se cuadruplica",
+   "Se reduce a la mitad"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La penalización es cuadrática.",
+   "Aumenta la distancia.",
+   "El cuadrado de dos es cuatro.",
+   "Se ha alejado del mínimo."
+  ]
+ },
+ {
+  "id": "26.01#t3",
+  "codigo": "26.01",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Cartera de mínima varianza y restricciones",
+  "q": "El óptimo libre es −0,2 y la banda permitida es de 0,1 a 0,6. ¿Qué peso minimiza la varianza con D positiva?",
+  "a": "**0,1.** Es el borde más cercano.",
+  "opciones": [
+   "0,1",
+   "0",
+   "0,6",
+   "−0,2"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es el borde más cercano.",
+   "Está fuera de la banda.",
+   "Es el extremo más alejado.",
+   "Incumple la restricción."
+  ]
+ },
+ {
   "id": "26.02#0",
   "codigo": "26.02",
   "bloque": 26,
@@ -24033,6 +24715,24 @@ export default [
   "titulo": "Contribuciones al riesgo y descomposición de Euler",
   "q": "¿Qué pasa si σ es cero?",
   "a": "La división por σ no está definida. Debe estudiarse la cartera sin esa fórmula."
+ },
+ {
+  "id": "26.02#2",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "¿Por qué contribuciones iguales no implican mínimo de varianza?",
+  "a": "Igualar productos de peso por derivada no equivale a igualar las propias derivadas salvo casos particulares."
+ },
+ {
+  "id": "26.02#3",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "¿Cuándo puede sumar más de 100 % el reparto entre los componentes positivos?",
+  "a": "Cuando otros componentes aportan riesgo negativo y compensan el exceso."
  },
  {
   "id": "26.02#t0",
@@ -24079,6 +24779,50 @@ export default [
   ]
  },
  {
+  "id": "26.02#t2",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "¿Qué igualdad caracteriza un óptimo interior de mínima volatilidad positiva con presupuesto fijo?",
+  "a": "**Marginales iguales.** Un intercambio no mejora a primer orden.",
+  "opciones": [
+   "Pesos idénticos",
+   "Marginales iguales",
+   "Covarianzas entre activos nulas",
+   "Contribuciones iguales"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Las varianzas pueden diferir.",
+   "Un intercambio no mejora a primer orden.",
+   "La correlación puede ser positiva.",
+   "Es otro criterio."
+  ]
+ },
+ {
+  "id": "26.02#t3",
+  "codigo": "26.02",
+  "bloque": 26,
+  "nivel": 3,
+  "titulo": "Contribuciones al riesgo y descomposición de Euler",
+  "q": "Si un activo largo tiene covarianza negativa con la cartera, su contribución de Euler es…",
+  "a": "**Negativa.** El denominador es positivo.",
+  "opciones": [
+   "Positiva por ser largo",
+   "Siempre nula",
+   "Igual a su volatilidad propia",
+   "Negativa"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Importa la covarianza.",
+   "El peso es positivo.",
+   "Falta la dependencia.",
+   "El denominador es positivo."
+  ]
+ },
+ {
   "id": "26.03#0",
   "codigo": "26.03",
   "bloque": 26,
@@ -24095,6 +24839,24 @@ export default [
   "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
   "q": "¿Qué limita la simulación histórica?",
   "a": "Los escenarios disponibles pueden no representar el régimen futuro o crisis aún no observadas."
+ },
+ {
+  "id": "26.03#2",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "¿Cómo influye repetir toda la muestra dos veces sobre el ES empírico?",
+  "a": "No altera la distribución empírica. El peso de cada observación original se reparte entre dos copias."
+ },
+ {
+  "id": "26.03#3",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "¿Qué riesgo de interpretación aparece con menos de una observación de cola?",
+  "a": "El máximo domina ambas medidas. La muestra no informa sobre la gravedad de pérdidas aún mayores."
  },
  {
   "id": "26.03#t0",
@@ -24141,6 +24903,50 @@ export default [
   ]
  },
  {
+  "id": "26.03#t2",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "Con 250 observaciones al 99 %, ¿qué fracción de la tercera peor pérdida entra en el ES?",
+  "a": "**La mitad.** La masa es 2,5.",
+  "opciones": [
+   "La mitad",
+   "La totalidad",
+   "Ninguna",
+   "La cuarta parte"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La masa es 2,5.",
+   "Sobraría media observación.",
+   "Faltaría media observación.",
+   "La fracción es 0,5."
+  ]
+ },
+ {
+  "id": "26.03#t3",
+  "codigo": "26.03",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "VaR histórico y pérdida esperada en la cola (ES)",
+  "q": "¿Qué magnitud conserva la integración fraccionaria ante empates?",
+  "a": "**La probabilidad de cola.** Suma exactamente 1 menos la confianza.",
+  "opciones": [
+   "El número de pérdidas estrictas",
+   "La media sin ponderar de todos los empates",
+   "La probabilidad de cola",
+   "El peor valor como única referencia"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Depende de los empates.",
+   "Su masa puede ser excesiva.",
+   "Suma exactamente 1 menos la confianza.",
+   "Solo domina en colas muy cortas."
+  ]
+ },
+ {
   "id": "26.04#0",
   "codigo": "26.04",
   "bloque": 26,
@@ -24157,6 +24963,24 @@ export default [
   "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
   "q": "¿Por qué evitar horizontes solapados al aplicar la prueba simple?",
   "a": "Compartir días entre pérdidas puede inducir dependencia incluso si los retornos diarios son independientes."
+ },
+ {
+  "id": "26.04#2",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "¿Cómo puede afectar la última observación al cálculo de transiciones?",
+  "a": "Puede ser el destino de un par y contribuir al recuento total, pero no inicia un par adicional."
+ },
+ {
+  "id": "26.04#3",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "¿Por qué el solapamiento de ventanas merece atención aun con pérdidas diarias distintas?",
+  "a": "Los umbrales de días contiguos se estiman con muchas observaciones comunes y pueden compartir errores de estimación."
  },
  {
   "id": "26.04#t0",
@@ -24203,6 +25027,50 @@ export default [
   ]
  },
  {
+  "id": "26.04#t2",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "Si una excepción solo aparece el último día, ¿cómo estimas la tasa tras excepción?",
+  "a": "**Queda indefinida.** El denominador es cero.",
+  "opciones": [
+   "Cero",
+   "Uno",
+   "La frecuencia nominal",
+   "Queda indefinida"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No hay observaciones posteriores.",
+   "El último día no tiene sucesor.",
+   "Es un supuesto externo.",
+   "El denominador es cero."
+  ]
+ },
+ {
+  "id": "26.04#t3",
+  "codigo": "26.04",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Validación retrospectiva del VaR y prueba de Kupiec",
+  "q": "¿Cuántas parejas consecutivas hay en 250 días sin huecos?",
+  "a": "**249.** Cada día desde el segundo cierra un par.",
+  "opciones": [
+   "250",
+   "249",
+   "125",
+   "248"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El primero no tiene predecesor incluido.",
+   "Cada día desde el segundo cierra un par.",
+   "Las parejas se solapan.",
+   "Solo se pierde una transición."
+  ]
+ },
+ {
   "id": "26.05#0",
   "codigo": "26.05",
   "bloque": 26,
@@ -24219,6 +25087,24 @@ export default [
   "titulo": "Volatilidad condicional y modelos GARCH",
   "q": "¿Qué ocurre si α + β alcanza uno con ω positiva?",
   "a": "La fórmula de varianza incondicional finita deja de ser aplicable."
+ },
+ {
+  "id": "26.05#2",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "¿Qué representa la semivida de una desviación de varianza con 0 < ρ < 1?",
+  "a": "El número de pasos ln(0,5)/ln(ρ) que reduce a la mitad la desviación prevista respecto del nivel de largo plazo."
+ },
+ {
+  "id": "26.05#3",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "¿Por qué no se suman directamente las volatilidades diarias?",
+  "a": "Con covarianzas nulas se suman las varianzas. Sumar desviaciones típicas supondría comovimiento positivo perfecto."
  },
  {
   "id": "26.05#t0",
@@ -24265,6 +25151,50 @@ export default [
   ]
  },
  {
+  "id": "26.05#t2",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "Si ρ = 0,5, h₁ = 8 y v = 4, ¿cuál es la segunda previsión?",
+  "a": "**Seis.** Se suma la mitad de la brecha al nivel de largo plazo.",
+  "opciones": [
+   "Ocho",
+   "Cuatro",
+   "Seis",
+   "Dos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Eso mantendría la brecha.",
+   "Aún queda la mitad de la brecha.",
+   "Se suma la mitad de la brecha al nivel de largo plazo.",
+   "Es la brecha prevista."
+  ]
+ },
+ {
+  "id": "26.05#t3",
+  "codigo": "26.05",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad condicional y modelos GARCH",
+  "q": "¿Qué debe incorporarse al agregar rendimientos con autocovarianzas no nulas?",
+  "a": "**Las covarianzas cruzadas.** Entran dos veces por pareja.",
+  "opciones": [
+   "Las covarianzas cruzadas",
+   "Solo el último retorno",
+   "La media de las desviaciones",
+   "La mayor volatilidad"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Entran dos veces por pareja.",
+   "Omitiría días anteriores.",
+   "No recoge dependencia.",
+   "No determina la suma."
+  ]
+ },
+ {
   "id": "26.06#0",
   "codigo": "26.06",
   "bloque": 26,
@@ -24281,6 +25211,24 @@ export default [
   "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
   "q": "¿Qué comparación introduce una opción americana?",
   "a": "En cada nodo admisible se elige el mayor valor entre ejercicio inmediato y continuación."
+ },
+ {
+  "id": "26.06#2",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "¿Por qué la prima americana no puede ser menor que la europea equivalente?",
+  "a": "El conjunto de decisiones incluye esperar hasta vencimiento, reproduciendo la regla europea."
+ },
+ {
+  "id": "26.06#3",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "¿Qué ocurre con la réplica cuando se ejerce antes?",
+  "a": "La posición debe liquidarse para satisfacer el pago inmediato. Deja de financiar los pagos de nodos posteriores."
  },
  {
   "id": "26.06#t0",
@@ -24327,6 +25275,50 @@ export default [
   ]
  },
  {
+  "id": "26.06#t2",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "Si continuar vale 7 y ejercer paga 9 en un nodo intermedio, ¿qué valor americano se usa al retroceder?",
+  "a": "**Nueve.** Es el máximo disponible.",
+  "opciones": [
+   "Siete",
+   "Dieciséis",
+   "Dos",
+   "Nueve"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Omite la decisión de ejercicio.",
+   "Son alternativas excluyentes.",
+   "Es la ventaja de ejercer.",
+   "Es el máximo disponible."
+  ]
+ },
+ {
+  "id": "26.06#t3",
+  "codigo": "26.06",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración binomial y probabilidades neutrales al riesgo",
+  "q": "¿Qué se descuenta al retroceder un periodo?",
+  "a": "**La media neutral de sucesores.** Los valores se reciben un periodo después.",
+  "opciones": [
+   "El ejercicio inmediato",
+   "La media neutral de sucesores",
+   "El precio actual del subyacente",
+   "La probabilidad física de subida"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Ya está valorado en el nodo.",
+   "Los valores se reciben un periodo después.",
+   "Ya es contemporáneo.",
+   "No es un flujo."
+  ]
+ },
+ {
   "id": "26.07#0",
   "codigo": "26.07",
   "bloque": 26,
@@ -24343,6 +25335,24 @@ export default [
   "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
   "q": "¿Qué sensibilidad mide los cambios de volatilidad implícita?",
   "a": "La vega. Hay que declarar si se expresa por unidad de volatilidad o por punto porcentual."
+ },
+ {
+  "id": "26.07#2",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "¿Por qué movimientos opuestos pueden producir el mismo resultado local y deltas finales diferentes?",
+  "a": "Gamma multiplica el cuadrado en el resultado, pero el cambio firmado en la derivada."
+ },
+ {
+  "id": "26.07#3",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "¿Qué falta si la volatilidad implícita también varía?",
+  "a": "La contribución de vega y, a mayor precisión, la curvatura en volatilidad y los términos cruzados."
  },
  {
   "id": "26.07#t0",
@@ -24389,6 +25399,50 @@ export default [
   ]
  },
  {
+  "id": "26.07#t2",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "Con gamma positiva y theta negativa, ¿qué domina si el precio queda inmóvil y la volatilidad no cambia?",
+  "a": "**El coste temporal.** El término cuadrático se anula.",
+  "opciones": [
+   "El coste temporal",
+   "Una ganancia de gamma",
+   "El ajuste por vega",
+   "El coste de comprar acciones nuevas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El término cuadrático se anula.",
+   "Necesita movimiento.",
+   "La volatilidad es fija.",
+   "No se ha especificado reajuste."
+  ]
+ },
+ {
+  "id": "26.07#t3",
+  "codigo": "26.07",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Sensibilidades de una opción y cobertura delta-gamma",
+  "q": "Vega vale 15 euros por punto de volatilidad. Si esta pasa del 19 al 22 %, ¿cuánto aporta a primer orden?",
+  "a": "**45 euros.** Son tres puntos por quince.",
+  "opciones": [
+   "0,45 euros",
+   "15 euros",
+   "45 euros",
+   "330 euros"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Usa una escala incompatible.",
+   "Es el efecto de un punto.",
+   "Son tres puntos por quince.",
+   "Usa el nivel final completo."
+  ]
+ },
+ {
   "id": "26.08#0",
   "codigo": "26.08",
   "bloque": 26,
@@ -24405,6 +25459,24 @@ export default [
   "titulo": "Volatilidad implícita y búsqueda por bisección",
   "q": "¿Qué hace una vega reducida?",
   "a": "Aumenta la sensibilidad de la volatilidad inferida a pequeños errores de cotización."
+ },
+ {
+  "id": "26.08#2",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "¿Por qué un error de precio pequeño puede esconder una gran diferencia de volatilidad?",
+  "a": "Con vega cercana a cero, el precio cambia muy poco a lo largo de un intervalo amplio de volatilidades."
+ },
+ {
+  "id": "26.08#3",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "¿Qué comprobarías si la cotización compradora queda por debajo del valor mínimo teórico?",
+  "a": "Sincronización de precios, dividendos, vencimiento, reglas de ejercicio y unidades antes de intentar invertirla."
  },
  {
   "id": "26.08#t0",
@@ -24451,6 +25523,50 @@ export default [
   ]
  },
  {
+  "id": "26.08#t2",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "Si la vega local se reduce a la mitad con idéntica horquilla de primas, la anchura implícita linealizada…",
+  "a": "**Se duplica.** Se divide por la mitad de vega.",
+  "opciones": [
+   "Se reduce a la mitad",
+   "Se duplica",
+   "Se conserva",
+   "Se cuadruplica"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La relación es inversa.",
+   "Se divide por la mitad de vega.",
+   "La sensibilidad cambia.",
+   "La aproximación es de primer orden."
+  ]
+ },
+ {
+  "id": "26.08#t3",
+  "codigo": "26.08",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Volatilidad implícita y búsqueda por bisección",
+  "q": "¿Qué error máximo admite el punto medio de un intervalo válido de 0,8 puntos?",
+  "a": "**0,4 puntos.** Es la distancia al extremo.",
+  "opciones": [
+   "0,8 puntos",
+   "1,6 puntos",
+   "0,2 puntos",
+   "0,4 puntos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la anchura completa.",
+   "Duplica la anchura.",
+   "Requeriría un paso adicional.",
+   "Es la distancia al extremo."
+  ]
+ },
+ {
   "id": "26.09#0",
   "codigo": "26.09",
   "bloque": 26,
@@ -24467,6 +25583,24 @@ export default [
   "titulo": "Valoración por Monte Carlo y variables antitéticas",
   "q": "¿Cuándo aporta poco la pareja antitética?",
   "a": "Si los pagos de los dos miembros apenas tienen correlación negativa. Con correlación positiva puede empeorar la precisión."
+ },
+ {
+  "id": "26.09#2",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "¿Qué ocurre si usas una esperanza de control equivocada?",
+  "a": "El ajuste deja de estar centrado. El sesgo es b por la diferencia entre la esperanza usada y la verdadera."
+ },
+ {
+  "id": "26.09#3",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "¿Qué ventaja ofrece separar la muestra piloto?",
+  "a": "Permite tratar el coeficiente estimado como fijo al evaluar los nuevos pagos y evita reutilizar su ruido para ajustar la media."
  },
  {
   "id": "26.09#t0",
@@ -24513,6 +25647,50 @@ export default [
   ]
  },
  {
+  "id": "26.09#t2",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "Con correlación de 0,8, ¿qué proporción de varianza queda tras el control óptimo?",
+  "a": "**36 %.** Uno menos el cuadrado de 0,8.",
+  "opciones": [
+   "80 %",
+   "64 %",
+   "36 %",
+   "20 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la correlación.",
+   "Es la fracción eliminada.",
+   "Uno menos el cuadrado de 0,8.",
+   "Usa la correlación sin cuadrar."
+  ]
+ },
+ {
+  "id": "26.09#t3",
+  "codigo": "26.09",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Valoración por Monte Carlo y variables antitéticas",
+  "q": "¿Qué propiedad debe conocerse del control para centrarlo correctamente?",
+  "a": "**Su esperanza.** Permite crear un término de media cero.",
+  "opciones": [
+   "Su esperanza",
+   "Su máximo observado",
+   "Su mediana muestral",
+   "Su último valor"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Permite crear un término de media cero.",
+   "No determina la media.",
+   "No suele coincidir con la esperanza.",
+   "Es una sola realización."
+  ]
+ },
+ {
   "id": "26.10#0",
   "codigo": "26.10",
   "bloque": 26,
@@ -24529,6 +25707,24 @@ export default [
   "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
   "q": "¿Qué diferencia hay entre probabilidad marginal y condicional de incumplimiento?",
   "a": "La marginal del intervalo equivale a la condicional multiplicada por la probabilidad de sobrevivir hasta su inicio."
+ },
+ {
+  "id": "26.10#2",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "¿Qué transforma una probabilidad de impago condicionada a sobrevivir en masa de primer impago?",
+  "a": "Multiplicarla por la probabilidad de llegar vivo al inicio del intervalo."
+ },
+ {
+  "id": "26.10#3",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "¿Por qué la garantía de ayer puede dejar exposición positiva hoy?",
+  "a": "El contrato puede variar durante el plazo de reposición y pueden existir umbrales, desfases de margen y descuentos de valoración."
  },
  {
   "id": "26.10#t0",
@@ -24572,6 +25768,50 @@ export default [
    "Ignora la garantía.",
    "El máximo entre −20 y cero vale cero.",
    "Toma el valor absoluto del exceso."
+  ]
+ },
+ {
+  "id": "26.10#t2",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "Si la exposición sube justo en los estados con mayor impago, ¿qué suele omitir el producto de medias?",
+  "a": "**Una covarianza positiva.** Aumenta la pérdida conjunta.",
+  "opciones": [
+   "El factor de descuento necesariamente",
+   "La exposición media",
+   "La probabilidad media",
+   "Una covarianza positiva"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Puede incluirse por separado.",
+   "Sí aparece en el producto.",
+   "También está incluida.",
+   "Aumenta la pérdida conjunta."
+  ]
+ },
+ {
+  "id": "26.10#t3",
+  "codigo": "26.10",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de contraparte y ajuste de valoración crediticia",
+  "q": "Con supervivencia inicial del 80 % y probabilidad condicional de impago del 5 %, la masa de primer impago es…",
+  "a": "**4 %.** El producto es 0,8 por 0,05.",
+  "opciones": [
+   "5 %",
+   "4 %",
+   "20 %",
+   "1 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Está condicionada a sobrevivir.",
+   "El producto es 0,8 por 0,05.",
+   "Es la masa previa acumulada.",
+   "Usa como base a quienes ya incumplieron."
   ]
  },
  {

@@ -14,3 +14,8 @@ await writeFile(new URL("../src/avanzado/recursos.js",import.meta.url),
 const tio=await readFile(new URL("tio2022.csv",raiz),"utf8");
 await writeFile(new URL("../src/avanzado/tio2022.js",import.meta.url),
   "// Generado por herramientas/recursos-avanzados.mjs\nexport default "+JSON.stringify(tio)+";\n");
+for(const nombre of ["gas2025","indices1998"]){
+  const serie=await readFile(new URL(nombre+".csv",raiz),"utf8");
+  await writeFile(new URL("../src/avanzado/"+nombre+".js",import.meta.url),
+    "// Generado por herramientas/recursos-avanzados.mjs\nexport default "+JSON.stringify(serie)+";\n");
+}

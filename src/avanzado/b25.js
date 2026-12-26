@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios25.js";
+const temas=[
 {
   titulo: "Balanza comercial y tasa de cobertura",
   nucleo: "¿Puede aumentar el déficit en euros mientras mejora la cobertura de las importaciones?",
@@ -322,3 +323,9 @@ export default [
   ]
 }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

@@ -165,7 +165,25 @@ const io=await import("../src/avanzado/impacto24.js");
 const meses=[...ia.validacion,ia.prueba].flatMap(({k,filas},i)=>
   filas.map(f=>[i===ia.validacion.length?"P":"V",f.mes,k,f.y,f.base,f.pronostico]));
 const pedidos=io.ramas.map(({id},j)=>[id,...io.impacto(j).efectos.map(par=>par[1])]);
-for(const [nombre,{py,R},filas] of [["Viajeros",ia.replica,meses],["TIO",io.replica,pedidos]]){
+const gas=await import("../src/avanzado/datos25.js");
+const riesgo=await import("../src/avanzado/datos26.js");
+const {periodos,reposiciones,reservas,tension,pesos,ventanas,niveles,auditoria}=await import("../src/avanzado/calculos2526.js");
+const cortes=[],sesiones=[];
+for(const periodo of periodos)for(const pais of gas.origenes){
+  if(!pais[periodo])continue;
+  for(const r of reposiciones)for(const d of reservas){
+    const t=tension(gas.origenes,periodo,pais.id,r,d);
+    cortes.push([periodo,pais.id,r,d,t.total,t.hhi,t.efectivos,t.corte,t.alternativa,t.stock,t.falta,t.porcentaje,t.diasMinimos]);
+  }
+}
+for(const w of pesos)for(const m of ventanas)for(const c of niveles){
+  const a=auditoria(riesgo.indices,w,m,c);
+  for(const f of a.filas)sesiones.push([w,m,c,f.sesion,f.perdida,f.umbral,f.es,f.excepcion,a.x,a.maxima,a.lr]);
+}
+for(const [nombre,{py,R},filas] of [
+  ["Viajeros",ia.replica,meses],["TIO",io.replica,pedidos],
+  ["Gas",gas.replica,cortes],["Riesgo",riesgo.replica,sesiones]
+]){
   for(const [cmd,args,input] of [["python3",["-"],py],["Rscript",["--vanilla","-"],R]]){
     const res=spawnSync(cmd,args,{input,encoding:"utf8"});
     assert.equal(res.status,0,res.stderr.slice(-800));

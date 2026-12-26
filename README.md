@@ -25,7 +25,11 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.153 preguntas de test y 1.403 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.193 preguntas de test y 1.443 preguntas abiertas de repaso.
+
+[Economía internacional y geopolítica económica](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/25) incorpora diez seminarios y 30 ejercicios. El [proyecto de suministro de gas](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.10) permite comparar las importaciones españolas de 2025 y diciembre, simular interrupciones y medir la reserva necesaria.
+
+[Finanzas cuantitativas avanzadas](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/26) incorpora diez seminarios y 30 ejercicios. El [proyecto de validación del VaR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.04) permite auditar 500 sesiones para doce combinaciones de cartera, ventana y confianza. Ambos proyectos incluyen datos, R base y Python.
 
 [IA aplicada a la economía](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/22) incluye doce seminarios y 36 ejercicios. En el [proyecto de pasajeros](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/22.10) se elige el número de vecinos en 1957–1958 y se auditan las previsiones de los 24 meses siguientes.
 
