@@ -1,6 +1,7 @@
 /* Ficha 1.03 — Elasticidades y sus aplicaciones. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.03",
   titulo: "Elasticidades y sus aplicaciones",
   nivel: 1,
@@ -272,4 +273,4 @@ export default {
       ],
     },
   ],
-};
+});

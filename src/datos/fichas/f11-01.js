@@ -1,6 +1,7 @@
 /* Ficha 11.01 — De la economía orgánica a la revolución industrial. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.01",
   titulo: "De la economía orgánica a la revolución industrial",
   nivel: 2,
@@ -261,4 +262,4 @@ export default {
       ],
     },
   ],
-};
+});

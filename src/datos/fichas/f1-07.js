@@ -1,6 +1,7 @@
 /* Ficha 1.07 — Numeros indice, tasas de variacion y deflactacion. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.07",
   titulo: "Números índice, tasas de variación y deflactación",
   nivel: 1,
@@ -268,4 +269,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,3 +1,4 @@
+import VerificarCSV from "./VerificarCSV.jsx";
 import React,{useState} from "react";
 import {fmt,van,clu,denton,serie,porAnio} from "../practica.js";
 import {huella,versiones,firmarEjemplo,sellarEjemplo} from "../cripto.js";
@@ -102,6 +103,7 @@ function Criptografia({id}){
     {base&&<div className="resultadoCrypto"><b>{hash?"SHA-256 del original":cif?"Texto cifrado y etiqueta":"Firma del original · ECDSA con SHA-256"}</b><code>{base.vista}</code>
       {salida?.copia&&<><b>SHA-256 de la copia</b><code>{salida.copia}</code></>}</div>}
     <div aria-live="polite">{salida&&<p className="lectura">{salida.texto}</p>}</div>
+    {hash&&<VerificarCSV/>}
   </>;
 }
 export default function Simuladores({id}){

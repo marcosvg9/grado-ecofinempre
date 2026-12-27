@@ -1,6 +1,7 @@
 /* Ficha 1.08 — Modelos economicos: supuestos, causalidad y falsacion. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.08",
   titulo: "Modelos económicos: supuestos, causalidad y falsación",
   nivel: 2,
@@ -260,4 +261,4 @@ export default {
       ],
     },
   ],
-};
+});

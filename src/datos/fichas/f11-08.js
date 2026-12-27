@@ -1,6 +1,7 @@
 /* Ficha 11.08 — Crisis financieras: el patrón que se repite. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.08",
   titulo: "Crisis financieras: el patrón que se repite",
   nivel: 3,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

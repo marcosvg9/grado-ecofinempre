@@ -1,6 +1,7 @@
 /* Ficha 11.03 — Guerras, hiperinflaciones y el final del patrón oro. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.03",
   titulo: "Guerras, hiperinflaciones y el final del patrón oro",
   nivel: 3,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 11.02 — La primera globalización y el patrón oro, 1870-1914. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.02",
   titulo: "La primera globalización y el patrón oro, 1870-1914",
   nivel: 2,
@@ -270,4 +271,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 1.04 — Excedente, eficiencia y analisis de bienestar. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.04",
   titulo: "Excedente, eficiencia y análisis de bienestar",
   nivel: 2,
@@ -260,4 +261,4 @@ export default {
       ],
     },
   ],
-};
+});

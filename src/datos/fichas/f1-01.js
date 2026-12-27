@@ -1,6 +1,7 @@
 /* Ficha 1.01 — Escasez, coste de oportunidad y frontera de posibilidades. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.01",
   titulo: "Escasez, coste de oportunidad y frontera de posibilidades",
   nivel: 1,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

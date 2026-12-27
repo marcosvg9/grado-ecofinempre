@@ -1,6 +1,7 @@
 /* Ficha 1.10 — Economia normativa frente a positiva. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.10",
   titulo: "Economía normativa frente a positiva",
   nivel: 2,
@@ -255,4 +256,4 @@ export default {
       ],
     },
   ],
-};
+});

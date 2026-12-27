@@ -1,6 +1,7 @@
 /* Ficha 11.06 — Petróleo, estanflación y el giro de los ochenta. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.06",
   titulo: "Petróleo, estanflación y el giro de los ochenta",
   nivel: 3,
@@ -267,4 +268,4 @@ export default {
       ],
     },
   ],
-};
+});

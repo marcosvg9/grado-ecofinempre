@@ -1,6 +1,7 @@
 /* Ficha 1.11 — Escuelas heterodoxas y enfoques alternativos. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.11",
   titulo: "Escuelas heterodoxas y enfoques alternativos",
   nivel: 3,
@@ -287,4 +288,4 @@ export default {
       ],
     },
   ],
-};
+});

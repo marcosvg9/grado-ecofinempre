@@ -1,10 +1,11 @@
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
 import { TEMAS } from "../temario.js";
 
 // Misma estructura editorial que el resto del grado, incluidos los dos tipos de repaso.
 export function leccion(codigo, datos) {
   const tema = TEMAS.find(t => t.codigo === codigo);
   const seccion = (titulo, tipo, items) => ({ titulo, contenido: [{ tipo, items }] });
-  return {
+  return ampliarBases({
     codigo, titulo: tema.t, nivel: tema.n, bloque: tema.bloqueNombre,
     tiempo: "35 min", nucleo: datos.nucleo, requiere: datos.requiere, abre: datos.abre,
     secciones: [
@@ -19,5 +20,5 @@ export function leccion(codigo, datos) {
       }))),
       seccion("Para profundizar", "fuentes", datos.fuentes.map(([ref,url,nota])=>({ref,url,nota}))),
     ],
-  };
+  });
 }

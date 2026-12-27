@@ -3,6 +3,9 @@ import { BLOQUES, AREAS, TEMAS, NIVELES } from "../datos/temario.js";
 import { FICHAS } from "../datos/fichas/index.js";
 
 const accesos={
+  1:[["1.03","Medir la elasticidad del consumo"],["1.08","Contrastar una predicción"]],
+  11:[["11.09","Comparar etapas de España"],["11.10","Medir la convergencia"]],
+  19:[["19.01","Comprobar la integridad"],["19.03","Calcular el tamaño de la entrega"]],
   2:[["2.13","Valorar un seguro"],["2.14","Equilibrar dos mercados"]],
   3:[["3.12","Simular consumo y ahorro"],["3.13","Probar la regla de Taylor"]],
   4:[["4.11","Maximizar la verosimilitud"],["4.12","Comparar logit y probit"]],
@@ -78,7 +81,8 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
         {accesos[id].map(([codigo,titulo])=><a key={codigo} href={"#/ficha/"+codigo}>{titulo} →</a>)}
       </div>}
       {[2,3,7,8,15,16].includes(id) && <a className="abrirPractica" href={"#/proyectos/"+({2:"energia",3:"pensiones",7:"valoracion",8:"cartera",15:"prevision",16:"cartera"})[id]}><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyecto de {({2:"transición energética",3:"pensiones",7:"valoración de empresas",8:"gestión de carteras",15:"previsión en tiempo real",16:"gestión de carteras"})[id]} →</b></a>}
-      {[5,6,9,10,12,13,14,17,18].includes(id) && <a className="abrirPractica" href="#/proyectos"><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyectos profesionales →</b></a>}
+      {[1,5,6,9,10,11,12,13,14,17,18].includes(id) && <a className="abrirPractica" href="#/proyectos"><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyectos profesionales →</b></a>}
+      {bloque.id===19 && <a className="abrirPractica" href="#/laboratorio/19.01"><span>3 seminarios · 9 ejercicios de cálculo</span><b>Verificar un CSV del grado →</b></a>}
       {bloque.id===4 && <a className="abrirPractica" href="#/proyectos/pib"><span>12 seminarios · 36 ejercicios de cálculo</span><b>Proyecto profesional del PIB →</b></a>}
       {bloque.id===29 && <a className="abrirPractica" href="#/ficha/29.08"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de emisiones por rama →</b></a>}
       {bloque.id===30 && <a className="abrirPractica" href="#/ficha/30.05"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de proyecciones demográficas →</b></a>}

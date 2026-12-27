@@ -1,6 +1,7 @@
 /* Ficha 11.10 — Divergencia y convergencia: por qué unos países son ricos. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.10",
   titulo: "Divergencia y convergencia: por qué unos países son ricos",
   nivel: 4,
@@ -277,4 +278,4 @@ export default {
       ],
     },
   ],
-};
+});

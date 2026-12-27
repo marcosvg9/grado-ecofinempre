@@ -1,6 +1,7 @@
 /* Ficha 1.02 — Oferta, demanda y equilibrio de mercado. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.02",
   titulo: "Oferta, demanda y equilibrio de mercado",
   nivel: 1,
@@ -263,4 +264,4 @@ export default {
       ],
     },
   ],
-};
+});

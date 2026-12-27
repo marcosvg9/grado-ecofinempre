@@ -1,6 +1,7 @@
 /* Ficha 11.04 — La Gran Depresión: causas, transmisión y respuestas. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.04",
   titulo: "La Gran Depresión: causas, transmisión y respuestas",
   nivel: 2,
@@ -280,4 +281,4 @@ export default {
       ],
     },
   ],
-};
+});

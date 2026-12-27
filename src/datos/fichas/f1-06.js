@@ -1,6 +1,7 @@
 /* Ficha 1.06 — Flujo circular de la renta y agentes economicos. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.06",
   titulo: "Flujo circular de la renta y agentes económicos",
   nivel: 1,
@@ -272,4 +273,4 @@ export default {
       ],
     },
   ],
-};
+});

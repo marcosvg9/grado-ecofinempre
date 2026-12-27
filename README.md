@@ -24,16 +24,21 @@ El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 traba
 
 ## Seminarios con datos y simulación
 
-Los bloques 2 a 10 y 12 a 18 incorporan 187 seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Las 327 fichas reúnen 981 ejercicios de cálculo. Los bloques 1 a 19 incorporan 211 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|
+| Fundamentos | [Elasticidad del aceite](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.03) y [contraste experimental](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.08) |
 | Microeconomía | [Utilidad esperada](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13) y [equilibrio general](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14) |
 | Macroeconomía | [Elección intertemporal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.12) y [modelo neokeynesiano](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.13) |
 | Métodos cuantitativos | [Álgebra, estadística, econometría y series temporales](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/4), [máxima verosimilitud](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) y [logit y probit](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) |
 | Contabilidad nacional | [Empleo](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.15), [cuentas financieras](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/12.11) y [SCN 2025 y propuesta de SEC 2030](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/13.11) |
+| Historia económica | [España desde 1959](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/11.09) y [convergencia](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/11.10) |
 | Derecho de la empresa | [Venta de activos](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/14.04) y [auditoría](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/14.06) |
 | Fiscalidad española | [Mínimo personal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.03) y [prorrata del IVA](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.06) |
+| Criptografía aplicada | [Comprobar un CSV](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/19.01) y [auditar entregas](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/19.02) |
+
+Consulta los [datos y ejercicios de Fundamentos, Historia económica y Criptografía aplicada](practicas/avanzado/FundamentosHistoria.md).
 
 Consulta las [fuentes y supuestos de los 60 ejercicios de Derecho y Fiscalidad](practicas/avanzado/DerechoFiscal.md).
 

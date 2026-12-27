@@ -1,6 +1,7 @@
 /* Ficha 11.05 — Bretton Woods y la edad de oro, 1945-1973. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.05",
   titulo: "Bretton Woods y la edad de oro, 1945-1973",
   nivel: 2,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

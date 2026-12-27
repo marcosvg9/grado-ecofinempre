@@ -1,6 +1,7 @@
 /* Ficha 11.09 — España: del atraso al desarrollismo y la integración europea. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.09",
   titulo: "España: del atraso al desarrollismo y la integración europea",
   nivel: 2,
@@ -268,4 +269,4 @@ export default {
       ],
     },
   ],
-};
+});

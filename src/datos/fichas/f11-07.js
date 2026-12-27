@@ -1,6 +1,7 @@
 /* Ficha 11.07 — La segunda globalización, China y las cadenas de valor. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "11.07",
   titulo: "La segunda globalización, China y las cadenas de valor",
   nivel: 3,
@@ -265,4 +266,4 @@ export default {
       ],
     },
   ],
-};
+});

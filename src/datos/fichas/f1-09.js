@@ -1,6 +1,7 @@
 /* Ficha 1.09 — Historia del pensamiento economico. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.09",
   titulo: "Historia del pensamiento económico",
   nivel: 2,
@@ -231,4 +232,4 @@ export default {
       ],
     },
   ],
-};
+});

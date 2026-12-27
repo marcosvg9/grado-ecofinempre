@@ -1,6 +1,7 @@
 /* Ficha 1.05 — Pensamiento marginal e incentivos. */
 
-export default {
+import {ampliarBases} from "../../avanzado/fundamentosHistoria.js";
+export default ampliarBases({
   codigo: "1.05",
   titulo: "Pensamiento marginal e incentivos",
   nivel: 1,
@@ -254,4 +255,4 @@ export default {
       ],
     },
   ],
-};
+});
