@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from "react";
-import {TALLERES,TALLER,ARCHIVOS,FUENTES,NOTAS,filasCSV,diccionarioINE,resultadoTaller} from "../coyuntura.js";
+import {TALLERES,TALLER,archivoINE,ediciones,compararCNTR,ARCHIVOS,FUENTES,NOTAS,filasCSV,diccionarioINE,resultadoTaller} from "../coyuntura.js";
 import {fmt,numero} from "../practica.js";
 import {TEMAS} from "../datos/temario.js";
 import {Descargar} from "./Controles.jsx";
@@ -9,13 +9,43 @@ const orden=t=>String(t.orden).padStart(2,"0");
 const enlace=t=>inicio+"/"+t.id;
 const descarga=(id,titulo)=> <Descargar nombre={ARCHIVOS[id].nombre} filas={filasCSV(id)}>{titulo} ↓</Descargar>;
 
+function Revisiones(){
+  const periodos=TALLER.pib.controles.find(c=>c.clave==="periodo").valores;
+  const [periodo,cambiar]=useState(periodos[0][0]);
+  const [precision,detallar]=useState(false);
+  const dec=precision?4:1;
+  const filas=compararCNTR(periodo);
+  const mostrar=n=>fmt(Math.abs(n)<.5*10**(-dec)?0:n,dec);
+  return <details className="panelLab revisionEdiciones">
+    <summary>Comparar ediciones de la CNTR · octubre y diciembre de 2026</summary>
+    <div className="lineaLab">
+      <label>Trimestre de comparación <select value={periodo} onChange={e=>cambiar(e.target.value)}>
+        {periodos.map(([p])=><option key={p}>{p}</option>)}
+      </select></label>
+      <label><input type="checkbox" checked={precision} onChange={e=>detallar(e.target.checked)}/> Ver cuatro decimales</label>
+    </div>
+    <div className="tablaLab" tabIndex={0}>
+      <table>
+        <caption>{periodo} · España · Tasas ajustadas de estacionalidad y calendario</caption>
+        <thead><tr><th scope="col">Indicador</th><th scope="col">30 oct. (%)</th><th scope="col">23 dic. (%)</th><th scope="col">Revisión (pp)</th></tr></thead>
+        <tbody>{filas.map(([k,a,b,d])=><tr key={k}><th scope="row">{k}</th><td>{mostrar(a)}</td><td>{mostrar(b)}</td><td>{mostrar(d)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p className="nota">Cada tasa utiliza la base de su propia edición. La revisión se calcula antes de redondear. Por eso puede diferir de la resta de las cifras visibles. Las dos primeras tasas se calculan con los niveles de las tablas 67822 y 67825. Las demás proceden de la tabla 67828.</p>
+    <div className="enlacesCaso">{["octubre","cntr"].map(k=><a key={k} href={FUENTES[k].at(-1).url}>{FUENTES[k].at(-1).titulo} ↗</a>)}</div>
+    <div className="enlacesCaso">{descarga("octubre","CSV de octubre")}{descarga("cntr","CSV de diciembre")}
+      <Descargar nombre={"Revisiones-CNTR-"+periodo} filas={[[periodo,"30/10/2026 (%)","23/12/2026 (%)","Revisión (pp)"],...filas]}>Comparación en CSV ↓</Descargar>
+    </div>
+  </details>;
+}
+
 function Catalogo({historial}){
   const [filtro,setFiltro]=useState("Todos");
   const lista=TALLERES.filter(t=>filtro==="Todos"||t.fuente.includes(filtro));
   const vistos=TALLERES.filter(t=>historial[t.id]);
   const suma=vistos.reduce((s,t)=>s+historial[t.id].mejor,0);
   return <main className="envoltorio laboratorio datos">
-    <div className="lineaLab migasLab"><a href="#/laboratorio">← Laboratorio</a><small>Edición del 23 de diciembre de 2026</small></div>
+    <div className="lineaLab migasLab"><a href="#/laboratorio">← Laboratorio</a><small>CNTR · {ediciones[0][1]}</small></div>
     <div className="cabeceraDatos">
       <div>
         <p className="eyebrow">Economía aplicada · {TALLERES.length} casos</p>
@@ -31,6 +61,7 @@ function Catalogo({historial}){
     <div className="opcionesLab" role="group" aria-label="Filtrar por fuente">
       {["Todos","INE","Eurostat","Banco de España"].map(f=><button key={f} type="button" className="pestana" aria-pressed={filtro===f} data-activo={filtro===f} onClick={()=>setFiltro(f)}>{f}</button>)}
     </div>
+    {["Todos","INE"].includes(filtro)&&<Revisiones/>}
     <div className="listaLabs casosDatos">{lista.map(t=>{
       const h=historial[t.id];
       return <a key={t.id} href={enlace(t)} className="casoLink">
@@ -45,10 +76,10 @@ function Catalogo({historial}){
   </main>;
 }
 
-function Referencias({t}){
+function Referencias({t,edicion}){
   return <details className="fuentesDatos">
     <summary>Fuentes, fechas y descargas</summary>
-    {t.archivos.map(k=><div key={k}>
+    {t.archivos.map(k=>k==="cntr"?archivoINE(edicion):k).map(k=><div key={k}>
       <b>{ARCHIVOS[k].descripcion}</b>
       <p>{NOTAS[k]}</p>
       {FUENTES[k].filter(f=>!f.id||t.tablas.includes(f.id)).map(f=><div key={f.url}>
@@ -57,7 +88,7 @@ function Referencias({t}){
       </div>)}
       <div className="enlacesCaso">
         {descarga(k,ARCHIVOS[k].nombre+".csv")}
-        {k==="cntr"&&<Descargar nombre="Diccionario-INE" filas={diccionarioINE}>Diccionario-INE.csv ↓</Descargar>}
+        {(k==="cntr"||k==="octubre")&&<Descargar nombre="Diccionario-INE" filas={diccionarioINE}>Diccionario-INE.csv ↓</Descargar>}
       </div>
     </div>)}
   </details>;
@@ -71,7 +102,7 @@ function Tabla({caso,t,config}){
     <h2>{caso.titular}</h2>
     <div className="tablaLab">
       <table>
-        <caption>{caso.nota}</caption>
+        <caption>{config.edicion&&<strong>CNTR · {ediciones.find(([id])=>id===config.edicion)[1]}. </strong>}{caso.nota}</caption>
         <thead><tr>{caso.columnas.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>{caso.filas.map(([etiqueta,...valores])=>
           <tr data-elegida={etiqueta===seleccion} key={etiqueta}>
@@ -79,7 +110,7 @@ function Tabla({caso,t,config}){
           </tr>)}</tbody>
       </table>
     </div>
-    <Referencias t={t}/>
+    <Referencias t={t} edicion={config.edicion}/>
   </section>;
 }
 

@@ -1,5 +1,6 @@
 """Tres resultados por caso inicial, en el orden de la aplicación. Python 3."""
 import csv
+import sys
 from pathlib import Path
 
 
@@ -29,7 +30,7 @@ def pib(r):
 
 
 print("caso;resultado1;resultado2;resultado3")
-cntr = {r["periodo"]: r for r in leer("INE-CNTR")}
+cntr = {r["periodo"]: r for r in leer("INE-CNTR-2026-10-30" if "--octubre" in sys.argv[1:] else "INE-CNTR")}
 a, b = cntr["2025T3"], cntr["2026T3"]
 for r in cntr.values():
     assert sum(r[k] for k in "a be f gi j k l mn oq rt".split()) == r["d1"]

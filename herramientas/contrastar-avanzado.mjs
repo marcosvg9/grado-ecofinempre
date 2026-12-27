@@ -254,3 +254,24 @@ for(const [nombre,{py,R},filas] of [
     console.log(cmd+" · "+nombre+" · "+filas.length+" filas coincidentes");
   }
 }
+
+// Los dos programas de coyuntura deben leer el mismo CSV que el selector de la web.
+const {TALLERES}=await import("../src/coyuntura.js");
+const {AVANCE_INE,EDICION_INE}=await import("../src/datos/coyuntura.js");
+for(const edicion of [EDICION_INE,AVANCE_INE]){
+  const opciones=edicion===AVANCE_INE?["--octubre"]:[];
+  for(const [cmd,args] of [["python3",["practicas/datos/resolver.py"]],["Rscript",["--vanilla","practicas/datos/resolver.R"]]]){
+    const res=spawnSync(cmd,[...args,...opciones],{encoding:"utf8"});
+    assert.equal(res.status,0,res.stderr);
+    const filas=res.stdout.trim().split(/\r?\n/).slice(1);
+    assert.equal(filas.length,TALLERES.length);
+    TALLERES.forEach((t,i)=>{
+      const [id,...valores]=filas[i].split(";");
+      assert.equal(id,t.id);
+      const {preguntas}=t.calcular({...t.inicial,edicion});
+      assert.equal(valores.length,preguntas.length);
+      preguntas.forEach(({valor},j)=>assert.ok(Math.abs(+valores[j]-valor)<1e-8,cmd+" "+id+" · "+edicion));
+    });
+    console.log(cmd+" · Datos reales · "+edicion+" · 24 resultados coincidentes");
+  }
+}

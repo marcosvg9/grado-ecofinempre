@@ -1,5 +1,5 @@
 import { fmt } from "./comun.js";
-import { CNTR } from "../datos/coyuntura.js";
+import { CNTR_OCTUBRE as CNTR } from "../datos/coyuntura.js";
 import proyecto, { fuentesCNTR } from "./proyecto21.js";
 
 // Los casos de aula son hipotéticos salvo las filas identificadas de la CNTR.

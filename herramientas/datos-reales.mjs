@@ -11,7 +11,7 @@ const doc=[
   "Edición del "+CONSULTA.split("-").reverse().join("/")+". Los CSV guardan los valores utilizados en los ejercicios. Cada fuente tiene su propio corte. Una descarga posterior desde la web puede incluir revisiones.",
   "Los CSV están en UTF-8 con marca de orden de bytes, campos separados por punto y coma y decimales con coma. Las tasas se expresan en porcentaje. Las diferencias entre tasas se miden en puntos porcentuales.",
   "## Cómo reproducir los resultados",
-  "Ejecuta \`python3 resolver.py\` o \`Rscript --vanilla resolver.R\` en esta carpeta. Cada fila contiene las tres respuestas numéricas del caso inicial en el orden de la pantalla. Los programas conservan la precisión hasta el final. También puedes abrir los CSV con una hoja de cálculo.",
+  "Ejecuta \`python3 resolver.py\` o \`Rscript --vanilla resolver.R\` en esta carpeta. Cada fila contiene las tres respuestas numéricas del caso inicial en el orden de la pantalla. Los programas conservan la precisión hasta el final. Para repetir los casos de octubre usa la opción --octubre. El fichero INE-CNTR.csv contiene diciembre y el fichero INE-CNTR-2026-10-30.csv conserva el avance. También puedes abrir los CSV con una hoja de cálculo.",
   ["| Caso | Selección inicial | Unidades de las tres respuestas |","|---|---|---|",...TALLERES.map(t=>{
     const inicio=t.controles.map(c=>c.valores.find(([k])=>k===t.inicial[c.clave])[1]).join(" · ");
     const unidades=t.calcular(t.inicial).preguntas.map(p=>p.unidad).join(" / ");
@@ -22,7 +22,7 @@ const doc=[
 for(const [k,f] of Object.entries(ARCHIVOS)){
   await escribir(f.nombre+".csv",textoCSV(filasCSV(k),"\n"));
   doc.push("## "+f.nombre+".csv",NOTAS[k]);
-  if(k==="cntr")doc.push("Diccionario-INE.csv identifica las 26 series y sus unidades. Los niveles son nacionales y los agregados de empleo corresponden al total de actividades. La columna servicios incluye de G a T. Para sumar las diez ramas se utilizan sus siete componentes en lugar de sumar dos veces los servicios. El estado se refiere a la edición de cada trimestre.");
+  if(k==="cntr"||k==="octubre")doc.push("Diccionario-INE.csv identifica las 26 series y sus unidades. Los niveles son nacionales y los agregados de empleo corresponden al total de actividades. La columna servicios incluye de G a T. Para sumar las diez ramas se utilizan sus siete componentes en lugar de sumar dos veces los servicios. El estado se refiere a la edición de cada trimestre.");
   for(const fuente of FUENTES[k]){
     doc.push("["+fuente.titulo+"]("+fuente.url+")");
     if(fuente.filtros)doc.push("Filtros de la consulta · "+fuente.filtros+".");

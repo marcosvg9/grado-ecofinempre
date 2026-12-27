@@ -62,8 +62,9 @@ test("Eurostat · mismo periodo entre publicaciones, cambio mensual y diferencia
 test("Banco de España · deuda de cierre, cuatro flujos del INE y cambio de referencia a saldo constante",()=>{
   const [crece,ratio,delta]=valores("deuda");
   cerca(crece,100*11/718);
-  cerca(ratio,41.95075016);
-  cerca(delta,-1.80025906);
+  cerca(ratio,41.94449863);
+  cerca(valores("deuda",{edicion:"2026-10-30"})[1],41.95075016);
+  cerca(delta,-1.80651060);
   cerca(valores("deuda",{sector:1})[1],ratio*1077/729);
   cerca(cuotaFrancesa(240000,20,0),1000);
   valores("euribor").forEach((v,i)=>cerca(v,[109.7,914.03700388,84.61637617][i]));
@@ -75,7 +76,7 @@ function* variantes([c,...otros],config={}){
   for(const [valor] of c.valores)yield* variantes(otros,{...config,[c.clave]:valor});
 }
 
-test("Ocho casos · las 616 combinaciones dan cifras finitas y aceptan la solución redondeada",()=>{
+test("Ocho casos · las 904 combinaciones dan cifras finitas y aceptan la solución redondeada",()=>{
   let total=0;
   assert.equal(TALLERES.length,8);
   for(const t of TALLERES){
@@ -95,7 +96,7 @@ test("Ocho casos · las 616 combinaciones dan cifras finitas y aceptan la soluci
       total++;
     }
   }
-  assert.equal(total,616);
+  assert.equal(total,904);
 });
 
 test("Conjuntos de datos, diccionario y procedencia coinciden con la edición descargable",async()=>{

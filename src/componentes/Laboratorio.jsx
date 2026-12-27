@@ -25,6 +25,7 @@ export function Invitacion({historial,perfil,estudiados}){
     </div>}
     <div className="atajos"><a className="boton" href="#/laboratorio">Abrir laboratorio →</a>
       <a href={ruta?"#/ruta/"+ruta.id:"#/ruta/nivel"}>{ruta?"Mi itinerario":"Prueba de nivel e itinerarios"}</a>
+      <a href="#/proyectos/pib">Proyecto profesional · Prever y revisar el PIB</a>
       <a href="#/laboratorio/datos">Datos reales · INE, Eurostat y Banco de España</a>
       <a href="#/laboratorio/avanzado">Especialización · Simuladores con R y Python</a>
       <a href="#/laboratorio/arlanza">Dirigir Arlanza durante cinco años</a></div>
@@ -154,6 +155,7 @@ export default function Laboratorio({id,historial,anotar,empresa,guardarEmpresa,
     {examen?<Examen anotar={anotar}/>:<>
       <p className="eyebrow">{c.area} · {c.id} · {nivel}</p>
       <h1 className="titular">{c.titulo}</h1>
+      {id==="10.09"&&<div className="enlacesCaso"><a href="#/ficha/10.15">10.15 · Personas, puestos, ETC y horas →</a><a href="#/laboratorio/datos/clu">Calcular el CLU con la CNTR →</a></div>}
       <Simuladores id={id}/>
       <Ejercicio id={id} anotar={anotar}/>
       {rutaPersonal?.tramos.some(([,codigo])=>codigo===id)&&<a href={"#/ruta/"+rutaPersonal.id}>Volver a mi itinerario →</a>}

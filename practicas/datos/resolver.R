@@ -12,7 +12,7 @@ tasa <- function(fin, inicio) 100 * (fin / inicio - 1)
 pib <- function(r) r$d1 + r$ebeMixta + r$netos
 
 cat("caso;resultado1;resultado2;resultado3\n")
-cntr <- leer("INE-CNTR")
+cntr <- leer(if ("--octubre" %in% commandArgs(trailingOnly = TRUE)) "INE-CNTR-2026-10-30" else "INE-CNTR")
 ramas <- c("a", "be", "f", "gi", "j", "k", "l", "mn", "oq", "rt")
 stopifnot(all(rowSums(cntr[ramas]) == cntr$d1), all(pib(cntr) == cntr$pib),
           all(cntr$d11 + cntr$d12 == cntr$d1))

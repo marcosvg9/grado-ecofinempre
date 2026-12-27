@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cargarFicha } from "../src/datos/fichas/index.js";
 import { corregir } from "../src/avanzado/correccion.js";
 import { replica } from "../src/avanzado/replica21.js";
-import { CNTR } from "../src/datos/coyuntura.js";
+import { CNTR_OCTUBRE as CNTR } from "../src/datos/coyuntura.js";
 import temas from "../src/avanzado/b21.js";
 
 test("Corrección numérica con coma, punto, signo, cero y tolerancia de redondeo",()=>{

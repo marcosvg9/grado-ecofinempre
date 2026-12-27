@@ -3,8 +3,8 @@ import { corregir } from "../avanzado/correccion.js";
 
 const formato = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2, useGrouping: false });
 
-function Intento({ caso }) {
-  const [datos, editar] = useState({});
+function Intento({ caso, prefijo, borradores={}, redactar }) {
+  const datos=caso.campos.map((_,i)=>borradores[prefijo+i]??"");
   const [revisado, revisar] = useState(false);
   const [ver, mostrar] = useState(false);
   const estados = caso.campos.map(([,valor], i) => corregir(datos[i] ?? "", valor));
@@ -19,7 +19,7 @@ function Intento({ caso }) {
             <input type="text" inputMode={caso.negativos ? "text" : "decimal"} autoComplete="off"
               aria-invalid={revisado && estados[i] !== "acierto"}
               value={datos[i] ?? ""} onChange={e => {
-                editar({...datos,[i]:e.target.value});
+                redactar(prefijo+i,e.target.value);
                 revisar(false);
               }}/>
             {revisado && <span className={estados[i]}>{estados[i] === "acierto" ? "Correcto" :
@@ -41,15 +41,15 @@ function Intento({ caso }) {
   </>;
 }
 
-export default function Seminario({ casos, codigo }) {
+export default function Seminario({ casos, codigo, borradores, redactar, sinGuardar }) {
   const [indice, elegir] = useState(0);
   return <div className="seminario">
     <div className="accionesTaller" role="group" aria-label="Elige un caso">
       {casos.map(({nombre},i) => <button type="button" className="botonMini" key={nombre}
         aria-pressed={i===indice} onClick={()=>elegir(i)}>{nombre}</button>)}
     </div>
-    <Intento key={codigo+"-"+indice} caso={casos[indice]} />
-    <small>Práctica sin nota. Al cambiar de caso se borran las respuestas del ejercicio.</small>
+    <Intento key={codigo+"-"+indice} caso={casos[indice]} prefijo={codigo+"#s"+indice+"."} borradores={borradores} redactar={redactar} />
+    <small>Práctica sin nota. {sinGuardar?"Respuestas en memoria hasta cerrar.":"Los cálculos de cada caso se guardan con tu progreso."}</small>
   </div>;
 }
 

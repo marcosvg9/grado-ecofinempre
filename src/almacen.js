@@ -1,7 +1,8 @@
 /* Persistencia del progreso en el navegador.
    Una sola clave con todo el estado, para evitar escrituras dispersas. */
 
-import {BLOQUES} from "./datos/temario.js";
+import {hoyISO} from "./repaso.js";
+import {BLOQUES,TEMAS} from "./datos/temario.js";
 import {validarExamenes} from "./evaluacion.js";
 import {TALLER} from "./coyuntura.js";
 import {esEscenario} from "./arlanza.js";
@@ -10,12 +11,40 @@ import { porId } from "./practica.js";
 
 const CLAVE = "grado-autodidacta:v1";
 
+const codigos=new Set(TEMAS.map(t=>t.codigo));
+function validarBorradores(datos){
+  const validos={};
+  let omitidos=0;
+  if(!esObjeto(datos))return {validos,omitidos:1};
+  for(const [id,texto] of Object.entries(datos)){
+    const [codigo]=id.split("#");
+    if(codigos.has(codigo) && /^\d{1,2}\.\d{2}#(?:\d{1,2}|s[0-2]\.\d{1,2})$/.test(id)
+        && typeof texto==="string" && texto.length)validos[id]=texto;
+    else omitidos++;
+  }
+  return {validos,omitidos};
+}
+
+export function editarBorrador(estado,id,texto){
+  const copia={...estado},borradores={...estado.borradores};
+  if(texto)borradores[id]=texto;
+  else delete borradores[id];
+  if(Object.keys(borradores).length)copia.borradores=borradores;
+  else delete copia.borradores;
+  return copia;
+}
+
 export function leerProgreso() {
   try {
     const bruto = localStorage.getItem(CLAVE);
     const base = { estudiados: {}, notas: {}, repaso: {} };
     if(!bruto)return base;
     const estado={ ...base, ...JSON.parse(bruto) };
+    if("borradores" in estado){
+      const {validos}=validarBorradores(estado.borradores);
+      if(Object.keys(validos).length)estado.borradores=validos;
+      else delete estado.borradores;
+    }
     if("examenes" in estado){
       const {validos}=validarExamenes(estado.examenes);
       if(validos.length)estado.examenes=validos;
@@ -58,7 +87,7 @@ export function exportarProgreso(estado) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `progreso-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `progreso-${hoyISO()}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -129,6 +158,11 @@ export function validarProgreso(bruto) {
     practicas[codigo]={intentos,aciertos,ultima,inicio,resultado};
   }
   const extras={};
+  if("borradores" in datos){
+    const {validos,omitidos}=validarBorradores(datos.borradores);
+    descartados+=omitidos;
+    if(Object.keys(validos).length)extras.borradores=validos;
+  }
   if ("examenes" in datos) {
     const revision=validarExamenes(datos.examenes);
     descartados+=revision.descartados;
@@ -177,7 +211,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.examenes) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.examenes) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

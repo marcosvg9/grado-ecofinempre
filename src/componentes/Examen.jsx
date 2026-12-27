@@ -40,7 +40,7 @@ function Configurar({bloqueInicial,iniciar}){
         {BLOQUES.map(b=><option key={b.id} value={b.id}>{b.id} · {b.nombre}</option>)}
       </select>
     </label>
-    <p>{bloque?"Las preguntas se reparten entre las fichas del bloque antes de repetir tema.":`Cada bloque aporta ${cantidad/BLOQUES.length} ${cantidad===BLOQUES.length?"pregunta":"preguntas"}. Puedes examinarte de temas que aún no hayas marcado como estudiados.`}</p>
+    <p>{bloque?"Las preguntas se reparten entre las fichas del bloque antes de repetir tema.":`Cada bloque aporta ${cantidad/BLOQUES.length} ${cantidad===BLOQUES.length?"pregunta":"preguntas"} y pesa un ${(100/BLOQUES.length).toLocaleString("es-ES",{maximumFractionDigits:2})} % de la nota, independientemente de cuántas fichas contenga. Puedes examinarte de temas que aún no hayas marcado como estudiados.`}</p>
     <div className="ajustesEx">
       <label>Preguntas
         <select value={cantidad} onChange={ev=>cambiar(+ev.target.value)}>

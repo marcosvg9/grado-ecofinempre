@@ -129,7 +129,13 @@ navegable. No hay que tocar ningún componente.
 | `preguntas` | autoevaluación con respuesta oculta                        |
 | `fuentes`   | bibliografía comentada                                     |
 
+## Datos reales y ediciones
+
+En [Datos reales](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos) abre «Comparar ediciones de la CNTR». Selecciona un trimestre y consulta las tasas y sus revisiones. Los cinco casos que usan la CNTR se abren con la publicación del 23 de diciembre de 2026 y permiten repetir el cálculo con el avance del 30 de octubre. [Fuentes y filtros](practicas/datos/Fuentes.md) documenta cada extracción. El bloque 21 conserva su ejemplo histórico de octubre.
+
 ## Progreso
+
+Los borradores de preguntas abiertas y de cálculo de los seminarios se guardan por ficha y se exportan con el progreso. Puedes volver a ellos desde el plan. El proyecto del PIB sigue guardando su nota por pestaña durante la sesión y permite descargarla al finalizar. Las fechas de estudio y repaso siguen el calendario del dispositivo.
 
 Se guarda en `localStorage` bajo la clave `grado-autodidacta:v1`. El botón
 «Exportar progreso» descarga un JSON, útil para llevarlo a otro ordenador o para
@@ -139,7 +145,7 @@ hacer copia antes de vaciar el navegador.
 
     npm run build
 
-Genera `dist/` para un servidor web estático. Para probarlo en local ejecuta
+GitHub Pages ejecuta el mismo comando. Primero regenera los índices, valida las fichas y ejecuta los tests. Si alguna comprobación falla, el proceso se detiene antes de empaquetar y desplegar la web. La compilación genera `dist/` para un servidor web estático. Para probarlo en local ejecuta
 `npm run preview`. Para abrir la aplicación directamente desde un archivo
 usa `npm run portatil` y abre `dist/Grado-Interactivo.html`. Ninguno de estos
 comandos publica cambios.

@@ -212,12 +212,18 @@ function Acordeon({ items }) {
 }
 
 /* --- Autoevaluacion --- */
-function Preguntas({ items }) {
+function Preguntas({ items, codigo, borradores={}, redactar, sinGuardar }) {
   const [vistas, setVistas] = useState({});
-  return items.map((p, i) => (
+  return <>
+    <p className="nota">{sinGuardar?"Borradores en memoria. Exporta el progreso antes de cerrar.":"Tus borradores se guardan en este navegador y se incluyen al exportar el progreso."}</p>
+    {items.map((p, i) => (
     <div className="pregunta" key={i}>
       <p className="preguntaT">{enLinea(p.q)}</p>
-      <textarea className="borrador" rows="2" placeholder="Tu borrador se borra al salir de la ficha…" aria-label={"Tu respuesta a la pregunta "+(i+1)} />
+      <textarea className="borrador" rows="2" placeholder="Escribe tu razonamiento…"
+        value={borradores[codigo+"#"+i]??""} onChange={e=>redactar(codigo+"#"+i,e.target.value)} aria-label={"Tu respuesta a la pregunta "+(i+1)} />
+      {borradores[codigo+"#"+i]&&<button className="botonMini" type="button" onClick={()=>{
+        if(window.confirm("¿Borrar solo el borrador de esta respuesta?"))redactar(codigo+"#"+i,"");
+      }}>Borrar borrador</button>}
       {vistas[i] ? (
         <p className="respuesta">{enLinea(p.a)}</p>
       ) : (
@@ -226,7 +232,7 @@ function Preguntas({ items }) {
         </button>
       )}
     </div>
-  ));
+  ))}</>;
 }
 
 /* --- Test de opción múltiple ------------------------------------------
@@ -715,9 +721,10 @@ const REGISTRO = {
   diario: Diario,
 };
 
-export default function BloqueContenido({ bloque, codigo }) {
+export default function BloqueContenido({ bloque, codigo, ...edicion }) {
   const Comp = REGISTRO[bloque.tipo];
   if (!Comp) return <p className="vacio">Tipo de bloque desconocido: {bloque.tipo}</p>;
   const { tipo, ...props } = bloque;
-  return <Comp {...props} codigo={codigo} />;
+  const campos=tipo==="preguntas"||tipo==="seminario"?edicion:{};
+  return <Comp {...props} codigo={codigo} {...campos} />;
 }

@@ -1,4 +1,4 @@
-import {CNTR, PIB_EU, IPCA, DEUDA, EURIBOR, TABLAS, SERIES, ENLACES} from "./datos/coyuntura.js";
+import {CNTR, CNTR_OCTUBRE, AVANCE_INE, EDICION_INE, PIB_EU, IPCA, DEUDA, EURIBOR, TABLAS, SERIES, ENLACES} from "./datos/coyuntura.js";
 import {fmt as formato, numero} from "./practica.js";
 
 const fmt=(n,d=2)=>formato(Math.abs(n)<.5*10**(-d)?0:n,d);
@@ -16,6 +16,25 @@ const grafico = (titulo,unidad,filas) => ({titulo,unidad,filas});
 const par = (a,b) => ["Magnitud",a.periodo,b.periodo];
 const fila = (etiqueta,a,b,k,d=0) => [etiqueta,fmt(a[k],d),fmt(b[k],d)];
 const cambio = (a,b,k) => tasa(b[k],a[k]);
+const fecha=d=>d.split("-").reverse().join("/");
+export const ediciones=[[EDICION_INE,fecha(EDICION_INE)+" · Segunda publicación"],[AVANCE_INE,fecha(AVANCE_INE)+" · Avance"]];
+const selector=opcion("edicion","Edición de la CNTR",ediciones);
+export const archivoINE=edicion=>edicion===AVANCE_INE?"octubre":"cntr";
+const serie=edicion=>edicion===AVANCE_INE?CNTR_OCTUBRE:CNTR;
+
+// Las dos tasas de cada edición se reconstruyen con sus propias bases.
+export function compararCNTR(periodo){
+  const tasas=edicion=>{
+    const datos=serie(edicion);
+    const i=datos.findIndex(f=>f.periodo===periodo);
+    if(i<4)throw new RangeError("Falta el trimestre de comparación");
+    const f=datos[i];
+    return [cambio(datos[i-1],f,"volumen"),cambio(datos[i-4],f,"d1"),f.remEtc,f.prodEtc,f.prodHora,f.clu];
+  };
+  const a=tasas(AVANCE_INE),b=tasas(EDICION_INE);
+  return ["PIB en volumen · trimestral","D.1 · anual","D.1 por ETC asalariado · anual",
+    "PIB por ETC · anual","PIB por hora · anual","CLU · anual"].map((nombre,i)=>[nombre,a[i],b[i],b[i]-a[i]]);
+}
 const periodoINE = opcion("periodo","Trimestre",CNTR.slice(4).reverse().map(x=>[x.periodo,x.periodo]));
 const areas = PIB_EU.filter(x=>x.periodo==="2026T3"&&x.codigo!=="ES").map(x=>[x.codigo,x.pais]);
 const zona = opcion("zona","Comparar España con",areas);
@@ -28,9 +47,10 @@ export const RAMAS = [
   ["oq","O–Q · Administración, educación y sanidad"],["rt","R–T · Otros servicios"],
 ];
 const rama = opcion("rama","Rama de actividad",RAMAS);
-const trimestres = ({periodo,salto=4})=>{
-  const i=CNTR.findIndex(x=>x.periodo===periodo);
-  return [CNTR[i-salto],CNTR[i]];
+const trimestres = ({periodo,salto=4,edicion})=>{
+  const datos=serie(edicion);
+  const i=datos.findIndex(x=>x.periodo===periodo);
+  return [datos[i-salto],datos[i]];
 };
 const baseIne = "España · Datos ajustados de estacionalidad y calendario.";
 const notaPIB = "Millones de euros corrientes. El PIB en volumen se expresa como índice encadenado.";
@@ -86,7 +106,7 @@ const ejercicios = [
   },
   {
     id:"clu",titulo:"Dos medidas de productividad",fuente:"INE",linea:"Reconstruye el coste laboral unitario con puestos equivalentes y con horas trabajadas.",
-    fichas:["10.09","3.03","13.04"],archivos:["cntr"],tablas:["67822","67825","67827","67828"],
+    fichas:["10.09","10.15","3.03","13.04"],archivos:["cntr"],tablas:["67822","67825","67827","67828"],
     controles:[periodoINE,opcion("medida","Denominador", [["etc","Puestos equivalentes"],["horas","Horas trabajadas"]])],
     calcular(config){
       const [a,b]=trimestres(config), k=config.medida, asal=k+"Asa", esHora=k==="horas";
@@ -146,7 +166,7 @@ const ejercicios = [
       const dif=x=>es[x]-ref[x], rev=f=>f[b]-f[a];
       return {
         titular:`¿Cambió el diferencial de crecimiento de España frente a la referencia elegida en ${periodo}?`,
-        nota:`PIB en volumen · Variación ${salto===1?"intertrimestral":"interanual"} en %. Datos ajustados de estacionalidad y calendario. Cada columna corresponde a una publicación distinta.`,
+        nota:`PIB en volumen · Variación ${salto===1?"intertrimestral":"interanual"} en %. Datos ajustados de estacionalidad y calendario. El corte de Eurostat del 7 de diciembre es anterior a la revisión española del 23 de diciembre.`,
         columnas:["Economía","30 oct 2026","7 dic 2026"],filas:filas.map(f=>[f.pais,fmt(f[a],1),fmt(f[b],1)]),
         preguntas:[
           cifra(`Revisión de la tasa de la referencia (${ref.pais})`,rev(ref),pp,"Resta el valor de octubre al de diciembre para el mismo periodo y la misma economía."),
@@ -193,9 +213,9 @@ const ejercicios = [
     linea:"Cruza los saldos financieros con cuatro trimestres de PIB y explica por qué la ratio puede bajar.",
     fichas:["12.09","13.10","10.07"],archivos:["deuda","cntr"],tablas:["67825"],
     controles:[opcion("sector","Sector",DEUDA.map((d,i)=>[i,d.sector]))],
-    calcular({sector}){
-      const d=DEUDA[sector];
-      const ventana=fin=>{const i=CNTR.findIndex(v=>v.periodo===fin);return CNTR.slice(i-3,i+1);};
+    calcular({sector,edicion}){
+      const d=DEUDA[sector],datos=serie(edicion);
+      const ventana=fin=>{const i=datos.findIndex(v=>v.periodo===fin);return datos.slice(i-3,i+1);};
       const a=ventana("2025T2"),b=ventana("2026T2");
       const suma=serie=>serie.reduce((s,v)=>s+v.pib,0)/1000;
       const g1=suma(a),g2=suma(b),r1=100*d.jun25/g1,r2=100*d.jun26/g2;
@@ -254,9 +274,11 @@ export function cuotaFrancesa(capital,plazo,tin){
   return i===0 ? capital/(12*plazo) : capital*i/(-Math.expm1(-12*plazo*Math.log1p(i)));
 }
 
-export const TALLERES=ejercicios.map((t,i)=>({...t,orden:i+1,
-  inicial:{...Object.fromEntries(t.controles.map(c=>[c.clave,c.valores[0][0]])),...t.inicial},
-}));
+export const TALLERES=ejercicios.map((t,i)=>{
+  const controles=t.archivos.includes("cntr")?[selector,...t.controles]:t.controles;
+  return {...t,orden:i+1,controles,
+    inicial:{...Object.fromEntries(controles.map(c=>[c.clave,c.valores[0][0]])),...t.inicial}};
+});
 export const TALLER=Object.fromEntries(TALLERES.map(t=>[t.id,t]));
 export function resultadoTaller(caso,entradas,elegida){
   const aciertos=caso.preguntas.map(({valor},i)=>{
@@ -271,14 +293,17 @@ export function registrarTaller(previo,puntos,fecha){
 }
 
 export const ARCHIVOS={
-  cntr:{nombre:"INE-CNTR",datos:CNTR,descripcion:"CNTR · 2023T1 a 2026T3"},
+  cntr:{nombre:"INE-CNTR",datos:CNTR,descripcion:"CNTR · "+fecha(EDICION_INE)+" · 2023T1 a 2026T3"},
+  octubre:{nombre:"INE-CNTR-2026-10-30",datos:CNTR_OCTUBRE,descripcion:"CNTR · "+fecha(AVANCE_INE)+" · 2023T1 a 2026T3"},
   pibUE:{nombre:"Eurostat-PIB",datos:PIB_EU,descripcion:"PIB · dos publicaciones"},
   ipca:{nombre:"Eurostat-IPCA",datos:IPCA,descripcion:"IPCA · junio a noviembre de 2026"},
   deuda:{nombre:"BdE-Deuda",datos:DEUDA,descripcion:"Deuda · junio de 2025 y 2026"},
   euribor:{nombre:"BdE-Euribor",datos:EURIBOR,descripcion:"Euríbor a un año · tres meses de referencia"},
 };
+const tablasINE=TABLAS.map(t=>({id:t.table.id,url:t.table.url,titulo:`INE · ${t.table.id} · ${t.table.name}`,filtros:t.applied_filters.join(", ")}));
 export const FUENTES={
-  cntr:TABLAS.map(t=>({id:t.table.id,url:t.table.url,titulo:`INE · ${t.table.id} · ${t.table.name}`,filtros:t.applied_filters.join(", ")})),
+  cntr:[...tablasINE,{url:"https://www.ine.es/dyngs/Prensa/CNTR3T26.htm",titulo:"Segunda publicación de 2026T3 · "+fecha(EDICION_INE)}],
+  octubre:[...tablasINE,{url:"https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm",titulo:"Avance de 2026T3 · "+fecha(AVANCE_INE)}],
   pibUE:[
     {url:ENLACES.avance,titulo:"Eurostat · PIB en volumen · Avance del 30/10/2026"},
     {url:ENLACES.gdp,titulo:"Eurostat · PIB en volumen · Estimación del 07/12/2026"}],
@@ -289,9 +314,11 @@ export const FUENTES={
     {url:ENLACES.tipos,titulo:"Banco de España · Euríbor de octubre y noviembre de 2026 · 01/12/2026"},
     {url:ENLACES.cuotas,titulo:"Banco de España · Método de amortización francés"}],
 };
+const notaINE=edicion=>"INE · Contabilidad Nacional Trimestral de España, principales agregados (237). Corte de las tablas del "+fecha(edicion)+". Últimos 15 trimestres en esa extracción (nult=15). D = definitivo en 2023 y P = provisional desde 2024. Series ajustadas de estacionalidad y calendario. Se excluyeron las series sin observaciones. El CSV reúne las cuatro tablas. Los filtros se muestran como variable y valor. Los enlaces a tablas vivas pueden mostrar revisiones posteriores.";
 export const NOTAS={
-  cntr:"INE · Contabilidad Nacional Trimestral de España, principales agregados (237). Corte de las tablas del 30/10/2026. Últimos 15 trimestres en esa extracción (nult=15). D = definitivo en 2023 y P = provisional desde 2024. Series ajustadas de estacionalidad y calendario. Se excluyeron las series sin observaciones. El CSV reúne las cuatro tablas. Los filtros se muestran como variable y valor.",
-  pibUE:"Eurostat · namq_10_gdp. Cuatro trimestres desde 2025T4. Las columnas con t indican tasas intertrimestrales y con a, interanuales. Los sufijos oct y dic identifican la publicación de 2026. EA21 y EU27 son agregados.",
+  cntr:notaINE(EDICION_INE),
+  octubre:notaINE(AVANCE_INE),
+  pibUE:"Eurostat · namq_10_gdp. La edición del 07/12/2026 precede a la publicación española del 23/12/2026. Se conserva para comparar países en una misma fecha. Cuatro trimestres desde 2025T4. Las columnas con t indican tasas intertrimestrales y con a, interanuales. Los sufijos oct y dic identifican la publicación de 2026. EA21 y EU27 son agregados.",
   ipca:"Eurostat · prc_hicp_minr. Índice general armonizado, tasas interanuales en porcentaje. España, Alemania, Francia, Italia, Portugal, zona euro y Unión Europea.",
   deuda:"Banco de España · Deuda consolidada en miles de millones de euros en junio de 2025 y 2026. La columna ratio recoge el porcentaje publicado sobre el PIB de junio de 2026. Para sociedades no financieras se excluye la deuda frente al propio sector.",
   euribor:"Banco de España · Media mensual del euríbor a un año en porcentaje. Se muestran tres observaciones concretas, separadas por intervalos de distinta longitud.",

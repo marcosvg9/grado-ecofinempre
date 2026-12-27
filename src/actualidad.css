@@ -13,6 +13,12 @@
 .avanceDatos {flex-shrink:0;font-size:13px;border-left:1px solid #599687;padding-left:28px}
 .avanceDatos strong {margin-top:5px}
 .avanceDatos progress {display:block;width:100%;height:8px;accent-color:#91dec2;margin:5px 0 9px}
+.revisionEdiciones summary {cursor:pointer;color:var(--acento);font-weight:600}
+.revisionEdiciones .lineaLab {margin:16px 0;flex-wrap:wrap;gap:12px}
+.revisionEdiciones label {font-size:14px}
+.revisionEdiciones select {font:16px var(--sans);padding:6px;color:var(--tinta);background:var(--papel);border:1px solid var(--linea)}
+.revisionEdiciones td {white-space:nowrap}
+.revisionEdiciones td:last-child {font-weight:600;color:var(--acento)}
 .datos .migasLab {margin-bottom:22px}
 .datos .casosDatos {grid-template-columns:repeat(2,minmax(0,1fr))}
 .datos .casoLink:hover {background:white;border-color:var(--acento)}

@@ -12,9 +12,11 @@ export const MAX_NUEVAS = 10;
 export const MAX_SESION = 40;
 
 export function hoyISO(fecha = new Date()) {
-  return fecha.toISOString().slice(0, 10);
+  // El día de estudio sigue el calendario del dispositivo, incluso cerca de medianoche.
+  return [fecha.getFullYear(),String(fecha.getMonth()+1).padStart(2,"0"),String(fecha.getDate()).padStart(2,"0")].join("-");
 }
 
+// Una vez fijada la fecha civil, suma días de calendario sin saltos por horario de verano.
 export function sumarDias(iso, dias) {
   const d = new Date(iso + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() + dias);

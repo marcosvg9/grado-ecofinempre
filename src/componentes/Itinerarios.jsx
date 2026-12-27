@@ -85,7 +85,7 @@ export default function Itinerarios({id,banco,perfil,guardar,estudiados,historia
         <div className="tablaLab"><table><thead><tr><th>Tema</th><th>Prueba</th><th>Práctica</th></tr></thead>
           <tbody>{ruta.tramos.map(([,codigo],i)=><tr key={codigo}><th><a href={"#/laboratorio/"+codigo}>{porId[codigo].titulo}</a></th>
             <td>{resultado.puntos[i]} / 2</td><td>{nivelDe(historial[codigo],fechaLocal())}</td></tr>)}</tbody></table></div>
-        <p>Con 0 aciertos en un tema, empieza por sus fundamentos cuando los haya. Con 1, revisa el ejemplo. Con 2, ve a la práctica. Las fichas ya estudiadas y los casos superados se omiten hasta que toque comprobar el dominio.</p>
+        <p>Con 0 aciertos en un tema, empieza por sus fundamentos cuando los haya. Con 1, revisa el ejemplo. Con 2, pasa directamente a la práctica. El diagnóstico permite saltar una lectura sin marcarla como estudiada. Para acreditar el dominio en la aplicación, resuelve el caso sin ayuda en dos fechas separadas por al menos tres días.</p>
         {pasos.length?<><ol className="pasosLab">{pasos.map(p=><li key={enlace(p)}>
           <div><small>{p.motivo} · {p.tipo==="ficha"?"Lectura":"Práctica"}</small>
             <a href={enlace(p)}>{p.codigo} {titulo(p)}</a></div></li>)}</ol>

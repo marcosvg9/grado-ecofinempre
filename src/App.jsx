@@ -16,7 +16,7 @@ import Ruta from "./componentes/Ruta.jsx";
 import Bloque from "./componentes/Bloque.jsx";
 import { FICHAS, cargarFicha } from "./datos/fichas/index.js";
 import { TEMAS } from "./datos/temario.js";
-import { leerProgreso, guardarProgreso, exportarProgreso, leerArchivoProgreso } from "./almacen.js";
+import { editarBorrador, leerProgreso, guardarProgreso, exportarProgreso, leerArchivoProgreso } from "./almacen.js";
 import { programar, hoyISO, contarVencidas } from "./repaso.js";
 import { parsearRuta } from "./rutas.js";
 
@@ -93,10 +93,14 @@ export default function App() {
     setEstado((prev) => {
       const estudiados = { ...prev.estudiados };
       if (estudiados[codigo]) delete estudiados[codigo];
-      else estudiados[codigo] = new Date().toISOString().slice(0, 10);
+      else estudiados[codigo] = hoyISO();
       return { ...prev, estudiados };
     });
   }, []);
+
+  const redactar=useCallback((id,texto)=>{
+    setEstado(prev=>editarBorrador(prev,id,texto));
+  },[]);
 
   const accionExamen=useCallback(accion=>{
     const ahora=Date.now();
@@ -170,11 +174,12 @@ export default function App() {
         `El archivo contiene ${plural(estudiados, "ficha estudiada", "fichas estudiadas")} ` +
         `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}. Casos con intentos · ${Object.keys(r.estado.practicas || {}).length}.` +
         ` Casos avanzados · ${Object.keys(r.estado.avanzados||{}).length}.` +
+        ` Borradores · ${Object.keys(r.estado.borradores||{}).length}.` +
         ` Exámenes · ${r.estado.examenes?.length||0}.` +
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tus exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá tus borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -258,11 +263,12 @@ export default function App() {
       {ruta.vista === "plan" && (
         <Plan
           {...datosRuta}
+          borradores={estado.borradores}
           empresa={estado.empresa} talleres={estado.talleres} examenes={estado.examenes} avanzados={estado.avanzados}
           alternar={alternar}
           irAFicha={irAFicha}
           irABloque={irABloque}
-          reiniciar={() => { if (window.confirm("¿Borrar todo el progreso de lectura, repaso, laboratorio, exámenes, itinerarios y Arlanza de este navegador?")) setEstado({ estudiados: {}, notas: {}, repaso: {} }); }}
+          reiniciar={() => { if (window.confirm("¿Borrar todo el progreso de lectura, borradores, repaso, laboratorio, exámenes, itinerarios y Arlanza de este navegador?")) setEstado({ estudiados: {}, notas: {}, repaso: {} }); }}
           exportar={() => exportarProgreso(estado)}
           importar={importar}
           preguntas={preguntas}
@@ -313,7 +319,7 @@ export default function App() {
       {ruta.vista === "ficha" &&
         (ficha && ficha.codigo === ruta.codigo ? (
           <Ficha key={ficha.codigo} rutaPersonal={rutaPersonal}
-            ficha={ficha}
+            ficha={ficha} borradores={estado.borradores} redactar={redactar} sinGuardar={sinGuardar}
             estudiado={!!estado.estudiados[ficha.codigo]}
             alternar={alternar}
             volver={volver}

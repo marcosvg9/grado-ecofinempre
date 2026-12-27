@@ -184,7 +184,4 @@ export function recomendar(historial,hoy){
   return [...CASOS].sort((a,b)=>orden.indexOf(nivelDe(historial[a.id],hoy))-orden.indexOf(nivelDe(historial[b.id],hoy)))[0];
 }
 
-// Las sesiones diarias se comparan por fecha civil en el dispositivo.
-export function fechaLocal(ahora=new Date()){
-  return [ahora.getFullYear(),String(ahora.getMonth()+1).padStart(2,"0"),String(ahora.getDate()).padStart(2,"0")].join("-");
-}
+export {hoyISO as fechaLocal} from "./repaso.js";

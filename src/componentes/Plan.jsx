@@ -53,13 +53,14 @@ function TarjetaRepaso({ preguntas, repaso, estudiados, irARepaso }) {
   );
 }
 
-export default function Plan({ perfil, empresa, examenes=[], avanzados={}, talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
+export default function Plan({ borradores={}, perfil, empresa, examenes=[], avanzados={}, talleres={}, historial, estudiados, alternar, irAFicha, irABloque, reiniciar, exportar, importar, preguntas, repaso, irARepaso }) {
   const campoArchivo = useRef(null);
   const [vista, setVista] = useState("bloques");
   const [busqueda, setBusqueda] = useState("");
   const [filtroNivel, setFiltroNivel] = useState(0);
   const [seleccionado, setSeleccionado] = useState(null);
 
+  const conBorrador=new Set(Object.keys(borradores).map(k=>k.split("#")[0]));
   const total = TEMAS.length;
   const hechos = Object.keys(estudiados).length;
 
@@ -103,8 +104,14 @@ export default function Plan({ perfil, empresa, examenes=[], avanzados={}, talle
         <a href="#/progreso">Mi progreso <span>Resultados por bloque →</span></a>
         <a href="#/examen">Exámenes <span>{examenes[0]?.fin===null?"Continuar intento":"General o por bloque"} →</span></a>
       </div>
+      {conBorrador.size>0&&<details className="fuentesDatos">
+        <summary>Retomar borradores · {conBorrador.size} {conBorrador.size===1?"ficha":"fichas"}</summary>
+        <div className="enlacesCaso">{TEMAS.filter(t=>conBorrador.has(t.codigo)).map(t=>
+          <a key={t.codigo} href={"#/ficha/"+t.codigo}>{t.codigo} · {t.t}</a>)}</div>
+        <p>Las respuestas escritas y los cálculos de seminarios se incluyen al exportar el progreso.</p>
+      </details>}
       <p className="lede">
-        Elige un bloque por su número o abre una ficha desde el mapa. Los tonos más oscuros corresponden a los niveles avanzados.
+        Elige un bloque por su número o abre una ficha desde el mapa. El color indica la dificultad. Las casillas más intensas identifican las fichas marcadas como estudiadas.
       </p>
 
       <div className="matriz" role="group" aria-label={`Mapa de los ${TEMAS.length} temas`}>
@@ -168,7 +175,7 @@ export default function Plan({ perfil, empresa, examenes=[], avanzados={}, talle
             if (archivo) importar(archivo);
           }}
         />
-        {(hechos > 0 || Object.keys(avanzados).length>0 || examenes.length > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
+        {(conBorrador.size>0 || hechos > 0 || Object.keys(avanzados).length>0 || examenes.length > 0 || !!perfil || !!empresa || Object.keys(talleres).length > 0 || Object.keys(historial).length > 0 || Object.keys(repaso).length > 0) && (
           <button className="botonMini" style={{ marginLeft: 0 }} onClick={reiniciar}>
             Empezar de cero
           </button>

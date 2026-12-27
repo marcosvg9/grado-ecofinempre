@@ -2636,7 +2636,7 @@ export default [
   "nivel": 4,
   "titulo": "Coste laboral unitario, productividad y competitividad",
   "q": "¿Cómo se comprueba si una mejora de competitividad fue genuina?",
-  "a": "Con dos pruebas. La descomposición entre efecto dentro de sectores y efecto entre sectores dice cuánto viene de reasignación de empleo. Y el tiempo: una mejora de composición se deshace cuando el empleo vuelve a los sectores de baja productividad, mientras que una genuina persiste."
+  "a": "Descompón la productividad y la remuneración media en cambios dentro de cada rama y cambios de pesos. Compara los costes relativos y los precios de exportación. La persistencia por sí sola no identifica el mecanismo."
  },
  {
   "id": "10.09#4",
