@@ -41,6 +41,7 @@ export default function Ficha({ ficha, rutaPersonal, estudiado, alternar, volver
         </p>
       )}
 
+      {["4.01","4.02","4.03","4.04","4.05","4.06","4.07","4.08","4.09","4.10","10.09","15.08","23.11","31.09"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/pib"><span>Proyecto profesional · CNTR</span><b>Estimar y revisar el PIB →</b></a>}
       {TEMAS_AVANZADOS.has(ficha.codigo)&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}><span>Datos reales · R y Python</span><b>Simulador del bloque →</b></a>}
       {caso && <a className="abrirPractica" href={"#/laboratorio/"+caso.id}>
         <span>{caso.objetivo}</span><b>Practicar en el laboratorio →</b>

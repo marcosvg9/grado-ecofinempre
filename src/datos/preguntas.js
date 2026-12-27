@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2812 preguntas de 321 fichas: 1531 abiertas y 1281 de test.
+   2832 preguntas de 321 fichas: 1541 abiertas y 1291 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -33036,6 +33036,15 @@ export default [
   "a": "Evita tener que recalcular el óptimo. Como en el punto óptimo las condiciones de primer orden se cumplen, el efecto de reajustar las variables de decisión es de segundo orden y se anula, de modo que basta derivar el lagrangiano respecto al parámetro manteniendo las decisiones fijas. De ahí salen el lema de Shephard y la identidad de Roy."
  },
  {
+  "id": "4.01#6",
+  "codigo": "4.01",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Álgebra lineal y optimización aplicadas a la economía",
+  "q": "¿Por qué se ajusta más la partida menos precisa?",
+  "a": "A igual corrección, dividir por una varianza mayor reduce su coste en la función objetivo. En el óptimo se igualan los costes marginales."
+ },
+ {
   "id": "4.01#t0",
   "codigo": "4.01",
   "bloque": 4,
@@ -33124,6 +33133,28 @@ export default [
   ]
  },
  {
+  "id": "4.01#t4",
+  "codigo": "4.01",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Álgebra lineal y optimización aplicadas a la economía",
+  "q": "Dos aportaciones independientes tienen varianzas 2 y 6. ¿Qué fracción de la brecha recibe la primera?",
+  "a": "**1/4.** Resulta de dividir 2 entre 8.",
+  "opciones": [
+   "3/4",
+   "1/4",
+   "1/2",
+   "1/3"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el peso de la segunda.",
+   "Resulta de dividir 2 entre 8.",
+   "Exigiría igual precisión.",
+   "Divide por la otra varianza y falta normalizar."
+  ]
+ },
+ {
   "id": "4.02#0",
   "codigo": "4.02",
   "bloque": 4,
@@ -33176,6 +33207,15 @@ export default [
   "titulo": "Estadística descriptiva y distribuciones",
   "q": "¿Qué añade dibujar los datos si ya se tienen media, varianza y correlación?",
   "a": "La forma, que esos tres números no contienen. El cuarteto de Anscombe muestra cuatro conjuntos idénticos en esos estadísticos y radicalmente distintos al representarlos: uno lineal, uno curvo, uno dominado por un atípico y uno donde un solo punto genera toda la relación. Con los resúmenes solos, los cuatro parecerían el mismo problema."
+ },
+ {
+  "id": "4.02#6",
+  "codigo": "4.02",
+  "bloque": 4,
+  "nivel": 1,
+  "titulo": "Estadística descriptiva y distribuciones",
+  "q": "¿Cómo puede ser cero la MAD de una serie que cambia?",
+  "a": "Si más de la mitad de los datos coincide con la mediana, más de la mitad de las desviaciones absolutas es cero."
  },
  {
   "id": "4.02#t0",
@@ -33266,6 +33306,28 @@ export default [
   ]
  },
  {
+  "id": "4.02#t4",
+  "codigo": "4.02",
+  "bloque": 4,
+  "nivel": 1,
+  "titulo": "Estadística descriptiva y distribuciones",
+  "q": "En 1, 2, 3, 4 y 9 se sustituye el 9 por 99. ¿Qué aumenta?",
+  "a": "**La media.** Aumenta en 90/5.",
+  "opciones": [
+   "La mediana",
+   "La MAD",
+   "La media",
+   "El mínimo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El centro sigue en 3.",
+   "La distancia central sigue en 1.",
+   "Aumenta en 90/5.",
+   "Ambas muestras empiezan en 1."
+  ]
+ },
+ {
   "id": "4.03#0",
   "codigo": "4.03",
   "bloque": 4,
@@ -33318,6 +33380,15 @@ export default [
   "titulo": "Probabilidad e inferencia: estimación e intervalos",
   "q": "¿Puede un estimador sesgado ser preferible a uno insesgado?",
   "a": "Sí, si su varianza es suficientemente menor. El criterio relevante es el error cuadrático medio, que suma varianza y sesgo al cuadrado: un poco de sesgo a cambio de mucha menos varianza reduce el error total esperado. Es el fundamento de los estimadores de encogimiento y de buena parte del aprendizaje estadístico."
+ },
+ {
+  "id": "4.03#6",
+  "codigo": "4.03",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Probabilidad e inferencia: estimación e intervalos",
+  "q": "¿Cómo afecta una covarianza positiva al error estándar de la diferencia media?",
+  "a": "Manteniendo las varianzas marginales y la independencia entre pares, reduce la varianza de cada diferencia y con ella el error estándar."
  },
  {
   "id": "4.03#t0",
@@ -33408,6 +33479,28 @@ export default [
   ]
  },
  {
+  "id": "4.03#t4",
+  "codigo": "4.03",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Probabilidad e inferencia: estimación e intervalos",
+  "q": "Se observan ocho trimestres con dos entregas cada uno. ¿Cuántos grados de libertad tiene la t emparejada?",
+  "a": "**7.** Ocho diferencias menos una media estimada.",
+  "opciones": [
+   "7",
+   "8",
+   "14",
+   "15"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Ocho diferencias menos una media estimada.",
+   "Es el número de pares.",
+   "Serían dos muestras independientes con varianza común.",
+   "Contaría las dieciséis tasas por separado."
+  ]
+ },
+ {
   "id": "4.04#0",
   "codigo": "4.04",
   "bloque": 4,
@@ -33460,6 +33553,15 @@ export default [
   "titulo": "Contraste de hipótesis y errores de tipo I y II",
   "q": "Con un millón de observaciones, un efecto de 7 € anuales resulta significativo. ¿Qué se hace con eso?",
   "a": "Se valora su importancia por persona y en conjunto. La significación por sí sola no mide su relevancia. La pregunta relevante es si la magnitud cambia alguna decisión, y para responderla hay que mirar el coeficiente y su intervalo de confianza frente a un umbral de relevancia fijado de antemano."
+ },
+ {
+  "id": "4.04#6",
+  "codigo": "4.04",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Contraste de hipótesis y errores de tipo I y II",
+  "q": "¿Por qué puede no coincidir la prueba de signos con la t sobre revisiones?",
+  "a": "La primera usa el sentido de los cambios no nulos. La segunda utiliza su tamaño y también los ceros para evaluar la media."
  },
  {
   "id": "4.04#t0",
@@ -33550,6 +33652,28 @@ export default [
   ]
  },
  {
+  "id": "4.04#t4",
+  "codigo": "4.04",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Contraste de hipótesis y errores de tipo I y II",
+  "q": "Cuatro revisiones son positivas y dos nulas. ¿Cuánto vale el p bilateral exacto condicionado a los cambios?",
+  "a": "**12,5 %.** Dos secuencias extremas entre dieciséis.",
+  "opciones": [
+   "6,25 %",
+   "3,125 %",
+   "50 %",
+   "12,5 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es una sola cola.",
+   "Incluye dos empates como subidas.",
+   "Es la probabilidad nula de un signo positivo.",
+   "Dos secuencias extremas entre dieciséis."
+  ]
+ },
+ {
   "id": "4.05#0",
   "codigo": "4.05",
   "bloque": 4,
@@ -33602,6 +33726,15 @@ export default [
   "titulo": "Regresión lineal simple y múltiple por MCO",
   "q": "¿Por qué la constante de 4,00 no debe interpretarse como el salario de alguien sin estudios?",
   "a": "Porque cero años de educación está fuera del rango de los datos, que van de 8 a 18. La recta describe la relación donde hay observaciones; extrapolar hasta cero supone que la linealidad se mantiene en una zona sin ninguna evidencia. La constante suele ser un artefacto del ajuste, no una magnitud interpretable."
+ },
+ {
+  "id": "4.05#6",
+  "codigo": "4.05",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Regresión lineal simple y múltiple por MCO",
+  "q": "¿Por qué basta depurar x en el numerador de la pendiente parcial?",
+  "a": "Los residuos de x son ortogonales a la constante y a los controles. Su producto con la parte ajustada de y suma cero."
  },
  {
   "id": "4.05#t0",
@@ -33692,6 +33825,28 @@ export default [
   ]
  },
  {
+  "id": "4.05#t4",
+  "codigo": "4.05",
+  "bloque": 4,
+  "nivel": 2,
+  "titulo": "Regresión lineal simple y múltiple por MCO",
+  "q": "Si los controles explican el 75 % de la variación de x, ¿por cuánto se multiplica su error estándar clásico a igual varianza del ruido?",
+  "a": "**2.** La raíz de 1/(1 − 0,75) vale dos.",
+  "opciones": [
+   "4",
+   "0,5",
+   "2",
+   "1,75"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Multiplica la varianza.",
+   "Es la raíz de la fracción de variación propia.",
+   "La raíz de 1/(1 − 0,75) vale dos.",
+   "El factor depende del inverso de la fracción residual."
+  ]
+ },
+ {
   "id": "4.06#0",
   "codigo": "4.06",
   "bloque": 4,
@@ -33744,6 +33899,15 @@ export default [
   "titulo": "Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad",
   "q": "¿Por qué eliminar la experiencia no es la solución a ese VIF de 37?",
   "a": "Porque si la experiencia influye realmente en el salario, quitarla introduce sesgo de variable omitida, que es un problema peor que un error estándar grande: sesga en lugar de solo restar precisión. La respuesta honesta es que con esta muestra no se pueden separar ambos efectos, y que hace falta más variación, no una especificación más cómoda."
+ },
+ {
+  "id": "4.06#6",
+  "codigo": "4.06",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad",
+  "q": "¿Qué impide usar la exclusión de una fila como validación en tiempo real?",
+  "a": "Salvo al final de la serie, el conjunto restante incluye datos que todavía no existían al generar la previsión."
  },
  {
   "id": "4.06#t0",
@@ -33834,6 +33998,28 @@ export default [
   ]
  },
  {
+  "id": "4.06#t4",
+  "codigo": "4.06",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad",
+  "q": "Con palanca 0,75 y residuo −0,03 pp, ¿qué error resulta al retirar la fila?",
+  "a": "**−0,12 pp.** El divisor correcto es 0,25.",
+  "opciones": [
+   "−0,04 pp",
+   "−0,12 pp",
+   "0,12 pp",
+   "−0,0075 pp"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Divide por h en vez de por 1 − h.",
+   "El divisor correcto es 0,25.",
+   "Se ha invertido el signo.",
+   "Multiplicar por 1 − h reduce artificialmente el error."
+  ]
+ },
+ {
   "id": "4.07#0",
   "codigo": "4.07",
   "bloque": 4,
@@ -33886,6 +34072,15 @@ export default [
   "titulo": "Variables instrumentales y endogeneidad",
   "q": "¿Qué habría que preguntar ante un estudio que afirma medir el efecto del salario mínimo?",
   "a": "De dónde sale la variación que identifica el efecto y por qué es creíble que sea ajena a la evolución del empleo. Si viene de comparar países o años sin más, no vale: las subidas se deciden cuando la economía va bien. Si viene de una frontera, un umbral o un calendario escalonado, hay que examinar el supuesto concreto que cada diseño necesita."
+ },
+ {
+  "id": "4.07#6",
+  "codigo": "4.07",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Variables instrumentales y endogeneidad",
+  "q": "¿Por qué un instrumento aleatorio puede incumplir la exclusión?",
+  "a": "La asignación puede cambiar la intensidad del ahorro entre participantes habituales aunque su estado binario permanezca igual."
  },
  {
   "id": "4.07#t0",
@@ -33976,6 +34171,28 @@ export default [
   ]
  },
  {
+  "id": "4.07#t4",
+  "codigo": "4.07",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Variables instrumentales y endogeneidad",
+  "q": "La primera etapa vale 0,20. Si se omite un efecto directo aditivo de 0,30 pp, ¿en cuánto se sobreestima el efecto?",
+  "a": "**1,50 pp.** La desviación es 0,30/0,20.",
+  "opciones": [
+   "1,50 pp",
+   "0,06 pp",
+   "0,30 pp",
+   "0,10 pp"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La desviación es 0,30/0,20.",
+   "Multiplica donde hay que dividir.",
+   "Ignora el tamaño de la primera etapa.",
+   "Resta dos magnitudes de distinta escala."
+  ]
+ },
+ {
   "id": "4.08#0",
   "codigo": "4.08",
   "bloque": 4,
@@ -34028,6 +34245,15 @@ export default [
   "titulo": "Datos de panel: efectos fijos y aleatorios",
   "q": "¿Por qué el estudio del efecto de la maternidad sobre los ingresos es más convincente en panel?",
   "a": "Porque compara a cada persona con su propia trayectoria antes del nacimiento, en lugar de comparar madres con no madres, que difieren en muchas cosas anteriores. La conclusión no depende entonces de qué variables se controlen, que es justo la debilidad de las brechas ajustadas de la ficha 4.05."
+ },
+ {
+  "id": "4.08#6",
+  "codigo": "4.08",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Datos de panel: efectos fijos y aleatorios",
+  "q": "¿Para qué sirve la constante en una regresión de primeras diferencias con dos ediciones?",
+  "a": "Recoge un cambio común entre fechas. Al centrar las diferencias, también las unidades sin cambio de x ayudan a establecer la referencia."
  },
  {
   "id": "4.08#t0",
@@ -34118,6 +34344,28 @@ export default [
   ]
  },
  {
+  "id": "4.08#t4",
+  "codigo": "4.08",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Datos de panel: efectos fijos y aleatorios",
+  "q": "¿Qué unidad aporta más al denominador de MCO en diferencias sin constante?",
+  "a": "**La de mayor |Δx|.** Se suman cambios al cuadrado.",
+  "opciones": [
+   "La de mayor nivel inicial",
+   "La que más cambia en y",
+   "La que mantiene x constante",
+   "La de mayor |Δx|"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El nivel fijo desaparece.",
+   "El denominador solo usa x.",
+   "Su cambio es cero.",
+   "Se suman cambios al cuadrado."
+  ]
+ },
+ {
   "id": "4.09#0",
   "codigo": "4.09",
   "bloque": 4,
@@ -34170,6 +34418,15 @@ export default [
   "titulo": "Series temporales: estacionariedad, ARIMA y cointegración",
   "q": "¿Por qué las previsiones de PIB a cinco años no son predicciones estadísticas?",
   "a": "Porque con raíz unitaria la varianza de la predicción crece sin límite con el horizonte, así que el intervalo se ensancha hasta no restringir nada. Son escenarios de referencia coherentes para hacer cuentas, no pronósticos. Presentarlas como cifras exactas y usarlas en presupuestos es la versión más costosa del error de la ficha 4.03."
+ },
+ {
+  "id": "4.09#6",
+  "codigo": "4.09",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Series temporales: estacionariedad, ARIMA y cointegración",
+  "q": "¿Cómo comparar un pronóstico de dos pasos con dos de un paso?",
+  "a": "El segundo pronóstico de un paso incorpora un dato intermedio que el de dos pasos desconoce. Hay que fijar origen, información y horizonte comunes."
  },
  {
   "id": "4.09#t0",
@@ -34260,6 +34517,28 @@ export default [
   ]
  },
  {
+  "id": "4.09#t4",
+  "codigo": "4.09",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Series temporales: estacionariedad, ARIMA y cointegración",
+  "q": "En un AR(1) con ρ = −0,5, ¿qué parte de la desviación inicial predices tras dos pasos?",
+  "a": "**25 %.** Se multiplica dos veces por −0,5.",
+  "opciones": [
+   "−50 %",
+   "25 %",
+   "−25 %",
+   "50 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Corresponde al primer paso.",
+   "Se multiplica dos veces por −0,5.",
+   "Dos factores negativos dan signo positivo.",
+   "Omite la segunda actualización."
+  ]
+ },
+ {
   "id": "4.10#0",
   "codigo": "4.10",
   "bloque": 4,
@@ -34312,6 +34591,15 @@ export default [
   "titulo": "Desestacionalización y extracción de señal",
   "q": "¿En qué se diferencian la corrección estacional y la de calendario?",
   "a": "La estacional elimina la pauta que se repite en el mismo periodo cada año. La de calendario corrige el número de días laborables, los años bisiestos y la posición móvil de la Semana Santa, que se desplaza entre marzo y abril y por tanto ninguna pauta fija puede capturar. En España la segunda pesa bastante por el peso del turismo."
+ },
+ {
+  "id": "4.10#6",
+  "codigo": "4.10",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Desestacionalización y extracción de señal",
+  "q": "¿Por qué se revisa una tendencia centrada aunque los valores históricos permanezcan intactos?",
+  "a": "Al final de la serie se sustituyen prolongaciones previstas por nuevas observaciones que pesan en la ventana centrada."
  },
  {
   "id": "4.10#t0",
@@ -34399,6 +34687,28 @@ export default [
    "Cada componente tiene su propio patrón estacional y la suma de los ajustados no coincide con el agregado ajustado. Por eso los institutos publican el agregado ajustado directamente, y advierten de la discrepancia con la suma de sus partes.",
    "Usar el mismo programa no basta: cada serie recibe su propio modelo, sus propios atípicos y sus propios filtros.",
    "El ajuste no es lineal: los factores estacionales se estiman por separado para cada serie y no se conservan al sumar."
+  ]
+ },
+ {
+  "id": "4.10#t4",
+  "codigo": "4.10",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Desestacionalización y extracción de señal",
+  "q": "Si solo t + 2 aumenta en 16 unidades, ¿cuánto cambia la media centrada 2 × 4 en t?",
+  "a": "**2.** El extremo pesa un octavo.",
+  "opciones": [
+   "0",
+   "4",
+   "2",
+   "8"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El extremo está dentro de la ventana.",
+   "Sería el peso de un punto interior.",
+   "El extremo pesa un octavo.",
+   "La mitad es el peso de una ventana completa."
   ]
  },
  {

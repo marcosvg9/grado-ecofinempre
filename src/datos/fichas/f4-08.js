@@ -1,6 +1,7 @@
 /* Ficha 4.08 — Datos de panel: efectos fijos y aleatorios. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.08",
   titulo: "Datos de panel: efectos fijos y aleatorios",
   nivel: 4,
@@ -276,4 +277,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -4,15 +4,21 @@ Plan de 321 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, d
 
 Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12), [10.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.13) y [10.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.14) incluyen laboratorios de doble deflactación, PIB regional y turismo. Cada uno distingue la simulación didáctica de la réplica con datos oficiales de Eurostat o del INE y permite descargar los datos, el código de R y el de Python.
 
+## Proyectos profesionales
+
+[Estimar y revisar el PIB trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pib) reúne cinco casos históricos con cuatro métodos de previsión. Fija tu cifra, interpreta el avance, compara las dos publicaciones y descarga tu nota técnica con la corrección. La rúbrica distingue seis cálculos de cuatro criterios de autoevaluación. Cada trimestre tiene su propio borrador durante la sesión de la pestaña.
+
+El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 trabajan con publicaciones históricas del INE, el experimento M-Pasandaz y UKgas. Cada réplica incluye los datos y dos programas independientes.
+
 ## Seminarios con datos y simulación
 
-Los bloques 2, 3, 4, 10, 12 y 13 incorporan nueve seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Los bloques 2, 3, 4, 10, 12 y 13 incorporan diecinueve seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|
 | Microeconomía | [Utilidad esperada](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13) y [equilibrio general](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14) |
 | Macroeconomía | [Elección intertemporal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.12) y [modelo neokeynesiano](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.13) |
-| Métodos cuantitativos | [Máxima verosimilitud](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) y [logit y probit](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) |
+| Métodos cuantitativos | [Álgebra, estadística, econometría y series temporales](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/4), [máxima verosimilitud](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) y [logit y probit](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) |
 | Contabilidad nacional | [Empleo](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.15), [cuentas financieras](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/12.11) y [SCN 2025 y propuesta de SEC 2030](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/13.11) |
 
 ## Especialización aplicada
@@ -25,7 +31,7 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.281 preguntas de test y 1.531 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.291 preguntas de test y 1.541 preguntas abiertas de repaso.
 
 Los bloques 20 a 31 incluyen 116 seminarios con 348 ejercicios de cálculo y 12 proyectos con datos, simulación y réplicas en R y Python.
 

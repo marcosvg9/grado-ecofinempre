@@ -1,6 +1,7 @@
 /* Ficha 4.04 — Contraste de hipótesis y errores de tipo I y II. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.04",
   titulo: "Contraste de hipótesis y errores de tipo I y II",
   nivel: 2,
@@ -295,4 +296,4 @@ export default {
       ],
     },
   ],
-};
+});

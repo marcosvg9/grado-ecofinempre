@@ -115,3 +115,13 @@ Ejecuta `python3 sensibilidad-demografica.py` o `Rscript --vanilla sensibilidad-
 Ejecuta `python3 revisiones-cntr.py` o `Rscript --vanilla revisiones-cntr.R`. Se imprimen 48 filas para tres variables (PIB, horas, PIB por hora) y tres ventanas (ambos años, 2024 y 2025). Los resúmenes se repiten por trimestre dentro de cada ventana. Las revisiones son segunda publicación menos avance, en puntos porcentuales. La segunda entrega todavía puede cambiar.
 
 Las réplicas de los tres proyectos incluyen los datos. Desde la raíz del proyecto, `npm run contrastar` verifica en R y Python todas las filas frente a los cálculos de la web. Con `npm test` se comprueban además las claves de los talleres, las identidades de los proyectos y la cobertura completa de los bloques avanzados.
+
+## Proyecto profesional del PIB y bloque 4
+
+El [archivo complementario](mesa-pib.csv) se une por trimestre a [las primeras publicaciones de IPI y PIB](../../src/avanzado/pib23.js). Desde 2024T1 hasta 2026T3 se conserva la tasa mensual del segundo mes del ICM general a precios constantes y del IPI, ambas ajustadas. En CNTR se usan tasas intertrimestrales ajustadas de PIB en volumen y horas, y aportaciones nacional y exterior en puntos porcentuales. Los sufijos av y seg identifican las dos publicaciones. Una contribución prácticamente nula se codifica como cero. Los redondeos de las notas pueden dejar un residuo.
+
+En el proyecto, abre «Datos de partida y publicaciones disponibles en este corte» para consultar los originales del INE por fecha. Ejemplo de 2026T3 con [ICM](https://www.ine.es/dyngs/Prensa/ICM0826.htm), [IPI](https://www.ine.es/dyngs/Prensa/IPI0826.htm), [avance](https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm) y [segunda publicación](https://www.ine.es/dyngs/Prensa/CNTR3T26.htm).
+
+Los cuatro métodos usan primeros avances conocidos al salir el IPI. La validación amplía la muestra desde cuatro trimestres y calcula los errores contra el avance. Se comparan el último valor, la media, MCO y ridge con penalización unitaria en ambas pendientes sin reescalar. La primera decisión del alumno se toma con seis trimestres o más. El ejercicio simula la información publicada y usa tasas redondeadas. El corte de partida omite las respuestas y la descarga de cierre incorpora las dos ediciones.
+
+En el bloque 4 se reutilizan los seis primeros trimestres para reconciliación, MAD, intervalos, contraste de signos, regresión, influencia, diferencias y AR(1). El ejercicio de instrumentos emplea [ahorro.csv](ahorro.csv) y el filtro centrado usa seis observaciones de [UKgas](23.csv). Los escenarios del control deslizante son didácticos. Ejecuta `npm run contrastar` para comprobar los diez ejemplos, los cinco cortes y los veinte pronósticos finales con R y Python.

@@ -1,6 +1,7 @@
 /* Ficha 4.09 — Series temporales: estacionariedad, ARIMA y cointegración. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.09",
   titulo: "Series temporales: estacionariedad, ARIMA y cointegración",
   nivel: 4,
@@ -266,4 +267,4 @@ export default {
       ],
     },
   ],
-};
+});

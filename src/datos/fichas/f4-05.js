@@ -1,6 +1,7 @@
 /* Ficha 4.05 — Regresión lineal simple y múltiple por MCO. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.05",
   titulo: "Regresión lineal simple y múltiple por MCO",
   nivel: 2,
@@ -301,4 +302,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 4.07 — Variables instrumentales y endogeneidad. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.07",
   titulo: "Variables instrumentales y endogeneidad",
   nivel: 4,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

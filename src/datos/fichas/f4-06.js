@@ -1,6 +1,7 @@
 /* Ficha 4.06 — Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.06",
   titulo: "Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad",
   nivel: 3,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 4.10 — Desestacionalización y extracción de señal. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.10",
   titulo: "Desestacionalización y extracción de señal",
   nivel: 4,
@@ -269,4 +270,4 @@ export default {
       ],
     },
   ],
-};
+});

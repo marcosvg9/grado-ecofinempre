@@ -37,6 +37,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <p className="eyebrow">Aprendizaje aplicado · {dominados} de {CASOS.length} casos dominados</p>
     <h1 className="titular">Laboratorio</h1>
     <p className="lede">Experimenta con los datos y resuelve un caso nuevo. Para dominarlo, acierta sin ayuda dos veces con al menos tres días de separación.</p>
+    <a className="portadaDatos" href="#/proyectos"><span><b>Proyectos profesionales →</b>Prepara una nota sobre el PIB trimestral y sus revisiones.</span><strong>01<small>proyecto</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/datos">
       <span><b>Datos reales →</b>Resuelve casos con cifras del INE, Eurostat y el Banco de España. Descarga las series y comprueba tus cálculos.</span>
       <strong>{Object.keys(talleres).length} / {TALLERES.length}<small>casos intentados</small></strong>

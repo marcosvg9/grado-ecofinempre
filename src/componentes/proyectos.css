@@ -1,0 +1,38 @@
+.mesa { font:16px/1.58 var(--sans); overflow-wrap:anywhere; }
+.mesa h2,.mesa h3 { font-family:var(--serif); font-weight:normal; line-height:1.2; margin:28px 0 12px; }
+.mesa h2 { font-size:clamp(25px,4vw,34px); }
+.mesa h3 { font-size:23px; }
+.mesa a:not(.boton) { color:var(--acento); }
+.mesa .boton { display:inline-block; text-decoration:none; margin:8px 0; }
+.mesa small,.estadoMesa { display:block; font-size:14px; color:var(--tinta2); }
+.portadillaPIB,.formMesa { background:var(--papel2); border:1px solid var(--linea); padding:clamp(14px,3vw,26px); margin:22px 0; }
+.portadillaPIB { border-top:4px solid var(--acento); }
+.portadillaPIB ol { padding-left:22px; }
+.portadillaPIB li { margin:6px 0; }
+.mesa select,.mesa textarea { max-width:100%; padding:9px; font:16px var(--sans); color:var(--tinta); border:1px solid var(--tinta2); background:var(--papel2); }
+.mesa select { margin:6px 8px; }
+.mesa textarea { width:100%; margin-top:10px; resize:vertical; line-height:1.5; }
+.pasosMesa { display:grid; grid-template-columns:repeat(4,1fr); list-style:none; padding:0; gap:4px; font-size:14px; color:var(--tinta2); scroll-margin-top:14px; }
+.pasosMesa li { border-top:3px solid var(--linea); padding:7px; }
+.pasosMesa [aria-current] { background:var(--tinta); color:var(--papel2); border-color:var(--acento); }
+.mesa details { margin:12px 0; padding:10px 0; border-top:1px solid var(--linea); }
+.mesa summary { cursor:pointer; font-weight:600; color:var(--acento); }
+.mesa .tablaCaja { overflow-x:auto; }
+.mesa table { font-variant-numeric:tabular-nums; overflow-wrap:normal; }
+.panelPIB { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.panelPIB div { padding:14px; border-top:2px solid var(--acento); background:var(--papel2); }
+.panelPIB strong { display:block; font:32px var(--serif); }
+.mesa .resumenMesa,.notaMesa { padding:14px; border-left:3px solid var(--acento); background:var(--papel); margin:14px 0; white-space:pre-wrap; }
+.mesa input[type=range] { display:block; margin:12px 0; width:100%; }
+.mesa input { accent-color:var(--acento); }
+.mesa label { display:block; margin:10px 0; }
+.mesa fieldset { min-width:0; padding:12px; border:1px solid var(--linea); }
+.mesa fieldset label { display:flex; align-items:baseline; gap:8px; }
+.mesa [role=alert] { color:var(--alerta); font-weight:bold; }
+@media(max-width:550px){
+  .pasosMesa { grid-template-columns:1fr 1fr; }
+  .panelPIB { gap:6px; }
+  .panelPIB div { padding:9px; }
+  .panelPIB span { display:block; min-height:3.2em; }
+  .mesa select { display:block; margin:6px 0; }
+}

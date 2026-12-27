@@ -1,6 +1,7 @@
 /* Ficha 4.01 — Álgebra lineal y optimización aplicadas a la economía. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.01",
   titulo: "Álgebra lineal y optimización aplicadas a la economía",
   nivel: 2,
@@ -305,4 +306,4 @@ export default {
       ],
     },
   ],
-};
+});

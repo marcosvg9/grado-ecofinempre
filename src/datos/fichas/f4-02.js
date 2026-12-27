@@ -1,6 +1,7 @@
 /* Ficha 4.02 — Estadística descriptiva y distribuciones. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.02",
   titulo: "Estadística descriptiva y distribuciones",
   nivel: 1,
@@ -298,4 +299,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 4.03 — Probabilidad e inferencia: estimación e intervalos. */
 
-export default {
+import {ampliar} from "../../avanzado/metodos4.js";
+export default ampliar({
   codigo: "4.03",
   titulo: "Probabilidad e inferencia: estimación e intervalos",
   nivel: 2,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

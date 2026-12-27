@@ -210,7 +210,31 @@ for(const j of variables.keys())for(const k of periodosCN.keys()){
   const x=revisar(revisiones,j,k);
   for(const f of x.datos)cambios.push([j+1,k+1,f.trimestre,f.a,f.b,f.cambio,x.rm,x.ram,x.recm,x.suben,x.bajan]);
 }
+const {replicas4}=await import("../src/avanzado/replicas4.js");
+// Resultados de referencia en el orden de las columnas de cada programa.
+const referencias4=[
+  [-.1,.875,-.175],[1/6,.25,.4],[1/30,Math.sqrt(1/2250),-.020868105762,.087534772429],
+  [2,2,.5],[-.110909090909,-.05690920105],[.676363636364,-.040545454545,-.125280898876],
+  [4.425,3.925],[1,0,.2],[.69375,.0625,.7375,.73984375],[123.075,123.675,-2.975]
+];
+const mesa=await import("../src/avanzado/mesaPIB.js");
+const {replicaMesa}=await import("../src/avanzado/replicaMesa.js");
+const previos=[],resueltos=[],replicasMesa=[];
+for(const periodo of mesa.periodos){
+  const f=mesa.archivo.find(f=>f.periodo===periodo);
+  const x=mesa.preparar(mesa.archivo,periodo);
+  for(const [j,pred] of x.pred.entries()){
+    const registro=[periodo,j+1,pred,...x.medidas[j]];
+    const b=mesa.balance(f,pred);
+    previos.push(registro);
+    resueltos.push([...registro,...mesa.resultados(b),b.final]);
+  }
+  replicasMesa.push(["Corte "+periodo,replicaMesa(x),previos.slice()]);
+}
+replicasMesa.push(["Proyecto profesional PIB",replicaMesa(),resueltos]);
 for(const [nombre,{py,R},filas] of [
+  ...replicasMesa,
+  ...Object.entries(replicas4).map(([k,r],i)=>[k,r,[referencias4[i]]]),
   ["Emisiones",rep29,gei],["Proyecciones",rep30,poblacion],["Revisiones",rep31,cambios],
   ["Ahorro",ahorro.replica,estimaciones],["Vivienda",acceso.replica,viviendas],
   ["Viajeros",ia.replica,meses],["TIO",io.replica,pedidos],

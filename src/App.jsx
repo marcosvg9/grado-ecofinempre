@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Examen,{verIntento} from "./componentes/Examen.jsx";
 import Progreso from "./componentes/Progreso.jsx";
 import {avanzar,vence} from "./evaluacion.js";
@@ -209,6 +210,7 @@ export default function App() {
           <button className="navEnlace" data-activo={ruta.vista === "laboratorio"} onClick={() => {window.location.hash="#/laboratorio";}}>
             Laboratorio
           </button>
+          <a className="navEnlace" data-activo={ruta.vista==="proyectos"} href="#/proyectos">Proyectos</a>
           <button className="navEnlace" data-activo={ruta.vista === "repaso"} onClick={irARepaso}>
             Repaso
             {vencidas > 0 && <i className="insigniaNav">{vencidas}</i>}
@@ -244,6 +246,8 @@ export default function App() {
         <Itinerarios key={ruta.id} id={ruta.id} {...datosRuta} banco={preguntas}
           guardar={perfil=>setEstado(prev=>({...prev,perfil}))}/>
       )}
+
+      {ruta.vista==="proyectos" && <React.Suspense fallback={<p role="status">Cargando proyectos…</p>}><Proyectos id={ruta.id}/></React.Suspense>}
 
       {ruta.vista === "laboratorio" && (
         <Laboratorio key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
