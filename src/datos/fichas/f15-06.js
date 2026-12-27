@@ -1,6 +1,7 @@
 /* Ficha 15.06 — JDemetra+: herramienta, especificaciones y flujo de trabajo. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.06",
   titulo: "JDemetra+: herramienta, especificaciones y flujo de trabajo",
   nivel: 3,
@@ -291,4 +292,4 @@ export default {
       ],
     },
   ],
-};
+});

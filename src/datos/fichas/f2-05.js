@@ -1,6 +1,7 @@
 /* Ficha 2.05 — Costes: fijos, variables, marginales y de largo plazo. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.05",
   titulo: "Costes: fijos, variables, marginales y de largo plazo",
   nivel: 2,
@@ -289,4 +290,4 @@ export default {
       ],
     },
   ],
-};
+});

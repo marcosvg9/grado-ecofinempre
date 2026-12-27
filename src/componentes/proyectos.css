@@ -36,3 +36,5 @@
   .panelPIB span { display:block; min-height:3.2em; }
   .mesa select { display:block; margin:6px 0; }
 }
+
+.mesa .serieLarga { max-height: min(60vh, 480px); overflow: auto; }

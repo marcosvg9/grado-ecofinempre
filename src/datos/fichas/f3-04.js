@@ -1,6 +1,7 @@
 /* Ficha 3.04 — Modelo keynesiano de renta y multiplicadores. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.04",
   titulo: "Modelo keynesiano de renta y multiplicadores",
   nivel: 2,
@@ -261,4 +262,4 @@ export default {
       ],
     },
   ],
-};
+});

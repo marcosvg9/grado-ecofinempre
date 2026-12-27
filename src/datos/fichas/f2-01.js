@@ -1,6 +1,7 @@
 /* Ficha 2.01 — Preferencias, utilidad y restriccion presupuestaria. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.01",
   titulo: "Preferencias, utilidad y restricción presupuestaria",
   nivel: 1,
@@ -244,4 +245,4 @@ export default {
       ],
     },
   ],
-};
+});

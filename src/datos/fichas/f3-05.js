@@ -1,6 +1,7 @@
 /* Ficha 3.05 — Modelo IS-LM y politica de demanda. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.05",
   titulo: "Modelo IS-LM y política de demanda",
   nivel: 2,
@@ -253,4 +254,4 @@ export default {
       ],
     },
   ],
-};
+});

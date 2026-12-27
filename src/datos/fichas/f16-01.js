@@ -1,6 +1,7 @@
 /* Ficha 16.01 — Estructuras jerárquicas y agrupadas. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.01",
   titulo: "Estructuras jerárquicas y agrupadas",
   nivel: 3,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

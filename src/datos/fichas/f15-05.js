@@ -1,6 +1,7 @@
 /* Ficha 15.05 — Descomposición: X-11 frente a SEATS. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.05",
   titulo: "Descomposición: X-11 frente a SEATS",
   nivel: 4,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

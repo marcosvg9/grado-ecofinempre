@@ -1,6 +1,7 @@
 /* Ficha 15.09 — Benchmarking y conciliación: Denton y Cholette-Dagum. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.09",
   titulo: "Benchmarking y conciliación: Denton y Cholette-Dagum",
   nivel: 4,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

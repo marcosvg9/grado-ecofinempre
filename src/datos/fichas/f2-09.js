@@ -1,6 +1,7 @@
 /* Ficha 2.09 — Mercados de factores y determinacion de salarios. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.09",
   titulo: "Mercados de factores y determinación de salarios",
   nivel: 3,
@@ -289,4 +290,4 @@ export default {
       ],
     },
   ],
-};
+});

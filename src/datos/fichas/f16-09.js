@@ -1,6 +1,7 @@
 /* Ficha 16.09 — Aplicación a cuentas nacionales y estadística oficial. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.09",
   titulo: "Aplicación a cuentas nacionales y estadística oficial",
   nivel: 4,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

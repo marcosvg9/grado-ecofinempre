@@ -3,8 +3,20 @@ import React, {useState} from "react";
 import {escenarios} from "../avanzado/escenarios10.js";
 import {modelos} from "../avanzado/escenariosUniversidad.js";
 
-export default function EscenarioCuentas({nombre,modeloSEC}){
+export default function EscenarioCuentas({nombre,modeloSEC,variantes}){
+  if(variantes)return <Escenarios key={nombre} nombre={nombre} variantes={variantes}/>;
   return <Simulacion key={nombre} nombre={nombre} modelo={modeloSEC ?? escenarios[nombre] ?? modelos[nombre] ?? modelos4[nombre]} />;
+}
+
+function Escenarios({nombre,variantes}){
+  const [indice,elegir]=useState(0);
+  return <>
+    <div className="accionesTaller" role="group" aria-label="Base de la simulación">
+      {variantes.map(({caso},i)=><button type="button" className="botonMini" key={caso}
+        aria-pressed={i===indice} onClick={()=>elegir(i)}>{caso}</button>)}
+    </div>
+    <Simulacion key={indice} modelo={variantes[indice]} nombre={nombre}/>
+  </>;
 }
 
 function Simulacion({modelo,nombre}){
@@ -49,6 +61,7 @@ function Matriz({bonos}){
 
 const indicadores={"10.15":1,"4.12":1,"3.12":1,"3.13":1,"13.11":2};
 const numero=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
+const eje=n=>Math.abs(n)>=100000?n.toLocaleString("es-ES",{notation:"compact",maximumFractionDigits:1}):numero(n);
 function Curva({modelo,x,indice}){
   const {min,max,calcular,control,unidad,etiquetas}=modelo;
   const serie=React.useMemo(()=>{
@@ -65,7 +78,7 @@ function Curva({modelo,x,indice}){
     <figcaption>{etiquetas[indice]} según {control.toLowerCase()}</figcaption>
     <svg viewBox="0 0 355 149" role="img" aria-label={etiquetas[indice]+" para "+x+" "+unidad+" · "+numero(y)}>
       {[alto,bajo].map(v=><g key={v}>
-        <text x="50" y={Y(v)+4} textAnchor="end">{numero(v)}</text>
+        <text x="50" y={Y(v)+4} textAnchor="end">{eje(v)}</text>
         <path d={"M58 "+Y(v)+" H342"} stroke="currentColor" opacity=".28"/>
       </g>)}
       {bajo<0 && alto>0 && <path d={"M58 "+Y(0)+" H342"} stroke="currentColor" strokeDasharray="4 4"/>}

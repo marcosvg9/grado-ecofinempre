@@ -1,6 +1,7 @@
 /* Ficha 15.07 — Diagnósticos de calidad y estacionalidad residual. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.07",
   titulo: "Diagnósticos de calidad y estacionalidad residual",
   nivel: 4,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

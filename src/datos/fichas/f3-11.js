@@ -1,6 +1,7 @@
 /* Ficha 3.11 — Deuda pública y sostenibilidad fiscal. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.11",
   titulo: "Deuda pública y sostenibilidad fiscal",
   nivel: 3,
@@ -284,4 +285,4 @@ export default {
       ],
     },
   ],
-};
+});

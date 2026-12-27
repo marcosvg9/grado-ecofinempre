@@ -1,6 +1,7 @@
 /* Ficha 16.04 — Combinación óptima y reconciliación MinT. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.04",
   titulo: "Combinación óptima y reconciliación MinT",
   nivel: 4,
@@ -291,4 +292,4 @@ export default {
       ],
     },
   ],
-};
+});

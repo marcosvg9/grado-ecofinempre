@@ -1,6 +1,7 @@
 /* Ficha 3.10 — Economia abierta: tipo de cambio, balanza de pagos, Mundell-Fleming. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.10",
   titulo: "Economía abierta: tipo de cambio, balanza de pagos, Mundell-Fleming",
   nivel: 3,
@@ -270,4 +271,4 @@ export default {
       ],
     },
   ],
-};
+});

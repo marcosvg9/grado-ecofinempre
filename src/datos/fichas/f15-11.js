@@ -1,6 +1,7 @@
 /* Ficha 15.11 — Agregación directa frente a indirecta y coherencia de agregados. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.11",
   titulo: "Agregación directa frente a indirecta y coherencia de agregados",
   nivel: 4,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

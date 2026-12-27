@@ -1,6 +1,7 @@
 /* Ficha 16.07 — Reconciliación probabilística. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.07",
   titulo: "Reconciliación probabilística",
   nivel: 4,
@@ -282,4 +283,4 @@ export default {
       ],
     },
   ],
-};
+});

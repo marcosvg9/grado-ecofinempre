@@ -1,6 +1,7 @@
 /* Ficha 16.06 — Jerarquías temporales: mensual, trimestral y anual. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.06",
   titulo: "Jerarquías temporales: mensual, trimestral y anual",
   nivel: 4,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

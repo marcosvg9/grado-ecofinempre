@@ -1,6 +1,7 @@
 /* Ficha 16.08 — Evaluación de previsiones jerárquicas. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.08",
   titulo: "Evaluación de previsiones jerárquicas",
   nivel: 4,
@@ -284,4 +285,4 @@ export default {
       ],
     },
   ],
-};
+});

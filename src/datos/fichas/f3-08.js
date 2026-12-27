@@ -1,6 +1,7 @@
 /* Ficha 3.08 — Politica monetaria: BCE, tipos y mecanismo de transmision. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.08",
   titulo: "Política monetaria: BCE, tipos y mecanismo de transmisión",
   nivel: 3,
@@ -260,4 +261,4 @@ export default {
       ],
     },
   ],
-};
+});

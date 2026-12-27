@@ -1,6 +1,7 @@
 /* Ficha 3.09 — Crecimiento economico: Solow, capital humano y productividad. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.09",
   titulo: "Crecimiento económico: Solow, capital humano y productividad",
   nivel: 3,
@@ -274,4 +275,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,3 +1,4 @@
+import {nuevos} from "./proyectos34.js";
 import {archivo,fuentes,preparar} from "./mesaPIB.js";
 import {epa,dependencia} from "./seriesSEC.js";
 import {programa} from "./programa.js";
@@ -179,4 +180,4 @@ for (i in seq_len(nrow(d))) cat(d$anio[i],100*p[i]/70,55*p[i]/70,28*70/p[i],"\\n
 cierre <- tail(p,1)
 cat("control",100*cierre/70,55*p[1]/70,55*cierre/70,55*(cierre-p[1])/70,28*70/cierre,"\\n")`)
 };
-export const expedientes={prevision,reforma,pensiones};
+export const expedientes={prevision,reforma,pensiones,...nuevos};

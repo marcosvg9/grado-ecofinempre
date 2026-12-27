@@ -1,6 +1,7 @@
 /* Ficha 3.07 — Dinero, bancos y creacion de liquidez. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.07",
   titulo: "Dinero, bancos y creación de liquidez",
   nivel: 2,
@@ -264,4 +265,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 15.12 — Predicción, retropredicción y nowcasting. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.12",
   titulo: "Predicción, retropredicción y nowcasting",
   nivel: 4,
@@ -289,4 +290,4 @@ export default {
       ],
     },
   ],
-};
+});

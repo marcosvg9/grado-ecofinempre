@@ -1,6 +1,7 @@
 /* Ficha 16.03 — Bottom-up, top-down y middle-out. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.03",
   titulo: "Bottom-up, top-down y middle-out",
   nivel: 3,
@@ -285,4 +286,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 2.11 — Ventaja comparativa y ganancias del comercio. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.11",
   titulo: "Ventaja comparativa y ganancias del comercio",
   nivel: 2,
@@ -294,4 +295,4 @@ export default {
       ],
     },
   ],
-};
+});

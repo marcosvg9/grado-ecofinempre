@@ -1,6 +1,7 @@
 /* Ficha 15.10 — Desagregación temporal: Chow-Lin, Fernández y Litterman. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.10",
   titulo: "Desagregación temporal: Chow-Lin, Fernández y Litterman",
   nivel: 4,
@@ -284,4 +285,4 @@ export default {
       ],
     },
   ],
-};
+});

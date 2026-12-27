@@ -1,6 +1,7 @@
 /* Ficha 16.10 — Herramientas, diagnóstico y práctica. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.10",
   titulo: "Herramientas, diagnóstico y práctica",
   nivel: 3,
@@ -285,4 +286,4 @@ export default {
       ],
     },
   ],
-};
+});

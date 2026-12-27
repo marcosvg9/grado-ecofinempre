@@ -1,6 +1,7 @@
 /* Ficha 2.03 — Efecto renta y efecto sustitucion (Slutsky). */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.03",
   titulo: "Efecto renta y efecto sustitución (Slutsky)",
   nivel: 2,
@@ -316,4 +317,4 @@ export default {
       ],
     },
   ],
-};
+});

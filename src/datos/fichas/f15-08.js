@@ -1,6 +1,7 @@
 /* Ficha 15.08 — Política de revisiones y esquemas de refresco. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.08",
   titulo: "Política de revisiones y esquemas de refresco",
   nivel: 4,
@@ -282,4 +283,4 @@ export default {
       ],
     },
   ],
-};
+});

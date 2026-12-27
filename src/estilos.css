@@ -233,6 +233,16 @@ p.parrafo, .errorD, .respuesta, .fuente, .destacado .lista li {
   font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", "TeX Gyre Termes Math", math, serif;
 }
 .formula { font-size: 1.08em; }
+@media (max-width: 760px) {
+  /* El desplazamiento de una expresión larga queda dentro del párrafo. */
+  .parrafo .formula {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+    padding-block: 0.1em;
+  }
+}
 .formulaBloque { display: block; margin: 16px 0; overflow-x: auto; overflow-y: hidden; }
 .formulaBloque math { font-size: 1.15em; }
 /* La rejilla pone sus valores en monoespaciada porque casi siempre son

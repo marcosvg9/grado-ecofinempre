@@ -1,6 +1,7 @@
 /* Ficha 2.08 — Oligopolio y teoria de juegos. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.08",
   titulo: "Oligopolio y teoría de juegos",
   nivel: 3,
@@ -285,4 +286,4 @@ export default {
       ],
     },
   ],
-};
+});

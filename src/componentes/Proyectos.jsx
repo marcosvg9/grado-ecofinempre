@@ -1,4 +1,4 @@
-import CasoTransversal,{Catalogo} from "./Expediente.jsx";
+import CasoTransversal,{Catalogo,IndiceProyectos} from "./Expediente.jsx";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {archivo,preparar,balance,fuentes,nombres,periodos,ejercicios,resultados} from "../avanzado/mesaPIB.js";
 import {replicaMesa} from "../avanzado/replicaMesa.js";
@@ -47,6 +47,7 @@ export default function Proyectos({id}){
     <p className="eyebrow">Aplicación transversal · Datos reales</p>
     <h1 className="titular">Proyectos profesionales</h1>
     <p className="nucleo">Recibe un encargo, toma decisiones con la información disponible en cada fecha y entrega una nota técnica que otra persona pueda reproducir.</p>
+    <IndiceProyectos/>
     <article className="portadillaPIB">
       <p className="eyebrow">01 · Economía española · 3–4 horas</p>
       <h2>Estimar y revisar el PIB trimestral</h2>

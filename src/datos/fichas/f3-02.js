@@ -1,6 +1,7 @@
 /* Ficha 3.02 — Inflacion, IPC y deflactor del PIB. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.02",
   titulo: "Inflación, IPC y deflactor del PIB",
   nivel: 1,
@@ -257,4 +258,4 @@ export default {
       ],
     },
   ],
-};
+});

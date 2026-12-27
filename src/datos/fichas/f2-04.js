@@ -1,6 +1,7 @@
 /* Ficha 2.04 — Tecnologia, funcion de produccion y rendimientos a escala. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.04",
   titulo: "Tecnología, función de producción y rendimientos a escala",
   nivel: 2,
@@ -290,4 +291,4 @@ export default {
       ],
     },
   ],
-};
+});

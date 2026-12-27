@@ -1,6 +1,7 @@
 /* Ficha 16.02 — Coherencia y la matriz de sumas. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.02",
   titulo: "Coherencia y la matriz de sumas",
   nivel: 4,
@@ -292,4 +293,4 @@ export default {
       ],
     },
   ],
-};
+});

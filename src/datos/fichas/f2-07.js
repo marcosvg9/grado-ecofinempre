@@ -1,6 +1,7 @@
 /* Ficha 2.07 — Monopolio, discriminacion de precios y regulacion. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.07",
   titulo: "Monopolio, discriminación de precios y regulación",
   nivel: 2,
@@ -287,4 +288,4 @@ export default {
       ],
     },
   ],
-};
+});

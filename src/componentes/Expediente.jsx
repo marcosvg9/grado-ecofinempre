@@ -17,6 +17,12 @@ function recuperar(id,p){
   }catch{ /* Sesión no disponible. */ }
   return crear(p);
 }
+export function IndiceProyectos(){
+  return <nav className="enlacesCaso enlacesFicha" aria-label="Acceso rápido a los proyectos">
+    <a href="#/proyectos/pib">01 · PIB trimestral</a>
+    {Object.entries(expedientes).map(([id,p])=><a key={id} href={"#/proyectos/"+id}>{p.numero} · {p.area}</a>)}
+  </nav>;
+}
 export function Catalogo(){
   return Object.entries(expedientes).map(([id,p])=><article key={id} className="portadillaPIB">
     <p className="eyebrow">{p.numero} · {p.area} · 2–3 horas</p>
@@ -54,6 +60,8 @@ export default function Expediente({id,Tabla}){
   const aciertos=estados.filter(x=>x==="acierto").length;
   const [control,min,max]=p.control;
   const filas=b.fase?p.filas:p.filas.slice(0,p.inicial);
+  const largas=filas.length>30;
+  const muestra=largas?[...filas.slice(0,3),...filas.slice(-3)]:filas;
   return <main className="envoltorio estrecho mesa">
     <a className="eyebrow" href="#/proyectos">← Proyectos profesionales</a>
     <h1 className="titular">{p.titulo}</h1>
@@ -62,7 +70,10 @@ export default function Expediente({id,Tabla}){
     <h2 ref={ref} tabIndex={-1}>{["1 · Decisión inicial","2 · Estudio y dictamen","3 · Solución y evaluación"][b.fase]}</h2>
     <small role="status">{guardado?"Borrador guardado en esta pestaña hasta que la cierres.":"Almacenamiento bloqueado. Conserva la nota antes de salir."}</small>
     <p>{p.descripcion}</p>
-    <Tabla titulo={b.fase?"Panel de trabajo":"Información inicial"} campos={p.campos} filas={filas.map(f=>f.map(formato))}/>
+    <Tabla titulo={largas?"Primeras y últimas tres de "+filas.length+" observaciones":b.fase?"Panel de trabajo":"Información inicial"} campos={p.campos} filas={muestra.map(f=>f.map(formato))}/>
+    {largas && <details key={b.fase}><summary>Consultar las {filas.length} observaciones</summary>
+      <div className="serieLarga"><Tabla titulo="Serie completa del corte" campos={p.campos} filas={filas.map(f=>f.map(formato))}/></div>
+    </details>}
     {!b.fase?<div className="formMesa">
       <a download={id+"-inicial.csv"} href={url(p.base,"text/csv")}>Descargar muestra inicial CSV ↓</a>
       <p>{p.decision}</p>

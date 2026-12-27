@@ -1,6 +1,7 @@
 /* Ficha 3.03 — Mercado de trabajo: paro, actividad y curva de Phillips. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.03",
   titulo: "Mercado de trabajo: paro, actividad y curva de Phillips",
   nivel: 2,
@@ -264,4 +265,4 @@ export default {
       ],
     },
   ],
-};
+});

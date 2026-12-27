@@ -1,6 +1,7 @@
 /* Ficha 2.12 — Política comercial: aranceles, cuotas y uniones aduaneras. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.12",
   titulo: "Política comercial: aranceles, cuotas y uniones aduaneras",
   nivel: 3,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

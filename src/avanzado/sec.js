@@ -1,7 +1,7 @@
 import {CNTR,CNTR_OCTUBRE} from "../datos/coyuntura.js";
 import {cuentas,epa,ecv} from "./seriesSEC.js";
 import {industria} from "./replicas10.js";
-import {programa} from "./programa.js";
+import {seminario,integrar} from "./seminarioNumerico.js";
 
 const ine=n=>({ref:"INE · Tabla "+n,url:"https://www.ine.es/jaxiT3/Tabla.htm?t="+n});
 const sectores=(...ids)=>({
@@ -22,47 +22,6 @@ const manufacturas={
     return [{DE:"Alemania",PT:"Portugal",FR:"Francia"}[pais],+p,+ci];
   })
 };
-const num=x=>x.toLocaleString("es-ES",{useGrouping:false,maximumFractionDigits:8});
-const resultado=x=>x.toLocaleString("es-ES",{maximumFractionDigits:2});
-const letras=["x","y","z","w"];
-function seminario(titulo,marco,pregunta,respuesta,datos,variables,salidas,formulas,calcular){
-  const {fuente,enlaces,filas}=datos;
-  const entradas=variables.split("|"),etiquetas=salidas.split("|"),[f,g]=formulas.split("|");
-  const args=letras.slice(0,entradas.length);
-  const dic=entradas.map((v,i)=>args[i]+" = "+v).join(", ");
-  const casos=filas.map(([nombre,...v])=>{
-    const [a,b]=calcular(...v);
-    const paso=(expr,y)=>expr.replace(/[xyzw]/g,k=>"("+num(v[letras.indexOf(k)])+")").replace(/a/g,()=>"("+num(y)+")");
-    return {nombre:String(nombre),negativos:true,
-      enunciado:`${nombre} · ${entradas.map((t,i)=>t+" ("+args[i]+") = "+num(v[i])).join(" · ")}. ${fuente}`,
-      campos:[[etiquetas[0],a,"Revisa la primera identidad. Calcula "+f+"."],[etiquetas[1],b,"Usa el primer resultado a sin redondear. Calcula "+g+"."]],
-      pista:`${dic}. Calcula a = ${f} y después b = ${g}.`,
-      solucion:[`${etiquetas[0]} · ${paso(f)} ≈ ${resultado(a)}.`,`${etiquetas[1]} · ${paso(g,a)} ≈ ${resultado(b)}.`,respuesta]};
-  });
-  const [base,x,...fijos]=filas[0];
-  const modeloSEC={
-    esSEC:true,
-    texto:`Partimos de ${base}. Cambia solo ${entradas[0]} como porcentaje del valor de partida (${num(x)}). El resto se mantiene fijo. Es una sensibilidad aritmética. Otros saldos podrían tener que ajustarse para cerrar las cuentas.`,
-    control:entradas[0]+" respecto a la base",min:90,max:110,inicio:100,etiquetas,
-    calcular:t=>calcular(x*(t/100),...fijos),
-    interpretar:t=>`Con x = ${num(x*(t/100))}, el primer resultado cambia en ${resultado(calcular(x*(t/100),...fijos)[0]-casos[0].campos[0][1])} respecto a la base. ${respuesta}`
-  };
-  const archivos=programa(fuente+" "+dic+". a = "+etiquetas[0]+", b = "+etiquetas[1],
-    [["caso",...args],...filas].map(v=>v.join(",")).join("\n"),"caso a b",
-    `for caso, *fila in datos:
-    ${args.join(", ")} = map(float, fila)
-    a = ${f}
-    b = ${g}
-    print(caso, a, b)`,
-    `for (i in seq_len(nrow(d))) {
-${args.map(k=>"  "+k+" <- d$"+k+"[i]").join("\n")}
-  a <- ${f}
-  b <- ${g}
-  cat(d$caso[i], a, b, "\\n")
-}`);
-  return {titulo,marco,pregunta,respuesta,casos,modeloSEC,archivos,fuente,enlaces,dic,etiquetas};
-}
-
 export const material={
 "10.01":seminario("Especialización y base de comparación",
 "Para comparar dos ramas, normaliza su masa salarial por el total D.1. Si una cuota aumenta, la rama crece más que el agregado en términos relativos. Para hablar de especialización productiva contrasta después los pesos en VAB y en horas.",
@@ -255,21 +214,5 @@ sectores(10705,10657),"P.51g|Consumo de capital fijo","Formación neta fija (M�
 };
 
 export function ampliarSEC(f){
-  const k=f.codigo,t=material[k];
-  const i=f.secciones.findIndex(s=>s.titulo.startsWith("Errores"));
-  if(!t || i<0)throw Error("Falta seminario o sección de errores en "+k);
-  f.secciones.splice(i,0,
-    {titulo:t.titulo,atajo:"Seminario",contenido:[
-      {tipo:"parrafos",items:[t.marco]},
-      {tipo:"acordeon",items:[{t:t.pregunta,d:t.respuesta}]}
-    ]},
-    {titulo:"Taller de cálculo",atajo:"Practicar",contenido:[{tipo:"seminario",casos:t.casos}]},
-    {titulo:"Simulación y réplica",atajo:"Simular y replicar",contenido:[
-      {tipo:"escenarioCuentas",nombre:k,modeloSEC:t.modeloSEC},
-      {tipo:"parrafos",items:[t.fuente,t.dic+". Las columnas de salida son a ("+t.etiquetas[0]+") y b ("+t.etiquetas[1]+"). Reproduce las tres filas y explica qué necesitarías para interpretar el resultado."]},
-      {tipo:"fuentes",items:[...t.enlaces,{ref:"SEC 2010 · Anexo A",url:"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32013R0549"}]},
-      {tipo:"replica",archivos:t.archivos,nombre:"sec-"+k.replace(".","-"),bloque:null},
-      {tipo:"acordeon",items:[{t:"Resultados de control · a y b",d:t.casos.map(c=>c.nombre+" → "+c.campos.map(v=>resultado(v[1])).join(" y ")).join(". ")+". "+t.respuesta}]}
-    ]});
-  return f;
+  return integrar(f,material,[{ref:"SEC 2010 · Anexo A",url:"https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32013R0549"}]);
 }

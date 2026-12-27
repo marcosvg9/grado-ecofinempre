@@ -1,6 +1,7 @@
 /* Ficha 3.06 — Oferta y demanda agregadas. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.06",
   titulo: "Oferta y demanda agregadas",
   nivel: 2,
@@ -256,4 +257,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 3.01 — PIB, renta nacional y agregados macroeconomicos. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "3.01",
   titulo: "PIB, renta nacional y agregados macroeconómicos",
   nivel: 1,
@@ -273,4 +274,4 @@ export default {
       ],
     },
   ],
-};
+});

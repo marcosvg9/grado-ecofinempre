@@ -1,6 +1,7 @@
 /* Ficha 2.02 — Eleccion del consumidor y derivacion de la demanda. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.02",
   titulo: "Elección del consumidor y derivación de la demanda",
   nivel: 2,
@@ -274,4 +275,4 @@ export default {
       ],
     },
   ],
-};
+});

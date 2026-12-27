@@ -1,6 +1,7 @@
 /* Ficha 2.06 — Competencia perfecta y equilibrio de la industria. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.06",
   titulo: "Competencia perfecta y equilibrio de la industria",
   nivel: 2,
@@ -300,4 +301,4 @@ export default {
       ],
     },
   ],
-};
+});

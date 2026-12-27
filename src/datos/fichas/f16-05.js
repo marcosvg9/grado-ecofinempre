@@ -1,6 +1,7 @@
 /* Ficha 16.05 — Estimación de la matriz de covarianzas. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "16.05",
   titulo: "Estimación de la matriz de covarianzas",
   nivel: 4,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

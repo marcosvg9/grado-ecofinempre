@@ -1,6 +1,7 @@
 /* Ficha 15.04 — Valores atípicos: escalón, impulso y cambio transitorio. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.04",
   titulo: "Valores atípicos: escalón, impulso y cambio transitorio",
   nivel: 3,
@@ -289,4 +290,4 @@ export default {
       ],
     },
   ],
-};
+});

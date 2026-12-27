@@ -1,6 +1,7 @@
 /* Ficha 15.01 — El flujo del ajuste estacional: de la serie bruta a la publicada. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.01",
   titulo: "El flujo del ajuste estacional: de la serie bruta a la publicada",
   nivel: 3,
@@ -297,4 +298,4 @@ export default {
       ],
     },
   ],
-};
+});

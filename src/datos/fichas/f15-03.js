@@ -1,6 +1,7 @@
 /* Ficha 15.03 — Efectos de calendario: laborables, Semana Santa y año bisiesto. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.03",
   titulo: "Efectos de calendario: laborables, Semana Santa y año bisiesto",
   nivel: 3,
@@ -276,4 +277,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 2.10 — Fallos de mercado: externalidades, bienes publicos, informacion. */
 
-export default {
+import {ampliarEconomia} from "../../avanzado/economiaPractica.js";
+export default ampliarEconomia({
   codigo: "2.10",
   titulo: "Fallos de mercado: externalidades, bienes públicos, información",
   nivel: 3,
@@ -308,4 +309,4 @@ export default {
       ],
     },
   ],
-};
+});

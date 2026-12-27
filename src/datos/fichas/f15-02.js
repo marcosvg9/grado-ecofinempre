@@ -1,6 +1,7 @@
 /* Ficha 15.02 — Pre-ajuste: modelos RegARIMA y elección de la transformación. */
 
-export default {
+import {ampliarSeries} from "../../avanzado/seriesPracticas.js";
+export default ampliarSeries({
   codigo: "15.02",
   titulo: "Pre-ajuste: modelos RegARIMA y elección de la transformación",
   nivel: 4,
@@ -282,4 +283,4 @@ export default {
       ],
     },
   ],
-};
+});
