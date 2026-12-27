@@ -1,6 +1,7 @@
 /* Ficha 13.06 — Impuestos corrientes sobre la renta y el patrimonio (D.5). */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.06",
   titulo: "Impuestos corrientes sobre la renta y el patrimonio (D.5)",
   nivel: 3,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 12.02 — La cuenta de producción: P.1, P.2 y el valor añadido. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.02",
   titulo: "La cuenta de producción: P.1, P.2 y el valor añadido",
   nivel: 3,
@@ -280,4 +281,4 @@ export default {
       ],
     },
   ],
-};
+});

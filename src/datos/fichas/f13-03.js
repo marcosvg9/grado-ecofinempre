@@ -1,6 +1,7 @@
 /* Ficha 13.03 — El consumo intermedio (P.2): la frontera con el salario y con la inversión. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.03",
   titulo: "El consumo intermedio (P.2): la frontera con el salario y con la inversión",
   nivel: 3,
@@ -262,4 +263,4 @@ export default {
       ],
     },
   ],
-};
+});

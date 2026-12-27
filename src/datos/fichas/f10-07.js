@@ -1,6 +1,7 @@
 /* Ficha 10.07 — Producción, VAB y PIB: los tres enfoques de cálculo. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.07",
   titulo: "Producción, VAB y PIB: los tres enfoques de cálculo",
   nivel: 3,
@@ -276,4 +277,4 @@ export default {
       ],
     },
   ],
-};
+});

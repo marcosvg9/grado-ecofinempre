@@ -3,8 +3,8 @@ import React, {useState} from "react";
 import {escenarios} from "../avanzado/escenarios10.js";
 import {modelos} from "../avanzado/escenariosUniversidad.js";
 
-export default function EscenarioCuentas({nombre}){
-  return <Simulacion key={nombre} nombre={nombre} modelo={escenarios[nombre] ?? modelos[nombre] ?? modelos4[nombre]} />;
+export default function EscenarioCuentas({nombre,modeloSEC}){
+  return <Simulacion key={nombre} nombre={nombre} modelo={modeloSEC ?? escenarios[nombre] ?? modelos[nombre] ?? modelos4[nombre]} />;
 }
 
 function Simulacion({modelo,nombre}){
@@ -19,7 +19,7 @@ function Simulacion({modelo,nombre}){
         onChange={e=>cambiar(Number(e.target.value))}/>
     </label>
     {nombre==="12.11" ? <Matriz bonos={x}/> :
-      (modelos[nombre] || modelos4[nombre]) && <Curva modelo={modelo} x={x} indice={indicadores[nombre] ?? 0}/>}
+      (modelos[nombre] || modelos4[nombre] || modelo.esSEC) && <Curva modelo={modelo} x={x} indice={indicadores[nombre] ?? 0}/>}
     <div aria-live="polite">
       <dl>{modelo.calcular(x).map((v,i)=><div key={i}>
         <dt>{modelo.etiquetas[i]}</dt>

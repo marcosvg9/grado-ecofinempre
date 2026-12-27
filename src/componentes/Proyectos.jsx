@@ -1,3 +1,4 @@
+import CasoTransversal,{Catalogo} from "./Expediente.jsx";
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {archivo,preparar,balance,fuentes,nombres,periodos,ejercicios,resultados} from "../avanzado/mesaPIB.js";
 import {replicaMesa} from "../avanzado/replicaMesa.js";
@@ -41,6 +42,7 @@ function Vinculos(){
 
 export default function Proyectos({id}){
   const [periodo,cambiar]=useState("2026T2");
+  if(id && id!=="pib")return <CasoTransversal key={id} id={id} Tabla={Tabla}/>;
   if(!id)return <main className="envoltorio estrecho mesa">
     <p className="eyebrow">Aplicación transversal · Datos reales</p>
     <h1 className="titular">Proyectos profesionales</h1>
@@ -52,7 +54,8 @@ export default function Proyectos({id}){
       <ol>{["Diseña el modelo y audita el corte de datos · 75 min","Explica el error del avance · 30 min","Reconcilia demanda, horas y productividad · 60 min","Entrega la nota y contrasta la solución · 45 min"].map(v=><li key={v}>{v}</li>)}</ol>
       <a className="boton" href="#/proyectos/pib">Abrir el proyecto del PIB →</a>
     </article>
-    <h2>Preparación recomendada</h2><Vinculos/>
+    <Catalogo/>
+    <h2>Preparación para el proyecto del PIB</h2><Vinculos/>
     <p>Dispones de cinco trimestres, programas en R y Python, archivos CSV y una rúbrica sobre diez. Es una simulación docente con publicaciones históricas del INE.</p>
   </main>;
   return <main className="envoltorio estrecho mesa">

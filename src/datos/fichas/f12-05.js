@@ -1,6 +1,7 @@
 /* Ficha 12.05 — SIFMI y seguros: la producción que no se observa. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.05",
   titulo: "SIFMI y seguros: la producción que no se observa",
   nivel: 4,
@@ -273,4 +274,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 13.04 — La remuneración de asalariados (D.1) por dentro. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.04",
   titulo: "La remuneración de asalariados (D.1) por dentro",
   nivel: 3,
@@ -265,4 +266,4 @@ export default {
       ],
     },
   ],
-};
+});

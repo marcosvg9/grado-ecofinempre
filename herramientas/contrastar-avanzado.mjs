@@ -1,3 +1,5 @@
+import {expedientes} from "../src/avanzado/expedientes.js";
+import {material} from "../src/avanzado/sec.js";
 // Ejecuta los mismos archivos autocontenidos que se descargan en la web.
 import {spawnSync} from "node:child_process";
 import assert from "node:assert/strict";
@@ -234,6 +236,8 @@ for(const periodo of mesa.periodos){
 replicasMesa.push(["Proyecto profesional PIB",replicaMesa(),resueltos]);
 for(const [nombre,{py,R},filas] of [
   ...replicasMesa,
+  ...Object.values(expedientes).map(p=>[p.titulo,p.replica,[...p.resultados,["control",...p.ejercicios.map(e=>e[1])]]]),
+  ...Object.entries(material).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.entries(replicas4).map(([k,r],i)=>[k,r,[referencias4[i]]]),
   ["Emisiones",rep29,gei],["Proyecciones",rep30,poblacion],["Revisiones",rep31,cambios],
   ["Ahorro",ahorro.replica,estimaciones],["Vivienda",acceso.replica,viviendas],

@@ -1,6 +1,7 @@
 /* Ficha 13.07 — Cotizaciones y prestaciones sociales (D.6) por dentro. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.07",
   titulo: "Cotizaciones y prestaciones sociales (D.6) por dentro",
   nivel: 3,
@@ -280,4 +281,4 @@ export default {
       ],
     },
   ],
-};
+});

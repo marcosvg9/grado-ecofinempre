@@ -1,6 +1,7 @@
 /* Ficha 10.05 — Bienes públicos, imposición óptima y eficiencia. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.05",
   titulo: "Bienes públicos, imposición óptima y eficiencia",
   nivel: 3,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

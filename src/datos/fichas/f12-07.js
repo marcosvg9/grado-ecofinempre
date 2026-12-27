@@ -1,6 +1,7 @@
 /* Ficha 12.07 — Otras transferencias corrientes: qué hay dentro del D.7. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.07",
   titulo: "Otras transferencias corrientes: qué hay dentro del D.7",
   nivel: 3,
@@ -282,4 +283,4 @@ export default {
       ],
     },
   ],
-};
+});

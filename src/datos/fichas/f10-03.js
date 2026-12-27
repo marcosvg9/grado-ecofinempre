@@ -1,6 +1,7 @@
 /* Ficha 10.03 — Sistema fiscal español: figuras impositivas y suficiencia. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.03",
   titulo: "Sistema fiscal español: figuras impositivas y suficiencia",
   nivel: 3,
@@ -285,4 +286,4 @@ export default {
       ],
     },
   ],
-};
+});

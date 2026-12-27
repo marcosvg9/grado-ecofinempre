@@ -1,6 +1,7 @@
 /* Ficha 12.01 — Unidades institucionales, residencia y sectorización. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.01",
   titulo: "Unidades institucionales, residencia y sectorización",
   nivel: 3,
@@ -284,4 +285,4 @@ export default {
       ],
     },
   ],
-};
+});

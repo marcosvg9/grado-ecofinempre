@@ -1,6 +1,7 @@
 /* Ficha 10.08 — Índices encadenados, precios del año anterior y volumen. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.08",
   titulo: "Índices encadenados, precios del año anterior y volumen",
   nivel: 4,
@@ -265,4 +266,4 @@ export default {
       ],
     },
   ],
-};
+});

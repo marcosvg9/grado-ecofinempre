@@ -1,6 +1,7 @@
 /* Ficha 10.01 — Estructura productiva y especialización de la economía española. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.01",
   titulo: "Estructura productiva y especialización de la economía española",
   nivel: 2,
@@ -271,4 +272,4 @@ export default {
       ],
     },
   ],
-};
+});

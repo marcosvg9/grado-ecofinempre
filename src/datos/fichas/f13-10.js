@@ -1,6 +1,7 @@
 /* Ficha 13.10 — Balances, revalorizaciones y consumo de capital fijo. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.10",
   titulo: "Balances, revalorizaciones y consumo de capital fijo",
   nivel: 4,
@@ -269,4 +270,4 @@ export default {
       ],
     },
   ],
-};
+});

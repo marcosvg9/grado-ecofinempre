@@ -1,6 +1,7 @@
 /* Ficha 13.01 — La gramática del sistema: cómo se lee cualquier código del SEC. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.01",
   titulo: "La gramática del sistema: cómo se lee cualquier código del SEC",
   nivel: 3,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -8,11 +8,15 @@ Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12),
 
 [Estimar y revisar el PIB trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pib) reúne cinco casos históricos con cuatro métodos de previsión. Fija tu cifra, interpreta el avance, compara las dos publicaciones y descarga tu nota técnica con la corrección. La rúbrica distingue seis cálculos de cuatro criterios de autoevaluación. Cada trimestre tiene su propio borrador durante la sesión de la pestaña.
 
+[Previsión en tiempo real](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/prevision), [reforma laboral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/reforma) y [pensiones](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pensiones) permiten registrar una decisión inicial, reproducir los cálculos, probar escenarios y entregar un dictamen. Descarga el informe antes de cerrar la pestaña. La comprobación numérica aporta cinco puntos y la autoevaluación razonada otros cinco.
+
+Los bloques 10, 12 y 13 reúnen 37 seminarios y 111 ejercicios. Las series y supuestos se documentan en [Fuentes de los seminarios y proyectos](practicas/avanzado/SEC.md).
+
 El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 trabajan con publicaciones históricas del INE, el experimento M-Pasandaz y UKgas. Cada réplica incluye los datos y dos programas independientes.
 
 ## Seminarios con datos y simulación
 
-Los bloques 2, 3, 4, 10, 12 y 13 incorporan diecinueve seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Los bloques 2, 3, 4, 10, 12 y 13 incorporan 53 seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|

@@ -1,6 +1,7 @@
 /* Ficha 12.09 — Cuentas de acumulación: capital, transferencias y capacidad de financiación. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.09",
   titulo: "Cuentas de acumulación: capital, transferencias y capacidad de financiación",
   nivel: 3,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

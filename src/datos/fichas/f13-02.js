@@ -1,6 +1,7 @@
 /* Ficha 13.02 — Operaciones de bienes y servicios: el equilibrio por producto. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.02",
   titulo: "Operaciones de bienes y servicios: el equilibrio por producto",
   nivel: 3,
@@ -282,4 +283,4 @@ export default {
       ],
     },
   ],
-};
+});

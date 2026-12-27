@@ -1,6 +1,7 @@
 /* Ficha 12.04 — Rentas de la propiedad y el saldo de rentas primarias. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.04",
   titulo: "Rentas de la propiedad y el saldo de rentas primarias",
   nivel: 3,
@@ -274,4 +275,4 @@ export default {
       ],
     },
   ],
-};
+});

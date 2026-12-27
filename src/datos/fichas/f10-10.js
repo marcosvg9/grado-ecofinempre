@@ -1,6 +1,7 @@
 /* Ficha 10.10 — Cuentas trimestrales, revisiones y datos en tiempo real. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.10",
   titulo: "Cuentas trimestrales, revisiones y datos en tiempo real",
   nivel: 4,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 10.02 — Mercado de trabajo español: EPA, afiliación y dualidad. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.02",
   titulo: "Mercado de trabajo español: EPA, afiliación y dualidad",
   nivel: 2,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 12.06 — Distribución secundaria: impuestos, cotizaciones y prestaciones. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.06",
   titulo: "Distribución secundaria: impuestos, cotizaciones y prestaciones",
   nivel: 3,
@@ -267,4 +268,4 @@ export default {
       ],
     },
   ],
-};
+});

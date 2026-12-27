@@ -1,6 +1,7 @@
 /* Ficha 12.08 — Consumo final: gasto, consumo efectivo y transferencias en especie. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.08",
   titulo: "Consumo final: gasto, consumo efectivo y transferencias en especie",
   nivel: 3,
@@ -269,4 +270,4 @@ export default {
       ],
     },
   ],
-};
+});

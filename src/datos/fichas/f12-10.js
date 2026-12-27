@@ -1,6 +1,7 @@
 /* Ficha 12.10 — El resto del mundo (S.2) y el puente con la balanza de pagos. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.10",
   titulo: "El resto del mundo (S.2) y el puente con la balanza de pagos",
   nivel: 4,
@@ -277,4 +278,4 @@ export default {
       ],
     },
   ],
-};
+});

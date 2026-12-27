@@ -1,6 +1,7 @@
 /* Ficha 13.09 — Activos no producidos (NP): terrenos, espectro y derechos de emisión. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.09",
   titulo: "Activos no producidos (NP): terrenos, espectro y derechos de emisión",
   nivel: 4,
@@ -274,4 +275,4 @@ export default {
       ],
     },
   ],
-};
+});

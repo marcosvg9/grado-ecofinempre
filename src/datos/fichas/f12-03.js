@@ -1,6 +1,7 @@
 /* Ficha 12.03 — La cuenta de explotación: remuneración, impuestos y excedente. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "12.03",
   titulo: "La cuenta de explotación: remuneración, impuestos y excedente",
   nivel: 3,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

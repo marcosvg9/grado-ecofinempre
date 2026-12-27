@@ -1,6 +1,7 @@
 /* Ficha 10.09 — Coste laboral unitario, productividad y competitividad. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.09",
   titulo: "Coste laboral unitario, productividad y competitividad",
   nivel: 4,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

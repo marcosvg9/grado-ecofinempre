@@ -41,6 +41,9 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
         </p>
       )}
 
+      {["4.05","10.10","15.08","15.12","23.11"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/prevision"><span>Proyecto profesional 02</span><b>¿Compensa esperar al IPI? →</b></a>}
+      {["10.02","10.15","20.04","21.05"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/reforma"><span>Proyecto profesional 03</span><b>Evaluar la temporalidad →</b></a>}
+      {["10.04","13.07","30.05","30.08"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/pensiones"><span>Proyecto profesional 04</span><b>Pensiones y demografía →</b></a>}
       {["4.01","4.02","4.03","4.04","4.05","4.06","4.07","4.08","4.09","4.10","10.09","15.08","23.11","31.09"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/pib"><span>Proyecto profesional · CNTR</span><b>Estimar y revisar el PIB →</b></a>}
       {TEMAS_AVANZADOS.has(ficha.codigo)&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}><span>Datos reales · R y Python</span><b>Simulador del bloque →</b></a>}
       {caso && <a className="abrirPractica" href={"#/laboratorio/"+caso.id}>

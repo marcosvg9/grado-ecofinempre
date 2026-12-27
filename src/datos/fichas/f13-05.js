@@ -1,6 +1,7 @@
 /* Ficha 13.05 — Impuestos sobre la producción y las importaciones (D.2) y subvenciones (D.3). */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.05",
   titulo: "Impuestos sobre la producción y las importaciones (D.2) y subvenciones (D.3)",
   nivel: 3,
@@ -270,4 +271,4 @@ export default {
       ],
     },
   ],
-};
+});

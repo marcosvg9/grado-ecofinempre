@@ -1,6 +1,7 @@
 /* Ficha 10.11 — Distribución de la renta y desigualdad. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.11",
   titulo: "Distribución de la renta y desigualdad",
   nivel: 3,
@@ -271,4 +272,4 @@ export default {
       ],
     },
   ],
-};
+});

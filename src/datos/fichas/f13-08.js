@@ -1,6 +1,7 @@
 /* Ficha 13.08 — La formación de capital (P.5): activos fijos, existencias y objetos valiosos. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "13.08",
   titulo: "La formación de capital (P.5): activos fijos, existencias y objetos valiosos",
   nivel: 3,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

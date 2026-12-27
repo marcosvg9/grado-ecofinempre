@@ -1,6 +1,7 @@
 /* Ficha 10.04 — Gasto público, Estado de bienestar y pensiones. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.04",
   titulo: "Gasto público, Estado de bienestar y pensiones",
   nivel: 3,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

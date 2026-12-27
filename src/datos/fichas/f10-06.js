@@ -1,6 +1,7 @@
 /* Ficha 10.06 — SEC 2010: sectores institucionales y secuencia de cuentas. */
 
-export default {
+import {ampliarSEC} from "../../avanzado/sec.js";
+export default ampliarSEC({
   codigo: "10.06",
   titulo: "SEC 2010: sectores institucionales y secuencia de cuentas",
   nivel: 3,
@@ -280,4 +281,4 @@ export default {
       ],
     },
   ],
-};
+});
