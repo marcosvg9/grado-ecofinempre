@@ -42,7 +42,7 @@ import { partir, revisar } from "../src/formula.js";
 
 const TIPOS = new Set([
   "parrafos", "rejilla", "pasos", "tabla", "acordeon",
-  "escenarioCuentas", "prediccionPIB", "viajeros", "pedidoInterior", "suministroGas", "riesgoDiario", "ensayoAhorro", "accesoVivienda", "seminario", "replica", "sensibilidad", "preguntas", "destacado", "fuentes", "diario", "grafico", "test",
+  "escenarioCuentas", "prediccionPIB", "viajeros", "pedidoInterior", "suministroGas", "riesgoDiario", "cuentaGEI", "escenariosINE", "revisionCNTR", "ensayoAhorro", "accesoVivienda", "seminario", "replica", "sensibilidad", "preguntas", "destacado", "fuentes", "diario", "grafico", "test",
 ]);
 const SECCIONES = ["Errores típicos", "Compruébate", "Para profundizar", "Puente con la contabilidad nacional"];
 const CAMPOS = ["tiempo", "nucleo", "requiere", "abre"];

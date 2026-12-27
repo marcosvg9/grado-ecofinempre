@@ -93,3 +93,25 @@ En la ficha descarga y ejecuta `python3 ahorro-automatico.py` o `Rscript --vanil
 Ejecuta `python3 esfuerzo-vivienda.py` o `Rscript --vanilla esfuerzo-vivienda.R`. Se cruzan 18 territorios, tres superficies, uno o dos salarios, tres porcentajes financiados, tres plazos y tres incrementos de tipo en 2025. En las 2916 filas el tipo inicial se mantiene constante durante el préstamo. No se incluyen gastos, impuestos ni otras deudas. Las tres últimas columnas expresan contribuciones en puntos porcentuales según el promedio de los seis órdenes de sustitución. Comprueba que suman la variación de la cuota sobre salario bruto antes del redondeo.
 
 Los cuatro programas incorporan los datos y funcionan sin conexión. Desde la raíz, `npm run contrastar` ejecuta ambas versiones de cada proyecto y compara cada fila con los cálculos de la aplicación.
+
+## 29.08 · Emisiones directas de residentes
+
+[emisiones.csv](emisiones.csv) recoge el cuadro por gas y rama del [avance de la Cuenta de Emisiones a la Atmósfera de 2024](https://www.ine.es/dyngs/Prensa/CEA2024.htm). Se mantienen las seis agrupaciones y el total publicado. Agricultura y pesca incluye ganadería y selvicultura. Energía y agua incluye gas, vapor y aire acondicionado. Los gases ya están en equivalentes de CO₂.
+
+El encabezado del cuadro indica millones de toneladas. La escala numérica se interpreta en miles de toneladas tras cotejar el total de 279.909,0 con los 279,9 millones indicados en el texto y 62.840,4 con los 62,8 millones de CO₂ manufacturero. Se respetan los redondeos por celda. La estimación sigue el principio de residencia y no imputa emisiones indirectas a las compras. Cada escenario modifica una sola celda o agregado. La valoración es ilustrativa.
+
+Ejecuta `python3 emisiones-residentes.py` o `Rscript --vanilla emisiones-residentes.R`. Cada programa combina siete filas, cinco columnas de emisiones, cinco porcentajes y tres valoraciones. Las 525 salidas numeran los grupos y gases desde uno. La última columna multiplica kt por euros por tonelada y divide por mil para obtener millones de euros.
+
+## 30.05 · Sensibilidad demográfica
+
+[proyecciones.csv](proyecciones.csv) conserva las ocho series de la figura de sensibilidad de las [Proyecciones de Población del INE de 2024 a 2074](https://www.ine.es/dyngs/Prensa/PROP20242074.htm). Se usa la población residente nacional a 1 de enero de cada año, en personas. Se mantiene la edición original para comparar hipótesis, incluso si hay observaciones posteriores.
+
+Ejecuta `python3 sensibilidad-demografica.py` o `Rscript --vanilla sensibilidad-demografica.R`. Las 400 filas recorren los 50 horizontes con crecimiento definido desde 2024 y los ocho escenarios, numerados desde uno en el orden del CSV. La brecha porcentual usa el escenario central del mismo año. La interacción resta de la combinación conjunta ambos escenarios individuales y suma el central. Las dos interacciones se repiten en las ocho filas de cada año.
+
+## 31.09 · Revisiones de la CNTR
+
+[revisiones.csv](revisiones.csv) empareja en cada trimestre de 2024 y 2025 los titulares del avance y la publicación siguiente del INE. Se usan las tasas interanuales en porcentaje, ajustadas de efectos estacionales y de calendario, de PIB en volumen y horas trabajadas. La ficha enlaza las dieciséis notas, entre ellas el [avance de 2T24](https://www.ine.es/dyngs/Prensa/avCNTR2T24.htm) y la [segunda publicación](https://www.ine.es/dyngs/Prensa/CNTR2T24.htm). El cociente de los índices implícitos aproxima la variación de productividad por hora a partir de titulares redondeados.
+
+Ejecuta `python3 revisiones-cntr.py` o `Rscript --vanilla revisiones-cntr.R`. Se imprimen 48 filas para tres variables (PIB, horas, PIB por hora) y tres ventanas (ambos años, 2024 y 2025). Los resúmenes se repiten por trimestre dentro de cada ventana. Las revisiones son segunda publicación menos avance, en puntos porcentuales. La segunda entrega todavía puede cambiar.
+
+Las réplicas de los tres proyectos incluyen los datos. Desde la raíz del proyecto, `npm run contrastar` verifica en R y Python todas las filas frente a los cálculos de la web. Con `npm test` se comprueban además las claves de los talleres, las identidades de los proyectos y la cobertura completa de los bloques avanzados.

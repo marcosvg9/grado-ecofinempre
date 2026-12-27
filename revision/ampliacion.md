@@ -189,3 +189,7 @@ En las veinte fichas de los bloques 25 y 26 se comprueban 120 resultados numéri
 ### Profundización de comportamiento y vivienda
 
 Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 preguntas. En 27.07 se contrastan las estimaciones de tres paneles y 36 intervalos. En 28.02 se verifican la cuota y la descomposición del cambio de esfuerzo en 2916 escenarios. El [manual](../practicas/avanzado/README.md) explica las fuentes, los supuestos y las réplicas en R y Python.
+
+### Energía, demografía y estadística oficial
+
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 116 seminarios, 348 ejercicios y doce proyectos reproducibles. Ver [manual de prácticas](../practicas/avanzado/README.md).

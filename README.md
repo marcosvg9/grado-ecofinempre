@@ -25,7 +25,15 @@ El [manual de reproducción en R y Python](practicas/avanzado/README.md) identif
 
 ## Estudiar y evaluarte
 
-Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.225 preguntas de test y 1.475 preguntas abiertas de repaso.
+Abre [Exámenes](https://marcosvg9.github.io/grado-ecofinempre/#/examen) para preparar una prueba general o por bloque y [Progreso](https://marcosvg9.github.io/grado-ecofinempre/#/progreso) para consultar resultados, temas pendientes y recomendaciones. El banco contiene 1.281 preguntas de test y 1.531 preguntas abiertas de repaso.
+
+Los bloques 20 a 31 incluyen 116 seminarios con 348 ejercicios de cálculo y 12 proyectos con datos, simulación y réplicas en R y Python.
+
+[Economía energética y medioambiental](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/29) incluye ocho seminarios y 24 ejercicios. El [proyecto de emisiones](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.08) compara reducciones por gas, rama y hogares en las cuentas del INE.
+
+[Demografía y economía del envejecimiento](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/30) incluye ocho seminarios y 24 ejercicios. El [proyecto de población](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/30.05) contrasta ocho escenarios de 2024 a 2074 y mide la interacción entre fecundidad y migración.
+
+[Estadística oficial avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/31) añade doce seminarios y 36 ejercicios. En la [auditoría de la CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/31.09) se reconstruyen ocho pares de publicaciones para el PIB, las horas y la productividad por hora.
 
 [Economía del comportamiento](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/27) incorpora ocho seminarios y 24 ejercicios. En el [experimento de ahorro](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/27.07) se reconstruyen efectos e intervalos de confianza a partir de resultados publicados.
 

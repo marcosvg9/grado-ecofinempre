@@ -477,3 +477,5 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .filaEsfuerzo b { text-align:right; font-family:var(--mono); }
 .barraEsfuerzo { height:27px; position:relative; background:linear-gradient(to right,transparent 49.6%,var(--tinta2) 49.6% 50.4%,transparent 50.4%); }
 .barraEsfuerzo i { position:absolute; top:5px; height:17px; }
+.trayectoriaINE { margin:16px 0; font-size:14px; }
+.trayectoriaINE svg { display:block; width:100%; margin-top:12px; fill:currentColor; font:13px var(--mono); }

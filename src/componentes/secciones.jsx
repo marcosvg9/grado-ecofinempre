@@ -1,3 +1,4 @@
+import {CuentaGEI,EscenariosINE,RevisionCNTR} from "./Proyectos2931.jsx";
 import {EnsayoAhorro,AccesoVivienda} from "./Proyectos2728.jsx";
 import {RiesgoDiario,SuministroGas} from "./Proyectos2526.jsx";
 import {Viajeros, PedidoInterior} from "./ProyectosAplicados.jsx";
@@ -691,6 +692,9 @@ const REGISTRO = {
   replica: Replica,
   sensibilidad: Sensibilidad,
   escenarioCuentas: EscenarioCuentas,
+  cuentaGEI: CuentaGEI,
+  escenariosINE: EscenariosINE,
+  revisionCNTR: RevisionCNTR,
   ensayoAhorro: EnsayoAhorro,
   accesoVivienda: AccesoVivienda,
   suministroGas: SuministroGas,

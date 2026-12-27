@@ -1,0 +1,2 @@
+// Generado por herramientas/recursos-avanzados.mjs
+export default "grupo,total,co2,ch4,n2o,otros\nManufacturas,66681.5,62840.4,2075.2,406.8,1359.1\nAgricultura y pesca,46431.0,14059.4,25335.2,6985.7,50.7\nEnergía y agua,40353.4,27010.3,11838.7,870.2,634.1\nTransporte y almacenamiento,38783.7,37971.4,40.2,398.1,374.0\nOtras ramas,23482.9,21584.4,287.4,349.5,1261.6\nHogares,64176.5,61866.7,722.5,466.5,1120.9\nTotal,279909.0,225332.6,40299.2,9476.8,4800.4\n";

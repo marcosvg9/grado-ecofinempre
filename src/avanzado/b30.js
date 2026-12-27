@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios30.js";
+const temas=[
 {
   titulo: "Saldo vegetativo, migraciones y balance demográfico",
   nucleo: "¿Cómo puede crecer la población de un país donde las defunciones superan a los nacimientos?",
@@ -240,3 +241,9 @@ export default [
   fuentes: [["Comisión Europea · 2024 Ageing Report, España","https://economy-finance.ec.europa.eu/system/files/2024-04/2024-ageing-report-country-fiche-Spain.pdf","Descomposición de los determinantes del gasto en pensiones y escenarios de sensibilidad."]]
 }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

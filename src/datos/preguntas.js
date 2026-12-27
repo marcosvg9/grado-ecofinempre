@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2700 preguntas de 321 fichas: 1475 abiertas y 1225 de test.
+   2812 preguntas de 321 fichas: 1531 abiertas y 1281 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -27817,6 +27817,24 @@ export default [
   "a": "Ponderando por su energía máxima teórica en el periodo, con el mismo criterio bruto o neto."
  },
  {
+  "id": "29.01#2",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "¿Por qué una hora de avería al mediodía puede importar más que una nocturna en una planta solar?",
+  "a": "Se pierde producción contrafactual solo cuando el recurso habría permitido generar."
+ },
+ {
+  "id": "29.01#3",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "¿Cómo auditarías dos partes que atribuyen el mismo corte a red y avería?",
+  "a": "Cruzar horarios y asignar secuencialmente la pérdida sobre una única referencia de energía disponible."
+ },
+ {
   "id": "29.01#t0",
   "codigo": "29.01",
   "bloque": 29,
@@ -27861,6 +27879,50 @@ export default [
   ]
  },
  {
+  "id": "29.01#t2",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "Dos pérdidas sucesivas del 10 % dejan…",
+  "a": "**81 %.** Se conserva 0,9 al cuadrado.",
+  "opciones": [
+   "80 %",
+   "81 %",
+   "90 %",
+   "99 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se han sumado las pérdidas.",
+   "Se conserva 0,9 al cuadrado.",
+   "Falta un recorte.",
+   "Solo se restó la interacción."
+  ]
+ },
+ {
+  "id": "29.01#t3",
+  "codigo": "29.01",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Potencia, energía y factor de capacidad",
+  "q": "¿Qué cociente mide el aprovechamiento del recurso estimado?",
+  "a": "**Entrega entre potencial del recurso.** Compara dos energías del mismo periodo.",
+  "opciones": [
+   "Potencia entre horas",
+   "Potencia entre energía",
+   "Horas entre potencia",
+   "Entrega entre potencial del recurso"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No es energía relativa.",
+   "Tiene dimensión temporal inversa.",
+   "No compara energías.",
+   "Compara dos energías del mismo periodo."
+  ]
+ },
+ {
   "id": "29.02#0",
   "codigo": "29.02",
   "bloque": 29,
@@ -27877,6 +27939,24 @@ export default [
   "titulo": "Mercado eléctrico y precio marginal",
   "q": "¿Por qué una hora de precio elevado puede aportar poco al promedio pagado?",
   "a": "El precio medio de compra pondera cada hora por la energía adquirida y la exposición contractual puede ser reducida."
+ },
+ {
+  "id": "29.02#2",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "¿Qué cambia si aparecen pérdidas de transporte?",
+  "a": "Hay que ajustar la energía recibida y comparar el coste por MWh entregado con el coste local evitado."
+ },
+ {
+  "id": "29.02#3",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "¿Puede caer la renta de congestión tras ampliar la red?",
+  "a": "Sí. Si se igualan precios, desaparece el diferencial aunque el intercambio sea mayor."
  },
  {
   "id": "29.02#t0",
@@ -27923,6 +28003,50 @@ export default [
   ]
  },
  {
+  "id": "29.02#t2",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "Con un flujo de 12 MWh y una brecha de 7 €/MWh, la renta es…",
+  "a": "**84 €.** Producto de flujo y diferencial.",
+  "opciones": [
+   "84 €",
+   "19 €",
+   "7 €",
+   "12 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Producto de flujo y diferencial.",
+   "Se suman magnitudes incompatibles.",
+   "Es el diferencial unitario.",
+   "Es la cantidad física."
+  ]
+ },
+ {
+  "id": "29.02#t3",
+  "codigo": "29.02",
+  "bloque": 29,
+  "nivel": 3,
+  "titulo": "Mercado eléctrico y precio marginal",
+  "q": "Si el enlace sin pérdidas tiene capacidad libre y se permite arbitraje competitivo, una brecha positiva persistente…",
+  "a": "**Sugiere otra restricción.** El arbitraje aprovecharía el margen.",
+  "opciones": [
+   "Es necesaria",
+   "Mide la demanda",
+   "Sugiere otra restricción",
+   "Garantiza flujo cero"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Puede eliminarse.",
+   "Es un precio relativo.",
+   "El arbitraje aprovecharía el margen.",
+   "Incentiva transferencias."
+  ]
+ },
+ {
   "id": "29.03#0",
   "codigo": "29.03",
   "bloque": 29,
@@ -27939,6 +28063,24 @@ export default [
   "titulo": "Coste nivelado de la electricidad y valor de la producción",
   "q": "¿Cómo compararías dos plantas con distinta hora de producción?",
   "a": "Con precios y generación simultáneos para calcular los ingresos de cada perfil y con costes de conexión comparables."
+ },
+ {
+  "id": "29.03#2",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "¿Qué ocurre con el precio capturado al duplicar toda la producción a precios fijos?",
+  "a": "Los pesos permanecen iguales y el precio capturado se mantiene. Los ingresos se duplican."
+ },
+ {
+  "id": "29.03#3",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "¿Cuándo falla una ratio de captura respecto a la media de mercado?",
+  "a": "Si la media es cero la ratio queda indefinida. Con medias próximas a cero resulta más estable informar del diferencial en euros por MWh."
  },
  {
   "id": "29.03#t0",
@@ -27985,6 +28127,50 @@ export default [
   ]
  },
  {
+  "id": "29.03#t2",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "Con producción constante por hora, la media ponderada…",
+  "a": "**Coincide con la simple.** Los pesos son iguales.",
+  "opciones": [
+   "Es siempre mayor",
+   "Es siempre menor",
+   "Es el máximo",
+   "Coincide con la simple"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No hay sesgo horario.",
+   "No se concentran los pesos.",
+   "También se vende en horas baratas.",
+   "Los pesos son iguales."
+  ]
+ },
+ {
+  "id": "29.03#t3",
+  "codigo": "29.03",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste nivelado de la electricidad y valor de la producción",
+  "q": "Una covarianza negativa y producción media positiva implican…",
+  "a": "**Descuento frente a la media.** La diferencia es negativa.",
+  "opciones": [
+   "Precio capturado negativo",
+   "Descuento frente a la media",
+   "Ingresos nulos",
+   "Coste nivelado nulo"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El nivel puede seguir positivo.",
+   "La diferencia es negativa.",
+   "No se deduce su nivel.",
+   "No se conocen costes."
+  ]
+ },
+ {
   "id": "29.04#0",
   "codigo": "29.04",
   "bloque": 29,
@@ -28001,6 +28187,24 @@ export default [
   "titulo": "Almacenamiento, arbitraje y flexibilidad",
   "q": "¿Por qué exigir igual carga inicial y final?",
   "a": "Una descarga de energía acumulada antes del periodo inflaría la eficiencia estimada."
+ },
+ {
+  "id": "29.04#2",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "¿Cuál es el valor de ampliar la extracción máxima de la hora cara de seis a siete?",
+  "a": "Si el inventario total no cambia, se desplaza otra unidad desde la hora barata y se gana la diferencia de precios por el rendimiento."
+ },
+ {
+  "id": "29.04#3",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "¿Por qué habría que incluir el estado final al comparar estrategias repetidas?",
+  "a": "Un plan que vacía el inventario puede parecer superior por consumir existencias que otra estrategia conserva para mañana."
  },
  {
   "id": "29.04#t0",
@@ -28047,6 +28251,50 @@ export default [
   ]
  },
  {
+  "id": "29.04#t2",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "Con rendimiento de salida del 80 %, un MWh interno vendido a 50 genera…",
+  "a": "**40 €.** Se entregan 0,8 MWh.",
+  "opciones": [
+   "50 €",
+   "62,5 €",
+   "40 €",
+   "10 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se ignoró la pérdida.",
+   "Se invirtió el rendimiento.",
+   "Se entregan 0,8 MWh.",
+   "Es el valor perdido."
+  ]
+ },
+ {
+  "id": "29.04#t3",
+  "codigo": "29.04",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Almacenamiento, arbitraje y flexibilidad",
+  "q": "Con los dos precios iguales y sin costes, toda pauta factible que vacíe la batería…",
+  "a": "**Rinde lo mismo.** Entrega la misma energía al mismo precio.",
+  "opciones": [
+   "Rinde lo mismo",
+   "Duplica ingresos",
+   "Pierde toda la carga",
+   "Obliga a recargar"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Entrega la misma energía al mismo precio.",
+   "El inventario es fijo.",
+   "Hay entregas útiles.",
+   "El horizonte termina vacío."
+  ]
+ },
+ {
   "id": "29.05#0",
   "codigo": "29.05",
   "bloque": 29,
@@ -28063,6 +28311,24 @@ export default [
   "titulo": "Intensidad energética y descomposición de Kaya",
   "q": "¿Puede bajar la intensidad al externalizar una industria pesada?",
   "a": "Sí. Las importaciones pueden sustituir producción local y desplazar las emisiones al exterior."
+ },
+ {
+  "id": "29.05#2",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "¿Por qué una rama con emisiones iniciales nulas requiere tratamiento especial?",
+  "a": "El logaritmo ordinario de cero no está definido. Debe justificarse un tratamiento por límites o separar las entradas."
+ },
+ {
+  "id": "29.05#3",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "¿Cómo interpretar una intensidad agregada menor al crecer los servicios?",
+  "a": "Puede reflejar más peso de ramas poco intensivas incluso si cada rama mantiene su tecnología."
  },
  {
   "id": "29.05#t0",
@@ -28109,6 +28375,50 @@ export default [
   ]
  },
  {
+  "id": "29.05#t2",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "Si dos factores se multiplican ambos por 1,1, las emisiones aumentan…",
+  "a": "**21 %.** El producto es 1,21.",
+  "opciones": [
+   "10 %",
+   "20 %",
+   "21 %",
+   "1 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Solo recoge un factor.",
+   "Omite la interacción.",
+   "El producto es 1,21.",
+   "Es solo la interacción."
+  ]
+ },
+ {
+  "id": "29.05#t3",
+  "codigo": "29.05",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Intensidad energética y descomposición de Kaya",
+  "q": "Con niveles inicial y final iguales a 80, la media logarítmica extendida vale…",
+  "a": "**80.** Es el límite por continuidad.",
+  "opciones": [
+   "80",
+   "0",
+   "1",
+   "160"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es el límite por continuidad.",
+   "El cambio es cero.",
+   "Es el cociente de niveles.",
+   "Suma los extremos."
+  ]
+ },
+ {
   "id": "29.06#0",
   "codigo": "29.06",
   "bloque": 29,
@@ -28125,6 +28435,24 @@ export default [
   "titulo": "Precio del carbono y derechos de emisión",
   "q": "¿Cuándo no cambia el orden de dos centrales por el carbono?",
   "a": "Si emiten lo mismo por MWh y afrontan el mismo precio, sus costes aumentan igual."
+ },
+ {
+  "id": "29.06#2",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "¿Cómo influye el riesgo de caducidad sin compensación?",
+  "a": "Reduce el valor esperado de guardar. Con neutralidad al riesgo se pondera el ahorro por la probabilidad de poder utilizarlo."
+ },
+ {
+  "id": "29.06#3",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "¿Qué observación indicaría una posible restricción de endeudamiento?",
+  "a": "Un precio presente superior al precio futuro descontado que persiste porque no se pueden adelantar derechos de mañana, tras controlar riesgo y costes."
  },
  {
   "id": "29.06#t0",
@@ -28171,6 +28499,50 @@ export default [
   ]
  },
  {
+  "id": "29.06#t2",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "Un coste presente de 80 € al 5 % equivale dentro de un año a…",
+  "a": "**84 €.** 80 por 1,05.",
+  "opciones": [
+   "76 €",
+   "84 €",
+   "85 €",
+   "80 €"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se descontó hacia atrás.",
+   "80 por 1,05.",
+   "El tipo es porcentual.",
+   "Ignora el tiempo."
+  ]
+ },
+ {
+  "id": "29.06#t3",
+  "codigo": "29.06",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Precio del carbono y derechos de emisión",
+  "q": "Si solo se permite guardar permisos, ¿qué operación queda excluida?",
+  "a": "**Usar hoy una asignación futura.** Sería tomar prestado.",
+  "opciones": [
+   "Reducir hoy",
+   "Conservar excedentes",
+   "Usar una reserva previa",
+   "Usar hoy una asignación futura"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es factible.",
+   "Está permitido.",
+   "Es el objetivo de guardar.",
+   "Sería tomar prestado."
+  ]
+ },
+ {
   "id": "29.07#0",
   "codigo": "29.07",
   "bloque": 29,
@@ -28187,6 +28559,24 @@ export default [
   "titulo": "Coste marginal de reducción y diseño de políticas",
   "q": "¿Qué mide el multiplicador de la restricción de reducción?",
   "a": "El incremento marginal del coste mínimo al endurecer en una unidad la meta, con el signo según la convención adoptada."
+ },
+ {
+  "id": "29.07#2",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "¿Cuándo falla la igualdad simple de costes marginales?",
+  "a": "Si una planta llega a su límite técnico o la reducción provoca daños locales distintos hay restricciones o beneficios adicionales."
+ },
+ {
+  "id": "29.07#3",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "¿Qué ocurriría al duplicar el objetivo con estas funciones?",
+  "a": "Las cantidades óptimas se duplican y los costes y el ahorro bruto se cuadruplican."
  },
  {
   "id": "29.07#t0",
@@ -28233,6 +28623,50 @@ export default [
   ]
  },
  {
+  "id": "29.07#t2",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "Con coste 2b², el coste marginal en b = 5 es…",
+  "a": "**20.** La derivada es 4b.",
+  "opciones": [
+   "20",
+   "50",
+   "10",
+   "4"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La derivada es 4b.",
+   "Es el coste total.",
+   "Es el coste medio.",
+   "Es la segunda derivada."
+  ]
+ },
+ {
+  "id": "29.07#t3",
+  "codigo": "29.07",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Coste marginal de reducción y diseño de políticas",
+  "q": "Si una política ahorra 90 € y exige 120 € extra de control, su ahorro neto es…",
+  "a": "**−30 €.** El control excede el ahorro.",
+  "opciones": [
+   "210 €",
+   "30 €",
+   "−30 €",
+   "90 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se sumaron ambos.",
+   "Se invirtió el orden.",
+   "El control excede el ahorro.",
+   "Falta el control."
+  ]
+ },
+ {
   "id": "29.08#0",
   "codigo": "29.08",
   "bloque": 29,
@@ -28249,6 +28683,24 @@ export default [
   "titulo": "Cuentas ambientales y huella de las importaciones",
   "q": "¿Cómo podría bajar la emisión residente con una huella constante?",
   "a": "Si se sustituye producción local por importaciones con igual contenido de emisiones para la misma demanda."
+ },
+ {
+  "id": "29.08#2",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "¿Por qué una tabla de emisiones directas por rama no basta para calcular la huella?",
+  "a": "Faltan los encadenamientos de insumos, los orígenes y la asignación a usos finales interiores y exteriores."
+ },
+ {
+  "id": "29.08#3",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "¿Qué riesgo tiene suponer igual tecnología en todos los países?",
+  "a": "Una intensidad doméstica menor que la del proveedor infravaloraría el contenido importado para un producto comparable."
  },
  {
   "id": "29.08#t0",
@@ -28292,6 +28744,50 @@ export default [
    "La facturación ya es idéntica.",
    "La moneda no identifica la tecnología.",
    "No permite separar sectores y orígenes."
+  ]
+ },
+ {
+  "id": "29.08#t2",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "Si se reexporta todo el contenido extranjero, su aportación a la huella interior es…",
+  "a": "**Cero.** Nada se destina al interior.",
+  "opciones": [
+   "El doble",
+   "Igual al bruto",
+   "Negativa",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Hay una sola emisión.",
+   "Se ignora el destino.",
+   "No se resta dos veces.",
+   "Nada se destina al interior."
+  ]
+ },
+ {
+  "id": "29.08#t3",
+  "codigo": "29.08",
+  "bloque": 29,
+  "nivel": 4,
+  "titulo": "Cuentas ambientales y huella de las importaciones",
+  "q": "¿Qué permite convertir gases distintos en una unidad comparable para un horizonte dado?",
+  "a": "**Los potenciales de calentamiento global.** Ponderan las masas respecto al CO₂.",
+  "opciones": [
+   "El precio eléctrico",
+   "Los potenciales de calentamiento global",
+   "El tipo de cambio",
+   "La potencia nominal"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es una magnitud monetaria.",
+   "Ponderan las masas respecto al CO₂.",
+   "Convierte monedas.",
+   "Es capacidad de generación."
   ]
  },
  {
@@ -30024,6 +30520,24 @@ export default [
   "a": "Se necesitan 12.000 entradas netas."
  },
  {
+  "id": "30.01#2",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "¿Cómo afecta una ampliación de límites municipales a la conciliación?",
+  "a": "Cambia el perímetro. Reexpresaría el stock inicial a límites homogéneos o separaría la reclasificación territorial."
+ },
+ {
+  "id": "30.01#3",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "¿Qué revisarías si el ajuste alterna de signo cada enero?",
+  "a": "El calendario de registro, las altas pendientes y las fechas efectivas. Un desfase puede compensarse en el periodo siguiente."
+ },
+ {
   "id": "30.01#t0",
   "codigo": "30.01",
   "bloque": 30,
@@ -30068,6 +30582,50 @@ export default [
   ]
  },
  {
+  "id": "30.01#t2",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "Con saldo natural −20, migración 15 y ajuste 3, la población…",
+  "a": "**Cae en dos.** La suma es −2.",
+  "opciones": [
+   "Cae en dos",
+   "Cae en cinco",
+   "Sube en ocho",
+   "Sube en 38"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La suma es −2.",
+   "Falta el ajuste.",
+   "Se invirtieron signos.",
+   "Suma magnitudes absolutas."
+  ]
+ },
+ {
+  "id": "30.01#t3",
+  "codigo": "30.01",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Saldo vegetativo, migraciones y balance demográfico",
+  "q": "¿Qué proporciona el stock medio al formar una tasa anual?",
+  "a": "**Una aproximación a la exposición.** Resume el tamaño durante el año.",
+  "opciones": [
+   "El flujo migratorio",
+   "La revisión exacta",
+   "Una aproximación a la exposición",
+   "El número de hogares"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es una población.",
+   "Faltan flujos.",
+   "Resume el tamaño durante el año.",
+   "Se cuentan personas."
+  ]
+ },
+ {
   "id": "30.02#0",
   "codigo": "30.02",
   "bloque": 30,
@@ -30084,6 +30642,24 @@ export default [
   "titulo": "Fecundidad, calendario e intensidad",
   "q": "¿Cómo se distingue un indicador de periodo de uno de cohorte?",
   "a": "El primero combina edades observadas en una misma fecha. El segundo reúne observaciones de una generación a lo largo de los años."
+ },
+ {
+  "id": "30.02#2",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "¿Puede aumentar el número de nacimientos con todas las tasas constantes?",
+  "a": "Sí. Puede crecer la población expuesta o desplazarse hacia edades de mayor intensidad."
+ },
+ {
+  "id": "30.02#3",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "¿Cómo repartirías la interacción sin privilegiar el primer periodo?",
+  "a": "Multiplicaría cada cambio de exposición por la tasa media y cada cambio de tasa por la exposición media."
  },
  {
   "id": "30.02#t0",
@@ -30130,6 +30706,50 @@ export default [
   ]
  },
  {
+  "id": "30.02#t2",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "Una tasa de 25 por mil durante 800 mujeres año produce en esperanza…",
+  "a": "**20.** 25 por 0,8.",
+  "opciones": [
+   "25",
+   "32",
+   "200",
+   "20"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La exposición difiere de mil.",
+   "Se invirtió la relación.",
+   "Falta dividir por diez.",
+   "25 por 0,8."
+  ]
+ },
+ {
+  "id": "30.02#t3",
+  "codigo": "30.02",
+  "bloque": 30,
+  "nivel": 3,
+  "titulo": "Fecundidad, calendario e intensidad",
+  "q": "Si solo cambia la estructura de edades y se mantienen todas las tasas específicas, el indicador coyuntural…",
+  "a": "**Se mantiene.** Se construye con las tasas por edad.",
+  "opciones": [
+   "Siempre crece",
+   "Se mantiene",
+   "Siempre cae",
+   "Se hace cero"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Puede crecer el recuento.",
+   "Se construye con las tasas por edad.",
+   "Las tasas no caen.",
+   "Sigue sumando tasas."
+  ]
+ },
+ {
   "id": "30.03#0",
   "codigo": "30.03",
   "bloque": 30,
@@ -30146,6 +30766,24 @@ export default [
   "titulo": "Tablas de mortalidad y esperanza de vida",
   "q": "¿Puede una generación vivir más que lo indicado por una tabla de periodo?",
   "a": "Sí, si las condiciones futuras de supervivencia mejoran suficientemente."
+ },
+ {
+  "id": "30.03#2",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "¿Por qué una encuesta limitada a hogares particulares puede sesgar la estimación?",
+  "a": "Si la población institucionalizada presenta más limitaciones, aplicar la prevalencia de hogares a toda la tabla sobreestimará la vida saludable."
+ },
+ {
+  "id": "30.03#3",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "¿Qué indica una subida de dos años de vida total y tres de vida saludable?",
+  "a": "La duración esperada con limitación baja un año si las definiciones y coberturas son comparables."
  },
  {
   "id": "30.03#t0",
@@ -30192,6 +30830,50 @@ export default [
   ]
  },
  {
+  "id": "30.03#t2",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "¿Con qué pondera Sullivan las prevalencias por edad?",
+  "a": "**Años persona de la tabla.** Miden tiempo vivido.",
+  "opciones": [
+   "Defunciones",
+   "Ingresos hospitalarios",
+   "Años persona de la tabla",
+   "Número de intervalos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Miden salidas.",
+   "Son eventos repetibles.",
+   "Miden tiempo vivido.",
+   "Ignora la exposición."
+  ]
+ },
+ {
+  "id": "30.03#t3",
+  "codigo": "30.03",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Tablas de mortalidad y esperanza de vida",
+  "q": "Si toda la vida restante transcurre sin limitación, la esperanza saludable…",
+  "a": "**Iguala la total.** Toda la exposición se clasifica como saludable.",
+  "opciones": [
+   "Iguala la total",
+   "Es cero",
+   "Se duplica",
+   "Depende de la raíz de la tabla"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Toda la exposición se clasifica como saludable.",
+   "Sería la limitada.",
+   "No se crea tiempo.",
+   "El tamaño inicial se cancela."
+  ]
+ },
+ {
   "id": "30.04#0",
   "codigo": "30.04",
   "bloque": 30,
@@ -30208,6 +30890,24 @@ export default [
   "titulo": "Mortalidad comparada y estandarización por edad",
   "q": "¿Qué significa una razón observados/esperados de 1,20?",
   "a": "Se observan un 20 % más de defunciones que las esperadas con las tasas de referencia."
+ },
+ {
+  "id": "30.04#2",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "¿Por qué dos áreas con razón idéntica pueden llevar a conclusiones distintas?",
+  "a": "La precisión aumenta con las defunciones observadas. El intervalo de la más pequeña puede incluir uno."
+ },
+ {
+  "id": "30.04#3",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "¿Qué problema hay con un recuento observado cero?",
+  "a": "El logaritmo de la razón y su error aproximado quedan indefinidos. Puede usarse un intervalo exacto de Poisson."
  },
  {
   "id": "30.04#t0",
@@ -30254,6 +30954,50 @@ export default [
   ]
  },
  {
+  "id": "30.04#t2",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "La referencia de ausencia de exceso para la razón es…",
+  "a": "**Uno.** Observadas y esperadas coinciden.",
+  "opciones": [
+   "Cero",
+   "Uno",
+   "Cien",
+   "La población"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Implicaría cero observadas.",
+   "Observadas y esperadas coinciden.",
+   "Solo si se expresa como índice base cien.",
+   "El denominador son defunciones esperadas."
+  ]
+ },
+ {
+  "id": "30.04#t3",
+  "codigo": "30.04",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Mortalidad comparada y estandarización por edad",
+  "q": "Al cuadruplicar las muertes observadas, el error aproximado de log R…",
+  "a": "**Se reduce a la mitad.** La raíz se duplica.",
+  "opciones": [
+   "Se duplica",
+   "Cae a la cuarta parte",
+   "Permanece fijo",
+   "Se reduce a la mitad"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se invirtió el efecto.",
+   "Eso ocurre con la varianza.",
+   "Depende de O.",
+   "La raíz se duplica."
+  ]
+ },
+ {
   "id": "30.05#0",
   "codigo": "30.05",
   "bloque": 30,
@@ -30270,6 +31014,24 @@ export default [
   "titulo": "Proyecciones por cohortes y componentes",
   "q": "¿Es una horquilla de escenarios un intervalo de confianza?",
   "a": "Solo cabe una interpretación probabilística si se ha especificado y estimado un modelo de incertidumbre adecuado."
+ },
+ {
+  "id": "30.05#2",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "¿Una diferencia total nula implica estructuras de edad iguales?",
+  "a": "No. En la entrada temprana parte de las mujeres ha cambiado de grupo y hay nuevas hijas."
+ },
+ {
+  "id": "30.05#3",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "¿Cómo puede interactuar una hipótesis migratoria con otra de fecundidad?",
+  "a": "La migración modifica el número y la edad de las personas expuestas a las tasas de fecundidad de los periodos siguientes."
  },
  {
   "id": "30.05#t0",
@@ -30316,6 +31078,50 @@ export default [
   ]
  },
  {
+  "id": "30.05#t2",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "Si se suman entradas justo al final de un periodo, su exposición en él es…",
+  "a": "**Nula.** Entran después de las transiciones.",
+  "opciones": [
+   "Nula",
+   "Completa",
+   "Siempre media",
+   "Doble"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Entran después de las transiciones.",
+   "Sería al principio.",
+   "Exigiría otro convenio.",
+   "No pasan dos veces por la matriz."
+  ]
+ },
+ {
+  "id": "30.05#t3",
+  "codigo": "30.05",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Proyecciones por cohortes y componentes",
+  "q": "Para aplicar una transición L a población P y entradas iniciales M se usa…",
+  "a": "**L(P + M).** Ambas poblaciones se exponen.",
+  "opciones": [
+   "LP + M",
+   "LP − M",
+   "L(P + M)",
+   "P + LM"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Estas entradas son finales.",
+   "Se restan llegadas.",
+   "Ambas poblaciones se exponen.",
+   "No se proyecta la población inicial."
+  ]
+ },
+ {
   "id": "30.06#0",
   "codigo": "30.06",
   "bloque": 30,
@@ -30332,6 +31138,24 @@ export default [
   "titulo": "Envejecimiento, dependencia y apoyo económico",
   "q": "¿Por qué una entrada de adultos jóvenes puede reducir la dependencia a corto plazo?",
   "a": "Aumenta el denominador si los demás grupos se mantienen constantes."
+ },
+ {
+  "id": "30.06#2",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "¿Por qué mantener fijos los perfiles para comparar dos pirámides?",
+  "a": "Permite aislar el efecto de la composición. Después puede medirse por separado el cambio de conducta a cada edad."
+ },
+ {
+  "id": "30.06#3",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "¿Cómo incluirías una prolongación de la vida laboral?",
+  "a": "Estimaría un perfil de renta laboral mayor en edades próximas al retiro y compararía ambos perfiles sobre la misma población."
  },
  {
   "id": "30.06#t0",
@@ -30378,6 +31202,50 @@ export default [
   ]
  },
  {
+  "id": "30.06#t2",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "¿Qué representa un peso de consumo de 1,2?",
+  "a": "**Un consumo 20 % superior al de referencia.** La base vale uno.",
+  "opciones": [
+   "Una probabilidad",
+   "La edad relativa",
+   "Una tasa de empleo",
+   "Un consumo 20 % superior al de referencia"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Puede superar uno.",
+   "El perfil mide gasto.",
+   "Es otra dimensión.",
+   "La base vale uno."
+  ]
+ },
+ {
+  "id": "30.06#t3",
+  "codigo": "30.06",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, dependencia y apoyo económico",
+  "q": "Si todos los pesos laborales y de consumo se duplican simultáneamente, el cociente…",
+  "a": "**Permanece igual.** Se cancela el factor común.",
+  "opciones": [
+   "Se duplica",
+   "Permanece igual",
+   "Se divide por dos",
+   "Se anula"
+  ],
+  "correcta": 1,
+  "porque": [
+   "También cambia la base.",
+   "Se cancela el factor común.",
+   "También cambia el numerador.",
+   "Los pesos siguen positivos."
+  ]
+ },
+ {
   "id": "30.07#0",
   "codigo": "30.07",
   "bloque": 30,
@@ -30394,6 +31262,24 @@ export default [
   "titulo": "Envejecimiento, participación laboral y horas trabajadas",
   "q": "¿Puede aumentar el total de horas con menos ocupados?",
   "a": "Sí, si las horas por ocupado crecen lo suficiente para compensarlo."
+ },
+ {
+  "id": "30.07#2",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "¿Qué diferencia hay entre elevar actividad y reducir paro?",
+  "a": "La primera aumenta la fracción de población que participa y la segunda aumenta la proporción ocupada entre quienes participan."
+ },
+ {
+  "id": "30.07#3",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "¿Por qué puede cambiar la jornada media al aumentar la participación?",
+  "a": "Los nuevos ocupados pueden tener otra combinación de contratos, jornadas y ramas. El cálculo a jornada fija es condicional."
  },
  {
   "id": "30.07#t0",
@@ -30440,6 +31326,50 @@ export default [
   ]
  },
  {
+  "id": "30.07#t2",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "Con actividad del 80 % y paro del 10 %, la tasa de empleo es…",
+  "a": "**72 %.** 0,8 por 0,9.",
+  "opciones": [
+   "70 %",
+   "90 %",
+   "72 %",
+   "88 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se restaron tasas con distintas bases.",
+   "Es la ocupación entre activos.",
+   "0,8 por 0,9.",
+   "El paro reduce la ocupación."
+  ]
+ },
+ {
+  "id": "30.07#t3",
+  "codigo": "30.07",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Envejecimiento, participación laboral y horas trabajadas",
+  "q": "Una actividad necesaria del 108 % indica que…",
+  "a": "**El objetivo exige otro ajuste.** Se supera la población disponible.",
+  "opciones": [
+   "El objetivo exige otro ajuste",
+   "Hay un 8 % de paro",
+   "Se cumple al redondear",
+   "Se duplican los ocupados"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se supera la población disponible.",
+   "Las bases difieren.",
+   "La brecha es real.",
+   "No se deduce."
+  ]
+ },
+ {
   "id": "30.08#0",
   "codigo": "30.08",
   "bloque": 30,
@@ -30456,6 +31386,24 @@ export default [
   "titulo": "Pensiones de reparto y sostenibilidad económica",
   "q": "¿Basta la dependencia demográfica para proyectar el tipo de equilibrio?",
   "a": "Faltan, entre otros datos, participación, empleo, cobertura de pensiones y relación entre prestación y base media."
+ },
+ {
+  "id": "30.08#2",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "¿Por qué el número de pensiones puede diferir del de pensionistas?",
+  "a": "Una persona puede percibir varias prestaciones compatibles. La pensión media debe multiplicarse por el número de prestaciones de su mismo ámbito."
+ },
+ {
+  "id": "30.08#3",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "¿Cómo incluirías una transferencia pública fija?",
+  "a": "Restaría la transferencia de las obligaciones antes de dividir por la masa total de bases. Después analizaría el origen de esa financiación."
  },
  {
   "id": "30.08#t0",
@@ -30502,6 +31450,50 @@ export default [
   ]
  },
  {
+  "id": "30.08#t2",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "Si pensión y base crecen igual y la ratio demográfica del modelo sube el 10 %, el tipo requerido…",
+  "a": "**Sube un 10 % relativo.** Se cancelan los otros factores.",
+  "opciones": [
+   "No cambia",
+   "Sube un 10 % relativo",
+   "Sube diez puntos",
+   "Baja un 10 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La demografía sí cambia.",
+   "Se cancelan los otros factores.",
+   "Depende del tipo inicial.",
+   "Se invirtió la ratio."
+  ]
+ },
+ {
+  "id": "30.08#t3",
+  "codigo": "30.08",
+  "bloque": 30,
+  "nivel": 4,
+  "titulo": "Pensiones de reparto y sostenibilidad económica",
+  "q": "¿Qué magnitud financia el gasto contributivo en el modelo sin transferencias?",
+  "a": "**El tipo por la masa de bases.** Es la recaudación modelizada.",
+  "opciones": [
+   "El PIB íntegro",
+   "La población total",
+   "El patrimonio de jubilados",
+   "El tipo por la masa de bases"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La base es más estrecha.",
+   "Falta traducirla a ingresos.",
+   "No aparece en el cálculo.",
+   "Es la recaudación modelizada."
+  ]
+ },
+ {
   "id": "31.01#0",
   "codigo": "31.01",
   "bloque": 31,
@@ -30518,6 +31510,24 @@ export default [
   "titulo": "Encuestas y muestreo complejo",
   "q": "¿Qué indica un efecto de diseño de 1,44?",
   "a": "La varianza es un 44 % mayor y el error estándar es 1,2 veces el de referencia."
+ },
+ {
+  "id": "31.01#2",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "¿Qué ocurre si los costes por entrevista son distintos y se fija presupuesto?",
+  "a": "En la solución interior cada producto NₕSₕ se divide por la raíz del coste unitario y se normaliza con la restricción de gasto."
+ },
+ {
+  "id": "31.01#3",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "¿Por qué una desviación piloto igual a cero merece revisión?",
+  "a": "Una muestra pequeña puede ocultar heterogeneidad y conducir a exclusión indebida. Conviene contrastar ediciones y fijar cobertura mínima."
  },
  {
   "id": "31.01#t0",
@@ -30564,6 +31574,50 @@ export default [
   ]
  },
  {
+  "id": "31.01#t2",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "Con desviaciones iguales y costes idénticos, Neyman coincide con…",
+  "a": "**Afijación proporcional al tamaño.** La desviación común se cancela.",
+  "opciones": [
+   "El censo",
+   "Afijación igual",
+   "Afijación proporcional al tamaño",
+   "Selección por conveniencia"
+  ],
+  "correcta": 2,
+  "porque": [
+   "El presupuesto sigue limitado.",
+   "Los tamaños pueden diferir.",
+   "La desviación común se cancela.",
+   "Se mantiene el sorteo."
+  ]
+ },
+ {
+  "id": "31.01#t3",
+  "codigo": "31.01",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Encuestas y muestreo complejo",
+  "q": "Un estrato censado sin errores de respuesta aporta a la varianza de muestreo…",
+  "a": "**Cero.** La fracción de muestreo es uno.",
+  "opciones": [
+   "Cero",
+   "Su media",
+   "El tamaño del estrato",
+   "Varianza infinita"
+  ],
+  "correcta": 0,
+  "porque": [
+   "La fracción de muestreo es uno.",
+   "Es un nivel.",
+   "No hay azar de selección.",
+   "Se observa todo."
+  ]
+ },
+ {
   "id": "31.02#0",
   "codigo": "31.02",
   "bloque": 31,
@@ -30580,6 +31634,24 @@ export default [
   "titulo": "Calibrado de pesos y estimador GREG",
   "q": "¿Por qué revisar los pesos extremos?",
   "a": "Unas pocas respuestas pueden dominar el total y aumentar su varianza."
+ },
+ {
+  "id": "31.02#2",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "¿Qué comprobarías antes de calibrar puestos con un registro de personas?",
+  "a": "Unidad, pluriempleo, cobertura y fecha. Un total exacto de otra población puede introducir discrepancias sistemáticas."
+ },
+ {
+  "id": "31.02#3",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "¿Cómo medirías el impacto aislado de revisar el auxiliar?",
+  "a": "Mantendría muestra, diseño y coeficientes y sustituiría solo los controles. Separaría después el efecto de reestimar pendientes."
  },
  {
   "id": "31.02#t0",
@@ -30626,6 +31698,50 @@ export default [
   ]
  },
  {
+  "id": "31.02#t2",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "Una caída de diez unidades del control con pendiente 3 revisa el total en…",
+  "a": "**−30.** Se multiplica el cambio por tres.",
+  "opciones": [
+   "+30",
+   "−10",
+   "Cero",
+   "−30"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se invirtió la variación.",
+   "Falta la pendiente.",
+   "El coeficiente es distinto de cero.",
+   "Se multiplica el cambio por tres."
+  ]
+ },
+ {
+  "id": "31.02#t3",
+  "codigo": "31.02",
+  "bloque": 31,
+  "nivel": 3,
+  "titulo": "Calibrado de pesos y estimador GREG",
+  "q": "Para aproximar la varianza GREG interesa especialmente…",
+  "a": "**La dispersión residual bajo el diseño.** Mide lo que queda por explicar.",
+  "opciones": [
+   "La suma de auxiliares",
+   "La dispersión residual bajo el diseño",
+   "El signo del total",
+   "El orden alfabético"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es un control de nivel.",
+   "Mide lo que queda por explicar.",
+   "No mide precisión.",
+   "No identifica el diseño."
+  ]
+ },
+ {
   "id": "31.03#0",
   "codigo": "31.03",
   "bloque": 31,
@@ -30642,6 +31758,24 @@ export default [
   "titulo": "Imputación de datos ausentes",
   "q": "¿Qué porcentaje del total inicial se ha imputado?",
   "a": "150/450 ≈ 33,3 %. Es una proporción de ventas."
+ },
+ {
+  "id": "31.03#2",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "¿Por qué imputar siempre la media puede infravalorar la variabilidad?",
+  "a": "Concentra artificialmente los valores imputados y deja fuera la incertidumbre sobre qué valores podrían haberse observado."
+ },
+ {
+  "id": "31.03#3",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "¿Qué revisarías si las empresas con peores ventas responden menos incluso tras condicionar por auxiliares?",
+  "a": "Plantearía escenarios de desviación respecto al supuesto de ausencia al azar y mediría su efecto sobre el total."
  },
  {
   "id": "31.03#t0",
@@ -30688,6 +31822,50 @@ export default [
   ]
  },
  {
+  "id": "31.03#t2",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "Al aumentar mucho m y mantener W y B estables, T se aproxima a…",
+  "a": "**W + B.** Solo desaparece B/m.",
+  "opciones": [
+   "W",
+   "W + B",
+   "B/m",
+   "Cero"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Sigue habiendo incertidumbre entre bases.",
+   "Solo desaparece B/m.",
+   "Se ignora el diseño.",
+   "La muestra sigue siendo finita."
+  ]
+ },
+ {
+  "id": "31.03#t3",
+  "codigo": "31.03",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Imputación de datos ausentes",
+  "q": "Si B = 0 y W = 25, el error combinado es…",
+  "a": "**5.** Raíz de 25.",
+  "opciones": [
+   "25",
+   "0",
+   "5",
+   "625"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la varianza.",
+   "W sigue presente.",
+   "Raíz de 25.",
+   "Se elevó al cuadrado."
+  ]
+ },
+ {
   "id": "31.04#0",
   "codigo": "31.04",
   "bloque": 31,
@@ -30704,6 +31882,24 @@ export default [
   "titulo": "Estimación en áreas pequeñas",
   "q": "¿Qué aporta el registro auxiliar?",
   "a": "Información comparable entre dominios que puede explicar parte de la heterogeneidad."
+ },
+ {
+  "id": "31.04#2",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "¿Cómo afectaría un auxiliar que omite una característica exclusiva de una zona?",
+  "a": "Una predicción sintética sesgada puede arrastrar a las zonas con menos muestra. Revisaría residuos y variables locales."
+ },
+ {
+  "id": "31.04#3",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "¿Por qué informar del tamaño muestral incluso al publicar un predictor estable?",
+  "a": "Permite distinguir la evidencia local del apoyo del modelo y valorar la sensibilidad a cambios de especificación."
  },
  {
   "id": "31.04#t0",
@@ -30750,6 +31946,50 @@ export default [
   ]
  },
  {
+  "id": "31.04#t2",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "Con A fija, si D crece mucho, el error cuadrático con parámetros conocidos tiende a…",
+  "a": "**A.** Se depende de la predicción sintética.",
+  "opciones": [
+   "A",
+   "Cero",
+   "Infinito",
+   "D"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se depende de la predicción sintética.",
+   "Persiste el efecto local.",
+   "La directa pierde peso.",
+   "No se usa solo la directa."
+  ]
+ },
+ {
+  "id": "31.04#t3",
+  "codigo": "31.04",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Estimación en áreas pequeñas",
+  "q": "¿Qué falta en AD/(A + D) para un predictor empírico?",
+  "a": "**La incertidumbre de estimar parámetros.** El cálculo los considera conocidos.",
+  "opciones": [
+   "El error de muestreo directo",
+   "La varianza del efecto local",
+   "La contracción",
+   "La incertidumbre de estimar parámetros"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Ya entra mediante D.",
+   "Ya entra mediante A.",
+   "Se usó al derivarlo.",
+   "El cálculo los considera conocidos."
+  ]
+ },
+ {
   "id": "31.05#0",
   "codigo": "31.05",
   "bloque": 31,
@@ -30766,6 +32006,24 @@ export default [
   "titulo": "Integración de registros administrativos",
   "q": "¿Cómo tratar dos cuentas de una empresa?",
   "a": "Verifica su vigencia y agrega solo operaciones distintas dentro de la unidad objetivo."
+ },
+ {
+  "id": "31.05#2",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "¿Qué efecto tienen enlaces falsos que elevan artificialmente M?",
+  "a": "El estimador del universo cae a tamaños de registro constantes. Conviene analizar umbrales de enlace y auditar muestras."
+ },
+ {
+  "id": "31.05#3",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "¿Por qué una fuente que copia a la otra no permite estimar bien la cobertura?",
+  "a": "La coincidencia refleja el mecanismo de copia. Se pierde la evidencia independiente sobre las unidades no observadas."
  },
  {
   "id": "31.05#t0",
@@ -30812,6 +32070,50 @@ export default [
   ]
  },
  {
+  "id": "31.05#t2",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "Con 100 y 80 capturas y 40 en común, la unión contiene…",
+  "a": "**140.** Se resta una coincidencia por unidad repetida.",
+  "opciones": [
+   "200",
+   "140",
+   "180",
+   "40"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el universo estimado.",
+   "Se resta una coincidencia por unidad repetida.",
+   "Se duplican registros.",
+   "Es la intersección."
+  ]
+ },
+ {
+  "id": "31.05#t3",
+  "codigo": "31.05",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Integración de registros administrativos",
+  "q": "Con M igual a cero el estimador básico…",
+  "a": "**Queda indefinido.** No hay solapamiento para estimar la razón.",
+  "opciones": [
+   "Da cero",
+   "Iguala la unión",
+   "Da el tamaño del registro grande",
+   "Queda indefinido"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se divide por cero.",
+   "No hay base para ello.",
+   "Falta identificar la cobertura.",
+   "No hay solapamiento para estimar la razón."
+  ]
+ },
+ {
   "id": "31.06#0",
   "codigo": "31.06",
   "bloque": 31,
@@ -30828,6 +32130,24 @@ export default [
   "titulo": "Enlace de microdatos",
   "q": "¿Por qué comprobar la cardinalidad?",
   "a": "Una relación de uno a varios puede duplicar importes al unir ficheros."
+ },
+ {
+  "id": "31.06#2",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "¿Qué problema introduce un bloqueo que excluye pares verdaderos?",
+  "a": "Los pares descartados no llegan al clasificador. Hay que medir la cobertura del bloqueo sobre una referencia independiente."
+ },
+ {
+  "id": "31.06#3",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "¿Por qué un acuerdo en una categoría rara puede aportar más evidencia?",
+  "a": "Si se mantiene la probabilidad entre enlaces verdaderos, el acuerdo casual entre pares distintos es menos probable y aumenta la razón."
  },
  {
   "id": "31.06#t0",
@@ -30874,6 +32194,50 @@ export default [
   ]
  },
  {
+  "id": "31.06#t2",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "Una razón de evidencia igual a uno…",
+  "a": "**Conserva las posibilidades previas.** Multiplica por uno.",
+  "opciones": [
+   "Descarta el enlace",
+   "Confirma el enlace",
+   "Conserva las posibilidades previas",
+   "Duplica la probabilidad"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Eso exige más información.",
+   "La evidencia es neutra.",
+   "Multiplica por uno.",
+   "No cambia la razón."
+  ]
+ },
+ {
+  "id": "31.06#t3",
+  "codigo": "31.06",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Enlace de microdatos",
+  "q": "¿Qué operación permite agregar pesos logarítmicos bajo independencia condicional?",
+  "a": "**Sumarlos.** El logaritmo convierte productos en sumas.",
+  "opciones": [
+   "Sumarlos",
+   "Multiplicarlos",
+   "Tomar el máximo",
+   "Restar siempre el segundo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El logaritmo convierte productos en sumas.",
+   "Se multiplican razones originales.",
+   "Pierde señales.",
+   "Depende de su signo."
+  ]
+ },
+ {
   "id": "31.07#0",
   "codigo": "31.07",
   "bloque": 31,
@@ -30890,6 +32254,24 @@ export default [
   "titulo": "Clasificaciones CNAE y matrices de transición",
   "q": "¿Qué conserva una matriz con filas que suman uno?",
   "a": "El total de una magnitud aditiva sobre la misma población."
+ },
+ {
+  "id": "31.07#2",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "¿Por qué no basta una tabla de correspondencias entre códigos para reconstruir importes?",
+  "a": "Indica destinos posibles, pero no la distribución cuantitativa de cada magnitud. Hace falta doble codificación o un supuesto contrastable."
+ },
+ {
+  "id": "31.07#3",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "¿Cómo separarías un cambio de clasificación de un cambio de actividad entre años?",
+  "a": "Construiría una base doble en el periodo de solapamiento. Calcularía el salto de clasificación a fecha fija y la evolución en una misma clasificación."
  },
  {
   "id": "31.07#t0",
@@ -30936,6 +32318,50 @@ export default [
   ]
  },
  {
+  "id": "31.07#t2",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "Si una rama recibe el 30 % de puestos y el 45 % de horas, su jornada frente al origen es…",
+  "a": "**1,5 veces.** 45 dividido entre 30.",
+  "opciones": [
+   "0,67 veces",
+   "0,15 veces",
+   "Igual",
+   "1,5 veces"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Se invirtió el cociente.",
+   "Es la diferencia de pesos.",
+   "Las cuotas difieren.",
+   "45 dividido entre 30."
+  ]
+ },
+ {
+  "id": "31.07#t3",
+  "codigo": "31.07",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Clasificaciones CNAE y matrices de transición",
+  "q": "¿Qué control detecta un trasvase de horas compensado entre dos ramas?",
+  "a": "**Comparar jornadas por rama con la doble codificación.** El error modifica los cocientes de destino.",
+  "opciones": [
+   "El total nacional",
+   "Comparar jornadas por rama con la doble codificación",
+   "El número de filas",
+   "La suma de todos los puestos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Permanece igual.",
+   "El error modifica los cocientes de destino.",
+   "No valida importes.",
+   "No comprueba horas."
+  ]
+ },
+ {
   "id": "31.08#0",
   "codigo": "31.08",
   "bloque": 31,
@@ -30952,6 +32378,24 @@ export default [
   "titulo": "Economía no observada y exhaustividad",
   "q": "¿Qué información reduce el riesgo de doble cómputo?",
   "a": "Un inventario de ajustes por actividad, fuente y población ya cubierta."
+ },
+ {
+  "id": "31.08#2",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "¿Qué harías con una brecha negativa?",
+  "a": "Revisaría cobertura, errores, periodificación y doble contabilización. Evitaría convertir automáticamente el saldo en un ajuste negativo de producción."
+ },
+ {
+  "id": "31.08#3",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "¿Cómo acotarías la sensibilidad del ajuste a la productividad?",
+  "a": "Aplicaría varios coeficientes compatibles con tamaño y actividad y mostraría resultados separados para horas, producción y VAB."
  },
  {
   "id": "31.08#t0",
@@ -30998,6 +32442,50 @@ export default [
   ]
  },
  {
+  "id": "31.08#t2",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "Si se valoran 500 horas directamente a 30 € de VAB por hora, el VAB estimado es…",
+  "a": "**15.000 €.** El coeficiente ya es neto de consumos intermedios.",
+  "opciones": [
+   "15.000 €",
+   "500 €",
+   "30 €",
+   "Menos de 15.000 € necesariamente"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El coeficiente ya es neto de consumos intermedios.",
+   "Solo se contaron horas.",
+   "Es el valor unitario.",
+   "Se deducirían costes dos veces."
+  ]
+ },
+ {
+  "id": "31.08#t3",
+  "codigo": "31.08",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Economía no observada y exhaustividad",
+  "q": "¿Qué debe hacerse con horas incluidas en otra imputación?",
+  "a": "**Excluir el solapamiento del nuevo ajuste.** Cada hora se cubre una vez.",
+  "opciones": [
+   "Duplicarlas",
+   "Sumarlas otra vez",
+   "Excluir el solapamiento del nuevo ajuste",
+   "Valorar siempre a la mitad"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Inflaría la producción.",
+   "Es el mismo insumo.",
+   "Cada hora se cubre una vez.",
+   "No corrige el doble cómputo."
+  ]
+ },
+ {
   "id": "31.09#0",
   "codigo": "31.09",
   "bloque": 31,
@@ -31014,6 +32502,24 @@ export default [
   "titulo": "Calidad estadística y análisis de revisiones",
   "q": "¿Por qué separar una revisión de referencia?",
   "a": "Puede cambiar simultáneamente métodos y niveles de toda la serie."
+ },
+ {
+  "id": "31.09#2",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "¿Por qué una media de revisiones nula no garantiza estabilidad?",
+  "a": "Se pueden cancelar cambios grandes de signo opuesto. La media absoluta y la raíz cuadrática conservan su magnitud."
+ },
+ {
+  "id": "31.09#3",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "¿Qué pierde un análisis que solo conserva la última serie descargada?",
+  "a": "La información disponible en tiempo real en cada entrega. No puede reconstruir el primer avance ni aislar los distintos horizontes."
  },
  {
   "id": "31.09#t0",
@@ -31060,6 +32566,50 @@ export default [
   ]
  },
  {
+  "id": "31.09#t2",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "Si B − A es +0,4 y C − B es −0,1 puntos, C − A vale…",
+  "a": "**0,3.** Las diferencias son aditivas.",
+  "opciones": [
+   "0,5",
+   "0,3",
+   "−0,3",
+   "−0,04"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Sumaste módulos.",
+   "Las diferencias son aditivas.",
+   "Se invirtió el orden.",
+   "Es el producto."
+  ]
+ },
+ {
+  "id": "31.09#t3",
+  "codigo": "31.09",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Calidad estadística y análisis de revisiones",
+  "q": "Si todas las segundas revisiones deshacen exactamente las primeras, la raíz acumulada es…",
+  "a": "**Cero.** Cada cambio acumulado se anula.",
+  "opciones": [
+   "La suma de las raíces",
+   "Dos veces la primera",
+   "Siempre negativa",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Hay compensación.",
+   "Sería refuerzo.",
+   "Una raíz cuadrática es no negativa.",
+   "Cada cambio acumulado se anula."
+  ]
+ },
+ {
   "id": "31.10#0",
   "codigo": "31.10",
   "bloque": 31,
@@ -31076,6 +32626,24 @@ export default [
   "titulo": "Secreto estadístico y control de la divulgación",
   "q": "¿Qué coste tiene agrupar categorías?",
   "a": "Reduce detalle y puede ocultar diferencias entre actividades."
+ },
+ {
+  "id": "31.10#2",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "¿Qué condición debe cumplirse antes de minimizar la pérdida de uso?",
+  "a": "Todas las opciones candidatas deben superar la evaluación de protección del conjunto que se va a difundir."
+ },
+ {
+  "id": "31.10#3",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "¿Qué documentarías al suprimir una celda?",
+  "a": "Una marca diferenciada de cero y dato ausente, el criterio metodológico general y una alternativa agregada si resulta segura."
  },
  {
   "id": "31.10#t0",
@@ -31122,6 +32690,50 @@ export default [
   ]
  },
  {
+  "id": "31.10#t2",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "Una celda protegida sin cifra se debe interpretar como…",
+  "a": "**Valor no difundido.** Su magnitud no se publica.",
+  "opciones": [
+   "Valor no difundido",
+   "Cero estructural",
+   "Dato inexistente",
+   "Estimación negativa"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Su magnitud no se publica.",
+   "No se deriva de la marca.",
+   "Puede estar observado.",
+   "El signo se desconoce."
+  ]
+ },
+ {
+  "id": "31.10#t3",
+  "codigo": "31.10",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Secreto estadístico y control de la divulgación",
+  "q": "Con peso oculto 6 y total 30 la pérdida ponderada es…",
+  "a": "**20 %.** Se pierde una quinta parte.",
+  "opciones": [
+   "5 %",
+   "6 %",
+   "20 %",
+   "80 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Se invirtió la razón.",
+   "Falta el denominador.",
+   "Se pierde una quinta parte.",
+   "Es la utilidad conservada."
+  ]
+ },
+ {
   "id": "31.11#0",
   "codigo": "31.11",
   "bloque": 31,
@@ -31138,6 +32750,24 @@ export default [
   "titulo": "El modelo de proceso estadístico GSBPM",
   "q": "¿Qué conservar al repetir un cálculo?",
   "a": "La versión anterior, la causa del cambio y las nuevas entradas y salidas."
+ },
+ {
+  "id": "31.11#2",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "¿Qué ocurre si ambos procesos necesitan al mismo analista a tiempo completo?",
+  "a": "La ejecución paralela deja de ser factible. Hay que nivelar recursos y recalcular el calendario."
+ },
+ {
+  "id": "31.11#3",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "¿Cómo evaluarías una automatización que ahorra horas fuera del camino crítico?",
+  "a": "Separaría el ahorro de trabajo y costes del cambio en la fecha de difusión. Puede liberar recursos y absorber incidencias."
  },
  {
   "id": "31.11#t0",
@@ -31184,6 +32814,50 @@ export default [
   ]
  },
  {
+  "id": "31.11#t2",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "Si dos tareas paralelas duran tres y ocho horas, ¿cuándo puede empezar su sucesora común?",
+  "a": "**A las ocho.** Ambas han concluido.",
+  "opciones": [
+   "A las tres horas",
+   "A las once",
+   "A las cinco",
+   "A las ocho"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta la segunda.",
+   "Se han puesto en serie.",
+   "Es la diferencia.",
+   "Ambas han concluido."
+  ]
+ },
+ {
+  "id": "31.11#t3",
+  "codigo": "31.11",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "El modelo de proceso estadístico GSBPM",
+  "q": "Una tarea crítica sin holgura se retrasa una hora y nada más cambia. La entrega…",
+  "a": "**Se retrasa una hora.** El retraso alcanza el final.",
+  "opciones": [
+   "Se adelanta",
+   "Se retrasa una hora",
+   "Mantiene su fecha",
+   "Se retrasa siempre dos horas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "No se acortó ninguna tarea.",
+   "El retraso alcanza el final.",
+   "Haría falta compensación.",
+   "No se duplica el retraso."
+  ]
+ },
+ {
   "id": "31.12#0",
   "codigo": "31.12",
   "bloque": 31,
@@ -31200,6 +32874,24 @@ export default [
   "titulo": "Modernización de la producción estadística mediante IA",
   "q": "¿Por qué guardar la regla de derivación?",
   "a": "El mismo modelo produce mezclas distintas de decisiones automáticas y humanas según el umbral."
+ },
+ {
+  "id": "31.12#2",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "¿Qué sesgo aparece al evaluar el clasificador solo con expedientes derivados?",
+  "a": "La muestra se concentra en casos dudosos o de alto impacto. Haría falta auditar también aceptados y ponderar por probabilidades de selección."
+ },
+ {
+  "id": "31.12#3",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "¿Cómo comprobarías la estabilidad de la clasificación entre ediciones de CNAE?",
+  "a": "Separaría cambios de taxonomía y cambios del modelo mediante una muestra de doble codificación, comparando errores por rama y su impacto en empleo y horas."
  },
  {
   "id": "31.12#t0",
@@ -31243,6 +32935,50 @@ export default [
    "Contrasta predicciones actuales con etiquetas revisadas.",
    "El tamaño del modelo puede mantenerse aunque cambie la calidad.",
    "Repite la información antigua."
+  ]
+ },
+ {
+  "id": "31.12#t2",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "Con acierto calibrado del 98 % y coste de error 500, la pérdida esperada es…",
+  "a": "**10.** 0,02 por 500.",
+  "opciones": [
+   "490",
+   "2",
+   "10",
+   "500"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Usa la probabilidad de acierto.",
+   "Es el porcentaje de error.",
+   "0,02 por 500.",
+   "Supone error seguro."
+  ]
+ },
+ {
+  "id": "31.12#t3",
+  "codigo": "31.12",
+  "bloque": 31,
+  "nivel": 4,
+  "titulo": "Modernización de la producción estadística mediante IA",
+  "q": "¿Qué valida la calibración de una confianza del 90 %?",
+  "a": "**Cerca del 90 % de aciertos entre casos con esa confianza.** Se compara frecuencia y probabilidad en datos independientes.",
+  "opciones": [
+   "Cerca del 90 % de aciertos entre casos con esa confianza",
+   "El 90 % de cobertura automática",
+   "Un ahorro del 90 %",
+   "Que nunca haya errores"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se compara frecuencia y probabilidad en datos independientes.",
+   "Mide otra cosa.",
+   "Depende de los costes.",
+   "La probabilidad admite fallos."
   ]
  },
  {

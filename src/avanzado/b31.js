@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios31.js";
+const temas=[
   {
     titulo: "Encuestas y muestreo complejo",
     nucleo: "Dos empresas de la misma muestra pueden representar cantidades muy distintas de empresas del país.",
@@ -288,3 +289,9 @@ export default [
     fuentes: [["CEPE de las Naciones Unidas · Machine Learning for Official Statistics", "https://unece.org/sites/default/files/2022-09/ECECESSTAT20216.pdf", "Aplicaciones de clasificación y marco de calidad para algoritmos estadísticos."]]
   }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});

@@ -193,7 +193,25 @@ for(const f of acceso.territorios)for(const m of superficies)for(const s of sala
     const {antes:a,despues:b,cambio,aportes}=comparar(f,m,s,p,t,c);
     viviendas.push([f.id,m,s,p,t,c,a.cuota,b.cuota,b.entrada,b.anualidades,a.esfuerzo,b.esfuerzo,cambio,...aportes]);
   }
+const {emisiones,replica:rep29}=await import("../src/avanzado/datos29.js");
+const {proyecciones,replica:rep30}=await import("../src/avanzado/datos30.js");
+const {revisiones,replica:rep31}=await import("../src/avanzado/datos31.js");
+const {reducir,proyectar,revisar,recortes,precios,gases,hipotesis,variables,periodosCN}=await import("../src/avanzado/calculos2931.js");
+const gei=[],poblacion=[],cambios=[];
+for(const i of emisiones.keys())for(const j of gases.keys())for(const r of recortes)for(const p of precios){
+  const x=reducir(emisiones,i,j,r,p);
+  gei.push([i+1,j+1,r,p,x.base,x.ahorro,x.resto,x.impacto,x.valor]);
+}
+for(let i=1;i<proyecciones.length;i++)for(const j of hipotesis.keys()){
+  const x=proyectar(proyecciones,i,j);
+  poblacion.push([proyecciones[i].anno,j+1,x.poblacion,x.brecha,x.porcentaje,x.crecimiento,x.alta,x.baja]);
+}
+for(const j of variables.keys())for(const k of periodosCN.keys()){
+  const x=revisar(revisiones,j,k);
+  for(const f of x.datos)cambios.push([j+1,k+1,f.trimestre,f.a,f.b,f.cambio,x.rm,x.ram,x.recm,x.suben,x.bajan]);
+}
 for(const [nombre,{py,R},filas] of [
+  ["Emisiones",rep29,gei],["Proyecciones",rep30,poblacion],["Revisiones",rep31,cambios],
   ["Ahorro",ahorro.replica,estimaciones],["Vivienda",acceso.replica,viviendas],
   ["Viajeros",ia.replica,meses],["TIO",io.replica,pedidos],
   ["Gas",gas.replica,cortes],["Riesgo",riesgo.replica,sesiones]

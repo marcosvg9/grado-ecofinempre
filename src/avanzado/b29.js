@@ -1,4 +1,5 @@
-export default [
+import seminarios from "./seminarios29.js";
+const temas=[
 {
   titulo: "Potencia, energía y factor de capacidad",
   nucleo: "Dos parques con los mismos megavatios instalados pueden entregar cantidades de electricidad muy distintas.",
@@ -240,3 +241,9 @@ export default [
   fuentes: [["Eurostat · Air pollution statistics, air emissions accounts","https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Air_pollution_statistics_-_air_emissions_accounts","Cuentas de emisiones y conexión con los inventarios."],["Eurostat · Residence principle","https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary%3AResidence_principle","Delimitación de las unidades económicas residentes."]]
 }
 ];
+
+export default temas.map((t,i)=>{
+  const s=seminarios[i];
+  return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
+    test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
+});
