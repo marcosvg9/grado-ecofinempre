@@ -71,6 +71,9 @@ export const BLOQUES = [
       { t: "Deuda pública y sostenibilidad fiscal", n: 3, k: "La sostenibilidad no es un nivel de deuda sino una trayectoria, y quien decide la pendiente es la diferencia entre el tipo de interés y el crecimiento.", b: "Blanchard, Macroeconomía" },
       { t: "Consumo, ahorro e inversión intertemporales", n: 4, k: "Una subida de renta futura puede elevar el consumo de hoy si el hogar consigue crédito. El mismo tipo real que permite trasladar recursos entre fechas fija el coste de oportunidad de invertir.", b: "Carroll, Two-Period Model e INE, CTNFSI" },
       { t: "Modelo neokeynesiano y regla de Taylor", n: 4, k: "Una subida de tipos puede coincidir con una inflación elevada porque el banco central reacciona al mismo choque que mueve los precios. Resuelve demanda, inflación y política conjuntamente.", b: "Wieland, UC San Diego y Eurostat, IPCA" },
+      { t: "Arrastre del PIB y crecimiento medio anual", n: 3, k: "El PIB puede crecer en media anual aunque se estanque durante los cuatro trimestres. El punto de partida es la distancia entre el cierre y la media del año anterior.", b: "BCE, Carry-over effects e INE, CNTR" },
+      { t: "Impulso fiscal y saldo primario estructural", n: 4, k: "Distingue una mejora presupuestaria causada por el ciclo de un cambio de orientación fiscal. Una revisión del producto potencial puede cambiar el diagnóstico.", b: "Comisión Europea e INE, CTNFSI" },
+      { t: "Transmisión de tipos y consumo de los hogares", n: 4, k: "Dos economías con la misma deuda reaccionan de forma distinta si cambian los plazos de revisión y quién recibe los intereses.", b: "BCE y Banco de España" },
     ],
   },
   {
@@ -190,6 +193,9 @@ export const BLOQUES = [
       { t: "Marketing mix y política de precios", n: 2, k: "El precio es la única variable del mix que genera ingresos; las demás generan costes.", b: "Kotler, Dirección de marketing" },
       { t: "Operaciones y cadena de suministro", n: 3, k: "Capacidad, inventario y variabilidad forman un triángulo: reducir uno exige aumentar otro.", b: "Heizer y Render, Dirección de la producción" },
       { t: "Innovación, emprendimiento y modelos de negocio", n: 3, k: "Un modelo de negocio describe cómo se crea, entrega y captura valor. Las tres partes o ninguna.", b: "Osterwalder, Generación de modelos de negocio" },
+      { t: "Gestión de proyectos, PERT, camino crítico y valor ganado", n: 3, k: "Gastar menos de lo previsto puede esconder un retraso. Compara el coste real con el presupuesto del trabajo efectivamente aceptado.", b: "GAO, Cost Estimating and Assessment Guide" },
+      { t: "Fabricar o comprar con capacidad limitada", n: 3, k: "El coste que desaparece al subcontratar y el margen que genera la capacidad liberada fijan cuánto conviene pagar por un proveedor.", b: "OpenStax, Managerial Accounting, 10.3" },
+      { t: "Cuadro de mando integral e incentivos", n: 3, k: "Un promedio favorable puede ocultar un fallo crítico. Diseña indicadores, umbrales y controles antes de vincularlos a la remuneración.", b: "Kaplan y Norton, The Balanced Scorecard" },
     ],
   },
   {

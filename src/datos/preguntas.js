@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2880 preguntas de 327 fichas: 1565 abiertas y 1315 de test.
+   2928 preguntas de 333 fichas: 1589 abiertas y 1339 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -30750,6 +30750,378 @@ export default [
   ]
  },
  {
+  "id": "3.14#0",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "¿Puede una economía crecer en media anual con tasas trimestrales nulas?",
+  "a": "Sí. Si el cierre previo supera la media previa, el crecimiento coincide con el arrastre positivo."
+ },
+ {
+  "id": "3.14#1",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "¿Por qué pesa más una subida permanente en T1?",
+  "a": "Afecta a cuatro observaciones de la media anual. Si llega en T4, solo afecta a una."
+ },
+ {
+  "id": "3.14#2",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "¿Cómo actualizas el crecimiento adquirido después de T3?",
+  "a": "Calcula (Q₁+Q₂+2Q₃)/(4M) − 1, donde M es la media del ejercicio anterior."
+ },
+ {
+  "id": "3.14#3",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "¿Qué dos datos permiten evaluar el arrastre al cierre?",
+  "a": "T4 y media de los cuatro trimestres de la misma serie, edición y año."
+ },
+ {
+  "id": "3.14#t0",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "Con media previa 200 y cierre 203, el arrastre vale…",
+  "a": "**1,5 %.** Divide 3 entre 200.",
+  "opciones": [
+   "3 %",
+   "1,5 %",
+   "1,48 %",
+   "0 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Tres es la diferencia en niveles.",
+   "Divide 3 entre 200.",
+   "Has dividido por el cierre.",
+   "El perfil futuro plano conserva la distancia inicial."
+  ]
+ },
+ {
+  "id": "3.14#t1",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "Si solo se revisa T2 al alza, el arrastre al cierre…",
+  "a": "**Disminuye.** La media crece y T4 se mantiene.",
+  "opciones": [
+   "Sube igual que T2",
+   "Permanece fijo",
+   "Cambia siempre de signo",
+   "Disminuye"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La revisión entra en el denominador.",
+   "Cambia la media.",
+   "Depende de la magnitud.",
+   "La media crece y T4 se mantiene."
+  ]
+ },
+ {
+  "id": "3.14#t2",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "Para pasar de 30 pb a una tasa decimal se usa…",
+  "a": "**0,003.** 30 entre 10.000.",
+  "opciones": [
+   "0,003",
+   "0,03",
+   "0,3",
+   "0,0003"
+  ],
+  "correcta": 0,
+  "porque": [
+   "30 entre 10.000.",
+   "Equivale a 300 pb.",
+   "Eso sería un 30 %.",
+   "Eso representa tres puntos básicos."
+  ]
+ },
+ {
+  "id": "3.14#t3",
+  "codigo": "3.14",
+  "bloque": 3,
+  "nivel": 3,
+  "titulo": "Arrastre del PIB y crecimiento medio anual",
+  "q": "Tras observar T1 y T2, el perfil plano para completar el año es…",
+  "a": "**T1, T2, T2, T2.** Mantiene el último nivel disponible.",
+  "opciones": [
+   "T1, T2, T1, T2",
+   "T2, T2, T2, T2",
+   "T1, T2, T2, T2",
+   "T1, T2, 0, 0"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Repite el semestre.",
+   "Sustituye T1 observado.",
+   "Mantiene el último nivel disponible.",
+   "Confunde nivel cero y tasa cero."
+  ]
+ },
+ {
+  "id": "3.15#0",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "¿Por qué puede caer el déficit sin consolidación discrecional?",
+  "a": "Una recuperación eleva las bases tributarias y reduce gastos cíclicos sin modificar tipos ni prestaciones."
+ },
+ {
+  "id": "3.15#1",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "¿Cómo tratas un gasto excepcional de 0,4 puntos?",
+  "a": "Entra como u = −0,4. Al restarlo se mejora el saldo estructural en 0,4 puntos."
+ },
+ {
+  "id": "3.15#2",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "¿Cuándo se cancela una revisión común de la brecha?",
+  "a": "Si la variación estimada es igual en ambos periodos y la semielasticidad se mantiene fija."
+ },
+ {
+  "id": "3.15#3",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "¿Por qué un déficit estructural creciente no prueba un efecto expansivo causal?",
+  "a": "Puede reflejar errores de estimación, una respuesta endógena a la actividad o medidas con multiplicadores diferentes."
+ },
+ {
+  "id": "3.15#t0",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "Con B.9 de −30 e intereses pagados de 12, el primario vale…",
+  "a": "**−18.** Elimina los intereses sumando 12.",
+  "opciones": [
+   "−42",
+   "18",
+   "−18",
+   "−30"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Vuelves a restar el gasto.",
+   "Has cambiado el signo.",
+   "Elimina los intereses sumando 12.",
+   "Ese es el saldo total."
+  ]
+ },
+ {
+  "id": "3.15#t1",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "Con brecha −3 % y ε = 0,4, la aportación cíclica es…",
+  "a": "**−1,2 puntos.** Multiplica −3 por 0,4.",
+  "opciones": [
+   "−1,2 puntos",
+   "+1,2 puntos",
+   "−7,5 puntos",
+   "−0,12 puntos"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Multiplica −3 por 0,4.",
+   "Falta el signo de la brecha.",
+   "Has dividido por ε.",
+   "Revisa la escala."
+  ]
+ },
+ {
+  "id": "3.15#t2",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "El estructural primario pasa de −1 a −0,6. ¿Qué impulso resulta?",
+  "a": "**−0,4 puntos.** Resta el saldo final al inicial.",
+  "opciones": [
+   "+0,4 puntos",
+   "−1,6 puntos",
+   "+0,6 puntos",
+   "−0,4 puntos"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la mejora del saldo.",
+   "Se comparan niveles por diferencia.",
+   "Has usado el último nivel.",
+   "Resta el saldo final al inicial."
+  ]
+ },
+ {
+  "id": "3.15#t3",
+  "codigo": "3.15",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Impulso fiscal y saldo primario estructural",
+  "q": "Un ingreso temporal positivo se elimina…",
+  "a": "**Restándolo del saldo.** Aísla el ingreso recurrente.",
+  "opciones": [
+   "Sumándolo al saldo",
+   "Restándolo del saldo",
+   "Aumentando la brecha",
+   "Restándolo del PIB"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Duplicaría su efecto.",
+   "Aísla el ingreso recurrente.",
+   "Ciclo y temporales son ajustes distintos.",
+   "No es el denominador que se corrige."
+  ]
+ },
+ {
+  "id": "3.16#0",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "¿Por qué puede ser lento el traslado al coste de la deuda viva?",
+  "a": "Una parte tiene tipo fijo y las revisiones del resto se escalonan en el tiempo."
+ },
+ {
+  "id": "3.16#1",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "¿Cuándo desaparece el efecto redistributivo sobre consumo en el circuito cerrado?",
+  "a": "Si ambos grupos tienen la misma propensión marginal, los cambios de gasto se compensan."
+ },
+ {
+  "id": "3.16#2",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "¿Cómo cambia el cálculo si se revisa el 1 de julio?",
+  "a": "El efecto del primer año se pondera por seis meses de doce. El anualizado al cierre conserva el impacto completo."
+ },
+ {
+  "id": "3.16#3",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "¿Qué información exigirías para trasladar el ejemplo a hogares reales?",
+  "a": "Saldos, fechas de revisión, índices, diferenciales, amortización, destinatarios de los intereses y propensiones por grupo."
+ },
+ {
+  "id": "3.16#t0",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "Un diferencial constante de un punto y un alza de 40 pb en la referencia implican un aumento del tipo revisado de…",
+  "a": "**40 pb.** El diferencial se cancela al restar.",
+  "opciones": [
+   "140 pb",
+   "100 pb",
+   "4 pb",
+   "40 pb"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El diferencial ya estaba en el tipo anterior.",
+   "Ese es el diferencial fijo.",
+   "Comprueba la escala.",
+   "El diferencial se cancela al restar."
+  ]
+ },
+ {
+  "id": "3.16#t1",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "Se revisan 200 M€ el 1 de julio con un alza de un punto. ¿Cuánto se paga de más ese año?",
+  "a": "**1 M€.** 200 × 0,01 × 0,5.",
+  "opciones": [
+   "2 M€",
+   "1 M€",
+   "0,5 M€",
+   "20 M€"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el efecto anualizado.",
+   "200 × 0,01 × 0,5.",
+   "Sería un trimestre.",
+   "Un punto equivale a 0,01."
+  ]
+ },
+ {
+  "id": "3.16#t2",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "Si los receptores gastan más de cada euro que los pagadores y suben los intereses, el consumo del circuito…",
+  "a": "**Aumenta.** Domina el gasto de los receptores.",
+  "opciones": [
+   "Cae",
+   "No cambia",
+   "Aumenta",
+   "Siempre se duplica"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La propensión de los receptores es mayor.",
+   "Las transferencias se cancelan en renta.",
+   "Domina el gasto de los receptores.",
+   "Faltan niveles y magnitudes."
+  ]
+ },
+ {
+  "id": "3.16#t3",
+  "codigo": "3.16",
+  "bloque": 3,
+  "nivel": 4,
+  "titulo": "Transmisión de tipos y consumo de los hogares",
+  "q": "Para medir la exposición a una revisión uniforme conviene ponderar por…",
+  "a": "**Capital pendiente.** Determina la base de intereses.",
+  "opciones": [
+   "Capital pendiente",
+   "Número de oficinas",
+   "Importe inicial del crédito",
+   "Edad del titular"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Determina la base de intereses.",
+   "No mide saldos expuestos.",
+   "Ignora amortizaciones.",
+   "No identifica deuda viva."
+  ]
+ },
+ {
   "id": "30.01#0",
   "codigo": "30.01",
   "bloque": 30,
@@ -43016,6 +43388,378 @@ export default [
    "Hay que mirar por cohortes, porque el agregado puede ocultar que cada cohorte se comporta peor que la anterior. El análisis por cohorte de captación revela deterioros que las métricas agregadas tardan meses en enseñar, cuando ya son caros de corregir.",
    "La facturación agregada tiene el mismo problema: la sostienen los clientes antiguos mientras los nuevos empeoran.",
    "El coste de captación es una pieza, y sin cohortes no se ve si lo que se compra con él vale cada vez menos."
+  ]
+ },
+ {
+  "id": "9.11#0",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "¿Qué condición hace crítica a una tarea en la red básica sin restricciones adicionales?",
+  "a": "Tiene holgura total cero. Retrasarla desplaza la fecha final si el resto se mantiene."
+ },
+ {
+  "id": "9.11#1",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "¿Cómo pueden convivir SPI superior a uno y CPI inferior a uno?",
+  "a": "Si EV supera a PV pero queda por debajo de AC, se avanza más de lo previsto con sobrecoste."
+ },
+ {
+  "id": "9.11#2",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "¿Por qué puede ser optimista calcular el máximo de las duraciones medias?",
+  "a": "Distintas rutas pueden pasar a ser críticas en cada escenario. El valor esperado del máximo puede ser mayor."
+ },
+ {
+  "id": "9.11#3",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "¿Cuándo usarías AC + BAC − EV?",
+  "a": "Cuando la desviación pasada es excepcional y queda justificado que el trabajo pendiente se ejecutará según el coste unitario previsto."
+ },
+ {
+  "id": "9.11#t0",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "Con estimaciones PERT de 2, 5 y 14 días, la media es…",
+  "a": "**6 días.** (2 + 20 + 14)/6.",
+  "opciones": [
+   "5 días",
+   "7 días",
+   "6 días",
+   "8 días"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la moda usada.",
+   "Es la media sin ponderar.",
+   "(2 + 20 + 14)/6.",
+   "Solo promedias extremos."
+  ]
+ },
+ {
+  "id": "9.11#t1",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "Dos rutas independientes duran 10 y 8 días. Acortar la segunda un día deja el proyecto en…",
+  "a": "**10 días.** Sigue mandando la primera.",
+  "opciones": [
+   "10 días",
+   "9 días",
+   "17 días",
+   "7 días"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Sigue mandando la primera.",
+   "No cambia la ruta crítica.",
+   "No son tareas en serie.",
+   "Es la segunda ruta."
+  ]
+ },
+ {
+  "id": "9.11#t2",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "Con EV = 80, AC = 100 y PV = 75, el proyecto…",
+  "a": "**Se adelanta con sobrecoste.** SV positivo y CV negativo.",
+  "opciones": [
+   "Se retrasa y ahorra",
+   "Se retrasa y excede costes",
+   "Se adelanta y ahorra",
+   "Se adelanta con sobrecoste"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte ambos signos.",
+   "EV supera PV.",
+   "El coste real supera EV.",
+   "SV positivo y CV negativo."
+  ]
+ },
+ {
+  "id": "9.11#t3",
+  "codigo": "9.11",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Gestión de proyectos, PERT, camino crítico y valor ganado",
+  "q": "Si persiste un CPI de 0,8 con BAC de 400, EAC vale…",
+  "a": "**500.** Divide 400 entre 0,8.",
+  "opciones": [
+   "320",
+   "500",
+   "480",
+   "400"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Has multiplicado por CPI.",
+   "Divide 400 entre 0,8.",
+   "Una eficiencia del 80 % implica un sobrecoste del 25 %.",
+   "Supondría eficiencia unitaria."
+  ]
+ },
+ {
+  "id": "9.12#0",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "¿Puede un coste fijo ser relevante al externalizar?",
+  "a": "Sí. El ahorro de un alquiler cancelable o una licencia evitable cambia los flujos futuros."
+ },
+ {
+  "id": "9.12#1",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "¿Qué vale liberar una hora de capacidad ociosa sin demanda ni reventa posible?",
+  "a": "Su coste de oportunidad inmediato es cero bajo esos supuestos."
+ },
+ {
+  "id": "9.12#2",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "¿Cómo compararías dos productos que compiten por una máquina?",
+  "a": "Calcula el margen por hora de máquina, respeta límites de demanda y comprueba la factibilidad del plan."
+ },
+ {
+  "id": "9.12#3",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "¿Qué cambia si el proveedor exige un contrato de cinco años?",
+  "a": "Hay que descontar los flujos diferenciales, incluir costes de reversión y valorar el riesgo de dependencia y volumen mínimo."
+ },
+ {
+  "id": "9.12#t0",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "Coste interno 90, gastos persistentes 30, transición 5 y sin uso alternativo. El máximo a pagar es…",
+  "a": "**55.** 90 − 30 − 5.",
+  "opciones": [
+   "85",
+   "55",
+   "60",
+   "65"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Quedan 30 de costes comunes.",
+   "90 − 30 − 5.",
+   "Falta la transición.",
+   "La transición resta."
+  ]
+ },
+ {
+  "id": "9.12#t1",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "El coste de una máquina pagada e irrecuperable es…",
+  "a": "**Un coste hundido.** No cambia entre alternativas.",
+  "opciones": [
+   "Una salida futura",
+   "Un margen incremental",
+   "El precio sombra",
+   "Un coste hundido"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El pago ya ocurrió.",
+   "No constituye un ingreso.",
+   "Ese depende de la restricción.",
+   "No cambia entre alternativas."
+  ]
+ },
+ {
+  "id": "9.12#t2",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "Con una hora escasa, A aporta 12 en tres horas y B aporta 9 en una. Con demanda suficiente priorizas…",
+  "a": "**B, con 9 por hora.** A solo aporta 4 por hora.",
+  "opciones": [
+   "B, con 9 por hora",
+   "A, con 12 por unidad",
+   "A, con 36 por hora",
+   "Ambos por igual"
+  ],
+  "correcta": 0,
+  "porque": [
+   "A solo aporta 4 por hora.",
+   "Ignora el tiempo consumido.",
+   "Debes dividir por tres.",
+   "Los márgenes horarios difieren."
+  ]
+ },
+ {
+  "id": "9.12#t3",
+  "codigo": "9.12",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Fabricar o comprar con capacidad limitada",
+  "q": "Si comprar libera capacidad con margen adicional de 8, el precio máximo…",
+  "a": "**Sube en 8.** Se suma el valor de la alternativa.",
+  "opciones": [
+   "Baja en 8",
+   "Se mantiene",
+   "Sube en 8",
+   "Sube en 16"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Liberar capacidad favorece comprar.",
+   "El margen es incremental.",
+   "Se suma el valor de la alternativa.",
+   "Se contaría dos veces."
+  ]
+ },
+ {
+  "id": "9.13#0",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "¿Qué diferencia un indicador adelantado de uno de resultado?",
+  "a": "El primero anticipa un mecanismo esperado, como la formación. El segundo mide la consecuencia observada, como la retención. La relación debe contrastarse."
+ },
+ {
+  "id": "9.13#1",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "¿Qué se pierde al limitar la perspectiva financiera a cien puntos?",
+  "a": "Se deja de distinguir entre márgenes superiores a la meta, a cambio de limitar cuánto pueden compensar fallos de otras dimensiones."
+ },
+ {
+  "id": "9.13#2",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "¿Cómo puede manipularse una tasa de puntualidad?",
+  "a": "Cambiando a posteriori la fecha prometida o excluyendo pedidos aún pendientes. Conserva el compromiso original y el universo de vencimientos."
+ },
+ {
+  "id": "9.13#3",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "¿Por qué conviene separar evaluación y causalidad?",
+  "a": "El cuadro describe el cumplimiento de metas. Para atribuir una mejora a una medida hace falta estimar qué habría sucedido en su ausencia."
+ },
+ {
+  "id": "9.13#t0",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "Con objetivo de margen del 20 % y margen observado del 16 %, la puntuación financiera es…",
+  "a": "**80.** 100 × 16/20.",
+  "opciones": [
+   "80",
+   "16",
+   "125",
+   "96"
+  ],
+  "correcta": 0,
+  "porque": [
+   "100 × 16/20.",
+   "Es el porcentaje bruto.",
+   "Has invertido la ratio.",
+   "Has restado puntos a cien."
+  ]
+ },
+ {
+  "id": "9.13#t1",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "Si la puntualidad gana cuatro puntos y pesa el 25 %, la nota sube…",
+  "a": "**Un punto.** 4 × 0,25.",
+  "opciones": [
+   "Cuatro puntos",
+   "Un cuarto de punto",
+   "Un punto",
+   "Dieciséis puntos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ignora el peso.",
+   "Solo ponderas un punto.",
+   "4 × 0,25.",
+   "Has dividido por el peso."
+  ]
+ },
+ {
+  "id": "9.13#t2",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "Con nota 96 y servicio 94 %, el sistema de la ficha…",
+  "a": "**Retiene la prima.** Se exigen ambos mínimos.",
+  "opciones": [
+   "Paga por superar 90",
+   "Promedia 96 y 94",
+   "Paga un 94 %",
+   "Retiene la prima"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Falta el servicio mínimo.",
+   "No se promedian las condiciones.",
+   "No hay pago proporcional.",
+   "Se exigen ambos mínimos."
+  ]
+ },
+ {
+  "id": "9.13#t3",
+  "codigo": "9.13",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Cuadro de mando integral e incentivos",
+  "q": "¿Qué denominador reduce el sesgo por pedidos pendientes?",
+  "a": "**Pedidos que vencían.** Incluye todos los compromisos del periodo.",
+  "opciones": [
+   "Entregas terminadas",
+   "Pedidos que vencían",
+   "Pedidos sin incidencias",
+   "Ventas facturadas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Deja fuera las pendientes.",
+   "Incluye todos los compromisos del periodo.",
+   "Descarta precisamente los fallos.",
+   "Mezcla dinero con pedidos."
   ]
  }
 ];

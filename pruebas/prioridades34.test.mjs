@@ -10,7 +10,7 @@ import {nuevos,estimarPeso,descontar,sustituir,evaluarPeso} from "../src/avanzad
 
 const cerca=(v,ref)=>assert.ok(Math.abs(v-ref)<1e-7,v+" frente a "+ref);
 const resultados=(k,i=0)=>(series[k]??economia[k]).casos[i].campos.map(a=>a[1]);
-for (const [bloque,n] of [[15,12],[16,10],[2,14],[3,13]]){
+for (const [bloque,n] of [[15,12],[16,10],[2,14],[3,16]]){
   test("Cobertura de seminarios y réplicas en el bloque "+bloque,async()=>{
     for(let i=1;i<=n;i++){
       const k=bloque+"."+String(i).padStart(2,"0");

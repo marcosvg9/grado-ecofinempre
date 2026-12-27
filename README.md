@@ -1,6 +1,6 @@
 # Grado autodidacta — Economía, Finanzas, Contabilidad y Empresa
 
-Plan de 327 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
+Plan de 333 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
 
 Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12), [10.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.13) y [10.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.14) incluyen laboratorios de doble deflactación, PIB regional y turismo. Cada uno distingue la simulación didáctica de la réplica con datos oficiales de Eurostat o del INE y permite descargar los datos, el código de R y el de Python.
 
@@ -24,7 +24,7 @@ El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 traba
 
 ## Seminarios con datos y simulación
 
-Las 327 fichas reúnen 981 ejercicios de cálculo. Los bloques 1 a 19 incorporan 211 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Las 333 fichas reúnen 999 ejercicios de cálculo. Los bloques 1 a 19 incorporan 217 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|
@@ -80,7 +80,7 @@ Los bloques 20 a 31 incluyen 116 seminarios con 348 ejercicios de cálculo y 12 
 
 [Economía laboral avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/21) incluye diez seminarios con ejercicios autocorregibles. El [proyecto de la CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.04) permite contrastar los cálculos con el laboratorio en R y Python y valorar el informe sobre diez puntos.
 
-Consulta la [revisión académica de las 327 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
+Consulta la [revisión académica de las 333 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
 
 ## Puesta en marcha
 
@@ -108,7 +108,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
-        temario.js            los 327 temas con bloques, niveles, ideas y fuentes
+        temario.js            los 333 temas con bloques, niveles, ideas y fuentes
         fichas/
           index.js            registro de fichas escritas
           f5-01.js            ficha en formato de datos
@@ -153,6 +153,12 @@ navegable. No hay que tocar ningún componente.
 ## Datos reales y ediciones
 
 En [Datos reales](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos) abre «Comparar ediciones de la CNTR». Selecciona un trimestre y consulta las tasas y sus revisiones. Los cinco casos que usan la CNTR se abren con la publicación del 23 de diciembre de 2026 y permiten repetir el cálculo con el avance del 30 de octubre. [Fuentes y filtros](practicas/datos/Fuentes.md) documenta cada extracción. El bloque 21 conserva su ejemplo histórico de octubre.
+
+## Macroeconomía aplicada y gestión empresarial
+
+Las fichas [3.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.14), [3.15](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.15) y [3.16](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.16) separan arrastre del PIB, impulso fiscal y transmisión de tipos. Las fichas [9.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.11), [9.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.12) y [9.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.13) llevan del control de un proyecto a la decisión de externalizar y al diseño de incentivos.
+
+Cada seminario ofrece tres casos con datos y supuestos identificados, una simulación por variante y un encargo profesional con respuesta comentada. La descarga de cada ficha incluye los datos en CSV y las réplicas autónomas en R y Python.
 
 ## Sesión de estudio
 
