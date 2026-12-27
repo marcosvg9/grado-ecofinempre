@@ -35,7 +35,7 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
     (acierto) => {
       if (!actual) return;
       if (!actual.reintento) {
-        calificar(actual.id, acierto);
+        calificar(actual.id, acierto, elegida);
         setHechas((h) => ({ bien: h.bien + (acierto ? 1 : 0), mal: h.mal + (acierto ? 0 : 1) }));
       }
       if (!acierto) setCola((c) => reencolar(c, actual));
@@ -43,7 +43,7 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
       setElegida(null);
       setI((n) => n + 1);
     },
-    [actual, calificar]
+    [actual, calificar, elegida]
   );
 
   useEffect(() => {
@@ -93,7 +93,8 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
             ? `La siguiente pregunta vence el ${proxima}. Si quieres adelantar trabajo, estudia una ficha nueva y sus preguntas se sumarán a la cola.`
             : "No queda nada vencido. Estudia una ficha nueva y sus preguntas se sumarán a la cola."}
         </p>
-        <button className="boton" onClick={volver}>Volver al plan</button>
+        <div className="filaCampus"><button className="boton" onClick={volver}>Volver al plan</button>
+          <a className="cta suave" href="#/refuerzo">Cuaderno de errores</a></div>
       </div>
     );
   }
@@ -110,7 +111,8 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
           {hechas.mal} para volver a ver mañana.
           {sesion.aplazadas > 0 && ` Quedan ${sesion.aplazadas} vencidas para la próxima sesión.`}
         </p>
-        <button className="boton" onClick={volver}>Volver al plan</button>
+        <div className="filaCampus"><button className="boton" onClick={volver}>Volver al plan</button>
+          <a className="cta suave" href="#/refuerzo">Cuaderno de errores</a></div>
       </div>
     );
   }

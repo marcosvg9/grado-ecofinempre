@@ -1,3 +1,4 @@
+import {pendientes} from "../refuerzo.js";
 import React from "react";
 import {TEMAS,BLOQUES_POR_AREA,BLOQUES} from "../datos/temario.js";
 import {porItinerario,pasosDeRuta} from "../itinerarios.js";
@@ -25,9 +26,9 @@ export default function Inicio({estado,banco}){
   const caso=recomendar(practicas,fechaLocal());
   const cola=banco?construirSesion({preguntas:banco,repaso,estudiados,hoy:hoyISO()}).cola.length:0;
   const prueba=aula.prueba,examen=aula.escrito;
-  const errores=prueba?.fin&&banco?prueba.items.map(i=>({...i,p:banco.find(p=>p.id===i.id)}))
-    .filter(i=>i.p&&i.p.correcta!==i.r).sort((a,b)=>a.p.nivel-b.p.nivel):[];
-  const revisar=errores.find(i=>!estudiados[i.id.split("#")[0]])?.id.split("#")[0];
+  const ronda=estado.refuerzo?.ronda;
+  const enCurso=ronda&&ronda.pos<ronda.items.length;
+  const revisar=pendientes(estado.refuerzo).find(e=>e.fase==="comprobar"||e.fase==="corregir");
   const fecha=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
   return <main className="portadaCampus">
     <section className="cabeceraCampus">
@@ -44,7 +45,8 @@ export default function Inicio({estado,banco}){
     </section>
     <div className="titFila"><h2>Tu sesión de hoy</h2><span><Icono id="calendario" tam={16}/>{fecha}</span></div>
     <div className="tresCampus">
-      {revisar?<Actividad tono="verde" icono="libro" titulo="Refuerza este tema" detalle={TEMAS.find(t=>t.codigo===revisar)?.t} url={"#/ficha/"+revisar} accion={"Abrir ficha "+revisar}/>:
+      {enCurso?<Actividad tono="verde" icono="refuerzo" titulo={ronda.codigo?"Reto entre asignaturas":"Práctica de refuerzo"} detalle={"Pregunta "+(ronda.pos+1)+" de "+ronda.items.length+". Continúa donde lo dejaste."} url="#/refuerzo/sesion" accion="Continuar práctica"/>:
+        revisar&&(!prueba||prueba.fin)?<Actividad tono="verde" icono="refuerzo" titulo={revisar.fase==="comprobar"?"Comprueba si lo recuerdas":"Refuerza este tema"} detalle={revisar.codigo+" · "+TEMAS.find(t=>t.codigo===revisar.codigo)?.t} url="#/refuerzo" accion="Abrir mis errores"/>:
         <Actividad tono="verde" icono="diagnostico" titulo="Diagnóstico adaptativo" detalle={prueba?prueba.fin?"Consulta los temas que conviene reforzar o inicia otra prueba.":"Retoma la prueba desde tu última respuesta.":"Descubre qué dominas y por dónde empezar con 8 preguntas."} url="#/diagnostico" accion={prueba?prueba.fin?"Ver diagnóstico":"Continuar prueba":"Evaluar mi nivel"}/>}
       {cola?<Actividad tono="azul" icono="repaso" titulo="Repaso de hoy" detalle={cola+" "+(cola===1?"pregunta preparada":"preguntas preparadas")+" a partir de tus sesiones anteriores."} url="#/repaso" accion="Empezar repaso"/>:
         <Actividad tono="azul" icono="lab" titulo="Práctica recomendada" detalle={caso.objetivo} url={"#/laboratorio/"+caso.id} accion="Ir al laboratorio"/>}

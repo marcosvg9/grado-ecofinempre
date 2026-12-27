@@ -1,3 +1,4 @@
+import {Conexiones} from "./Refuerzo.jsx";
 import {TALLERES} from "../coyuntura.js";
 import {ETAPAS} from "../arlanza.js";
 import React from "react";
@@ -6,7 +7,7 @@ import { porId } from "../practica.js";
 import { NIVELES,TEMAS } from "../datos/temario.js";
 const TEMAS_AVANZADOS=new Set(TEMAS.filter(t=>t.area==="avance").map(t=>t.codigo));
 
-export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
+export default function Ficha({ ficha, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
   const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
   const arlanza=ETAPAS.some(e=>e.fichas.includes(ficha.codigo));
   const volverRuta=rutaPersonal?.tramos.some(tramo=>tramo.includes(ficha.codigo));
@@ -80,6 +81,7 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
         {arlanza&&<a href="#/laboratorio/arlanza">Caso Arlanza →</a>}
         {volverRuta&&<a href={"#/ruta/"+rutaPersonal.id}>Mi itinerario →</a>}
       </div>}
+      <Conexiones codigo={ficha.codigo} estudiados={estudiados} refuerzo={refuerzo}/>
       {ficha.secciones.map((sec, i) => (
         <section className="seccion" key={ficha.codigo+"-"+i} id={"seccion-"+i} tabIndex={-1}>
           <div className="seccionCab">
@@ -87,7 +89,7 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
             <h2 className="seccionTit">{sec.titulo}</h2>
           </div>
           {sec.contenido.map((bl, j) => (
-            <BloqueContenido bloque={bl} codigo={ficha.codigo} key={j} borradores={borradores} redactar={redactar} sinGuardar={sinGuardar} />
+            <BloqueContenido registrarTest={registrarTest} bloque={bl} codigo={ficha.codigo} key={j} borradores={borradores} redactar={redactar} sinGuardar={sinGuardar} />
           ))}
         </section>
       ))}

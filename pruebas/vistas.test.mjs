@@ -18,11 +18,11 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
   const portada=render(Inicio,{estado:props,banco});
@@ -31,7 +31,12 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   for(const enlace of ["#/ruta","#/repaso","#/proyectos","#/examen","#/progreso"])assert.ok(lateral.includes(enlace));
   assert.match(render(EvaluacionGuiada,{vista:"diagnostico",estado:props,banco}),/Empezar diagnóstico/);
   assert.match(render(EvaluacionGuiada,{vista:"desarrollo",estado:props,banco}),/Empezar examen/);
-  const e=preparar(indiceTest(banco),{bloque:19,cantidad:5});
+  const indice=indiceTest(banco);
+  assert.match(render(Refuerzo,{ruta:{},indice}),/Cuaderno de errores/);
+  const reto=render(Refuerzo,{ruta:{tema:"26.04"},indice});
+  assert.match(reto,/Empezar reto/);
+  assert.match(reto,/#\/ficha\/4\.11/);
+  const e=preparar(indice,{bloque:19,cantidad:5});
   const muestra=x=>render(Examen,{banco,lista:[x],intento:x.inicio});
   assert.match(render(Examen,{banco,bloque:19}),/Empezar examen/);
   assert.doesNotMatch(muestra(e),/Respuesta correcta/);
@@ -113,6 +118,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
       assert.ok(uri,nombre);
       assert.equal(decodeURIComponent(uri),replica.archivos[ext],nombre);
     }
+    assert.ok(salida.includes("Conecta esta ficha"),codigo);
     assert.ok(salida.includes("Marcar como estudiada"),codigo);
     for(const acceso of ["Índice de la ficha",">Practicar<",">Evaluar<"])assert.ok(salida.includes(acceso),codigo);
     assert.ok(!salida.includes("Tipo de bloque desconocido"),codigo);

@@ -1,3 +1,4 @@
+import {validarRefuerzo} from "./refuerzo.js";
 import {validarAula} from "./aula.js";
 /* Persistencia del progreso en el navegador.
    Una sola clave con todo el estado, para evitar escrituras dispersas. */
@@ -41,6 +42,7 @@ export function leerProgreso() {
     const base = { estudiados: {}, notas: {}, repaso: {} };
     if(!bruto)return base;
     const estado={ ...base, ...JSON.parse(bruto) };
+    if("refuerzo" in estado)estado.refuerzo=validarRefuerzo(estado.refuerzo).refuerzo;
     if("aula" in estado)estado.aula=validarAula(estado.aula);
     if("borradores" in estado){
       const {validos}=validarBorradores(estado.borradores);
@@ -160,6 +162,12 @@ export function validarProgreso(bruto) {
     practicas[codigo]={intentos,aciertos,ultima,inicio,resultado};
   }
   const extras={};
+  if("refuerzo" in datos){
+    const revision=validarRefuerzo(datos.refuerzo);
+    descartados+=revision.descartados;
+    const r=revision.refuerzo;
+    if(r&&(Object.keys(r.errores).length||r.ronda||r.cierre))extras.refuerzo=r;
+  }
   if("aula" in datos){
     const aula=validarAula(datos.aula);
     if(Object.keys(aula).length)extras.aula=aula;
@@ -218,7 +226,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.examenes && !extras.aula) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.examenes && !extras.aula && !extras.refuerzo) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

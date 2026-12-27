@@ -258,11 +258,11 @@ function aleatorizarTest(items, codigo) {
     }
     const ordenar = (lista) => orden.map((i) => lista[i]);
     const correcta = orden.indexOf(p.correcta);
-    return { ...p, opciones: ordenar(p.opciones), porque: ordenar(p.porque), correcta };
+    return { ...p, orden, opciones: ordenar(p.opciones), porque: ordenar(p.porque), correcta };
   });
 }
 
-function Test({ items = [], nota, codigo }) {
+function Test({ items = [], nota, codigo, registrarTest }) {
   const [vuelta, setVuelta] = useState(0);
   const preguntas = useMemo(() => aleatorizarTest(items, codigo), [items, codigo, vuelta]);
   const [elegidas, setElegidas] = useState({});
@@ -286,7 +286,10 @@ function Test({ items = [], nota, codigo }) {
                     className="testOpcion"
                     disabled={hecha}
                     data-estado={!hecha ? "" : j === p.correcta ? "bien" : j === elegida ? "mal" : "gris"}
-                    onClick={() => setElegidas((e) => ({ ...e, [i]: j }))}
+                    onClick={() => {
+                      setElegidas(e=>({...e,[i]:j}));
+                      registrarTest?.({...items[i],id:codigo+"#t"+i},p.orden[j],"ficha");
+                    }}
                   >
                     <span className="testLetra">{LETRAS[j]}</span>
                     <span>{enLinea(op)}</span>
@@ -309,6 +312,8 @@ function Test({ items = [], nota, codigo }) {
       {completo && (
         <p className="testMarcador">
           <strong>{aciertos} de {items.length}.</strong>
+          {aciertos<items.length&&<a href="#/refuerzo">Ver errores</a>}
+          <a href={"#/reto/"+codigo}>Reto entre asignaturas</a>
           <button className="preguntaBtn" onClick={() => {setElegidas({});setVuelta(v=>v+1);}}>Repetir</button>
         </p>
       )}
@@ -725,6 +730,6 @@ export default function BloqueContenido({ bloque, codigo, ...edicion }) {
   const Comp = REGISTRO[bloque.tipo];
   if (!Comp) return <p className="vacio">Tipo de bloque desconocido: {bloque.tipo}</p>;
   const { tipo, ...props } = bloque;
-  const campos=tipo==="preguntas"||tipo==="seminario"?edicion:{};
+  const campos=tipo==="test"?{registrarTest:edicion.registrarTest}:tipo==="preguntas"||tipo==="seminario"?edicion:{};
   return <Comp {...props} codigo={codigo} {...campos} />;
 }

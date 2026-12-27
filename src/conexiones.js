@@ -1,0 +1,69 @@
+import {PRERREQUISITOS} from "./datos/grafo.js";
+import {TEMAS} from "./datos/temario.js";
+
+export const temasPorCodigo=new Map(TEMAS.map(t=>[t.codigo,t]));
+const siguientes=new Map(TEMAS.map(t=>[t.codigo,[]]));
+for(const [codigo,bases] of Object.entries(PRERREQUISITOS)){
+  for(const base of bases)siguientes.get(base).push(codigo);
+}
+
+// Relaciones de aplicación que no imponen nuevos requisitos para leer una ficha.
+const puentes=[
+  ["28.04","7.02","Compara la cuota hipotecaria con el coste de uso y separa intereses de devolución de principal."],
+  ["1.08","20.02","Convierte los supuestos de un modelo en relaciones causales que puedas discutir."],
+  ["1.09","11.04","Contrasta las explicaciones de la Gran Depresión con las escuelas de pensamiento."],
+  ["1.11","11.10","Compara cómo explican las distintas escuelas la divergencia entre economías."],
+  ["4.11","26.04","Compara la verosimilitud de la frecuencia prevista de excepciones del VaR con la observada."],
+  ["4.04","26.04","Distingue falta de evidencia contra un modelo y evidencia de que está bien calibrado."],
+  ["5.03","14.06","Conecta el contenido de las cuentas anuales con las obligaciones de formulación y depósito."],
+  ["5.04","6.09","Comprueba cómo el criterio de valoración afecta a la calidad del resultado."],
+  ["5.12","13.05","Distingue una subvención ligada a la producción de una transferencia para invertir."],
+  ["5.13","7.06","Sigue una ampliación de capital desde el patrimonio neto hasta el apalancamiento."],
+  ["19.01","10.10","Documenta qué versión del fichero usaste antes de atribuir una diferencia a una revisión."],
+  ["19.02","31.12","Identifica al emisor y deja constancia de la procedencia en la cadena de producción."],
+  ["19.03","31.10","Distingue proteger el envío de controlar qué información puede difundirse."],
+  ["3.14","23.11","Separa el crecimiento heredado de la información nueva que introduce la previsión."],
+  ["3.15","18.09","Reconcilia el saldo presupuestario con B.9 antes de aislar el efecto del ciclo."],
+  ["3.16","7.02","Pasa del calendario de revisión de un préstamo al gasto agregado de los hogares."],
+  ["9.11","31.11","Localiza la tarea que condiciona la fecha de difusión y compárala con el avance presupuestario."],
+  ["9.12","6.04","Comprueba qué costes fijos desaparecen realmente al externalizar la producción."],
+  ["9.13","6.07","Examina cómo cambia la puntuación financiera al cambiar el margen y la rotación."],
+  ["10.15","21.04","Comprueba cómo cambia la interpretación de una media salarial al ponderar por horas o por puestos."],
+  ["10.15","31.05","Reconcilia la población cubierta por cada registro con el concepto interior de empleo."],
+  ["10.09","21.09","Descompón el coste laboral y examina qué ocurre al imputar remuneración al trabajo autónomo."],
+  ["10.02","10.15","Contrasta el empleo de los hogares residentes con el de las unidades productoras residentes."],
+  ["23.11","15.12","Reproduce una previsión con la información disponible en su fecha original."],
+  ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
+];
+
+function buscar(codigo,haciaBases){
+  const vistos=new Set([codigo]),cola=[{codigo,saltos:0}];
+  for(const actual of cola){
+    const vecinos=haciaBases?PRERREQUISITOS[actual.codigo]:siguientes.get(actual.codigo);
+    for(const c of vecinos){
+      if(vistos.has(c))continue;
+      vistos.add(c);
+      const saltos=actual.saltos+1;
+      cola.push({codigo:c,saltos,tipo:haciaBases?"Base":"Aplicación",
+        motivo:haciaBases?(saltos===1?"Requisito de esta ficha":"Base previa a "+actual.codigo):
+          (saltos===1?"Esta ficha se apoya en el tema actual":"Continuación a través de "+actual.codigo)});
+    }
+  }
+  return cola.slice(1);
+}
+
+export function conexiones(codigo){
+  const tema=temasPorCodigo.get(codigo);
+  if(!tema)return [];
+  const bases=buscar(codigo,true),usos=buscar(codigo,false);
+  const afines=puentes.filter(([a,b])=>codigo===a||codigo===b)
+    .map(([a,b,motivo])=>({codigo:a===codigo?b:a,motivo,tipo:"Conexión"}));
+  const vecinos=[...bases,...usos].sort((a,b)=>a.saltos-b.saltos);
+  const otra=[...afines,...vecinos].find(v=>temasPorCodigo.get(v.codigo).bloque!==tema.bloque);
+  const salida=[];
+  for(const v of [otra,bases[0],usos[0],...afines,...vecinos]){
+    if(v&&!salida.some(s=>s.codigo===v.codigo))salida.push({...v,tema:temasPorCodigo.get(v.codigo)});
+    if(salida.length===3)break;
+  }
+  return salida;
+}

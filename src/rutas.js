@@ -1,4 +1,4 @@
-import {BLOQUES} from "./datos/temario.js";
+import {BLOQUES,TEMAS} from "./datos/temario.js";
 const ids=new Set(BLOQUES.map(b=>b.id));
 
 /* Enrutado por hash, sin dependencias.
@@ -27,6 +27,8 @@ const ids=new Set(BLOQUES.map(b=>b.id));
 export function parsearRuta(hash) {
   const h = String(hash || "").replace(/^#\/?/, "");
 
+  if(h==="refuerzo"||h==="refuerzo/sesion")return {vista:"refuerzo",sesion:h.endsWith("/sesion")};
+  if(h.startsWith("reto/")&&TEMAS.some(t=>t.codigo===h.slice(5)))return {vista:"refuerzo",tema:h.slice(5)};
   if (["diagnostico","desarrollo","ajustes"].includes(h)) return {vista:h};
   if (h==="plan")return {vista:"temario"};
   if (h.startsWith("plan/")&&BLOQUES.some(b=>b.area===h.slice(5)))return {vista:"temario",area:h.slice(5)};

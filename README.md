@@ -168,6 +168,14 @@ El [diagnóstico](https://marcosvg9.github.io/grado-ecofinempre/#/diagnostico) s
 
 El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarrollo) ofrece tres variantes por ficha. Dos cálculos aportan cuatro puntos en total, con tolerancia de 0,005. Al entregar, la respuesta queda cerrada y puedes valorar la teoría y la interpretación con seis criterios de un punto. El diagnóstico y el examen escrito mantienen cada uno su último intento, separado del historial de tipo test y del repaso.
 
+## Seguimiento y conexiones
+
+En **Mis errores** (`#/refuerzo`) puedes filtrar por bloque y estado, ver qué elegiste y practicar hasta cinco preguntas por ronda. El primer acierto corrige el fallo. Otro acierto en un día local posterior lo confirma. Si vuelves a fallar, el ciclo se reinicia. Los retos y las rondas del cuaderno no modifican tus calificaciones ni las fechas de repaso.
+
+El cuaderno registra fallos y respuestas en blanco de preguntas tipo test. Recupera los exámenes entregados que sigan guardados y las respuestas del último diagnóstico que no aparezcan en esos exámenes. No se pueden reconstruir las opciones elegidas en antiguos tests de ficha ni repasos. Se conserva la última ronda, incluido el argumento escrito, en el navegador y en la copia de progreso.
+
+Abre **Conecta esta ficha** para practicar tres temas de al menos dos bloques. Puedes indicar tu seguridad antes de responder y contrastarla después con los resultados. El reto termina con una aplicación escrita de autoevaluación. Por ejemplo, `#/reto/26.04` conecta el riesgo de cartera con sus fundamentos estadísticos.
+
 ## Progreso
 
 Los borradores de preguntas abiertas y de cálculo de los seminarios se guardan por ficha y se exportan con el progreso. Puedes volver a ellos desde [Preferencias](https://marcosvg9.github.io/grado-ecofinempre/#/ajustes), donde también se puede ampliar el texto y exportar el progreso, incluido el último diagnóstico y el último examen escrito. El proyecto del PIB sigue guardando su nota por pestaña durante la sesión y permite descargarla al finalizar. Las fechas de estudio y repaso siguen el calendario del dispositivo.

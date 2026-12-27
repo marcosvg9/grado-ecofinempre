@@ -2,7 +2,9 @@ import React, { useState, useEffect, useCallback } from "react";
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Examen,{verIntento} from "./componentes/Examen.jsx";
 import Progreso from "./componentes/Progreso.jsx";
-import {avanzar,vence} from "./evaluacion.js";
+import Refuerzo from "./componentes/Refuerzo.jsx";
+import {registrarRespuesta,sincronizar,actualizarRonda} from "./refuerzo.js";
+import {avanzar,vence,indiceTest} from "./evaluacion.js";
 import Itinerarios from "./componentes/Itinerarios.jsx";
 import {porItinerario} from "./itinerarios.js";
 import Laboratorio from "./componentes/Laboratorio.jsx";
@@ -35,6 +37,24 @@ export default function App() {
   const [errorFicha, setErrorFicha] = useState(null);
   const [preguntas, setPreguntas] = useState(null);
   const [indiceBusqueda, setIndiceBusqueda] = useState(null);
+
+  const indice=React.useMemo(()=>preguntas&&indiceTest(preguntas),[preguntas]);
+  useEffect(()=>{
+    if(!indice)return;
+    setEstado(prev=>{
+      const refuerzo=sincronizar(prev,indice);
+      return refuerzo===prev.refuerzo?prev:{...prev,refuerzo};
+    });
+  },[indice,estado.examenes,!!estado.refuerzo]);
+
+  const registrarTest=useCallback((p,r,origen)=>{
+    const dia=hoyISO();
+    setEstado(prev=>({...prev,refuerzo:registrarRespuesta(prev.refuerzo,p,r,origen,dia)}));
+  },[]);
+  const accionRonda=useCallback(accion=>{
+    const dia=hoyISO();
+    setEstado(prev=>({...prev,refuerzo:actualizarRonda(prev.refuerzo,accion,indice,dia)}));
+  },[indice]);
 
   /* El índice de preguntas pesa bastante y no hace falta para leer fichas:
      se trae en un chunk aparte cuando el navegador ya ha pintado. */
@@ -153,13 +173,14 @@ export default function App() {
     setEstado(prev=>({...prev,avanzados:{...prev.avanzados,[id]:registrarTaller(prev.avanzados?.[id],puntos,hoy)}}));
   },[]);
 
-  const calificar = useCallback((id, acierto) => {
+  const calificar = useCallback((id, acierto, elegida) => {
     const hoy = hoyISO();
     setEstado((prev) => ({
       ...prev,
       repaso: { ...prev.repaso, [id]: programar(prev.repaso[id], acierto, hoy) },
+      refuerzo:indice.has(id)?registrarRespuesta(prev.refuerzo,indice.get(id),elegida??-1,"repaso",hoy):prev.refuerzo,
     }));
-  }, []);
+  }, [indice]);
 
   /* Importar sustituye el progreso, asi que no se aplica nada sin que la
      persona vea antes que hay dentro del archivo y que va a perder. */
@@ -182,7 +203,7 @@ export default function App() {
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tu diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -233,6 +254,10 @@ export default function App() {
           empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
       )}
 
+      {ruta.vista==="refuerzo"&&(indice?
+        <Refuerzo key={ruta.tema||(ruta.sesion?"sesion":"lista")} ruta={ruta} indice={indice}
+          refuerzo={estado.refuerzo} estudiados={estado.estudiados} actuar={accionRonda}/>:
+        <p role="status" className="envoltorio">Cargando el cuaderno…</p>)}
       {ruta.vista==="plan"&&<Inicio estado={estado} banco={preguntas}/>}
       {ruta.vista==="temario"&&<Plan estudiados={estado.estudiados} perfil={estado.perfil} area={ruta.area}/>}
       {ruta.vista==="ajustes"&&<Copias estado={estado} guardar={guardarAula} importar={importar}
@@ -240,7 +265,7 @@ export default function App() {
           if(window.confirm("¿Borrar todo tu progreso, exámenes y borradores de este navegador?"))setEstado({estudiados:{},notas:{},repaso:{}});
         }}/>}
       {["diagnostico","desarrollo"].includes(ruta.vista)&&(preguntas?
-        <EvaluacionGuiada key={ruta.vista} vista={ruta.vista} banco={preguntas} estado={estado} guardar={guardarAula}/>:
+        <EvaluacionGuiada registrarTest={registrarTest} key={ruta.vista} vista={ruta.vista} banco={preguntas} estado={estado} guardar={guardarAula}/>:
         <p className="envoltorio" role="status">Cargando preguntas…</p>)}
       {ruta.vista === "bloque" && (
         <Bloque
@@ -283,7 +308,7 @@ export default function App() {
 
       {ruta.vista === "ficha" &&
         (ficha && ficha.codigo === ruta.codigo ? (
-          <Ficha key={ficha.codigo} rutaPersonal={rutaPersonal}
+          <Ficha registrarTest={registrarTest} refuerzo={estado.refuerzo} estudiados={estado.estudiados} key={ficha.codigo} rutaPersonal={rutaPersonal}
             ficha={ficha} borradores={estado.borradores} redactar={redactar} sinGuardar={sinGuardar}
             estudiado={!!estado.estudiados[ficha.codigo]}
             alternar={alternar}

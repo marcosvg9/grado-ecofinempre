@@ -1,0 +1,56 @@
+/* Conexiones y práctica de recuperación */
+.puentesFicha,.resumenRefuerzo,.falloRefuerzo,.retomarRefuerzo {
+  border:1px solid var(--linea);border-radius:14px;background:white;
+  margin:16px 0;padding:19px 22px;
+}
+.puentesFicha {border-color:#cddfd6;background:#eff5ef;margin:22px 0}
+.puentesFicha summary,.falloRefuerzo summary,.metodoRefuerzo summary {cursor:pointer}
+.puentesFicha summary,.falloRefuerzo summary {list-style:none;position:relative;padding-right:25px}
+.puentesFicha summary::-webkit-details-marker,.falloRefuerzo summary::-webkit-details-marker {display:none}
+.puentesFicha summary::after,.falloRefuerzo summary::after {content:"+";position:absolute;right:0;top:0;font:22px/1 var(--sans);color:var(--acento)}
+.puentesFicha[open] summary::after,.falloRefuerzo[open] summary::after {content:"−"}
+.puentesFicha summary {display:flex;align-items:center;gap:12px;font:600 16px var(--sans)}
+.puentesFicha summary span {margin-left:auto;font:400 13px var(--sans);color:var(--tinta2)}
+.pasarela {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px;margin:17px 0}
+.pasarela a {display:flex;flex-direction:column;gap:8px;color:var(--tinta);border:1px solid var(--linea);border-radius:11px;background:white;text-decoration:none;padding:17px}
+.pasarela a:hover {border-color:var(--acento)}
+.pasarela small {color:var(--acento);font:600 12px/1.45 var(--sans)}
+.pasarela b {font:600 15px/1.4 var(--sans)}
+.pasarela span,.falloRefuerzo small {color:var(--tinta2);font:400 14px/1.45 var(--sans)}
+.refuerzoCampus a:not(.cta,.pasarela a),.testMarcador a,.puentesFicha .filaCampus a:not(.cta),.resumenRefuerzo a {color:var(--acento);font:600 14px/1.5 var(--sans);text-underline-offset:3px}
+.testMarcador {flex-wrap:wrap}
+.resumenRefuerzo h2 {margin:0;font:400 24px/1.2 var(--serif)}
+.resumenRefuerzo p {margin:14px 0 0;color:var(--tinta2)}
+.recuentoRefuerzo {display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 5px;gap:10px}
+.recuentoRefuerzo div {padding:14px;background:#eff5ef;color:#376156;border-radius:10px;font-size:13px}
+.recuentoRefuerzo div:first-child {color:#82471a;background:#fcf1e4}
+.recuentoRefuerzo strong {display:block;font:400 30px/1.25 var(--serif)}
+.retomarRefuerzo {background:#e2f0e9}
+.filtrosRefuerzo select {max-width:100%;padding:11px;border:1px solid #becfc4;border-radius:8px;color:var(--tinta);background:#fff;font:16px var(--sans)}
+.filtrosRefuerzo .modosCampus {gap:6px}
+.filtrosRefuerzo button {font-size:13px;padding:8px 11px}
+.estadoRefuerzo {font:500 13px/1.5 var(--sans);display:flex;align-items:center;gap:10px;color:var(--tinta2);flex-wrap:wrap}
+.estadoRefuerzo span {padding:3px 9px;border-radius:6px;background:#e8f1e9;color:#125443}
+.estadoRefuerzo [data-fase=corregir] {background:#fcf1e4;color:#82471a}
+.estadoRefuerzo [data-fase=esperar] {background:#e5eff9;color:#2e608d}
+.falloRefuerzo summary strong {display:block;font:550 16px/1.5 var(--sans);margin:10px 0;overflow-wrap:anywhere}
+.falloRefuerzo .solucionCampus,.refuerzoCampus .solucionCampus {margin:14px 0;font:400 16px/1.6 var(--sans)}
+.metodoRefuerzo {border-top:1px solid var(--linea);margin-top:24px;padding-top:20px;line-height:1.55;color:var(--tinta2)}
+.modosCampus.confianza span {margin:0 auto 0 0;font-size:13px}
+.refuerzoCampus .papelAula h2 {font-size:24px;line-height:1.3}
+.refuerzoCampus .respuestaCampus {overflow-wrap:anywhere}
+@media (max-width:650px){
+  .recuentoRefuerzo {grid-template-columns:1fr 1fr}
+  .puentesFicha,.resumenRefuerzo,.falloRefuerzo,.retomarRefuerzo {padding:15px}
+  .puentesFicha summary {flex-wrap:wrap;gap:6px 10px}
+  .puentesFicha summary span {flex-basis:100%;padding-left:30px}
+  .filtrosRefuerzo select {width:100%}
+  .filtrosRefuerzo button {flex-grow:1}
+  .refuerzoCampus .papelAula h2 {font-size:22px}
+  .modosCampus.confianza span {flex-basis:100%}
+}
+@media (min-width:1001px) and (max-height:785px) {
+  .lateral nav p {margin-top:14px}
+  .lateral nav a {min-height:37px;padding-block:7px}
+  .lateral nav {margin-bottom:13px}
+}

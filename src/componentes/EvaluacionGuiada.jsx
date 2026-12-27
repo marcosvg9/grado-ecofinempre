@@ -4,7 +4,7 @@ import {cargarFicha} from "../datos/fichas/index.js";
 import {enLinea} from "./secciones.jsx";
 import {siguientePregunta,longitud,casoDe,puntuar} from "../aula.js";
 
-function Diagnostico({estado,banco,guardar}){
+function Diagnostico({estado,banco,guardar,registrarTest}){
   const prueba=estado.aula?.prueba;
   const [area,elegir]=useState(prueba?.area||"");
   const [nuevo,preparar]=useState(false);
@@ -35,6 +35,7 @@ function Diagnostico({estado,banco,guardar}){
     {fallos.length?<><p>Empieza por los conceptos de base y vuelve a practicar antes de repetir.</p>
       <div className="enlacesCampus">{fallos.sort((a,b)=>a.p.nivel-b.p.nivel).map(({p})=><a href={"#/ficha/"+p.codigo} key={p.id}>{p.codigo} · {p.titulo} →</a>)}</div></>:
       <p>Has acertado esta selección. Prueba a justificar tus respuestas en un <a href="#/desarrollo">examen de desarrollo</a>.</p>}
+    {!!fallos.length&&<a href="#/refuerzo">Practicar en el cuaderno de errores →</a>}
     <h3>Revisa las respuestas</h3>
     {detalle.map(({p,r})=><details key={p.id}><summary>{r===p.correcta?"Acierto":"Revisar"} · {p.codigo} · {enLinea(p.q)}</summary>
       <p>Elegiste «{enLinea(p.opciones[r])}». {enLinea(p.porque[r])}</p>
@@ -42,6 +43,7 @@ function Diagnostico({estado,banco,guardar}){
     <button className="cta" onClick={()=>{preparar(true);window.scrollTo(0,0);}}>Nuevo diagnóstico</button>
   </section>;
   const responder=i=>{
+    registrarTest?.(p,i,"diagnostico");
     const copia=[...items.slice(0,-1),{id:p.id,r:i}];
     const fin=copia.length===longitud;
     guardar({prueba:{...prueba,items:copia,fin}});

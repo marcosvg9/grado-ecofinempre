@@ -148,6 +148,7 @@ function Resultado({e,indice,iniciar,activo}){
     {e.reintento&&<p className="nota">Esta repetición se guarda en tu historial y se excluye del diagnóstico de nivel.</p>}
     <div className="opcionesLab">
       {!!falladas.length&&!activo&&<button className="boton" onClick={()=>iniciar({bloque:e.bloque,falladas})}>Practicar fallos y blancos ({falladas.length}) sin límite de tiempo</button>}
+      {!!falladas.length&&<a href="#/refuerzo">Cuaderno de errores →</a>}
       <a href="#/progreso">Ver mi progreso →</a>
     </div>
     <p className="eyebrow">Revisión de respuestas</p>
@@ -186,7 +187,7 @@ export default function Examen({banco,lista=[],accion,bloque=0,intento}){
   };
   return <main className="envoltorio laboratorio estrecho evaluacion">
     <div className="lineaLab migasLab">
-      <a href={e?"#/examen":"#/"}>← {e?"Exámenes":"Plan"}</a>
+      <a href={e?"#/examen":"#/plan"}>← {e?"Exámenes":"Plan"}</a>
       <a href="#/progreso">Mi progreso →</a>
     </div>
     <p className="eyebrow">{e?e.fin===null?"Examen en curso":"Resultados":`${indice.size} preguntas tipo test · ${BLOQUES.length} bloques`}</p>
