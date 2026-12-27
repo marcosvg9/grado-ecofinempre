@@ -1,0 +1,230 @@
+/* El campus comparte tokens con las fichas y los laboratorios. */
+:root {
+  --papel:#f8f8f4; --papel2:#fff; --tinta:#143931; --tinta2:#506660;
+  --linea:#dbe2dc; --acento:#126854; --bosque:#103c33;
+  --rail:clamp(220px,17vw,248px); --margen:clamp(24px,3.2vw,52px);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+:focus-visible {outline:3px solid #c17a22;outline-offset:3px}
+.saltar,.ocultoCampus {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.saltar:focus {clip-path:none;z-index:220;width:auto;height:auto;left:8px;top:8px;background:white;padding:12px}
+.franja,.contenidoCampus {margin-left:var(--rail)}
+.contenidoCampus:focus {outline:none}
+.lateral a,.franja a,.portadaCampus a,.indiceCampus a,.enlacesCampus a,.pasosFicha a {text-decoration:none;color:inherit}
+.lateral svg,.franja svg,.portadaCampus svg:not(.campus) {flex-shrink:0}
+.lateral {position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--bosque);color:#eaf1ec;display:flex;flex-direction:column;overflow:auto;z-index:110;padding:0 16px 22px;scrollbar-width:thin}
+.marcaCampus {display:flex;align-items:center;gap:12px;padding:31px 10px 12px;color:#fff;font:30px/.95 var(--serif);letter-spacing:-.03em}
+.marcaCampus svg {color:#ebc887}
+.marcaCampus small {display:block;text-transform:uppercase;letter-spacing:.18em;font:600 9px var(--sans);margin-top:7px;color:#d4e4d8}
+.lateral nav {margin-bottom:26px}
+.lateral nav p,.selloCampus {font:650 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.lateral nav p {color:#a1bfb3;margin:clamp(18px,3.45vh,38px) 14px 9px;font-size:10px}
+.lateral nav a {display:flex;align-items:center;gap:13px;font-size:14px;font-weight:500;min-height:clamp(39px,5vh,47px);padding:9px 13px;border-radius:9px;margin:2px 0}
+.lateral nav svg {color:#b9d1c6}
+.lateral nav a:hover,.avanceMenu:hover {background:#ffffff0f}
+.lateral nav a[aria-current] {background:#2b574b;color:white;font-weight:650}
+.lateral nav a[aria-current] svg {color:#f4d293}
+.lateral nav b {margin-left:auto;background:#f4d293;color:var(--bosque);border-radius:16px;padding:2px 6px;font-size:11px}
+.lateral .avanceMenu {margin-top:auto;border-top:1px solid #ffffff30;color:#bdd2ca;font-size:12px;padding:20px 10px 5px}
+.avanceMenu span {display:flex;justify-content:space-between;font-size:12px;font-weight:550;color:white}
+.avanceMenu strong {color:#f4d293}
+.avanceMenu progress,.aulaCampus progress,.bloqueCampus progress {display:block;appearance:none;width:100%;height:6px;border:none;border-radius:8px;overflow:hidden;background:var(--linea);color:var(--acento);margin:12px 0 9px}
+.avanceMenu progress {background:#ffffff30;color:#f4d293}
+:is(.avanceMenu,.aulaCampus,.bloqueCampus) progress::-webkit-progress-bar {background:transparent}
+:is(.avanceMenu,.aulaCampus,.bloqueCampus) progress::-webkit-progress-value {background:currentColor;border-radius:8px}
+:is(.avanceMenu,.aulaCampus,.bloqueCampus) progress::-moz-progress-bar {background:currentColor}
+.franja {height:76px;padding:0 max(var(--margen),calc((100vw - var(--rail) - 1170px)/2));display:flex;align-items:center;gap:18px}
+.migasCampus,.consultaCampus,.configCampus,.abrirMenu,.cerrarCampus {display:flex;align-items:center;gap:10px;font:550 14px var(--sans)}
+.franja .consultaCampus {margin-left:auto;border:1px solid var(--linea);border-radius:10px;width:clamp(240px,24vw,355px);padding:9px 12px;background:white;font-size:13px;font-weight:400;color:var(--tinta2)}
+.consultaCampus kbd {margin-left:auto;padding:1px 6px;border-radius:4px;background:var(--papel);border:1px solid var(--linea);font:12px var(--mono)}
+.configCampus,.abrirMenu,.cerrarCampus {border:none;background:none;cursor:pointer;color:inherit;padding:8px;border-radius:9px}
+.franja a:hover,.abrirMenu:hover {background:#e8eee8}
+.abrirMenu,.cerrarCampus,.veloCampus {display:none}
+.portadaCampus {width:min(calc(100% - 2 * var(--margen)),1170px);margin:auto;padding-bottom:58px}
+.cabeceraCampus {position:relative;overflow:hidden;border-radius:19px;background:#ebeee1;isolation:isolate;box-shadow:inset 0 0 0 1px #0e493608}
+.campus {position:absolute;z-index:-1;bottom:0;right:0;width:57%;height:100%;mask-image:linear-gradient(to right,transparent,#000 24%)}
+.tituloCampus {padding:clamp(29px,2.7vw,46px) clamp(24px,3vw,48px)}
+.selloCampus {display:flex;align-items:center;gap:10px;margin:0;color:#336856}
+.selloCampus i {width:23px;height:2px;background:#b68644}
+.tituloCampus h1 {font:400 clamp(30px,3.28vw,52px)/1.07 var(--serif);letter-spacing:-.04em;margin:15px 0;color:#103d32}
+.cifrasCampus {display:flex;align-items:center;gap:11px;margin:0 0 26px;color:#425f53;font-size:14px}
+.cifrasCampus i {width:4px;height:4px;border-radius:50%;background:#789183}
+.filaCampus,.enlacesCampus {display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cta,.portadaCampus .cta {display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;font:600 14px/1.35 var(--sans);border:1px solid transparent;background:#125443;color:white;border-radius:9px;cursor:pointer;text-decoration:none}
+.cta.suave,.portadaCampus .suave {border-color:#b3c5b7;background:transparent;color:var(--bosque)}
+.cta:focus-within {outline:2px solid #b68644}
+.cta:hover,.portadaCampus .cta:hover {background:var(--bosque);color:white}
+.titFila {display:flex;align-items:baseline;gap:14px;justify-content:space-between;margin:33px 0 17px}
+.titFila h2,.grupoCampus h2,.papelAula h2 {font:400 29px/1.17 var(--serif);letter-spacing:-.028em;margin:0}
+.titFila span,.titFila a,.accionHoy,.aBloque {display:inline-flex;gap:7px;align-items:center;color:var(--tinta2);font-size:13px}
+@media (max-height:760px) and (min-width:1001px) {
+  .marcaCampus {padding-top:22px}
+  .lateral nav p {margin-top:17px}
+  .lateral nav {margin-bottom:16px}
+  .lateral .avanceMenu {padding-top:15px}
+}
+.titFila a,.accionHoy,.indiceCampus .aBloque {font-weight:600;color:var(--acento)}
+.titFila a:hover,.aBloque:hover {text-decoration:underline}
+.tresCampus {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.actividad,.areasCampus>a,.papelAula,.bloqueCampus,.mapaCampus {border:1px solid var(--linea);border-radius:14px;background:white;box-shadow:0 2px 4px #1c3e2e04}
+.actividad,.areasCampus>a {display:flex;align-items:flex-start;flex-direction:column;padding:22px;transition:box-shadow .16s,border-color .16s,transform .16s}
+.actividad:hover,.areasCampus>a:hover {border-color:#a1b9ad;box-shadow:0 5px 16px #163a3010;transform:translateY(-2px)}
+.pictograma {display:inline-grid;place-items:center;flex:none;width:43px;height:43px;background:#e1f1e8;color:#18654d;border-radius:12px}
+:is([data-tono="azul"],[data-tono="metodo"]) .pictograma {background:#e5eff9;color:#2e608d}
+:is([data-tono="ocre"],[data-tono="empresa"]) .pictograma {background:#f9ecdc;color:#975320}
+[data-tono="nacional"] .pictograma {background:#e5f1f0;color:#20686b}
+[data-tono="publico"] .pictograma {background:#f6e8e4;color:#974b35}
+[data-tono="avance"] .pictograma {background:#f0ebf8;color:#704d8c}
+.actividad h3 {font-size:17px;font-weight:650;letter-spacing:-.025em;margin:15px 0 6px}
+.actividad p {font-size:14px;color:var(--tinta2);line-height:1.55;margin:0 0 19px;flex:1}
+.accionHoy {font-size:14px}
+.areasCampus {row-gap:12px}
+.areasCampus>a {align-items:center;flex-direction:row;gap:13px;padding:17px}
+.areasCampus b {font-size:14px;font-weight:600;line-height:1.3}
+.areasCampus small {display:block;color:var(--tinta2);font-size:12px;margin-top:5px}
+.areasCampus a>svg {margin-left:auto;color:var(--tinta2)}
+.enlacesCampus {margin:16px 0 24px}
+.enlacesCampus a,.modosCampus button,.pasosFicha :is(button,a) {display:inline-flex;align-items:center;border:1px solid var(--linea);font:550 14px/1.45 var(--sans);border-radius:9px;padding:10px 14px;color:var(--acento);background:white;cursor:pointer}
+.enlacesCampus a:hover,.modosCampus button[aria-pressed=true],.pasosFicha :is(button,a):hover {background:#e0ede6;border-color:#bdd7c7;color:var(--bosque)}
+/* Plan y materiales */
+.indiceCampus {padding-top:2px}
+.indiceCampus .titFila {margin-top:0}
+.recursosPlan {display:flex;flex-wrap:wrap;gap:12px 22px;margin:0 0 23px;font:550 14px var(--sans);color:var(--acento)}
+.recursosPlan a:hover {text-decoration:underline}
+.filtrosCampus {display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+.filtrosCampus>*,.pasosFicha select,.papelAula :is(select,textarea,input[type=text]) {font:400 15px/1.5 var(--sans);min-width:0;width:100%;padding:11px 12px;border:1px solid #c6d4cc;background:white;color:var(--tinta);border-radius:8px}
+.modosCampus,.leyendaCampus {margin:19px 0;font:14px var(--sans);color:var(--tinta2)}
+.modosCampus span {margin-left:auto}
+.leyendaCampus,.mapaCampus,.mapaCampus div,.bloqueCampus summary,.temaCampus {display:flex;align-items:center;gap:12px}
+.leyendaCampus,.mapaCampus,.mapaCampus div {flex-wrap:wrap}
+.leyendaCampus i,.temaCampus i {display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;flex-shrink:0}
+.grupoCampus {margin-top:36px}
+.grupoCampus p {font:15px/1.5 var(--sans);color:var(--tinta2);margin:7px 0 15px}
+.bloqueCampus,.mapaCampus {margin:7px 0;border-radius:10px}
+.bloqueCampus summary,.mapaCampus {padding:16px 19px;font-size:15px}
+.bloqueCampus summary {cursor:pointer;list-style:none}
+.bloqueCampus summary::-webkit-details-marker {display:none}
+.bloqueCampus[open] summary svg {transform:rotate(90deg)}
+.bloqueCampus summary svg {flex:none}
+.bloqueCampus summary b {font-weight:550}
+.bloqueCampus progress {margin:0 0 0 auto;max-width:90px;min-width:48px}
+.bloqueCampus small,.temaCampus small,.bloqueCampus summary span {font:13px var(--mono);color:var(--tinta2);flex-shrink:0}
+.bloqueCampus summary span {text-align:right;width:60px}
+.aBloque {padding:12px 19px}
+.temaCampus {border-top:1px solid var(--linea);padding:14px 19px;font-size:15px}
+.temaCampus span {margin-left:auto}
+.temaCampus:hover,.bloqueCampus summary:hover {background:#e8f1eb;border-radius:8px}
+.mapaCampus div {gap:5px}
+.mapaCampus>a {width:100%;font-weight:600}
+.mapaCampus div a {display:grid;place-items:center;background:var(--nivel);color:white;border-radius:6px;width:34px;height:34px;font:13px var(--mono)}
+.mapaCampus div a[data-nivel="1"] {color:#10372e}
+.mapaCampus a:hover {text-decoration:underline}
+.contenidoCampus :is(.botonMini,.boton) {border-radius:8px}
+.contenidoCampus :is(.panelLab,.indicadoresEx>a,.abrirPractica) {border-radius:12px}
+.lecturaCampus {--cuerpo:17px}
+[data-grande=true] .lecturaCampus {--cuerpo:20px}
+.lecturaCampus .metaFicha a,.papelAula a {color:var(--acento)}
+.lecturaCampus .seccion {scroll-margin-top:84px;margin:40px 0}
+.lecturaCampus .seccion:focus {outline:none}
+.lecturaCampus .seccionTit {font-size:clamp(23px,2.1vw,29px);letter-spacing:-.02em}
+.lecturaCampus .seccionNum {font-weight:600;color:var(--acento);font-size:13px}
+.lecturaCampus .seccionCab {margin-bottom:20px;padding-bottom:13px}
+.lecturaCampus .parrafo,.lecturaCampus .seccion li {font-size:var(--cuerpo);line-height:1.72;text-align:left;overflow-wrap:anywhere}
+.lecturaCampus .nucleo {font-size:calc(var(--cuerpo) + 4px);line-height:1.5}
+.pasosFicha {position:sticky;top:0;background:var(--papel);padding:10px 0;z-index:8;display:flex;align-items:center;gap:8px;box-shadow:0 1px var(--linea);margin:18px 0 22px}
+.pasosFicha select {flex:1}
+.pasosFicha :is(button,a) {padding:11px 12px}
+.papelAula {padding:clamp(19px,3vw,34px);margin:20px 0;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.papelAula h2 {margin:8px 0 19px}
+.papelAula label {display:block;font-weight:550;margin:16px 0}
+.papelAula :is(select,textarea,input[type=text]) {display:block;margin-top:8px;font-size:16px;resize:vertical}
+.papelAula input[type=text] {max-width:240px}
+.papelAula [readonly],.solucionCampus {background:#f1f5f2}
+.solucionCampus {padding:17px;border-radius:9px;border-left:3px solid var(--acento)}
+.solucionCampus p:last-child {margin-bottom:0}
+.papelAula .criterioCampus {display:flex;align-items:baseline;gap:9px;cursor:pointer;font-size:15px;font-weight:400}
+.criterioCampus input,.panelLab input[type=checkbox] {width:17px;height:17px;accent-color:var(--acento);flex-shrink:0}
+.papelAula progress {margin:14px 0 30px}
+.papelAula details {border-top:1px solid var(--linea);padding:14px 0}
+.papelAula summary {cursor:pointer}
+.papelAula .cta {margin-top:10px}
+.respuestaCampus {display:flex;gap:12px;align-items:baseline;margin:9px 0;padding:14px;border:1px solid var(--linea);border-radius:10px;background:white;color:var(--tinta);width:100%;font:inherit;text-align:left;cursor:pointer}
+.respuestaCampus>b {font:600 14px var(--mono);color:var(--tinta2)}
+.respuestaCampus:disabled {cursor:default}
+.respuestaCampus:hover:not(:disabled),.respuestaCampus[data-resultado=bien] {background:#ebf6ed;border-color:#629675}
+.respuestaCampus[data-resultado=mal] {background:#fcece5;border-color:#af6743}
+@media (max-width:1150px) {
+  .tresCampus {gap:12px}
+  .actividad,.areasCampus>a {padding:16px}
+  .tituloCampus .cta {padding:11px 13px;font-size:13px}
+  .tituloCampus h1 {font-size:3.25vw}
+  .campus {width:54%}
+}
+@media (max-width:1000px) {
+  :root {--rail:0px}
+  .lateral {display:none;width:min(298px,87vw)}
+  .lateral[data-abierto=true],.abrirMenu,.cerrarCampus {display:flex}
+  .cerrarCampus {position:absolute;right:9px;top:12px}
+  .veloCampus {display:block;position:fixed;inset:0;background:#0b211e66;border:0;z-index:105}
+  .franja {height:64px;gap:10px}
+  .tituloCampus h1 {font-size:4vw}
+  .tituloCampus {padding:27px}
+  .tresCampus {gap:12px}
+}
+@media (max-width:790px) {
+  :root {--margen:18px}
+  .tituloCampus h1 {font-size:4.55vw}
+  .campus {width:50%}
+  .tituloCampus .filaCampus {align-items:flex-start;flex-direction:column;gap:4px}
+  .tituloCampus .suave {border:none}
+  .cifrasCampus {font-size:13px;margin-bottom:16px}
+  .areasCampus {grid-template-columns:1fr 1fr}
+  .filtrosCampus {grid-template-columns:1fr 1fr}
+  .filtrosCampus input {grid-column:span 2}
+  .actividad h3 {font-size:16px}
+  .actividad p,.accionHoy {font-size:13px}
+}
+@media (max-width:680px) {
+  :root {--margen:15px}
+  .franja {height:59px;gap:5px}
+  .franja .consultaCampus {width:auto;background:none;border:none;padding:10px}
+  .consultaCampus svg {width:20px;height:20px}
+  .consultaCampus span,.consultaCampus kbd,.titFila>span {display:none}
+  .tituloCampus {padding:25px 20px clamp(148px,42vw,211px)}
+  .tituloCampus h1 {font-size:clamp(26px,7vw,39px);line-height:1.1;margin:13px 0}
+  .tituloCampus .filaCampus {flex-direction:row;align-items:center;gap:6px}
+  .tituloCampus .cta {font-size:12px;padding:11px 9px;gap:6px}
+  .tituloCampus .suave {padding:10px 3px}
+  .campus {width:min(97%,485px);height:auto;mask-image:linear-gradient(to bottom,transparent,#000 24%),linear-gradient(to right,transparent,#000 24%);mask-composite:intersect}
+  .cifrasCampus {font-size:12px;gap:8px}
+  .titFila {align-items:center;margin:25px 0 14px;gap:8px;flex-wrap:wrap}
+  .titFila h2,.grupoCampus h2,.papelAula h2 {font-size:24px}
+  .tresCampus {grid-template-columns:1fr}
+  .actividad {display:grid;grid-template-columns:auto 1fr;align-items:start;gap:5px 13px}
+  .actividad .pictograma {grid-row:span 3}
+  .actividad h3,.actividad p {margin:0}
+  .accionHoy {margin-top:4px}
+  .areasCampus>a {padding:13px 16px}
+  .bloqueCampus progress {display:none}
+  .bloqueCampus summary span {width:auto;margin-left:auto}
+  .bloqueCampus summary,.temaCampus {padding:14px 10px;gap:7px;font-size:14px}
+  .filtrosCampus {gap:8px}
+  .filtrosCampus>* {font-size:16px}
+  .modosCampus {gap:6px}
+  .modosCampus button {padding:9px;font-size:13px}
+  .pasosFicha {flex-wrap:wrap;gap:4px;padding:6px 0}
+  .pasosFicha select {flex:0 0 100%;font-size:16px;padding:7px}
+  .pasosFicha :is(button,a) {flex:1;padding:9px 4px;font-size:13px;justify-content:center}
+  .lecturaCampus .seccion {scroll-margin-top:112px}
+  .contenidoCampus .envoltorio {padding-left:var(--margen);padding-right:var(--margen)}
+}
+@media(max-width:370px) {
+  .tituloCampus {padding-left:14px;padding-right:14px}
+  .tituloCampus h1 {font-size:7vw}
+  .tituloCampus .cta {font-size:11px;padding:10px 6px}
+  .cifrasCampus {font-size:11px}
+}
+@media print {
+  .franja,.lateral,.pasosFicha,.saltar,.veloCampus {display:none}
+  .contenidoCampus {margin:0}
+}

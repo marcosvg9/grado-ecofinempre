@@ -6,6 +6,7 @@ import "./laboratorio.css";
 import "./actualidad.css";
 import "./evaluacion.css";
 import "./avanzado.css";
+import "./campus.css";
 
 createRoot(document.getElementById("raiz")).render(
   <React.StrictMode>

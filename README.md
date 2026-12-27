@@ -104,7 +104,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
 ## Estructura
 
     src/
-      App.jsx                 enrutado (#/ plan, #/ficha/5.02 una ficha)
+      App.jsx                 enrutado (#/ inicio, #/plan temario, #/ficha/5.02 una ficha)
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
@@ -119,7 +119,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
         Economia.jsx          siete simuladores de economía y series
         Arlanza.jsx           decisiones y estados de cinco ejercicios
         Itinerarios.jsx       diagnóstico y pasos personalizados
-        Plan.jsx              mapa de bloques, listado y panel lateral
+        Plan.jsx              mapa de bloques, listado y copias de seguridad
         Ficha.jsx             armazón de una ficha
         secciones.jsx         los tipos de bloque y el simulador de diario
 
@@ -154,9 +154,17 @@ navegable. No hay que tocar ningún componente.
 
 En [Datos reales](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos) abre «Comparar ediciones de la CNTR». Selecciona un trimestre y consulta las tasas y sus revisiones. Los cinco casos que usan la CNTR se abren con la publicación del 23 de diciembre de 2026 y permiten repetir el cálculo con el avance del 30 de octubre. [Fuentes y filtros](practicas/datos/Fuentes.md) documenta cada extracción. El bloque 21 conserva su ejemplo histórico de octubre.
 
+## Sesión de estudio
+
+La [portada](https://marcosvg9.github.io/grado-ecofinempre/#/) propone una sesión según el itinerario, los borradores y el repaso. En el [plan](https://marcosvg9.github.io/grado-ecofinempre/#/plan) puedes buscar, filtrar por área y nivel o abrir el mapa. El índice de cada ficha permite cambiar de sección sin perder las respuestas.
+
+El [diagnóstico](https://marcosvg9.github.io/grado-ecofinempre/#/diagnostico) selecciona ocho fichas distintas. Arranca en nivel 2 y busca el nivel contiguo según el acierto o error, entre los disponibles. A igual distancia prioriza errores previos de test y bloques sin explorar. Es una orientación basada en niveles del temario, sin calibración psicométrica.
+
+El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarrollo) ofrece tres variantes por ficha. Dos cálculos aportan cuatro puntos en total, con tolerancia de 0,005. Al entregar, la respuesta queda cerrada y puedes valorar la teoría y la interpretación con seis criterios de un punto. El diagnóstico y el examen escrito mantienen cada uno su último intento, separado del historial de tipo test y del repaso.
+
 ## Progreso
 
-Los borradores de preguntas abiertas y de cálculo de los seminarios se guardan por ficha y se exportan con el progreso. Puedes volver a ellos desde el plan. El proyecto del PIB sigue guardando su nota por pestaña durante la sesión y permite descargarla al finalizar. Las fechas de estudio y repaso siguen el calendario del dispositivo.
+Los borradores de preguntas abiertas y de cálculo de los seminarios se guardan por ficha y se exportan con el progreso. Puedes volver a ellos desde [Preferencias](https://marcosvg9.github.io/grado-ecofinempre/#/ajustes), donde también se puede ampliar el texto y exportar el progreso, incluido el último diagnóstico y el último examen escrito. El proyecto del PIB sigue guardando su nota por pestaña durante la sesión y permite descargarla al finalizar. Las fechas de estudio y repaso siguen el calendario del dispositivo.
 
 Se guarda en `localStorage` bajo la clave `grado-autodidacta:v1`. El botón
 «Exportar progreso» descarga un JSON, útil para llevarlo a otro ordenador o para

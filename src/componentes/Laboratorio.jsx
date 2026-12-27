@@ -65,7 +65,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
         </a>;
       })}</div>
     </section>)}
-    <p className="nota">El progreso de prácticas se guarda con el del plan en este navegador. Puedes exportarlo desde Plan. Las lecturas y los casos se registran por separado.</p>
+    <p className="nota">El progreso de prácticas se guarda con el del plan en este navegador. Puedes exportarlo desde <a href="#/ajustes">Preferencias</a>. Las lecturas y los casos se registran por separado.</p>
   </main>;
 }
 function InvitacionExamen(){

@@ -3,7 +3,8 @@ const ids=new Set(BLOQUES.map(b=>b.id));
 
 /* Enrutado por hash, sin dependencias.
 
-     #/                el plan
+     #/                el inicio
+     #/plan            el plan
      #/bloque/5        el índice de un bloque
      #/ficha/5.02      una ficha
      #/repaso          el repaso espaciado
@@ -19,13 +20,16 @@ const ids=new Set(BLOQUES.map(b=>b.id));
    barra de direcciones— a estado interno, y eso conviene poder probarlo sin
    navegador. Una función pura de cadena a objeto.
 
-   Todo lo que no reconoce cae en el plan. Es deliberado: un hash roto,
+   Todo lo que no reconoce cae en el inicio. Es deliberado: un hash roto,
    pegado a medias o de una versión anterior debe llevar a algún sitio
    utilizable, nunca a una pantalla en blanco. */
 
 export function parsearRuta(hash) {
   const h = String(hash || "").replace(/^#\/?/, "");
 
+  if (["diagnostico","desarrollo","ajustes"].includes(h)) return {vista:h};
+  if (h==="plan")return {vista:"temario"};
+  if (h.startsWith("plan/")&&BLOQUES.some(b=>b.area===h.slice(5)))return {vista:"temario",area:h.slice(5)};
   if (h.startsWith("ficha/")) {
     const codigo = h.slice(6);
     return codigo ? { vista: "ficha", codigo } : { vista: "plan" };

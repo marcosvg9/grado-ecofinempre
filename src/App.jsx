@@ -8,7 +8,10 @@ import {porItinerario} from "./itinerarios.js";
 import Laboratorio from "./componentes/Laboratorio.jsx";
 import {registrarTaller} from "./coyuntura.js";
 import { registrar, fechaLocal } from "./practica.js";
-import Plan from "./componentes/Plan.jsx";
+import Inicio from "./componentes/Inicio.jsx";
+import Navegacion from "./componentes/Navegacion.jsx";
+import EvaluacionGuiada from "./componentes/EvaluacionGuiada.jsx";
+import Plan,{Copias} from "./componentes/Plan.jsx";
 import Ficha from "./componentes/Ficha.jsx";
 import Repaso from "./componentes/Repaso.jsx";
 import Buscador from "./componentes/Buscador.jsx";
@@ -179,7 +182,7 @@ export default function App() {
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tus borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá tu diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -193,10 +196,8 @@ export default function App() {
   };
   const irAFicha = (codigo) => { window.location.hash = `#/ficha/${codigo}`; };
   const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
-  const irARepaso = () => { window.location.hash = "#/repaso"; };
-  const irABuscar = () => { window.location.hash = "#/buscar"; };
-  const irARuta = () => { window.location.hash = "#/ruta"; };
-  const volver = () => { window.location.hash = "#/"; };
+  const guardarAula=useCallback(cambios=>setEstado(prev=>({...prev,aula:{...prev.aula,...cambios}})),[]);
+  const volver = () => { window.location.hash = "#/plan"; };
 
   const siguiente = ficha
     ? TEMAS[TEMAS.findIndex((t) => t.codigo === ficha.codigo) + 1] || null
@@ -206,38 +207,10 @@ export default function App() {
 
   return (
     <>
-      <nav className="navSuperior">
-        <div className="interior">
-          <a className="identidad" href="#/">Grado autodidacta</a>
-          <button className="navEnlace" data-activo={ruta.vista === "plan"} onClick={volver}>
-            Plan
-          </button>
-          <button className="navEnlace" data-activo={ruta.vista === "laboratorio"} onClick={() => {window.location.hash="#/laboratorio";}}>
-            Laboratorio
-          </button>
-          <a className="navEnlace" data-activo={ruta.vista==="proyectos"} href="#/proyectos">Proyectos</a>
-          <button className="navEnlace" data-activo={ruta.vista === "repaso"} onClick={irARepaso}>
-            Repaso
-            {vencidas > 0 && <i className="insigniaNav">{vencidas}</i>}
-          </button>
-          <button className="navEnlace" data-activo={ruta.vista === "ruta" || ruta.vista === "itinerario"} onClick={irARuta}>
-            Ruta
-          </button>
-          <button className="navEnlace" data-activo={ruta.vista === "buscar"} onClick={irABuscar}>
-            Buscar
-            <kbd className="navTecla">/</kbd>
-          </button>
-          <a className="navEnlace" data-activo={ruta.vista==="progreso"} href="#/progreso">Progreso</a>
-          <a className="navEnlace" data-activo={ruta.vista==="examen"} href="#/examen">Exámenes</a>
-          <span className="navDerecha">
-            <span className="navEnlace" style={{ cursor: "default" }}>
-              {Object.keys(estado.estudiados).length} / {TEMAS.length}
-            </span>
-          </span>
-        </div>
-      </nav>
+      <Navegacion ruta={ruta} estudiados={estado.estudiados} vencidas={vencidas}/>
+      <div id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
-        El navegador ha bloqueado el guardado. Exporta tu progreso desde Plan antes de cerrar.
+        El navegador ha bloqueado el guardado. Exporta tu progreso desde Preferencias antes de cerrar.
       </div>}
 
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
@@ -260,23 +233,15 @@ export default function App() {
           empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
       )}
 
-      {ruta.vista === "plan" && (
-        <Plan
-          {...datosRuta}
-          borradores={estado.borradores}
-          empresa={estado.empresa} talleres={estado.talleres} examenes={estado.examenes} avanzados={estado.avanzados}
-          alternar={alternar}
-          irAFicha={irAFicha}
-          irABloque={irABloque}
-          reiniciar={() => { if (window.confirm("¿Borrar todo el progreso de lectura, borradores, repaso, laboratorio, exámenes, itinerarios y Arlanza de este navegador?")) setEstado({ estudiados: {}, notas: {}, repaso: {} }); }}
-          exportar={() => exportarProgreso(estado)}
-          importar={importar}
-          preguntas={preguntas}
-          repaso={estado.repaso}
-          irARepaso={irARepaso}
-        />
-      )}
-
+      {ruta.vista==="plan"&&<Inicio estado={estado} banco={preguntas}/>}
+      {ruta.vista==="temario"&&<Plan estudiados={estado.estudiados} perfil={estado.perfil} area={ruta.area}/>}
+      {ruta.vista==="ajustes"&&<Copias estado={estado} guardar={guardarAula} importar={importar}
+        exportar={()=>exportarProgreso(estado)} reiniciar={()=>{
+          if(window.confirm("¿Borrar todo tu progreso, exámenes y borradores de este navegador?"))setEstado({estudiados:{},notas:{},repaso:{}});
+        }}/>}
+      {["diagnostico","desarrollo"].includes(ruta.vista)&&(preguntas?
+        <EvaluacionGuiada key={ruta.vista} vista={ruta.vista} banco={preguntas} estado={estado} guardar={guardarAula}/>:
+        <p className="envoltorio" role="status">Cargando preguntas…</p>)}
       {ruta.vista === "bloque" && (
         <Bloque
           id={ruta.bloque}
@@ -289,13 +254,13 @@ export default function App() {
       )}
 
       {ruta.vista === "ruta" && (
-        <main className="interior contenido">
+        <main className="envoltorio contenido">
           <Ruta {...datosRuta} irAFicha={irAFicha} alternar={alternar} />
         </main>
       )}
 
       {ruta.vista === "buscar" && (
-        <main className="interior contenido">
+        <main className="envoltorio contenido">
           <Buscador indiceBusqueda={indiceBusqueda} irAFicha={irAFicha} inicial={ruta.q || ""} />
         </main>
       )}
@@ -334,6 +299,7 @@ export default function App() {
             </p>
           </div>
         ))}
+      </div>
     </>
   );
 }

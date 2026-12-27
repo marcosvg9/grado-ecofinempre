@@ -18,13 +18,19 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
+  const portada=render(Inicio,{estado:props,banco});
+  const lateral=render(Navegacion,{ruta:{vista:"plan"}});
+  for(const enlace of ["#/plan","#/diagnostico","#/desarrollo","#/proyectos/pib","#/ajustes"])assert.ok(portada.includes(enlace));
+  for(const enlace of ["#/ruta","#/repaso","#/proyectos","#/examen","#/progreso"])assert.ok(lateral.includes(enlace));
+  assert.match(render(EvaluacionGuiada,{vista:"diagnostico",estado:props,banco}),/Empezar diagnóstico/);
+  assert.match(render(EvaluacionGuiada,{vista:"desarrollo",estado:props,banco}),/Empezar examen/);
   const e=preparar(indiceTest(banco),{bloque:19,cantidad:5});
   const muestra=x=>render(Examen,{banco,lista:[x],intento:x.inicio});
   assert.match(render(Examen,{banco,bloque:19}),/Empezar examen/);
@@ -108,6 +114,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
       assert.equal(decodeURIComponent(uri),replica.archivos[ext],nombre);
     }
     assert.ok(salida.includes("Marcar como estudiada"),codigo);
+    for(const acceso of ["Índice de la ficha",">Practicar<",">Evaluar<"])assert.ok(salida.includes(acceso),codigo);
     assert.ok(!salida.includes("Tipo de bloque desconocido"),codigo);
     assert.doesNotMatch(salida,/<div class="destacado"><\/div>|<p class="fuente"><b><\/b>/,codigo);
     for(const t of TALLERES.filter(t=>t.fichas.includes(codigo)))assert.ok(salida.includes("#/laboratorio/datos/"+t.id));

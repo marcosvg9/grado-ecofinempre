@@ -25,7 +25,7 @@ function Consejo({datos:d}){
   }else if(escaso&&(escaso.leidas||d.notas.length)){
     propuesta=<><h2>{escaso.nombre}</h2><p>Has leído {escaso.leidas} de {escaso.temas.length} fichas. Para valorar el resultado faltan al menos {5-escaso.n} preguntas nuevas.</p>
       <a href={"#/examen/"+escaso.id}>Preparar examen del bloque →</a></>;
-  }else propuesta=<><h2>{d.notas.length?"Comprueba tu evolución":"Obtén tu primer diagnóstico"}</h2>
+  }else propuesta=<><h2>{d.notas.length?"Comprueba tu evolución":"Haz tu primer examen tipo test"}</h2>
     <p>Un examen general de {5*BLOQUES.length} preguntas cubre cinco por bloque. También puedes empezar con una prueba breve de una materia.</p><a href="#/examen">Elegir examen →</a></>;
   return <section className="consejoEx"><div><p className="eyebrow">Próximo paso</p>{propuesta}</div>
     <div><p className="eyebrow">Fortalezas</p>
@@ -107,9 +107,13 @@ export default function Progreso({estado,banco}){
       <div><p className="eyebrow">Balance de aprendizaje · {fechaBreve(Date.now())}</p><h1 className="titular">Mi progreso</h1></div>
       <a href="#/examen" className="boton">{estado.examenes?.[0]?.fin===null?"Continuar examen":"Preparar examen"} →</a>
     </div>
+    <div className="enlacesCampus">
+      <a href="#/diagnostico">{estado.aula?.prueba?.fin?"Diagnóstico · Ver recomendaciones":estado.aula?.prueba?"Continuar diagnóstico":"Obtén tu primer diagnóstico"}</a>
+      <a href="#/desarrollo">Desarrollo · {estado.aula?.escrito?.fin?"Ver autoevaluación":estado.aula?.escrito?"Retomar borrador":"Elegir materia"}</a>
+    </div>
     <div className="indicadoresEx">{[
-      ["Fichas leídas",d.leidas+" / "+TEMAS.length,"#/"],
-      ["Última nota",d.notas.length?notaTexto(d.notas[0].nota)+" / 10":"Sin examen","#/examen"],
+      ["Fichas leídas",d.leidas+" / "+TEMAS.length,"#/plan"],
+      ["Última nota de test",d.notas.length?notaTexto(d.notas[0].nota)+" / 10":"Sin examen","#/examen"],
       ["Prácticas dominadas",dominadas.length+" / "+practicas.length,"#/laboratorio"],
       ["Datos reales · mejor suma",suma+" / "+4*d.casos.length,"#/laboratorio/datos"],
     ].map(([label,value,url])=><a key={label} href={url}>{label}<strong>{value}</strong></a>)}</div>
@@ -130,6 +134,6 @@ export default function Progreso({estado,banco}){
         return <a key={b.id} href={"#/laboratorio/avanzado/"+b.id}><span>{b.nombre}<small>{h?`Último resultado ${h.ultimo}/4 · ${h.intentos} intentos`:"Sin intentos"}</small></span><strong>{h?h.mejor+" / 4":"—"} →</strong></a>;
       })}</div></section>
     <Historial lista={d.terminados} indice={indice}/>
-    <p className="nota">Este panel usa los datos de este navegador y hasta 60 intentos de examen. Para llevarlos a otro dispositivo, usa «Exportar progreso» e «Importar progreso» en <a href="#/">Plan</a>.</p>
+    <p className="nota">Este panel usa los datos de este navegador y hasta 60 intentos de examen. Para llevarlos a otro dispositivo, usa «Exportar progreso» e «Importar progreso» en <a href="#/ajustes">Preferencias</a>.</p>
   </main>;
 }

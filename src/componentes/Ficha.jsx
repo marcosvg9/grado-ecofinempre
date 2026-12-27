@@ -13,8 +13,17 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
   const nivel = NIVELES[ficha.nivel];
   const caso = porId[{"13.07":"13.04","15.01":"15.09"}[ficha.codigo] || ficha.codigo];
 
+  const posicion=(...tipos)=>ficha.secciones.findIndex(s=>s.contenido.some(b=>tipos.includes(b.tipo)));
+  const saltar=i=>{
+    const seccion=document.getElementById("seccion-"+i);
+    seccion?.focus({preventScroll:true});
+    seccion?.scrollIntoView();
+  };
+  const practicas=posicion("seminario");
+  const simulacion=posicion("escenarioCuentas","sensibilidad","replica");
+  const evaluar=posicion("preguntas","test");
   return (
-    <div className="envoltorio estrecho">
+    <div className="envoltorio estrecho lecturaCampus">
       <div className="metaFicha">
         <span>Ficha {ficha.codigo}</span>
         <span>·</span>
@@ -23,7 +32,7 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
           Nivel {ficha.nivel} · {nivel.nombre}
         </span>
         <span>·</span>
-        <span>{ficha.bloque}</span>
+        <a href={"#/bloque/"+parseInt(ficha.codigo,10)}>{ficha.bloque}</a>
         {ficha.tiempo && (
           <>
             <span>·</span>
@@ -34,6 +43,17 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
 
       <h1 className="titular">{ficha.titulo}</h1>
       <p className="nucleo">{enLinea(ficha.nucleo)}</p>
+      <nav className="pasosFicha" aria-label="Guía de lectura">
+        <select aria-label="Índice de la ficha" value="" onChange={e=>saltar(+e.target.value)}>
+          <option value="" disabled>Índice de la ficha</option>
+          {ficha.secciones.map((s,i)=><option key={i} value={i}>{i+1} · {s.atajo&&s.atajo!==s.titulo?s.atajo+" · ":""}{s.titulo}</option>)}
+        </select>
+        <button onClick={()=>saltar(0)}>Teoría</button>
+        {practicas>=0&&<button onClick={()=>saltar(practicas)}>Practicar</button>}
+        {simulacion>=0?<button onClick={()=>saltar(simulacion)}>Simular</button>:
+          TEMAS_AVANZADOS.has(ficha.codigo)&&<a href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}>Simular</a>}
+        {evaluar>=0&&<button onClick={()=>saltar(evaluar)}>Evaluar</button>}
+      </nav>
       {(ficha.requiere || ficha.abre) && (
         <p className="requisitos">
           {ficha.requiere && <>Requiere: {enLinea(ficha.requiere)}. </>}
@@ -60,14 +80,8 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
         {arlanza&&<a href="#/laboratorio/arlanza">Caso Arlanza →</a>}
         {volverRuta&&<a href={"#/ruta/"+rutaPersonal.id}>Mi itinerario →</a>}
       </div>}
-      {ficha.secciones.some(s=>s.atajo) && <nav className="atajosTaller" aria-label="Ir a una sección">
-        {ficha.secciones.map(({atajo},i)=>atajo && <button className="botonMini" key={i}
-          onClick={()=>{const s=document.getElementById("seccion-"+i); s?.focus({preventScroll:true}); s?.scrollIntoView();}}>
-          {atajo}
-        </button>)}
-      </nav>}
       {ficha.secciones.map((sec, i) => (
-        <section className="seccion" key={ficha.codigo+"-"+i} id={"seccion-"+i} tabIndex={sec.atajo ? -1 : undefined}>
+        <section className="seccion" key={ficha.codigo+"-"+i} id={"seccion-"+i} tabIndex={-1}>
           <div className="seccionCab">
             <span className="seccionNum">{String(i + 1).padStart(2, "0")}</span>
             <h2 className="seccionTit">{sec.titulo}</h2>
