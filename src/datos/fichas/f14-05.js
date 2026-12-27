@@ -1,6 +1,7 @@
 /* Ficha 14.05 — Deberes y responsabilidad de los administradores. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.05",
   titulo: "Deberes y responsabilidad de los administradores",
   nivel: 3,
@@ -270,4 +271,4 @@ export default {
       ],
     },
   ],
-};
+});

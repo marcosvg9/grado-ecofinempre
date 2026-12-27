@@ -6,7 +6,7 @@ const letras=["x","y","z","w","u","v"];
 export function seminario(titulo,marco,pregunta,respuesta,datos,variables,salidas,formulas,calcular){
   const {fuente,enlaces,filas,nota="El resto se mantiene fijo. Es una sensibilidad aritmética. Otros saldos podrían tener que ajustarse para cerrar las cuentas."}=datos;
   const entradas=variables.split("|"),etiquetas=salidas.split("|"),[pyA,pyB]=formulas.split("|");
-  const [f,g]=[pyA,pyB].map(s=>s.replaceAll("sqrt(","√(").replaceAll("**","^").replaceAll("*"," × ").replaceAll("/", " / "));
+  const [f,g]=datos.expresiones??[pyA,pyB].map(s=>s.replaceAll("sqrt(","√(").replaceAll("**","^").replaceAll("*"," × ").replaceAll("/", " / "));
   const args=letras.slice(0,entradas.length);
   const dic=entradas.map((v,i)=>args[i]+" = "+v).join(", ");
   if(entradas.length>letras.length || filas.some(f=>f.length!==args.length+1))throw Error("Datos incompatibles en "+titulo);
@@ -30,7 +30,7 @@ export function seminario(titulo,marco,pregunta,respuesta,datos,variables,salida
   const modeloSEC=escenarios[0];
   const archivos=programa(fuente+" "+dic+". a = "+etiquetas[0]+", b = "+etiquetas[1],
     [["caso",...args],...filas].map(v=>v.join(",")).join("\n"),"caso a b",
-    `from math import sqrt, exp
+    `from math import sqrt, exp${formulas.includes("ceiling(")?", ceil as ceiling":""}
 for caso, *fila in datos:
     ${args.join(", ")}${args.length===1?",":""} = map(float, fila)
     a = ${pyA}

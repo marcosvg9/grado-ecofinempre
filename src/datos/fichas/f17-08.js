@@ -1,6 +1,7 @@
 /* Ficha 17.08 — Impuestos Especiales y fiscalidad ambiental. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.08",
   titulo: "Impuestos Especiales y fiscalidad ambiental",
   nivel: 2,
@@ -258,4 +259,4 @@ export default {
       ],
     },
   ],
-};
+});

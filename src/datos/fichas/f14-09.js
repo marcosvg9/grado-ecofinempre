@@ -1,6 +1,7 @@
 /* Ficha 14.09 — Insolvencia: preconcurso, concurso y segunda oportunidad. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.09",
   titulo: "Insolvencia: preconcurso, concurso y segunda oportunidad",
   nivel: 4,
@@ -264,4 +265,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 14.06 — Cuentas anuales: formulación, aprobación, depósito y auditoría. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.06",
   titulo: "Cuentas anuales: formulación, aprobación, depósito y auditoría",
   nivel: 2,
@@ -274,4 +275,4 @@ export default {
       ],
     },
   ],
-};
+});

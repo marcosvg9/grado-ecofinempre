@@ -1,3 +1,4 @@
+import {derechoFiscal} from "../src/avanzado/derechoFiscal.js";
 import {empresaPublico} from "../src/avanzado/empresaPublico.js";
 import {finanzas} from "../src/avanzado/finanzas.js";
 import {economia} from "../src/avanzado/economiaPractica.js";
@@ -240,6 +241,7 @@ for(const periodo of mesa.periodos){
 replicasMesa.push(["Proyecto profesional PIB",replicaMesa(),resueltos]);
 for(const [nombre,{py,R},filas] of [
   ...replicasMesa,
+  ...Object.entries(derechoFiscal).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.entries(empresaPublico).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.entries(finanzas).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.entries(economia).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),

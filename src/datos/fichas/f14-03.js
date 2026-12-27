@@ -1,6 +1,7 @@
 /* Ficha 14.03 — Capital social, aportaciones y el alcance de la responsabilidad limitada. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.03",
   titulo: "Capital social, aportaciones y el alcance de la responsabilidad limitada",
   nivel: 2,
@@ -276,4 +277,4 @@ export default {
       ],
     },
   ],
-};
+});

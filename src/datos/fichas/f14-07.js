@@ -1,6 +1,7 @@
 /* Ficha 14.07 — Contratos mercantiles, garantías y el arrendamiento financiero. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.07",
   titulo: "Contratos mercantiles, garantías y el arrendamiento financiero",
   nivel: 3,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 17.10 — Armonización fiscal en la Unión Europea. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.10",
   titulo: "Armonización fiscal en la Unión Europea",
   nivel: 3,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

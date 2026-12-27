@@ -1,6 +1,7 @@
 /* Ficha 17.01 — El tributo: elementos, clases y aplicación. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.01",
   titulo: "El tributo: elementos, clases y aplicación",
   nivel: 1,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

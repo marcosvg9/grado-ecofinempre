@@ -1,6 +1,7 @@
 /* Ficha 17.05 — IVA I: hecho imponible, devengo y base imponible. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.05",
   titulo: "IVA I: hecho imponible, devengo y base imponible",
   nivel: 2,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

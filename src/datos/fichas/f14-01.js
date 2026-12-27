@@ -1,6 +1,7 @@
 /* Ficha 14.01 — El empresario, las fuentes del derecho mercantil y el Registro Mercantil. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.01",
   titulo: "El empresario, las fuentes del derecho mercantil y el Registro Mercantil",
   nivel: 2,
@@ -285,4 +286,4 @@ export default {
       ],
     },
   ],
-};
+});

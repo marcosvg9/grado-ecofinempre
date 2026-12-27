@@ -1,6 +1,7 @@
 /* Ficha 14.02 — Formas jurídicas: autónomo, sociedad limitada, anónima y cooperativa. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.02",
   titulo: "Formas jurídicas: autónomo, sociedad limitada, anónima y cooperativa",
   nivel: 2,
@@ -267,4 +268,4 @@ export default {
       ],
     },
   ],
-};
+});

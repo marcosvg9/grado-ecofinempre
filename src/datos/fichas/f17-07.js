@@ -1,6 +1,7 @@
 /* Ficha 17.07 — Impuesto sobre la Renta de no Residentes. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.07",
   titulo: "Impuesto sobre la Renta de no Residentes",
   nivel: 3,
@@ -247,4 +248,4 @@ export default {
       ],
     },
   ],
-};
+});

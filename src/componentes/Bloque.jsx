@@ -9,6 +9,8 @@ const accesos={
   5:[["5.15","Evaluar la doble materialidad"]],
   6:[["6.11","Planificar la tesorería"]],
   7:[["7.11","Cubrir una factura en dólares"],["7.12","Valorar una opción real"]],
+  14:[["14.04","Decidir una venta de activos"],["14.08","Comparar indemnizaciones"]],
+  17:[["17.03","Auditar el mínimo personal"],["17.06","Calcular la prorrata del IVA"]],
   18:[["18.09","Conciliar presupuesto y SEC"],["18.10","Simular una votación"]],
   10:[["10.12","Simular la doble deflactación"],["10.13","Conciliar el PIB regional"],
       ["10.14","Medir el turismo"],["10.15","Delimitar el empleo de la CNTR"]],
@@ -76,7 +78,7 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
         {accesos[id].map(([codigo,titulo])=><a key={codigo} href={"#/ficha/"+codigo}>{titulo} →</a>)}
       </div>}
       {[2,3,7,8,15,16].includes(id) && <a className="abrirPractica" href={"#/proyectos/"+({2:"energia",3:"pensiones",7:"valoracion",8:"cartera",15:"prevision",16:"cartera"})[id]}><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyecto de {({2:"transición energética",3:"pensiones",7:"valoración de empresas",8:"gestión de carteras",15:"previsión en tiempo real",16:"gestión de carteras"})[id]} →</b></a>}
-      {[5,6,9,10,12,13,18].includes(id) && <a className="abrirPractica" href="#/proyectos"><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyectos profesionales →</b></a>}
+      {[5,6,9,10,12,13,14,17,18].includes(id) && <a className="abrirPractica" href="#/proyectos"><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyectos profesionales →</b></a>}
       {bloque.id===4 && <a className="abrirPractica" href="#/proyectos/pib"><span>12 seminarios · 36 ejercicios de cálculo</span><b>Proyecto profesional del PIB →</b></a>}
       {bloque.id===29 && <a className="abrirPractica" href="#/ficha/29.08"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de emisiones por rama →</b></a>}
       {bloque.id===30 && <a className="abrirPractica" href="#/ficha/30.05"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de proyecciones demográficas →</b></a>}

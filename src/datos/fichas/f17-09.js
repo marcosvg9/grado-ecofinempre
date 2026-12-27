@@ -1,6 +1,7 @@
 /* Ficha 17.09 — Imposición autonómica y local. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.09",
   titulo: "Imposición autonómica y local",
   nivel: 2,
@@ -244,4 +245,4 @@ export default {
       ],
     },
   ],
-};
+});

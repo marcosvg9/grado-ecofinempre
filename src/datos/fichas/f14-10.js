@@ -1,6 +1,7 @@
 /* Ficha 14.10 — Competencia, propiedad industrial y protección de datos. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.10",
   titulo: "Competencia, propiedad industrial y protección de datos",
   nivel: 3,
@@ -269,4 +270,4 @@ export default {
       ],
     },
   ],
-};
+});

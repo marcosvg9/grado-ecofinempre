@@ -1,6 +1,7 @@
 /* Ficha 17.03 — IRPF II: base liquidable, cuota y gestión. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.03",
   titulo: "IRPF II: base liquidable, cuota y gestión",
   nivel: 3,
@@ -249,4 +250,4 @@ export default {
       ],
     },
   ],
-};
+});

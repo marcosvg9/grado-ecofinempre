@@ -1,6 +1,7 @@
 /* Ficha 17.02 — IRPF I: sujeción, rentas y base imponible. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.02",
   titulo: "IRPF I: sujeción, rentas y base imponible",
   nivel: 2,
@@ -156,7 +157,7 @@ export default {
             },
             {
               q: "¿Por qué las aportaciones a un plan de pensiones no valen lo mismo para todos?",
-              a: "Porque reducen la base imponible general, no la cuota, así que el ahorro es la aportación multiplicada por el tipo marginal del contribuyente. Es el mecanismo de la ficha 17.01: los beneficios colocados en la base son regresivos y los colocados en la cuota no lo son.",
+              a: "La parte reducible disminuye la base general dentro de los límites legales. Si toda la reducción queda en un mismo tramo y nada más cambia, multiplica esa parte por el tipo marginal conjunto. Si cruza tramos, compara las cuotas antes y después. Para valorar el ahorro a lo largo del tiempo hay que considerar también la tributación del rescate.",
             },
           ],
         },
@@ -244,4 +245,4 @@ export default {
       ],
     },
   ],
-};
+});

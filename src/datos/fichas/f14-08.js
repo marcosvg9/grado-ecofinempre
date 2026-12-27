@@ -1,6 +1,7 @@
 /* Ficha 14.08 — El contrato de trabajo: modalidades, extinción y negociación colectiva. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.08",
   titulo: "El contrato de trabajo: modalidades, extinción y negociación colectiva",
   nivel: 3,
@@ -251,4 +252,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 17.04 — Impuesto sobre Sociedades. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.04",
   titulo: "Impuesto sobre Sociedades",
   nivel: 3,
@@ -250,4 +251,4 @@ export default {
       ],
     },
   ],
-};
+});

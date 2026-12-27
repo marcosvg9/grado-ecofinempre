@@ -1,6 +1,7 @@
 /* Ficha 14.04 — Junta general y órgano de administración: quién decide qué. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "14.04",
   titulo: "Junta general y órgano de administración: quién decide qué",
   nivel: 2,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

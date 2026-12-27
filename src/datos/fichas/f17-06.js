@@ -1,6 +1,7 @@
 /* Ficha 17.06 — IVA II: deducción, prorrata y regímenes especiales. */
 
-export default {
+import {ampliarDerecho} from "../../avanzado/derechoFiscal.js";
+export default ampliarDerecho({
   codigo: "17.06",
   titulo: "IVA II: deducción, prorrata y regímenes especiales",
   nivel: 3,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

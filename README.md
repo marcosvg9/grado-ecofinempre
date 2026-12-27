@@ -24,7 +24,7 @@ El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 traba
 
 ## Seminarios con datos y simulación
 
-Los bloques 2 a 10, 12, 13, 15, 16 y 18 incorporan 167 seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Los bloques 2 a 10 y 12 a 18 incorporan 187 seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|
@@ -32,6 +32,10 @@ Los bloques 2 a 10, 12, 13, 15, 16 y 18 incorporan 167 seminarios. Abre cada fic
 | Macroeconomía | [Elección intertemporal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.12) y [modelo neokeynesiano](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.13) |
 | Métodos cuantitativos | [Álgebra, estadística, econometría y series temporales](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/4), [máxima verosimilitud](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) y [logit y probit](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) |
 | Contabilidad nacional | [Empleo](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.15), [cuentas financieras](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/12.11) y [SCN 2025 y propuesta de SEC 2030](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/13.11) |
+| Derecho de la empresa | [Venta de activos](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/14.04) y [auditoría](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/14.06) |
+| Fiscalidad española | [Mínimo personal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.03) y [prorrata del IVA](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.06) |
+
+Consulta las [fuentes y supuestos de los 60 ejercicios de Derecho y Fiscalidad](practicas/avanzado/DerechoFiscal.md).
 
 ## Especialización aplicada
 
