@@ -1,6 +1,7 @@
 /* Ficha 8.02 — Renta fija: precio, TIR, duracion y convexidad. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.02",
   titulo: "Renta fija: precio, TIR, duración y convexidad",
   nivel: 3,
@@ -298,4 +299,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -71,7 +71,7 @@ export default function Bloque({ id, estudiados, alternar, irAFicha, irABloque, 
       {accesos[id] && <div className="enlacesCaso enlacesFicha">
         {accesos[id].map(([codigo,titulo])=><a key={codigo} href={"#/ficha/"+codigo}>{titulo} →</a>)}
       </div>}
-      {[2,3,15,16].includes(id) && <a className="abrirPractica" href={"#/proyectos/"+({2:"energia",3:"pensiones",15:"prevision",16:"cartera"})[id]}><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyecto de {({2:"transición energética",3:"pensiones",15:"previsión en tiempo real",16:"gestión de carteras"})[id]} →</b></a>}
+      {[2,3,7,8,15,16].includes(id) && <a className="abrirPractica" href={"#/proyectos/"+({2:"energia",3:"pensiones",7:"valoracion",8:"cartera",15:"prevision",16:"cartera"})[id]}><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyecto de {({2:"transición energética",3:"pensiones",7:"valoración de empresas",8:"gestión de carteras",15:"previsión en tiempo real",16:"gestión de carteras"})[id]} →</b></a>}
       {[10,12,13].includes(id) && <a className="abrirPractica" href="#/proyectos"><span>{temas.length} seminarios · {3*temas.length} ejercicios de cálculo</span><b>Proyectos profesionales →</b></a>}
       {bloque.id===4 && <a className="abrirPractica" href="#/proyectos/pib"><span>12 seminarios · 36 ejercicios de cálculo</span><b>Proyecto profesional del PIB →</b></a>}
       {bloque.id===29 && <a className="abrirPractica" href="#/ficha/29.08"><span>8 seminarios · 24 ejercicios de cálculo</span><b>Proyecto de emisiones por rama →</b></a>}

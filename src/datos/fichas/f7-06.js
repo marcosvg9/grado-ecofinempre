@@ -1,6 +1,7 @@
 /* Ficha 7.06 — Estructura de capital: Modigliani-Miller e impuestos. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.06",
   titulo: "Estructura de capital: Modigliani-Miller e impuestos",
   nivel: 3,
@@ -274,4 +275,4 @@ export default {
       ],
     },
   ],
-};
+});

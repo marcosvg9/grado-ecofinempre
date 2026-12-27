@@ -1,7 +1,8 @@
 /* Ficha 7.09 — Valoracion de empresas: descuento de flujos y multiplos.
    Culmina el caso Distribuciones Arlanza: 6.06 a 6.08, 7.04, 7.05, 7.08. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.09",
   titulo: "Valoración de empresas: descuento de flujos y múltiplos",
   nivel: 3,
@@ -263,4 +264,4 @@ export default {
       ],
     },
   ],
-};
+});

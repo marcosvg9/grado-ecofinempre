@@ -1,6 +1,7 @@
 /* Ficha 7.07 — Politica de dividendos y retribucion al accionista. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.07",
   titulo: "Política de dividendos y retribución al accionista",
   nivel: 3,
@@ -243,4 +244,4 @@ export default {
       ],
     },
   ],
-};
+});

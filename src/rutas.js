@@ -47,7 +47,7 @@ export function parsearRuta(hash) {
   const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
   if(intento)return {vista:"examen",intento:Number(intento[1])};
   if(h==="proyectos")return {vista:"proyectos"};
-  const proyecto=/^proyectos\/(pib|prevision|reforma|pensiones|energia|valoracion|cartera)$/.exec(h);
+  const proyecto=/^proyectos\/(pib|prevision|reforma|pensiones|energia|valoracion|cartera|fiscal|vivienda|registros)$/.exec(h);
   if(proyecto)return {vista:"proyectos",id:proyecto[1]};
   if(h==="laboratorio/avanzado")return {vista:"laboratorio",id:"avanzado"};
   const avanzado=/^laboratorio\/avanzado\/(\d{2})$/.exec(h);

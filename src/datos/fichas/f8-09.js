@@ -1,6 +1,7 @@
 /* Ficha 8.09 — Derivados II: opciones y Black-Scholes. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.09",
   titulo: "Derivados II: opciones y Black-Scholes",
   nivel: 4,
@@ -281,4 +282,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 8.05 — Riesgo, rentabilidad y diversificacion (Markowitz). */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.05",
   titulo: "Riesgo, rentabilidad y diversificación",
   nivel: 3,
@@ -299,4 +300,4 @@ export default {
       ],
     },
   ],
-};
+});

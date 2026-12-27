@@ -1,6 +1,7 @@
 /* Ficha 8.10 — Gestion de riesgos: VaR, cobertura y regulacion bancaria. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.10",
   titulo: "Gestión de riesgos: VaR, cobertura y regulación bancaria",
   nivel: 4,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 8.11 — Fondos de inversión e inversión colectiva. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.11",
   titulo: "Fondos de inversión e inversión colectiva",
   nivel: 2,
@@ -286,4 +287,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 8.03 — Estructura temporal de tipos y curva de rendimientos. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.03",
   titulo: "Estructura temporal de tipos y curva de rendimientos",
   nivel: 3,
@@ -277,4 +278,4 @@ export default {
       ],
     },
   ],
-};
+});

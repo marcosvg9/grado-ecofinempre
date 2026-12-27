@@ -1,6 +1,7 @@
 /* Ficha 8.04 — Renta variable: valoracion y analisis fundamental. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.04",
   titulo: "Renta variable: valoración y análisis fundamental",
   nivel: 2,
@@ -250,4 +251,4 @@ export default {
       ],
     },
   ],
-};
+});

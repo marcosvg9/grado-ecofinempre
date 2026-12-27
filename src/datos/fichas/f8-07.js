@@ -1,6 +1,7 @@
 /* Ficha 8.07 — Eficiencia de mercados y finanzas conductuales. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.07",
   titulo: "Eficiencia de mercados y finanzas conductuales",
   nivel: 3,
@@ -233,4 +234,4 @@ export default {
       ],
     },
   ],
-};
+});

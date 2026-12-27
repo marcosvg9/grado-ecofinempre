@@ -1,6 +1,7 @@
 /* Ficha 7.02 — Rentas, prestamos y cuadros de amortizacion. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.02",
   titulo: "Rentas, préstamos y cuadros de amortización",
   nivel: 1,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

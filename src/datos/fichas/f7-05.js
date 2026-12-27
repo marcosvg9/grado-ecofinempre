@@ -1,7 +1,8 @@
 /* Ficha 7.05 — Coste de capital y WACC.
    Responde la pregunta dejada abierta en 6.07 sobre Arlanza. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.05",
   titulo: "Coste de capital y WACC",
   nivel: 3,
@@ -251,4 +252,4 @@ export default {
       ],
     },
   ],
-};
+});

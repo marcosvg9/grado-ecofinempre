@@ -1,6 +1,7 @@
 /* Ficha 7.01 — Valor temporal del dinero: capitalizacion y descuento. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.01",
   titulo: "Valor temporal del dinero: capitalización y descuento",
   nivel: 1,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -12,6 +12,8 @@ Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12),
 
 Los proyectos [05 · transición energética](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/energia), [06 · valoración de Inditex](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/valoracion) y [07 · carteras](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/cartera) incluyen decisiones previas, bases de datos descargables, simulación, réplicas y evaluación.
 
+Los proyectos [08 · política fiscal](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/fiscal), [09 · crisis inmobiliaria](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/vivienda) y [10 · integración de registros y encuestas](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/registros) permiten contrastar un escenario de deuda, reconstruir una hipoteca y medir el sesgo de cobertura. Los bloques 7 y 8 reúnen 21 seminarios y 63 ejercicios. Consulta las [series y los supuestos de cálculo](practicas/avanzado/Prioridad5.md).
+
 Los bloques 15 y 16 cubren los 22 seminarios de series temporales. Los bloques 2 y 3 incluyen 27 seminarios de microeconomía y macroeconomía. Consulta las [fuentes, supuestos y ventanas de evaluación](practicas/avanzado/Prioridades34.md).
 
 Los bloques 10, 12 y 13 reúnen 37 seminarios y 111 ejercicios. Las series y supuestos se documentan en [Fuentes de los seminarios y proyectos](practicas/avanzado/SEC.md).
@@ -20,7 +22,7 @@ El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 traba
 
 ## Seminarios con datos y simulación
 
-Los bloques 2, 3, 4, 10, 12, 13, 15 y 16 incorporan 98 seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Los bloques 2, 3, 4, 7, 8, 10, 12, 13, 15 y 16 incorporan 119 seminarios. Abre cada ficha y pulsa **Simular y replicar** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|

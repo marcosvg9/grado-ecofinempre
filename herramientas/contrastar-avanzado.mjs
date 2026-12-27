@@ -1,3 +1,4 @@
+import {finanzas} from "../src/avanzado/finanzas.js";
 import {economia} from "../src/avanzado/economiaPractica.js";
 import {series} from "../src/avanzado/seriesPracticas.js";
 import {expedientes} from "../src/avanzado/expedientes.js";
@@ -238,6 +239,7 @@ for(const periodo of mesa.periodos){
 replicasMesa.push(["Proyecto profesional PIB",replicaMesa(),resueltos]);
 for(const [nombre,{py,R},filas] of [
   ...replicasMesa,
+  ...Object.entries(finanzas).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.entries(economia).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.entries(series).map(([k,t])=>[k,t.archivos,t.casos.map(c=>[c.nombre,...c.campos.map(v=>v[1])])]),
   ...Object.values(expedientes).map(p=>[p.titulo,p.replica,[...p.resultados,["control",...p.ejercicios.map(e=>e[1])]]]),

@@ -1,7 +1,8 @@
 /* Ficha 8.06 — CAPM, beta y modelos multifactor.
    Revisa y corrige la estimacion de beta usada en 7.05 para Arlanza. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.06",
   titulo: "CAPM, beta y modelos multifactor",
   nivel: 3,
@@ -278,4 +279,4 @@ export default {
       ],
     },
   ],
-};
+});

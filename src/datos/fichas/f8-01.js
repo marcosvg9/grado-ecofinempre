@@ -1,6 +1,7 @@
 /* Ficha 8.01 — Sistema financiero: intermediarios, mercados e instrumentos. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.01",
   titulo: "Sistema financiero: intermediarios, mercados e instrumentos",
   nivel: 1,
@@ -255,4 +256,4 @@ export default {
       ],
     },
   ],
-};
+});

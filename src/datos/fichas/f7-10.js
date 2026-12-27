@@ -1,6 +1,7 @@
 /* Ficha 7.10 — Fusiones, adquisiciones y creacion de valor. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.10",
   titulo: "Fusiones, adquisiciones y creación de valor",
   nivel: 4,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

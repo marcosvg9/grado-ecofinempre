@@ -1,7 +1,8 @@
 /* Ficha 7.04 — Estimacion de flujos de caja libres.
    Retoma el caso Distribuciones Arlanza de 6.06-6.08. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.04",
   titulo: "Estimación de flujos de caja libres",
   nivel: 2,
@@ -254,4 +255,4 @@ export default {
       ],
     },
   ],
-};
+});

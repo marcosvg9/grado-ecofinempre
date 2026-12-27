@@ -1,7 +1,8 @@
 /* Ficha 7.08 — Gestion del circulante y necesidades operativas de fondos.
    Cierra el caso Distribuciones Arlanza con la identidad NOF - FM. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.08",
   titulo: "Gestión del circulante y necesidades operativas de fondos",
   nivel: 2,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

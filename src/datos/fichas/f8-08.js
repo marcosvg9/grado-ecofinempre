@@ -1,6 +1,7 @@
 /* Ficha 8.08 — Derivados I: futuros y forwards. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "8.08",
   titulo: "Derivados I: futuros y forwards",
   nivel: 4,
@@ -268,4 +269,4 @@ export default {
       ],
     },
   ],
-};
+});

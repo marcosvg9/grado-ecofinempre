@@ -1,6 +1,7 @@
 /* Ficha 7.03 — Criterios de inversion: VAN, TIR y sus trampas. */
 
-export default {
+import {ampliarFinanzas} from "../../avanzado/finanzas.js";
+export default ampliarFinanzas({
   codigo: "7.03",
   titulo: "Criterios de inversión: VAN, TIR y sus trampas",
   nivel: 2,
@@ -288,4 +289,4 @@ export default {
       ],
     },
   ],
-};
+});
