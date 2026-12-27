@@ -1,6 +1,7 @@
 /* Ficha 6.04 — Punto muerto y apalancamiento operativo. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.04",
   titulo: "Punto muerto y apalancamiento operativo",
   nivel: 2,
@@ -283,4 +284,4 @@ export default {
       ],
     },
   ],
-};
+});

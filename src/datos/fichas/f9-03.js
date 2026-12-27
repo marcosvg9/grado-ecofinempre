@@ -1,6 +1,7 @@
 /* Ficha 9.03 — Recursos, capacidades y ventaja competitiva. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.03",
   titulo: "Recursos, capacidades y ventaja competitiva",
   nivel: 2,
@@ -259,4 +260,4 @@ export default {
       ],
     },
   ],
-};
+});

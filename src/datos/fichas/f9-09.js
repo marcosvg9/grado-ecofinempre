@@ -1,6 +1,7 @@
 /* Ficha 9.09 — Operaciones y cadena de suministro. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.09",
   titulo: "Operaciones y cadena de suministro",
   nivel: 3,
@@ -253,4 +254,4 @@ export default {
       ],
     },
   ],
-};
+});

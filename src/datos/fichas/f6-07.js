@@ -1,7 +1,8 @@
 /* Ficha 6.07 — Analisis de rentabilidad y descomposicion DuPont.
    Continua el caso Distribuciones Arlanza de 6.06. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.07",
   titulo: "Análisis de rentabilidad y descomposición DuPont",
   nivel: 2,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

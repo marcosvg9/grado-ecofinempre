@@ -1,6 +1,7 @@
 /* Ficha 18.06 — Sistema de financiación de las Comunidades Autónomas. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.06",
   titulo: "Sistema de financiación de las Comunidades Autónomas",
   nivel: 3,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

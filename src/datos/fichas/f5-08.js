@@ -1,6 +1,7 @@
 /* Ficha 5.08 — Provisiones, contingencias y periodificación. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.08",
   titulo: "Provisiones, contingencias y periodificación",
   nivel: 3,
@@ -254,4 +255,4 @@ export default {
       ],
     },
   ],
-};
+});

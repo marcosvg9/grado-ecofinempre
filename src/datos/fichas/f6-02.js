@@ -1,6 +1,7 @@
 /* Ficha 6.02 — Sistemas de costes por órdenes y por procesos. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.02",
   titulo: "Sistemas de costes por órdenes y por procesos",
   nivel: 2,
@@ -250,4 +251,4 @@ export default {
       ],
     },
   ],
-};
+});

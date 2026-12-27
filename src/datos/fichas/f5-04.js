@@ -1,6 +1,7 @@
 /* Ficha 5.04 — Principios contables y criterios de valoración. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.04",
   titulo: "Principios contables y criterios de valoración",
   nivel: 2,
@@ -252,4 +253,4 @@ export default {
       ],
     },
   ],
-};
+});

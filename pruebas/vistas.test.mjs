@@ -96,7 +96,17 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
     if(id.startsWith("19."))assert.match(salida,/Comparar huellas|Firmar y verificar|Cifrar y probar apertura/);
   }
   for(const {codigo} of TEMAS){
-    const salida=render(Ficha,{ficha:await cargarFicha(codigo)});
+    const ficha=await cargarFicha(codigo);
+    const salida=render(Ficha,{ficha});
+    assert.doesNotMatch(salida,/aria-label="[^"]*(?:undefined|NaN|Infinity)/,codigo);
+    const replica=ficha.secciones.flatMap(s=>s.contenido).find(b=>b.tipo==="replica" && b.nombre?.startsWith("seminario-"));
+    if(replica) for(const ext of ["csv","R","py"]){
+      const nombre=replica.nombre+"."+ext;
+      const enlace=salida.split('download="'+nombre+'"')[1]?.split(">")[0];
+      const uri=enlace?.match(/href="data:[^,]+,([^"]+)"/)?.[1];
+      assert.ok(uri,nombre);
+      assert.equal(decodeURIComponent(uri),replica.archivos[ext],nombre);
+    }
     assert.ok(salida.includes("Marcar como estudiada"),codigo);
     assert.ok(!salida.includes("Tipo de bloque desconocido"),codigo);
     assert.doesNotMatch(salida,/<div class="destacado"><\/div>|<p class="fuente"><b><\/b>/,codigo);

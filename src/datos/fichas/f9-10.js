@@ -1,6 +1,7 @@
 /* Ficha 9.10 — Innovacion, emprendimiento y modelos de negocio. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.10",
   titulo: "Innovación, emprendimiento y modelos de negocio",
   nivel: 3,
@@ -251,4 +252,4 @@ export default {
       ],
     },
   ],
-};
+});

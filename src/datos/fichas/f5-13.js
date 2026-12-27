@@ -1,6 +1,7 @@
 /* Ficha 5.13 — Patrimonio neto y operaciones de capital. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.13",
   titulo: "Patrimonio neto y operaciones de capital",
   nivel: 2,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

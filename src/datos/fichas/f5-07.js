@@ -16,7 +16,8 @@ const OPERACIONES = [
   { fecha: "Año 3", texto: "Reembolso de las obligaciones por su nominal, 10.000 €.", porque: "La cuenta 251 queda a cero sin generar ningún resultado en el momento del reembolso: toda la ganancia se ha ido reconociendo año a año.", lineas: [["572", 10000, 0], ["251", 0, 10000]] },
 ];
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.07",
   titulo: "Instrumentos financieros: activos y pasivos",
   nivel: 3,
@@ -265,4 +266,4 @@ export default {
       ],
     },
   ],
-};
+});

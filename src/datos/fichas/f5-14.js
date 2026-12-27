@@ -1,6 +1,7 @@
 /* Ficha 5.14 — Cuentas a cobrar, a pagar y de personal. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.14",
   titulo: "Cuentas a cobrar, a pagar y de personal",
   nivel: 2,
@@ -255,4 +256,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 9.07 — Marketing estrategico: segmentacion y posicionamiento. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.07",
   titulo: "Marketing estratégico: segmentación y posicionamiento",
   nivel: 2,
@@ -247,4 +248,4 @@ export default {
       ],
     },
   ],
-};
+});

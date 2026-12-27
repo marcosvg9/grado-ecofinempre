@@ -1,6 +1,7 @@
 /* Ficha 6.10 — Consolidacion de estados financieros y grupos. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.10",
   titulo: "Consolidación de estados financieros y grupos",
   nivel: 4,
@@ -260,4 +261,4 @@ export default {
       ],
     },
   ],
-};
+});

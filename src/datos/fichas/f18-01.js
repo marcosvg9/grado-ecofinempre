@@ -1,6 +1,7 @@
 /* Ficha 18.01 — El presupuesto público: concepto y principios. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.01",
   titulo: "El presupuesto público: concepto y principios",
   nivel: 1,
@@ -242,4 +243,4 @@ export default {
       ],
     },
   ],
-};
+});

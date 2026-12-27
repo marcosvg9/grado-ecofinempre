@@ -1,6 +1,7 @@
 /* Ficha 6.03 — Costes ABC y asignación de indirectos. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.03",
   titulo: "Costes ABC y asignación de indirectos",
   nivel: 3,
@@ -259,4 +260,4 @@ export default {
       ],
     },
   ],
-};
+});

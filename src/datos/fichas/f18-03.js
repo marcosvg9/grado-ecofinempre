@@ -1,6 +1,7 @@
 /* Ficha 18.03 — Estructuras presupuestarias: orgánica, económica y por programas. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.03",
   titulo: "Estructuras presupuestarias: orgánica, económica y por programas",
   nivel: 2,
@@ -244,4 +245,4 @@ export default {
       ],
     },
   ],
-};
+});

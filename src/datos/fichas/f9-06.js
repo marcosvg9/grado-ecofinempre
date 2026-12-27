@@ -1,6 +1,7 @@
 /* Ficha 9.06 — Direccion de personas: motivacion, liderazgo y compensacion. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.06",
   titulo: "Dirección de personas: motivación, liderazgo y compensación",
   nivel: 2,
@@ -242,4 +243,4 @@ export default {
       ],
     },
   ],
-};
+});

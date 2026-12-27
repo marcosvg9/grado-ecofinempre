@@ -1,6 +1,7 @@
 /* Ficha 9.02 — Analisis del entorno: PESTEL y cinco fuerzas. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.02",
   titulo: "Análisis del entorno: PESTEL y cinco fuerzas",
   nivel: 1,
@@ -264,4 +265,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -1,6 +1,7 @@
 /* Ficha 6.01 — Coste completo frente a coste variable. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.01",
   titulo: "Coste completo frente a coste variable",
   nivel: 2,
@@ -253,4 +254,4 @@ export default {
       ],
     },
   ],
-};
+});

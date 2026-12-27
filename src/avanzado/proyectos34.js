@@ -20,7 +20,7 @@ const [,total,objetivo,gw,inversion,coste,cuota]=escenarios[0];
 
 const energia={
   numero:"05",titulo:"Sustituir generación de gas por renovables",area:"Transición energética",
-  fichas:["2.10","7.03","29.01","29.03","29.04","29.07"],
+  fichas:["2.10","5.15","7.03","7.12","29.01","29.03","29.04","29.07"],
   encargo:"Una agencia regional estudia cubrir con nueva generación renovable el equivalente al 25 % de la producción anual española de ciclos combinados de 2024. Prepara una prefactibilidad nacional y explica qué necesitarías para decidir sobre la red local.",
   decision:"Elige un criterio de decisión y anticipa un riesgo que no pueda resolverse con un balance anual.",
   opciones:["Minimizar el coste por MWh entregado","Limitar la inversión inicial a 5.000 M€","Condicionar la decisión a una simulación horaria"],
@@ -84,7 +84,7 @@ const valoraciones=[.07,.08,.09].map(descontar);
 const [,margen,libre,normal,explicito,terminal,ev,patrimonio]=valoraciones[1];
 const valoracion={
   numero:"06",titulo:"Valoración de Inditex al cierre de 2024",area:"Contabilidad y finanzas corporativas",
-  fichas:["5.10","7.04","7.05","7.08","7.09","8.04"],
+  fichas:["5.10","6.08","6.11","7.04","7.05","7.08","7.09","8.04","9.03"],
   encargo:"Prepara una nota histórica de valoración para un comité de análisis. Compara el crecimiento operativo y la caja publicada de Inditex, construye un flujo normalizado y explica cuánto depende el resultado del valor terminal.",
   decision:"Escoge la comprobación prioritaria y explica qué incertidumbre te impediría defender una cifra única.",
   opciones:["Reconciliar caja e inversión","Contrastar el múltiplo EV/EBIT","Estresar el coste de capital"],

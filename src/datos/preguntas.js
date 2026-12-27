@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2832 preguntas de 321 fichas: 1541 abiertas y 1291 de test.
+   2880 preguntas de 327 fichas: 1565 abiertas y 1315 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -14761,6 +14761,254 @@ export default [
    "Las condenas miden resultados jurisdiccionales y pueden tener causas distintas de una omisión.",
    "Las modificaciones informan sobre cómo se gobierna el presupuesto, que es otra cuestión distinta.",
    "El numerador recoge los importes con omisión detectada y el denominador, el importe sujeto a control previo."
+  ]
+ },
+ {
+  "id": "18.09#0",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "¿Qué registra el pago posterior de una factura ya devengada?",
+  "a": "Disminuyen efectivo y deuda pendiente sin duplicar el gasto del servicio."
+ },
+ {
+  "id": "18.09#1",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "¿Por qué ajustar los intereses?",
+  "a": "El devengo atribuye el coste a los periodos en que se utiliza el capital aunque el cupón se pague después."
+ },
+ {
+  "id": "18.09#2",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "¿Cómo contrastas una transferencia entre dos unidades de S.13?",
+  "a": "Empareja pagador y receptor por cuantía, naturaleza y fecha antes de consolidar."
+ },
+ {
+  "id": "18.09#3",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "¿Por qué el saldo patrimonial no es B.9?",
+  "a": "Difieren perímetro, valoración y tratamiento de inversión, amortización y otras operaciones."
+ },
+ {
+  "id": "18.09#t0",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "Con 30 pendientes al inicio y 90 al cierre, ¿qué ajuste se añade al saldo en el supuesto descrito?",
+  "a": "**−60.** Se suma el inicio y resta el cierre.",
+  "opciones": [
+   "+60",
+   "−60",
+   "−90",
+   "+120"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Has invertido el signo.",
+   "Se suma el inicio y resta el cierre.",
+   "Falta depurar el inicio.",
+   "No se suman los dos saldos."
+  ]
+ },
+ {
+  "id": "18.09#t1",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "¿Qué operación aumenta caja sin mejorar directamente B.9?",
+  "a": "**Préstamo recibido.** Crea un pasivo financiero.",
+  "opciones": [
+   "Devengo de impuestos sin cobrar",
+   "Compra al contado de equipo",
+   "Pago de principal",
+   "Préstamo recibido"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No entra dinero.",
+   "Reduce efectivo.",
+   "Consume caja.",
+   "Crea un pasivo financiero."
+  ]
+ },
+ {
+  "id": "18.09#t2",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "Un servicio consumido en diciembre se paga en febrero. ¿Cuándo se devenga?",
+  "a": "**Diciembre.** Se prestó el servicio.",
+  "opciones": [
+   "Diciembre",
+   "Febrero",
+   "Al recibir la financiación",
+   "Al aprobar el presupuesto siguiente"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se prestó el servicio.",
+   "Es la fecha de caja.",
+   "Es otra operación.",
+   "La autorización no fecha el consumo."
+  ]
+ },
+ {
+  "id": "18.09#t3",
+  "codigo": "18.09",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Contabilidad pública y conciliación con el SEC",
+  "q": "¿Qué comprobar antes de agregar las cuentas de una empresa pública a S.13?",
+  "a": "**Unidad, control y mercado.** Definen el perímetro relevante.",
+  "opciones": [
+   "Su domicilio postal",
+   "Solo el porcentaje de capital",
+   "Unidad, control y mercado",
+   "Únicamente su beneficio contable"
+  ],
+  "correcta": 2,
+  "porque": [
+   "No basta para sectorizar.",
+   "El control es una parte del análisis.",
+   "Definen el perímetro relevante.",
+   "Un año de pérdidas no determina el sector."
+  ]
+ },
+ {
+  "id": "18.10#0",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "¿Qué es un ganador de Condorcet?",
+  "a": "Una alternativa que vence a cada rival en una votación bilateral por mayoría."
+ },
+ {
+  "id": "18.10#1",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "¿Qué exige la independencia de alternativas irrelevantes en Arrow?",
+  "a": "Si todos mantienen su orden relativo entre A y B, el orden social entre ambas debe mantenerse."
+ },
+ {
+  "id": "18.10#2",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "¿Qué mecanismo explica el efecto de agenda del ejemplo?",
+  "a": "La relación mayoritaria es cíclica y el primer emparejamiento determina qué alternativa queda eliminada."
+ },
+ {
+  "id": "18.10#3",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "¿Qué falla si se elige a la vez volumen de gasto y reparto territorial?",
+  "a": "Puede faltar un eje común que ordene las alternativas con preferencias de pico único."
+ },
+ {
+  "id": "18.10#t0",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "Tres ideales de gasto son 20, 40 y 90. Con pico único, ¿cuál gana por pares?",
+  "a": "**40.** Es la mediana.",
+  "opciones": [
+   "40",
+   "50",
+   "90",
+   "20"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es la mediana.",
+   "Es la media.",
+   "Solo un ideal está en el extremo alto.",
+   "Dos votantes prefieren 40 a 20."
+  ]
+ },
+ {
+  "id": "18.10#t1",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "En el ciclo del ejemplo, ¿qué programa gana si se vota primero B frente a C?",
+  "a": "**A.** Vence a B en la final.",
+  "opciones": [
+   "B",
+   "C",
+   "A",
+   "Empatan los tres"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Gana la primera ronda.",
+   "Queda eliminado al principio.",
+   "Vence a B en la final.",
+   "Cada par tiene una mayoría."
+  ]
+ },
+ {
+  "id": "18.10#t2",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "¿Qué condición se relaja al admitir solo preferencias de pico único?",
+  "a": "**Dominio universal.** Se excluyen perfiles.",
+  "opciones": [
+   "Pareto",
+   "Ausencia de dictador",
+   "Transitividad social",
+   "Dominio universal"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La unanimidad puede respetarse.",
+   "Nadie recibe poder permanente.",
+   "Se busca recuperarla.",
+   "Se excluyen perfiles."
+  ]
+ },
+ {
+  "id": "18.10#t3",
+  "codigo": "18.10",
+  "bloque": 18,
+  "nivel": 3,
+  "titulo": "Elección pública, votante mediano y teorema de Arrow",
+  "q": "¿Qué requisito impide que una sola persona determine siempre el orden social según sus preferencias estrictas?",
+  "a": "**No dictadura.** Excluye ese poder individual.",
+  "opciones": [
+   "Completitud",
+   "No dictadura",
+   "Unanimidad",
+   "Transitividad"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Exige comparar alternativas.",
+   "Excluye ese poder individual.",
+   "Se refiere a acuerdos de todos.",
+   "Exige coherencia entre pares."
   ]
  },
  {
@@ -36822,6 +37070,130 @@ export default [
   ]
  },
  {
+  "id": "5.15#0",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "¿Puede un asunto ser material solo por impacto?",
+  "a": "Sí. Basta superar el criterio de una de las dos perspectivas."
+ },
+ {
+  "id": "5.15#1",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "¿Qué sucede al externalizar una flota?",
+  "a": "Puede pasar de emisiones directas a servicios de transporte adquiridos dentro del alcance 3. Revisa control y perímetro."
+ },
+ {
+  "id": "5.15#2",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "¿Cómo detectarías un efecto precio?",
+  "a": "Compara toneladas por unidad física y por ventas a precios constantes frente a la ratio nominal."
+ },
+ {
+  "id": "5.15#3",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "¿Qué evidencia pedirías para una cifra estimada?",
+  "a": "Dato de actividad, factor de emisión, versión, cobertura, incertidumbre y responsable de validarla."
+ },
+ {
+  "id": "5.15#t0",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "La actividad crece un 20 % y la intensidad baja un 10 %. ¿Cómo cambia la huella?",
+  "a": "**Sube un 8 %.** 1,20 por 0,90 da 1,08.",
+  "opciones": [
+   "Baja un 10 %",
+   "Sube un 10 %",
+   "Sube un 8 %",
+   "Permanece estable"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta el volumen.",
+   "El producto incluye un término cruzado.",
+   "1,20 por 0,90 da 1,08.",
+   "El crecimiento supera la mejora necesaria."
+  ]
+ },
+ {
+  "id": "5.15#t1",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "¿Dónde se clasifica la electricidad comprada y consumida?",
+  "a": "**Alcance 2.** Es energía adquirida.",
+  "opciones": [
+   "Alcance 2",
+   "Alcance 1 de la compradora",
+   "Solo alcance 3",
+   "Fuera del inventario"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es energía adquirida.",
+   "La generación tiene lugar fuera de su control en este caso.",
+   "Hay una categoría específica para la electricidad adquirida.",
+   "El consumo genera emisiones indirectas."
+  ]
+ },
+ {
+  "id": "5.15#t2",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "Un daño grave es material para una comunidad y aún no genera costes estimables. ¿Qué juicio procede?",
+  "a": "**Analizar el impacto.** La perspectiva de impacto tiene entidad propia.",
+  "opciones": [
+   "Omitirlo hasta el pago",
+   "Registrar una provisión automática",
+   "Descontarlo con el WACC",
+   "Analizar el impacto"
+  ],
+  "correcta": 3,
+  "porque": [
+   "El pago no determina la materialidad.",
+   "Hay que valorar la obligación.",
+   "No se ha estimado un flujo.",
+   "La perspectiva de impacto tiene entidad propia."
+  ]
+ },
+ {
+  "id": "5.15#t3",
+  "codigo": "5.15",
+  "bloque": 5,
+  "nivel": 3,
+  "titulo": "Información de sostenibilidad y doble materialidad",
+  "q": "¿Qué rompe la comparación interanual sin una conciliación?",
+  "a": "**Incorporar otra planta.** Cambia el perímetro.",
+  "opciones": [
+   "Mantener la unidad física",
+   "Incorporar otra planta",
+   "Conservar el mismo alcance",
+   "Identificar las estimaciones"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Ayuda a comparar.",
+   "Cambia el perímetro.",
+   "Mejora la consistencia.",
+   "Aumenta la trazabilidad."
+  ]
+ },
+ {
   "id": "6.01#0",
   "codigo": "6.01",
   "bloque": 6,
@@ -38152,6 +38524,130 @@ export default [
   ]
  },
  {
+  "id": "6.11#0",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "¿Cómo recuperas los cobros sin bajas ni anticipos?",
+  "a": "Ventas más saldo inicial de clientes menos saldo final, con impuestos y perímetro homogéneos."
+ },
+ {
+  "id": "6.11#1",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "¿Qué cambia al amortizar el principal?",
+  "a": "Bajan caja y deuda. El principal amortizado no es gasto financiero."
+ },
+ {
+  "id": "6.11#2",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "¿Qué mide el máximo de deuda dispuesta?",
+  "a": "La utilización punta bajo la frecuencia y política elegidas. Con cierres mensuales pueden faltar picos diarios."
+ },
+ {
+  "id": "6.11#3",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "¿Cómo evitas circularidad en los intereses?",
+  "a": "Establece si la disposición ocurre al cierre y calcula los intereses del mes sobre el saldo inicial en esa convención."
+ },
+ {
+  "id": "6.11#t0",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "Con caja previa de −25 y reserva de 10, ¿qué disposición hace falta?",
+  "a": "**35.** 10 menos −25.",
+  "opciones": [
+   "15",
+   "35",
+   "25",
+   "45"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Has restado la reserva.",
+   "10 menos −25.",
+   "Solo llegas a cero.",
+   "Has duplicado la reserva."
+  ]
+ },
+ {
+  "id": "6.11#t1",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "¿Qué partida consume caja sin reducir el resultado del mes por el mismo importe?",
+  "a": "**Devolución del principal.** Cancela deuda.",
+  "opciones": [
+   "Amortización contable",
+   "Venta a crédito",
+   "Deterioro de clientes",
+   "Devolución del principal"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es un gasto sin pago inmediato.",
+   "Genera un derecho.",
+   "Reduce el valor en libros.",
+   "Cancela deuda."
+  ]
+ },
+ {
+  "id": "6.11#t2",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "Una venta de 100 se cobra el mes siguiente. ¿Qué crece inicialmente?",
+  "a": "**Clientes.** Hay derecho de cobro.",
+  "opciones": [
+   "Clientes",
+   "Caja del mes",
+   "Deuda bancaria automáticamente",
+   "Compras del periodo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Hay derecho de cobro.",
+   "El pago se difiere.",
+   "Depende de la financiación.",
+   "Son una operación distinta."
+  ]
+ },
+ {
+  "id": "6.11#t3",
+  "codigo": "6.11",
+  "bloque": 6,
+  "nivel": 3,
+  "titulo": "Planificación financiera y presupuesto de tesorería",
+  "q": "Quedan 5 de línea y hacen falta 15 para la reserva. ¿Qué falta cubrir?",
+  "a": "**10.** 15 menos 5.",
+  "opciones": [
+   "5",
+   "15",
+   "10",
+   "20"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es lo disponible.",
+   "Es la necesidad bruta.",
+   "15 menos 5.",
+   "El límite disponible reduce la necesidad."
+  ]
+ },
+ {
   "id": "7.01#0",
   "codigo": "7.01",
   "bloque": 7,
@@ -39479,6 +39975,254 @@ export default [
    "Estabiliza los resultados contables del grupo, cierto. Pero el accionista no necesitaba pagar por eso.",
    "Basta con que no estén perfectamente correlacionados. El problema no es técnico: es que el servicio prestado no vale lo que cuesta.",
    "No de forma que le compense: el accionista puede diversificar comprando acciones de ambas, y mucho más barato que pagando una prima de control. La diversificación conglomeral es una de las justificaciones más habituales y peor fundadas: hace el trabajo que el inversor ya puede hacer solo, cobrándole una prima por ello."
+  ]
+ },
+ {
+  "id": "7.11#0",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "¿Qué ocurre con la factura si cae USD/EUR?",
+  "a": "Se necesitan más euros por cada dólar pendiente."
+ },
+ {
+  "id": "7.11#1",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "¿Cuál es la exposición residual en dólares?",
+  "a": "Con nominal y fecha ciertos es D por uno menos h."
+ },
+ {
+  "id": "7.11#2",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "¿Cuándo deja de ser suficiente compensar cobros y pagos?",
+  "a": "Cuando los fondos no están disponibles en la misma fecha o difieren moneda, entidad o certeza del flujo."
+ },
+ {
+  "id": "7.11#3",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "¿Un forward elimina todo riesgo empresarial?",
+  "a": "Solo fija el cambio de la parte contratada. Quedan riesgos de contraparte, liquidez y actividad."
+ },
+ {
+  "id": "7.11#t0",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "A 1,20 USD/EUR, ¿cuántos euros compran 120.000 USD?",
+  "a": "**100.000.** Divide 120.000 entre 1,20.",
+  "opciones": [
+   "144.000",
+   "120.000",
+   "96.000",
+   "100.000"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Has multiplicado.",
+   "Supones paridad.",
+   "Una variación porcentual no invierte el tipo.",
+   "Divide 120.000 entre 1,20."
+  ]
+ },
+ {
+  "id": "7.11#t1",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "Se cubre el 75 % de un pago neto de 80.000 USD. ¿Cuánto sigue abierto?",
+  "a": "**20.000 USD.** Queda una cuarta parte.",
+  "opciones": [
+   "60.000 USD",
+   "20.000 USD",
+   "80.000 USD",
+   "Cero dólares"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es lo cubierto.",
+   "Queda una cuarta parte.",
+   "Es el pago original.",
+   "La cobertura es parcial."
+  ]
+ },
+ {
+  "id": "7.11#t2",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "Con pago fijo y cobertura total perfectamente casada, ¿qué queda determinado?",
+  "a": "**El desembolso en euros.** Se pactan nominal, plazo y tipo.",
+  "opciones": [
+   "El contado futuro",
+   "Las ventas del año",
+   "El desembolso en euros",
+   "La solvencia del banco"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Continúa siendo incierto.",
+   "No dependen solo de la factura.",
+   "Se pactan nominal, plazo y tipo.",
+   "Queda riesgo de contraparte."
+  ]
+ },
+ {
+  "id": "7.11#t3",
+  "codigo": "7.11",
+  "bloque": 7,
+  "nivel": 3,
+  "titulo": "Riesgo de cambio y cobertura de divisas",
+  "q": "¿Qué instrumento permite renunciar al ejercicio si el contado mejora?",
+  "a": "**Opción comprada.** Confiere un derecho.",
+  "opciones": [
+   "Opción comprada",
+   "Forward de compra",
+   "Préstamo en dólares",
+   "Factura comercial en dólares"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Confiere un derecho.",
+   "Impone una obligación.",
+   "Genera una deuda.",
+   "Es la exposición original."
+  ]
+ },
+ {
+  "id": "7.12#0",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Qué hace valiosa la espera?",
+  "a": "Aprender antes de comprometer recursos irreversibles y conservar el derecho de actuar."
+ },
+ {
+  "id": "7.12#1",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Es q la frecuencia observada del estado alto?",
+  "a": "Se deduce de precios y ausencia de arbitraje bajo replicación."
+ },
+ {
+  "id": "7.12#2",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Qué ocurre si V supera a K en todos los estados?",
+  "a": "Si la fecha es idéntica, el derecho y la obligación de invertir generan los mismos flujos."
+ },
+ {
+  "id": "7.12#3",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Qué limita la aplicación a una tecnología sin mercado?",
+  "a": "La dificultad de replicar su riesgo y estimar el valor subyacente."
+ },
+ {
+  "id": "7.12#t0",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "Con V de 80 y K de 110, ¿qué paga el derecho al vencimiento?",
+  "a": "**0.** Se deja vencer.",
+  "opciones": [
+   "−30",
+   "30",
+   "0",
+   "80"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Sería la obligación.",
+   "Es la pérdida evitada.",
+   "Se deja vencer.",
+   "Falta pagar K."
+  ]
+ },
+ {
+  "id": "7.12#t1",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Qué cartera replica 30 en el estado alto y cero en el bajo del ejemplo?",
+  "a": "**Medio activo y deuda de 40 al vencimiento.** Entrega 70−40 o 40−40.",
+  "opciones": [
+   "Medio activo y deuda de 40 al vencimiento",
+   "Un activo y deuda de 40 al vencimiento",
+   "Medio activo sin financiación adicional",
+   "Una unidad y deuda de 110 al vencimiento"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Entrega 70−40 o 40−40.",
+   "El pago bajo sería 40.",
+   "Paga 70 o 40.",
+   "En la rama baja pierde 30."
+  ]
+ },
+ {
+  "id": "7.12#t2",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Qué exige comparar la espera con invertir hoy?",
+  "a": "**Incluir flujos sacrificados.** Esperar puede costar ventas.",
+  "opciones": [
+   "Suponer que esperar siempre gana",
+   "Omitir ingresos del primer año",
+   "Sumar a ambos el mismo rescate",
+   "Incluir flujos sacrificados"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Puede haber costes de demora.",
+   "Cambian entre estrategias.",
+   "Depende de la decisión.",
+   "Esperar puede costar ventas."
+  ]
+ },
+ {
+  "id": "7.12#t3",
+  "codigo": "7.12",
+  "bloque": 7,
+  "nivel": 4,
+  "titulo": "Opciones reales y decisiones de inversión",
+  "q": "¿Qué magnitud se descuenta al tipo sin riesgo en el árbol replicable?",
+  "a": "**La esperanza neutral al riesgo.** Utiliza probabilidades de valoración.",
+  "opciones": [
+   "La esperanza física sin ajuste",
+   "La esperanza neutral al riesgo",
+   "El mejor pago disponible",
+   "El coste ya desembolsado"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Falta valorar el riesgo.",
+   "Utiliza probabilidades de valoración.",
+   "Ignora el estado bajo.",
+   "Es un coste hundido."
   ]
  },
  {

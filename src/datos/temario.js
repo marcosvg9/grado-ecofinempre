@@ -113,6 +113,7 @@ export const BLOQUES = [
       { t: "Subvenciones, donaciones y legados. Inversiones inmobiliarias", n: 2, k: "Una subvención no es un ingreso del año en que llega: se imputa al ritmo del gasto que financia, y hasta entonces vive en el patrimonio neto.", b: "PGC, normas de registro y valoración 14.ª y 18.ª" },
       { t: "Patrimonio neto y operaciones de capital", n: 2, k: "Ampliar, reducir y recomprar capital no pasa por la cuenta de resultados: son operaciones con el socio, no con el mercado.", b: "PGC, grupo 1; TRLSC" },
       { t: "Cuentas a cobrar, a pagar y de personal", n: 2, k: "El grueso del balance de una empresa mediana son clientes, proveedores y nóminas pendientes. Lo más rutinario es lo que más veces se contabiliza mal.", b: "PGC, grupos 4 y 64" },
+      { t: "Información de sostenibilidad y doble materialidad", n: 3, k: "El impacto sobre el entorno y la exposición financiera de la empresa requieren evidencias distintas.", b: "NEIS 1 y NEIS E1" },
     ],
   },
   {
@@ -131,6 +132,7 @@ export const BLOQUES = [
       { t: "Análisis del estado de flujos de efectivo", n: 3, k: "El beneficio es una opinión, la caja es un hecho. Las tres secciones cuentan de dónde sale el dinero.", b: "Archel Domench et al., Estados contables" },
       { t: "Calidad del resultado y contabilidad creativa", n: 4, k: "Los devengos discrecionales son la señal de alerta. Beneficio sin caja durante años rara vez acaba bien.", b: "Amat, Contabilidad creativa" },
       { t: "Consolidación de estados financieros y grupos", n: 4, k: "Eliminar operaciones internas y reconocer socios externos para que el grupo se lea como una sola entidad.", b: "Normas para la Formulación de Cuentas Anuales Consolidadas" },
+      { t: "Planificación financiera y presupuesto de tesorería", n: 3, k: "La financiación necesaria depende del calendario de cobros, pagos y vencimientos.", b: "Brealey, Myers y Allen, Principios de finanzas corporativas" },
     ],
   },
   {
@@ -149,6 +151,8 @@ export const BLOQUES = [
       { t: "Gestión del circulante y necesidades operativas de fondos", n: 2, k: "Crecer consume caja. Muchas empresas rentables quiebran por esto.", b: "Faus, Finanzas operativas" },
       { t: "Valoración de empresas: descuento de flujos y múltiplos", n: 3, k: "El valor terminal suele ser dos tercios del resultado. Ahí se concentran todos los supuestos frágiles.", b: "Damodaran, Valuation" },
       { t: "Fusiones, adquisiciones y creación de valor", n: 4, k: "Las sinergias prometidas se materializan menos de la mitad de las veces. El precio pagado decide el desenlace.", b: "Damodaran, Investment Valuation" },
+      { t: "Riesgo de cambio y cobertura de divisas", n: 3, k: "Una cobertura se diseña sobre el flujo neto por moneda y vencimiento.", b: "BCE y Hull, Introducción a los mercados de futuros y opciones" },
+      { t: "Opciones reales y decisiones de inversión", n: 4, k: "La posibilidad de esperar o abandonar cambia los flujos que deben valorarse.", b: "Damodaran, Real Options" },
     ],
   },
   {
@@ -355,6 +359,8 @@ export const BLOQUES = [
       { t: "Sistema de financiación de las Comunidades Autónomas", n: 3, k: "Tributos cedidos, participación en los grandes impuestos y fondos de nivelación. Su complejidad no es accidental: reparte dinero entre territorios.", b: "Ley 22/2009 de financiación autonómica" },
       { t: "Haciendas locales: recursos y suficiencia", n: 2, k: "El IBI sostiene a los ayuntamientos, y es el impuesto más visible y peor recibido del sistema. Esa tensión define la hacienda local.", b: "RDLeg 2/2004 de Haciendas Locales" },
       { t: "Control y fiscalización: IGAE, Tribunal de Cuentas y AIReF", n: 3, k: "Tres controles distintos: uno interno y previo, otro externo y posterior, y un tercero que vigila las previsiones antes de que se voten.", b: "Ley 47/2003; LO 6/2013" },
+      { t: "Contabilidad pública y conciliación con el SEC", n: 3, k: "El presupuesto, el resultado patrimonial y el saldo B.9 responden a preguntas diferentes.", b: "PGCP e IGAE" },
+      { t: "Elección pública, votante mediano y teorema de Arrow", n: 3, k: "Las reglas y el dominio de preferencias determinan qué decisiones colectivas son posibles.", b: "Black y Arrow, teoría de la elección social" },
     ],
   },
   {

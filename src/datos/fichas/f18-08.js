@@ -1,6 +1,7 @@
 /* Ficha 18.08 — Control y fiscalización: IGAE, Tribunal de Cuentas y AIReF. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.08",
   titulo: "Control y fiscalización: IGAE, Tribunal de Cuentas y AIReF",
   nivel: 3,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});

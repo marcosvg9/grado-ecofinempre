@@ -1,6 +1,7 @@
 /* Ficha 5.09 — Impuesto sobre beneficios y diferencias temporarias. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.09",
   titulo: "Impuesto sobre beneficios y diferencias temporarias",
   nivel: 3,
@@ -251,4 +252,4 @@ export default {
       ],
     },
   ],
-};
+});

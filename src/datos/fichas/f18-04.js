@@ -1,6 +1,7 @@
 /* Ficha 18.04 — Estabilidad presupuestaria y reglas fiscales. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.04",
   titulo: "Estabilidad presupuestaria y reglas fiscales",
   nivel: 3,
@@ -243,4 +244,4 @@ export default {
       ],
     },
   ],
-};
+});

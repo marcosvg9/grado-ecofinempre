@@ -1,6 +1,7 @@
 /* Ficha 9.05 — Diseno organizativo y estructuras. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.05",
   titulo: "Diseño organizativo y estructuras",
   nivel: 2,
@@ -258,4 +259,4 @@ export default {
       ],
     },
   ],
-};
+});

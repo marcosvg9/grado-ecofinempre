@@ -1,6 +1,7 @@
 /* Ficha 6.09 — Calidad del resultado y contabilidad creativa. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.09",
   titulo: "Calidad del resultado y contabilidad creativa",
   nivel: 4,
@@ -250,4 +251,4 @@ export default {
       ],
     },
   ],
-};
+});

@@ -21,7 +21,7 @@ const anuales=[2023,2024,2025].map(a=>{
 const [,saldo,sp,ratio,primario,objetivo,deuda]=anuales.at(-1);
 const fiscal={
   numero:"08",titulo:"¿Qué saldo primario estabilizaría la deuda?",area:"Política fiscal",
-  fichas:["3.11","12.09","13.10"],
+  fichas:["3.11","12.09","13.10","18.01","18.04","18.09"],
   encargo:"La oficina presupuestaria te pide separar la mejora del saldo de las Administraciones Públicas del efecto de los intereses. Redacta una nota que distinga el cierre histórico de una prueba de tensión a un año.",
   decision:"Con los dos primeros años, elige qué indicador usarías para comparar el esfuerzo presupuestario. Explica qué parte del ciclo económico podría confundir tu lectura.",
   opciones:["Saldo nominal en millones","B.9 sobre el PIB","Saldo primario sobre el PIB"],

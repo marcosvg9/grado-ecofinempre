@@ -1,6 +1,7 @@
 /* Ficha 18.02 — Los Presupuestos Generales del Estado: el ciclo. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.02",
   titulo: "Los Presupuestos Generales del Estado: el ciclo",
   nivel: 2,
@@ -246,4 +247,4 @@ export default {
       ],
     },
   ],
-};
+});

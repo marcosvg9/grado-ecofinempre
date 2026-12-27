@@ -31,7 +31,7 @@ function Simulacion({modelo,nombre}){
         onChange={e=>cambiar(Number(e.target.value))}/>
     </label>
     {nombre==="12.11" ? <Matriz bonos={x}/> :
-      (modelos[nombre] || modelos4[nombre] || modelo.esSEC) && <Curva modelo={modelo} x={x} indice={indicadores[nombre] ?? 0}/>}
+      (modelos[nombre] || modelos4[nombre] || modelo.esSEC) && <Curva modelo={modelo} unidad={unidad} x={x} indice={indicadores[nombre] ?? 0}/>}
     <div aria-live="polite">
       <dl>{modelo.calcular(x).map((v,i)=><div key={i}>
         <dt>{modelo.etiquetas[i]}</dt>
@@ -62,13 +62,13 @@ function Matriz({bonos}){
 const indicadores={"10.15":1,"4.12":1,"3.12":1,"3.13":1,"13.11":2};
 const numero=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
 const eje=n=>Math.abs(n)>=100000?n.toLocaleString("es-ES",{notation:"compact",maximumFractionDigits:1}):numero(n);
-function Curva({modelo,x,indice}){
-  const {min,max,calcular,control,unidad,etiquetas}=modelo;
+function Curva({modelo,unidad,x,indice}){
+  const {min,max,calcular,control,etiquetas}=modelo;
   const serie=React.useMemo(()=>{
     const puntos=Array.from({length:max-min+1},(_,i)=>calcular(min+i)[indice]);
     const bajo=Math.min(...puntos),alto=Math.max(...puntos);
     const X=t=>58+284*(t-min)/(max-min);
-    const Y=v=>15+102*(alto-v)/(alto-bajo||1);
+    const Y=v=>alto===bajo?66:15+102*(alto-v)/(alto-bajo);
     const linea=puntos.map((v,i)=>X(min+i)+","+Y(v)).join(" ");
     return {bajo,alto,X,Y,linea};
   },[min,max,calcular,indice]);
@@ -77,7 +77,7 @@ function Curva({modelo,x,indice}){
   return <figure className="curvaCurso">
     <figcaption>{etiquetas[indice]} según {control.toLowerCase()}</figcaption>
     <svg viewBox="0 0 355 149" role="img" aria-label={etiquetas[indice]+" para "+x+" "+unidad+" · "+numero(y)}>
-      {[alto,bajo].map(v=><g key={v}>
+      {(alto===bajo?[alto]:[alto,bajo]).map(v=><g key={v}>
         <text x="50" y={Y(v)+4} textAnchor="end">{eje(v)}</text>
         <path d={"M58 "+Y(v)+" H342"} stroke="currentColor" opacity=".28"/>
       </g>)}

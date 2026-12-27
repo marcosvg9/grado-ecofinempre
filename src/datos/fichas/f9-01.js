@@ -1,6 +1,7 @@
 /* Ficha 9.01 — La empresa: formas juridicas y gobierno corporativo. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.01",
   titulo: "La empresa: formas jurídicas y gobierno corporativo",
   nivel: 1,
@@ -252,4 +253,4 @@ export default {
       ],
     },
   ],
-};
+});

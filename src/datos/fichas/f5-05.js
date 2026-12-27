@@ -23,7 +23,8 @@ const OPERACIONES = [
   { fecha: "31 dic", texto: "Deterioro: el valor neto realizable de las 80 unidades ha caído a 22 €/ud, es decir 1.760 €.", porque: "El valor contable (2.220 €) supera al valor neto realizable (1.760 €). La diferencia se reconoce como pérdida.", ajuste: true, lineas: [["693", 460, 0], ["393", 0, 460]] },
 ];
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.05",
   titulo: "Existencias y coste de ventas",
   nivel: 2,
@@ -275,4 +276,4 @@ export default {
       ],
     },
   ],
-};
+});

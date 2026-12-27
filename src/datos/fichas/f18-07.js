@@ -1,6 +1,7 @@
 /* Ficha 18.07 — Haciendas locales: recursos y suficiencia. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.07",
   titulo: "Haciendas locales: recursos y suficiencia",
   nivel: 2,
@@ -253,4 +254,4 @@ export default {
       ],
     },
   ],
-};
+});

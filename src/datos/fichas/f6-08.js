@@ -1,7 +1,8 @@
 /* Ficha 6.08 — Analisis del estado de flujos de efectivo.
    Cierra el caso Distribuciones Arlanza iniciado en 6.06. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.08",
   titulo: "Análisis del estado de flujos de efectivo",
   nivel: 3,
@@ -268,4 +269,4 @@ export default {
       ],
     },
   ],
-};
+});

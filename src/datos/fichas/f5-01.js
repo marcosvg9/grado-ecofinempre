@@ -1,6 +1,7 @@
 /* Ficha 5.01 — Patrimonio, masas patrimoniales y ecuación fundamental. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.01",
   titulo: "Patrimonio, masas patrimoniales y ecuación fundamental",
   nivel: 1,
@@ -254,4 +255,4 @@ export default {
       ],
     },
   ],
-};
+});

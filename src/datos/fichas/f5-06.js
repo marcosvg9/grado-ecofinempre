@@ -1,6 +1,7 @@
 /* Ficha 5.06 — Inmovilizado material e intangible: amortización y deterioro. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.06",
   titulo: "Inmovilizado material e intangible: amortización y deterioro",
   nivel: 2,
@@ -252,4 +253,4 @@ export default {
       ],
     },
   ],
-};
+});

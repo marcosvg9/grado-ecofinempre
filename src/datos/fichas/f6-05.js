@@ -1,6 +1,7 @@
 /* Ficha 6.05 — Presupuestación y control por desviaciones. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.05",
   titulo: "Presupuestación y control por desviaciones",
   nivel: 3,
@@ -251,4 +252,4 @@ export default {
       ],
     },
   ],
-};
+});

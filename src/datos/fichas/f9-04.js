@@ -1,6 +1,7 @@
 /* Ficha 9.04 — Estrategias competitivas y corporativas. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.04",
   titulo: "Estrategias competitivas y corporativas",
   nivel: 2,
@@ -249,4 +250,4 @@ export default {
       ],
     },
   ],
-};
+});

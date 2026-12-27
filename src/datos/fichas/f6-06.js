@@ -1,7 +1,8 @@
 /* Ficha 6.06 — Analisis patrimonial y de liquidez.
    Usa el caso Distribuciones Arlanza, compartido con 6.07 y 6.08. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "6.06",
   titulo: "Análisis patrimonial y de liquidez",
   nivel: 2,
@@ -255,4 +256,4 @@ export default {
       ],
     },
   ],
-};
+});

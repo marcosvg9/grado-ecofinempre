@@ -1,6 +1,7 @@
 /* Ficha 18.05 — Presupuestos autonómicos y locales. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "18.05",
   titulo: "Presupuestos autonómicos y locales",
   nivel: 2,
@@ -242,4 +243,4 @@ export default {
       ],
     },
   ],
-};
+});

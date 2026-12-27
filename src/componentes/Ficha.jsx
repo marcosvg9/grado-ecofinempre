@@ -41,11 +41,11 @@ export default function Ficha({ ficha, borradores, redactar, sinGuardar, rutaPer
         </p>
       )}
 
-      {["3.11","12.09","13.10"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/fiscal"><span>Proyecto profesional 08</span><b>Política fiscal →</b></a>}
+      {["3.11","12.09","13.10","18.01","18.04","18.09"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/fiscal"><span>Proyecto profesional 08</span><b>Política fiscal →</b></a>}
       {["7.02","8.10","28.02","28.03","28.05"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/vivienda"><span>Proyecto profesional 09</span><b>Crisis inmobiliaria →</b></a>}
       {["10.02","10.15","21.05","31.01","31.02","31.05","31.06","31.10"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/registros"><span>Proyecto profesional 10</span><b>Registros y encuestas →</b></a>}
-      {["2.10","7.03","29.01","29.03","29.04","29.07"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/energia"><span>Proyecto profesional 05</span><b>Transición energética →</b></a>}
-      {["5.10","7.04","7.05","7.08","7.09","8.04"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/valoracion"><span>Proyecto profesional 06</span><b>Valoración de Inditex →</b></a>}
+      {["2.10","5.15","7.03","7.12","29.01","29.03","29.04","29.07"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/energia"><span>Proyecto profesional 05</span><b>Transición energética →</b></a>}
+      {["5.10","6.08","6.11","7.04","7.05","7.08","7.09","8.04","9.03"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/valoracion"><span>Proyecto profesional 06</span><b>Valoración de Inditex →</b></a>}
       {["4.06","8.05","8.10","16.05","16.08","26.01","26.03","26.04"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/cartera"><span>Proyecto profesional 07</span><b>Gestión de carteras →</b></a>}
       {["4.05","10.10","15.08","15.12","23.11"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/prevision"><span>Proyecto profesional 02</span><b>¿Compensa esperar al IPI? →</b></a>}
       {["10.02","10.15","20.04","21.05"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/reforma"><span>Proyecto profesional 03</span><b>Evaluar la temporalidad →</b></a>}

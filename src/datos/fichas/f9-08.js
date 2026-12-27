@@ -1,6 +1,7 @@
 /* Ficha 9.08 — Marketing mix y politica de precios. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "9.08",
   titulo: "Marketing mix y política de precios",
   nivel: 2,
@@ -248,4 +249,4 @@ export default {
       ],
     },
   ],
-};
+});

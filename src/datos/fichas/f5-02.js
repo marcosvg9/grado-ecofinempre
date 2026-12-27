@@ -28,7 +28,8 @@ const OPERACIONES = [
   { fecha: "31 dic", texto: "Ajuste de cierre: quedan 3.000 € de mercaderías en almacén sin vender.", porque: "Lo comprado y no vendido no es gasto del año: se activa y corrige a la baja el consumo del ejercicio.", ajuste: true, lineas: [["300", 3000, 0], ["610", 0, 3000]] },
 ];
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.02",
   titulo: "La partida doble y el ciclo contable",
   nivel: 1,
@@ -277,4 +278,4 @@ export default {
       ],
     },
   ],
-};
+});

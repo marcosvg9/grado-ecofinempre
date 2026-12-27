@@ -1,6 +1,7 @@
 /* Ficha 5.03 — El PGC español: estructura y marco conceptual. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.03",
   titulo: "El PGC español: estructura y marco conceptual",
   nivel: 1,
@@ -249,4 +250,4 @@ export default {
       ],
     },
   ],
-};
+});

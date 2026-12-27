@@ -1,6 +1,7 @@
 /* Ficha 5.12 — Subvenciones, donaciones y legados. Inversiones inmobiliarias. */
 
-export default {
+import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
+export default ampliarEmpresa({
   codigo: "5.12",
   titulo: "Subvenciones, donaciones y legados. Inversiones inmobiliarias",
   nivel: 2,
@@ -245,4 +246,4 @@ export default {
       ],
     },
   ],
-};
+});
