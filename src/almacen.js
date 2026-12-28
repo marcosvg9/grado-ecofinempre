@@ -1,3 +1,4 @@
+import {validaModelo} from "./nowcasting.js";
 import {archivo} from "./avanzado/mesaPIB.js";
 import {validarMedios} from "./multimedia.js";
 import {validarCasos} from "./competencias.js";
@@ -19,12 +20,15 @@ const CLAVE = "grado-autodidacta:v1";
 const fechasArchivo=new Set(archivo.flatMap(f=>[f.fechaICM,f.fechaIPI,f.fechaAvance,f.fechaPosterior]));
 function validarInvestigacion(id,x){
   if(typeof x!=="string"||!x.length||x.length>2000)return false;
-  const m=/^inv-(minimo|formacion|pib)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
+  const prefijo="inv-nowcasting-prevision-";
+  if(id.startsWith(prefijo))return validaModelo(id.slice(prefijo.length))&&/^-?\d{1,2}(?:\.\d{1,4})?$/.test(x);
+  const m=/^inv-(minimo|formacion|pib|nowcasting)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
   if(!m)return false;
   const [,caso,campo]=m;
   if(campo.startsWith("nota"))return true;
   if(campo.startsWith("valor"))return x.length<=24;
   if(campo==="lista")return /^[01]{4}$/.test(x);
+  if(caso==="nowcasting")return validaModelo(x);
   if(caso==="minimo")return /^(panel|cero|disponibles)\|(?:[05]|[1-9][05]|100)$/.test(x);
   if(caso==="formacion")return /^(re74|re75|re78|cambio)\|(comun|separada)$/.test(x);
   return fechasArchivo.has(x.slice(0,10))&&/^\d{4}-\d{2}-\d{2}\|[3-6]$/.test(x);

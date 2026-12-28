@@ -102,6 +102,20 @@ export const estudios={
     extension:"Contrasta los niveles de 1978 con el cambio desde 1975. ¿Cuánto varía la diferencia y qué ocurre con su precisión? Propón un ajuste por ingresos previos que no fuerce un coeficiente de uno.",
     amenaza:"La comparación experimental se limita a la submuestra RE74. Una diferencia previa pequeña no acredita por sí sola el equilibrio de todas las covariables. Para reproducir el emparejamiento observacional se necesitarían otras muestras y variables."
   },
+  nowcasting:{
+    titulo:"Nowcasting del PIB español",tipo:"Frecuencias mixtas · U-MIDAS",muestra:"23 avances y un trimestre abierto",
+    encargo:"¿Merece la pena esperar al segundo mes de industria y comercio para anticipar el avance del PIB?",
+    referencia:"Aplicación docente a España basada en Foroni, Marcellino y Schumacher (2011). El objetivo es la primera tasa trimestral publicada por el INE.",
+    fuentes:[["Documento sobre U-MIDAS","https://www.bundesbank.de/en/publications/research/discussion-papers/u-midas-midas-regressions-with-unrestricted-lag-polynomials-703636"],["Comparación de métodos","https://doi.org/10.1016/j.ijforecast.2013.01.010"]],
+    fichas:["15.12","23.09","23.11","23.12"],proyecto:["#/laboratorio/investigacion/pib","Estudiar la revisión posterior del PIB"],
+    diccionario:"El PIB mide la variación intertrimestral en volumen. El ICM recoge las ventas minoristas a precios constantes y el IPI, la producción industrial. Ambos entran como tasas mensuales. Todas las tasas están ajustadas de estacionalidad y calendario y se expresan en %. Los números 1 y 2 indican el mes dentro del trimestre.",
+    instrucciones:"Usa 2023T4 como ejemplo previo. En octubre, el ICM cayó un 0,2 % y el IPI un 0,5 %. En noviembre, el ICM aumentó un 0,9 % y el IPI un 1,0 %. Calcula la media aritmética de las dos tasas de cada indicador, sin encadenarlas.",
+    preguntas:["¿Qué señal media da el ICM en %?","¿Qué señal media da el IPI en %?"],
+    respuestas:[0.35,0.25],
+    solucion:"Comercio da (−0,2 + 0,9) / 2 = 0,35 %. Industria da (−0,5 + 1,0) / 2 = 0,25 %. Estas medias resumen la señal mensual. Para calcular la tasa trimestral del índice necesitarías los niveles de los dos trimestres completos.",
+    extension:"Fija el corte y compara los errores de la ventana móvil y la expansiva. Repite con λ = 0 y λ = 10. Explica qué resultado cambia al perder los trimestres atípicos de 2021 y define cómo comprobarías tu regla con nuevos avances.",
+    amenaza:"El archivo conserva primeras publicaciones redondeadas, con cambios de base y trimestres de recuperación excepcionales. La evaluación es corta. Elegir λ o la ventana después de ver los errores puede sobreajustar la comparación. Las aportaciones son predictivas y no identifican causalidad."
+  },
   pib:{
     titulo:"El PIB tal como se publicó",tipo:"Aplicación española · Datos en tiempo real",muestra:"11 trimestres · 44 publicaciones",
     encargo:"Cuando se publica el avance del PIB, ¿mejora la previsión de la segunda entrega si sumas la revisión media conocida hasta ese día?",

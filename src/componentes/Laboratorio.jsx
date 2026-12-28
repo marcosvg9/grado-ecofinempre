@@ -40,7 +40,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <p className="eyebrow">Aprendizaje aplicado · {dominados} de {CASOS.length} casos dominados</p>
     <h1 className="titular">Laboratorio</h1>
     <p className="lede">Experimenta con los datos y resuelve un caso nuevo. Para dominarlo, acierta sin ayuda dos veces con al menos tres días de separación.</p>
-    <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Replica dos estudios de economía laboral y reconstruye el PIB disponible en cada fecha.</span><strong>3<small>estudios</small></strong></a>
+    <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Replica dos estudios laborales, anticipa el PIB con datos mensuales y analiza sus revisiones.</span><strong>4<small>estudios</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/simulaciones"><span><b>Simulaciones profesionales →</b>Decide con información incompleta en tesorería, carteras, evaluación de políticas y política monetaria.</span><strong>4<small>simulaciones</small></strong></a>
     <a className="portadaDatos" href="#/proyectos"><span><b>Proyectos profesionales →</b>Prepara informes reproducibles sobre economía, empresa y finanzas.</span><strong>10<small>proyectos</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/datos">

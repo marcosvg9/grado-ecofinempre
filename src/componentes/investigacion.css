@@ -45,3 +45,27 @@
  .invBarras>div>div {grid-row:2;grid-column:span 2}
  .invPregunta {font-size:20px}
 }
+
+.invMeses {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.invMeses>div {padding:12px;border-radius:10px;background:#eff5f1}
+.invMeses small,.invMeses a,.invMeses span {display:block}
+.invMeses a {font-size:19px;text-decoration:none}
+.invMeses a small {font-size:13px;text-decoration:underline}
+.invMeses span {color:var(--tinta2);font-size:14px}
+.invJuicio {margin:20px 0;background:#f7f4ec;padding:16px;border-radius:12px}
+.invJuicio h3 {margin-top:0}
+.invJuicio label {display:block;margin:10px 0;font-weight:600}
+.invJuicio input {width:105px;border:1px solid #90ab9f;color:var(--tinta);font:16px var(--sans);background:white;padding:9px;border-radius:8px;margin:5px}
+.invErrores {margin:18px 0}
+.invErrores>div {display:grid;grid-template-columns:150px 1fr 100px;align-items:center;font-size:14px;gap:12px;margin:12px 0}
+.invErrores>div>div {background:#e8efeb;border-radius:4px}
+.invErrores i {display:block;height:14px;border-radius:4px;background:#26776b}
+.invErrores b {font:14px var(--mono);text-align:right}
+.invErrores>div:last-child i {background:#9e5728}
+@media(max-width:670px){
+ .invMeses {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .invErrores>div {grid-template-columns:1fr auto;gap:6px}
+ .invErrores>div>div {grid-row:2;grid-column:span 2}
+ .invModelo .mmFila {flex-wrap:wrap;gap:6px}
+ .invModelo .mmFila button {font-size:13px;padding:8px}
+}

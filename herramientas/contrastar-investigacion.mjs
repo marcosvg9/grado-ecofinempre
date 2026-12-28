@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {empleo,ingresos,fechas,revisiones} from "../src/investigacion.js";
 import {programas} from "../src/replicaInvestigacion.js";
 
+import {nowcast,objetivos,opciones} from "../src/nowcasting.js";
 const bloques=[];
 for(const modo of ["panel","cero","disponibles"])for(let i=0;i<=100;i+=5){
   const r=empleo(i/100,modo);
@@ -16,8 +17,16 @@ for(const f of fechas)for(let i=3;i<=6;i++){
   const r=revisiones(f,i);
   bloques.push([programas.pib(f,i),[r.pares.length,r.promedio,r.evaluacion.length,r.mae0,r.mae1]]);
 }
+for(const t of objetivos)for(const k of opciones(t).keys())for(const w of [0,8])for(const l of [0,1,10]){
+  const r=nowcast(t,k,w,l);
+  const esperado=r.rondas.flatMap(a=>a.pred.flatMap((v,i)=>{
+    const {sesgo,mae,rmse}=a.errores[i];
+    return [v,sesgo,mae,rmse];
+  }));
+  bloques.push([programas.nowcasting(t,k,w,l),esperado]);
+}
 for(const [ext,cmd,args] of [["py","python3",["-"]],["R","Rscript",["--vanilla","-"]]]){
-  const res=spawnSync(cmd,args,{input:bloques.map(([p])=>p[ext]).join("\n"),encoding:"utf8"});
+  const res=spawnSync(cmd,args,{input:bloques.map(([p])=>p[ext]).join("\n"),encoding:"utf8",maxBuffer:8*1024*1024});
   assert.equal(res.status,0,res.error?.message||res.stderr.slice(-600));
   const filas=res.stdout.trim().split(/\r?\n/);
   assert.equal(filas.length,bloques.length*2);

@@ -48,7 +48,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(Laboratorio,{id:"datos/comite",borradores:{"comite-votos":"mmm"}}),/Empate con el tipo constante/);
   const indiceInv=render(Investigacion,{});
   assert.ok(render(Laboratorio).includes("#/laboratorio/investigacion"));
-  for(const id of ["minimo","formacion","pib"]){
+  for(const id of ["minimo","formacion","pib","nowcasting"]){
     assert.ok(indiceInv.includes("#/laboratorio/investigacion/"+id));
     const pagina=render(Investigacion,{id});
     for(const sufijo of [".py",".R",".csv"])assert.ok(pagina.includes("investigacion-"+id+sufijo));
@@ -56,6 +56,10 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   }
   const corte=render(Investigacion,{id:"pib",borradores:{"inv-pib-modelo":"2026-10-30|4"}});
   assert.ok(corte.includes("avCNTR3T26.htm")&&!corte.includes("/CNTR3T26.htm"));
+  const temprana=render(Investigacion,{id:"nowcasting",borradores:{"inv-nowcasting-modelo":"2024T2|0|8|0"}});
+  assert.ok(temprana.includes("ICM0424.htm")&&!temprana.includes("ICM0524.htm")&&!temprana.includes("avCNTR2T24")&&!temprana.includes("2026-10-06"));
+  const retoPib=render(Investigacion,{id:"nowcasting",borradores:{"inv-nowcasting-prevision-2026T3|2|0|1":"0.4"}});
+  assert.ok(retoPib.includes("avCNTR3T26.htm")&&retoPib.includes("0,200 pp"));
   const indiceSim=render(Simulaciones,{});
   assert.ok(render(Laboratorio).includes("#/laboratorio/simulaciones"));
   for(const id of ["tesoreria","cartera","politicas"]){

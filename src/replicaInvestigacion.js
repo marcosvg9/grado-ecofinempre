@@ -1,3 +1,4 @@
+import {replicaNowcasting} from "./replicaNowcasting.js";
 import {programa} from "./avanzado/programa.js";
 import {estudios,empleo,ingresos,revisiones} from "./investigacion.js";
 
@@ -102,4 +103,4 @@ for (i in seq_along(r)) {
 promedio <- function(x) if (length(x)) mean(x) else NA_real_
 cat(length(r),promedio(r),length(e0),promedio(e0),promedio(e1),"\\n")`);
 }
-export const programas={minimo:card,formacion:dw,pib};
+export const programas={minimo:card,formacion:dw,pib,nowcasting:replicaNowcasting};
