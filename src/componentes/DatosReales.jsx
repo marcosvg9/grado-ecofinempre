@@ -7,6 +7,8 @@ import {fmt,numero} from "../practica.js";
 import {TEMAS} from "../datos/temario.js";
 import {Descargar} from "./Controles.jsx";
 
+const Ediciones=React.lazy(()=>import("./Ediciones.jsx"));
+const TallerSQL=React.lazy(()=>import("./TallerSQL.jsx"));
 const inicio="#/laboratorio/datos";
 const orden=t=>String(t.orden).padStart(2,"0");
 const enlace=t=>inicio+"/"+t.id;
@@ -63,6 +65,8 @@ function Catalogo({historial}){
     </div>
     <a className="accesoMedios" href="#/laboratorio/datos/cierre">Cierre trimestral · Consultar el INE y preparar una nota para dirección →</a>
     <div className="magOfertas">
+      <a href={inicio+"/ediciones"}><small>CNTR · Ediciones y control de calidad</small><strong>Qué sabíamos ese día →</strong>Anticipa el dato y explica las revisiones de ocho series.</a>
+      <a href={inicio+"/sql"}><small>SQL y visualización</small><strong>La fila que cambia el total →</strong>Audita dos tablas, comprueba el agregado y descarga tu gráfico.</a>
       <a href="#/laboratorio/datos/europa"><small>Series oficiales · 3 fuentes</small><strong>Panel europeo →</strong>Compara el PIB y los tipos de interés por fecha.</a>
       <a href="#/laboratorio/datos/comite"><small>Simulación · 3 reuniones</small><strong>Comité monetario →</strong>Vota, recibe nuevos datos y defiende tu decisión.</a>
     </div>
@@ -242,6 +246,10 @@ function Taller({t,h,guardar}){
 export default function DatosReales({borradores,redactar,id,historial,guardar}){
   if(id==="europa")return <PanelEuropeo/>;
   if(id==="comite")return <Comite borradores={borradores} redactar={redactar}/>;
+  if(id==="ediciones"||id==="sql"){
+    const TallerDatos=id==="ediciones"?Ediciones:TallerSQL;
+    return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><TallerDatos borradores={borradores} redactar={redactar}/></React.Suspense>;
+  }
   if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;
   return Object.hasOwn(TALLER,id)?<Taller key={id} t={TALLER[id]} h={historial[id]} guardar={guardar}/>:<Catalogo historial={historial}/>;
 }

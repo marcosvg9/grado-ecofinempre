@@ -129,6 +129,7 @@ export default function Cierre({borradores={},redactar}){
       </div>
       <p role="status">{mensaje}</p>
     </section>
+    <a className="accesoMedios" href={inicio+"/ediciones"}>Auditar ocho series y explicar las revisiones por fecha →</a>
     <FichaDatos edicion={edicion} periodo={periodo}/>
     <Informe nota={borradores["cierre-"+periodo]||""} redactar={texto=>redactar("cierre-"+periodo,texto)} key={edicion.etiqueta+periodo} edicion={edicion} periodo={periodo}/>
     <Revisar edicion={edicion} periodo={periodo}/>

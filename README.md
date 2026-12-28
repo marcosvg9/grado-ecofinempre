@@ -14,6 +14,17 @@ Para cambiar de dispositivo, exporta el JSON y ábrelo desde Preferencias en el 
 
 La [portada](https://marcosvg9.github.io/grado-ecofinempre/#/) propone tareas de 10, 25, 50 o 90 minutos. Da prioridad a exámenes cronometrados, hitos vencidos o a siete días, errores y ruta personal. El [buscador](https://marcosvg9.github.io/grado-ecofinempre/#/buscar) combina los textos de las fichas y los metadatos de los recursos, sin indexar respuestas privadas. Duraciones y niveles son orientativos.
 
+## Ediciones y control de calidad
+
+En [Qué sabíamos ese día](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/ediciones) se puede redactar una previsión de 2026T3 antes de abrir el avance y evaluar la revisión en una segunda entrega. Los textos se autoevalúan. En el archivo se elige una fecha límite y se consultan dos tipos de evidencia.
+
+- Las notas del INE conservan once pares de tasas trimestrales del PIB en volumen entre 2024T1 y 2026T3. Se mantiene la décima publicada. La revisión media usa solo parejas completas de avance y segunda publicación del mismo trimestre.
+- Las tablas 67822, 67825 y 67827 conservan los niveles de 2023T1 a 2026T3 en los cortes del [30 de octubre](https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm) y del [23 de diciembre](https://www.ine.es/dyngs/Prensa/CNTR3T26.htm). Se calculan las tasas desde los niveles, con descomposición simétrica del cambio del numerador y del denominador. Para contrastar D.1 y horas se usa el cuadro de rentas y empleo de la [CNA de septiembre](https://www.ine.es/dyngs/Prensa/CNA2025.htm). Los límites de redondeo acumulan media unidad del último decimal de cada término.
+
+El [taller de SQL](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/sql) toma dos tablas del corte de diciembre y duplica una fila en una copia de práctica. Incluye SQLite autocontenido, CSV de origen y un gráfico SVG descargable. La variación de D.1 del último trimestre es una simulación.
+
+Antes de añadir un corte hay que conservar la instantánea anterior, documentar fecha, estado, código, unidad, ajuste y clasificación de cada serie, cotejar el trimestre de referencia y sus bases y contrastar las identidades. Si cambia la definición, suspender la comparación hasta documentar y probar el enlace. Ejecuta `npm run contrastar:ediciones` con R, Python 3 y SQLite 3 y después `npm run build`. La consulta en vivo del cierre no modifica el archivo.
+
 ## Recorridos profesionales
 
 La [mesa de cierre trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/recorridos/cierre) enlaza empleo, remuneración, composición, revisiones y CLU horario con las ediciones de octubre y diciembre de 2026 conservadas en la aplicación. La atribución de la revisión a calendario y fuente es un supuesto docente. El [consejo financiero](https://marcosvg9.github.io/grado-ecofinempre/#/recorridos/consejo) utiliza un caso simulado para conciliar beneficio, necesidades operativas, liquidez, exposición en dólares y decisión de inversión.

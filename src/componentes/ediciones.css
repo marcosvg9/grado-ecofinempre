@@ -1,0 +1,32 @@
+.edLab{overflow-wrap:anywhere}
+.edLab .edFiltros,.edLab .edCifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px;margin:18px 0}
+.edLab .edFiltros label,.edLab .panelLab>label,.edLab .edPrueba label{display:grid;gap:7px;min-width:0;font:600 14px/1.5 var(--sans);margin-bottom:14px}
+.edLab :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;font-size:16px;font-weight:400;accent-color:var(--acento)}
+.edLab input[type=date]{appearance:none;min-height:44px}
+.edLab .edCifras{padding:18px;background:var(--tinta);color:white;border-radius:12px}
+.edLab .edCifras dt{font:500 14px/1.5 var(--sans);color:#c8e7dd}
+.edLab .edCifras dd{margin:4px 0 0;font:400 clamp(22px,3vw,30px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.edLab .edAcciones{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.edLab .edAcciones button{cursor:pointer;border:1px solid var(--linea);color:var(--tinta);background:white;border-radius:20px;padding:10px 15px;font:600 14px var(--sans)}
+.edLab .edAcciones [aria-pressed=true]{background:var(--acento);color:white}
+.edLab .edTabla,.edLab pre{max-width:100%;overflow:auto;border:1px solid var(--linea);border-radius:10px;margin:20px 0}
+.edTabla table{min-width:100%;border-collapse:collapse;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums;text-align:right}
+.edTabla caption{text-align:left;color:var(--tinta2);padding:12px}
+.edTabla thead{background:#e5efea}
+.edTabla :is(td,th){border-top:1px solid var(--linea);padding:11px 13px;white-space:nowrap}
+.edTabla th:first-child{text-align:left}
+.edLab pre{background:#10312b;color:#effaf4;padding:16px;font:14px/1.65 var(--mono);white-space:pre}
+.edLab pre code{white-space:pre}
+.edLab .edPrueba,.edLab blockquote{background:#eaf3ed;border-left:4px solid var(--acento);border-radius:8px;padding:15px 20px;margin:16px 0}
+.edLab blockquote{white-space:pre-line}
+.edLab .edGrafico{display:block;width:min(100%,580px);height:auto;margin:22px auto}
+.edLab .panelLab>button:disabled{opacity:.55;cursor:default}
+.edLab .panelLab>h3,.edLab .edPrueba h3{margin:12px 0}
+.edLab .edTabla a{color:var(--acento)}
+@media(max-width:600px){
+  .edLab .edCifras{gap:12px}
+  .edLab .edCifras div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .edLab .edCifras dd{font-size:19px;margin:0;text-align:right}
+  .edLab .edFiltros{gap:0}
+  .edLab .edAcciones button{padding:9px 10px}
+}

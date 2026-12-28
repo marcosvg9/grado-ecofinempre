@@ -30,6 +30,7 @@ export function Invitacion({historial,perfil,estudiados}){
     <div className="atajos"><a className="boton" href="#/laboratorio">Abrir laboratorio →</a>
       <a href={ruta?"#/ruta/"+ruta.id:"#/ruta/nivel"}>{ruta?"Mi itinerario":"Prueba de nivel e itinerarios"}</a>
       <a href="#/proyectos/pib">Proyecto profesional · Prever y revisar el PIB</a>
+      <a href="#/laboratorio/datos/ediciones">Ediciones de la CNTR y control de calidad</a>
       <a href="#/laboratorio/datos">Datos reales · INE, Eurostat y Banco de España</a>
       <a href="#/laboratorio/avanzado">Especialización · Simuladores con R y Python</a>
       <a href="#/laboratorio/arlanza">Dirigir Arlanza durante cinco años</a></div>

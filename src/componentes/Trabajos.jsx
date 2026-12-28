@@ -14,7 +14,7 @@ export default function Trabajos({estado,exportar}){
     <p className="selloCampus">Espacio personal · En este navegador</p>
     <div className="filaTrabajo"><h1 className="titular">Mis trabajos</h1>
       <button className="cta suave" onClick={exportar}>Exportar progreso ↓</button></div>
-    <p>Recupera recorridos, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
+    <p>Recupera talleres de ediciones y SQL, recorridos, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
     {trabajos.length>0?<><div className="filaTrabajo">
       <div className="opcionesTiempo" role="group" aria-label="Estado del trabajo">{grupos.map(g=>
         <button key={g} aria-pressed={g===filtro} onClick={()=>filtrar(g)}>{g} · {coincidencias.filter(t=>g==="Todos"||g===t.fase).length}</button>
@@ -35,7 +35,7 @@ export default function Trabajos({estado,exportar}){
 
 function Comparacion({fila,dato}){
   const resumen=dato.etapas?.at(-1)??dato.actual??dato.historial?.[0]??dato;
-  const texto=resumen.texto||resumen.nota||resumen.motivo||resumen.informe||resumen.notas?.find(Boolean)||Object.entries(resumen).find(([k,v])=>k.includes("-nota")&&v)?.[1];
+  const texto=(dato["ed-nota"]&&JSON.parse(dato["ed-nota"]).nota)||dato["ed-sql-titulo"]||resumen.texto||resumen.nota||resumen.motivo||resumen.informe||resumen.notas?.find(Boolean)||Object.entries(resumen).find(([k,v])=>k.includes("-nota")&&v)?.[1];
   return <div><b>{fechaCorta(fila?.fecha)}</b><p>{fila?.paso}</p>
     {typeof texto==="string"&&<p>{texto.slice(0,200)}</p>}
     <details><summary>Ver todos los campos</summary><pre tabIndex={0}>{JSON.stringify(dato,null,2)}</pre></details>

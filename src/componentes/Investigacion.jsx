@@ -196,6 +196,7 @@ function Estudio({id,borradores,redactar}){
       <p>El navegador conserva el borrador y la configuración con tu progreso. Esta autoevaluación es independiente del examen.</p>
       <a className="invBoton" download={"cuaderno-"+id+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(texto)}>Descargar cuaderno y referencias ↓</a>
     </section>
+    {["pib","nowcasting","conciliacion"].includes(id)&&<a className="accesoMedios" href="#/laboratorio/datos/ediciones">Qué sabíamos ese día · Contrastar ediciones de la CNTR →</a>}
     {id==="pib"&&<a className="accesoMedios" href={raiz+"/nowcasting"}>Antes del avance · Anticipar el PIB con frecuencias mixtas →</a>}
     <div className="mmPie">{c.fichas.map(k=><a key={k} href={"#/ficha/"+k}>Ficha {k} →</a>)}<a href={c.proyecto[0]}>{c.proyecto[1]} →</a></div>
   </main>;

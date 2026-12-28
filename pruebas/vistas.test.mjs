@@ -1,3 +1,4 @@
+import {nuevoEnsayo} from "../src/notasEdiciones.js";
 import {empezar,blanco} from "../src/recorridos.js";
 import {casosRecorridos} from "../src/casosRecorridos.js";
 import {hoyISO} from "../src/repaso.js";
@@ -23,11 +24,11 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos","Recorridos"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos","Recorridos","Ediciones","TallerSQL"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos,Recorridos]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos,Recorridos,Ediciones,TallerSQL]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
   for(const [id,casos] of Object.entries(casosRecorridos)){
@@ -51,6 +52,21 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
     }
     assert.ok(ver().includes("Recorrido completado"));
   }
+  const {Archivo}=await import(pathToFileURL(join(dir,"Ediciones.mjs")));
+  const antes=render(Archivo,{fecha:"2026-10-29"});
+  assert.ok(antes.includes("aún no contiene")&&!antes.includes("218481"));
+  const octubre=render(Archivo,{fecha:"2026-12-22"});
+  assert.ok(octubre.includes("CNTR7362")&&!octubre.includes("2026-12-23")&&!octubre.includes("23/12/2026"));
+  const diciembre=render(Archivo,{fecha:"2026-12-23"});
+  assert.ok(diciembre.includes("2026-12-23")&&diciembre.includes("n = 11")&&diciembre.includes("− CNA"));
+  const nota=render(Ediciones,{});
+  assert.ok(nota.includes("Fijar previsión")&&!nota.includes("30/10/2026"));
+  const borradores={"ed-nota":JSON.stringify({...nuevoEnsayo(),nota:"PIB",tasa:"0,5",fase:1})};
+  const avance=render(Ediciones,{borradores});
+  assert.ok(avance.includes("30/10/2026")&&!avance.includes("23/12/2026"));
+  assert.ok(render(TallerSQL,{}).includes("HAVING COUNT(*)"));
+  const grafico=render(TallerSQL,{borradores:{"ed-sql-paso":"2","ed-sql-titulo":"Horas & salarios"}});
+  assert.ok(grafico.includes("servicios.svg")&&grafico.includes("Horas%20%26amp%3B%20salarios"));
   const trimestre="pib/2025T4";
   const estado={...props,proyectos:{[trimestre]:{...nuevoProyecto(trimestre),paso:1,motivo:"Decisión guardada"}}};
   for(const s of [render(Inicio,{estado,banco}),render(Trabajos,{estado}),render(Buscador,{estado,inicial:"revisiones",indiceBusqueda})])

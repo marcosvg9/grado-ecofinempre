@@ -7,7 +7,7 @@ Actualización del 29 de diciembre de 2026. La primera temporada recorre las sei
 - [x] 1. Mis trabajos y copia completa, con comparación de versiones por entrega.
 - [x] 2. Inicio según el tiempo disponible y búsqueda transversal por recurso y nivel.
 - [x] 3. Recorridos de cierre trimestral y tesorería con una segunda evaluación a los siete días.
-- [ ] 4. Laboratorio de ediciones y control de calidad.
+- [x] 4. [Laboratorio de ediciones y control de calidad](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/ediciones) y [taller de SQL y visualización](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/sql).
 - [ ] 5. Temporada de empresa y mercados en voz alta.
 - [ ] 6. Carpeta de evidencias y piloto de usabilidad.
 
