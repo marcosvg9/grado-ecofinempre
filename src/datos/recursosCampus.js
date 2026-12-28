@@ -128,6 +128,7 @@ export const esquemas={
   }
 };
 export const recursos=[
+{"tipo":"Caso empresarial","url":"#/estudios/nike","titulo":"Nike y el precio de crecer","duracion":"10 capítulos","nivel":2,"fuente":"NIKE · 10-K 2025","temas":"Desayuno Royale estrategia margen inventario valoración descuento de flujos WACC PER","fichas":["5.05","5.10","6.08","7.04","7.05","7.08","7.09","9.02","9.04","9.07","9.08","2.05","6.01","8.05"]},
 {"tipo":"Proyecto","url":"#/proyectos/pib","titulo":"Estimar y revisar el PIB trimestral","duracion":"3–4 h","nivel":4,"fuente":"INE · CNTR","temas":"avance horas revisiones previsión productividad","fichas":["4.05","4.06","10.09","15.08","23.11","31.09"]},
 {"tipo":"Proyecto","url":"#/proyectos/prevision","titulo":"¿Compensa esperar al dato industrial?","duracion":"2–3 h","nivel":4,"fuente":"INE","temas":"Previsión en tiempo real horas revisiones PIB nowcasting","fichas":["4.05","15.08","15.12","23.11"]},
 {"tipo":"Proyecto","url":"#/proyectos/reforma","titulo":"Temporalidad tras la reforma laboral","duracion":"2–3 h","nivel":4,"fuente":"INE · Tabla 65979","temas":"Evaluación de políticas Diferencias en diferencias temporalidad EPA","fichas":["10.02","10.15","20.04","21.05"]},

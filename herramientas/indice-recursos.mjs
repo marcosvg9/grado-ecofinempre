@@ -17,6 +17,7 @@ const recursos=[],esquemas={};
 function agregar(tipo,ruta,titulo,duracion,nivel,fuente,temas="",fichas=[]){
   recursos.push({tipo,url:"#/"+ruta,titulo,duracion,nivel,fuente,temas,fichas});
 }
+agregar("Caso empresarial","estudios/nike","Nike y el precio de crecer","10 capítulos",2,"NIKE · 10-K 2025","Desayuno Royale estrategia margen inventario valoración descuento de flujos WACC PER",["5.05","5.10","6.08","7.04","7.05","7.08","7.09","9.02","9.04","9.07","9.08","2.05","6.01","8.05"]);
 const lab="laboratorio/";
 const temas={
   valoracion:"VAN tesorería circulante flujos de caja descuento",

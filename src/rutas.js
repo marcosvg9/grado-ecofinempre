@@ -62,6 +62,9 @@ export function parsearRuta(hash) {
   if(materia&&ids.has(+materia[1]))return {vista:"examen",bloque:Number(materia[1])};
   const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
   if(intento)return {vista:"examen",intento:Number(intento[1])};
+  if(h==="estudios")return {vista:h};
+  const nike=/^estudios\/nike(?:\/([1-9]|10))?$/.exec(h);
+  if(nike)return {vista:"estudios",capitulo:Number(nike[1]||1)};
   if(h==="recorridos")return {vista:h};
   if(/^recorridos\/(cierre|consejo)$/.test(h))return {vista:"recorridos",id:h.split("/")[1]};
   if(h==="trabajos")return {vista:"trabajos"};

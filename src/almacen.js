@@ -47,6 +47,9 @@ function validarBorradores(datos){
   if(!esObjeto(datos))return {validos,omitidos:1};
   for(const [id,texto] of Object.entries(datos)){
     if(typeof texto==="string"&&(
+      (/^nike-nota-([1-9]|10)$/.test(id)&&texto.length>0&&texto.length<=5000)||
+      (/^nike-leido-([1-9]|10)$/.test(id)&&texto==="1")||
+      (id==="nike-test"&&/^[012-]{8}$/.test(texto))||
       (id.startsWith("inv-")&&validarInvestigacion(id,texto))||
       (/^mag-(?:pib-[0-3]|tipos-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
       (/^sim-(tesoreria|cartera|politicas)-pasos$/.test(id)&&/^[012]{1,3}$/.test(texto))||

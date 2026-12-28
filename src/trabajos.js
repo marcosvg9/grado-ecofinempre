@@ -80,6 +80,7 @@ export function limpiarSesion(anterior,claves){
   }
 }
 export function grupoBorrador(k){
+  if(k.startsWith("nike-"))return "estudios/nike";
   if(/^tfg-[0-5]$/.test(k))return "tfg/pib";
   if(k.startsWith("integrador-"))return "integradores/pib";
   if(k.startsWith("comite-"))return "datos/comite";
@@ -87,7 +88,7 @@ export function grupoBorrador(k){
   if(m)return (m[1]==="inv"?"investigacion/":"simulaciones/")+m[2];
 }
 const grupos=["recorridos","proyectos","tfg","integradores"];
-const clavesFecha=new Set([...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
+const clavesFecha=new Set(["estudios/nike",...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
 }
@@ -137,7 +138,7 @@ export function listarTrabajos(estado){
   const filas=[];
   for(const [clave,v] of agrupar(estado)){
     const [grupo,id,periodo]=clave.split("/");
-    const base=grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
+    const base=grupo==="estudios"||grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
     const recurso=porURL.get(grupo==="arlanza"?"#/laboratorio/arlanza":base+id);
     if(!recurso)continue;
     let fase="En curso",paso,plazo=null;
@@ -168,6 +169,12 @@ export function listarTrabajos(estado){
       if(n===3&&calculos)fase=criterios===4?"Terminados":"Para revisar";
       const siguiente=n===0?"Plantear la hipótesis":!calculos?"Completar los cálculos":n<3?"Defender los resultados":criterios<4?"Revisar los criterios":"Ver cuaderno";
       paso=siguiente+" · "+n+" de 3 notas · "+criterios+" de 4 criterios";
+    }else if(clave==="estudios/nike"){
+      const n=Object.keys(v).filter(k=>k.startsWith("nike-leido-")).length;
+      const informe=!!v["nike-nota-10"]?.trim();
+      const evaluado=v["nike-test"]&&!v["nike-test"].includes("-");
+      if(n===10)fase=informe&&evaluado?"Terminados":"Para revisar";
+      paso=n+" de 10 capítulos · "+(!informe?"Redactar el informe":!evaluado?"Completar evaluación":"Consultar el informe");
     }else if(grupo==="arlanza"){
       paso="Contrastar el escenario de caja y valoración";
       fase="Para revisar";
