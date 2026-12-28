@@ -1,3 +1,4 @@
+import {fuentes} from "./datos/fuentesCasos.js";
 import {validarTaller} from "./notasEdiciones.js";
 import {validaModelo} from "./nowcasting.js";
 import {archivo} from "./avanzado/mesaPIB.js";
@@ -48,6 +49,8 @@ function validarBorradores(datos){
   if(!esObjeto(datos))return {validos,omitidos:1};
   for(const [id,texto] of Object.entries(datos)){
     if(typeof texto==="string"&&(
+      (/^caso-[a-z]+-(nota|test|fin)$/.test(id)&&Object.hasOwn(fuentes,id.split("-")[1])&&
+        (id.endsWith("-nota")?texto.length>0&&texto.length<=5000:id.endsWith("-fin")?texto==="1":/^[012]$/.test(texto)))||
       (/^nike-nota-([1-9]|10)$/.test(id)&&texto.length>0&&texto.length<=5000)||
       (/^nike-leido-([1-9]|10)$/.test(id)&&texto==="1")||
       (id==="nike-test"&&/^[012-]{8}$/.test(texto))||

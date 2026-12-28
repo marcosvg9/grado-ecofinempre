@@ -274,7 +274,7 @@ export default function App() {
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
       {ruta.vista==="estudios"&&<React.Suspense fallback={<p role="status">Abriendo el caso…</p>}>
-        <Estudios cap={ruta.capitulo} notas={estado.borradores||{}} guardar={redactar}/>
+        <Estudios idCaso={ruta.idCaso} cap={ruta.capitulo} notas={estado.borradores||{}} guardar={redactar}/>
       </React.Suspense>}
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
         <Multimedia clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>

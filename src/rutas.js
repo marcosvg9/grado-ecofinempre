@@ -1,3 +1,4 @@
+import {fuentes} from "./datos/fuentesCasos.js";
 import {periodos} from "./avanzado/mesaPIB.js";
 import {codigos} from "./multimedia.js";
 import {competencias,porTema} from "./competencias.js";
@@ -63,6 +64,7 @@ export function parsearRuta(hash) {
   const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
   if(intento)return {vista:"examen",intento:Number(intento[1])};
   if(h==="estudios")return {vista:h};
+  if(h.startsWith("estudios/")&&Object.hasOwn(fuentes,h.slice(9)))return {vista:"estudios",idCaso:h.slice(9)};
   const nike=/^estudios\/nike(?:\/([1-9]|10))?$/.exec(h);
   if(nike)return {vista:"estudios",capitulo:Number(nike[1]||1)};
   if(h==="recorridos")return {vista:h};

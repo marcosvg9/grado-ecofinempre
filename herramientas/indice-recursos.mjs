@@ -1,4 +1,5 @@
 // Solo metadatos. Los datos, modelos y soluciones permanecen en sus módulos.
+import {casos as biblioteca} from "../src/datos/biblioteca.js";
 import {writeFileSync} from "node:fs";
 import {nombres} from "../src/casosRecorridos.js";
 import {expedientes} from "../src/avanzado/expedientes.js";
@@ -18,6 +19,7 @@ function agregar(tipo,ruta,titulo,duracion,nivel,fuente,temas="",fichas=[]){
   recursos.push({tipo,url:"#/"+ruta,titulo,duracion,nivel,fuente,temas,fichas});
 }
 agregar("Caso empresarial","estudios/nike","Nike y el precio de crecer","10 capítulos",2,"NIKE · 10-K 2025","Desayuno Royale estrategia margen inventario valoración descuento de flujos WACC PER",["5.05","5.10","6.08","7.04","7.05","7.08","7.09","9.02","9.04","9.07","9.08","2.05","6.01","8.05"]);
+for(const c of biblioteca)agregar("Estudio de caso","estudios/"+c.id,c.titulo,"Taller",2,new URL(c.fuente).hostname,c.pregunta+" "+c.variable,c.temas);
 const lab="laboratorio/";
 const temas={
   valoracion:"VAN tesorería circulante flujos de caja descuento",

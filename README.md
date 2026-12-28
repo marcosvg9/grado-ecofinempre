@@ -305,3 +305,5 @@ El ajuste simultáneo utiliza 21 restricciones independientes y verifica las 24.
 ## Estudios de caso
 
 En Práctica → [Estudios de caso](https://marcosvg9.github.io/grado-ecofinempre/#/estudios) encontrarás [Nike](https://marcosvg9.github.io/grado-ecofinempre/#/estudios/nike), con diez capítulos, valoración interactiva, ejercicios y cuaderno. Exporta el progreso en Ajustes para trasladarlo a otro navegador.
+
+La biblioteca incluye también 25 casos con fuentes, ejercicios resueltos, simuladores y 110 apartados de análisis. El filtro por área permite elegir entre operaciones, crisis, economía, tecnología y finanzas del hogar. Cada cuaderno se recupera desde Mis trabajos.

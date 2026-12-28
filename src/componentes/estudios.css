@@ -48,3 +48,13 @@
 .ecMarca{margin-top:24px}
 .ec input[type=checkbox],.ec input[type=radio]{width:17px;height:17px;vertical-align:middle}
 @media(max-width:540px){.ec{padding:20px 16px 80px}.ecFila a{max-width:100%}.ec table{font-size:.83rem}.ec td,.ec th{padding:8px 5px}}
+.ecFiltro input,.ecFiltro select,.ecRespuesta{display:block;width:100%;min-width:0;font:inherit;background:white;color:var(--tinta);border:1px solid #81988d;border-radius:8px;padding:10px;margin:6px 0 12px;box-sizing:border-box}
+.ecFiltro label{min-width:0}
+.ec a.ecCaso{display:block;background:white;padding:16px 20px;margin:10px 0;border-radius:12px;border:1px solid var(--linea);text-decoration:none}
+.ec a.ecCaso:hover{border-color:var(--acento);background:#eff7ef}
+.ecCaso span{display:block;font-weight:400;color:var(--tinta2)}
+.ec .ecModelo>h3:first-child{margin-top:0}
+.ec button:disabled{opacity:.55;cursor:default}
+.ec details.ecPaso{padding:14px 0}
+.ecPaso[open] summary{color:var(--acento)}
+.ecPaso[open] p{padding:14px 18px;background:white;border-left:3px solid var(--n1);line-height:1.8}

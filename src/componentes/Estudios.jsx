@@ -1,3 +1,4 @@
+import {Catalogo,TallerCaso} from "./Biblioteca.jsx";
 import React,{useState} from "react";
 import {TEMAS} from "../datos/temario.js";
 import {lecciones} from "../datos/nike.js";
@@ -87,19 +88,20 @@ function Linea({s,notas,guardar}){
  }
  return <p>{s}</p>;
 }
-export default function Estudios({cap,notas,guardar}){
+export default function Estudios({cap,idCaso,notas,guardar}){
+ if(idCaso)return <TallerCaso key={idCaso} id={idCaso} notas={notas} guardar={guardar}/>;
  const leido=n=>notas["nike-leido-"+n]==="1";
  const avance=lecciones.filter((_,i)=>leido(i+1)).length;
  const continuar=lecciones.findIndex((_,i)=>!leido(i+1))+1||1;
  const l=lecciones[cap-1];
  const indice=<ol>{lecciones.map((x,i)=><li key={x.titulo}><a href={url(i+1)} aria-current={cap===i+1?"page":undefined}>{x.titulo} {leido(i+1)&&<span aria-label="Leído">✓</span>}</a></li>)}</ol>;
  const progreso=<div className="ecProgreso"><progress max="10" value={avance} aria-label="Capítulos leídos"/> {avance} de 10 leídos</div>;
- if(!l)return <main className="ec"><h1>Estudios de caso</h1>
+ if(!l)return <Catalogo notas={notas}>
  <header><small>01 / Estrategia y finanzas · 2024–2025</small><h2>Nike y el precio de crecer</h2>
  <p>Las ventas cayeron un 9,84 % y el beneficio un 43,53 %. Sigue el recorrido de una zapatilla desde la fábrica hasta la bolsa y decide qué harías con 10.000 pares sin vender.</p>
  <a href={url(continuar)}>{avance===10?"Repasar":avance?"Continuar":"Empezar desde cero"} →</a></header>
  {progreso}<p>Diez capítulos con ejercicios resueltos, simulador de valoración e informe al consejo. Solo necesitas saber multiplicar y dividir. Usa el cuaderno de cada capítulo para guardar tus cálculos.</p>
- {indice}<Fuentes/></main>;
+ <details><summary>Ver los diez capítulos de Nike</summary>{indice}</details><Fuentes/></Catalogo>;
  const id="nike-nota-"+cap;
  const cuaderno=<label className="ecNota">{cap===10?"Tu informe al consejo":"Cuaderno del capítulo"}<textarea maxLength={5000} rows={cap===10?8:4} value={notas[id]||""} onChange={e=>guardar(id,e.target.value)}/><small>{notas[id]?.length||0} / 5.000 · Incluido en la copia de progreso del grado</small></label>;
  return <main className="ec" key={cap}>

@@ -1,3 +1,4 @@
+import {fuentes} from "./datos/fuentesCasos.js";
 import {situacion} from "./recorridos.js";
 import {esquemas,recursos} from "./datos/recursosCampus.js";
 import {periodos,nombres} from "./avanzado/mesaPIB.js";
@@ -80,6 +81,7 @@ export function limpiarSesion(anterior,claves){
   }
 }
 export function grupoBorrador(k){
+  if(k.startsWith("caso-")&&Object.hasOwn(fuentes,k.split("-")[1]))return "estudios/"+k.split("-")[1];
   if(k.startsWith("nike-"))return "estudios/nike";
   if(/^tfg-[0-5]$/.test(k))return "tfg/pib";
   if(k.startsWith("integrador-"))return "integradores/pib";
@@ -90,7 +92,7 @@ export function grupoBorrador(k){
   if(m)return (m[1]==="inv"?"investigacion/":"simulaciones/")+m[2];
 }
 const grupos=["recorridos","proyectos","tfg","integradores"];
-const clavesFecha=new Set(["estudios/nike",...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
+const clavesFecha=new Set(["estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
 for(const id of ["datos/ediciones","datos/sql"])clavesFecha.add(id);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
@@ -172,6 +174,11 @@ export function listarTrabajos(estado){
       if(n===3&&calculos)fase=criterios===4?"Terminados":"Para revisar";
       const siguiente=n===0?"Plantear la hipótesis":!calculos?"Completar los cálculos":n<3?"Defender los resultados":criterios<4?"Revisar los criterios":"Ver cuaderno";
       paso=siguiente+" · "+n+" de 3 notas · "+criterios+" de 4 criterios";
+    }else if(grupo==="estudios"&&Object.hasOwn(fuentes,id)){
+      const pref="caso-"+id+"-";
+      const fin=v[pref+"fin"],test=v[pref+"test"]!==undefined;
+      fase=fin?(test?"Terminados":"Para revisar"):"En curso";
+      paso=!test?"Contestar la pregunta final":fin?"Consultar el caso":"Revisar la decisión";
     }else if(clave==="estudios/nike"){
       const n=Object.keys(v).filter(k=>k.startsWith("nike-leido-")).length;
       const informe=!!v["nike-nota-10"]?.trim();
