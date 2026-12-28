@@ -1,3 +1,5 @@
+import PanelEuropeo from "./PanelEuropeo.jsx";
+import Comite from "./Comite.jsx";
 import Integrador from "./Integrador.jsx";
 import Cierre from "./Cierre.jsx";
 import React,{useEffect,useRef,useState} from "react";
@@ -61,6 +63,10 @@ function Catalogo({historial}){
       </div>
     </div>
     <a className="accesoMedios" href="#/laboratorio/datos/cierre">Cierre trimestral · Consultar el INE y preparar una nota para dirección →</a>
+    <div className="magOfertas">
+      <a href="#/laboratorio/datos/europa"><small>Series oficiales · 3 fuentes</small><strong>Panel europeo →</strong>Compara el PIB y los tipos de interés por fecha.</a>
+      <a href="#/laboratorio/datos/comite"><small>Simulación · 3 reuniones</small><strong>Comité monetario →</strong>Vota, recibe nuevos datos y defiende tu decisión.</a>
+    </div>
     <div className="opcionesLab" role="group" aria-label="Filtrar por fuente">
       {["Todos","INE","Eurostat","Banco de España"].map(f=><button key={f} type="button" className="pestana" aria-pressed={filtro===f} data-activo={filtro===f} onClick={()=>setFiltro(f)}>{f}</button>)}
     </div>
@@ -236,6 +242,8 @@ function Taller({t,h,guardar}){
 
 export default function DatosReales({borradores,redactar,id,historial,guardar}){
   if(["integrador","investigacion"].includes(id))return <Integrador id={id} borradores={borradores} redactar={redactar}/>;
+  if(id==="europa")return <PanelEuropeo/>;
+  if(id==="comite")return <Comite borradores={borradores} redactar={redactar}/>;
   if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;
   return Object.hasOwn(TALLER,id)?<Taller key={id} t={TALLER[id]} h={historial[id]} guardar={guardar}/>:<Catalogo historial={historial}/>;
 }

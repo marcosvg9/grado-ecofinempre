@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from "react";
 import {episodios,tiempo} from "../multimedia.js";
 import guiones from "../datos/guiones.js";
+import Magistral from "./Magistral.jsx";
 import Visual from "./Visual.jsx";
 import Oral from "./Oral.jsx";
 import {Icono} from "./Navegacion.jsx";
@@ -104,6 +105,7 @@ function Clase({codigo,registro,actualizar}){
     <div className="mmPie"><a href={"#/ficha/"+codigo}>Leer la ficha →</a><a href={"#/practicar/"+codigo}>Resolver casos →</a><a href={"#/reto/"+codigo}>Evaluarme →</a></div>
   </main>;
 }
-export default function Multimedia({episodio,medios={},actualizar,escuchar}){
+export default function Multimedia({clase,borradores,redactar,episodio,medios={},actualizar,escuchar}){
+  if(clase)return <Magistral key={clase} id={clase} borradores={borradores} redactar={redactar}/>;
   return episodio?<Clase key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca medios={medios} escuchar={escuchar}/>;
 }

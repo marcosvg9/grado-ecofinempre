@@ -133,3 +133,41 @@
 .mmCierre .tablaLab table{min-width:100%}
 .mmCierre .tablaLab th,.mmCierre .tablaLab td{padding:9px}
 .mmCierre .panelLab summary{line-height:1.55}
+
+/* Clases guiadas, panel y comité */
+.magOfertas {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.magOfertas a {display:grid;gap:6px;align-content:start;border:1px solid var(--linea);border-radius:15px;background:#fffaf0;color:var(--tinta2);padding:19px;text-decoration:none;font:14px/1.45 var(--sans)}
+.magOfertas a:nth-child(2) {background:#e8f3ed}
+.magOfertas a:hover {border-color:var(--acento)}
+.magOfertas strong {font:400 23px/1.2 var(--serif);color:var(--bosque)}
+.magOfertas small {color:#924e21;font:600 12px var(--sans);letter-spacing:.04em}
+.mag .titular {scroll-margin-top:85px}
+.magPasos,.magOpciones {display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+.magOpciones {flex-direction:column}
+.magOpciones button {text-align:left}
+.mag .mmPapel .mmVisual {padding:0;border:none}
+.mag .mmPapel>small {display:block;margin:13px 0}
+.magTexto,.magContraste {margin:18px 0}
+.mag details[open] summary {margin-bottom:14px}
+.mag summary {padding:5px 0}
+.mag .descargaLab {display:inline-block;margin:15px 0 4px}
+.magTabla {overflow:auto;max-height:335px;margin-top:12px}
+.magTabla table {border-collapse:collapse;font:13px/1.5 var(--mono);text-align:right;width:100%;white-space:nowrap}
+.magTabla td,.magTabla th {padding:10px;border-bottom:1px solid var(--linea)}
+.magTabla th {text-align:right}
+.magTabla thead th {font:600 13px var(--sans);background:#edf3ee;position:sticky;top:0}
+.magTabla th:first-child {text-align:left}
+.magCifras {display:flex;gap:18px;flex-wrap:wrap;color:#edd29f;font-size:13px}
+.magCifras strong {display:block;color:white;font:24px/1.6 var(--serif)}
+.mag textarea {display:block;box-sizing:border-box;width:100%;color:var(--tinta);font:15px/1.45 var(--sans);margin:8px 0 16px;padding:12px;border:1px solid #92afa5;border-radius:10px;resize:vertical}
+.magActa {border-bottom:1px solid var(--linea);padding:16px 0;overflow-wrap:anywhere}
+.magActa p {margin:5px 0}
+.mag .mmPlayer {overflow-wrap:anywhere}
+@media(max-width:720px){
+  .magOfertas {grid-template-columns:1fr}
+  .mag .mmColumnas {grid-template-columns:minmax(0,1fr);gap:8px}
+  .mag .mmVolver {margin-bottom:12px}
+  .magPasos {gap:6px}
+  .magPasos button {padding:8px;font-size:13px}
+  .mag .mmPapel {padding:16px}
+}

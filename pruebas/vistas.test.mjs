@@ -37,6 +37,15 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   for(const [id,titulo] of [["cierre","Cierre trimestral"],["integrador","equivocó el equipo"],["investigacion","pasado del PIB"]]){
     assert.ok(render(Laboratorio,{id:"datos/"+id}).includes(titulo));
   }
+  for(const id of ["pib","tipos"]){
+    assert.ok(render(Multimedia,{}).includes("#/multimedia/clase/"+id));
+    const abierta=render(Multimedia,{clase:id});
+    assert.match(abierta,/Tu predicción/);
+    assert.doesNotMatch(abierta,/Escuchar desde la solución/);
+  }
+  assert.match(render(Laboratorio,{id:"datos/europa"}),/Panel europeo/);
+  assert.match(render(Laboratorio,{id:"datos/comite"}),/Reunión 1 de 3/);
+  assert.match(render(Laboratorio,{id:"datos/comite",borradores:{"comite-votos":"mmm"}}),/Empate con el tipo constante/);
   const clase=render(Multimedia,{episodio:"10.09"});
   for(const texto of ["Animar cambio","Solo cronómetro","./audio/10.09.mp3"])assert.ok(clase.includes(texto));
   assert.ok(render(Competencias,{estado:props}).includes("#/competencias/riesgo"));

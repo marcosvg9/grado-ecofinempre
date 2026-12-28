@@ -226,7 +226,7 @@ export default function App() {
   const irAFicha = (codigo) => { window.location.hash = `#/ficha/${codigo}`; };
   const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
   const [escucha,escuchar]=useState(null);
-  useEffect(()=>{if(ruta.episodio)escuchar(null);},[ruta.episodio]);
+  useEffect(()=>{if(ruta.episodio||ruta.clase)escuchar(null);},[ruta.episodio,ruta.clase]);
   const actualizarMedios=useCallback((codigo,cambios)=>setEstado(prev=>({
     ...prev,medios:{...prev.medios,[codigo]:{...prev.medios?.[codigo],...cambios}}
   })),[]);
@@ -242,7 +242,7 @@ export default function App() {
   return (
     <>
       <Navegacion ruta={ruta} estudiados={estado.estudiados} vencidas={vencidas}/>
-      {escucha&&!ruta.episodio&&<React.Suspense fallback={null}><Cola key={escucha} codigo={escucha} seleccionar={escuchar} registro={estado.medios?.[escucha]} actualizar={actualizarMedios}/></React.Suspense>}
+      {escucha&&!ruta.episodio&&!ruta.clase&&<React.Suspense fallback={null}><Cola key={escucha} codigo={escucha} seleccionar={escuchar} registro={estado.medios?.[escucha]} actualizar={actualizarMedios}/></React.Suspense>}
       <div data-escucha={!!escucha} id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
         El navegador ha bloqueado el guardado. Exporta tu progreso desde Preferencias antes de cerrar.
@@ -251,7 +251,7 @@ export default function App() {
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
-        <Multimedia escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
+        <Multimedia clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
       </React.Suspense>}
       {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?

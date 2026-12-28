@@ -178,6 +178,12 @@ En **Exponer** dispones de 30 segundos para preparar la respuesta y dos minutos 
 
 El cronómetro funciona sin permisos. La grabación opcional usa el micrófono del navegador en un entorno compatible y seguro. El audio del ensayo queda en memoria y se descarta al salir de la clase. Descárgalo antes si quieres conservarlo. La plataforma reproduce MP3 estáticos sin servicios de voz externos. La compilación portátil los incorpora al HTML.
 
+### Clases magistrales y panel europeo
+
+- En `#/multimedia/clase/pib` y `#/multimedia/clase/tipos` se combinan cuatro episodios y tres narraciones nuevas. Cada pausa admite lectura o audio, predicción, explicación y cambio de supuestos. Se puede retomar desde la primera pregunta pendiente.
+- En `#/laboratorio/datos/europa` se conservan las ediciones del PIB del 30 de octubre y 7 de diciembre de 2026 junto a la copia consultada el 28 de diciembre. Las series y sus unidades se identifican en `src/panelEuropeo.js`. Las consultas son manuales y temporales. Descarga el CSV antes de salir para conservarlo. La comparación de tipos utiliza meses completos de días naturales del BCE y la media mensual del euríbor publicada por el Banco de España.
+- En `#/laboratorio/datos/comite` se decide el tipo en tres reuniones. Es una economía simulada, independiente de las series del panel. Se comparan las pérdidas con una política de tipo constante. Las respuestas y el acta forman parte de la copia de progreso del navegador.
+
 ## Cierre trimestral y evaluación
 
 En `#/laboratorio/datos/cierre` hay dos cortes fijos de la CNTR y una consulta opcional al servicio público del INE. Se piden las últimas dieciséis observaciones de CNTR6652, CNTR7362, CNTR7896 y CNTR8136. Antes de usarlas se contrastan los códigos, las unidades, las escalas y la continuidad de los trimestres. La consulta en línea dura la sesión y nunca sustituye el archivo de estudio. El laboratorio ofrece CSV, código en R y Python y una nota de trabajo descargable.

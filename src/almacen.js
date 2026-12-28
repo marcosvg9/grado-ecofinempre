@@ -21,6 +21,14 @@ function validarBorradores(datos){
   let omitidos=0;
   if(!esObjeto(datos))return {validos,omitidos:1};
   for(const [id,texto] of Object.entries(datos)){
+    if(typeof texto==="string"&&(
+      (/^mag-(?:pib-[0-3]|tipos-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
+      (id==="comite-votos"&&/^[smb]{1,3}$/.test(texto))||
+      (/^comite-nota-[0-2]$/.test(id)&&texto.length>0&&texto.length<=500)
+    )){
+      validos[id]=texto;
+      continue;
+    }
     if(/^(?:tfg-[0-5]|integrador-(?:[0-5]|nota))$/.test(id)&&typeof texto==="string"&&texto.length>0&&texto.length<=(id.startsWith("tfg-")?5000:id.endsWith("nota")?1800:24)){
       validos[id]=texto;
       continue;

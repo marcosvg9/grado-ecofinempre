@@ -19,13 +19,13 @@ export function Lineas({a,b,leyenda,eje,marca,d=0}){
       return <g key={i}><line x1="64" x2="504" y1={y(v)} y2={y(v)} stroke="#d7e3df"/><text x="54" textAnchor="end" y={y(v)+4}>{fmt(v,d)}</text></g>;
     })}
     <line x1="64" x2="504" y1={y(0)} y2={y(0)} stroke="#8ba7a0"/>
-    {[a,b].map((p,j)=><g key={j} stroke={j?"#a25427":"#09695c"} fill="none">
+    {[a,b].map((p,j)=>p.length>0&&<g key={j} stroke={j?"#a25427":"#09695c"} fill="none">
       <polyline strokeWidth="3" strokeLinejoin="round" strokeDasharray={j?"7 4":undefined} points={p.map((v,i)=>x(i)+","+y(v)).join(" ")}/>
       {marca!=null&&<circle cx={x(marca)} cy={y(p[marca])} r="5" strokeWidth="3" fill="white"/>}
     </g>)}
     {marca!=null&&<line x1={x(marca)} x2={x(marca)} y1="13" y2="192" stroke="#10312b" strokeDasharray="2 4"/>}
     {eje.map((t,i)=><text key={t} textAnchor="middle" x={x(i*(a.length-1)/(eje.length-1))} y="211">{t}</text>)}
-  </svg><figcaption><span>{leyenda[0]}</span><span>{leyenda[1]}</span></figcaption></figure>;
+  </svg><figcaption><span>{leyenda[0]}</span>{leyenda[1]&&<span>{leyenda[1]}</span>}</figcaption></figure>;
 }
 export function Descargar({nombre,filas,children}){
   return <a className="descargaLab" download={nombre+".csv"}

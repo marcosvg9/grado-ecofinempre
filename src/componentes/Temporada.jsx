@@ -34,6 +34,10 @@ export default function Biblioteca({medios,escuchar}){
   return <main className="envoltorio multimedia">
     <p className="selloCampus">Aula multimedia · {codigos.length} episodios</p>
     <h1 className="titular">Economía en voz alta</h1>
+    <div className="magOfertas">
+      <a href="#/multimedia/clase/pib"><small>Clase magistral 01 · 4 pausas</small><strong>Del indicador al titular del PIB →</strong>Anticipa el dato, explica la revisión y prepara una nota.</a>
+      <a href="#/multimedia/clase/tipos"><small>Clase magistral 02 · 3 pausas</small><strong>De la reunión del BCE a la cuota →</strong>Decide un tipo y calcula el impacto en una familia.</a>
+    </div>
     <div className="mmFila mmNavegar" role="group" aria-label="Colección">
       {[["serie","Contabilidad Nacional"],["otros","Fundamentos y modelos"]].map(([id,t])=><button key={id} aria-pressed={id===seccion} onClick={()=>elegir(id)}>{t}</button>)}
     </div>

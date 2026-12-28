@@ -13,7 +13,7 @@ const js=resultado.output.filter(x=>x.type==="chunk");
 const css=resultado.output.filter(x=>x.fileName.endsWith(".css"));
 if(js.length!==1||css.length!==1)throw Error("La versión portátil debe incluir todos los módulos y estilos.");
 const voces={};
-for(const codigo of codigos){
+for(const codigo of [...codigos,"hogar","decision","europa"]){
   const mp3=await readFile("public/audio/"+codigo+".mp3");
   voces[codigo]="data:audio/mpeg;base64,"+mp3.toString("base64");
 }

@@ -6,20 +6,20 @@ Actualización del 28 de diciembre de 2026. La primera temporada recorre las sei
 
 - [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con trece episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
 - [x] Primera temporada de diez episodios con escucha continua y tres preguntas de aplicación. El episodio 06 combina lectura y audio.
-- [ ] Clases magistrales de mayor duración con pausas para formular predicciones, modificar el modelo y discutir el resultado.
+- [x] Dos clases magistrales sobre PIB y transmisión monetaria con siete pausas, modelos y defensa de las conclusiones.
 - [ ] Más temporadas y listas personales. Conservar la voz del piloto y diferenciar ejemplos didácticos de publicaciones estadísticas.
 
 ## 2. Laboratorio económico actualizado
 
 - [x] [Cierre trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/cierre) con cuatro series del INE bajo demanda, archivo de octubre y diciembre, comparación de tasas, CSV y réplicas en R y Python.
 - [ ] Incorporar más ediciones fechadas. Conservar las anteriores para estudiar qué información se conocía en cada momento.
-- [ ] Extender las consultas en línea a Eurostat, BCE y Banco de España. Mostrar la frecuencia, unidad, ajuste y fecha de cada fuente.
+- [x] Panel europeo con consultas en línea a Eurostat, BCE y Banco de España. Incluye frecuencia, unidad, ajuste y fecha de consulta.
 
 ## 3. Simulaciones profesionales
 
 - [x] Primera reunión de cierre con cálculo, decisión editorial, consecuencias explicadas y nota descargable.
-- [ ] Simulación en varias rondas con información incompleta, revisión de fuentes y decisiones que afecten a la ronda siguiente.
-- [ ] Aplicar ese formato a política monetaria, dirección financiera, carteras y evaluación de políticas.
+- [x] Comité de política monetaria en tres rondas con revisión del potencial, retardos y acta descargable.
+- [ ] Aplicar ese formato a dirección financiera, carteras y evaluación de políticas.
 
 ## 4. Máster e investigación
 
