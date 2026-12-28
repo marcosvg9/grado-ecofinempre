@@ -67,7 +67,7 @@ export function parsearRuta(hash) {
   if(h==="laboratorio/avanzado")return {vista:"laboratorio",id:"avanzado"};
   const avanzado=/^laboratorio\/avanzado\/(\d{2})$/.exec(h);
   if(avanzado&&BLOQUES.some(b=>b.id===+avanzado[1]&&b.area==="avance"))return {vista:"laboratorio",id:"avanzado/"+avanzado[1]};
-  if(/^laboratorio\/investigacion(?:\/(minimo|formacion|pib|nowcasting))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
+  if(/^laboratorio\/investigacion(?:\/(minimo|formacion|pib|nowcasting|ajuste|conciliacion))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
   const simulacion=/^laboratorio\/simulaciones(?:\/(tesoreria|cartera|politicas))?$/.exec(h);
   if(simulacion)return {vista:"laboratorio",id:h.slice(12)};
   if (h === "laboratorio") return { vista: "laboratorio" };

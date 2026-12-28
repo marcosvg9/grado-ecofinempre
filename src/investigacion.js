@@ -75,6 +75,7 @@ export function revisiones(fecha,minimo=4){
   return {...datos,pares,evaluacion,promedio:pares.length?media(pares.map(f=>f.r)):null,mae0:mae(false),mae1:mae(true)};
 }
 
+import {nuevos} from "./estudiosCNTR.js";
 export const estudios={
   minimo:{
     titulo:"Salario mínimo y empleo",tipo:"Réplica · Diferencias en diferencias",muestra:"410 restaurantes · 1992",
@@ -128,5 +129,6 @@ export const estudios={
     respuestas:[10,7],
     extension:"Compara las ventanas iniciales de tres y seis observaciones. Repite sobre fechas comunes y explica cuánto de la diferencia se debe al cambio de muestra. Propón un criterio previo para elegir entre modelos.",
     amenaza:"Dos publicaciones por trimestre no reconstruyen toda la historia revisada. Hay pocas observaciones y las tasas se redondean a una décima. La segunda estimación también puede revisarse. El resultado no prueba eficiencia estadística."
-  }
+  },
+  ...nuevos
 };

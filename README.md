@@ -172,7 +172,7 @@ El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarr
 
 ## Máster e investigación
 
-En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados y dos aplicaciones independientes al PIB español. Los cuatro estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y dos laboratorios sobre horas y rentas. Los seis estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
 
 - Card y Krueger (1994), [artículo](https://davidcard.berkeley.edu/papers/min-wage-ff-nj.pdf) y [microdatos públicos](https://davidcard.berkeley.edu/data_sets/njmin.zip). Tabla 3, columna iii. El panel equilibrado reproduce 2,75 ETC y al imputar cero a los cierres temporales se obtienen 2,51. Con todos los casos disponibles se obtienen 2,7536 frente a 2,76 en la fila 3. La diferencia se documenta sin atribuir una causa.
 - Dehejia y Wahba (1999), [artículo](https://users.nber.org/~rdehejia/papers/dehejia_wahba_jasa.pdf) y [muestra experimental RE74](https://users.nber.org/~rdehejia/nswdata.html). Tabla 3, columna 1, fila NSW. Se replica la diferencia de medias experimental. El emparejamiento con controles externos queda fuera de esta entrega.
@@ -181,7 +181,7 @@ En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publi
 - [Nowcasting del PIB español](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/nowcasting). Se conserva la primera tasa ajustada de 117 comunicados del INE, con enlace a cada original. El panel incluye ICM e IPI de los dos primeros meses y el avance intertrimestral de 2021T1 a 2026T3, más los dos indicadores de octubre para 2026T4. Las fechas y tasas de las notas se comprobaron el 28 de diciembre de 2026. La instantánea es estática. Los datos del segundo mes y el avance desde 2024 proceden de la mesa del PIB. El resto está en `src/datos/mensuales.js`.
 - El primer corte exige ambos indicadores del primer mes. Los siguientes incorporan el ICM y el IPI del segundo. En cada origen desde 2024T1 se reestiman dos regresiones con datos previos, agregando los meses por indicador o separando pendientes (U-MIDAS). Se comparan con el último avance y la media. Ridge minimiza la suma de cuadrados más λ por la norma cuadrática de las pendientes, sin estandarizar. Los pronósticos personales se conservan por configuración. Revelar el avance mantiene intactos el CSV y los cálculos anteriores al anuncio.
 
-Para regenerar los extractos, reúne `njmin.zip`, `nswre74_control.txt` y `nswre74_treated.txt` de los enlaces anteriores en una carpeta y ejecuta `python3 herramientas/preparar-investigacion.py CARPETA`. El script valida las huellas de los originales y conserva únicamente las columnas necesarias. Ejecuta `node herramientas/contrastar-investigacion.mjs` para comprobar las 433 configuraciones (186 de nowcasting) en Python y R frente al cálculo de la web.
+Para regenerar los extractos, reúne `njmin.zip`, `nswre74_control.txt` y `nswre74_treated.txt` de los enlaces anteriores en una carpeta y ejecuta `python3 herramientas/preparar-investigacion.py CARPETA`. El script valida las huellas de los originales y conserva únicamente las columnas necesarias. Ejecuta `node herramientas/contrastar-investigacion.mjs` para comprobar las 463 configuraciones (186 de nowcasting, 18 de revisión del ajuste y 12 de conciliación) en Python y R frente al cálculo de la web.
 
 ## Simulaciones profesionales
 
@@ -247,3 +247,22 @@ GitHub Pages ejecuta el mismo comando. Primero regenera los índices, valida las
 `npm run preview`. Para abrir la aplicación directamente desde un archivo
 usa `npm run portatil` y abre `dist/Grado-Interactivo.html`. Ninguno de estos
 comandos publica cambios.
+
+### Ajuste estacional
+
+El [laboratorio de horas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/ajuste) utiliza la [CNTR, operación 237, tabla 67827, empleo por ramas](https://www.ine.es/jaxiT3/Tabla.htm?t=67827). Serie CNTR7857 en miles de horas de ocupados, total nacional y CNAE, sin ajustar, dato base. Filtros `386:21332, 11:20392, 544:283877, 393:23092, 3:72`. Selección de 2002T1 a 2026T3 de la edición de diciembre de 2026.
+
+Para reproducir la extracción de señal, descarga [demetra-tstoolkit 2.2.6 de Maven Central](https://repo.maven.apache.org/maven2/eu/europa/ec/joinup/sat/demetra-tstoolkit/2.2.6/demetra-tstoolkit-2.2.6.jar) y ejecuta desde la raíz con un JDK 17 o posterior y Node 22 o posterior.
+
+```sh
+node herramientas/preparar-ajuste.mjs /ruta/demetra-tstoolkit-2.2.6.jar
+node herramientas/contrastar-investigacion.mjs
+```
+
+El generador comprueba el SHA-256 del JAR y ejecuta `herramientas/AjusteCNTR.java`. Cruza tres calendarios y dos opciones de detección con 27 finales de muestra de 2020T1 a 2026T3, conservando seis niveles por ajuste con seis decimales en `src/datos/ajustes.js`. Usa RSA1 con logaritmos impuestos, modelo airline, calendario genérico con o sin laborables y bisiesto y opción de Pascua estándar de seis días. Se reestiman los parámetros en cada cierre. Solo varía el final de la serie bruta de una misma edición, sin reconstruir versiones históricas de la fuente. El navegador y los programas de R y Python calculan las revisiones sobre estas salidas. Java solo interviene al regenerar la base de ajustes.
+
+### Conciliación de rentas
+
+El [laboratorio de conciliación](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/conciliacion) combina horas asalariadas ajustadas en miles de la misma tabla 67827 (filtros `552:283962, 11:20392, 544:274530, 3:72` y, por rama, `389:17296, 384:17162, 389:17301, 384:17164`) con [D.1 ajustada en millones corrientes, tabla 67825](https://www.ine.es/jaxiT3/Tabla.htm?t=67825). Las series se identifican en `src/datos/horasRamas.js` y `practicas/datos/Diccionario-INE.csv`. Se usan los tres años completos 2023–2025. El control anual de cada rama es la suma de cuatro trimestres publicados.
+
+El ajuste simultáneo utiliza 21 restricciones independientes y verifica las 24. Denton penaliza primeras diferencias de los cocientes sin anclar el primer periodo. La variante conjunta de Chow-Lin usa una pendiente sin constante por rama, errores AR(1) estacionarios y persistencia común fijada. No se estima ρ con tres observaciones anuales. El peso de servicios multiplica su penalización. Los sistemas trabajan en decenas de miles de millones de euros y miles de millones de horas para estabilizar el cálculo. La web y las réplicas devuelven millones de euros. El contraste verifica todas las celdas frente a Python y R.

@@ -28,6 +28,9 @@ Actualización del 28 de diciembre de 2026. La primera temporada recorre las sei
 
 - [x] [Nowcasting con frecuencias mixtas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/nowcasting) con tres cortes, previsión personal, evaluación temporal y contraste de los cuatro modelos en R y Python.
 
+- [x] [Ajuste de horas con TRAMO-SEATS](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/ajuste) con cierres simulados y comparación de atípicos y calendario.
+- [x] [Desagregación y conciliación de la D.1](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/conciliacion) con Denton y Chow-Lin, controles anuales por rama y totales trimestrales.
+
 ## 5. Exámenes integradores
 
 - [x] [Primera prueba](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/integrador) con seis cálculos, dictamen, solución y autoevaluación diferenciada.

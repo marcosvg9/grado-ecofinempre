@@ -48,7 +48,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(Laboratorio,{id:"datos/comite",borradores:{"comite-votos":"mmm"}}),/Empate con el tipo constante/);
   const indiceInv=render(Investigacion,{});
   assert.ok(render(Laboratorio).includes("#/laboratorio/investigacion"));
-  for(const id of ["minimo","formacion","pib","nowcasting"]){
+  for(const id of ["minimo","formacion","pib","nowcasting","ajuste","conciliacion"]){
     assert.ok(indiceInv.includes("#/laboratorio/investigacion/"+id));
     const pagina=render(Investigacion,{id});
     for(const sufijo of [".py",".R",".csv"])assert.ok(pagina.includes("investigacion-"+id+sufijo));

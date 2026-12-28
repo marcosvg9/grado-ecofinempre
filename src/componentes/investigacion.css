@@ -69,3 +69,19 @@
  .invModelo .mmFila {flex-wrap:wrap;gap:6px}
  .invModelo .mmFila button {font-size:13px;padding:8px}
 }
+
+.inv .cnPerfil {margin:24px 0;padding:16px;border:1px solid var(--linea);border-radius:14px;background:#fafbf8}
+.cnPerfil figcaption {font-size:15px;margin-bottom:12px}
+.cnPerfil figcaption b {display:block;color:var(--bosque);font:400 23px var(--serif);margin-top:3px}
+.cnPerfil>div {display:flex;height:154px;background:linear-gradient(transparent 49.5%,#8c9f96 49.5% 50.5%,transparent 50.5%)}
+.inv .cnPerfil button {position:relative;flex:1;min-width:0;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;border-radius:4px}
+.inv .cnPerfil button:hover,.inv .cnPerfil button[aria-pressed=true] {background:#e2eae4;outline:1px solid #799389}
+.inv .cnPerfil button:focus-visible {outline:2px solid #8e4516;z-index:1}
+.cnPerfil button span {position:absolute;left:15%;right:15%;border-radius:2px;max-width:48px;margin:auto}
+.cnPerfil small {display:flex;justify-content:space-between;gap:6px;margin-top:8px;text-align:center}
+@media(max-width:670px){
+ .inv .cnPerfil {padding:10px}
+ .cnPerfil small {font-size:11px}
+ .inv .invModelo .invCifras strong {font-size:clamp(16px,5vw,21px);white-space:nowrap}
+ .inv .invAjustes select {max-width:100%;text-overflow:ellipsis}
+}

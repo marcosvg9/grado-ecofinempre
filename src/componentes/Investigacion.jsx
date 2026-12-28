@@ -5,6 +5,7 @@ import {fmt} from "../practica.js";
 import {corregir} from "../avanzado/correccion.js";
 import {Ajuste} from "./Controles.jsx";
 import {Replica} from "./Seminario.jsx";
+import {ModeloCNTR,resumenCNTR} from "./ModeloCNTR.jsx";
 import Nowcasting,{resumenNow} from "./Nowcasting.jsx";
 import "./investigacion.css";
 
@@ -16,8 +17,9 @@ const configuraciones={
   formacion:{re78:"Ingresos de 1978",re74:"Placebo de 1974",re75:"Placebo de 1975",cambio:"Cambio de 1975 a 1978"},
   se:{comun:"Varianza común",separada:"Varianzas por grupo"}
 };
-const inicial={minimo:["panel",50],formacion:["re78","comun"],pib:[fechas.at(-1),4],nowcasting:["2026T3",2,0,1]};
+const inicial={minimo:["panel",50],formacion:["re78","comun"],pib:[fechas.at(-1),4],nowcasting:["2026T3",2,0,1],ajuste:[2,1,4,16],conciliacion:[0,0,1,0]};
 function resumen(id,config){
+  if(id==="ajuste"||id==="conciliacion")return resumenCNTR(id,config);
   if(id==="nowcasting")return resumenNow(config);
   const [op,v]=config;
   if(id==="pib"){
@@ -95,6 +97,7 @@ function Archivo({r}){
 }
 
 function Modelo({id,config,cambiar,salida,apuesta,guardar}){
+  if(id==="ajuste"||id==="conciliacion")return <ModeloCNTR {...{id,config,cambiar,salida,Selector,Tabla}} inicial={inicial[id]} aviso={estudios[id].amenaza}/>;
   if(id==="nowcasting")return <section className="mmPapel invModelo">
     <Nowcasting {...{salida,cambiar,Selector,Tabla,apuesta,guardar}} inicial={inicial[id]}/>
     <div className="invAviso"><b>Alcance del resultado</b><p>{estudios[id].amenaza}</p></div>
@@ -123,6 +126,7 @@ const campos=["Hipótesis y signo esperado","Interpretación y límites","Extens
 const rubrica=["He identificado la unidad de observación y reconstruido la muestra.","He contrastado los cálculos y explicado diferencias de precisión.","He separado evidencia, supuestos y causalidad.","He propuesto una prueba que podría refutar mi conclusión."];
 const opcion=(id,s)=>{
   if(!s)return inicial[id];
+  if(id==="ajuste"||id==="conciliacion")return s.split("|").map(Number);
   if(id==="nowcasting")return s.split("|").map((x,i)=>i?Number(x):x);
   const [a,b]=s.split("|");
   return [a,id==="formacion"?b:+b];
@@ -170,7 +174,7 @@ function Estudio({id,borradores,redactar}){
         <button onClick={()=>mostrar(true)}>Comprobar cálculos</button>
         {comprobar&&<div role="status">{resultados.map((x,i)=><p key={i}>{i+1} · {x==="acierto"?"Correcto":x==="formato"?"Introduce un número.":"Revisa el cálculo. "+(i===0?c.instrucciones.split(". ")[0]+".":c.instrucciones.split(". ").at(-1))}</p>)}</div>}
         <details><summary>Ver solución razonada</summary>
-          <p>{id==="nowcasting"?c.solucion:id==="minimo"?"Hay 309 locales de Nueva Jersey y 75 de Pensilvania en ambas olas. El cambio medio de 0,4667 menos el cambio de −2,2833 da 2,75 ETC por local.":id==="formacion"?"La media de tratamiento es 6.349,14 y la de control 4.554,80. La diferencia es 1.794,34 dólares. Ponderando las varianzas por 184 y 259 grados de libertad obtenemos un error estándar de 632,85.":"El 30 de octubre de 2026 había diez pares y un avance pendiente. En diciembre hay once pares. Los cuatro iniciales sirven de entrenamiento y quedan siete para evaluar."}</p>
+          <p>{c.solucion?c.solucion:id==="minimo"?"Hay 309 locales de Nueva Jersey y 75 de Pensilvania en ambas olas. El cambio medio de 0,4667 menos el cambio de −2,2833 da 2,75 ETC por local.":id==="formacion"?"La media de tratamiento es 6.349,14 y la de control 4.554,80. La diferencia es 1.794,34 dólares. Ponderando las varianzas por 184 y 259 grados de libertad obtenemos un error estándar de 632,85.":"El 30 de octubre de 2026 había diez pares y un avance pendiente. En diciembre hay once pares. Los cuatro iniciales sirven de entrenamiento y quedan siete para evaluar."}</p>
         </details>
       </details>
     </section>
@@ -178,7 +182,8 @@ function Estudio({id,borradores,redactar}){
     <section className="mmPapel">
       <p className="selloCampus">02 · Verifica la estimación</p>
       <h2>Reproduce tu configuración</h2>
-      <p>{salida.metodo}. Al modificar los controles se actualizan los dos programas y la muestra de partida{ id==="pib"||id==="nowcasting"?" disponible en esa fecha":", antes de aplicar los filtros"}. Los programas no incluyen tus notas.</p>
+      {id==="ajuste"?<><p>{salida.metodo}. R y Python recalculan las tasas y sus revisiones a partir de niveles ya ajustados con JDemetra+. Para volver a estimar TRAMO-SEATS desde las horas brutas, usa el generador y las instrucciones del repositorio.</p>
+        <div className="invEnlaces"><a href="https://github.com/marcosvg9/grado-ecofinempre#ajuste-estacional">Instrucciones →</a><a href="https://github.com/marcosvg9/grado-ecofinempre/blob/main/herramientas/AjusteCNTR.java">Código Java →</a><a href="https://github.com/marcosvg9/grado-ecofinempre/blob/main/practicas/datos/Horas-CNTR7857.csv">Serie bruta →</a></div></>:id==="conciliacion"?<p>{salida.metodo}. Los programas resuelven los sistemas completos y devuelven las 48 estimaciones separadas y las 48 conjuntas, en orden de rama y trimestre. La columna d1_anual se informa solo en T1.</p>:<p>{salida.metodo}. Al modificar los controles se actualizan los dos programas y la muestra de partida{ id==="pib"||id==="nowcasting"?" disponible en esa fecha":", antes de aplicar los filtros"}. Los programas no incluyen tus notas.</p>}
       <Replica nombre={"investigacion-"+id} archivos={salida.archivos} bloque={null}/>
     </section>
     <section className="mmPapel">
@@ -202,7 +207,7 @@ export default function Investigacion({id,borradores={},redactar}){
     <a className="mmVolver" href="#/laboratorio">← Laboratorio</a>
     <p className="selloCampus">Estudios empíricos · R y Python</p>
     <h1 className="titular">Máster e investigación</h1>
-    <p className="invPregunta">Reproduce un estudio, anticipa el PIB o investiga sus revisiones. Cambia un supuesto y explica qué parte de la conclusión se mantiene.</p>
+    <p className="invPregunta">Replica estudios, anticipa el PIB o reconstruye las cifras de empleo y rentas. Cambia un supuesto y explica qué parte de la conclusión se mantiene.</p>
     <div className="invEstudios">{Object.entries(estudios).map(([k,c],j)=>{
       const estado=borradores["inv-"+k+"-lista"]||"";
       const abierto=Object.keys(borradores).some(x=>x.startsWith("inv-"+k+"-"));

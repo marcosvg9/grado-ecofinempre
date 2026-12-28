@@ -4,7 +4,18 @@ import {empleo,ingresos,fechas,revisiones} from "../src/investigacion.js";
 import {programas} from "../src/replicaInvestigacion.js";
 
 import {nowcast,objetivos,opciones} from "../src/nowcasting.js";
+import {estacional,replicaAjuste} from "../src/ajuste.js";
+import {conciliar} from "../src/conciliacion.js";
+import {replicaConciliacion} from "../src/replicaConciliacion.js";
 const bloques=[];
+for(const cal of [0,1,2])for(const auto of [0,1])for(const h of [1,2,4]){
+  const r=estacional(cal,auto,h);
+  bloques.push([replicaAjuste(r),[...r.resumen,...r.filas.map(f=>f.revision)]]);
+}
+for(const m of [0,1])for(const p of (m?[0,50,90]:[0]))for(const w of [1,4,16]){
+  const r=conciliar(m,p,w);
+  bloques.push([replicaConciliacion(r),[r.reparto.mae,...[r.libre,r.conjunto].flatMap(f=>[f.mae,f.max,...f.y.flat()])]]);
+}
 for(const modo of ["panel","cero","disponibles"])for(let i=0;i<=100;i+=5){
   const r=empleo(i/100,modo);
   bloques.push([programas.minimo(i/100,modo),[...r.grupos.flatMap(g=>[g.antes,g.despues]),r.b,r.se]]);
