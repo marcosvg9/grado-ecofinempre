@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from "react";
 import {TEMAS} from "../datos/temario.js";
 
 const trazos={
+  audio:"M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z",
   inicio:"M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
   libro:"M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
   ruta:"M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8m0 0a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0",
@@ -30,7 +31,7 @@ export function Icono({id,tam=20}){
   return <svg aria-hidden="true" width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={trazos[id]}/></svg>;
 }
 const menu=[
-  ["Estudio",[["inicio","Inicio",""],["libro","Plan de estudios","plan"],["ruta","Mi ruta","ruta"],["repaso","Repaso","repaso"]]],
+  ["Estudio",[["inicio","Inicio",""],["libro","Plan de estudios","plan"],["ruta","Mi ruta","ruta"],["repaso","Repaso","repaso"],["audio","Multimedia","multimedia"]]],
   ["Práctica",[["lab","Laboratorio","laboratorio"],["datos","Datos reales","laboratorio/datos"],["proyectos","Proyectos","proyectos"]]],
   ["Evaluación",[["diagnostico","Diagnóstico","diagnostico"],["examen","Exámenes","examen"],["refuerzo","Mis errores","refuerzo"],["progreso","Mi progreso","progreso"],["competencias","Competencias","competencias"]]]
 ];

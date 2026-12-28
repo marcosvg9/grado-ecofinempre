@@ -168,6 +168,14 @@ El [diagnóstico](https://marcosvg9.github.io/grado-ecofinempre/#/diagnostico) s
 
 El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarrollo) ofrece tres variantes por ficha. Dos cálculos aportan cuatro puntos en total, con tolerancia de 0,005. Al entregar, la respuesta queda cerrada y puedes valorar la teoría y la interpretación con seis criterios de un punto. El diagnóstico y el examen escrito mantienen cada uno su último intento, separado del historial de tipo test y del repaso.
 
+## Aula multimedia
+
+En `#/multimedia` hay cinco casos narrados en español de España con voz sintética. Trabajan oferta y demanda, IS-LM, regresión, coste laboral unitario y ajuste de Denton. Cada audio se divide en seis capítulos, con transcripción, control de velocidad y descarga en MP3. Al cambiar de capítulo, el gráfico adopta los supuestos de ese tramo. Puedes animar el cambio, avanzar por pasos y modificar los parámetros del caso.
+
+En **Exponer** dispones de 30 segundos para preparar la respuesta y dos minutos para defenderla. Compara tu exposición con la respuesta de referencia y puntúa cuatro criterios de 0 a 2. La autoevaluación es independiente de las notas del curso. La posición del audio y la última rúbrica completa se incluyen en la copia del progreso.
+
+El cronómetro funciona sin permisos. La grabación opcional usa el micrófono del navegador en un entorno compatible y seguro. El audio del ensayo queda en memoria y se descarta al salir de la clase. Descárgalo antes si quieres conservarlo. La plataforma reproduce MP3 estáticos sin servicios de voz externos. La compilación portátil los incorpora al HTML.
+
 ## Mapa de competencias
 
 En `#/competencias` cada ficha pertenece a una de diez competencias. Entra en una para buscar por tema o bloque, filtrar evidencias y saltar a un seminario o al repaso de sus preguntas tipo test. Los indicadores cuentan fichas de forma independiente y no alteran las notas.

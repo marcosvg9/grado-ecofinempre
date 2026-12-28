@@ -1,0 +1,73 @@
+.multimedia {font:15px/1.55 var(--sans);color:var(--tinta)}
+.multimedia a,.accesoMedios {color:var(--acento);text-underline-offset:3px;font-weight:600}
+.multimedia .titular {margin:8px 0 24px}
+.mmVolver {display:inline-block;margin-bottom:25px;font-size:14px}
+.mmColumnas {display:grid;grid-template-columns:minmax(290px, .85fr) minmax(0,1.3fr);gap:22px;align-items:start}
+.mmColumnas>* {min-width:0}
+.mmPapel,.mmCaps,.mmPlayer,.mmBiblioteca>a {background:white;border:1px solid var(--linea);border-radius:16px;padding:22px}
+.mmBiblioteca {display:grid;gap:12px;max-width:810px}
+.mmBiblioteca>a,.accesoMedios {display:flex;align-items:center;gap:18px;text-decoration:none}
+.mmBiblioteca>a:hover,.accesoMedios:hover {border-color:var(--acento)}
+.mmBiblioteca strong,.multimedia h2 {display:block;font:400 25px/1.23 var(--serif);color:var(--tinta);margin:4px 0}
+.mmBiblioteca small,.multimedia small {font:400 13px/1.4 var(--sans);color:var(--tinta2)}
+.mmBiblioteca svg,.accesoMedios svg:last-child {margin-left:auto;flex:none}
+.mmNumero {font:400 32px var(--serif);color:#ab6731}
+.mmPlayer {background:var(--bosque);color:white;border-color:transparent}
+.mmPlayer h2 {color:white;margin:14px 0}
+.mmPlayer .selloCampus,.mmPlayer small {color:#edd29f}
+.mmPlayer a {color:white;font-size:13px}
+.multimedia audio {width:100%;display:block;margin:13px 0;max-width:100%}
+.mmPlayer select {font:15px var(--sans);background:#28584d;border:1px solid #639283;border-radius:8px;padding:6px;color:white}
+.mmPlayer .mmFila {font:14px var(--sans)}
+.mmPlayer small {display:block;margin-top:12px}
+.multimedia button,.multimedia summary {font:600 14px/1.4 var(--sans);color:var(--acento);cursor:pointer}
+.multimedia button {border:1px solid var(--linea);border-radius:9px;padding:10px 12px;background:white}
+.multimedia button:hover {border-color:var(--acento)}
+.multimedia button:disabled {opacity:.55;cursor:default}
+.multimedia button[aria-pressed=true],.multimedia button.mmAccion,.mmPasos button:nth-child(2) {color:white;background:var(--bosque)}
+.mmFila,.mmModos,.mmLeyenda,.mmPie {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
+.mmModos {margin-bottom:12px;gap:5px}
+.mmModos button {flex:1;padding:10px 5px}
+.mmCaps {margin:14px 0;padding:16px 12px}
+.mmCaps summary {margin:0 6px}
+.mmCaps[open] summary {margin-bottom:9px}
+.mmCaps button {display:flex;gap:12px;width:100%;text-align:left;border-color:transparent;font-weight:500;align-items:baseline;color:var(--tinta)}
+.mmCaps span,.mmTiempo {font-variant-numeric:tabular-nums}
+.mmCaps button[aria-current],.mmGuion div[data-actual=true] {background:#e5f1ea;color:var(--acento);font-weight:600}
+.mmGuion div {padding:14px 12px 1px;border-radius:12px}
+.mmGuion div p {font:400 18px/1.65 var(--serif)}
+.mmVisual p {margin:9px 0;color:var(--tinta2)}
+.mmVisual label {display:block;margin:14px 0;font-size:14px}
+.mmVisual label b {float:right}
+.mmVisual input {display:block;width:100%;accent-color:var(--acento);height:22px;margin:5px 0}
+.mmGrafico {width:100%;height:auto;display:block;font:14px var(--sans);fill:#38554b}
+.mmLeyenda {justify-content:flex-start;gap:12px;font-size:13px;margin:18px 0 8px}
+.mmDatos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:16px 0}
+.mmDatos>div {padding:12px 8px;background:#edf4ef;border-radius:10px}
+.mmDatos strong {display:block;font:400 23px/1.5 var(--serif)}
+.mmDatos small {font-size:12px}
+.mmPapel details {margin-top:16px;border-top:1px solid var(--linea);padding-top:15px}
+.mmOral h2 {margin:16px 0}
+.mmOral fieldset {border:1px solid var(--linea);border-radius:12px;padding:12px;margin:14px 0;min-width:0}
+.mmOral label {display:inline-flex;gap:7px;align-items:center;padding:8px 15px;cursor:pointer}
+.mmTiempo {font:400 42px/1.4 var(--serif)}
+.mmPie {margin:24px 0;border-top:1px solid var(--linea);padding-top:18px}
+.accesoMedios {border:1px solid #cbded3;background:#eff5ef;padding:14px 16px;border-radius:12px;font:600 15px/1.45 var(--sans);margin-bottom:14px}
+@media(max-width:980px){
+  .mmColumnas {grid-template-columns:1fr;gap:6px}
+  .multimedia {max-width:740px}
+}
+@media(max-width:520px){
+  .mmPapel,.mmPlayer,.mmBiblioteca>a {padding:16px}
+  .mmBiblioteca>a,.accesoMedios {gap:10px}
+  .mmModos button,.mmPasos button {font-size:13px;padding:10px 6px}
+  .mmDatos {gap:4px}
+  .mmDatos strong {font-size:19px}
+  .mmDatos>div {padding:8px 6px}
+  .mmDatos small {font-size:11px}
+  .mmGrafico {font-size:16px}
+  .mmBiblioteca strong,.multimedia h2 {font-size:22px}
+  .mmVisual label b {float:none;margin-left:5px}
+  .mmVisual label {font-size:13px}
+  .mmContenido {scroll-margin-top:70px}
+}

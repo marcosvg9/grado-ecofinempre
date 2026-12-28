@@ -1,3 +1,5 @@
+import {episodios} from "../multimedia.js";
+import {Icono} from "./Navegacion.jsx";
 import {Conexiones} from "./Refuerzo.jsx";
 import {TALLERES} from "../coyuntura.js";
 import {ETAPAS} from "../arlanza.js";
@@ -47,6 +49,9 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
 
       <h1 className="titular">{ficha.titulo}</h1>
       <p className="nucleo">{enLinea(ficha.nucleo)}</p>
+      {episodios[ficha.codigo]&&<a className="accesoMedios" href={"#/multimedia/"+ficha.codigo}>
+        <Icono id="audio"/><span>Escuchar, visualizar y exponer · {episodios[ficha.codigo].titulo}</span><Icono id="ir"/>
+      </a>}
       <nav className="pasosFicha" aria-label="Guía de lectura">
         <select aria-label="Índice de la ficha" value="" onChange={e=>saltar(+e.target.value)}>
           <option value="" disabled>Índice de la ficha</option>

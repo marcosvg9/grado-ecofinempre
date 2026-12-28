@@ -18,11 +18,11 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
   const portada=render(Inicio,{estado:props,banco});
@@ -32,6 +32,10 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(EvaluacionGuiada,{vista:"diagnostico",estado:props,banco}),/Empezar diagnóstico/);
   assert.match(render(EvaluacionGuiada,{vista:"desarrollo",estado:props,banco}),/Empezar examen/);
   assert.ok(lateral.includes("#/competencias"));
+  assert.ok(lateral.includes("#/multimedia"));
+  assert.ok(render(Multimedia,{}).includes("#/multimedia/15.09"));
+  const clase=render(Multimedia,{episodio:"10.09"});
+  for(const texto of ["Animar cambio","Solo cronómetro","./audio/10.09.mp3"])assert.ok(clase.includes(texto));
   assert.ok(render(Competencias,{estado:props}).includes("#/competencias/riesgo"));
   const riesgo=render(Competencias,{grupo:"riesgo",estado:{...props,estudiados:{"26.04":"2025-01-01"}}});
   assert.ok(riesgo.includes("#/practicar/26.04"));

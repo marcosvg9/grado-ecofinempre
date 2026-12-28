@@ -1,3 +1,4 @@
+import {codigos} from "./multimedia.js";
 import {competencias,porTema} from "./competencias.js";
 import {BLOQUES,TEMAS} from "./datos/temario.js";
 const ids=new Set(BLOQUES.map(b=>b.id));
@@ -28,6 +29,8 @@ const ids=new Set(BLOQUES.map(b=>b.id));
 export function parsearRuta(hash) {
   const h = String(hash || "").replace(/^#\/?/, "");
 
+  if(h==="multimedia")return {vista:"multimedia"};
+  if(h.startsWith("multimedia/")&&codigos.includes(h.slice(11)))return {vista:"multimedia",episodio:h.slice(11)};
   if(h==="competencias")return {vista:"competencias"};
   if(h.startsWith("competencias/")&&competencias.some(c=>c.id===h.slice(13)))return {vista:"competencias",grupo:h.slice(13)};
   const foco=/^(repaso|practicar)\/(\d{1,2}\.\d{2})$/.exec(h);

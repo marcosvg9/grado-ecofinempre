@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Examen,{verIntento} from "./componentes/Examen.jsx";
 import Competencias from "./componentes/Competencias.jsx";
@@ -209,7 +210,7 @@ export default function App() {
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tus evidencias de aplicación, tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá el progreso multimedia, tus evidencias de aplicación, tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -223,6 +224,9 @@ export default function App() {
   };
   const irAFicha = (codigo) => { window.location.hash = `#/ficha/${codigo}`; };
   const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
+  const actualizarMedios=useCallback((codigo,cambios)=>setEstado(prev=>({
+    ...prev,medios:{...prev.medios,[codigo]:{...prev.medios?.[codigo],...cambios}}
+  })),[]);
   const guardarAula=useCallback(cambios=>setEstado(prev=>({...prev,aula:{...prev.aula,...cambios}})),[]);
   const volver = () => { window.location.hash = "#/plan"; };
 
@@ -242,6 +246,9 @@ export default function App() {
 
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
+      {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
+        <Multimedia episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
+      </React.Suspense>}
       {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?
         <div className="envoltorio"><p role="status">Cargando banco de preguntas…</p></div>:
