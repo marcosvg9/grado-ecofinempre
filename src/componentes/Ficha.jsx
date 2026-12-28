@@ -7,7 +7,7 @@ import { porId } from "../practica.js";
 import { NIVELES,TEMAS } from "../datos/temario.js";
 const TEMAS_AVANZADOS=new Set(TEMAS.filter(t=>t.area==="avance").map(t=>t.codigo));
 
-export default function Ficha({ ficha, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
+export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
   const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
   const arlanza=ETAPAS.some(e=>e.fichas.includes(ficha.codigo));
   const volverRuta=rutaPersonal?.tramos.some(tramo=>tramo.includes(ficha.codigo));
@@ -21,6 +21,9 @@ export default function Ficha({ ficha, registrarTest, refuerzo, estudiados, borr
     seccion?.scrollIntoView();
   };
   const practicas=posicion("seminario");
+  React.useEffect(()=>{
+    if(practicar&&practicas>=0)saltar(practicas);
+  },[practicar,practicas]);
   const simulacion=posicion("escenarioCuentas","sensibilidad","replica");
   const evaluar=posicion("preguntas","test");
   return (
@@ -89,7 +92,7 @@ export default function Ficha({ ficha, registrarTest, refuerzo, estudiados, borr
             <h2 className="seccionTit">{sec.titulo}</h2>
           </div>
           {sec.contenido.map((bl, j) => (
-            <BloqueContenido registrarTest={registrarTest} bloque={bl} codigo={ficha.codigo} key={j} borradores={borradores} redactar={redactar} sinGuardar={sinGuardar} />
+            <BloqueContenido casosGuardados={casosGuardados} anotarCaso={anotarCaso} registrarTest={registrarTest} bloque={bl} codigo={ficha.codigo} key={j} borradores={borradores} redactar={redactar} sinGuardar={sinGuardar} />
           ))}
         </section>
       ))}

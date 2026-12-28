@@ -1,3 +1,4 @@
+import {ResumenCompetencias} from "./Competencias.jsx";
 import {ResumenRefuerzo} from "./Refuerzo.jsx";
 import React,{useMemo,useState} from "react";
 import {BLOQUES,TEMAS,AREAS} from "../datos/temario.js";
@@ -118,6 +119,7 @@ export default function Progreso({estado,banco}){
       ["Prácticas dominadas",dominadas.length+" / "+practicas.length,"#/laboratorio"],
       ["Datos reales · mejor suma",suma+" / "+4*d.casos.length,"#/laboratorio/datos"],
     ].map(([label,value,url])=><a key={label} href={url}>{label}<strong>{value}</strong></a>)}</div>
+    <ResumenCompetencias estado={estado}/>
     <ResumenRefuerzo refuerzo={estado.refuerzo}/>
     <Consejo datos={d}/>
     <Evolucion datos={d}/>

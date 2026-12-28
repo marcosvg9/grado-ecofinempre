@@ -1,0 +1,60 @@
+.mapaCompetencias {max-width:1100px;padding-block:38px 70px;font-family:var(--sans);color:var(--tinta)}
+.mapaCompetencias .titular {margin:10px 0}
+.mapaCompetencias .lede {margin:0 0 24px;max-width:65ch}
+.mapaCompetencias a,.estadoCaso a {color:var(--acento);text-underline-offset:3px}
+.volverMapa,.estadoCaso a,.accionesMapa a {font:600 14px/1.5 var(--sans)}
+.volverMapa {display:inline-block;margin:12px 0}
+.resumenMapa,.listaMapa article,.gruposMapa>a {border:1px solid var(--linea);border-radius:14px;background:white;padding:20px}
+.resumenMapa {margin:18px 0}
+.estadoCaso,.accionesMapa,.filtrosMapa {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.estadoCaso {margin-bottom:14px;font:14px/1.5 var(--sans)}
+.avisoGuiado {font:14px/1.5 var(--sans);color:#804318}
+.resumenMapa h2,.gruposMapa h2 {margin:0;font:400 25px/1.2 var(--serif)}
+.cifrasMapa {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font:600 14px/1.4 var(--sans)}
+.cifrasMapa>div {--tono:#547583;min-width:0}
+.cifrasMapa [data-eje="aplicada"] {--tono:#b16b28}
+.cifrasMapa [data-eje="retenida"] {--tono:#126854}
+.cifrasMapa strong {display:block;font:400 29px/1.3 var(--serif);font-variant-numeric:tabular-nums}
+.cifrasMapa small,.mapaCompetencias small {font:400 13px/1.45 var(--sans);color:var(--tinta2)}
+.barraMapa {background:#e6ece8;border-radius:8px;overflow:hidden;height:6px;margin:6px 0}
+.barraMapa i {display:block;height:100%;background:var(--tono)}
+.mapaCompetencias>.cifrasMapa {background:#ecf2ee;padding:23px;border-radius:15px;gap:30px}
+.criteriosMapa {font:14px/1.55 var(--sans);color:var(--tinta2);margin:14px 0 22px}
+.criteriosMapa summary {cursor:pointer;font-weight:600;color:var(--acento)}
+.criteriosMapa p {max-width:86ch}
+.mapaCompetencias .propuestaMapa {display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bosque);color:white;padding:18px 23px;border-radius:14px;text-decoration:none;font:14px/1.45 var(--sans);margin-bottom:26px}
+.propuestaMapa small,.propuestaMapa a {color:#edd29f;font-weight:600}
+.propuestaMapa b {display:block;font:400 24px/1.3 var(--serif);margin:4px 0}
+.propuestaMapa svg {flex:none}
+a.propuestaMapa:hover {background:#1b5346}
+.gruposMapa>a {display:grid;grid-template-columns:28px 1fr minmax(310px,42%) 18px;gap:16px;align-items:center;margin:12px 0;text-decoration:none;color:var(--tinta)}
+.gruposMapa>a:hover {border-color:var(--acento)}
+.ordinalMapa {font:18px/1.2 var(--serif);color:var(--acento)}
+.nombreMapa b {display:block;font:600 17px/1.3 var(--sans);margin-bottom:4px}
+.gruposMapa .cifrasMapa {font-size:12px;gap:12px}
+.gruposMapa strong {font-size:21px}
+.filtrosMapa>* {flex:1;min-width:min(100%,230px);max-width:100%;background:white;color:var(--tinta);border:1px solid #becfc4;border-radius:9px;padding:12px;font:16px var(--sans)}
+.listaMapa p {font:14px/1.5 var(--sans);color:var(--tinta2)}
+.listaMapa article {margin-bottom:12px}
+.listaMapa h2 {font:400 23px/1.25 var(--serif);margin:5px 0 14px}
+.listaMapa h2 a {color:var(--tinta);text-decoration:none}
+.listaMapa h2 a:hover {text-decoration:underline}
+.marcasMapa {display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;font:500 13px/1.4 var(--sans)}
+.marcasMapa span {background:#f2f2ef;padding:5px 9px;border-radius:7px;color:var(--tinta2)}
+.marcasMapa [data-ok="true"] {background:#e1f1e7;color:#125944}
+@media (max-width:1030px) {
+  .gruposMapa>a {grid-template-columns:24px 1fr 18px;gap:8px 12px}
+  .gruposMapa .cifrasMapa {grid-row:2;grid-column:2/3}
+}
+@media (max-width:600px) {
+  .mapaCompetencias {padding-block:24px 50px}
+  .mapaCompetencias>.cifrasMapa,.cifrasMapa {gap:8px;font-size:12px}
+  .mapaCompetencias>.cifrasMapa,.resumenMapa,.listaMapa article,.gruposMapa>a {padding:14px}
+  .mapaCompetencias>.cifrasMapa small {font-size:12px}
+  .cifrasMapa strong {font-size:23px}
+  .gruposMapa .cifrasMapa {grid-column:1/-1;gap:6px}
+  .gruposMapa>a {gap:12px 6px}
+  .mapaCompetencias .propuestaMapa {padding:16px}
+  .mapaCompetencias .propuestaMapa b {font-size:21px}
+  .accionesMapa {gap:9px}
+}

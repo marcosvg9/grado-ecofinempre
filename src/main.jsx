@@ -8,6 +8,7 @@ import "./evaluacion.css";
 import "./avanzado.css";
 import "./campus.css";
 import "./refuerzo.css";
+import "./competencias.css";
 
 createRoot(document.getElementById("raiz")).render(
   <React.StrictMode>

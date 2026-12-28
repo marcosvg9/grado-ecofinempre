@@ -12,6 +12,7 @@ const trazos={
   diagnostico:"M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 9-9m-4 0v4h4",
   examen:"M8 5H5v16h14V5h-3M8 3h8v4H8zM8 11h8m-8 4h6",
   refuerzo:"M6 3h14v18H6zM3 7h5M3 12h5M3 17h5M10 12l2 2 5-5",
+  competencias:"M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 18l2 2 5-6",
   progreso:"M3 20h18M5 16v-4m6 4V8m6 8V5",
   buscar:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
   calendario:"M3 5h18v16H3zM7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m3 0h1M7 17h2m3 0h2",
@@ -31,7 +32,7 @@ export function Icono({id,tam=20}){
 const menu=[
   ["Estudio",[["inicio","Inicio",""],["libro","Plan de estudios","plan"],["ruta","Mi ruta","ruta"],["repaso","Repaso","repaso"]]],
   ["Práctica",[["lab","Laboratorio","laboratorio"],["datos","Datos reales","laboratorio/datos"],["proyectos","Proyectos","proyectos"]]],
-  ["Evaluación",[["diagnostico","Diagnóstico","diagnostico"],["examen","Exámenes","examen"],["refuerzo","Mis errores","refuerzo"],["progreso","Mi progreso","progreso"]]]
+  ["Evaluación",[["diagnostico","Diagnóstico","diagnostico"],["examen","Exámenes","examen"],["refuerzo","Mis errores","refuerzo"],["progreso","Mi progreso","progreso"],["competencias","Competencias","competencias"]]]
 ];
 export default function Navegacion({ruta,estudiados,vencidas}){
   const [abierto,mostrar]=useState(false),toggle=useRef(null);

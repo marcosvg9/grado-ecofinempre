@@ -168,6 +168,16 @@ El [diagnóstico](https://marcosvg9.github.io/grado-ecofinempre/#/diagnostico) s
 
 El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarrollo) ofrece tres variantes por ficha. Dos cálculos aportan cuatro puntos en total, con tolerancia de 0,005. Al entregar, la respuesta queda cerrada y puedes valorar la teoría y la interpretación con seis criterios de un punto. El diagnóstico y el examen escrito mantienen cada uno su último intento, separado del historial de tipo test y del repaso.
 
+## Mapa de competencias
+
+En `#/competencias` cada ficha pertenece a una de diez competencias. Entra en una para buscar por tema o bloque, filtrar evidencias y saltar a un seminario o al repaso de sus preguntas tipo test. Los indicadores cuentan fichas de forma independiente y no alteran las notas.
+
+- **Estudiada** cuando la marcas tras la lectura.
+- **Aplicada** tras comprobar correctamente dos casos distintos de los tres de la ficha sin abrir la solución durante esos intentos. Las pistas están permitidas. Reiniciar un intento guiado vacía solo los campos de ese caso. Los logros anteriores se conservan. Se registra la fecha de cada caso resuelto y el modo guiado en la copia de progreso. Los borradores antiguos no generan logros automáticamente.
+- **Retenida** si al menos dos preguntas tipo test han alcanzado el paso 4 del repaso espaciado (acierto después de 21 días, como mínimo 31 días desde el primer acierto), siguen vigentes y no tienen un error sin confirmar en el cuaderno. Se reutilizan las citas guardadas. Si una pregunta vence o se falla, deja de contar hasta volver a cumplir el criterio.
+
+La clasificación en `src/competencias.js` asigna una competencia por bloque con excepciones por ficha. Estas medidas orientan el estudio y no equivalen a una certificación.
+
 ## Seguimiento y conexiones
 
 En **Mis errores** (`#/refuerzo`) puedes filtrar por bloque y estado, ver qué elegiste y practicar hasta cinco preguntas por ronda. El primer acierto corrige el fallo. Otro acierto en un día local posterior lo confirma. Si vuelves a fallar, el ciclo se reinicia. Los retos y las rondas del cuaderno no modifican tus calificaciones ni las fechas de repaso.

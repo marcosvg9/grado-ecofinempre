@@ -18,11 +18,11 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
   const portada=render(Inicio,{estado:props,banco});
@@ -31,6 +31,12 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   for(const enlace of ["#/ruta","#/repaso","#/proyectos","#/examen","#/progreso"])assert.ok(lateral.includes(enlace));
   assert.match(render(EvaluacionGuiada,{vista:"diagnostico",estado:props,banco}),/Empezar diagnóstico/);
   assert.match(render(EvaluacionGuiada,{vista:"desarrollo",estado:props,banco}),/Empezar examen/);
+  assert.ok(lateral.includes("#/competencias"));
+  assert.ok(render(Competencias,{estado:props}).includes("#/competencias/riesgo"));
+  const riesgo=render(Competencias,{grupo:"riesgo",estado:{...props,estudiados:{"26.04":"2025-01-01"}}});
+  assert.ok(riesgo.includes("#/practicar/26.04"));
+  assert.ok(riesgo.includes("#/repaso/26.04"));
+  assert.ok(render(Progreso,{banco,estado:{}}).includes("Abrir mapa"));
   const indice=indiceTest(banco);
   assert.match(render(Refuerzo,{ruta:{},indice}),/Cuaderno de errores/);
   const reto=render(Refuerzo,{ruta:{tema:"26.04"},indice});

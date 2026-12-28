@@ -1,3 +1,4 @@
+import {competencias,porTema} from "./competencias.js";
 import {BLOQUES,TEMAS} from "./datos/temario.js";
 const ids=new Set(BLOQUES.map(b=>b.id));
 
@@ -27,6 +28,10 @@ const ids=new Set(BLOQUES.map(b=>b.id));
 export function parsearRuta(hash) {
   const h = String(hash || "").replace(/^#\/?/, "");
 
+  if(h==="competencias")return {vista:"competencias"};
+  if(h.startsWith("competencias/")&&competencias.some(c=>c.id===h.slice(13)))return {vista:"competencias",grupo:h.slice(13)};
+  const foco=/^(repaso|practicar)\/(\d{1,2}\.\d{2})$/.exec(h);
+  if(foco&&porTema.has(foco[2]))return foco[1]==="repaso"?{vista:"repaso",foco:foco[2]}:{vista:"ficha",codigo:foco[2],practicar:true};
   if(h==="refuerzo"||h==="refuerzo/sesion")return {vista:"refuerzo",sesion:h.endsWith("/sesion")};
   if(h.startsWith("reto/")&&TEMAS.some(t=>t.codigo===h.slice(5)))return {vista:"refuerzo",tema:h.slice(5)};
   if (["diagnostico","desarrollo","ajustes"].includes(h)) return {vista:h};

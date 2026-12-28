@@ -1,9 +1,18 @@
 import React, { useState } from "react";
+import { rutaMapa } from "../competencias.js";
 import { corregir } from "../avanzado/correccion.js";
 
 const formato = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2, useGrouping: false });
 
-function Intento({ caso, prefijo, borradores={}, redactar }) {
+function Intento({ caso, id, registro, anotarCaso, borradores={}, redactar }) {
+  const prefijo=id+".";
+  const guiado=registro?.guiado;
+  const reiniciar=()=>{
+    if(datos.some(Boolean)&&!window.confirm("Se vaciarán solo los cálculos de este caso para empezar de nuevo. Se conservan los casos ya resueltos. ¿Continuar?"))return;
+    mostrar(false);
+    revisar(false);
+    anotarCaso(id,"reiniciar");
+  };
   const datos=caso.campos.map((_,i)=>borradores[prefijo+i]??"");
   const [revisado, revisar] = useState(false);
   const [ver, mostrar] = useState(false);
@@ -12,7 +21,9 @@ function Intento({ caso, prefijo, borradores={}, redactar }) {
   return <>
     <p className="parrafo">{caso.enunciado}</p>
     <p className="instruccionTaller">Redondea solo al final a dos decimales. Usa coma o punto, sin unidades ni separador de miles.</p>
-    <form onSubmit={e => { e.preventDefault(); revisar(true); }}>
+    <form onSubmit={e => { e.preventDefault();
+      revisar(true);
+      if(completo&&!guiado)anotarCaso?.(id,"resolver"); }}>
       <div className="camposTaller">
         {caso.campos.map(([nombre,,ayuda],i) =>
           <label key={i}>{nombre}
@@ -28,8 +39,13 @@ function Intento({ caso, prefijo, borradores={}, redactar }) {
       </div>
       <div className="accionesTaller">
         <button className="boton" type="submit">Comprobar cálculos</button>
-        <button className="botonMini" type="button" aria-expanded={ver} onClick={() => mostrar(!ver)}>{ver ? "Ocultar solución" : "Ver solución razonada"}</button>
+        <button className="botonMini" type="button" aria-expanded={ver} onClick={() => {
+          if(!ver)anotarCaso?.(id,"solucion");
+          mostrar(!ver);
+        }}>{ver ? "Ocultar solución" : "Ver solución razonada"}</button>
+        {guiado&&<button className="botonMini" type="button" onClick={reiniciar}>Reiniciar sin solución</button>}
       </div>
+      {guiado&&<p className="avisoGuiado">Práctica guiada. Has abierto la solución. Para que cuente un nuevo intento, reinicia este caso y resuélvelo con los campos vacíos.</p>}
       <div role="status">{revisado && (completo ? "Todos los cálculos cuadran. Contrasta tu interpretación con la solución." :
         "Revisa las indicaciones bajo cada respuesta.")}</div>
     </form>
@@ -41,14 +57,20 @@ function Intento({ caso, prefijo, borradores={}, redactar }) {
   </>;
 }
 
-export default function Seminario({ casos, codigo, borradores, redactar, sinGuardar }) {
-  const [indice, elegir] = useState(0);
+export default function Seminario({ casos, codigo, borradores, redactar, sinGuardar, casosGuardados={}, anotarCaso }) {
+  const id=i=>codigo+"#s"+i;
+  const resueltos=casos.filter((_,i)=>casosGuardados[id(i)]?.logro).length;
+  const [indice, elegir] = useState(()=>Math.max(0,casos.findIndex((_,i)=>!casosGuardados[id(i)]?.logro)));
   return <div className="seminario">
+    <div className="estadoCaso">
+      <span role="status"><b>{resueltos} de {casos.length} casos resueltos</b> · {resueltos>=2?"Objetivo de aplicación cumplido":"Resuelve dos casos sin abrir la solución"}</span>
+      <a href={rutaMapa(codigo)}>Ver competencia →</a>
+    </div>
     <div className="accionesTaller" role="group" aria-label="Elige un caso">
       {casos.map(({nombre},i) => <button type="button" className="botonMini" key={nombre}
-        aria-pressed={i===indice} onClick={()=>elegir(i)}>{nombre}</button>)}
+        aria-label={casosGuardados[id(i)]?.logro?nombre+", resuelto":nombre} aria-pressed={i===indice} onClick={()=>elegir(i)}>{nombre}{casosGuardados[id(i)]?.logro&&<span aria-hidden="true"> ✓</span>}</button>)}
     </div>
-    <Intento key={codigo+"-"+indice} caso={casos[indice]} prefijo={codigo+"#s"+indice+"."} borradores={borradores} redactar={redactar} />
+    <Intento key={codigo+"-"+indice} caso={casos[indice]} id={id(indice)} registro={casosGuardados[id(indice)]} anotarCaso={anotarCaso} borradores={borradores} redactar={redactar} />
     <small>Práctica sin nota. {sinGuardar?"Respuestas en memoria hasta cerrar.":"Los cálculos de cada caso se guardan con tu progreso."}</small>
   </div>;
 }

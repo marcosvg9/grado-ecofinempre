@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Examen,{verIntento} from "./componentes/Examen.jsx";
+import Competencias from "./componentes/Competencias.jsx";
+import {registrarCaso,rutaMapa} from "./competencias.js";
 import Progreso from "./componentes/Progreso.jsx";
 import Refuerzo from "./componentes/Refuerzo.jsx";
 import {registrarRespuesta,sincronizar,actualizarRonda} from "./refuerzo.js";
@@ -121,6 +123,10 @@ export default function App() {
     });
   }, []);
 
+  const anotarCaso=useCallback((id,accion)=>{
+    const dia=hoyISO();
+    setEstado(prev=>registrarCaso(prev,id,accion,dia));
+  },[]);
   const redactar=useCallback((id,texto)=>{
     setEstado(prev=>editarBorrador(prev,id,texto));
   },[]);
@@ -203,7 +209,7 @@ export default function App() {
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá tus evidencias de aplicación, tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -236,6 +242,7 @@ export default function App() {
 
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
+      {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?
         <div className="envoltorio"><p role="status">Cargando banco de preguntas…</p></div>:
         ruta.vista==="progreso"?<Progreso banco={preguntas} estado={estado}/>:
@@ -292,12 +299,12 @@ export default function App() {
 
       {ruta.vista === "repaso" &&
         (preguntas ? (
-          <Repaso
-            preguntas={preguntas}
+          <Repaso key={ruta.foco||"general"} foco={ruta.foco}
+            preguntas={ruta.foco?preguntas.filter(p=>p.codigo===ruta.foco&&p.opciones):preguntas}
             repaso={estado.repaso}
             estudiados={estado.estudiados}
             calificar={calificar}
-            volver={volver}
+            volver={ruta.foco?()=>{window.location.hash=rutaMapa(ruta.foco);}:volver}
             irAFicha={irAFicha}
           />
         ) : (
@@ -308,7 +315,7 @@ export default function App() {
 
       {ruta.vista === "ficha" &&
         (ficha && ficha.codigo === ruta.codigo ? (
-          <Ficha registrarTest={registrarTest} refuerzo={estado.refuerzo} estudiados={estado.estudiados} key={ficha.codigo} rutaPersonal={rutaPersonal}
+          <Ficha casosGuardados={estado.casos} anotarCaso={anotarCaso} practicar={ruta.practicar} registrarTest={registrarTest} refuerzo={estado.refuerzo} estudiados={estado.estudiados} key={ficha.codigo} rutaPersonal={rutaPersonal}
             ficha={ficha} borradores={estado.borradores} redactar={redactar} sinGuardar={sinGuardar}
             estudiado={!!estado.estudiados[ficha.codigo]}
             alternar={alternar}

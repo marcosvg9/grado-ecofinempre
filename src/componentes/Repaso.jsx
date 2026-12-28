@@ -10,7 +10,7 @@ const LETRAS = "abcdefgh";
 
    Las de test se responden pulsando una opción y las corrige la aplicación;
    las abiertas las califica quien estudia, porque nadie más puede. */
-export default function Repaso({ preguntas, repaso, estudiados, calificar, volver, irAFicha }) {
+export default function Repaso({ foco, preguntas, repaso, estudiados, calificar, volver, irAFicha }) {
   const [hoy] = useState(() => hoyISO());
   // La sesión se fija al montar: responder no debe reordenar lo que queda.
   const [sesion] = useState(() => construirSesion({ preguntas, repaso, estudiados, hoy }));
@@ -77,8 +77,8 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
 
   /* --- Nada que repasar --- */
   if (!cola.length) {
-    const sinEstudiar = !Object.keys(estudiados).length;
-    const proxima = Object.values(repaso)
+    const sinEstudiar = foco?!estudiados[foco]:!Object.keys(estudiados).length;
+    const proxima = (foco?preguntas.map(p=>repaso[p.id]).filter(Boolean):Object.values(repaso))
       .map((e) => e.prox)
       .filter((p) => p > hoy)
       .sort()[0];
@@ -87,13 +87,13 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
         <p className="eyebrow">Repaso</p>
         <h1 className="titular">Nada pendiente hoy</h1>
         <p className="lede">
-          {sinEstudiar
+          {foco?(proxima?"Próximo test de esta ficha el "+proxima+".": "Marca esta ficha como estudiada para incorporar preguntas nuevas."):sinEstudiar
             ? "Marca alguna ficha como estudiada y sus preguntas entrarán automáticamente en el repaso."
             : proxima
             ? `La siguiente pregunta vence el ${proxima}. Si quieres adelantar trabajo, estudia una ficha nueva y sus preguntas se sumarán a la cola.`
             : "No queda nada vencido. Estudia una ficha nueva y sus preguntas se sumarán a la cola."}
         </p>
-        <div className="filaCampus"><button className="boton" onClick={volver}>Volver al plan</button>
+        <div className="filaCampus"><button className="boton" onClick={volver}>{foco?"Volver a competencias":"Volver al plan"}</button>
           <a className="cta suave" href="#/refuerzo">Cuaderno de errores</a></div>
       </div>
     );
@@ -105,13 +105,13 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
     return (
       <div className="envoltorio estrecho">
         <p className="eyebrow">Repaso</p>
-        <h1 className="titular">Hecho por hoy</h1>
+        <h1 className="titular">{foco?"Repaso de la ficha completado":"Hecho por hoy"}</h1>
         <p className="lede">
           {total} {total === 1 ? "pregunta" : "preguntas"} · {hechas.bien} acertadas ·{" "}
           {hechas.mal} para volver a ver mañana.
           {sesion.aplazadas > 0 && ` Quedan ${sesion.aplazadas} vencidas para la próxima sesión.`}
         </p>
-        <div className="filaCampus"><button className="boton" onClick={volver}>Volver al plan</button>
+        <div className="filaCampus"><button className="boton" onClick={volver}>{foco?"Volver a competencias":"Volver al plan"}</button>
           <a className="cta suave" href="#/refuerzo">Cuaderno de errores</a></div>
       </div>
     );
@@ -122,7 +122,7 @@ export default function Repaso({ preguntas, repaso, estudiados, calificar, volve
   return (
     <div className="envoltorio estrecho">
       <div className="repasoCab">
-        <p className="eyebrow" style={{ margin: 0 }}>Repaso</p>
+        <p className="eyebrow" style={{ margin: 0 }}>Repaso{foco?" · "+foco:""}</p>
         <span className="repasoCuenta">
           {i + 1} <span>de {cola.length}</span>
         </span>
