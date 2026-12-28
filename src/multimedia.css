@@ -71,3 +71,65 @@
   .mmVisual label {font-size:13px}
   .mmContenido {scroll-margin-top:70px}
 }
+
+.mmNavegar{justify-content:flex-start;margin-bottom:22px}
+.mmPortada{padding:clamp(20px,4vw,40px);margin-bottom:32px}
+.mmPortada h2{font-size:clamp(28px,4vw,44px);max-width:640px}
+.mmPortada p{max-width:620px}
+.mmPortada .mmFila{justify-content:flex-start;gap:22px;margin-top:24px}
+.mmPortada progress{display:block;width:100%;height:8px;accent-color:#e5c28e;margin-top:22px}
+.mmCurso{margin:36px 0}
+.mmCurso .mmBiblioteca{margin:16px 0;max-width:none;gap:8px}
+.mmCurso .mmBiblioteca a{padding:14px 20px}
+.mmCurso details{margin:14px 0}
+.mmPregunta,.mmLectura{margin:16px 0;padding:20px;border-radius:14px;background:#edf3ee}
+.mmPregunta button{display:block;margin:6px 0;text-align:left}
+.mmComparar{margin:18px 0 24px}
+.mmMagnitud{margin:14px 0 20px}
+.mmMagnitud b{font-weight:550}
+.mmEscala{height:9px;margin:9px 5px;background:#ebf0ec;border-radius:8px;position:relative}
+.mmEscala>*{position:absolute}
+.mmEscala span{height:100%;border-radius:8px}
+.mmEscala i{height:17px;border-left:1px solid var(--tinta2);top:-4px}
+.mmEscala b{top:-3px;width:15px;height:15px;border:2px solid #944713;border-radius:50%;background:white;transform:translateX(-50%)}
+.mmComparar .mmLeyenda span:first-child{color:#944713}
+.mmCola{position:fixed;inset:auto 0 0 var(--rail);background:white;border-top:1px solid var(--linea);box-shadow:0 -4px 20px #103c3312;z-index:85;display:grid;grid-template-columns:1fr minmax(260px,1fr) auto;align-items:center;gap:18px;padding:12px var(--margen) max(12px,env(safe-area-inset-bottom))}
+.mmCola a,.mmCola small{display:block}
+.mmCola audio{margin:0}
+.mmCola button{padding:8px}
+.contenidoCampus[data-escucha=true]{padding-bottom:150px}
+@media(max-width:850px){
+  .mmCola{grid-template-columns:1fr;gap:7px;padding-top:8px}
+  .mmCola a{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .mmCola>div{min-width:0}
+  .mmCola audio{height:38px;min-width:0}
+  .mmCola .mmFila{justify-content:flex-start}
+  .contenidoCampus[data-escucha=true]{padding-bottom:225px}
+}
+@media print{.mmCola{display:none}}
+
+.mmCierre .panelLab{margin:18px 0;padding:clamp(16px,3vw,30px);min-width:0}
+.mmCierre summary{cursor:pointer;color:var(--acento);font-weight:600;margin:18px 0}
+.mmCierre .tablaLab{overflow:auto}
+.mmCierre select,.mmCierre input,.mmCierre textarea{font:inherit;padding:9px;max-width:100%;border:1px solid #90ab9f;border-radius:8px;color:var(--tinta);background:white}
+.mmCierre textarea{width:100%;resize:vertical}
+.mmFormulario{display:grid;gap:12px;justify-items:start}
+.mmFormulario label{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mmFormulario input{width:100px;margin-left:auto}
+.mmCierre h2{margin:16px 0;font:400 27px/1.2 var(--serif)}
+.mmCierre .enlacesCaso{flex-wrap:wrap}
+.mmCierre .curvas{margin:18px auto}
+.mmCierre .curvas svg{max-width:100%}
+.mmCierre a{overflow-wrap:anywhere}
+
+.mmCierre>.lineaLab{margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.mmCierre .panelLab fieldset{margin:14px 0;padding:16px;min-width:0;border:1px solid var(--linea);border-radius:12px}
+.mmCierre .panelLab fieldset label{display:block;margin:10px 0}
+.mmCierre .mmFormulario h2{margin-bottom:0}
+.mmCierre .panelLab input[type=checkbox]{accent-color:var(--acento)}
+.mmCierre .panelLab .mmFormulario label{align-items:center}
+.mmContenido+.accesoMedios,.mmColumnas+.accesoMedios{margin-top:20px}
+.mmCierre code{white-space:normal}
+.mmCierre .tablaLab table{min-width:100%}
+.mmCierre .tablaLab th,.mmCierre .tablaLab td{padding:9px}
+.mmCierre .panelLab summary{line-height:1.55}

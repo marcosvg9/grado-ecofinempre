@@ -34,6 +34,9 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.ok(lateral.includes("#/competencias"));
   assert.ok(lateral.includes("#/multimedia"));
   assert.ok(render(Multimedia,{}).includes("#/multimedia/15.09"));
+  for(const [id,titulo] of [["cierre","Cierre trimestral"],["integrador","equivocó el equipo"],["investigacion","pasado del PIB"]]){
+    assert.ok(render(Laboratorio,{id:"datos/"+id}).includes(titulo));
+  }
   const clase=render(Multimedia,{episodio:"10.09"});
   for(const texto of ["Animar cambio","Solo cronómetro","./audio/10.09.mp3"])assert.ok(clase.includes(texto));
   assert.ok(render(Competencias,{estado:props}).includes("#/competencias/riesgo"));

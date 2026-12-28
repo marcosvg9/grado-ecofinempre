@@ -1,31 +1,17 @@
 import React,{useEffect,useRef,useState} from "react";
-import {codigos,episodios,tiempo} from "../multimedia.js";
+import {episodios,tiempo} from "../multimedia.js";
 import guiones from "../datos/guiones.js";
 import Visual from "./Visual.jsx";
 import Oral from "./Oral.jsx";
 import {Icono} from "./Navegacion.jsx";
 
-function Biblioteca({medios}){
-  return <main className="envoltorio multimedia">
-    <p className="selloCampus">Aula multimedia · 5 episodios</p>
-    <h1 className="titular">Economía en voz alta</h1>
-    <p className="lede">Escucha el caso, cambia los supuestos y defiende una decisión en dos minutos.</p>
-    <div className="mmBiblioteca">{codigos.map((k,i)=>{
-      const f=episodios[k],r=medios[k]||{};
-      return <a key={k} href={"#/multimedia/"+k}>
-        <span className="mmNumero">0{i+1}</span>
-        <span><small>{k} · {f.materia}</small><strong>{f.titulo}</strong>
-          <small>{tiempo(guiones[k].duracion)} min{r.fin?" · Llegaste al final":""}{r.pos?" · Seguir desde "+tiempo(r.pos):""}{r.rubrica?" · Exposición "+r.rubrica.reduce((a,b)=>a+b,0)+"/8":""}</small>
-        </span>
-        <Icono id="ir"/>
-      </a>;
-    })}</div>
-    <p>Voz sintética en español de España. Puedes descargar cada repaso para escucharlo sin conexión.</p>
-  </main>;
-}
+import Biblioteca,{PreguntaClase} from "./Temporada.jsx";
+import {temporada,clases} from "../temporada.js";
 
 function Clase({codigo,registro,actualizar}){
-  const ficha=episodios[codigo],{capitulos,duracion}=guiones[codigo];
+  const ficha=episodios[codigo],{capitulos,duracion,lectura}=guiones[codigo];
+  const tramo=clases.find(c=>c.lista.at(-1)===codigo);
+  const siguiente=temporada.includes(codigo)?temporada[temporada.indexOf(codigo)+1]:null;
   const audio=useRef(null),inicio=useRef(registro.pos<duracion?registro.pos:0),marca=useRef(inicio.current);
   const [pos,mover]=useState(inicio.current),[velocidad,ritmo]=useState(1),[error,avisar]=useState(false);
   const [ensayando,bloquear]=useState(false);
@@ -60,6 +46,10 @@ function Clase({codigo,registro,actualizar}){
     <a className="mmVolver" href="#/multimedia">← Todos los episodios</a>
     <p className="selloCampus">{codigo} · {ficha.materia}</p>
     <h1 className="titular">{ficha.titulo}</h1>
+    {lectura&&<details className="mmPapel mmLectura" open>
+      <summary>Primero lee el caso. El audio empieza con el cambio de supuesto.</summary>
+      {lectura.map(c=><p key={c.titulo}><b>{c.titulo}. </b>{c.texto}</p>)}
+    </details>}
     <div className="mmColumnas">
       <div>
         <section className="mmPlayer">
@@ -108,9 +98,12 @@ function Clase({codigo,registro,actualizar}){
         <div hidden={modo!=="oral"}><Oral visible={modo==="oral"} bloquear={bloquear} ficha={ficha} registro={registro} guardar={guardar} alEmpezar={()=>audio.current.pause()}/></div>
       </div>
     </div>
+    {tramo&&<PreguntaClase clase={tramo}/>}
+    {siguiente&&<a className="accesoMedios" href={"#/multimedia/"+siguiente}>Siguiente episodio · {episodios[siguiente].titulo} →</a>}
+    {temporada.includes(codigo)&&<a className="accesoMedios" href="#/laboratorio/datos/cierre">Aplicar lo aprendido · Cierre trimestral con datos del INE →</a>}
     <div className="mmPie"><a href={"#/ficha/"+codigo}>Leer la ficha →</a><a href={"#/practicar/"+codigo}>Resolver casos →</a><a href={"#/reto/"+codigo}>Evaluarme →</a></div>
   </main>;
 }
-export default function Multimedia({episodio,medios={},actualizar}){
-  return episodio?<Clase key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca medios={medios}/>;
+export default function Multimedia({episodio,medios={},actualizar,escuchar}){
+  return episodio?<Clase key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca medios={medios} escuchar={escuchar}/>;
 }

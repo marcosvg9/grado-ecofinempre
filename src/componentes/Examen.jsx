@@ -192,7 +192,7 @@ export default function Examen({banco,lista=[],accion,bloque=0,intento}){
     </div>
     <p className="eyebrow">{e?e.fin===null?"Examen en curso":"Resultados":`${indice.size} preguntas tipo test · ${BLOQUES.length} bloques`}</p>
     <h1 className="titular">{e?rotulo(e):"Exámenes"}</h1>
-    {!e&&<div className="enlacesCampus"><a href="#/desarrollo">Examen de desarrollo · caso y argumentación →</a><a href="#/diagnostico">Diagnóstico adaptativo →</a></div>}
+    {!e&&<div className="enlacesCampus"><a href="#/laboratorio/datos/integrador">Examen integrador · PIB, empleo y previsiones →</a><a href="#/desarrollo">Examen de desarrollo · caso y argumentación →</a><a href="#/diagnostico">Diagnóstico adaptativo →</a></div>}
     {e?e.fin===null?<EnCurso e={e} indice={indice} accion={accion}/>:<Resultado key={e.inicio} e={e} indice={indice} activo={activo} iniciar={iniciar}/>:<>
       {intento&&<p role="status">Este intento ya no está en el historial de este navegador.</p>}
       {activo?<section className="panelLab">

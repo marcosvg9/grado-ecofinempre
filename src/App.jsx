@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
 const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Examen,{verIntento} from "./componentes/Examen.jsx";
@@ -224,6 +225,8 @@ export default function App() {
   };
   const irAFicha = (codigo) => { window.location.hash = `#/ficha/${codigo}`; };
   const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
+  const [escucha,escuchar]=useState(null);
+  useEffect(()=>{if(ruta.episodio)escuchar(null);},[ruta.episodio]);
   const actualizarMedios=useCallback((codigo,cambios)=>setEstado(prev=>({
     ...prev,medios:{...prev.medios,[codigo]:{...prev.medios?.[codigo],...cambios}}
   })),[]);
@@ -239,7 +242,8 @@ export default function App() {
   return (
     <>
       <Navegacion ruta={ruta} estudiados={estado.estudiados} vencidas={vencidas}/>
-      <div id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
+      {escucha&&!ruta.episodio&&<React.Suspense fallback={null}><Cola key={escucha} codigo={escucha} seleccionar={escuchar} registro={estado.medios?.[escucha]} actualizar={actualizarMedios}/></React.Suspense>}
+      <div data-escucha={!!escucha} id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
         El navegador ha bloqueado el guardado. Exporta tu progreso desde Preferencias antes de cerrar.
       </div>}
@@ -247,7 +251,7 @@ export default function App() {
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
-        <Multimedia episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
+        <Multimedia escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
       </React.Suspense>}
       {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?
@@ -263,7 +267,7 @@ export default function App() {
       {ruta.vista==="proyectos" && <React.Suspense fallback={<p role="status">Cargando proyectos…</p>}><Proyectos id={ruta.id}/></React.Suspense>}
 
       {ruta.vista === "laboratorio" && (
-        <Laboratorio key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
+        <Laboratorio borradores={estado.borradores} redactar={redactar} key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
           talleres={estado.talleres} anotarTaller={anotarTaller} avanzados={estado.avanzados} anotarAvanzado={anotarAvanzado}
           empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
       )}

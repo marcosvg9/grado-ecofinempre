@@ -1,5 +1,7 @@
 // Guiones originales y puntos de entrada en segundos del reproductor.
+import temporada from "./temporada.js";
 export default {
+  ...temporada,
   "1.02": {
     "duracion": 182.25,
     "capitulos": [

@@ -4,6 +4,8 @@ Plan de 333 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, d
 
 Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12), [10.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.13) y [10.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.14) incluyen laboratorios de doble deflactación, PIB regional y turismo. Cada uno distingue la simulación didáctica de la réplica con datos oficiales de Eurostat o del INE y permite descargar los datos, el código de R y el de Python.
 
+Consulta la [hoja de ruta](HOJA-DE-RUTA.md) para ver las prioridades, lo implementado y las próximas ampliaciones.
+
 ## Proyectos profesionales
 
 [Estimar y revisar el PIB trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pib) reúne cinco casos históricos con cuatro métodos de previsión. Fija tu cifra, interpreta el avance, compara las dos publicaciones y descarga tu nota técnica con la corrección. La rúbrica distingue seis cálculos de cuatro criterios de autoevaluación. Cada trimestre tiene su propio borrador durante la sesión de la pestaña.
@@ -170,11 +172,17 @@ El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarr
 
 ## Aula multimedia
 
-En `#/multimedia` hay cinco casos narrados en español de España con voz sintética. Trabajan oferta y demanda, IS-LM, regresión, coste laboral unitario y ajuste de Denton. Cada audio se divide en seis capítulos, con transcripción, control de velocidad y descarga en MP3. Al cambiar de capítulo, el gráfico adopta los supuestos de ese tramo. Puedes animar el cambio, avanzar por pasos y modificar los parámetros del caso.
+En `#/multimedia` hay trece episodios con voz sintética en español de España. Diez forman la temporada de Contabilidad Nacional y tres tratan oferta y demanda, IS-LM y regresión. La temporada permite escuchar los audios en orden mientras se navega. Abrir la clase individual detiene el reproductor continuo. En Semana Santa hay tres apartados de lectura y tres narrados. Los otros doce episodios tienen seis capítulos de audio. Todos incluyen transcripción, control de velocidad y descarga en MP3. Al cambiar de capítulo, el gráfico adopta los supuestos de ese tramo. Puedes animar el cambio, avanzar por pasos y modificar los parámetros del caso.
 
 En **Exponer** dispones de 30 segundos para preparar la respuesta y dos minutos para defenderla. Compara tu exposición con la respuesta de referencia y puntúa cuatro criterios de 0 a 2. La autoevaluación es independiente de las notas del curso. La posición del audio y la última rúbrica completa se incluyen en la copia del progreso.
 
 El cronómetro funciona sin permisos. La grabación opcional usa el micrófono del navegador en un entorno compatible y seguro. El audio del ensayo queda en memoria y se descarta al salir de la clase. Descárgalo antes si quieres conservarlo. La plataforma reproduce MP3 estáticos sin servicios de voz externos. La compilación portátil los incorpora al HTML.
+
+## Cierre trimestral y evaluación
+
+En `#/laboratorio/datos/cierre` hay dos cortes fijos de la CNTR y una consulta opcional al servicio público del INE. Se piden las últimas dieciséis observaciones de CNTR6652, CNTR7362, CNTR7896 y CNTR8136. Antes de usarlas se contrastan los códigos, las unidades, las escalas y la continuidad de los trimestres. La consulta en línea dura la sesión y nunca sustituye el archivo de estudio. El laboratorio ofrece CSV, código en R y Python y una nota de trabajo descargable.
+
+El [examen integrador](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/integrador) usa las dos ediciones guardadas. Separa seis puntos de cálculo y cuatro de autoevaluación. El [primer TFG](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/investigacion) propone un análisis de sensibilidad sobre la revisión del PIB. La nota de cierre, las respuestas del examen y los seis textos del cuaderno se incluyen como borradores en la copia del progreso.
 
 ## Mapa de competencias
 

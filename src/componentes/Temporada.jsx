@@ -1,0 +1,61 @@
+import React,{useState} from "react";
+import {codigos,episodios,tiempo} from "../multimedia.js";
+import guiones from "../datos/guiones.js";
+import {temporada,clases} from "../temporada.js";
+import {Icono} from "./Navegacion.jsx";
+
+export function PreguntaClase({clase}){
+  const [opcion,marcar]=useState(null);
+  return <section className="mmPregunta">
+    <p className="selloCampus">Ponlo a prueba</p>
+    <p>{clase.pregunta}</p>
+    {clase.opciones.map((op,i)=><button key={i} onClick={()=>marcar(i)} aria-pressed={i===opcion}>{op}</button>)}
+    {opcion!==null&&<p role="status"><b>{opcion===clase.correcta?"Correcto. ":"Revisa la comparación. "}</b>{clase.razon}</p>}
+  </section>;
+}
+function Lista({lista,medios}){
+  return <div className="mmBiblioteca">{lista.map((k,i)=>{
+    const f=episodios[k],r=medios[k]||{},g=guiones[k];
+    const n=temporada.includes(k)?temporada.indexOf(k)+1:i+1;
+    return <a key={k} href={"#/multimedia/"+k}>
+      <span className="mmNumero">{String(n).padStart(2,"0")}</span>
+      <span><small>{k} · {f.materia}</small><strong>{f.titulo}</strong>
+        <small>{g.lectura?"Lectura + audio · ":""}{tiempo(g.duracion)} min{r.fin?" · Llegaste al final":""}{r.pos?" · Seguir desde "+tiempo(r.pos):""}{r.rubrica?" · Exposición "+r.rubrica.reduce((a,b)=>a+b,0)+"/8":""}</small>
+      </span>
+      <Icono id="ir"/>
+    </a>;
+  })}</div>;
+}
+
+export default function Biblioteca({medios,escuchar}){
+  const [seccion,elegir]=useState("serie");
+  const vistos=temporada.filter(k=>medios[k]?.fin).length;
+  const seguir=temporada.find(k=>medios[k]?.pos&&!medios[k]?.fin)||temporada.find(k=>!medios[k]?.fin)||temporada[0];
+  return <main className="envoltorio multimedia">
+    <p className="selloCampus">Aula multimedia · {codigos.length} episodios</p>
+    <h1 className="titular">Economía en voz alta</h1>
+    <div className="mmFila mmNavegar" role="group" aria-label="Colección">
+      {[["serie","Contabilidad Nacional"],["otros","Fundamentos y modelos"]].map(([id,t])=><button key={id} aria-pressed={id===seccion} onClick={()=>elegir(id)}>{t}</button>)}
+    </div>
+    {seccion==="serie"?<>
+      <section className="mmPlayer mmPortada">
+        <p className="selloCampus">Temporada 01 · {tiempo(temporada.reduce((s,k)=>s+guiones[k].duracion,0))} min de audio</p>
+        <h2>Cómo se cuenta la economía</h2>
+        <p>Del primer parte de horas a la rueda de prensa del PIB. Trabaja con los modelos o escucha los casos seguidos mientras recorres la web.</p>
+        <div className="mmFila">
+          <button onClick={()=>escuchar(seguir)}>▶ {medios[seguir]?.pos?"Continuar":"Escuchar"} desde el {String(temporada.indexOf(seguir)+1).padStart(2,"0")}</button>
+          <a href="#/laboratorio/datos/cierre">Caso final con datos del INE →</a>
+        </div>
+        <progress value={vistos} max={temporada.length} aria-label="Episodios finalizados"/>
+        <small>{vistos} de {temporada.length} audios finalizados · El episodio 06 incluye una lectura inicial en su ficha.</small>
+      </section>
+      {clases.map((clase,i)=><section className="mmCurso" key={clase.titulo}>
+        <p className="selloCampus">Clase 0{i+1} · {tiempo(clase.lista.reduce((s,k)=>s+guiones[k].duracion,0))} min</p>
+        <h2>{clase.titulo}</h2>
+        <Lista lista={clase.lista} medios={medios}/>
+        <details><summary>Resolver la pregunta de la clase</summary><PreguntaClase clase={clase}/></details>
+      </section>)}
+    </>:<Lista lista={codigos.filter(k=>!temporada.includes(k))} medios={medios}/>}
+    <p>Voz sintética en español de España. Puedes descargar cada repaso para escucharlo sin conexión.</p>
+  </main>;
+}

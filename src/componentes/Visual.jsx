@@ -10,7 +10,31 @@ const ejes={
   "15.09":[[1,2,3,4,5,6,7,8,9,10,11,12],[-4,-2,0,2,4],"Trimestre","Ajuste (M€)","Denton","Uniforme"]
 };
 const escala=(ticks,a,b)=>z=>a+(b-a)*(z-ticks[0])/(ticks.at(-1)-ticks[0]);
+// Comparación en una escala común por magnitud, con cero visible incluso si cambia el signo.
+function Comparacion({codigo,m}){
+  const f=episodios[codigo],ref=calcular(codigo,f.base).datos;
+  const extremos=f.controles.map(([,min,max])=>[min,max]);
+  const limites=extremos[0].flatMap(a=>extremos[1].map(b=>calcular(codigo,[a,b]).datos));
+  return <div className="mmComparar">
+    <div className="mmLeyenda"><span>○ Referencia</span><span>● Escenario</span></div>
+    {m.datos.map(([nombre,valor,u],i)=>{
+      const base=ref[i][1],valores=limites.map(t=>t[i][1]);
+      const min=Math.min(0,...valores),max=Math.max(0,...valores);
+      const x=v=>100*(v-min)/(max-min||1);
+      return <div key={nombre} className="mmMagnitud">
+        <div className="mmFila"><b>{nombre}</b><span>{formato(base)} → <strong>{formato(valor)} {u}</strong></span></div>
+        <div className="mmEscala" aria-hidden="true">
+          <i style={{left:x(0)+"%"}}/>
+          <span style={{left:Math.min(x(0),x(valor))+"%",width:Math.abs(x(valor)-x(0))+"%",background:valor<0?ocre:verde}}/>
+          <b style={{left:x(base)+"%"}}/>
+        </div>
+      </div>;
+    })}
+    <small>Cada fila tiene su propia escala. El círculo marca el valor inicial.</small>
+  </div>;
+}
 function Grafico({codigo,valores,m}){
+  if(!ejes[codigo])return <Comparacion codigo={codigo} m={m}/>;
   const [xt,yt,xlabel,ylabel,...leyenda]=ejes[codigo];
   const [a,b]=valores,x=escala(xt,57,446),y=escala(yt,210,29);
   const linea=(p,q,r,s,color=gris,discontinua=false)=> <line x1={x(p)} y1={y(q)} x2={x(r)} y2={y(s)} stroke={color} strokeWidth={discontinua?1.6:3} strokeDasharray={discontinua?"5 4":undefined}/>;
@@ -73,7 +97,10 @@ export default function Visual({codigo,escena}){
     id=requestAnimationFrame(cuadro);
     return ()=>cancelAnimationFrame(id);
   },[activo]);
-  const valores=ficha.base.map((v,i)=>v+(objetivo[i]-v)*paso);
+  const valores=ficha.base.map((v,i)=>{
+    const valor=v+(objetivo[i]-v)*paso;
+    return (codigo==="10.15"&&i===0)||codigo==="15.03"?Math.round(valor):valor;
+  });
   const m=calcular(codigo,valores);
   const ir=t=>{animar(false);mover(t);};
   const alternar=()=>{
@@ -85,7 +112,7 @@ export default function Visual({codigo,escena}){
     <h2>Explora el modelo</h2>
     <p>{ficha.reto}</p>
     <Grafico {...{codigo,valores,m}}/>
-    <div className="mmDatos">{m.datos.map(([k,v,u])=><div key={k}><small>{k}</small><strong>{formato(v)} <small>{u}</small></strong></div>)}</div>
+    {ejes[codigo]&&<div className="mmDatos">{m.datos.map(([k,v,u])=><div key={k}><small>{k}</small><strong>{formato(v)} <small>{u}</small></strong></div>)}</div>}
     <div className="mmFila mmPasos">
       <button onClick={()=>ir(Math.max(0,paso-.25))} disabled={paso===0}>−25 %</button>
       <button onClick={alternar}>{activo?"Pausar":paso===1?"Animar cambio":"Continuar"}</button>

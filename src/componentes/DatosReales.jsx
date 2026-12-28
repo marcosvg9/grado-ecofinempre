@@ -1,3 +1,5 @@
+import Integrador from "./Integrador.jsx";
+import Cierre from "./Cierre.jsx";
 import React,{useEffect,useRef,useState} from "react";
 import {TALLERES,TALLER,archivoINE,ediciones,compararCNTR,ARCHIVOS,FUENTES,NOTAS,filasCSV,diccionarioINE,resultadoTaller} from "../coyuntura.js";
 import {fmt,numero} from "../practica.js";
@@ -58,6 +60,7 @@ function Catalogo({historial}){
         <small>{vistos.length} de {TALLERES.length} casos intentados</small>
       </div>
     </div>
+    <a className="accesoMedios" href="#/laboratorio/datos/cierre">Cierre trimestral · Consultar el INE y preparar una nota para dirección →</a>
     <div className="opcionesLab" role="group" aria-label="Filtrar por fuente">
       {["Todos","INE","Eurostat","Banco de España"].map(f=><button key={f} type="button" className="pestana" aria-pressed={filtro===f} data-activo={filtro===f} onClick={()=>setFiltro(f)}>{f}</button>)}
     </div>
@@ -193,6 +196,7 @@ function Respuestas({t,caso,guardar}){
         <input type="radio" name="interpretacion" checked={elegida===i} onChange={()=>elegir(i)}/>{op}
       </label>)}
     </fieldset>
+    <a className="accesoMedios" href="#/laboratorio/datos/cierre">Cierre trimestral · Consultar el INE y preparar una nota para dirección →</a>
     <div className="opcionesLab">
       <button className="boton" disabled={incompleto}>Corregir y guardar</button>
       <button type="button" className="botonMini" onClick={()=>enviar({entradas,elegida})}>Ver solución sin puntuar</button>
@@ -230,6 +234,8 @@ function Taller({t,h,guardar}){
   </main>;
 }
 
-export default function DatosReales({id,historial,guardar}){
+export default function DatosReales({borradores,redactar,id,historial,guardar}){
+  if(["integrador","investigacion"].includes(id))return <Integrador id={id} borradores={borradores} redactar={redactar}/>;
+  if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;
   return Object.hasOwn(TALLER,id)?<Taller key={id} t={TALLER[id]} h={historial[id]} guardar={guardar}/>:<Catalogo historial={historial}/>;
 }

@@ -142,9 +142,9 @@ function Examen({anotar}){
   </section>;
 }
 
-export default function Laboratorio({id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
+export default function Laboratorio({borradores,redactar,id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
   if(id==="avanzado"||id?.startsWith("avanzado/"))return <Avanzado id={id.split("/")[1]} historial={avanzados} guardar={anotarAvanzado}/>;
-  if(id==="datos"||id?.startsWith("datos/"))return <DatosReales id={id.split("/")[1]} historial={talleres} guardar={anotarTaller}/>;
+  if(id==="datos"||id?.startsWith("datos/"))return <DatosReales borradores={borradores} redactar={redactar} id={id.split("/")[1]} historial={talleres} guardar={anotarTaller}/>;
   if(id==="arlanza")return <Arlanza escenario={empresa} guardar={guardarEmpresa}/>;
   const examen=id==="examen",c=porId[id];
   if(!examen&&!c)return <Seleccion avanzados={avanzados} talleres={talleres} historial={historial} rutaPersonal={rutaPersonal}/>;

@@ -1,7 +1,9 @@
+import {casosSerie} from "./temporada.js";
 import {mercado,islm} from "./modelos.js";
 import {clu,denton} from "./practica.js";
 
 export const episodios={
+  ...casosSerie,
   "1.02":{
     titulo:"¿Quién se queda sin entrada?",materia:"Oferta y demanda",
     pregunta:"El ayuntamiento propone limitar a 20 € la entrada del teatro. Explica qué ocurrirá con el precio, las ventas y las personas que esperan. ¿Cómo evaluarías el acceso?",
@@ -57,6 +59,7 @@ export const codigos=Object.keys(episodios);
 export const tiempo=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 export const formato=(x,d=2)=>Number(x.toFixed(d)).toLocaleString("es-ES",{maximumFractionDigits:d});
 export function calcular(codigo,[a,b]){
+  if(Object.hasOwn(casosSerie,codigo))return {datos:casosSerie[codigo].calcular(a,b)};
   if(codigo==="1.02"){
     const m=mercado(b,0,a);
     return {...m,datos:[["Precio",m.precio,"€"],["Ventas",m.vendida,"ud."],["Sin cubrir",m.escasez,"ud."]]};

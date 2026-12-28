@@ -48,6 +48,7 @@ export default function Proyectos({id}){
     <h1 className="titular">Proyectos profesionales</h1>
     <p className="nucleo">Recibe un encargo, toma decisiones con la información disponible en cada fecha y entrega una nota técnica que otra persona pueda reproducir.</p>
     <IndiceProyectos/>
+    <a className="accesoMedios" href="#/laboratorio/datos/investigacion">TFG 01 · Investigación sobre revisiones del PIB →</a>
     <article className="portadillaPIB">
       <p className="eyebrow">01 · Economía española · 3–4 horas</p>
       <h2>Estimar y revisar el PIB trimestral</h2>
