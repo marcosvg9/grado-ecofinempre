@@ -170,6 +170,16 @@ El [diagnóstico](https://marcosvg9.github.io/grado-ecofinempre/#/diagnostico) s
 
 El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarrollo) ofrece tres variantes por ficha. Dos cálculos aportan cuatro puntos en total, con tolerancia de 0,005. Al entregar, la respuesta queda cerrada y puedes valorar la teoría y la interpretación con seis criterios de un punto. El diagnóstico y el examen escrito mantienen cada uno su último intento, separado del historial de tipo test y del repaso.
 
+## Máster e investigación
+
+En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados y una aplicación independiente a las revisiones del PIB español. Las tres incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+
+- Card y Krueger (1994), [artículo](https://davidcard.berkeley.edu/papers/min-wage-ff-nj.pdf) y [microdatos públicos](https://davidcard.berkeley.edu/data_sets/njmin.zip). Tabla 3, columna iii. El panel equilibrado reproduce 2,75 ETC y al imputar cero a los cierres temporales se obtienen 2,51. Con todos los casos disponibles se obtienen 2,7536 frente a 2,76 en la fila 3. La diferencia se documenta sin atribuir una causa.
+- Dehejia y Wahba (1999), [artículo](https://users.nber.org/~rdehejia/papers/dehejia_wahba_jasa.pdf) y [muestra experimental RE74](https://users.nber.org/~rdehejia/nswdata.html). Tabla 3, columna 1, fila NSW. Se replica la diferencia de medias experimental. El emparejamiento con controles externos queda fuera de esta entrega.
+- Archivo CNTR, ICM e IPI de 2024T1 a 2026T3. Se conservan las primeras tasas de los indicadores y el avance y segunda entrega de cada trimestre. El CSV y los dos programas excluyen publicaciones posteriores al corte. Las 44 notas enlazadas del INE se contrastaron el 28 de diciembre de 2026. La muestra sirve para enseñar evaluación temporal y es demasiado breve para conclusiones generales.
+
+Para regenerar los extractos, reúne `njmin.zip`, `nswre74_control.txt` y `nswre74_treated.txt` de los enlaces anteriores en una carpeta y ejecuta `python3 herramientas/preparar-investigacion.py CARPETA`. El script valida las huellas de los originales y conserva únicamente las columnas necesarias. Ejecuta `node herramientas/contrastar-investigacion.mjs` para comprobar las 247 configuraciones en Python y R frente al cálculo de la web.
+
 ## Simulaciones profesionales
 
 En `#/laboratorio/simulaciones` se reúnen el comité monetario y tres casos de decisión. Tesorería toma como escala la caja operativa publicada por Inditex y simula una empresa ficticia. Gestión de carteras recorre 150 sesiones históricas del DAX y el CAC. Evaluación de políticas usa tasas anuales de la EPA y distingue entre una comparación descriptiva y una interpretación causal.

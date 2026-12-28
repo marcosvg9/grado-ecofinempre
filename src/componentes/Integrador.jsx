@@ -95,6 +95,7 @@ function Investigacion({borradores={},redactar}){
       <p>{descarga("Cuaderno-TFG-PIB",["Revisiones del PIB · INE · octubre y diciembre de 2026",...apartados.map(([t],i)=>t+"\n"+notas[i])].join("\n\n"))}</p>
       <details><summary>Rúbrica orientativa sobre 100 puntos</summary><p>Pregunta falsable y alcance, 15. Trazabilidad de las fuentes, 15. Método y código reproducible, 25. Resultados y sensibilidad, 20. Discusión de límites y extensiones, 15. Defensa clara y respuesta a objeciones, 10.</p></details>
     </section>
+    <a className="accesoMedios" href="#/laboratorio/investigacion/pib">Consultar el archivo por fechas y evaluar las revisiones →</a>
     <a className="accesoMedios" href="#/multimedia/15.08">Ensayar la defensa con el caso de revisiones →</a>
   </>;
 }

@@ -1,0 +1,31 @@
+import {spawnSync} from "node:child_process";
+import assert from "node:assert/strict";
+import {empleo,ingresos,fechas,revisiones} from "../src/investigacion.js";
+import {programas} from "../src/replicaInvestigacion.js";
+
+const bloques=[];
+for(const modo of ["panel","cero","disponibles"])for(let i=0;i<=100;i+=5){
+  const r=empleo(i/100,modo);
+  bloques.push([programas.minimo(i/100,modo),[...r.grupos.flatMap(g=>[g.antes,g.despues]),r.b,r.se]]);
+}
+for(const v of ["re78","re74","re75","cambio"])for(const m of ["comun","separada"]){
+  const r=ingresos(v,m);
+  bloques.push([programas.formacion(v,m),[...r.grupos.map(g=>g.m),r.b,r.se,...r.ic]]);
+}
+for(const f of fechas)for(let i=3;i<=6;i++){
+  const r=revisiones(f,i);
+  bloques.push([programas.pib(f,i),[r.pares.length,r.promedio,r.evaluacion.length,r.mae0,r.mae1]]);
+}
+for(const [ext,cmd,args] of [["py","python3",["-"]],["R","Rscript",["--vanilla","-"]]]){
+  const res=spawnSync(cmd,args,{input:bloques.map(([p])=>p[ext]).join("\n"),encoding:"utf8"});
+  assert.equal(res.status,0,res.error?.message||res.stderr.slice(-600));
+  const filas=res.stdout.trim().split(/\r?\n/);
+  assert.equal(filas.length,bloques.length*2);
+  bloques.forEach(([,esperado],i)=>{
+    const datos=filas[2*i+1].trim().split(/\s+/);
+    assert.equal(datos.length,esperado.length);
+    esperado.forEach((x,j)=>assert.ok(x===null?datos[j]==="NA":Math.abs(x-Number(datos[j]))<1e-8,
+      [ext,i,j,x,datos[j]].join(" ")));
+  });
+  console.log(cmd,bloques.length,"configuraciones verificadas");
+}

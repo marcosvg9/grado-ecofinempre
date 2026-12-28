@@ -1,3 +1,4 @@
+import {archivo} from "./avanzado/mesaPIB.js";
 import {validarMedios} from "./multimedia.js";
 import {validarCasos} from "./competencias.js";
 import {validarRefuerzo} from "./refuerzo.js";
@@ -15,6 +16,20 @@ import { porId } from "./practica.js";
 
 const CLAVE = "grado-autodidacta:v1";
 
+const fechasArchivo=new Set(archivo.flatMap(f=>[f.fechaICM,f.fechaIPI,f.fechaAvance,f.fechaPosterior]));
+function validarInvestigacion(id,x){
+  if(typeof x!=="string"||!x.length||x.length>2000)return false;
+  const m=/^inv-(minimo|formacion|pib)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
+  if(!m)return false;
+  const [,caso,campo]=m;
+  if(campo.startsWith("nota"))return true;
+  if(campo.startsWith("valor"))return x.length<=24;
+  if(campo==="lista")return /^[01]{4}$/.test(x);
+  if(caso==="minimo")return /^(panel|cero|disponibles)\|(?:[05]|[1-9][05]|100)$/.test(x);
+  if(caso==="formacion")return /^(re74|re75|re78|cambio)\|(comun|separada)$/.test(x);
+  return fechasArchivo.has(x.slice(0,10))&&/^\d{4}-\d{2}-\d{2}\|[3-6]$/.test(x);
+}
+
 const codigos=new Set(TEMAS.map(t=>t.codigo));
 function validarBorradores(datos){
   const validos={};
@@ -22,6 +37,7 @@ function validarBorradores(datos){
   if(!esObjeto(datos))return {validos,omitidos:1};
   for(const [id,texto] of Object.entries(datos)){
     if(typeof texto==="string"&&(
+      (id.startsWith("inv-")&&validarInvestigacion(id,texto))||
       (/^mag-(?:pib-[0-3]|tipos-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
       (/^sim-(tesoreria|cartera|politicas)-pasos$/.test(id)&&/^[012]{1,3}$/.test(texto))||
       (/^sim-(tesoreria|cartera|politicas)-nota-[0-2]$/.test(id)&&texto.length>0&&texto.length<=500)||

@@ -18,11 +18,11 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
   const portada=render(Inicio,{estado:props,banco});
@@ -46,6 +46,16 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(Laboratorio,{id:"datos/europa"}),/Panel europeo/);
   assert.match(render(Laboratorio,{id:"datos/comite"}),/Reunión 1 de 3/);
   assert.match(render(Laboratorio,{id:"datos/comite",borradores:{"comite-votos":"mmm"}}),/Empate con el tipo constante/);
+  const indiceInv=render(Investigacion,{});
+  assert.ok(render(Laboratorio).includes("#/laboratorio/investigacion"));
+  for(const id of ["minimo","formacion","pib"]){
+    assert.ok(indiceInv.includes("#/laboratorio/investigacion/"+id));
+    const pagina=render(Investigacion,{id});
+    for(const sufijo of [".py",".R",".csv"])assert.ok(pagina.includes("investigacion-"+id+sufijo));
+    assert.ok(pagina.includes("cuaderno-"+id+".txt"));
+  }
+  const corte=render(Investigacion,{id:"pib",borradores:{"inv-pib-modelo":"2026-10-30|4"}});
+  assert.ok(corte.includes("avCNTR3T26.htm")&&!corte.includes("/CNTR3T26.htm"));
   const indiceSim=render(Simulaciones,{});
   assert.ok(render(Laboratorio).includes("#/laboratorio/simulaciones"));
   for(const id of ["tesoreria","cartera","politicas"]){

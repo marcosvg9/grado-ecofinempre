@@ -1,0 +1,47 @@
+.inv {max-width:970px}
+.invPregunta {font:400 22px/1.35 var(--serif);max-width:72ch}
+.invEstudios {display:grid;gap:14px;margin:26px 0}
+.invEstudios a {display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:16px;border:1px solid var(--linea);border-radius:16px;background:white;padding:22px;text-decoration:none}
+.invEstudios a:hover,.invEstudios a:focus-visible {border-color:var(--acento);background:#f5fbf7}
+.invEstudios p {color:var(--tinta2);font-weight:400;margin:8px 0}
+.invNumero {font:400 38px var(--serif);align-self:start;color:#995827}
+.invEnlaces {display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;margin:16px 0 25px}
+.inv .mmPapel {margin:16px 0;min-width:0}
+.inv .selloCampus {margin:0 0 10px}
+.inv .mmPapel p {max-width:85ch}
+.inv .invNota,.invPractica label,.invAjustes label {display:block;margin:14px 0;font-weight:600}
+.inv .invNota small {display:block;margin:4px 0}
+.invPractica {margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea)}
+.invPractica input,.invAjustes select {display:block;width:100%;margin-top:5px;border:1px solid #90ab9f;color:var(--tinta);font:16px var(--sans);background:white;padding:10px;border-radius:8px;box-sizing:border-box}
+.invPractica input {max-width:250px}
+.invAjustes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center}
+.inv .invAjustes .ajuste {display:grid}
+.invAjustes input {accent-color:var(--acento)}
+.invCifras {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;padding:20px;margin:16px 0 22px;background:var(--bosque);color:white;border-radius:12px}
+.invCifras small {color:#edd29f}
+.invCifras strong {display:block;font:400 25px/1.35 var(--serif)}
+.inv .magTabla {margin-bottom:20px;max-height:420px}
+.inv .magTabla a small {display:block;color:var(--tinta2);font-size:12px}
+.inv caption {text-align:left;padding-bottom:10px;font:600 14px var(--sans);white-space:normal}
+.invAviso {background:#fff5e8;padding:15px 20px;margin-top:18px;border-left:3px solid #aa5a23;color:#653d19}
+.invAviso p {margin:5px 0 0}
+.inv .replicaTaller pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.invCheck {display:flex;align-items:baseline;gap:10px;margin:8px 0;cursor:pointer}
+.invCheck input {accent-color:var(--acento);flex-shrink:0}
+.inv .invBoton {display:inline-block;background:var(--bosque);color:white;padding:12px 16px;border-radius:10px;text-decoration:none}
+.invBarras>div {display:grid;grid-template-columns:130px 1fr 115px;align-items:center;font-size:14px;gap:10px;margin:12px 0}
+.invBarras>div>div {background:#e8efeb;border-radius:4px}
+.invBarras i {display:block;border-radius:4px;height:13px}
+.invBarras b {font:14px var(--mono);text-align:right}
+@media(max-width:670px){
+ .invEstudios a {grid-template-columns:1fr;gap:10px;padding:18px}
+ .invNumero {font-size:24px}
+ .inv .mmPapel {padding:15px}
+ .invAjustes {grid-template-columns:minmax(0,1fr);gap:0}
+ .invCifras {grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:12px}
+ .invCifras>div:last-child:nth-child(odd) {grid-column:span 2}
+ .invCifras strong {font-size:21px}
+ .invBarras>div {grid-template-columns:1fr 1fr}
+ .invBarras>div>div {grid-row:2;grid-column:span 2}
+ .invPregunta {font-size:20px}
+}

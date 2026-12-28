@@ -24,7 +24,7 @@ Actualización del 28 de diciembre de 2026. La primera temporada recorre las sei
 ## 4. Máster e investigación
 
 - [x] Descomposición de la revisión del PIB por cambios en el cierre y en la base, con comprobación en dos lenguajes y contraste de sensibilidad.
-- [ ] Añadir conjuntos de datos por fecha de disponibilidad, referencias de investigación, réplicas de artículos y propuestas de extensión.
+- [x] [Primer seminario de investigación](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion) con dos réplicas parciales, 44 publicaciones del INE ordenadas por fecha, sensibilidad, cuaderno y extensiones en R y Python.
 
 ## 5. Exámenes integradores
 

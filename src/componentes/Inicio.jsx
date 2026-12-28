@@ -66,6 +66,7 @@ export default function Inicio({estado,banco}){
       <a href="#/multimedia"><Icono id="audio"/> Economía en voz alta · {codigos.length} episodios</a>
       <a href="#/proyectos/pib">Previsión del PIB trimestral</a><a href="#/laboratorio/datos">Datos del INE, Eurostat y Banco de España</a>
       <a href="#/laboratorio/avanzado">Simuladores con R y Python</a><a href="#/laboratorio/arlanza">Dirige una empresa durante cinco años</a>
+      <a href="#/laboratorio/investigacion">Máster e investigación · Réplicas y archivo del PIB</a>
       <a href="#/laboratorio/simulaciones">Simulaciones profesionales · Tres rondas de decisiones</a>
       <a href="#/ruta/nivel">Itinerarios y prueba de nivel</a><a href="#/ajustes">Borradores y copias de seguridad</a>
     </div>
