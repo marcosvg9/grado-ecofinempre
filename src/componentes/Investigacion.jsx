@@ -219,6 +219,6 @@ export default function Investigacion({id,borradores={},redactar}){
         </div><span>{abierto?"Continuar":"Empezar"} →</span>
       </a>;
     })}</div>
-    <div className="mmPie"><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/datos/investigacion">TFG sobre revisiones del PIB →</a></div>
+    <div className="mmPie"><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/tfg">Trabajos de fin de grado →</a></div>
   </main>;
 }

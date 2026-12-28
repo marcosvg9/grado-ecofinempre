@@ -9,6 +9,7 @@ import Arlanza from "./Arlanza.jsx";
 import React,{useState} from "react";
 import {CASOS,porId,correcta,reto,numero,nivelDe,recomendar,fmt,fechaLocal} from "../practica.js";
 import {sumarDias} from "../repaso.js";
+const TFG=React.lazy(()=>import("./TFG.jsx"));
 const Investigacion=React.lazy(()=>import("./Investigacion.jsx"));
 const Simulaciones=React.lazy(()=>import("./Simulaciones.jsx"));
 import Simuladores from "./Simuladores.jsx";
@@ -44,6 +45,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Replica estudios laborales, anticipa el PIB, ajusta las horas y concilia la remuneración por ramas.</span><strong>6<small>estudios</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/simulaciones"><span><b>Simulaciones profesionales →</b>Decide con información incompleta en tesorería, carteras, evaluación de políticas y política monetaria.</span><strong>4<small>simulaciones</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/integradores"><span><b>Exámenes integradores →</b>Resuelve un encargo profesional, redacta un informe y defiéndelo ante el tribunal.</span><strong>4<small>pruebas</small></strong></a>
+    <a className="portadaDatos portadaAv" href="#/laboratorio/tfg"><span><b>Trabajos de fin de grado →</b>Elige una pregunta, reproduce el análisis y defiende tus resultados.</span><strong>4<small>líneas</small></strong></a>
     <a className="portadaDatos" href="#/proyectos"><span><b>Proyectos profesionales →</b>Prepara informes reproducibles sobre economía, empresa y finanzas.</span><strong>10<small>proyectos</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/datos">
       <span><b>Datos reales →</b>Resuelve casos con cifras del INE, Eurostat y el Banco de España. Descarga las series y comprueba tus cálculos.</span>
@@ -148,7 +150,13 @@ function Examen({anotar}){
   </section>;
 }
 
-export default function Laboratorio({integradores,guardarIntegrador,borradores,redactar,id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
+export default function Laboratorio({trabajos,guardarTFG,integradores,guardarIntegrador,borradores,redactar,id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
+  if(id==="tfg"||id?.startsWith("tfg/")||id==="datos/investigacion"){
+    const tema=id==="datos/investigacion"?"pib":id.split("/")[1];
+    return <React.Suspense fallback={<p role="status">Abriendo TFG…</p>}>
+      <TFG key={tema} id={tema} trabajos={trabajos} guardarTFG={guardarTFG} borradores={borradores}/>
+    </React.Suspense>;
+  }
   if(id==="integradores"||id?.startsWith("integradores/")||id==="datos/integrador")
     return <Integradores id={id==="datos/integrador"?"pib":id.split("/")[1]} integradores={integradores} guardarIntegrador={guardarIntegrador} borradores={borradores}/>;
   if(id==="investigacion"||id?.startsWith("investigacion/"))return <React.Suspense fallback={<p role="status">Abriendo estudios…</p>}><Investigacion id={id.split("/")[1]} borradores={borradores} redactar={redactar}/></React.Suspense>;

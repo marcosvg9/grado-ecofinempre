@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
 const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
+import {guardarTrabajo} from "./tfg.js";
 import {actualizarIntegrador} from "./registroIntegradores.js";
 import Examen,{verIntento} from "./componentes/Examen.jsx";
 import Competencias from "./componentes/Competencias.jsx";
@@ -134,6 +135,9 @@ export default function App() {
     setEstado(prev=>editarBorrador(prev,id,texto));
   },[]);
 
+  const guardarTFG=useCallback((id,trabajo)=>{
+    setEstado(prev=>guardarTrabajo(prev,id,trabajo));
+  },[]);
   const guardarIntegrador=useCallback((id,registro)=>{
     setEstado(prev=>actualizarIntegrador(prev,id,registro));
   },[]);
@@ -211,12 +215,13 @@ export default function App() {
         `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}. Casos con intentos · ${Object.keys(r.estado.practicas || {}).length}.` +
         ` Casos avanzados · ${Object.keys(r.estado.avanzados||{}).length}.` +
         ` Borradores · ${Object.keys(r.estado.borradores||{}).length}.` +
+        ` TFG · ${Object.keys(r.estado.tfg||{}).length}.` +
         ` Casos integradores · ${Object.keys(r.estado.integradores||{}).length}.` +
         ` Exámenes · ${r.estado.examenes?.length||0}.` +
         ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
         ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
         (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá el progreso multimedia, tus evidencias de aplicación, tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, exámenes integradores, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
+        `\n\nEsto sustituirá el progreso multimedia, tus evidencias de aplicación, tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, exámenes integradores, trabajos de fin de grado, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
         `\n\n¿Continuar?`;
       if (!window.confirm(aviso)) return;
       setEstado(r.estado);
@@ -272,7 +277,7 @@ export default function App() {
       {ruta.vista==="proyectos" && <React.Suspense fallback={<p role="status">Cargando proyectos…</p>}><Proyectos id={ruta.id}/></React.Suspense>}
 
       {ruta.vista === "laboratorio" && (
-        <Laboratorio integradores={estado.integradores} guardarIntegrador={guardarIntegrador} borradores={estado.borradores} redactar={redactar} key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
+        <Laboratorio trabajos={estado.tfg} guardarTFG={guardarTFG} integradores={estado.integradores} guardarIntegrador={guardarIntegrador} borradores={estado.borradores} redactar={redactar} key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
           talleres={estado.talleres} anotarTaller={anotarTaller} avanzados={estado.avanzados} anotarAvanzado={anotarAvanzado}
           empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
       )}

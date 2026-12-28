@@ -64,6 +64,7 @@ export function parsearRuta(hash) {
   if(h==="proyectos")return {vista:"proyectos"};
   const proyecto=/^proyectos\/(pib|prevision|reforma|pensiones|energia|valoracion|cartera|fiscal|vivienda|registros)$/.exec(h);
   if(proyecto)return {vista:"proyectos",id:proyecto[1]};
+  if(/^laboratorio\/tfg(?:\/(pib|rentas|formacion|cartera))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
   if(h==="laboratorio/avanzado")return {vista:"laboratorio",id:"avanzado"};
   const avanzado=/^laboratorio\/avanzado\/(\d{2})$/.exec(h);
   if(avanzado&&BLOQUES.some(b=>b.id===+avanzado[1]&&b.area==="avance"))return {vista:"laboratorio",id:"avanzado/"+avanzado[1]};

@@ -18,13 +18,25 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
+  const legado={"tfg-0":"Mi pregunta","inv-pib-1":"Mi investigación"};
+  const entrada=render(Inicio,{estado:{...props,borradores:legado},banco});
+  assert.ok(!entrada.includes("#/ficha/inv-")&&!entrada.includes("#/ficha/tfg-"));
+  assert.ok(entrada.includes("#/laboratorio/tfg/pib"));
+  assert.ok(render(TFG,{id:"pib",borradores:legado}).includes("Mi pregunta"));
+  assert.match(render(TFG,{id:"pib"}),/pasado del PIB/);
+  for(const id of ["pib","rentas","formacion","cartera"]){
+    assert.ok(render(TFG,{}).includes("#/laboratorio/tfg/"+id));
+    const s=render(TFG,{id});
+    for(const texto of ["Fecha de inicio","Empezar hoy","Defensa ante el tribunal","Solo cronómetro","Descargar memoria","-principal.py","-principal.R","-principal.csv","Autoevaluación sobre 100"])assert.ok(s.includes(texto),texto);
+    assert.ok(!s.includes("Contrastar con la respuesta de referencia"));
+  }
   const portada=render(Inicio,{estado:props,banco});
   const lateral=render(Navegacion,{ruta:{vista:"plan"}});
   for(const enlace of ["#/plan","#/diagnostico","#/desarrollo","#/proyectos/pib","#/ajustes"])assert.ok(portada.includes(enlace));
@@ -34,7 +46,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.ok(lateral.includes("#/competencias"));
   assert.ok(lateral.includes("#/multimedia"));
   assert.ok(render(Multimedia,{}).includes("#/multimedia/15.09"));
-  for(const [id,titulo] of [["cierre","Cierre trimestral"],["integrador","equivocó el equipo"],["investigacion","pasado del PIB"]]){
+  for(const [id,titulo] of [["cierre","Cierre trimestral"],["integrador","equivocó el equipo"],["investigacion","Abriendo TFG"]]){
     assert.ok(render(Laboratorio,{id:"datos/"+id}).includes(titulo));
   }
   for(const id of ["pib","rentas","empresa","politica"]){

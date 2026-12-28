@@ -1,6 +1,5 @@
 import PanelEuropeo from "./PanelEuropeo.jsx";
 import Comite from "./Comite.jsx";
-import Integrador from "./Integrador.jsx";
 import Cierre from "./Cierre.jsx";
 import React,{useEffect,useRef,useState} from "react";
 import {TALLERES,TALLER,archivoINE,ediciones,compararCNTR,ARCHIVOS,FUENTES,NOTAS,filasCSV,diccionarioINE,resultadoTaller} from "../coyuntura.js";
@@ -241,7 +240,6 @@ function Taller({t,h,guardar}){
 }
 
 export default function DatosReales({borradores,redactar,id,historial,guardar}){
-  if(id==="investigacion")return <Integrador id={id} borradores={borradores} redactar={redactar}/>;
   if(id==="europa")return <PanelEuropeo/>;
   if(id==="comite")return <Comite borradores={borradores} redactar={redactar}/>;
   if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;

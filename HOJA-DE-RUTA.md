@@ -39,7 +39,7 @@ Actualización del 28 de diciembre de 2026. La primera temporada recorre las sei
 ## 6. Trabajos de fin de grado
 
 - [x] [Primera propuesta de TFG](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/investigacion) con pregunta, muestra, método, sensibilidad, cuaderno exportable y rúbrica.
-- [ ] Más líneas de investigación, calendario de entregas y defensa con preguntas propias de cada tema.
+- [x] [Cuatro líneas de TFG](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/tfg) con calendario, seis entregas locales, dos especificaciones reproducibles y tres preguntas de defensa por tema.
 
 ## Criterios de revisión
 

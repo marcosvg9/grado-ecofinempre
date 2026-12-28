@@ -1,3 +1,4 @@
+import {proximos,fechaES} from "../tfg.js";
 import {codigos} from "../multimedia.js";
 import {pendientes} from "../refuerzo.js";
 import React from "react";
@@ -21,9 +22,10 @@ export default function Inicio({estado,banco}){
   const ruta=porItinerario[perfil?.activo];
   const paso=ruta&&pasosDeRuta(ruta,perfil.resultados[ruta.id],estudiados,practicas)[0];
   const pendiente=TEMAS.find(t=>!estudiados[t.codigo]);
-  const borrador=Object.keys(borradores).reverse().map(k=>k.split("#")[0]).find(k=>!estudiados[k]);
+  const borrador=Object.keys(borradores).reverse().map(k=>k.split("#")[0]).find(k=>!estudiados[k]&&TEMAS.some(t=>t.codigo===k));
   const continuar=paso|| (borrador&&{tipo:"ficha",codigo:borrador}) || (pendiente&&{tipo:"ficha",codigo:pendiente.codigo});
   const empezado=!!paso||!!borrador||Object.keys(estudiados).length>0;
+  const entrega=proximos(estado.tfg,borradores)[0];
   const caso=recomendar(practicas,fechaLocal());
   const cola=banco?construirSesion({preguntas:banco,repaso,estudiados,hoy:hoyISO()}).cola.length:0;
   const prueba=aula.prueba,examen=aula.escrito;
@@ -53,6 +55,7 @@ export default function Inicio({estado,banco}){
         <Actividad tono="azul" icono="lab" titulo="Práctica recomendada" detalle={caso.objetivo} url={"#/laboratorio/"+caso.id} accion="Ir al laboratorio"/>}
       <Actividad tono="ocre" icono="examen" titulo="Examen de desarrollo" detalle={examen?.fin?"Contrasta tu respuesta con la solución y revisa la rúbrica de la ficha "+examen.codigo+".":examen?"Tienes respuestas guardadas. Continúa por donde lo dejaste.":"Resuelve un caso, interpreta los datos y defiende tu conclusión."} url="#/desarrollo" accion={examen?examen.fin?"Revisar entrega":"Continuar examen":"Elegir materia"}/>
     </div>
+    {entrega&&<a className="accesoMedios" href={"#/laboratorio/tfg/"+entrega.id}>Retomar TFG · {({pib:"PIB",rentas:"Rentas",formacion:"Formación",cartera:"Cartera"})[entrega.id]} · {entrega.nombre}{entrega.fecha?" · "+fechaES(entrega.fecha):""} →</a>}
     <div className="titFila"><h2>Áreas de estudio</h2><a href="#/plan">Ver los {BLOQUES.length} bloques <Icono id="ir" tam={16}/></a></div>
     <div className="tresCampus areasCampus">
       {BLOQUES_POR_AREA.map(a=>{
@@ -66,6 +69,7 @@ export default function Inicio({estado,banco}){
       <a href="#/multimedia"><Icono id="audio"/> Economía en voz alta · {codigos.length} episodios</a>
       <a href="#/proyectos/pib">Previsión del PIB trimestral</a><a href="#/laboratorio/datos">Datos del INE, Eurostat y Banco de España</a>
       <a href="#/laboratorio/avanzado">Simuladores con R y Python</a><a href="#/laboratorio/arlanza">Dirige una empresa durante cinco años</a>
+      <a href="#/laboratorio/tfg">Trabajos de fin de grado · Calendario y defensa</a>
       <a href="#/laboratorio/investigacion">Máster e investigación · Réplicas, previsión y ajuste de la CNTR</a>
       <a href="#/laboratorio/simulaciones">Simulaciones profesionales · Tres rondas de decisiones</a>
       <a href="#/ruta/nivel">Itinerarios y prueba de nivel</a><a href="#/ajustes">Borradores y copias de seguridad</a>

@@ -1,0 +1,35 @@
+.tfg [tabindex="-1"]{scroll-margin:90px}
+.tfg .tfgAgenda{padding:18px 24px;background:#123d35;color:white;border-radius:16px}
+.tfg .tfgAgenda h2{color:white;margin-top:0}
+.tfg .tfgAgenda a{display:block;color:#e3f7ef;padding:10px 0}
+.tfg .botonMini{margin:0;padding:10px 14px;background:white;border-radius:8px;font-size:14px}
+.tfg .botonMini[aria-pressed=true]{background:var(--acento);color:white}
+.tfgTurnos{display:flex;flex-wrap:wrap;gap:8px}
+.tfg .mmPapel{min-width:0}
+.tfg .mmFila h2{margin-top:0;margin-bottom:0}
+.tfg .mmPapel .mmPapel{background:var(--papel2)}
+.tfg .mmPapel button.boton,.tfg .mmFila .boton{margin:0}
+.tfg .tfgLista{margin:16px 0}
+.tfgLista button,.tfgNivel{display:grid;align-items:center;width:100%;gap:12px;padding:15px 0;border:0;border-bottom:1px solid var(--linea);color:var(--tinta);font:15px/1.5 var(--sans);text-align:left;background:none}
+.tfgLista button{grid-template-columns:1fr 120px 112px;cursor:pointer}
+.tfgLista button:hover b{text-decoration:underline}
+.tfgLista [data-estado]{text-align:right;color:var(--tinta2)}
+.tfgLista [data-estado="Entregada"]{color:var(--acento);font-weight:bold}
+.tfgLista [data-estado="Vencida"]{color:#96420d}
+.tfgNivel{grid-template-columns:1fr 175px}
+.tfg pre{white-space:pre;overflow:auto;max-height:350px;max-width:100%}
+.tfg details{min-width:0}
+.tfg .tablaLab{margin-bottom:20px}
+.tfg .tablaLab th{white-space:normal}
+.tfg .tablaLab caption{text-align:left;padding-bottom:10px}
+.tfg #tribunal{border-top:1px solid var(--linea);margin:10px 0 20px}
+.tfg .mmFila label{max-width:100%}
+@media(max-width:650px){
+ .tfg .tfgLista button{grid-template-columns:1fr 1fr;gap:4px}
+ .tfgLista b{grid-column:1/-1}
+ .tfgNivel{grid-template-columns:1fr}
+ .tfg .mmPapel{padding:15px}
+ .tfg .mmPapel .mmPapel{padding:10px}
+ .tfg .mmFila h2{font-size:23px}
+ .tfg textarea,.tfg select,.tfg input{font-size:16px}
+}
