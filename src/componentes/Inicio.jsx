@@ -19,7 +19,7 @@ export default function Inicio({estado,banco}){
   const cola=banco?construirSesion({preguntas:banco,repaso,estudiados,hoy:hoyISO()}).cola.length:0;
   const opciones=propuestas({estado,minutos,trabajos,paso,cola});
   const seleccion=opciones[indice%opciones.length];
-  const ultimo=trabajos.find(t=>t.fase!=="Terminados"&&t.url!==seleccion.url);
+  const ultimo=trabajos.find(t=>!t.espera&&t.fase!=="Terminados"&&t.url!==seleccion.url);
   const codigo=borrador||pendiente?.codigo;
   const fecha=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
   return <main className="portadaCampus">
@@ -55,6 +55,7 @@ export default function Inicio({estado,banco}){
       <a href="#/diagnostico">Diagnóstico</a>
       <a href="#/repaso">Repaso{cola?" · "+cola:""}</a>
       <a href="#/desarrollo">{aula.escrito?aula.escrito.fin?"Revisar entrega":"Continuar examen":"Examen de desarrollo"}</a>
+      <a href="#/recorridos">Recorridos profesionales</a>
       <a href="#/buscar">Buscar recursos</a>
     </div>
     <div className="titFila"><h2>Áreas de estudio</h2><a href="#/plan">Ver los {BLOQUES.length} bloques <Icono id="ir" tam={16}/></a></div>

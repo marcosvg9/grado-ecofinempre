@@ -1,3 +1,6 @@
+import {empezar,blanco} from "../src/recorridos.js";
+import {casosRecorridos} from "../src/casosRecorridos.js";
+import {hoyISO} from "../src/repaso.js";
 import * as indiceBusqueda from "../src/datos/busqueda.js";
 import {nuevoProyecto} from "../src/trabajos.js";
 import banco from "../src/datos/preguntas.js";
@@ -20,13 +23,34 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos","Recorridos"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos,Recorridos]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
+  for(const [id,casos] of Object.entries(casosRecorridos)){
+    const r=empezar("2026-01-01"),ver=()=>render(Recorridos,{id,registros:{[id]:r}});
+    assert.ok(render(Recorridos,{}).includes("#/recorridos/"+id));
+    for(const [i,c] of casos.entries()){
+      const html=ver();
+      assert.ok(html.includes(c.titulo)&&!html.includes(c.modelo));
+      if(i===3)assert.ok(html.includes("Solo cronómetro")&&html.includes("Alternativa escrita"));
+      if(i===4)assert.ok(!html.includes("Pedir una pista"));
+      const e={...blanco(),valores:c.metas.map(String),opcion:c.correcta,texto:"Conclusión",confianza:"70",envio:"2026-02-01",oral:i===3,rubrica:i===3?[2,1,1,2]:[2,1]};
+      r.etapas[i]=e;
+      assert.ok(ver().includes("4 de 4 controles correctos"));
+      assert.ok(ver().includes(id+"-"+(i+1)+".py"));
+      if(i===3){
+        e.cierre=hoyISO();
+        assert.ok(ver().includes("Informe y defensa entregados")&&!ver().includes(casos[4].titulo));
+      }
+      e.cierre="2026-02-01";
+      if(i<3)r.etapas.push(blanco());
+    }
+    assert.ok(ver().includes("Recorrido completado"));
+  }
   const trimestre="pib/2025T4";
   const estado={...props,proyectos:{[trimestre]:{...nuevoProyecto(trimestre),paso:1,motivo:"Decisión guardada"}}};
   for(const s of [render(Inicio,{estado,banco}),render(Trabajos,{estado}),render(Buscador,{estado,inicial:"revisiones",indiceBusqueda})])

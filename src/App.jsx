@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
 const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
+const Recorridos=React.lazy(()=>import("./componentes/Recorridos.jsx"));
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Trabajos,{RevisarCopia} from "./componentes/Trabajos.jsx";
 import {actualizarProyecto,conFecha,grupoBorrador,recuperarSesion,limpiarSesion} from "./trabajos.js";
@@ -151,6 +152,10 @@ export default function App() {
     setEstado(prev=>conFecha(editarBorrador(prev,id,texto),grupoBorrador(id),ms));
   },[]);
 
+  const guardarRecorrido=useCallback((id,r)=>{
+    const ms=Date.now();
+    setEstado(prev=>conFecha({...prev,recorridos:{...prev.recorridos,[id]:r}},"recorridos/"+id,ms));
+  },[]);
   const guardarTFG=useCallback((id,trabajo)=>{
     const ms=Date.now();
     setEstado(prev=>conFecha(guardarTrabajo(prev,id,trabajo),"tfg/"+id,ms));
@@ -261,6 +266,9 @@ export default function App() {
         Quedan borradores de esta pestaña por comparar antes de cerrarla.
         <button className="botonMini" onClick={()=>mostrarCopia(origen.copia)}>Revisar ahora</button>
       </div>}
+      {ruta.vista==="recorridos"&&<React.Suspense fallback={<p role="status">Abriendo recorrido…</p>}>
+        <Recorridos id={ruta.id} registros={estado.recorridos} guardar={guardarRecorrido}/>
+      </React.Suspense>}
       {ruta.vista==="trabajos"&&<Trabajos estado={estado} exportar={()=>exportarProgreso(estado)}/>}
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
@@ -288,7 +296,7 @@ export default function App() {
 
       {ruta.vista==="refuerzo"&&(indice?
         <Refuerzo key={ruta.tema||(ruta.sesion?"sesion":"lista")} ruta={ruta} indice={indice}
-          refuerzo={estado.refuerzo} estudiados={estado.estudiados} actuar={accionRonda}/>:
+          recorridos={estado.recorridos} refuerzo={estado.refuerzo} estudiados={estado.estudiados} actuar={accionRonda}/>:
         <p role="status" className="envoltorio">Cargando el cuaderno…</p>)}
       {ruta.vista==="plan"&&<Inicio estado={estado} banco={preguntas}/>}
       {ruta.vista==="temario"&&<Plan estudiados={estado.estudiados} perfil={estado.perfil} area={ruta.area}/>}

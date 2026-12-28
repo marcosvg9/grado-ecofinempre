@@ -27,6 +27,8 @@ export function propuestas({estado,minutos,trabajos=[],paso,cola=0,ahora=Date.no
     const tema=trabajos.find(t=>t.url===destino)?.titulo;
     poner("TFG · "+(tema||hito.nombre),cuando+". "+(tema?hito.nombre+" · ":"")+objetivo[minutos],destino,"Retomar entrega","plazo");
   }
+  for(const t of trabajos.filter(t=>t.tipo==="Recorrido"&&t.transferencia))
+    poner(t.titulo,"Han pasado siete días desde tu entrega. "+t.paso+".",t.url,"Abrir segunda prueba","plazo");
   const ronda=estado.refuerzo?.ronda;
   if(ronda&&ronda.pos<ronda.items.length)
     poner("Continúa tu práctica","Vas por la pregunta "+(ronda.pos+1)+" de "+ronda.items.length+". Explica el razonamiento antes de ver la respuesta.","#/refuerzo/sesion","Continuar práctica","errores");
@@ -35,7 +37,7 @@ export function propuestas({estado,minutos,trabajos=[],paso,cola=0,ahora=Date.no
     (error.fase==="comprobar"?"Ya lo corregiste. Comprueba si lo recuerdas. ":"Hay un error pendiente de corrección. ")+objetivo[minutos],"#/refuerzo","Abrir mis errores","errores");
   if(paso)poner(TEMAS.find(t=>t.codigo===paso.codigo)?.t||paso.codigo,
     "Tu itinerario · "+paso.motivo+". "+objetivo[minutos],"#/"+paso.tipo+"/"+paso.codigo,"Seguir mi ruta","ruta");
-  const trabajo=trabajos.find(t=>t.fase!=="Terminados");
+  const trabajo=trabajos.find(t=>!t.espera&&t.fase!=="Terminados");
   if(trabajo)poner(trabajo.titulo,"Siguiente paso · "+trabajo.paso+". "+objetivo[minutos],trabajo.url,"Retomar trabajo");
   const caso=recomendar(estado.practicas||{},hoy);
   const corta=()=>{

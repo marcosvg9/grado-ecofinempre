@@ -1,0 +1,39 @@
+.recorridos .recPasos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:22px 0 30px}
+.recPasos button{background:white;border:1px solid var(--linea);color:var(--tinta);font:500 14px/1.45 var(--sans);padding:13px 10px;text-align:left;border-radius:10px;cursor:pointer}
+.recPasos button:disabled{cursor:default}
+.recPasos [aria-current]{background:var(--bosque);color:white}
+.recPasos button:not(:disabled):hover{border-color:var(--acento);box-shadow:0 3px 10px #22463113}
+.recPasos span{display:block;font-size:13px;margin-top:3px}
+.recAncla{scroll-margin:20px;outline:none}
+.recorridos .recTabla{overflow:auto;max-width:100%;margin:16px 0;border-radius:12px;border:1px solid var(--linea);background:white}
+.recTabla table{width:100%;font-size:14px;line-height:1.45;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.recTabla caption{text-align:left;padding:14px 16px;color:var(--tinta2);font-size:13px;caption-side:top}
+.recTabla thead{background:#e8f1eb}
+.recTabla th,.recTabla td{border-top:1px solid var(--linea);padding:12px;text-align:right}
+.recTabla th:first-child{text-align:left}
+.recTabla td{white-space:nowrap}
+.recorridos .recFuentes{font-size:14px;color:var(--tinta2)}
+.recorridos .panelLab fieldset .recRadio{display:flex;gap:12px;align-items:baseline;cursor:pointer}
+.recorridos fieldset legend{max-width:100%;font-weight:600}
+.recorridos fieldset input{flex-shrink:0;accent-color:var(--acento)}
+.recorridos .recEnsayo,.recorridos .recPista{background:#edf5ee;padding:18px;border-radius:12px;margin:20px 0 0}
+.recorridos .recEnsayo input,.recorridos textarea{display:block;width:100%}
+.recorridos .recAlerta{border-left:4px solid #aa5a1f}
+.recorridos .recAlerta input{display:block;margin:12px 0}
+.recorridos .recFinal{background:#e8f1eb}
+.recorridos .tribCasos ol{padding-left:22px;line-height:1.7;font-size:15px;margin-top:0}
+.recorridos .tribCasos li::marker{font-weight:650;color:var(--acento)}
+.recorridos .tribSol p{margin:6px 0}
+.recorridos .tribDato input{width:100%;min-width:0}
+.recorridos pre{overflow:auto}
+.recorridos .recTabla caption,.recorridos .tribSol{overflow-wrap:anywhere}
+@media(max-width:720px){
+  .recorridos .recPasos{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .recPasos button{padding:10px;font-size:13px}
+  .recPasos button:last-child{grid-column:span 2;display:flex;align-items:baseline;justify-content:space-between}
+  .recorridos .tribDato{grid-template-columns:1fr}
+  .recTabla th,.recTabla td{padding:9px}
+  .recTabla th{min-width:90px}
+  .recorridos .recTabla table{font-size:13px}
+  .recorridos .recTabla caption{max-width:73vw}
+}

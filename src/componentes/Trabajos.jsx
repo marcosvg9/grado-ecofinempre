@@ -14,7 +14,7 @@ export default function Trabajos({estado,exportar}){
     <p className="selloCampus">Espacio personal · En este navegador</p>
     <div className="filaTrabajo"><h1 className="titular">Mis trabajos</h1>
       <button className="cta suave" onClick={exportar}>Exportar progreso ↓</button></div>
-    <p>Recupera proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
+    <p>Recupera recorridos, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
     {trabajos.length>0?<><div className="filaTrabajo">
       <div className="opcionesTiempo" role="group" aria-label="Estado del trabajo">{grupos.map(g=>
         <button key={g} aria-pressed={g===filtro} onClick={()=>filtrar(g)}>{g} · {coincidencias.filter(t=>g==="Todos"||g===t.fase).length}</button>
@@ -26,7 +26,7 @@ export default function Trabajos({estado,exportar}){
       <div><small>{t.tipo} · {fechaCorta(t.fecha)}</small><h2>{t.titulo}</h2><p>{t.paso}</p></div>
       <span data-fase={t.fase}>{t.fase}</span><Icono id="ir"/>
     </a>)}</div></>:<section className="panelLab"><h2>Empieza tu primer trabajo</h2><p>Al escribir una respuesta o tomar una decisión aparecerá aquí. Si ya tienes una copia, puedes recuperarla en Preferencias.</p></section>}
-    <div className="enlacesCampus"><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/investigacion">Investigación →</a>
+    <div className="enlacesCampus"><a href="#/recorridos">Recorridos profesionales →</a><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/investigacion">Investigación →</a>
       <a href="#/laboratorio/simulaciones">Simulaciones →</a><a href="#/laboratorio/integradores">Integradores →</a>
       <a href="#/laboratorio/tfg">Trabajos de fin de grado →</a><a href="#/ajustes">Borradores e importación →</a></div>
     <p className="nota">Última edición en hora local. Solo se recuperan los borradores antiguos que sigan disponibles en esta pestaña. Las versiones antiguas pueden carecer de fecha. «Terminados» indica que has completado la actividad, con independencia de la nota.</p>
@@ -34,8 +34,8 @@ export default function Trabajos({estado,exportar}){
 }
 
 function Comparacion({fila,dato}){
-  const resumen=dato.actual??dato.historial?.[0]??dato;
-  const texto=resumen.nota||resumen.motivo||resumen.informe||resumen.notas?.find(Boolean)||Object.entries(resumen).find(([k,v])=>k.includes("-nota")&&v)?.[1];
+  const resumen=dato.etapas?.at(-1)??dato.actual??dato.historial?.[0]??dato;
+  const texto=resumen.texto||resumen.nota||resumen.motivo||resumen.informe||resumen.notas?.find(Boolean)||Object.entries(resumen).find(([k,v])=>k.includes("-nota")&&v)?.[1];
   return <div><b>{fechaCorta(fila?.fecha)}</b><p>{fila?.paso}</p>
     {typeof texto==="string"&&<p>{texto.slice(0,200)}</p>}
     <details><summary>Ver todos los campos</summary><pre tabIndex={0}>{JSON.stringify(dato,null,2)}</pre></details>

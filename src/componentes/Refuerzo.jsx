@@ -1,3 +1,5 @@
+import {balance} from "../recorridos.js";
+import {nombres} from "../casosRecorridos.js";
 import React,{useState} from "react";
 import {BLOQUES} from "../datos/temario.js";
 import {conexiones,temasPorCodigo} from "../conexiones.js";
@@ -63,7 +65,7 @@ function Correccion({p,r}){
   </div>;
 }
 
-function Cuaderno({lista,ronda,indice,empezar}){
+function Cuaderno({lista,ronda,indice,empezar,recorridos}){
   const [bloque,filtrar]=useState(0),[fase,ver]=useState("todas"),[limite,ampliar]=useState(10);
   const porBloque=lista.filter(e=>!bloque||indice.get(e.id).bloque===bloque);
   const visibles=porBloque.filter(e=>fase==="todas"||e.fase===fase);
@@ -73,6 +75,8 @@ function Cuaderno({lista,ronda,indice,empezar}){
     <p className="selloCampus">Evaluación · Aprendizaje continuo</p>
     <h1 className="titular">Cuaderno de errores</h1>
     <p className="lede">Corrige cada fallo y comprueba otro día si lo recuerdas. Si vuelves a fallar, la pregunta pasa de nuevo a «Por corregir». La práctica conserva tus notas y el calendario de repaso.</p>
+    {Object.entries(recorridos||{}).filter(([id,r])=>balance(id,r).some(n=>n.pendiente)).map(([id])=>
+      <div className="retomarRefuerzo" key={id}><a href={"#/recorridos/"+id}>Refuerzo pendiente · {nombres[id]} →</a></div>)}
     {ronda&&<div className="retomarRefuerzo"><a href="#/refuerzo/sesion">{enCurso(ronda)?"Continuar práctica guardada":"Ver última práctica"} →</a></div>}
     {!lista.length?<section className="papelAula">
       <h2>¿Por dónde empezar?</h2>
@@ -201,7 +205,7 @@ function Practica({ronda,actuar,indice,lista,empezar}){
   </>;
 }
 
-export default function Refuerzo({ruta,indice,estudiados,refuerzo,actuar}){
+export default function Refuerzo({ruta,indice,estudiados,refuerzo,actuar,recorridos}){
   const lista=pendientes(refuerzo),ronda=refuerzo?.ronda;
   const empezar=(codigo,elegidas)=>{
     if(enCurso(ronda)&&!window.confirm("Hay una práctica en curso. ¿Sustituirla? Las respuestas ya registradas se conservarán en el cuaderno."))return;
@@ -223,6 +227,6 @@ export default function Refuerzo({ruta,indice,estudiados,refuerzo,actuar}){
           <button className="cta" onClick={()=>empezar(tema.codigo,lista)}>Empezar reto →</button>}
         <a href={"#/ficha/"+tema.codigo}>Volver a la ficha</a>
       </div>
-    </>:ruta.sesion?<Practica {...{ronda,indice,actuar,lista,empezar}}/>:<Cuaderno {...{lista,ronda,indice,empezar}}/>}
+    </>:ruta.sesion?<Practica {...{ronda,indice,actuar,lista,empezar}}/>:<Cuaderno {...{lista,ronda,indice,empezar,recorridos}}/>}
   </main>;
 }

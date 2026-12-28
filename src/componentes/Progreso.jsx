@@ -1,3 +1,5 @@
+import {balance,situacion} from "../recorridos.js";
+import {nombres} from "../casosRecorridos.js";
 import {ResumenCompetencias} from "./Competencias.jsx";
 import {ResumenRefuerzo} from "./Refuerzo.jsx";
 import React,{useMemo,useState} from "react";
@@ -121,6 +123,16 @@ export default function Progreso({estado,banco}){
       ["Prácticas dominadas",dominadas.length+" / "+practicas.length,"#/laboratorio"],
       ["Datos reales · mejor suma",suma+" / "+4*d.casos.length,"#/laboratorio/datos"],
     ].map(([label,value,url])=><a key={label} href={url}>{label}<strong>{value}</strong></a>)}</div>
+    <section className="panelLab">
+      <div className="lineaLab"><h2>Recorridos profesionales</h2><a href="#/recorridos">Ver recorridos →</a></div>
+      <p>Los aciertos técnicos se cuentan en el primer intento. Las rúbricas de informe y defensa se consultan por separado.</p>
+      {Object.entries(estado.recorridos||{}).map(([id,r])=>{
+        const notas=balance(id,r),base=notas.slice(0,4);
+        return <p key={id}><a href={"#/recorridos/"+id}>{nombres[id]} · {situacion(r).paso} →</a>
+          {base.length>0&&<><br/>Aciertos · {base.reduce((s,n)=>s+n.aciertos,0)}/{4*base.length} · Pistas · {base.filter(n=>n.pista).length} · Refuerzos pendientes · {notas.filter(n=>n.pendiente).length}</>}
+          {notas[4]&&<> · Caso nuevo · {notas[4].aciertos}/4</>}</p>;
+      })}
+    </section>
     <ResumenCompetencias estado={estado}/>
     <ResumenRefuerzo refuerzo={estado.refuerzo}/>
     <Consejo datos={d}/>

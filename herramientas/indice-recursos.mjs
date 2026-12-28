@@ -1,5 +1,6 @@
 // Solo metadatos. Los datos, modelos y soluciones permanecen en sus módulos.
 import {writeFileSync} from "node:fs";
+import {nombres} from "../src/casosRecorridos.js";
 import {expedientes} from "../src/avanzado/expedientes.js";
 import {casos} from "../src/avanzado/modelos.js";
 import {TALLERES} from "../src/coyuntura.js";
@@ -33,6 +34,8 @@ for(const [k,p] of Object.entries(expedientes)){
   esquemas[k]={opciones:p.opciones,control:p.control.slice(1,4),valores:p.ejercicios.length,rubrica:p.criterios.length};
   agregar("Proyecto","proyectos/"+k,p.titulo,"2–3 h",4,k==="prevision"?"INE":p.fuentes[0][0],p.area+" "+temas[k],p.fichas);
 }
+agregar("Recorrido","recorridos/cierre",nombres.cierre,"4 semanas + 7 días",3,"INE · CNTR","D.1 remuneración horas productividad revisiones coste laboral unitario CLU composición",["10.09","10.15","13.04","21.04"]);
+agregar("Recorrido","recorridos/consejo",nombres.consejo,"4 semanas + 7 días",3,"Empresa simulada","tesorería VAN inversión circulante liquidez automatización divisas",["5.05","6.06","6.11","7.03","7.11"]);
 for(const [k,c] of Object.entries(temasTFG))agregar("TFG",lab+"tfg/"+k,c.titulo,"6–16 sem",4,c.fuente,c.area+" "+c.objetivo+" "+({rentas:"D.1 remuneración horas",pib:"revisiones",formacion:"NSW",cartera:"DAX CAC"})[k]);
 for(const [k,c] of Object.entries(casosTribunal))agregar("Integrador",lab+"integradores/"+k,c.titulo,c.tiempo+" min",3,c.fuente,c.area+" "+({empresa:"inversión VAN tesorería liquidez",politica:"diferencias en diferencias empleo",pib:"revisiones horas PIB previsión",rentas:"D.1 horas salarios"})[k]);
 for(const [k,c] of Object.entries(estudios)){

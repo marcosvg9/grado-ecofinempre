@@ -1,3 +1,4 @@
+import {situacion} from "./recorridos.js";
 import {esquemas,recursos} from "./datos/recursosCampus.js";
 import {periodos,nombres} from "./avanzado/mesaPIB.js";
 import {corregir} from "./avanzado/correccion.js";
@@ -85,8 +86,8 @@ export function grupoBorrador(k){
   const m=/^(inv|sim)-([a-z]+)-/.exec(k);
   if(m)return (m[1]==="inv"?"investigacion/":"simulaciones/")+m[2];
 }
-const grupos=["proyectos","tfg","integradores"];
-const clavesFecha=new Set([...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
+const grupos=["recorridos","proyectos","tfg","integradores"];
+const clavesFecha=new Set([...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
 }
@@ -136,10 +137,15 @@ export function listarTrabajos(estado){
   const filas=[];
   for(const [clave,v] of agrupar(estado)){
     const [grupo,id,periodo]=clave.split("/");
-    const base=grupo==="proyectos"?"#/proyectos/":"#/laboratorio/"+grupo+"/";
+    const base=grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
     const recurso=porURL.get(grupo==="arlanza"?"#/laboratorio/arlanza":base+id);
     if(!recurso)continue;
     let fase="En curso",paso,plazo=null;
+    if(grupo==="recorridos"){
+      const estadoRuta=situacion(v);
+      filas.push({...recurso,clave,...estadoRuta,fecha:estado.ediciones?.[clave]});
+      continue;
+    }
     if(grupo==="proyectos"){
       const final=periodo?v.paso===3:v.fase===2;
       if(final)fase="Terminados";

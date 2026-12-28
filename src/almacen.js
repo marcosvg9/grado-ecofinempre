@@ -10,6 +10,7 @@ import {validarAula} from "./aula.js";
 import {hoyISO} from "./repaso.js";
 import {BLOQUES,TEMAS} from "./datos/temario.js";
 import {validarProyectos,validarEdiciones} from "./trabajos.js";
+import {validarRecorridos} from "./recorridos.js";
 import {validarTFG} from "./tfg.js";
 import {validarIntegradores} from "./registroIntegradores.js";
 import {validarExamenes} from "./evaluacion.js";
@@ -96,6 +97,7 @@ export function leerProgreso() {
       if(Object.keys(validos).length)estado.borradores=validos;
       else delete estado.borradores;
     }
+    if("recorridos" in estado)estado.recorridos=validarRecorridos(estado.recorridos).validos;
     if("proyectos" in estado)estado.proyectos=validarProyectos(estado.proyectos).validos;
     if("ediciones" in estado)estado.ediciones=validarEdiciones(estado.ediciones);
     if("tfg" in estado){
@@ -236,6 +238,11 @@ export function validarProgreso(bruto) {
     practicas[codigo]={intentos,aciertos,ultima,inicio,resultado};
   }
   const extras={};
+  if("recorridos" in datos){
+    const {validos,omitidos}=validarRecorridos(datos.recorridos);
+    if(Object.keys(validos).length)extras.recorridos=validos;
+    descartados+=omitidos;
+  }
   if("proyectos" in datos){
     const {validos,omitidos}=validarProyectos(datos.proyectos);
     if(Object.keys(validos).length)extras.proyectos=validos;
@@ -330,7 +337,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.recorridos && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

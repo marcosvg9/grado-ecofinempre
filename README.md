@@ -8,11 +8,19 @@ Consulta la [hoja de ruta](HOJA-DE-RUTA.md) para ver las prioridades, lo impleme
 
 ## Trabajos, sesiones y buscador
 
-[Mis trabajos](https://marcosvg9.github.io/grado-ecofinempre/#/trabajos) agrupa los diez proyectos, los TFG, los integradores, los estudios y las simulaciones por fecha de edición, estado y tarea siguiente. Se guardan en este navegador. Al actualizar, los borradores válidos de la sesión aún abierta se incorporan después de comprobar su contenido. Una pestaña antigua ya cerrada puede ser irrecuperable.
+[Mis trabajos](https://marcosvg9.github.io/grado-ecofinempre/#/trabajos) agrupa los dos recorridos, los diez proyectos, los TFG, los integradores, los estudios y las simulaciones por fecha de edición, estado y tarea siguiente. Se guardan en este navegador. Al actualizar, los borradores válidos de la sesión aún abierta se incorporan después de comprobar su contenido. Una pestaña antigua ya cerrada puede ser irrecuperable.
 
 Para cambiar de dispositivo, exporta el JSON y ábrelo desde Preferencias en el destino. Revisa las cifras y descarga una copia previa. Si hay versiones distintas, elige una por trabajo completo. Los demás trabajos se conservan. El resto del progreso se sustituye por el de la copia. Las grabaciones no se incluyen. Si falta espacio, exporta antes de cerrar.
 
 La [portada](https://marcosvg9.github.io/grado-ecofinempre/#/) propone tareas de 10, 25, 50 o 90 minutos. Da prioridad a exámenes cronometrados, hitos vencidos o a siete días, errores y ruta personal. El [buscador](https://marcosvg9.github.io/grado-ecofinempre/#/buscar) combina los textos de las fichas y los metadatos de los recursos, sin indexar respuestas privadas. Duraciones y niveles son orientativos.
+
+## Recorridos profesionales
+
+La [mesa de cierre trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/recorridos/cierre) enlaza empleo, remuneración, composición, revisiones y CLU horario con las ediciones de octubre y diciembre de 2026 conservadas en la aplicación. La atribución de la revisión a calendario y fuente es un supuesto docente. El [consejo financiero](https://marcosvg9.github.io/grado-ecofinempre/#/recorridos/consejo) utiliza un caso simulado para conciliar beneficio, necesidades operativas, liquidez, exposición en dólares y decisión de inversión.
+
+Cada recorrido propone cuatro semanas flexibles. La segunda prueba se abre siete días de calendario local después del cierre de la cuarta entrega. Registra cada primer intento, confianza, pistas y refuerzo. Las autoevaluaciones de escrito y defensa se conservan aparte. Puedes descargar el informe en texto y los controles en CSV. La grabación opcional se queda en memoria y se descarga por separado. El progreso se incorpora a la copia habitual.
+
+Para contrastar los treinta cálculos de los diez casos ejecuta `npm run contrastar:recorridos` con R y Python 3 disponibles. Los programas incluyen sus datos.
 
 ## Proyectos profesionales
 

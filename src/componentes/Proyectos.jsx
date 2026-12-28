@@ -37,6 +37,7 @@ export default function Proyectos({id,periodo="2026T2",proyectos={},editar,sinGu
     <h1 className="titular">Proyectos profesionales</h1>
     <p className="nucleo">Recibe un encargo, toma decisiones con la información disponible en cada fecha y entrega una nota técnica que otra persona pueda reproducir.</p>
     <IndiceProyectos/>
+    <a className="accesoMedios" href="#/recorridos">Cuatro semanas de práctica · Mesa de cierre y consejo financiero →</a>
     <a className="accesoMedios" href="#/trabajos">Mis trabajos · Retomar una entrega →</a>
     <a className="accesoMedios" href="#/laboratorio/investigacion">Máster e investigación · Replicar estudios empíricos →</a>
     <a className="accesoMedios" href="#/laboratorio/tfg">Trabajos de fin de grado · Cuatro líneas de investigación →</a>
