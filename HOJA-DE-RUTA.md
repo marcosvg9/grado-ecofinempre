@@ -2,6 +2,15 @@
 
 Actualización del 28 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
 
+## Prioridades de continuidad del aprendizaje
+
+- [x] 1. Mis trabajos y copia completa, con comparación de versiones por entrega.
+- [x] 2. Inicio según el tiempo disponible y búsqueda transversal por recurso y nivel.
+- [ ] 3. Recorridos de cierre trimestral y tesorería con una segunda evaluación a los siete días.
+- [ ] 4. Laboratorio de ediciones y control de calidad.
+- [ ] 5. Temporada de empresa y mercados en voz alta.
+- [ ] 6. Carpeta de evidencias y piloto de usabilidad.
+
 ## 1. Universidad multimedia
 
 - [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con trece episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.

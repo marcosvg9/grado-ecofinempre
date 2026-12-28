@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from "react";
 const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
 const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
+import Trabajos,{RevisarCopia} from "./componentes/Trabajos.jsx";
+import {actualizarProyecto,conFecha,grupoBorrador,recuperarSesion,limpiarSesion} from "./trabajos.js";
 import {guardarTrabajo} from "./tfg.js";
 import {actualizarIntegrador} from "./registroIntegradores.js";
 import Examen,{verIntento} from "./componentes/Examen.jsx";
@@ -27,7 +29,7 @@ import Ruta from "./componentes/Ruta.jsx";
 import Bloque from "./componentes/Bloque.jsx";
 import { FICHAS, cargarFicha } from "./datos/fichas/index.js";
 import { TEMAS } from "./datos/temario.js";
-import { editarBorrador, leerProgreso, guardarProgreso, exportarProgreso, leerArchivoProgreso } from "./almacen.js";
+import { editarBorrador, leerProgreso, abrirGuardado, exportarProgreso, leerArchivoProgreso } from "./almacen.js";
 import { programar, hoyISO, contarVencidas } from "./repaso.js";
 import { parsearRuta } from "./rutas.js";
 
@@ -38,7 +40,12 @@ const rutaActual = () => parsearRuta(window.location.hash);
 export default function App() {
   const [ruta, setRuta] = useState(rutaActual);
   const [sinGuardar, avisar] = useState(false);
-  const [estado, setEstado] = useState(() => leerProgreso());
+  const [guardar]=useState(abrirGuardado);
+  const [origen]=useState(()=>recuperarSesion(leerProgreso()));
+  const [estado,setEstado]=useState(origen.estado);
+  const [copia,mostrarCopia]=useState(origen.copia);
+  const [pendiente,pendienteSesion]=useState(!!origen.copia);
+  const antiguas=React.useRef(origen.claves);
   const [ficha, setFicha] = useState(null);
   const [errorFicha, setErrorFicha] = useState(null);
   const [preguntas, setPreguntas] = useState(null);
@@ -89,14 +96,18 @@ export default function App() {
   }, [ruta.vista, indiceBusqueda]);
 
   useEffect(() => {
-    avisar(!guardarProgreso(estado));
-  }, [estado]);
+    const fallo=guardar(estado);
+    avisar(fallo);
+    if(!fallo&&!pendiente&&antiguas.current.length){
+      try{limpiarSesion(window.sessionStorage,antiguas.current);antiguas.current=[];}catch{}
+    }
+  }, [estado,pendiente,guardar]);
 
   /* Barra inclinada para buscar desde cualquier sitio, salvo si se está
      escribiendo en un campo. */
   useEffect(() => {
     const onTecla = (e) => {
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.querySelector("dialog[open]") || e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
       e.preventDefault();
@@ -131,15 +142,22 @@ export default function App() {
     const dia=hoyISO();
     setEstado(prev=>registrarCaso(prev,id,accion,dia));
   },[]);
+  const editarProyecto=useCallback((id,b)=>{
+    const ms=Date.now();
+    setEstado(prev=>actualizarProyecto(prev,id,b,ms));
+  },[]);
   const redactar=useCallback((id,texto)=>{
-    setEstado(prev=>editarBorrador(prev,id,texto));
+    const ms=Date.now();
+    setEstado(prev=>conFecha(editarBorrador(prev,id,texto),grupoBorrador(id),ms));
   },[]);
 
   const guardarTFG=useCallback((id,trabajo)=>{
-    setEstado(prev=>guardarTrabajo(prev,id,trabajo));
+    const ms=Date.now();
+    setEstado(prev=>conFecha(guardarTrabajo(prev,id,trabajo),"tfg/"+id,ms));
   },[]);
   const guardarIntegrador=useCallback((id,registro)=>{
-    setEstado(prev=>actualizarIntegrador(prev,id,registro));
+    const ms=Date.now();
+    setEstado(prev=>conFecha(actualizarIntegrador(prev,id,registro),"integradores/"+id,ms));
   },[]);
   const accionExamen=useCallback(accion=>{
     const ahora=Date.now();
@@ -198,37 +216,11 @@ export default function App() {
     }));
   }, [indice]);
 
-  /* Importar sustituye el progreso, asi que no se aplica nada sin que la
-     persona vea antes que hay dentro del archivo y que va a perder. */
-  const importar = useCallback(
-    async (archivo) => {
-      const r = await leerArchivoProgreso(archivo);
-      if (!r.ok) {
-        window.alert(`No se ha podido importar el progreso.\n\n${r.error}`);
-        return;
-      }
-      const { estudiados, repaso, descartados } = r.resumen;
-      const actuales = Object.keys(estado.estudiados).length;
-      const plural = (n, singular, prural) => `${n} ${n === 1 ? singular : prural}`;
-      const aviso =
-        `El archivo contiene ${plural(estudiados, "ficha estudiada", "fichas estudiadas")} ` +
-        `y ${plural(repaso, "pregunta en repaso", "preguntas en repaso")}. Casos con intentos · ${Object.keys(r.estado.practicas || {}).length}.` +
-        ` Casos avanzados · ${Object.keys(r.estado.avanzados||{}).length}.` +
-        ` Borradores · ${Object.keys(r.estado.borradores||{}).length}.` +
-        ` TFG · ${Object.keys(r.estado.tfg||{}).length}.` +
-        ` Casos integradores · ${Object.keys(r.estado.integradores||{}).length}.` +
-        ` Exámenes · ${r.estado.examenes?.length||0}.` +
-        ` Casos con datos reales · ${Object.keys(r.estado.talleres||{}).length}.` +
-        ` Itinerarios · ${Object.keys(r.estado.perfil?.resultados||{}).length}. Arlanza · ${r.estado.empresa?"sí":"sin escenario"}.` +
-        (descartados ? `\nSe descartará${descartados === 1 ? "" : "n"} ${plural(descartados, "entrada no reconocida", "entradas no reconocidas")}.` : "") +
-        `\n\nEsto sustituirá el progreso multimedia, tus evidencias de aplicación, tu cuaderno de errores, diagnóstico, preferencias, examen de desarrollo, exámenes integradores, trabajos de fin de grado, borradores, exámenes, prácticas, casos con datos reales, itinerarios, decisiones de Arlanza y tu progreso actual, que tiene ${plural(actuales, "ficha estudiada", "fichas estudiadas")}.` +
-        `\n\n¿Continuar?`;
-      if (!window.confirm(aviso)) return;
-      setEstado(r.estado);
-    },
-    [estado]
-  );
-
+  const importar=useCallback(async archivo=>{
+    const r=await leerArchivoProgreso(archivo);
+    if(!r.ok)window.alert("No se ha podido importar el progreso. "+r.error);
+    else mostrarCopia(r);
+  },[]);
   const rutaPersonal=porItinerario[estado.perfil?.activo];
   const datosRuta={
     perfil:estado.perfil, estudiados:estado.estudiados, historial:estado.practicas||{},
@@ -255,9 +247,21 @@ export default function App() {
       {escucha&&!ruta.episodio&&!ruta.clase&&<React.Suspense fallback={null}><Cola key={escucha} codigo={escucha} seleccionar={escuchar} registro={estado.medios?.[escucha]} actualizar={actualizarMedios}/></React.Suspense>}
       <div data-escucha={!!escucha} id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
-        El navegador ha bloqueado el guardado. Exporta tu progreso desde Preferencias antes de cerrar.
+        {sinGuardar==="otra"?"El progreso ha cambiado en otra pestaña. Descarga esta versión, recarga la página y usa Preferencias para combinar los trabajos.":"No se pudo guardar en este navegador. Descarga el progreso antes de cerrar."}
+        <button className="botonMini" onClick={()=>exportarProgreso(estado)}>Exportar ahora ↓</button>
       </div>}
 
+      {copia&&<RevisarCopia local={estado} copia={copia} cancelar={()=>mostrarCopia(null)}
+        exportar={()=>exportarProgreso(estado)} aplicar={nuevo=>{
+          setEstado(nuevo);
+          if(copia.sesion)pendienteSesion(false);
+          mostrarCopia(null);
+        }}/>}
+      {pendiente&&!copia&&<div role="status" className="envoltorio avisoLocal">
+        Quedan borradores de esta pestaña por comparar antes de cerrarla.
+        <button className="botonMini" onClick={()=>mostrarCopia(origen.copia)}>Revisar ahora</button>
+      </div>}
+      {ruta.vista==="trabajos"&&<Trabajos estado={estado} exportar={()=>exportarProgreso(estado)}/>}
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}
 
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
@@ -274,12 +278,12 @@ export default function App() {
           guardar={perfil=>setEstado(prev=>({...prev,perfil}))}/>
       )}
 
-      {ruta.vista==="proyectos" && <React.Suspense fallback={<p role="status">Cargando proyectos…</p>}><Proyectos id={ruta.id}/></React.Suspense>}
+      {ruta.vista==="proyectos" && <React.Suspense fallback={<p role="status">Cargando proyectos…</p>}><Proyectos id={ruta.id} periodo={ruta.periodo} proyectos={estado.proyectos} editar={editarProyecto} sinGuardar={sinGuardar}/></React.Suspense>}
 
       {ruta.vista === "laboratorio" && (
         <Laboratorio trabajos={estado.tfg} guardarTFG={guardarTFG} integradores={estado.integradores} guardarIntegrador={guardarIntegrador} borradores={estado.borradores} redactar={redactar} key={ruta.id || "lista"} id={ruta.id} historial={estado.practicas || {}} anotar={anotar}
           talleres={estado.talleres} anotarTaller={anotarTaller} avanzados={estado.avanzados} anotarAvanzado={anotarAvanzado}
-          empresa={estado.empresa} guardarEmpresa={empresa=>setEstado(prev=>({...prev,empresa}))} rutaPersonal={rutaPersonal}/>
+          empresa={estado.empresa} guardarEmpresa={empresa=>{const ms=Date.now();setEstado(prev=>conFecha({...prev,empresa},"arlanza",ms));}} rutaPersonal={rutaPersonal}/>
       )}
 
       {ruta.vista==="refuerzo"&&(indice?
@@ -290,7 +294,7 @@ export default function App() {
       {ruta.vista==="temario"&&<Plan estudiados={estado.estudiados} perfil={estado.perfil} area={ruta.area}/>}
       {ruta.vista==="ajustes"&&<Copias estado={estado} guardar={guardarAula} importar={importar}
         exportar={()=>exportarProgreso(estado)} reiniciar={()=>{
-          if(window.confirm("¿Borrar todo tu progreso, exámenes y borradores de este navegador?"))setEstado({estudiados:{},notas:{},repaso:{}});
+          if(window.confirm("¿Borrar todo tu progreso, exámenes y borradores de este navegador?")){pendienteSesion(false);setEstado({estudiados:{},notas:{},repaso:{}});}
         }}/>}
       {["diagnostico","desarrollo"].includes(ruta.vista)&&(preguntas?
         <EvaluacionGuiada registrarTest={registrarTest} key={ruta.vista} vista={ruta.vista} banco={preguntas} estado={estado} guardar={guardarAula}/>:
@@ -314,7 +318,7 @@ export default function App() {
 
       {ruta.vista === "buscar" && (
         <main className="envoltorio contenido">
-          <Buscador indiceBusqueda={indiceBusqueda} irAFicha={irAFicha} inicial={ruta.q || ""} />
+          <Buscador key={ruta.q||""} estado={estado} indiceBusqueda={indiceBusqueda} inicial={ruta.q || ""} />
         </main>
       )}
 

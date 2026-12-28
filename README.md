@@ -6,11 +6,19 @@ Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12),
 
 Consulta la [hoja de ruta](HOJA-DE-RUTA.md) para ver las prioridades, lo implementado y las próximas ampliaciones.
 
+## Trabajos, sesiones y buscador
+
+[Mis trabajos](https://marcosvg9.github.io/grado-ecofinempre/#/trabajos) agrupa los diez proyectos, los TFG, los integradores, los estudios y las simulaciones por fecha de edición, estado y tarea siguiente. Se guardan en este navegador. Al actualizar, los borradores válidos de la sesión aún abierta se incorporan después de comprobar su contenido. Una pestaña antigua ya cerrada puede ser irrecuperable.
+
+Para cambiar de dispositivo, exporta el JSON y ábrelo desde Preferencias en el destino. Revisa las cifras y descarga una copia previa. Si hay versiones distintas, elige una por trabajo completo. Los demás trabajos se conservan. El resto del progreso se sustituye por el de la copia. Las grabaciones no se incluyen. Si falta espacio, exporta antes de cerrar.
+
+La [portada](https://marcosvg9.github.io/grado-ecofinempre/#/) propone tareas de 10, 25, 50 o 90 minutos. Da prioridad a exámenes cronometrados, hitos vencidos o a siete días, errores y ruta personal. El [buscador](https://marcosvg9.github.io/grado-ecofinempre/#/buscar) combina los textos de las fichas y los metadatos de los recursos, sin indexar respuestas privadas. Duraciones y niveles son orientativos.
+
 ## Proyectos profesionales
 
-[Estimar y revisar el PIB trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pib) reúne cinco casos históricos con cuatro métodos de previsión. Fija tu cifra, interpreta el avance, compara las dos publicaciones y descarga tu nota técnica con la corrección. La rúbrica distingue seis cálculos de cuatro criterios de autoevaluación. Cada trimestre tiene su propio borrador durante la sesión de la pestaña.
+[Estimar y revisar el PIB trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pib) reúne cinco casos históricos con cuatro métodos de previsión. Fija tu cifra, interpreta el avance, compara las dos publicaciones y descarga tu nota técnica con la corrección. La rúbrica distingue seis cálculos de cuatro criterios de autoevaluación. Cada trimestre tiene su propio borrador en este navegador.
 
-[Previsión en tiempo real](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/prevision), [reforma laboral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/reforma) y [pensiones](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pensiones) permiten registrar una decisión inicial, reproducir los cálculos, probar escenarios y entregar un dictamen. Descarga el informe antes de cerrar la pestaña. La comprobación numérica aporta cinco puntos y la autoevaluación razonada otros cinco.
+[Previsión en tiempo real](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/prevision), [reforma laboral](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/reforma) y [pensiones](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/pensiones) permiten registrar una decisión inicial, reproducir los cálculos, probar escenarios y entregar un dictamen. El informe final se puede descargar por separado. La comprobación numérica aporta cinco puntos y la autoevaluación razonada otros cinco.
 
 Los proyectos [05 · transición energética](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/energia), [06 · valoración de Inditex](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/valoracion) y [07 · carteras](https://marcosvg9.github.io/grado-ecofinempre/#/proyectos/cartera) incluyen decisiones previas, bases de datos descargables, simulación, réplicas y evaluación.
 
@@ -241,7 +249,7 @@ Abre **Conecta esta ficha** para practicar tres temas de al menos dos bloques. P
 
 ## Progreso
 
-Los borradores de preguntas abiertas y de cálculo de los seminarios se guardan por ficha y se exportan con el progreso. Puedes volver a ellos desde [Preferencias](https://marcosvg9.github.io/grado-ecofinempre/#/ajustes), donde también se puede ampliar el texto y exportar el progreso, incluido el último diagnóstico y el último examen escrito. El proyecto del PIB sigue guardando su nota por pestaña durante la sesión y permite descargarla al finalizar. Las fechas de estudio y repaso siguen el calendario del dispositivo.
+Los borradores de preguntas abiertas y de cálculo de los seminarios se guardan por ficha y se exportan con el progreso. Puedes volver a ellos desde [Preferencias](https://marcosvg9.github.io/grado-ecofinempre/#/ajustes), donde también se puede ampliar el texto y exportar el progreso, incluido el último diagnóstico y el último examen escrito. El proyecto del PIB guarda una nota por trimestre y permite descargarla al finalizar. Las fechas de estudio y repaso siguen el calendario del dispositivo.
 
 Se guarda en `localStorage` bajo la clave `grado-autodidacta:v1`. El botón
 «Exportar progreso» descarga un JSON, útil para llevarlo a otro ordenador o para

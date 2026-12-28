@@ -1,3 +1,5 @@
+import * as indiceBusqueda from "../src/datos/busqueda.js";
+import {nuevoProyecto} from "../src/trabajos.js";
 import banco from "../src/datos/preguntas.js";
 import {preparar,indiceTest} from "../src/evaluacion.js";
 import {TALLERES,ARCHIVOS} from "../src/coyuntura.js";
@@ -18,13 +20,26 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
+  const trimestre="pib/2025T4";
+  const estado={...props,proyectos:{[trimestre]:{...nuevoProyecto(trimestre),paso:1,motivo:"Decisión guardada"}}};
+  for(const s of [render(Inicio,{estado,banco}),render(Trabajos,{estado}),render(Buscador,{estado,inicial:"revisiones",indiceBusqueda})])
+    assert.ok(s.includes("#/proyectos/pib/2025T4"));
+  const modulo=await import(pathToFileURL(join(dir,"Trabajos.mjs")));
+  const conflicto=render(modulo.RevisarCopia,{local:estado,copia:{sesion:true,estado:{proyectos:{[trimestre]:{...nuevoProyecto(trimestre),motivo:"Otra decisión"}}}}});
+  for(const texto of ["Decisión guardada","Otra decisión","disabled","Conservar selección"])assert.ok(conflicto.includes(texto));
+  const resumen=render(modulo.RevisarCopia,{local:props,copia:{estado,resumen:{estudiados:0,repaso:0,descartados:1}}});
+  assert.match(resumen,/1 trabajo\./);
+  assert.match(resumen,/Entradas inválidas descartadas · 1/);
+  const retomado=render(Proyectos,{id:"pib",periodo:"2025T4",proyectos:estado.proyectos});
+  assert.ok(retomado.includes("Contrasta la primera cifra")&&retomado.includes("Decisión guardada"));
+  assert.match(render(Buscador,{estado,inicial:"tesorería",indiceBusqueda}),/simulaciones\/tesoreria/);
   const legado={"tfg-0":"Mi pregunta","inv-pib-1":"Mi investigación"};
   const entrada=render(Inicio,{estado:{...props,borradores:legado},banco});
   assert.ok(!entrada.includes("#/ficha/inv-")&&!entrada.includes("#/ficha/tfg-"));

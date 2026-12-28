@@ -1,3 +1,4 @@
+import {periodos} from "./avanzado/mesaPIB.js";
 import {codigos} from "./multimedia.js";
 import {competencias,porTema} from "./competencias.js";
 import {BLOQUES,TEMAS} from "./datos/temario.js";
@@ -61,6 +62,8 @@ export function parsearRuta(hash) {
   if(materia&&ids.has(+materia[1]))return {vista:"examen",bloque:Number(materia[1])};
   const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
   if(intento)return {vista:"examen",intento:Number(intento[1])};
+  if(h==="trabajos")return {vista:"trabajos"};
+  if(h.startsWith("proyectos/pib/")&&periodos.includes(h.slice(14)))return {vista:"proyectos",id:"pib",periodo:h.slice(14)};
   if(h==="proyectos")return {vista:"proyectos"};
   const proyecto=/^proyectos\/(pib|prevision|reforma|pensiones|energia|valoracion|cartera|fiscal|vivienda|registros)$/.exec(h);
   if(proyecto)return {vista:"proyectos",id:proyecto[1]};
@@ -79,6 +82,9 @@ export function parsearRuta(hash) {
   const itinerario = /^ruta\/(nivel|empresa|macro|mercados|cntr|datos)$/.exec(h);
   if (itinerario) return {vista:"itinerario", id:itinerario[1]};
   if (h === "ruta") return { vista: "ruta" };
-  if (h.startsWith("buscar")) return { vista: "buscar", q: decodeURIComponent(h.slice(7)) };
+  if(h==="buscar"||h.startsWith("buscar?")){
+    try{return {vista:"buscar",q:decodeURIComponent(h.slice(7))};}
+    catch{return {vista:"buscar",q:""};}
+  }
   return { vista: "plan" };
 }

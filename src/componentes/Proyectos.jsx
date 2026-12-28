@@ -1,5 +1,6 @@
+import {nuevoProyecto} from "../trabajos.js";
 import CasoTransversal,{Catalogo,IndiceProyectos} from "./Expediente.jsx";
-import React,{useEffect,useMemo,useRef,useState} from "react";
+import React,{useMemo,useRef,useState} from "react";
 import {archivo,preparar,balance,fuentes,nombres,periodos,ejercicios,resultados} from "../avanzado/mesaPIB.js";
 import {replicaMesa} from "../avanzado/replicaMesa.js";
 import {corregir} from "../avanzado/correccion.js";
@@ -15,19 +16,6 @@ const criterios=[
   "He reconciliado la demanda nacional, la exterior y el residuo de redondeo.",
   "He interpretado las horas y la productividad sin atribuirles causalidad."
 ];
-const nuevo=()=>({paso:0,metodo:3,ajuste:0,motivo:"",avance:"",nota:"",valores:Array(6).fill(""),rubrica:Array(4).fill(false)});
-const clave=t=>"grado.proyecto.pib.v1."+t;
-function recuperar(t){
-  try{
-    const x=JSON.parse(sessionStorage.getItem(clave(t)));
-    if(x && etapas[x.paso] && nombres[x.metodo] && Number.isFinite(x.ajuste) &&
-       Array.isArray(x.valores) && x.valores.length===6 && x.valores.every(v=>typeof v==="string") &&
-       Array.isArray(x.rubrica) && x.rubrica.length===4 && x.rubrica.every(v=>typeof v==="boolean") &&
-       [x.motivo,x.avance,x.nota].every(v=>typeof v==="string") &&
-       Number.isInteger(x.ajuste) && Math.abs(x.ajuste)<=30 && Number.isInteger(x.paso) && Number.isInteger(x.metodo))return x;
-  }catch{ /* El navegador puede bloquear el almacenamiento. */ }
-  return nuevo();
-}
 function Tabla({titulo,campos,filas}){
   return <div className="tablaCaja" tabIndex={0}><table className="tabla">
     <caption>{titulo}</caption><thead><tr>{campos.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead>
@@ -40,14 +28,16 @@ function Vinculos(){
   </div>;
 }
 
-export default function Proyectos({id}){
-  const [periodo,cambiar]=useState("2026T2");
-  if(id && id!=="pib")return <CasoTransversal key={id} id={id} Tabla={Tabla}/>;
+export default function Proyectos({id,periodo="2026T2",proyectos={},editar,sinGuardar}){
+  const clave=id==="pib"?"pib/"+periodo:id;
+  const props={datos:proyectos[clave],guardar:b=>editar(clave,b),sinGuardar};
+  if(id && id!=="pib")return <CasoTransversal key={id} id={id} Tabla={Tabla} {...props}/>;
   if(!id)return <main className="envoltorio estrecho mesa">
     <p className="eyebrow">Aplicación transversal · Datos reales</p>
     <h1 className="titular">Proyectos profesionales</h1>
     <p className="nucleo">Recibe un encargo, toma decisiones con la información disponible en cada fecha y entrega una nota técnica que otra persona pueda reproducir.</p>
     <IndiceProyectos/>
+    <a className="accesoMedios" href="#/trabajos">Mis trabajos · Retomar una entrega →</a>
     <a className="accesoMedios" href="#/laboratorio/investigacion">Máster e investigación · Replicar estudios empíricos →</a>
     <a className="accesoMedios" href="#/laboratorio/tfg">Trabajos de fin de grado · Cuatro líneas de investigación →</a>
     <article className="portadillaPIB">
@@ -65,9 +55,9 @@ export default function Proyectos({id}){
     <a className="eyebrow" href="#/proyectos">← Proyectos profesionales</a>
     <h1 className="titular">Estimar y revisar el PIB trimestral</h1>
     <p>Tu equipo de coyuntura necesita una nota sobre el crecimiento intertrimestral del PIB español en volumen, ajustado de estacionalidad y calendario. Fijarás una previsión antes de consultar las dos entregas de la CNTR.</p>
-    <label className="periodoMesa">Trimestre de referencia <select value={periodo} onChange={e=>cambiar(e.target.value)}>
+    <label className="periodoMesa">Trimestre de referencia <select value={periodo} onChange={e=>{window.location.hash="#/proyectos/pib/"+e.target.value;}}>
       {periodos.map(t=><option key={t}>{t}</option>)}</select></label>
-    <Expediente key={periodo} periodo={periodo}/>
+    <Expediente key={periodo} periodo={periodo} {...props}/>
   </main>;
 }
 function DatosCorte({x}){
@@ -109,27 +99,22 @@ function Ediciones({f,segunda}){
     filas={filas.map(([k,a,b])=>[k,fmt(a,1),...(segunda?[fmt(b,1)]:[])])}/>
     <small>Las aportaciones se publican en puntos porcentuales y las tasas en porcentaje. Las cifras se redondean por separado. Una contribución descrita como prácticamente nula se codifica como 0,0.</small></>;
 }
-function Expediente({periodo}){
-  const [s,guardar]=useState(()=>recuperar(periodo));
-  const [local,almacenar]=useState(true);
+function Expediente({periodo,datos,guardar,sinGuardar}){
+  const s=datos||nuevoProyecto("pib/"+periodo);
   const [aviso,avisar]=useState("");
   const cab=useRef(null);
   const x=useMemo(()=>preparar(archivo,periodo),[periodo]);
   const f=archivo.find(a=>a.periodo===periodo);
   const p=s.paso;
   const replica=useMemo(()=>replicaMesa(p===3?undefined:x),[x,p]);
-  useEffect(()=>{
-    try{sessionStorage.setItem(clave(periodo),JSON.stringify(s));}
-    catch{almacenar(false);}
-  },[s,periodo]);
-  const actualizar=parcial=>{avisar("");guardar(v=>({...v,...parcial}));};
+  const actualizar=parcial=>{avisar("");guardar({...s,...parcial});};
   const cambiarPaso=parcial=>{
     actualizar(parcial);
     requestAnimationFrame(()=>{cab.current?.focus();cab.current?.scrollIntoView?.({block:"start"});});
   };
   const texto=(k,label,ayuda)=><label className="escritoMesa">{label}
     <small>{ayuda}</small>
-    <textarea rows={4} value={s[k]} onChange={e=>actualizar({[k]:e.target.value})} readOnly={p===3}/>
+    <textarea maxLength={30000} rows={4} value={s[k]} onChange={e=>actualizar({[k]:e.target.value})} readOnly={p===3}/>
   </label>;
   const pred=+(x.pred[s.metodo]+s.ajuste/100).toFixed(3);
   const b=balance(f,pred);
@@ -137,7 +122,7 @@ function Expediente({periodo}){
   const estados=claves.map((v,i)=>corregir(s.valores[i],v));
   const aciertos=estados.filter(v=>v==="acierto").length;
   const campo=i=><label key={i}>{ejercicios[i][0]}
-    <input type="text" value={s.valores[i]} onChange={e=>actualizar({valores:s.valores.map((v,k)=>k===i?e.target.value:v)})}/>
+    <input type="text" maxLength={128} value={s.valores[i]} onChange={e=>actualizar({valores:s.valores.map((v,k)=>k===i?e.target.value:v)})}/>
     <small>{ejercicios[i][1]}</small>
   </label>;
   const avanzar=e=>{
@@ -179,7 +164,7 @@ ${criterios.map((c,i)=>"- ["+(s.rubrica[i]?"x":" ")+"] "+c).join("\n")}
 ${fuentes(f).join("\n")}
 `;
   return <>
-    <p className="estadoMesa">{local?"El borrador de cada trimestre se conserva en esta pestaña durante la sesión.":"El almacenamiento está bloqueado. Si sales ahora se perderá el borrador."}</p>
+    <p className="estadoMesa">{sinGuardar?"Guardado bloqueado.":datos?"Borrador de "+periodo+" guardado en este navegador.":"Cada trimestre se guarda por separado al empezar."} <a href="#/trabajos">Mis trabajos →</a></p>
     <ol className="pasosMesa" ref={cab} tabIndex={-1}>{etapas.map((n,i)=><li key={n} aria-current={p===i?"step":undefined}>{i<p?"✓":i+1} · {n}</li>)}</ol>
     <h2>{["Decide antes del avance","Contrasta la primera cifra","Reconcilia la segunda entrega","Evalúa y entrega tu nota"][p]}</h2>
     {p>0 && <div className="resumenMesa">{resumen}</div>}
@@ -233,7 +218,7 @@ ${fuentes(f).join("\n")}
       <p>Incluye los datos de las dos entregas de todos los casos. Las réplicas usan las previsiones de los modelos sin el ajuste personal ni el redondeo a tres decimales. Las columnas finales contienen los seis cálculos y el error frente a la segunda entrega.</p>
       <Replica archivos={replica} nombre="auditoria-pib" bloque={null}/>
     </>}
-    {p>0 && <div className="accionesTaller"><button className="botonMini" onClick={()=>{if(window.confirm("¿Reiniciar solo el borrador de "+periodo+"? Se perderán sus respuestas."))cambiarPaso(nuevo());}}>Reiniciar este trimestre</button></div>}
+    {p>0 && <div className="accionesTaller"><button className="botonMini" onClick={()=>{if(window.confirm("¿Reiniciar solo el borrador de "+periodo+"? Se perderán sus respuestas."))guardar(null);}}>Reiniciar este trimestre</button></div>}
     <h3>Fichas de apoyo</h3><Vinculos/>
   </>;
 }

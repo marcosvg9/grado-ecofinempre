@@ -1,0 +1,63 @@
+.filaTrabajo,.opcionesTiempo {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.filaTrabajo {justify-content:space-between}
+.opcionesTiempo {gap:5px}
+.opcionesTiempo button,.otraSesion {cursor:pointer;font:600 14px/1.35 var(--sans);color:var(--acento);border:none;background:none;min-height:40px}
+.opcionesTiempo button {padding:8px 14px;border:1px solid var(--linea);border-radius:8px}
+.opcionesTiempo button:hover {background:#e2eee5}
+.opcionesTiempo button[aria-pressed=true] {background:var(--bosque);color:#fff;border-color:var(--bosque)}
+.miSesion,.listaTrabajos,.modalTrabajos {border:1px solid var(--linea);border-radius:15px;background:white;color:var(--tinta)}
+.miSesion {padding:18px clamp(18px,2.4vw,36px) 20px}
+.miSesion .propuesta {border-top:1px solid var(--linea);margin-top:16px;padding-top:20px;align-items:flex-start}
+.propuesta>div:first-child {flex:1 1 320px}
+.propuesta>div+div {display:grid;min-width:170px}
+.propuesta h3,.listaTrabajos h2,.modalTrabajos h2 {font:400 clamp(22px,2vw,29px)/1.2 var(--serif);letter-spacing:-.02em;margin:0}
+.propuesta p,.listaTrabajos p {margin:8px 0 0;color:var(--tinta2);max-width:65ch;font:400 15px/1.55 var(--sans)}
+.otraSesion:hover {text-decoration:underline}
+.misTrabajos {padding-top:22px;padding-bottom:50px}
+.misTrabajos>.filaTrabajo {margin:16px 0}
+.misTrabajos h1 {margin:0}
+.misTrabajos input[type=search],.buscador select {color:inherit;background:white;font:400 16px var(--sans);border:1px solid #bacdc1;border-radius:8px;padding:10px;max-width:100%;min-width:0}
+.listaTrabajos {margin:20px 0}
+.listaTrabajos a {display:grid;grid-template-columns:1fr auto auto;gap:20px;text-decoration:none;padding:22px;align-items:center;color:inherit;overflow-wrap:anywhere;border-radius:10px}
+.listaTrabajos a+a {border-top:1px solid var(--linea)}
+.listaTrabajos a:hover,.buscadorItem[data-foco=true] {background:#edf4ee}
+.listaTrabajos small {display:block;margin-bottom:7px;color:var(--tinta2)}
+.listaTrabajos [data-fase] {background:#eef1f7;color:#364f70;font:600 13px var(--sans);padding:7px 10px;border-radius:8px}
+.listaTrabajos [data-fase="Terminados"] {background:#dbefe4;color:var(--bosque)}
+.listaTrabajos [data-fase="Para revisar"] {background:#fff1cf;color:#68441b}
+.modalTrabajos {margin:auto;padding:clamp(16px,3vw,32px);width:min(92vw,800px);max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+.modalTrabajos::backdrop {background:#092a24aa}
+.modalTrabajos fieldset {border:1px solid var(--linea);border-radius:10px;min-width:0;overflow-wrap:anywhere;margin:16px 0;padding:16px}
+.modalTrabajos legend {font-weight:600;max-width:100%}
+.modalTrabajos ul {display:flex;gap:14px;flex-wrap:wrap;list-style:none;padding:0;font-size:14px}
+.modalTrabajos button:disabled {opacity:.5;cursor:not-allowed}
+.versiones {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;font-size:14px}
+.versiones label,.versiones summary {display:block;padding:10px 0;color:var(--acento);cursor:pointer;font-weight:650}
+.versiones pre {white-space:pre-wrap;max-height:220px;overflow:auto;background:var(--papel);padding:10px}
+section.buscador {border:none;background:transparent;padding:0 0 40px;max-width:900px;margin:auto}
+.buscador .filtrosCampus {grid-template-columns:1fr 1fr auto;margin:10px 0;align-items:end}
+.buscador .filtrosCampus label {display:grid;font-size:13px;border:none;background:none;padding:0;gap:6px}
+.buscadorItem {text-decoration:none;padding:16px 10px}
+.buscadorCod {min-width:100px;font:600 13px/1.5 var(--sans);color:var(--acento)}
+.buscadorMeta {font:400 13px/1.5 var(--sans);letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+.buscadorTitulo {font-size:20px}
+.buscadorCuerpo {overflow-wrap:anywhere}
+@media(max-width:680px){
+  .tituloCampus {padding-bottom:clamp(145px,49vw,260px)}
+  .tituloCampus .filaCampus .suave {border:1px solid #b3c5b7;padding:9px 10px}
+  .tituloCampus .filaCampus {gap:8px}
+  .opcionesTiempo button {flex:1 0 auto;padding:7px;font-size:13px}
+  .opcionesTiempo {width:100%}
+  .propuesta>div+div {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .propuesta .cta {font-size:13px;padding:10px 12px}
+  .otraSesion {font-size:13px}
+  .misTrabajos input[type=search] {width:100%}
+  .misTrabajos .opcionesTiempo {display:grid;grid-template-columns:1fr 1fr}
+  .listaTrabajos a {grid-template-columns:1fr auto;gap:10px;padding:16px}
+  .listaTrabajos a div {grid-column:span 2}
+  .listaTrabajos [data-fase] {justify-self:start}
+  .versiones {grid-template-columns:minmax(0,1fr)}
+  .buscador .filtrosCampus {grid-template-columns:1fr 1fr}
+  .buscador .filtrosCampus button {grid-column:span 2}
+  .buscadorItem {flex-direction:column;gap:4px}
+}

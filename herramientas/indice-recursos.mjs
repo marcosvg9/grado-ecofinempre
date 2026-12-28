@@ -1,0 +1,56 @@
+// Solo metadatos. Los datos, modelos y soluciones permanecen en sus módulos.
+import {writeFileSync} from "node:fs";
+import {expedientes} from "../src/avanzado/expedientes.js";
+import {casos} from "../src/avanzado/modelos.js";
+import {TALLERES} from "../src/coyuntura.js";
+import {CASOS} from "../src/practica.js";
+import {episodios,tiempo} from "../src/multimedia.js";
+import {audios,cursos} from "../src/magistrales.js";
+import {estudios} from "../src/investigacion.js";
+import {casosSim} from "../src/simulaciones.js";
+import {casosTribunal} from "../src/tribunal.js";
+import {temasTFG} from "../src/lineasTFG.js";
+import {ITINERARIOS} from "../src/itinerarios.js";
+
+const recursos=[],esquemas={};
+function agregar(tipo,ruta,titulo,duracion,nivel,fuente,temas="",fichas=[]){
+  recursos.push({tipo,url:"#/"+ruta,titulo,duracion,nivel,fuente,temas,fichas});
+}
+const lab="laboratorio/";
+const temas={
+  valoracion:"VAN tesorería circulante flujos de caja descuento",
+  reforma:"Diferencias en diferencias temporalidad EPA",
+  prevision:"horas revisiones PIB nowcasting",
+  pensiones:"cotizaciones empleo financiación",
+  registros:"horas afiliación EPA",
+  energia:"VAN inversión electricidad",
+  cartera:"volatilidad DAX CAC riesgo",
+  fiscal:"deuda intereses saldo SEC",
+  vivienda:"hipoteca riesgo tipos"
+};
+agregar("Proyecto","proyectos/pib","Estimar y revisar el PIB trimestral","3–4 h",4,"INE · CNTR","avance horas revisiones previsión productividad",["4.05","4.06","10.09","15.08","23.11","31.09"]);
+for(const [k,p] of Object.entries(expedientes)){
+  esquemas[k]={opciones:p.opciones,control:p.control.slice(1,4),valores:p.ejercicios.length,rubrica:p.criterios.length};
+  agregar("Proyecto","proyectos/"+k,p.titulo,"2–3 h",4,k==="prevision"?"INE":p.fuentes[0][0],p.area+" "+temas[k],p.fichas);
+}
+for(const [k,c] of Object.entries(temasTFG))agregar("TFG",lab+"tfg/"+k,c.titulo,"6–16 sem",4,c.fuente,c.area+" "+c.objetivo+" "+({rentas:"D.1 remuneración horas",pib:"revisiones",formacion:"NSW",cartera:"DAX CAC"})[k]);
+for(const [k,c] of Object.entries(casosTribunal))agregar("Integrador",lab+"integradores/"+k,c.titulo,c.tiempo+" min",3,c.fuente,c.area+" "+({empresa:"inversión VAN tesorería liquidez",politica:"diferencias en diferencias empleo",pib:"revisiones horas PIB previsión",rentas:"D.1 horas salarios"})[k]);
+for(const [k,c] of Object.entries(estudios)){
+  const fuente=({minimo:"Card y Krueger",formacion:"Dehejia y Wahba"})[k]||"INE";
+  agregar("Estudio",lab+"investigacion/"+k,c.titulo,"60–90 min",4,fuente,[c.tipo,c.encargo,k==="conciliacion"?"D.1 Denton Chow-Lin":"",k==="pib"?"revisiones":""].join(" "),c.fichas);
+}
+for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);
+agregar("Simulación",lab+"datos/comite","Comité de política monetaria","30 min",3,"Caso docente","tipos inflación BCE");
+agregar("Simulación",lab+"arlanza","Dirigir Distribuciones Arlanza","50 min",3,"Caso docente","tesorería empresa caja financiación");
+agregar("Taller",lab+"datos/cierre","Cierre trimestral de la CNTR","50 min",4,"INE","D.1 horas PIB revisiones previsión rentas");
+agregar("Taller",lab+"datos/europa","Panel europeo","25 min",3,"Eurostat · BCE · Banco de España","PIB tipos inflación");
+for(const c of TALLERES)agregar("Taller",lab+"datos/"+c.id,c.titulo,"25 min",3,c.fuente,c.linea+" "+({ramas:"D.1",rentas:"D.1",clu:"CLU horas",revisiones:"revisiones"}[c.id]||""),c.fichas);
+for(const c of CASOS)agregar("Práctica",lab+c.id,c.titulo,"15 min",2,"Caso docente",c.objetivo+" "+c.area,[c.id]);
+for(const c of casos)agregar("Simulador",lab+"avanzado/"+c.id,c.titulo,"30 min",4,"Laboratorio "+c.id,c.metodo+" "+c.datos.slice(0,100),[c.tema]);
+for(const [k,c] of Object.entries(episodios))agregar("Audio","multimedia/"+k,c.titulo,tiempo(audios[k].duracion)+" min"+(audios[k].lectura?" + lectura":""),2,"Aula",c.materia+" "+c.pregunta,[k]);
+for(const [k,c] of Object.entries(cursos))agregar("Clase","multimedia/clase/"+k,c.titulo,"25 min",3,"Aula",c.pasos.map(v=>v.titulo).join(" "),c.pasos.map(v=>v.ficha||v.id));
+for(const c of ITINERARIOS)agregar("Itinerario","ruta/"+c.id,c.titulo,"3 etapas",1,"Plan de estudios",c.meta,c.tramos.flat().filter(Boolean));
+if(new Set(recursos.map(r=>r.url)).size!==recursos.length)throw Error("Destino duplicado");
+writeFileSync(new URL("../src/datos/recursosCampus.js",import.meta.url),
+  "// Generado por herramientas/indice-recursos.mjs\nexport const esquemas="+JSON.stringify(esquemas,null,2)+";\nexport const recursos=[\n"+recursos.map(r=>JSON.stringify(r)).join(",\n")+"\n];\n");
+console.log(recursos.length+" recursos transversales");

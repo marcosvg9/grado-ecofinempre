@@ -96,7 +96,7 @@ function leerPosting(cadena) {
 /* Un termino de la consulta se expande a todas las entradas del indice que
    empiezan igual, para que «impuest» encuentre «impuestos» e «impuesto». */
 function expandir(indice, claves, termino) {
-  if (indice[termino]) return [termino];
+  if (Object.hasOwn(indice,termino)) return [termino];
   const out = [];
   for (const k of claves) {
     if (k.startsWith(termino)) {

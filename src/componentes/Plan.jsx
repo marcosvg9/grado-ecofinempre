@@ -4,7 +4,7 @@ import {Icono} from "./Navegacion.jsx";
 
 const normalizar=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 export function Copias({estado,importar,exportar,reiniciar,guardar}){
-  const borradores=new Set(Object.keys(estado.borradores||{}).map(k=>k.split("#")[0]));
+  const borradores=new Set(Object.keys(estado.borradores||{}).map(k=>k.split("#")[0]).filter(k=>TEMAS.some(t=>t.codigo===k)));
   const grande=estado.aula?.grande||false;
   return <main className="envoltorio estrecho laboratorio">
     <p className="eyebrow">Este navegador</p><h1 className="titular">Preferencias y progreso</h1>
@@ -12,11 +12,12 @@ export function Copias({estado,importar,exportar,reiniciar,guardar}){
       <label><input type="checkbox" checked={grande} onChange={()=>guardar({grande:!grande})}/> Ampliar el texto de las fichas</label>
     </section>
     <section className="panelLab"><h2>Copia de seguridad</h2>
-      <p>El progreso se guarda en este navegador. Exporta una copia para continuar en otro dispositivo. Importar sustituye los datos actuales tras pedirte confirmación.</p>
+      <p>El progreso se guarda en este navegador. Exporta una copia para continuar en otro dispositivo. Antes de importar podrás comparar los trabajos que tienen dos versiones y guardar una copia anterior. Las grabaciones de voz se descargan por separado.</p>
       <div className="filaCampus"><button className="cta" onClick={exportar}>Exportar progreso</button>
         <label className="cta suave">Importar progreso<input className="ocultoCampus" type="file" accept=".json,application/json" onChange={e=>{const f=e.target.files?.[0];e.target.value="";if(f)importar(f);}}/></label>
       </div>
     </section>
+    <a className="accesoMedios" href="#/trabajos">Mis trabajos · Proyectos, estudios, simulaciones, exámenes integradores y TFG →</a>
     <section className="panelLab"><h2>Borradores de fichas · {borradores.size}</h2>
       {!borradores.size&&<p>Aquí aparecerán tus respuestas escritas y cálculos guardados.</p>}
       <div className="enlacesCampus">{TEMAS.filter(t=>borradores.has(t.codigo)).map(t=><a href={"#/ficha/"+t.codigo} key={t.codigo}>{t.codigo} · {t.t}</a>)}</div>

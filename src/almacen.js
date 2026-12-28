@@ -9,6 +9,7 @@ import {validarAula} from "./aula.js";
 
 import {hoyISO} from "./repaso.js";
 import {BLOQUES,TEMAS} from "./datos/temario.js";
+import {validarProyectos,validarEdiciones} from "./trabajos.js";
 import {validarTFG} from "./tfg.js";
 import {validarIntegradores} from "./registroIntegradores.js";
 import {validarExamenes} from "./evaluacion.js";
@@ -95,6 +96,8 @@ export function leerProgreso() {
       if(Object.keys(validos).length)estado.borradores=validos;
       else delete estado.borradores;
     }
+    if("proyectos" in estado)estado.proyectos=validarProyectos(estado.proyectos).validos;
+    if("ediciones" in estado)estado.ediciones=validarEdiciones(estado.ediciones);
     if("tfg" in estado){
       const {validos}=validarTFG(estado.tfg);
       if(Object.keys(validos).length)estado.tfg=validos;
@@ -129,6 +132,21 @@ export function leerProgreso() {
   }
 }
 
+// Una pestaña antigua no debe sobrescribir el progreso de otra al volver a escribir.
+export function abrirGuardado(){
+  let ultima;
+  try{ultima=localStorage.getItem(CLAVE);}catch{}
+  return estado=>{
+    try{
+      const actual=localStorage.getItem(CLAVE);
+      const nueva=JSON.stringify(estado);
+      if(actual!==ultima&&actual!==nueva)return "otra";
+      if(actual!==nueva)localStorage.setItem(CLAVE,nueva);
+      ultima=nueva;
+      return false;
+    }catch{return "espacio";}
+  };
+}
 export function guardarProgreso(estado) {
   try {
     localStorage.setItem(CLAVE, JSON.stringify(estado));
@@ -218,6 +236,16 @@ export function validarProgreso(bruto) {
     practicas[codigo]={intentos,aciertos,ultima,inicio,resultado};
   }
   const extras={};
+  if("proyectos" in datos){
+    const {validos,omitidos}=validarProyectos(datos.proyectos);
+    if(Object.keys(validos).length)extras.proyectos=validos;
+    descartados+=omitidos;
+  }
+  if("ediciones" in datos){
+    const fechas=validarEdiciones(datos.ediciones);
+    descartados+=esObjeto(datos.ediciones)?Object.keys(datos.ediciones).length-Object.keys(fechas).length:1;
+    if(Object.keys(fechas).length)extras.ediciones=fechas;
+  }
   if("medios" in datos){
     const {validos,omitidos}=validarMedios(datos.medios);
     if(Object.keys(validos).length)extras.medios=validos;
@@ -302,7 +330,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !extras.borradores && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

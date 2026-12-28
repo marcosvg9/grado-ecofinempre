@@ -11,6 +11,7 @@ import "./refuerzo.css";
 import "./competencias.css";
 import "./multimedia.css";
 import "./tribunal.css";
+import "./trabajos.css";
 
 createRoot(document.getElementById("raiz")).render(
   <React.StrictMode>
