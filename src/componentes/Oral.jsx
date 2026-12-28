@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from "react";
 import {tiempo} from "../multimedia.js";
 
 const criterios=["Rigor","Estructura","Claridad","Síntesis"];
-export default function Oral({visible,bloquear,ficha,registro,guardar,alEmpezar}){
+export default function Oral({visible,bloquear,ficha,registro={},guardar,alEmpezar,tribunal}){
   const [fase,fijar]=useState("inicio"),[segundos,contar]=useState(30);
   const [audio,escucha]=useState(null),[error,avisar]=useState("");
   const [puntos,puntuar]=useState(registro.rubrica||[null,null,null,null]);
@@ -22,7 +22,7 @@ export default function Oral({visible,bloquear,ficha,registro,guardar,alEmpezar}
   },[]);
   useEffect(()=>()=>{if(audio)URL.revokeObjectURL(audio.url);},[audio]);
   const parar=()=>{version.current++;soltar();fijar("inicio");contar(30);};
-  const fin=()=>{soltar();fijar("fin");contar(0);};
+  const fin=()=>{soltar();tribunal?.(true);fijar("fin");contar(0);};
   const hablar=()=>{
     if(stream.current){
       try{
@@ -53,7 +53,7 @@ export default function Oral({visible,bloquear,ficha,registro,guardar,alEmpezar}
     return ()=>clearInterval(timer);
   },[fase]);
   const empezar=async micro=>{
-    alEmpezar();
+    alEmpezar?.();
     const id=++version.current;
     avisar("");
     if(micro){
@@ -80,7 +80,7 @@ export default function Oral({visible,bloquear,ficha,registro,guardar,alEmpezar}
       <b role="status">{{inicio:"Elige cómo ensayar",permiso:"Esperando permiso",preparar:"Prepara tu argumento",exponer:grabador.current?"Grabando tu respuesta":"Expón tu respuesta",fin:"Ensayo terminado"}[fase]}</b>
     </div>
     {fase==="inicio"?<>
-      <p>Con micrófono, la grabación comienza tras la preparación. Solo se conserva mientras sigues en esta clase. Puedes escucharla y descargarla. La copia de progreso incluye la rúbrica y la posición del pódcast, nunca tu voz.</p>
+      <p>Con micrófono, la grabación comienza tras la preparación. Puedes escucharla y descargarla antes de salir de esta actividad. El audio permanece en memoria y se excluye de la copia de progreso.</p>
       <div className="mmFila">
         {conMicro?<button className="mmAccion" onClick={()=>empezar(true)}>Preparar y grabar</button>:<small>Grabación no disponible en este navegador.</small>}
         <button onClick={()=>empezar(false)}>Solo cronómetro</button>
@@ -88,7 +88,7 @@ export default function Oral({visible,bloquear,ficha,registro,guardar,alEmpezar}
       {registro.rubrica&&<p>Última autoevaluación · {registro.rubrica.reduce((a,b)=>a+b,0)}/8</p>}
     </>:fase==="fin"?<>
       {audio&&<><audio ref={grabacion} controls src={audio.url} aria-label="Tu ensayo"/><div className="mmFila"><a href={audio.url} download={"ensayo."+audio.ext}>Descargar ensayo</a><button onClick={()=>escucha(null)}>Eliminar grabación</button></div></>}
-      <details><summary>Comparar con una respuesta profesional</summary><p>{ficha.modelo}</p></details>
+      {!tribunal&&<><details><summary>Comparar con una respuesta profesional</summary><p>{ficha.modelo}</p></details>
       <h3>Evalúa tu exposición</h3>
       <p>0 · Falta trabajar este punto. 1 · Lo he explicado en parte. 2 · Lo he explicado con precisión.</p>
       {preguntas.map((p,i)=><fieldset key={i}><legend><b>{criterios[i]}</b> · {p}</legend>
@@ -98,7 +98,8 @@ export default function Oral({visible,bloquear,ficha,registro,guardar,alEmpezar}
         }}/>{n}</label>)}
       </fieldset>)}
       {!puntos.includes(null)&&<p role="status">Autoevaluación · {puntos.reduce((a,b)=>a+b,0)}/8. {puntos.every(n=>n===2)?"Prueba a defender otro escenario.":"En el siguiente ensayo trabaja "+criterios[puntos.indexOf(Math.min(...puntos))].toLowerCase()+"."}</p>}
-      <button onClick={()=>{if(audio&&!window.confirm("Se eliminará el audio de este ensayo. ¿Repetir?"))return;escucha(null);parar();}}>Nuevo ensayo</button>
+      </>}
+      <button onClick={()=>{if(audio&&!window.confirm("Se eliminará el audio de este ensayo. ¿Repetir?"))return;escucha(null);tribunal?.(false);parar();}}>Nuevo ensayo</button>
     </>:<div className="mmFila">
       {fase==="preparar"&&<button onClick={hablar}>Empezar a hablar</button>}
       {fase==="exponer"?<button className="mmAccion" onClick={fin}>Terminar exposición</button>:<button onClick={parar}>Cancelar</button>}

@@ -37,6 +37,24 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   for(const [id,titulo] of [["cierre","Cierre trimestral"],["integrador","equivocó el equipo"],["investigacion","pasado del PIB"]]){
     assert.ok(render(Laboratorio,{id:"datos/"+id}).includes(titulo));
   }
+  for(const id of ["pib","rentas","empresa","politica"]){
+    const caso=render(Laboratorio,{id:"integradores/"+id});
+    assert.match(caso,/Pasar a la defensa/);
+    assert.ok(!caso.includes("Informe de referencia"));
+    const d={valores:Array(6).fill("2"),informe:"Dictamen de prueba",replica:"",modo:"",fase:"defensa",rubrica:Array(6).fill(null)};
+    const fase=(actual,historial=[])=>render(Laboratorio,{id:"integradores/"+id,integradores:{[id]:{actual,historial}}});
+    assert.match(fase(d),/Solo cronómetro/);
+    assert.ok(!fase(d).includes("Informe de referencia"));
+    assert.match(fase({...d,modo:"texto"}),/Réplica escrita/);
+    const revision={...d,modo:"oral",fase:"revision"};
+    assert.match(fase(revision),/Informe de referencia/);
+    assert.match(fase(revision),/Guardar resultado/);
+    const acta=fase(null,[{...revision,fecha:123456,rubrica:Array(6).fill(2)}]);
+    assert.match(acta,/Descargar acta/);
+    assert.match(acta,/Dictamen de prueba/);
+    assert.match(acta,/Nuevo intento/);
+    assert.ok(render(Laboratorio,{id:"integradores"}).includes("#/laboratorio/integradores/"+id));
+  }
   for(const id of ["pib","tipos"]){
     assert.ok(render(Multimedia,{}).includes("#/multimedia/clase/"+id));
     const abierta=render(Multimedia,{clase:id});

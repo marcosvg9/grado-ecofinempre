@@ -111,6 +111,7 @@ export default function Progreso({estado,banco}){
     </div>
     <div className="enlacesCampus">
       <a href="#/diagnostico">{estado.aula?.prueba?.fin?"Diagnóstico · Ver recomendaciones":estado.aula?.prueba?"Continuar diagnóstico":"Obtén tu primer diagnóstico"}</a>
+      <a href="#/laboratorio/integradores">Integradores · {Object.values(estado.integradores||{}).filter(r=>r.historial.length).length}/4 casos evaluados</a>
       <a href="#/desarrollo">Desarrollo · {estado.aula?.escrito?.fin?"Ver autoevaluación":estado.aula?.escrito?"Retomar borrador":"Elegir materia"}</a>
     </div>
     <div className="indicadoresEx">{[

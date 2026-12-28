@@ -1,5 +1,6 @@
 import {pasosDeRuta,porItinerario} from "../itinerarios.js";
 import {TEMAS} from "../datos/temario.js";
+import Integradores from "./Integradores.jsx";
 import DatosReales from "./DatosReales.jsx";
 import {TALLERES} from "../coyuntura.js";
 import {casos as avanzadosDisponibles} from "../avanzado/modelos.js";
@@ -42,6 +43,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <p className="lede">Experimenta con los datos y resuelve un caso nuevo. Para dominarlo, acierta sin ayuda dos veces con al menos tres días de separación.</p>
     <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Replica estudios laborales, anticipa el PIB, ajusta las horas y concilia la remuneración por ramas.</span><strong>6<small>estudios</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/simulaciones"><span><b>Simulaciones profesionales →</b>Decide con información incompleta en tesorería, carteras, evaluación de políticas y política monetaria.</span><strong>4<small>simulaciones</small></strong></a>
+    <a className="portadaDatos" href="#/laboratorio/integradores"><span><b>Exámenes integradores →</b>Resuelve un encargo profesional, redacta un informe y defiéndelo ante el tribunal.</span><strong>4<small>pruebas</small></strong></a>
     <a className="portadaDatos" href="#/proyectos"><span><b>Proyectos profesionales →</b>Prepara informes reproducibles sobre economía, empresa y finanzas.</span><strong>10<small>proyectos</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/datos">
       <span><b>Datos reales →</b>Resuelve casos con cifras del INE, Eurostat y el Banco de España. Descarga las series y comprueba tus cálculos.</span>
@@ -146,7 +148,9 @@ function Examen({anotar}){
   </section>;
 }
 
-export default function Laboratorio({borradores,redactar,id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
+export default function Laboratorio({integradores,guardarIntegrador,borradores,redactar,id,historial,anotar,empresa,guardarEmpresa,rutaPersonal,talleres={},anotarTaller,avanzados={},anotarAvanzado}){
+  if(id==="integradores"||id?.startsWith("integradores/")||id==="datos/integrador")
+    return <Integradores id={id==="datos/integrador"?"pib":id.split("/")[1]} integradores={integradores} guardarIntegrador={guardarIntegrador} borradores={borradores}/>;
   if(id==="investigacion"||id?.startsWith("investigacion/"))return <React.Suspense fallback={<p role="status">Abriendo estudios…</p>}><Investigacion id={id.split("/")[1]} borradores={borradores} redactar={redactar}/></React.Suspense>;
   if(id==="simulaciones"||id?.startsWith("simulaciones/"))return <React.Suspense fallback={<p role="status">Abriendo simulaciones…</p>}><Simulaciones key={id} id={id.split("/")[1]} borradores={borradores} redactar={redactar}/></React.Suspense>;
   if(id==="avanzado"||id?.startsWith("avanzado/"))return <Avanzado id={id.split("/")[1]} historial={avanzados} guardar={anotarAvanzado}/>;

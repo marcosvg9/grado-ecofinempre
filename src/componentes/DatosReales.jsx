@@ -241,7 +241,7 @@ function Taller({t,h,guardar}){
 }
 
 export default function DatosReales({borradores,redactar,id,historial,guardar}){
-  if(["integrador","investigacion"].includes(id))return <Integrador id={id} borradores={borradores} redactar={redactar}/>;
+  if(id==="investigacion")return <Integrador id={id} borradores={borradores} redactar={redactar}/>;
   if(id==="europa")return <PanelEuropeo/>;
   if(id==="comite")return <Comite borradores={borradores} redactar={redactar}/>;
   if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;

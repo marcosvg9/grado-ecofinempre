@@ -34,7 +34,7 @@ Actualización del 28 de diciembre de 2026. La primera temporada recorre las sei
 ## 5. Exámenes integradores
 
 - [x] [Primera prueba](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/integrador) con seis cálculos, dictamen, solución y autoevaluación diferenciada.
-- [ ] Variantes por área, evaluación oral, nuevos casos y registro de resultados separado del examen tipo test.
+- [x] [Cuatro exámenes integradores](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/integradores) con informe, defensa oral o escrita, rúbrica y registro separado del test.
 
 ## 6. Trabajos de fin de grado
 

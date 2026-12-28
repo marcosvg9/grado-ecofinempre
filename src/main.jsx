@@ -10,6 +10,7 @@ import "./campus.css";
 import "./refuerzo.css";
 import "./competencias.css";
 import "./multimedia.css";
+import "./tribunal.css";
 
 createRoot(document.getElementById("raiz")).render(
   <React.StrictMode>
