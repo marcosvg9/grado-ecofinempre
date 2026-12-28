@@ -170,6 +170,16 @@ El [diagnóstico](https://marcosvg9.github.io/grado-ecofinempre/#/diagnostico) s
 
 El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarrollo) ofrece tres variantes por ficha. Dos cálculos aportan cuatro puntos en total, con tolerancia de 0,005. Al entregar, la respuesta queda cerrada y puedes valorar la teoría y la interpretación con seis criterios de un punto. El diagnóstico y el examen escrito mantienen cada uno su último intento, separado del historial de tipo test y del repaso.
 
+## Simulaciones profesionales
+
+En `#/laboratorio/simulaciones` se reúnen el comité monetario y tres casos de decisión. Tesorería toma como escala la caja operativa publicada por Inditex y simula una empresa ficticia. Gestión de carteras recorre 150 sesiones históricas del DAX y el CAC. Evaluación de políticas usa tasas anuales de la EPA y distingue entre una comparación descriptiva y una interpretación causal.
+
+Las decisiones y notas viajan con la copia de progreso. Cambiar opciones en el balance no modifica el acta. Cada nuevo caso ofrece descargas del acta, de los datos numéricos y de dos programas independientes para reproducir las tres rondas. Para contrastar las 81 trayectorias ejecuta `node herramientas/contrastar-simulaciones.mjs` con Rscript y Python 3 instalados.
+
+### Requisito permanente de diseño
+
+La aplicación debe seguir funcionando sin servicios de IA de pago. Las explicaciones, el cálculo y la corrección se ejecutan localmente y la narración se reproduce desde los archivos incluidos. La directiva `connect-src` limita las conexiones de datos al propio sitio y a las fuentes oficiales del INE, Eurostat, BCE y Banco de España. Las simulaciones se pueden usar sin conexión en la edición portátil.
+
 ## Aula multimedia
 
 En `#/multimedia` hay trece episodios con voz sintética en español de España. Diez forman la temporada de Contabilidad Nacional y tres tratan oferta y demanda, IS-LM y regresión. La temporada permite escuchar los audios en orden mientras se navega. Abrir la clase individual detiene el reproductor continuo. En Semana Santa hay tres apartados de lectura y tres narrados. Los otros doce episodios tienen seis capítulos de audio. Todos incluyen transcripción, control de velocidad y descarga en MP3. Al cambiar de capítulo, el gráfico adopta los supuestos de ese tramo. Puedes animar el cambio, avanzar por pasos y modificar los parámetros del caso.

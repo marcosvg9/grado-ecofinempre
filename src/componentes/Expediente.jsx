@@ -66,6 +66,7 @@ export default function Expediente({id,Tabla}){
     <a className="eyebrow" href="#/proyectos">← Proyectos profesionales</a>
     <h1 className="titular">{p.titulo}</h1>
     <p className="nucleo">{p.encargo}</p>
+    {["valoracion","cartera","reforma"].includes(id)&&<a className="accesoMedios" href={"#/laboratorio/simulaciones/"+({valoracion:"tesoreria",cartera:"cartera",reforma:"politicas"})[id]}>Practicar con estos datos en tres rondas →</a>}
     <div className="enlacesCaso enlacesFicha">{p.fichas.map(k=><a href={"#/ficha/"+k} key={k}>Ficha {k}</a>)}</div>
     <h2 ref={ref} tabIndex={-1}>{["1 · Decisión inicial","2 · Estudio y dictamen","3 · Solución y evaluación"][b.fase]}</h2>
     <small role="status">{guardado?"Borrador guardado en esta pestaña hasta que la cierres.":"Almacenamiento bloqueado. Conserva la nota antes de salir."}</small>

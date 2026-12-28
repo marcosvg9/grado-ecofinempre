@@ -1,6 +1,6 @@
 # Hoja de ruta del grado
 
-Actualización del 28 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. La plataforma funciona sin un profesor de IA ni servicios de voz en tiempo de reproducción.
+Actualización del 28 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
 
 ## 1. Universidad multimedia
 
@@ -19,7 +19,7 @@ Actualización del 28 de diciembre de 2026. La primera temporada recorre las sei
 
 - [x] Primera reunión de cierre con cálculo, decisión editorial, consecuencias explicadas y nota descargable.
 - [x] Comité de política monetaria en tres rondas con revisión del potencial, retardos y acta descargable.
-- [ ] Aplicar ese formato a dirección financiera, carteras y evaluación de políticas.
+- [x] [Simulaciones profesionales](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/simulaciones) de dirección financiera, carteras y evaluación de políticas con tres rondas, análisis de sensibilidad y réplicas en R y Python.
 
 ## 4. Máster e investigación
 

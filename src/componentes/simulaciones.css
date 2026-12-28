@@ -1,0 +1,45 @@
+.simLista {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+.simLista a {display:flex;flex-direction:column;gap:12px;border:1px solid var(--linea);background:white;border-radius:16px;padding:24px;color:var(--tinta2);text-decoration:none;font-weight:400}
+.simLista strong {font:400 27px/1.18 var(--serif);color:var(--bosque)}
+.simLista a:hover,.simLista a:focus-visible {border-color:var(--acento);background:#f8fbf8}
+.simLista .selloCampus,.simCierre .selloCampus {color:#925325}
+.simIndicador {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-weight:650;color:var(--acento);padding-top:14px;border-top:1px solid var(--linea);margin-top:auto}
+.simProgreso {display:flex;gap:9px;margin:24px 0}
+.simProgreso span {flex:1;font-size:13px;font-weight:600;line-height:1.35;color:var(--tinta2);border-top:4px solid var(--linea);padding:8px 0 0}
+.simProgreso [data-estado=actual] {color:#925325;border-color:#bb7239}
+.simProgreso [data-estado=lista] {color:var(--acento);border-color:var(--acento)}
+.simCierre p {margin:5px 0 10px}
+.simCierre {border-left:4px solid var(--acento)}
+.sim .mmPlayer h2 {margin-bottom:2px}
+.simValor {font:400 35px/1.25 var(--serif);color:#ffe7bd}
+.sim dl {margin:16px 0 0}
+.sim dl div {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:14px;padding:9px 0;border-top:1px solid var(--linea)}
+.sim .mmPlayer dl div {border-color:#ffffff40}
+.sim dd {margin:0;font:14px var(--mono)}
+.simPista {background:#fcf4e8;padding:14px 16px;margin:16px 0;border-radius:10px;color:#693f19}
+.sim .magOpciones button {padding:13px}
+.sim .magOpciones button:focus-visible {outline:3px solid #bf7638;outline-offset:2px}
+.sim .mmColumnas,.sim .mmColumnas>div,.sim .mmPapel {min-width:0}
+.sim .mmColumnas {grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr)}
+.simEnlaces {display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px}
+.simEnsayo {margin-top:16px}
+.simEnsayo label {display:block;font-size:14px;margin:10px 0}
+.simEnsayo select {display:block;border:1px solid #92afa5;padding:10px 8px;margin-top:5px;width:100%;font:15px var(--sans);color:var(--tinta);border-radius:8px;background:white}
+.simRonda {border-bottom:1px solid var(--linea);padding:10px 0}
+.simRonda blockquote {margin:12px 0;border-left:3px solid #bd8040;padding:4px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sim .replicaTaller pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.sim .curvas {margin:15px 0}
+@media(max-width:850px){
+  .sim .mmColumnas,.simLista {grid-template-columns:minmax(0,1fr)}
+  .simLista a {padding:18px}
+  .simProgreso span {font-size:12px}
+  .simProgreso {gap:6px;margin:16px 0}
+  .sim .mmPlayer {padding:16px}
+  .sim .mmPlayer h2 {font-size:20px;margin-top:3px}
+  .sim .mmPlayer p {margin:0}
+  .simValor {font-size:30px}
+  .sim dl {margin-top:8px}
+  .sim dl div {padding:6px 0}
+  .sim .magTexto {margin:10px 0}
+  .sim .magTexto:not([open]) {padding:10px 14px}
+}

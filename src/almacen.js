@@ -23,6 +23,8 @@ function validarBorradores(datos){
   for(const [id,texto] of Object.entries(datos)){
     if(typeof texto==="string"&&(
       (/^mag-(?:pib-[0-3]|tipos-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
+      (/^sim-(tesoreria|cartera|politicas)-pasos$/.test(id)&&/^[012]{1,3}$/.test(texto))||
+      (/^sim-(tesoreria|cartera|politicas)-nota-[0-2]$/.test(id)&&texto.length>0&&texto.length<=500)||
       (id==="comite-votos"&&/^[smb]{1,3}$/.test(texto))||
       (/^comite-nota-[0-2]$/.test(id)&&texto.length>0&&texto.length<=500)
     )){

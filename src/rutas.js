@@ -67,6 +67,8 @@ export function parsearRuta(hash) {
   if(h==="laboratorio/avanzado")return {vista:"laboratorio",id:"avanzado"};
   const avanzado=/^laboratorio\/avanzado\/(\d{2})$/.exec(h);
   if(avanzado&&BLOQUES.some(b=>b.id===+avanzado[1]&&b.area==="avance"))return {vista:"laboratorio",id:"avanzado/"+avanzado[1]};
+  const simulacion=/^laboratorio\/simulaciones(?:\/(tesoreria|cartera|politicas))?$/.exec(h);
+  if(simulacion)return {vista:"laboratorio",id:h.slice(12)};
   if (h === "laboratorio") return { vista: "laboratorio" };
   const lab = /^laboratorio\/(examen|arlanza|datos(?:\/[a-z]+)?|\d{1,2}\.\d{2})$/.exec(h);
   if (lab) return { vista: "laboratorio", id: lab[1] };

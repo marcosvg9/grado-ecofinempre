@@ -75,6 +75,7 @@ export default function Comite({borradores={},redactar}){
       <p>Inflación siguiente = 2 + 0,7 × (π − 2) + 0,25 × x + costes.</p>
       <p>La pérdida de cada ronda es (inflación siguiente − 2)² + 0,5 × (brecha siguiente)². Se suman las tres pérdidas según se observaron. La comparación mantiene el tipo al 3 % con las mismas perturbaciones y revisiones.</p>
     </details>
+    <a className="accesoMedios" href="#/laboratorio/simulaciones">Todas las simulaciones profesionales →</a>
     <div className="mmPie"><a href="#/multimedia/clase/tipos">Volver a la clase de tipos →</a>
       {reinicio?<div><p>Se borrarán los votos y las notas de este ejercicio.</p><button onClick={()=>preguntar(false)}>Cancelar</button> <button onClick={reiniciar}>Borrar acta y reiniciar</button></div>:j>0&&<button onClick={()=>preguntar(true)}>Reiniciar simulación</button>}
     </div>
