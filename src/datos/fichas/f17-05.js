@@ -9,7 +9,7 @@ export default ampliarDerecho({
   tiempo: "4 h",
   nucleo:
     "El IVA lo ingresa el empresario y lo soporta el consumidor, y esa disociación entre quien paga y quien tributa explica casi todo lo demás: por qué el impuesto repercutido nunca fue ingreso de la empresa, por qué se debe aunque el cliente no haya pagado, y por qué grava incluso a otros impuestos.",
-  requiere: "17.01 El tributo · 10.05 Imposición óptima",
+  requiere: "17.01 El tributo: elementos, clases y aplicación",
   abre: "17.06 IVA II · 5.11 Contabilidad del IVA",
   secciones: [
     {

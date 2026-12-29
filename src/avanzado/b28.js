@@ -29,7 +29,8 @@ const temas=[
     ["Para un mismo aumento de demanda, ¿qué causa una mayor elasticidad de oferta en este modelo?",0,["Menor alza del precio","Crece el denominador de a/(η + ε)."],["Mayor aumento del precio","Invierte el efecto de la elasticidad."],["Misma subida de precios en todas las zonas","Ignora las diferencias de oferta."],["Menos viviendas que antes del cambio","Con oferta creciente el nuevo equilibrio aumenta la cantidad."]]
   ],
   fuentes: [
-    ["OCDE · The Price Responsiveness of Housing Supply in OECD Countries","https://www.oecd.org/en/publications/the-price-responsiveness-of-housing-supply-in-oecd-countries_5kgk9qhrnn33-en.html","Medición de la respuesta de la oferta y diferencias entre países."]
+    ["OCDE · The Price Responsiveness of Housing Supply in OECD Countries","https://www.oecd.org/en/publications/the-price-responsiveness-of-housing-supply-in-oecd-countries_5kgk9qhrnn33-en.html","Medición de la respuesta de la oferta y diferencias entre países."],
+    ["OCDE · Brick by Brick, Promoting Housing Affordability", "https://www.oecd.org/en/publications/brick-by-brick_b453b043-en/full-report/component-4.html", "Compara restricciones físicas y de planeamiento. Explica cómo cambiarían los efectos de una misma demanda adicional sobre precios y cantidades."]
   ]
 },
 {
@@ -94,7 +95,8 @@ const temas=[
     ["Si cada tipo de vivienda conserva su precio y crece el peso del tipo caro, ¿qué sucede con la media simple de ventas?",2,["Permanece estable por definición","Las ponderaciones de las ventas cambian."],["Baja al vender más viviendas caras","El mayor peso empuja la media hacia arriba."],["Sube por composición","Se pondera más el precio alto."],["Mide exactamente la inflación de cada tipo","Cada tipo conserva su precio en el supuesto."]]
   ],
   fuentes: [
-    ["Eurostat y otros · Handbook on Residential Property Prices Indices","https://ec.europa.eu/eurostat/documents/3859598/5925925/KS-RA-12-022-EN.PDF.pdf/df645fcf-7d99-4926-ad20-3263980954da#page=55","Capítulo 5 sobre regresiones hedónicas y calidad."]
+    ["Eurostat y otros · Handbook on Residential Property Prices Indices","https://ec.europa.eu/eurostat/documents/3859598/5925925/KS-RA-12-022-EN.PDF.pdf/df645fcf-7d99-4926-ad20-3263980954da#page=55","Capítulo 5 sobre regresiones hedónicas y calidad."],
+    ["FMI · Residential Property Price Index, Practical Compilation Guide", "https://www.imf.org/-/media/files/data/guides/rppi/rppi-guide.pdf", "Contrasta un índice hedónico con la evolución de los precios medios. Controla las características antes de atribuir la variación a los precios."]
   ]
 },
 {
@@ -126,7 +128,8 @@ const temas=[
     ["¿Qué coste sigue presente tras cancelar toda la hipoteca?",1,["Los intereses futuros del préstamo cancelado","El contrato ya se ha extinguido."],["El rendimiento alternativo de los fondos propios","El capital inmovilizado conserva un uso alternativo."],["La amortización mensual del principal anterior","La deuda se saldó."],["La comisión de apertura de una nueva hipoteca obligatoria","No se ha planteado contratar otro préstamo."]]
   ],
   fuentes: [
-    ["Himmelberg, Mayer y Sinai · Assessing High House Prices","https://www.nber.org/papers/w11643","Coste de uso, apreciación esperada y comparación con rentas de alquiler."]
+    ["Himmelberg, Mayer y Sinai · Assessing High House Prices","https://www.nber.org/papers/w11643","Coste de uso, apreciación esperada y comparación con rentas de alquiler."],
+    ["Damodaran · DCF Valuation Package", "https://pages.stern.nyu.edu/adamodar/pdfiles/eqnotes/dcfval.pdf", "Lleva los pagos de alquiler, los gastos de propiedad y la reventa a la misma fecha. Prueba cómo cambia el umbral al variar el descuento."]
   ]
 },
 {
@@ -158,7 +161,8 @@ const temas=[
     ["Si r = 7 % y g = 2 % en la perpetuidad creciente, ¿qué tasa capitaliza el flujo del próximo año?",0,["5 %","7 − 2 = 5 puntos porcentuales."],["9 %","El crecimiento se resta."],["7 %","Sería el caso sin crecimiento."],["2 %","Es la tasa de crecimiento, no el diferencial."]]
   ],
   fuentes: [
-    ["Aswath Damodaran · Valuing Real Estate","https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch26.pdf","Rentas, tasas de capitalización y descuento de flujos inmobiliarios."]
+    ["Aswath Damodaran · Valuing Real Estate","https://pages.stern.nyu.edu/~adamodar/pdfiles/valn2ed/ch26.pdf","Rentas, tasas de capitalización y descuento de flujos inmobiliarios."],
+    ["Damodaran · Terminal Value", "https://pages.stern.nyu.edu/adamodar/New_Home_Page/littlebook/terminalvalue.htm", "Aísla el peso del valor terminal sobre la valoración total. Repite el cálculo con una tasa de salida un punto mayor."]
   ]
 },
 {
@@ -190,7 +194,8 @@ const temas=[
     ["Con precios constantes y margen fijo sobre ventas, ¿qué hace un sobrecoste de obra de 50.000 € en el modelo estático?",2,["Suma 50.000 € al valor del suelo","El coste adicional reduce el importe disponible."],["Reduce el residual en el porcentaje de margen","El margen se calcula sobre ventas constantes."],["Resta 50.000 € al residual","La diferencia cae euro por euro."],["Deja inalterado el precio máximo del terreno","El criterio exige recuperar los costes."]]
   ],
   fuentes: [
-    ["RICS · Valuation of development property","https://www.rics.org/content/dam/ricsglobal/documents/to-be-sorted/valuation-of-development-property---first-edition.pdf","Valoración residual, costes y sensibilidad del proyecto."]
+    ["RICS · Valuation of development property","https://www.rics.org/content/dam/ricsglobal/documents/to-be-sorted/valuation-of-development-property---first-edition.pdf","Valoración residual, costes y sensibilidad del proyecto."],
+    ["Damodaran · DCF Valuation Package", "https://pages.stern.nyu.edu/adamodar/pdfiles/eqnotes/dcfval.pdf", "Desplaza un año los cobros sin alterar los costes ya incurridos. Mide cuánto se reduce el máximo que permite pagar el proyecto por el suelo."]
   ]
 },
 {
@@ -222,7 +227,8 @@ const temas=[
     ["¿Qué operación incrementa directamente el número de viviendas del parque?",1,["Revender un piso a otra familia","Solo cambia la titularidad."],["Dividir una vivienda en dos unidades independientes","Hay una unidad adicional tras la división."],["Alquilar una vivienda desocupada","Cambia su uso, no su existencia física."],["Sustituir el ascensor de un edificio","Mejora el edificio manteniendo las unidades."]]
   ],
   fuentes: [
-    ["INE · Censos de Población y Viviendas 2021","https://www.ine.es/prensa/censo_2021_jun.pdf","Clasificación de viviendas mediante consumo eléctrico y registros."]
+    ["INE · Censos de Población y Viviendas 2021","https://www.ine.es/prensa/censo_2021_jun.pdf","Clasificación de viviendas mediante consumo eléctrico y registros."],
+    ["OCDE · Affordable Housing Database, HM1.1 Housing Stock and Construction", "https://www.oecd.org/content/dam/oecd/en/data/datasets/affordable-housing-database/hm1-1-housing-stock-and-construction.pdf", "Revisa el tratamiento de segundas residencias y viviendas vacantes antes de comparar países. Distingue el parque a una fecha de las entradas y salidas anuales."]
   ]
 },
 {
@@ -254,7 +260,8 @@ const temas=[
     ["¿Qué flujo corresponde al uso de una vivienda propia habitada por su dueño?",3,["Amortización del préstamo pendiente","Es una reducción del pasivo financiero."],["Plusvalía anual del terreno","Es una ganancia de tenencia."],["Precio total de mercado del edificio","Es un valor de balance."],["Servicio de alquiler imputado","Se estima el servicio que produce y consume el hogar."]]
   ],
   fuentes: [
-    ["Eurostat · SEC 2010, capítulo 3","https://ec.europa.eu/eurostat/esa2010/chapter/view/3/","Producción para uso final propio, activos existentes y costes de transmisión."]
+    ["Eurostat · SEC 2010, capítulo 3","https://ec.europa.eu/eurostat/esa2010/chapter/view/3/","Producción para uso final propio, activos existentes y costes de transmisión."],
+    ["Eurostat y OCDE · Methodological Manual on Purchasing Power Parities, vivienda", "https://ec.europa.eu/eurostat/documents/3859598/19689410/KS-GQ-24-011-EN-N.pdf", "Identifica los estratos de viviendas comparables y distingue el servicio anual de alojamiento del valor de adquisición del inmueble."]
   ]
 }
 ];

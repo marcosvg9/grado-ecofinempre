@@ -3,7 +3,7 @@ import {ampliarEmpresa} from "../../avanzado/empresaPublico.js";
 
 export default ampliarEmpresa(unidad("7.11",{
   titulo:"Riesgo de cambio y cobertura de divisas",
-  requiere:"8.08 Futuros y forwards · 7.08 Gestión del circulante",
+  requiere:"7.08 Gestión del circulante y necesidades operativas de fondos · 7.01 Valor temporal del dinero: capitalización y descuento",
   nucleo:"Una compra en dólares fija el importe en moneda extranjera, pero deja abierta la caja que saldrá en euros. Antes de contratar un derivado hay que medir el flujo neto por fecha.",
   texto:[
     "**Identifica la exposición.** La de transacción nace de cobros y pagos pactados. La de conversión aparece al expresar en euros las cuentas de filiales extranjeras. La económica recoge el efecto duradero del tipo de cambio sobre precios, competencia y márgenes. Cubrir una factura resuelve solo parte del problema.",

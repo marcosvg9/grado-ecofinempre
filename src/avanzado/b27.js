@@ -29,7 +29,8 @@ const temas=[
     ["¿Qué mantiene fijo una estandarización directa por departamento?",2,["La cantidad de aprobados observados","Los recuentos implícitos pueden cambiar."],["La tasa interna de todos los grupos en un mismo valor","Se conservan las diferencias internas."],["El peso de cada departamento","Se aplica una composición común a las tasas propias."],["El efecto causal de estudiar en cada centro","El ajuste es descriptivo."]]
   ],
   fuentes: [
-    ["R · UCBAdmissions","https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UCBAdmissions.html","Admisiones por departamento en Berkeley. Contrasta los datos reales del simulador con la inversión estricta del ejemplo didáctico."]
+    ["R · UCBAdmissions","https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/UCBAdmissions.html","Admisiones por departamento en Berkeley. Contrasta los datos reales del simulador con la inversión estricta del ejemplo didáctico."],
+    ["Stanford Encyclopedia of Philosophy · Simpson’s Paradox", "https://plato.stanford.edu/entries/paradox-simpson/", "Recalcula las tasas con una distribución común. Explica qué población debería tener más peso para responder a la pregunta planteada."]
   ]
 },
 {
@@ -94,7 +95,8 @@ const temas=[
     ["¿Qué diseño separa mejor el efecto de una cifra arbitraria de las diferencias entre personas?",0,["Asignarla al azar","En promedio equilibra las características previas."],["Permitir que cada persona elija la cifra","Introduce selección."],["Dar la cifra alta a quienes pagan más alquiler","Confunde el efecto con la exposición al alquiler."],["Comparar encuestas de dos años distintos","Pueden cambiar a la vez las condiciones económicas."]]
   ],
   fuentes: [
-    ["Tversky y Kahneman · Judgment under Uncertainty","https://pubmed.ncbi.nlm.nih.gov/17835457/","Anclaje, ajuste y disponibilidad en juicios bajo incertidumbre."]
+    ["Tversky y Kahneman · Judgment under Uncertainty","https://pubmed.ncbi.nlm.nih.gov/17835457/","Anclaje, ajuste y disponibilidad en juicios bajo incertidumbre."],
+    ["Kahneman · Conferencia del Premio de Economía de 2002", "https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf", "Distingue accesibilidad mental y anclaje. Propón una comparación aleatoria que separe un cambio de previsión de una diferencia entre participantes."]
   ]
 },
 {
@@ -126,7 +128,8 @@ const temas=[
     ["Con λ = 2 y dos resultados equiprobables, ¿qué ganancia compensa una pérdida de 30?",3,["30","Solo equilibraría euros."],["15","Divide por λ."],["90","Incluye una pérdida adicional."],["60","La pérdida ponderada vale −60."]]
   ],
   fuentes: [
-    ["Daniel Kahneman · Conferencia Nobel","https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14","Referencias, decisiones bajo riesgo y valoración de cambios."]
+    ["Daniel Kahneman · Conferencia Nobel","https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14","Referencias, decisiones bajo riesgo y valoración de cambios."],
+    ["Kahneman y Tversky · Prospect Theory, An Analysis of Decision under Risk", "https://www.cambridge.org/core/books/abs/decision-probability-and-utility/prospect-theory-an-analysis-of-decision-under-risk/129C051568E9B45F2DB47BB1B1A86E1B", "Fija un punto de referencia y compara dos resultados simétricos. Identifica qué parámetro cambia el valor relativo de una pérdida."]
   ]
 },
 {
@@ -158,7 +161,8 @@ const temas=[
     ["¿Qué parámetro desaparece al comparar únicamente dos recompensas futuras aisladas?",0,["β","Escala por igual ambos valores."],["δ","Su potencia depende de cada fecha."],["La cuantía del cobro","Sigue afectando a la utilidad."],["La duración de la espera entre ambas fechas","Determina el descuento relativo."]]
   ],
   fuentes: [
-    ["NBER · Time-Inconsistency and Welfare Program Participation","https://www.nber.org/system/files/working_papers/w13375/w13375.pdf#page=10","Modelo de descuento y papel de los parámetros β y δ."]
+    ["NBER · Time-Inconsistency and Welfare Program Participation","https://www.nber.org/system/files/working_papers/w13375/w13375.pdf#page=10","Modelo de descuento y papel de los parámetros β y δ."],
+    ["Laibson · Hyperbolic Discount Functions, Undersaving, and Savings Policy, NBER 5635", "https://ideas.repec.org/p/nbr/nberwo/5635.html", "Compara la elección de hoy con la que querrías tomar mañana. Calcula qué coste de compromiso anularía la ventaja de restringir la elección futura."]
   ]
 },
 {
@@ -190,7 +194,8 @@ const temas=[
     ["¿Qué importe cambia la decisión de utilizar hoy una entrada ya pagada?",1,["El pago inicial íntegramente irrecuperable","Es común a ambas opciones."],["Su precio neto de reventa disponible","Es ingreso al que se renuncia si se utiliza."],["El coste histórico del viaje de ayer","No depende de la decisión actual."],["El antiguo precio de catálogo ya retirado","No genera ingresos disponibles hoy."]]
   ],
   fuentes: [
-    ["Richard Thaler · Mental Accounting Matters","https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291099-0771%28199909%2912%3A3%3C183%3A%3AAID-BDM318%3E3.0.CO%3B2-F","Fungibilidad, presupuestos y evaluación de resultados."]
+    ["Richard Thaler · Mental Accounting Matters","https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291099-0771%28199909%2912%3A3%3C183%3A%3AAID-BDM318%3E3.0.CO%3B2-F","Fungibilidad, presupuestos y evaluación de resultados."],
+    ["Arkes y Blumer · The Psychology of Sunk Cost", "https://www.sciencedirect.com/science/article/abs/pii/0749597885900494", "Compara el experimento de las entradas con una entrada revendible. Indica qué parte del precio sigue siendo recuperable al decidir."]
   ]
 },
 {
@@ -255,7 +260,8 @@ const temas=[
     ["¿Qué indica una reducción causal del consumo con costes de confort desconocidos?",2,["Todos los hogares mejoran necesariamente","El efecto medio no describe a cada persona."],["El beneficio social coincide con la factura evitada","Faltan contrapartidas y costes de bienestar."],["El efecto físico está estimado","El balance social sigue dependiendo de los costes omitidos."],["La campaña genera siempre ahorro presupuestario","Depende de quién financia y de los gastos."]]
   ],
   fuentes: [
-    ["Allcott y Kessler · The Welfare Effects of Nudges","https://www.nber.org/system/files/working_papers/w21671/w21671.pdf","Comparaciones sociales en energía y medición del bienestar."]
+    ["Allcott y Kessler · The Welfare Effects of Nudges","https://www.nber.org/system/files/working_papers/w21671/w21671.pdf","Comparaciones sociales en energía y medición del bienestar."],
+    ["Using Machine Learning to Target Treatment · NBER 26531", "https://ideas.repec.org/p/nbr/nberwo/26531.html", "Compara un recordatorio universal con otro dirigido a los hogares de mayor respuesta prevista. Incluye el coste y la posible molestia."]
   ]
 }
 ];

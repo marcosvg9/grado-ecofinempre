@@ -9,8 +9,8 @@ export default ampliarBases({
   tiempo: "4 h",
   nucleo:
     "Entre 1870 y 1914 se integraron numerosos mercados. El patrón oro estabilizó las paridades de los participantes a costa de limitar su autonomía monetaria. La disposición a defender la convertibilidad dependía también del contexto político.",
-  requiere: "11.01 De la economía orgánica a la industrial · 3.10 Economía abierta",
-  abre: "11.03 Guerras e hiperinflaciones · 11.07 La segunda globalización · 3.10 Trilema",
+  requiere: "11.01 De la economía orgánica a la revolución industrial · 2.11 Ventaja comparativa y ganancias del comercio",
+  abre: "11.03 Guerras e hiperinflaciones · 11.07 La segunda globalización",
   secciones: [
     {
       titulo: "Desarrollo",

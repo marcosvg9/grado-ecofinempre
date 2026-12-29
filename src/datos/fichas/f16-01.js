@@ -9,7 +9,7 @@ export default ampliarSeries({
   tiempo: "4 h",
   nucleo:
     "Casi toda serie económica es la suma de otras: por territorio, por producto o por rama. Prever cada una por separado produce cifras que no cuadran entre sí, y el problema no es cosmético: cada nivel de agregación contiene información que los demás no tienen.",
-  requiere: "15.11 Agregación directa e indirecta · 4.09 Series temporales · 10.07 Los tres enfoques",
+  requiere: "10.07 Producción, VAB y PIB: los tres enfoques de cálculo · 4.02 Estadística descriptiva y distribuciones",
   abre: "16.02 Coherencia y la matriz de sumas · 16.03 Bottom-up y top-down · 16.06 Jerarquías temporales",
 
   secciones: [

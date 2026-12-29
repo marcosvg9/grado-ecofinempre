@@ -10,7 +10,7 @@ export default ampliarFinanzas({
   tiempo: "5 h",
   nucleo:
     "Los flujos relevantes son incrementales, después de impuestos y antes de intereses. Cuatro reglas que parecen obvias y que se incumplen sistemáticamente, porque cada una de ellas contradice algún hábito arraigado de la contabilidad o del sentido común.",
-  requiere: "7.03 VAN y TIR · 6.08 Estado de flujos de efectivo",
+  requiere: "7.03 Criterios de inversión: VAN, TIR y sus trampas · 5.10 Cuentas anuales: balance, PyG, ECPN, EFE y memoria",
   abre: "7.05 Coste de capital · 7.09 Valoración de empresas",
   secciones: [
     {
@@ -52,7 +52,7 @@ export default ampliarFinanzas({
         {
           tipo: "parrafos",
           items: [
-            "Retomamos la empresa de las fichas 6.06 a 6.08, cuyo estado de flujos ya reconstruimos. Datos del año N: BAII 76.000 €, amortización 52.000 €, aumento de las NOF 60.000 €, inversión en inmovilizado 72.000 €, tipo impositivo 25 %.",
+            "Usaremos la misma empresa que en las fichas 6.06 a 6.08. Aquí tienes los datos para resolver el caso de forma independiente. Datos del año N: BAII 76.000 €, amortización 52.000 €, aumento de las NOF 60.000 €, inversión en inmovilizado 72.000 €, tipo impositivo 25 %.",
           ],
         },
         {
@@ -71,7 +71,7 @@ export default ampliarFinanzas({
         {
           tipo: "parrafos",
           items: [
-            "En la ficha 6.08 obtuvimos una caja tras inversión de −32.000 €, partiendo del flujo de explotación de 40.000 € menos los 72.000 € de inversión. Ahora sale −23.000 €. **La diferencia de 9.000 € no es un error**: es la distinta manera de tratar la financiación, y conciliarla es un ejercicio que aclara más que cualquier explicación.",
+            "La ficha 6.08 permite reconstruir la caja tras inversión de −32.000 €, partiendo del flujo de explotación de 40.000 € menos los 72.000 € de inversión. Ahora sale −23.000 €. **La diferencia de 9.000 € no es un error**: es la distinta manera de tratar la financiación, y conciliarla es un ejercicio que aclara más que cualquier explicación.",
           ],
         },
         {

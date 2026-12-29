@@ -21,7 +21,7 @@ test("Los requisitos de iniciación pueden estudiarse sin salir del primer nivel
 
 test("Los casos del selector llegan al enunciado y al modelo correctos desde todos los bloques",()=>{
   const catalogo=catalogoRetos(conexiones);
-  assert.ok(catalogo.length>=40);
+  assert.ok(catalogo.length>=66);
   assert.equal(new Set(catalogo.map(c=>c.codigo)).size,catalogo.length);
   assert.equal(new Set(catalogo.map(c=>c.pregunta)).size,catalogo.length);
   for(const {codigo,otro,pregunta} of catalogo){
@@ -32,7 +32,7 @@ test("Los casos del selector llegan al enunciado y al modelo correctos desde tod
     assert.ok(caso.modelo.length>100,codigo);
   }
   const conCaso=TEMAS.filter(t=>transferencia(t.codigo,conexiones(t.codigo)[0].codigo));
-  assert.ok(conCaso.length>=55);
+  assert.ok(conCaso.length>=86);
   assert.deepEqual(new Set(conCaso.map(t=>t.bloque)),new Set(BLOQUES.map(b=>b.id)));
 });
 
@@ -67,4 +67,63 @@ test("Se conservan los resultados de los casos de doble deflactación, composici
   const simpson=transferencia("27.01","4.02").modelo;
   for(const k of [9+60,80+5])assert.ok(simpson.includes(decimal(100*k/110)+" %"));
   assert.ok(transferencia("31.01","4.03").modelo.includes(Math.round(.8*60+.2*30)+" %"));
+});
+
+test("Los requisitos de los cuatro niveles son accesibles y las ampliaciones siguen siendo opcionales",async()=>{
+  const {puntosDePartida}=await import("../src/datos/puntoPartida.js");
+  const {ordenTopologico}=await import("../src/ruta.js");
+  assert.deepEqual(ordenTopologico(PRERREQUISITOS).blandas,[]);
+  for(const t of TEMAS){
+    for(const c of PRERREQUISITOS[t.codigo]){
+      assert.ok(temasPorCodigo.get(c).n<=t.n,t.codigo+" → "+c);
+    }
+  }
+  assert.equal(Object.keys(puntosDePartida).length,28);
+  assert.equal(Object.values(puntosDePartida).flatMap(p=>p.ampliaciones).length,37);
+  for(const [codigo,p] of Object.entries(puntosDePartida)){
+    const inicio=temasPorCodigo.get(codigo);
+    assert.ok(p.pregunta.includes("¿")&&p.solucion.length>=85&&p.uso.length>=28,codigo);
+    assert.ok(PRERREQUISITOS[codigo].length,codigo);
+    for(const c of p.ampliaciones){
+      assert.ok(temasPorCodigo.get(c).n>inicio.n,c);
+      assert.ok(!PRERREQUISITOS[codigo].includes(c),c);
+    }
+    assert.ok(transferencia(codigo,conexiones(codigo)[0].codigo),codigo);
+  }
+});
+
+test("Toda ficha incluye dos referencias y las nuevas lecturas tienen enlace y actividad",async()=>{
+  const {cargarFicha}=await import("../src/datos/fichas/index.js");
+  for(const t of TEMAS){
+    const ficha=await cargarFicha(t.codigo);
+    const fuentes=ficha.secciones.flatMap(s=>s.contenido.filter(b=>b.tipo==="fuentes").flatMap(b=>b.items));
+    assert.ok(fuentes.length>=2,t.codigo);
+    if(t.bloque>=20){
+      assert.ok(new Set(fuentes.map(f=>f.url).filter(Boolean)).size>=2,t.codigo);
+      for(const f of fuentes.slice(0,2)){
+        assert.equal(new URL(f.url).protocol,"https:",t.codigo);
+        assert.ok(f.nota?.trim().length>0&&f.ref?.trim().length>0,t.codigo);
+      }
+    }
+  }
+});
+
+test("Recalcular los contrastes numéricos de los nuevos retos",()=>{
+  function contiene(c,...numeros){
+    const {modelo}=transferencia(c,conexiones(c)[0].codigo);
+    for(const n of numeros){
+      const cifra=n.toLocaleString("es-ES",{maximumFractionDigits:2,minimumFractionDigits:2});
+      assert.ok(modelo.replaceAll("−","-").includes(cifra),c+" · "+cifra);
+    }
+  }
+  contiene("3.03",100*(1080-960)/1080);
+  contiene("7.11",150000/1.1,150000/1.1-105000);
+  const a=10000*(1.05*.99)**2,b=10000*(1.05*.998)**2;
+  contiene("8.11",a,b,b-a);
+  contiene("11.04",100*(1.01/.96-1));
+  contiene("11.05",100*90/135);
+  contiene("15.01",100*(110/120-1));
+  contiene("15.03",206/Math.exp(.03),206-206/Math.exp(.03),100*Math.expm1(.03));
+  contiene("17.02",100*(1-.75/.8));
+  contiene("17.09",2*1.1*.95,2*1.1*.05);
 });

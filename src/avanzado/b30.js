@@ -28,7 +28,10 @@ const temas=[
     ["Con 800 nacimientos, 950 defunciones y 240 entradas netas, ¿cuál es la variación sin ajuste?",1,["−150","Ese es solo el saldo natural."],["+90","800 − 950 + 240 = 90."],["+390","Has cambiado el signo del saldo natural."],["+240","Faltan los sucesos vitales."]],
     ["Las entradas son 700 y las salidas 500. ¿Qué pasaría con el saldo si ambas se duplicaran?",3,["Sería cero","Los dos flujos siguen siendo diferentes."],["Seguiría en 200","Duplicar ambos flujos duplica su diferencia."],["Pasaría a 2.400","Es la suma de los flujos duplicados."],["Pasaría a 400","1.400 − 1.000 = 400."]]
   ],
-  fuentes: [["INE · Movimiento Natural de la Población 2024","https://www.ine.es/dyngs/Prensa/MNP2024.htm","Saldo vegetativo de residentes y distinción entre residencia y territorio."]]
+  fuentes: [
+    ["INE · Movimiento Natural de la Población 2024","https://www.ine.es/dyngs/Prensa/MNP2024.htm","Saldo vegetativo de residentes y distinción entre residencia y territorio."],
+    ["Eurostat · Demographic balance and crude rates, demo_gind", "https://ec.europa.eu/eurostat/cache/metadata/en/demo_gind_esmspop_md.htm", "Reconstruye el saldo migratorio con ajuste estadístico por diferencia y distingue el resultado de los movimientos migratorios observados."]
+  ]
 },
 {
   titulo: "Fecundidad, calendario e intensidad",
@@ -58,7 +61,10 @@ const temas=[
     ["Una tasa de 80 por mil mujeres y año se mantiene en cinco edades. ¿Qué aporta al indicador?",2,["0,08 hijos por mujer","Correspondería a una sola edad."],["4 hijos por mujer","Hay que dividir entre mil."],["0,40 hijos por mujer","5 × 80/1.000 = 0,40."],["0,016 hijos por mujer","La amplitud multiplica la tasa."]],
     ["¿Qué mide la descendencia final de una cohorte?",0,["Hijos medios de una generación al terminar su etapa fértil","Sigue a la misma generación."],["Nacimientos anuales por habitante","Es una tasa bruta de natalidad."],["Edad media de las madres","Describe el calendario."],["Tasas por edad de un solo año sumadas","Define una medida de periodo."]]
   ],
-  fuentes: [["INE · Indicadores Demográficos Básicos","https://ine.es/metodologia/t20/metodologia_idb.pdf","Tasas por edad e indicador coyuntural de fecundidad."]]
+  fuentes: [
+    ["INE · Indicadores Demográficos Básicos","https://ine.es/metodologia/t20/metodologia_idb.pdf","Tasas por edad e indicador coyuntural de fecundidad."],
+    ["Eurostat · Fertility indicators, demo_fer", "https://ec.europa.eu/eurostat/cache/metadata/en/demo_fer_esms.htm", "Distingue nacimientos, tasas específicas e indicador sintético. Repite el cálculo manteniendo fija la población expuesta por edad."]
+  ]
 },
 {
   titulo: "Tablas de mortalidad y esperanza de vida",
@@ -88,7 +94,10 @@ const temas=[
     ["Con lₓ = 5.000 y qₓ = 0,04, ¿cuántas personas llegan a x + 1?",3,["200","Es el número de defunciones."],["5.200","Las defunciones se restan."],["4.980","Eso supondría una probabilidad de 0,004."],["4.800","5.000 × 0,96 = 4.800."]],
     ["Si Tₓ = 60.000 años-persona y lₓ = 3.000, ¿cuánto vale eₓ?",1,["0,05 años","Has invertido la división."],["20 años","60.000/3.000 = 20."],["57.000 años","No se restan ambas magnitudes."],["3.000 años","Es el tamaño de la cohorte superviviente."]]
   ],
-  fuentes: [["INE · Tablas de mortalidad","https://www.ine.es/metodologia/t20/t2020319a.pdf","Probabilidades de muerte, población estacionaria y esperanza de vida."]]
+  fuentes: [
+    ["INE · Tablas de mortalidad","https://www.ine.es/metodologia/t20/t2020319a.pdf","Probabilidades de muerte, población estacionaria y esperanza de vida."],
+    ["Eurostat · Método de Sullivan", "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary%3ASullivan_method", "Combina los años vividos de la tabla de mortalidad con la prevalencia por edad. Indica qué hipótesis necesitas para hablar de años en buena salud."]
+  ]
 },
 {
   titulo: "Mortalidad comparada y estandarización por edad",
@@ -118,7 +127,10 @@ const temas=[
     ["Con pesos comunes del 75 % y 25 % y tasas de 4 y 12 por mil, ¿qué tasa directa resulta?",0,["6 por mil","0,75 × 4 + 0,25 × 12 = 6."],["8 por mil","Das el mismo peso a ambos grupos."],["10 por mil","Inviertes los pesos."],["16 por mil","Sumas tasas sin ponderar."]],
     ["¿Qué conserva la estandarización directa?",2,["Los pesos originales de cada población","Se sustituyen por un estándar."],["Las defunciones totales observadas","La operación construye una comparación hipotética."],["Las tasas específicas de cada población","Se aplican a una estructura común."],["Una tasa bruta idéntica en cada región","Los riesgos por grupo pueden diferir."]]
   ],
-  fuentes: [["OMS · Age Standardization of Rates","https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/gpe_discussion_paper_series_paper31_2001_age_standardization_rates.pdf","Estandarización directa y elección de población de referencia."]]
+  fuentes: [
+    ["OMS · Age Standardization of Rates","https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/gpe_discussion_paper_series_paper31_2001_age_standardization_rates.pdf","Estandarización directa y elección de población de referencia."],
+    ["Public Health Technical Guidance · Directly standardised rates", "https://fingertips.phe.org.uk/static-reports/public-health-technical-guidance/Standardisation/DSRs.html", "Revisa las condiciones para construir un intervalo de una tasa ajustada por edad y el papel de los estratos con pocas defunciones."]
+  ]
 },
 {
   titulo: "Proyecciones por cohortes y componentes",
@@ -178,7 +190,10 @@ const temas=[
     ["Con 40 menores, 160 adultos de 16 a 64 y 40 mayores, ¿cuál es la dependencia total por cien?",2,["25","Corresponde a una de las dos dependencias parciales."],["33,33","Has dividido por toda la población."],["50","100 × (40 + 40)/160 = 50."],["80","Es el número de menores y mayores."]],
     ["En dos países con idéntica pirámide, ¿qué puede cambiar la razón de ocupados por mayor?",1,["El nombre de los grupos de edad","Cambiar una etiqueta deja iguales los recuentos."],["La tasa de empleo por edad","Modifica el número de ocupados."],["La unidad monetaria","La razón se mide en personas."],["Expresar todas las cifras en miles","El factor de escala se cancela."]]
   ],
-  fuentes: [["INE · Indicadores Demográficos Básicos","https://ine.es/metodologia/t20/metodologia_idb.pdf","Proporciones por edad y tasas de dependencia demográfica."]]
+  fuentes: [
+    ["INE · Indicadores Demográficos Básicos","https://ine.es/metodologia/t20/metodologia_idb.pdf","Proporciones por edad y tasas de dependencia demográfica."],
+    ["Demographic Research · Economic support ratios and the demographic dividend in Europe", "https://www.demographic-research.org/volumes/vol30/34/30-34.pdf", "Compara un cociente basado en edades con otro ponderado por los perfiles de renta y consumo. ¿Qué ocurre si cambia la edad de entrada al empleo?"]
+  ]
 },
 {
   titulo: "Envejecimiento, participación laboral y horas trabajadas",
@@ -208,7 +223,10 @@ const temas=[
     ["De 500 adultos participa un 80 % y está en paro el 10 % de los activos. ¿Cuántos trabajan?",1,["400","Son los activos."],["360","500 × 0,8 × 0,9 = 360."],["350","Has restado el paro como porcentaje de toda la población."],["450","Has aplicado el paro a todos los adultos."]],
     ["¿Qué asegura que un cambio de pesos no altere la tasa agregada si las tasas de cada grupo permanecen fijas?",2,["Igual tamaño inicial de los grupos","Los pesos finales pueden variar."],["Una población total constante","Puede variar su composición."],["Tasas idénticas en todos los grupos","Cualquier media ponderada dará la misma tasa."],["Una tasa de paro común","El paro no determina la participación."]]
   ],
-  fuentes: [["Comisión Europea · 2024 Ageing Report, metodología","https://economy-finance.ec.europa.eu/system/files/2023-11/ip257_en_1.pdf","Proyecciones de participación, empleo y oferta laboral por edades."]]
+  fuentes: [
+    ["Comisión Europea · 2024 Ageing Report, metodología","https://economy-finance.ec.europa.eu/system/files/2023-11/ip257_en_1.pdf","Proyecciones de participación, empleo y oferta laboral por edades."],
+    ["Eurostat · Labour market, employment", "https://ec.europa.eu/eurostat/web/european-statistics-learning-hub/statistics-for-beginners/labour-market-employment", "Distingue denominadores de actividad y empleo. Antes de calcular horas totales, incorpora el desempleo y las horas medias por ocupado."]
+  ]
 },
 {
   titulo: "Pensiones de reparto y sostenibilidad económica",
@@ -238,7 +256,10 @@ const temas=[
     ["Hay una pensión por cada tres cotizantes y la prestación media es el 60 % de la base media. ¿Qué tipo equilibraría el modelo?",0,["20 %","0,60 × 1/3 = 0,20."],["60 %","Omites la relación entre pensiones y cotizantes."],["33,33 %","Omites la relación de importes medios."],["180 %","Has invertido la relación de efectivos."]],
     ["Si el gasto en pensiones y el PIB nominal aumentan ambos un 5 %, ¿qué pasa con el gasto sobre PIB?",3,["Sube cinco puntos","Se confunde una variación de nivel con una diferencia de ratios."],["Se reduce un 5 %","También aumenta el numerador."],["Aumenta un 10 %","Los factores se dividen."],["Se mantiene","El factor 1,05 se cancela."]]
   ],
-  fuentes: [["Comisión Europea · 2024 Ageing Report, España","https://economy-finance.ec.europa.eu/system/files/2024-04/2024-ageing-report-country-fiche-Spain.pdf","Descomposición de los determinantes del gasto en pensiones y escenarios de sensibilidad."]]
+  fuentes: [
+    ["Comisión Europea · 2024 Ageing Report, España","https://economy-finance.ec.europa.eu/system/files/2024-04/2024-ageing-report-country-fiche-Spain.pdf","Descomposición de los determinantes del gasto en pensiones y escenarios de sensibilidad."],
+    ["OCDE · Pensions at a Glance 2025, Finances of retirement-income systems", "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/component-43.html", "Separa el efecto de la demografía, el empleo y la prestación media. Distingue gasto sobre PIB de gasto por cotizante."]
+  ]
 }
 ];
 

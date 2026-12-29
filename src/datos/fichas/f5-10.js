@@ -9,7 +9,7 @@ export default ampliarEmpresa({
   tiempo: "4 h",
   nucleo:
     "Cinco documentos que forman una unidad y se leen juntos. El balance da el stock, la cuenta de resultados el flujo del período, el estado de flujos de efectivo la caja, el ECPN todos los cambios del patrimonio neto y la memoria las decisiones que hicieron posibles las otras cuatro cifras.",
-  requiere: "5.02 Partida doble · 5.06 Amortización · 5.09 Impuesto sobre beneficios",
+  requiere: "5.02 La partida doble y el ciclo contable · 5.06 Inmovilizado material e intangible: amortización y deterioro",
   abre: "6.06 Análisis patrimonial · 6.07 Rentabilidad · 6.08 Flujos de efectivo",
   secciones: [
     {

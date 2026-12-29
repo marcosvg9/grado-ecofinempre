@@ -29,7 +29,8 @@ const temas=[
     ["Con exportaciones de 120 e importaciones de 150, ¿qué crecimiento de las ventas iguala las compras constantes?",2,["20 %","Divide por las compras."],["30 %","Se ha usado como base el valor de las compras."],["25 %","Faltan 30 sobre una base de 120."],["80 %","Corresponde a la cobertura inicial."]]
   ],
   fuentes: [
-    ["Secretaría de Estado de Comercio · Informe mensual","https://comercio.gob.es/ImportacionExportacion/Informes_Estadisticas/Historico_Informes/Mensuales/2026/2026-09_Informe_Mensual_Comercio_Exterior.pdf#page=4","Cuadro de magnitudes declaradas, saldo y cobertura."]
+    ["Secretaría de Estado de Comercio · Informe mensual","https://comercio.gob.es/ImportacionExportacion/Informes_Estadisticas/Historico_Informes/Mensuales/2026/2026-09_Informe_Mensual_Comercio_Exterior.pdf#page=4","Cuadro de magnitudes declaradas, saldo y cobertura."],
+    ["FMI · Manual de balanza de pagos y posición de inversión internacional, sexta edición", "https://data.imf.org/-/media/iData/External-Storage/Documents/73FBCD5B6CDE4D289C60B9B0CAA40622/en/2-bpm6.pdf", "Consulta el capítulo de bienes y servicios. Identifica qué ajuste de valoración necesitarías para pasar del registro aduanero a la balanza de pagos."]
   ]
 },
 {
@@ -61,7 +62,8 @@ const temas=[
     ["En el modelo de gravedad, con σ = 2 y resistencias y rentas fijas, ¿qué ocurre si se duplica el coste iceberg τ?",1,["El flujo se reduce a la cuarta parte","Exigiría un exponente de −2."],["El flujo se reduce a la mitad","2 elevado a −1 vale 0,5."],["El flujo se duplica","Supone elasticidad positiva."],["El flujo permanece constante","El coste relativo ha cambiado."]]
   ],
   fuentes: [
-    ["OMC · Gravedad estructural","https://www.wto.org/english/res_e/reser_e/structural_gravity_e.htm","Guía de análisis comercial, estimación y contrafactuales."]
+    ["OMC · Gravedad estructural","https://www.wto.org/english/res_e/reser_e/structural_gravity_e.htm","Guía de análisis comercial, estimación y contrafactuales."],
+    ["Santos Silva y Tenreyro · The Log of Gravity", "https://ideas.repec.org/p/cpr/ceprdp/5311.html", "Compara la estimación en logaritmos con la pseudomáxima verosimilitud de Poisson. Explica el papel de los flujos nulos y la heterocedasticidad."]
   ]
 },
 {
@@ -93,7 +95,8 @@ const temas=[
     ["Con RRI = 80, ¿qué índice Qₓ permite mantener el poder de compra de la base?",0,["125","125 × 0,8 = 100."],["120","El resultado sería 96."],["100","El poder de compra quedaría en 80."],["80","Daría un índice de 64."]]
   ],
   fuentes: [
-    ["Banco Mundial · Relación de intercambio","https://databank.worldbank.org/metadataglossary/world-development-indicators/series/TT.PRI.MRCH.XD.WD","Definición del indicador de mercancías basado en valores unitarios."]
+    ["Banco Mundial · Relación de intercambio","https://databank.worldbank.org/metadataglossary/world-development-indicators/series/TT.PRI.MRCH.XD.WD","Definición del indicador de mercancías basado en valores unitarios."],
+    ["Naciones Unidas · SCN 2025, cap. 18, medidas de precio y volumen", "https://unstats.un.org/unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf", "Localiza el cálculo de las ganancias de intercambio y explica cómo influye el deflactor elegido en la renta interior real."]
   ]
 },
 {
@@ -158,7 +161,8 @@ const temas=[
     ["La PIIN pasa de −30 a −22 con CF de +5. ¿Cuánto explican los restantes ajustes netos?",0,["+3","La variación es +8 y las operaciones suman +5."],["+8","Esa es la variación total."],["−3","Invierte la contribución residual."],["+13","Suma la operación en lugar de descontarla."]]
   ],
   fuentes: [
-    ["Banco de España · Posición de inversión internacional","https://www.bde.es/webbe/es/estadisticas/recursos/glosario/conceptos/posicion-inversion-internacional.html","Conciliación de posiciones, transacciones y otros flujos."]
+    ["Banco de España · Posición de inversión internacional","https://www.bde.es/webbe/es/estadisticas/recursos/glosario/conceptos/posicion-inversion-internacional.html","Conciliación de posiciones, transacciones y otros flujos."],
+    ["FMI · Manual de balanza de pagos y posición de inversión internacional, sexta edición", "https://data.imf.org/-/media/iData/External-Storage/Documents/73FBCD5B6CDE4D289C60B9B0CAA40622/en/2-bpm6.pdf", "Reconcilia las posiciones inicial y final separando transacciones, variaciones de tipo de cambio y otros cambios de volumen."]
   ]
 },
 {
@@ -190,7 +194,8 @@ const temas=[
     ["Con pesos iguales y factores nominales 1,25 y 0,80, ¿qué factor efectivo se obtiene?",1,["1,025","Es la media aritmética."],["1,00","La raíz del producto es uno."],["0,80","Usa solo el segundo socio."],["1,25","Descarta el segundo socio."]]
   ],
   fuentes: [
-    ["BPI · Tipos de cambio efectivos","https://data.bis.org/topics/EER","Definición de los índices nominales y reales y convención del signo."]
+    ["BPI · Tipos de cambio efectivos","https://data.bis.org/topics/EER","Definición de los índices nominales y reales y convención del signo."],
+    ["BCE · Tipos de cambio efectivos del euro", "https://www.ecb.europa.eu/stats/balance_of_payments_and_external/eer/html/index.es.html", "Compara las ponderaciones comerciales y el deflactor elegido. Explica por qué dos medidas reales pueden diferir aun compartiendo cambio nominal."]
   ]
 },
 {
@@ -222,7 +227,8 @@ const temas=[
     ["El 30 % del gasto está expuesto a un alza del 20 % del dólar. Con contratos fijos, ¿cuánto aumenta el total?",3,["14 %","Pondera por la parte protegida."],["20 %","Trata toda la cesta como expuesta."],["30 %","Es el peso en la cesta."],["6 %","0,30 × 20 % = 6 %."]]
   ],
   fuentes: [
-    ["BCE · Moneda de facturación en el comercio internacional","https://www.ecb.europa.eu/pub/pdf/ire/focus/ecb.irebox202206_04~b626d9f2de.en.pdf","Elección de divisa y transmisión a los precios de importación."]
+    ["BCE · Moneda de facturación en el comercio internacional","https://www.ecb.europa.eu/pub/pdf/ire/focus/ecb.irebox202206_04~b626d9f2de.en.pdf","Elección de divisa y transmisión a los precios de importación."],
+    ["FMI · Patterns of Invoicing Currency in Global Trade in a Fragmenting World Economy", "https://www.imf.org/en/publications/wp/issues/2025/09/12/patterns-of-invoicing-currency-in-global-trade-in-a-fragmenting-world-economy-570297", "Distingue el país suministrador de la moneda de facturación y justifica qué cambio bilateral usarías para medir la exposición."]
   ]
 },
 {
@@ -254,7 +260,8 @@ const temas=[
     ["Un bien de precio P usa insumos por valor I, con P > I. Sus aranceles respectivos son t y s. ¿Cuándo es negativa la protección efectiva?",2,["Si t supera a s","Con aranceles no negativos y P > I, esto protege al fabricante."],["Si ambos tipos son iguales y positivos","La tasa efectiva coincide con ellos."],["Si I × s supera a P × t","El coste extra de insumos excede la protección en euros."],["Si los insumos están exentos y t es positivo","El valor añadido aumenta."]]
   ],
   fuentes: [
-    ["Banco Mundial · Development, Trade, and the WTO","https://documents1.worldbank.org/curated/en/805981468763835259/pdf/Development-trade-and-the-WTO-a-handbook.pdf#page=181","Recuadro 17.1 sobre tasas nominales y efectivas de protección."]
+    ["Banco Mundial · Development, Trade, and the WTO","https://documents1.worldbank.org/curated/en/805981468763835259/pdf/Development-trade-and-the-WTO-a-handbook.pdf#page=181","Recuadro 17.1 sobre tasas nominales y efectivas de protección."],
+    ["OMC · Tariff escalation and the Effective Rate of Protection, sección 4.2", "https://www.wto.org/english/res_e/reser_e/ersd201106_e.pdf", "Compara arancel nominal y protección efectiva cuando cambia el gravamen sobre un insumo. Comprueba el denominador de valor añadido."]
   ]
 },
 {

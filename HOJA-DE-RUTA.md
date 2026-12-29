@@ -10,10 +10,10 @@ Actualización del 29 de diciembre de 2026. La primera temporada recorre las sei
 - [x] 4. [Laboratorio de ediciones y control de calidad](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/ediciones) y [taller de SQL y visualización](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/sql).
 - [x] 5. [Empresa y mercados en voz alta](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia/empresa) con seis episodios y actividades.
 - [x] 6. Carpeta de evidencias y controles de calidad de los TFG.
-- [ ] Piloto con cinco personas, con consentimiento y sin telemetría automática. Probar recuperación, búsqueda, réplica y defensa. Repetir con datos distintos a los siete días.
+- [ ] [Piloto con cinco personas](revision/piloto.md), con consentimiento y sin telemetría automática. Probar recuperación, búsqueda, réplica y defensa. Repetir con datos distintos a los siete días.
 - [ ] Revisar con otro lector los trabajos y documentar las diferencias con la autoevaluación.
 - [x] [Auditoría pedagógica](revision/pedagogia.md) y casos con solución razonada en los 31 bloques.
-- [ ] Revisar los requisitos de nivel superior y las referencias metodológicas que señala el informe.
+- [x] Revisar los requisitos de nivel superior y las referencias metodológicas que señala el informe. Hay 28 comprobaciones de entrada y 86 nuevas lecturas guiadas.
 
 ## 1. Universidad multimedia
 

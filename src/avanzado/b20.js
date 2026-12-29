@@ -23,7 +23,10 @@ const temas = [
     ['¿Qué parámetro interesa para valorar a quienes ya hicieron el curso?', 0, ['ATT', 'Promedia los efectos en quienes recibieron el tratamiento.'], ['ATE', 'Incluye a toda la población.'], ['Media tratada', 'Falta el contrafactual.'], ['Brecha bruta', 'Puede incluir selección.']],
     ['Con una brecha de 90 € y selección de −20 €, ¿cuánto vale el ATT?', 2, ['70 €', 'Has sumado la selección.'], ['90 €', 'Ignoras la selección.'], ['110 €', '90 − (−20) = 110.'], ['−20 €', 'Ese es el componente de selección.']]
   ],
-  fuentes: [['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/03-potential_outcomes_and_randomization', 'Capítulo 3. Resultados potenciales y selección.']]
+  fuentes: [
+    ['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/03-potential_outcomes_and_randomization', 'Capítulo 3. Resultados potenciales y selección.'],
+    ["Huntington-Klein · The Effect, cap. 10", "https://www.theeffectbook.net/ch-TreatmentEffects.html", "Escribe el resultado potencial que falta para cada persona y explica cuándo el promedio de los tratados identifica otra población objetivo."]
+  ]
 },
 {
   titulo: 'Grafos causales dirigidos acíclicos (DAG)',
@@ -47,7 +50,10 @@ const temas = [
     ['En D ← X → Y, ¿qué papel tiene X?', 1, ['Mediador', 'D no causa X.'], ['Confusor', 'Es causa común.'], ['Colisionador', 'Las flechas salen de X.'], ['Resultado final', 'El resultado es Y.']],
     ['Si D → M → Y es la única ruta, ¿qué bloquea ajustar por M?', 3, ['La selección inicial', 'No figura aquí.'], ['Una causa común', 'M es consecuencia de D.'], ['Una vía inversa', 'Las flechas avanzan hacia Y.'], ['El efecto total', 'Todo el efecto pasa por M.']]
   ],
-  fuentes: [['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/04-directed_acyclical_graphs', 'Capítulo 4. Caminos causales y ajuste.']]
+  fuentes: [
+    ['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/04-directed_acyclical_graphs', 'Capítulo 4. Caminos causales y ajuste.'],
+    ["Huntington-Klein · The Effect, cap. 6", "https://www.theeffectbook.net/ch-CausalDiagrams.html", "Dibuja una causa común y un colisionador. Comprueba qué camino abres al condicionar por el segundo."]
+  ]
 },
 {
   titulo: 'Experimentos aleatorizados y cumplimiento',
@@ -119,7 +125,10 @@ const temas = [
     ['El tratamiento empieza en 2022 con datos anuales. ¿Qué k corresponde a 2024?', 0, ['2', '2024 − 2022 = 2.'], ['3', 'El inicio es cero.'], ['−2', 'El signo indica un periodo anterior.'], ['1', 'Corresponde a 2023.']],
     ['¿Qué grupo conviene evitar como control si hay efectos persistentes?', 3, ['Nunca expuestos comparables', 'Podrían seguir la tendencia pertinente.'], ['Futuros tratados sin anticipación', 'Aún pueden aportar controles.'], ['Regiones exentas comparables', 'Pueden servir si no hay contagio.'], ['Ya tratados', 'Su trayectoria ya incorpora la política.']]
   ],
-  fuentes: [['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/10-complex_diff_in_diff', 'Capítulo 10. Adopción escalonada y efectos por cohorte.']]
+  fuentes: [
+    ['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/10-complex_diff_in_diff', 'Capítulo 10. Adopción escalonada y efectos por cohorte.'],
+    ["Difference-in-Differences Designs · A Practitioner’s Guide", "https://psantanna.com/files/DiD_JEL.pdf", "Separa la cohorte de adopción del tiempo transcurrido y comprueba qué grupos siguen sin tratar en cada comparación."]
+  ]
 },
 {
   titulo: 'Regresión discontinua',
@@ -143,7 +152,10 @@ const temas = [
     ['Si la participación salta de cero a uno por regla exacta, ¿qué diseño corresponde?', 2, ['Difuso', 'El cumplimiento es completo.'], ['Aleatorio simple', 'Asigna la puntuación.'], ['Nítido', 'El corte determina el tratamiento.'], ['Control sintético', 'No se combinan donantes.']],
     ['El resultado salta 4 unidades y la participación 0,25. ¿Qué efecto local se estima?', 1, ['1', 'Has multiplicado.'], ['16', '4/0,25 = 16.'], ['4', 'Es el salto del resultado sin ajustar por participación.'], ['0,0625', 'El cociente está invertido.']]
   ],
-  fuentes: [['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/06-regression_discontinuity', 'Capítulo 6. Identificación y estimación en el umbral.']]
+  fuentes: [
+    ['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/06-regression_discontinuity', 'Capítulo 6. Identificación y estimación en el umbral.'],
+    ["Huntington-Klein · The Effect, cap. 20", "https://theeffectbook.net/ch-RegressionDiscontinuity.html", "Compara dos anchos de banda alrededor del umbral. Justifica por qué el salto identifica un efecto local."]
+  ]
 },
 {
   titulo: 'Control sintético',
@@ -167,7 +179,10 @@ const temas = [
     ['¿Qué pesos acepta el control sintético clásico?', 1, ['1,2 y −0,2', 'Hay un peso negativo.'], ['0,3 y 0,7', 'Son no negativos y suman uno.'], ['0,6 y 0,6', 'Suman 1,2.'], ['0,1 y 0,8', 'Suman 0,9.']],
     ['Con donantes de 80 y 120 a partes iguales y tratado de 94, ¿qué brecha hay?', 0, ['−6', '94 − 100 = −6.'], ['+6', 'Inviertes la comparación.'], ['14', 'Usas solo al primer donante.'], ['−26', 'Usas solo al segundo donante.']]
   ],
-  fuentes: [['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/11-synthetic_control', 'Capítulo 11. Selección de donantes y placebos.']]
+  fuentes: [
+    ['Scott Cunningham · Causal Inference: The Remix', 'https://mixtape.scunning.com/11-synthetic_control', 'Capítulo 11. Selección de donantes y placebos.'],
+    ["Huntington-Klein · The Effect, cap. 22", "https://theeffectbook.net/ch-TheEdge.html", "Selecciona los donantes antes de observar el efecto. Compara el ajuste previo de la unidad tratada con el de cada placebo."]
+  ]
 },
 {
   titulo: 'Emparejamiento y soporte común',
@@ -191,7 +206,10 @@ const temas = [
     ['¿Qué mide e(X)?', 3, ['El salario esperado', 'Es otro resultado.'], ['El efecto individual', 'Requeriría dos resultados potenciales.'], ['La precisión de la muestra', 'Depende del diseño.'], ['La probabilidad de tratamiento', 'Condicionada a X.']],
     ['Con tolerancia 0,02, ¿qué control admite un tratado con e = 0,75?', 2, ['0,71', 'Dista 0,04.'], ['0,78', 'Dista 0,03.'], ['0,74', 'Dista 0,01.'], ['0,85', 'Dista 0,10.']]
   ],
-  fuentes: [['Nick Huntington-Klein · The Effect', 'https://theeffectbook.net/ch-Matching.html', 'Capítulo 14. Emparejamiento y diagnóstico de equilibrio.']]
+  fuentes: [
+    ['Nick Huntington-Klein · The Effect', 'https://theeffectbook.net/ch-Matching.html', 'Capítulo 14. Emparejamiento y diagnóstico de equilibrio.'],
+    ["Facure · Propensity Score, cap. 11", "https://matheusfacure.github.io/python-causality-handbook/11-Propensity-Score.html", "Traza la distribución de propensiones por grupo. Identifica qué observaciones quedarían fuera al exigir soporte común."]
+  ]
 },
 {
   titulo: 'Efectos heterogéneos y población objetivo',
@@ -239,7 +257,10 @@ const temas = [
     ['¿Cuánto valen hoy 110 € dentro de un año al 10 %?', 3, ['121 €', 'Capitalizas hacia delante.'], ['99 €', 'Restas el 10 % del valor futuro.'], ['110 €', 'Omites el descuento.'], ['100 €', '110/1,10 = 100.']],
     ['¿Qué recurso real se utiliza al tramitar una transferencia entre residentes?', 0, ['El trabajo de gestión', 'Tiene coste de oportunidad.'], ['La transferencia completa', 'El receptor obtiene la misma suma.'], ['El saldo del beneficiario', 'Es una posición financiera.'], ['El importe por duplicado', 'Se contabilizaría dos veces.']]
   ],
-  fuentes: [['HM Treasury · The Green Book', 'https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026', 'Análisis social, descuento y sensibilidad.']]
+  fuentes: [
+    ['HM Treasury · The Green Book', 'https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026', 'Análisis social, descuento y sensibilidad.'],
+    ["Comisión Europea · Economic Appraisal Vademecum 2021–2027", "https://www.ciencia.gob.es/dam/jcr%3A12f62220-ff27-4f84-9b3b-2a0330a1f40b/economic-appraisal-vademecum-2021-2027.pdf", "Distingue los flujos financieros de los costes de oportunidad sociales. Recalcula el valor actual cambiando la tasa de descuento."]
+  ]
 },
 ]
 

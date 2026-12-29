@@ -9,7 +9,7 @@ export default ampliarSeries({
   tiempo: "4 h",
   nucleo:
     "Qué comprobar antes de reconciliar, qué esperar de la mejora y cómo detectar que la estructura declarada no es la real. La reconciliación siempre produce cifras coherentes y de aspecto razonable, así que el diagnóstico no es opcional: es lo único que avisa.",
-  requiere: "16.08 Evaluación de previsiones · 16.05 Estimación de la matriz de covarianzas · 16.07 Reconciliación probabilística",
+  requiere: "16.01 Estructuras jerárquicas y agrupadas · 16.03 Bottom-up, top-down y middle-out · 4.06 Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad",
   abre: "15.09 Benchmarking y conciliación · 10.10 Cuentas trimestrales · 4.09 Series temporales",
 
   secciones: [

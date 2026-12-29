@@ -129,7 +129,8 @@ const temas = [
       ["¿Qué cuota corresponde a una contribución de 3 frente a otra de 9 en unidades de varianza?",0,["25 %","3/(3 + 9) = 0,25."],["33,3 %","Divide solo por la otra contribución."],["75 %","Es la cuota del otro choque."],["10 %","Vuelve a cuadrar las varianzas."]]
     ],
     fuentes: [
-      ["Statsmodels · Vector Autoregressions","https://www.statsmodels.org/stable/vector_ar.html","Respuestas al impulso y descomposición de la varianza."]
+      ["Statsmodels · Vector Autoregressions","https://www.statsmodels.org/stable/vector_ar.html","Respuestas al impulso y descomposición de la varianza."],
+      ["Pfaff · Implementación de VAR, SVAR y SVEC en R", "https://www.jstatsoft.org/article/view/v027i04", "Contrasta la descomposición del error de predicción a dos horizontes y repite el cálculo con otro orden de identificación."]
     ]
   },
   {
@@ -161,7 +162,8 @@ const temas = [
       ["¿Por qué pueden estar correlacionados los errores de horizontes solapados?",1,["Los coeficientes se miden en porcentajes","La escala no explica la dependencia temporal."],["Comparten innovaciones futuras","Varios períodos previstos coinciden."],["Los controles están centrados en su media","Centrar desplaza el origen."],["Los resultados se publican con decimales","El redondeo no implica que compartan perturbaciones."]]
     ],
     fuentes: [
-      ["Jordà · Estimation and Inference of Impulse Responses by Local Projections","https://www.aeaweb.org/articles?id=10.1257/0002828053828518","Regresiones independientes para cada horizonte."]
+      ["Jordà · Estimation and Inference of Impulse Responses by Local Projections","https://www.aeaweb.org/articles?id=10.1257/0002828053828518","Regresiones independientes para cada horizonte."],
+      ["Local Projections or VARs? A Primer for Macroeconomists · NBER 33871", "https://ideas.repec.org/p/nbr/nberwo/33871.html", "Fija la misma perturbación, escala y horizonte. Compara la precisión de las respuestas y la sensibilidad a la especificación dinámica."]
     ]
   },
   {
@@ -193,7 +195,8 @@ const temas = [
       ["¿Qué información usa un filtro al estimar el estado en t?",2,["Solo datos anteriores a t","Eso corresponde a la predicción previa."],["Toda la serie posterior","Sería suavizado retrospectivo."],["Datos hasta t","Incluye la medición contemporánea disponible."],["Solo la observación en t","Se desaprovecha el estado previo."]]
     ],
     fuentes: [
-      ["Statsmodels · Time Series Analysis by State Space Methods","https://www.statsmodels.org/stable/statespace.html","Representación, filtrado y suavizado."]
+      ["Statsmodels · Time Series Analysis by State Space Methods","https://www.statsmodels.org/stable/statespace.html","Representación, filtrado y suavizado."],
+      ["QuantEcon · A First Look at the Kalman Filter", "https://dle.quantecon.org/kalman.html", "Distingue el estado latente de su medición. Anticipa cómo cambia el peso de la observación al aumentar la varianza del ruido."]
     ]
   },
   {
@@ -258,7 +261,8 @@ const temas = [
       ["¿Qué introduce dinámica en el factor?",0,["Su ecuación de transición","Relaciona estados sucesivos."],["La carga contemporánea","Vincula el indicador y el factor en la misma fecha."],["La escala de los indicadores","Afecta a las unidades de las cargas."],["La media muestral de cada serie","Resume el centro de los datos."]]
     ],
     fuentes: [
-      ["Statsmodels · Dynamic factors and coincident indices","https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_dfm_coincident.html","Factor común y componentes específicos."]
+      ["Statsmodels · Dynamic factors and coincident indices","https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_dfm_coincident.html","Factor común y componentes específicos."],
+      ["BCE · Now-casting and the real-time data flow", "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1564.pdf", "Anota las fechas de publicación de los indicadores. Explica qué información incorpora la actualización del factor común en cada corte."]
     ]
   },
   {
@@ -290,7 +294,8 @@ const temas = [
       ["¿Qué caracteriza a U-MIDAS?",2,["Pesos iguales por construcción","Es una restricción concreta."],["Ausencia de variables mensuales","Se mantienen las frecuencias mixtas."],["Pendientes libres por retardo","Se relajan las restricciones de forma."],["Una tasa trimestral observada cada mes","Cambiaría la información disponible."]]
     ],
     fuentes: [
-      ["Ghysels, Kvedaras y Zemlys · Mixed Frequency Data Sampling Regression Models","https://www.jstatsoft.org/article/view/v072i04","Regresiones MIDAS con restricciones de pesos."]
+      ["Ghysels, Kvedaras y Zemlys · Mixed Frequency Data Sampling Regression Models","https://www.jstatsoft.org/article/view/v072i04","Regresiones MIDAS con restricciones de pesos."],
+      ["Nowcasting with Mixed Frequency Data Using Gaussian Processes · seminario del BCE", "https://www.ecb.europa.eu/press/conferences/shared/pdf/20241127_macroeconomic_modelling/Stelzer_presentation.pdf", "Compara el esquema MIDAS de retardos con una media trimestral. Identifica qué meses estaban disponibles el día de la previsión."]
     ]
   },
   {
@@ -322,7 +327,8 @@ const temas = [
       ["¿Qué añade una distribución predictiva frente a fijar parámetros en su media y simular solo innovaciones?",3,["Nuevos datos observados","Se condiciona a la misma muestra."],["Identificación causal automática","Aún hacen falta restricciones."],["Una frecuencia temporal distinta","El calendario permanece fijo."],["Incertidumbre paramétrica","Integra valores posteriores distintos."]]
     ],
     fuentes: [
-      ["Kuschnig y Vashold · Bayesian Vector Autoregressions with Hierarchical Prior Selection in R","https://www.jstatsoft.org/article/view/v100i14","Distribuciones previas y ajuste jerárquico."]
+      ["Kuschnig y Vashold · Bayesian Vector Autoregressions with Hierarchical Prior Selection in R","https://www.jstatsoft.org/article/view/v100i14","Distribuciones previas y ajuste jerárquico."],
+      ["BCE · The BEAR toolbox", "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1934.en.pdf", "Contrasta la distribución previa y la posterior. Examina qué coeficientes se contraen más al endurecer la prior."]
     ]
   },
   {

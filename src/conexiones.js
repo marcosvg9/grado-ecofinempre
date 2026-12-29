@@ -9,6 +9,7 @@ for(const [codigo,bases] of Object.entries(PRERREQUISITOS)){
 
 // Relaciones de aplicación que no imponen nuevos requisitos para leer una ficha.
 const puentes=[
+  ["15.11","16.01","Comprueba si ajustar las ramas por separado mantiene la suma del agregado."],
   ["28.04","7.02","Compara la cuota hipotecaria con el coste de uso y separa intereses de devolución de principal."],
   ["1.08","20.02","Convierte los supuestos de un modelo en relaciones causales que puedas discutir."],
   ["1.09","11.04","Contrasta las explicaciones de la Gran Depresión con las escuelas de pensamiento."],

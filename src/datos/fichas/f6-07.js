@@ -10,7 +10,7 @@ export default ampliarEmpresa({
   tiempo: "4 h",
   nucleo:
     "El mismo ROE puede proceder de vender caro, de vender mucho o de endeudarse. DuPont separa las tres fuentes y convierte un número opaco en un diagnóstico, porque cada una de ellas se gestiona de forma distinta y comporta un riesgo distinto.",
-  requiere: "6.06 Análisis patrimonial · 5.09 Impuesto sobre beneficios",
+  requiere: "6.06 Análisis patrimonial y de liquidez · 5.10 Cuentas anuales: balance, PyG, ECPN, EFE y memoria",
   abre: "7.06 Estructura de capital · 8.04 Análisis fundamental",
   secciones: [
     {

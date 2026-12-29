@@ -9,7 +9,7 @@ export default ampliarEmpresa({
   tiempo: "3 h",
   nucleo:
     "Una subvención de capital destinada a un activo amortizable no se imputa íntegramente por el mero cobro: se imputa al ritmo del gasto que financia, y hasta entonces vive en el patrimonio neto. Ese diferimiento no es un tecnicismo contable, es la aplicación del principio de correlación, y sin él bastaría cobrar una ayuda para convertir un mal ejercicio en uno excelente.",
-  requiere: "5.06 Inmovilizado material · 5.09 Impuesto sobre beneficios",
+  requiere: "5.06 Inmovilizado material e intangible: amortización y deterioro · 5.04 Principios contables y criterios de valoración",
   abre: "5.13 Patrimonio neto y operaciones de capital",
   secciones: [
     {

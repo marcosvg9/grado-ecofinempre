@@ -29,7 +29,8 @@ const temas=[
       ["¿Qué criterio minimiza el centro situado en la media de un grupo fijo?",3,["Suma de desviaciones absolutas","En una dimensión la minimiza la mediana."],["Número de observaciones del grupo","La asignación ya está fijada."],["Mayor distancia al centro elegido","Este criterio busca un centro minimax."],["Suma de distancias cuadráticas","Es la propiedad del centroide."]]
     ],
     fuentes: [
-      ["James et al. · An Introduction to Statistical Learning","https://www.statlearning.com/","Capítulos 2 y 12 sobre predicción y aprendizaje sin supervisión."]
+      ["James et al. · An Introduction to Statistical Learning","https://www.statlearning.com/","Capítulos 2 y 12 sobre predicción y aprendizaje sin supervisión."],
+      ["Scikit-learn · Clustering", "https://scikit-learn.org/stable/modules/clustering.html", "Compara la silueta de dos agrupaciones. Explica por qué una buena separación de los grupos no demuestra capacidad predictiva fuera de muestra."]
     ]
   },
   {
@@ -61,7 +62,8 @@ const temas=[
       ["¿Dónde estimas la escala de cada predictor al validar?",0,["En cada entrenamiento","Así respetas la información disponible."],["En toda la serie publicada","Incluye información futura."],["Solo en la ventana de prueba","La prueba ya influiría en el proceso."],["En el trimestre más reciente","Podría quedar fuera del corte."]]
     ],
     fuentes: [
-      ["Scikit-learn · Linear Models","https://scikit-learn.org/stable/modules/linear_model.html","Objetivos y parametrizaciones de Ridge, Lasso y Elastic Net."]
+      ["Scikit-learn · Linear Models","https://scikit-learn.org/stable/modules/linear_model.html","Objetivos y parametrizaciones de Ridge, Lasso y Elastic Net."],
+      ["James y otros · An Introduction to Statistical Learning, cap. 6", "https://www.statlearning.com/", "Compara las penalizaciones de Ridge y Lasso sobre predictores estandarizados y elige su intensidad dentro de la validación."]
     ]
   },
   {
@@ -93,7 +95,8 @@ const temas=[
       ["¿Qué limita el beneficio de añadir árboles?",1,["Umbrales distintos entre ramas","Pueden aportar diversidad."],["Errores muy correlacionados","El componente común persiste al promediar."],["Muestreo aleatorio de variables","Busca reducir la dependencia."],["Diferentes muestras de entrenamiento","Pueden estabilizar el conjunto."]]
     ],
     fuentes: [
-      ["Scikit-learn · Ensembles","https://scikit-learn.org/stable/modules/ensemble.html","Aleatorización de árboles y agregación de predicciones."]
+      ["Scikit-learn · Ensembles","https://scikit-learn.org/stable/modules/ensemble.html","Aleatorización de árboles y agregación de predicciones."],
+      ["James y otros · An Introduction to Statistical Learning, cap. 8", "https://www.statlearning.com/", "Revisa la diferencia entre bagging y bosques aleatorios. Explica qué parte de la varianza persiste al añadir árboles correlacionados."]
     ]
   },
   {
@@ -125,7 +128,8 @@ const temas=[
       ["¿Qué cambio añade una hoja de valor −8 con η = 0,25?",2,["−8","Falta aplicar la tasa."],["2","Se ha invertido el signo."],["−2","Se multiplica el valor por la tasa."],["−32","Se ha dividido por la tasa."]]
     ],
     fuentes: [
-      ["XGBoost · Introduction to Boosted Trees","https://xgboost.readthedocs.io/en/stable/tutorials/model.html","Objetivo regularizado y construcción aditiva."]
+      ["XGBoost · Introduction to Boosted Trees","https://xgboost.readthedocs.io/en/stable/tutorials/model.html","Objetivo regularizado y construcción aditiva."],
+      ["Chen y Guestrin · XGBoost, sección 2", "https://arxiv.org/abs/1603.02754", "Localiza los términos de gradiente y curvatura. Sustituye sus sumas en el peso óptimo de la hoja antes de aplicar la tasa de aprendizaje."]
     ]
   },
   {
@@ -157,7 +161,8 @@ const temas=[
       ["¿Qué calcula la retropropagación?",3,["El tamaño óptimo de la red","Es una decisión de diseño."],["La calidad en nuevas muestras","Se estima con datos reservados."],["El número de series disponibles","Se conoce antes del ajuste."],["Gradientes de la pérdida","Aplica la regla de la cadena."]]
     ],
     fuentes: [
-      ["Scikit-learn · Neural network models (supervised)","https://scikit-learn.org/stable/modules/neural_networks_supervised.html","Perceptrón multicapa y retropropagación."]
+      ["Scikit-learn · Neural network models (supervised)","https://scikit-learn.org/stable/modules/neural_networks_supervised.html","Perceptrón multicapa y retropropagación."],
+      ["James y otros · An Introduction to Statistical Learning, cap. 10", "https://www.statlearning.com/", "Sigue la señal desde la capa oculta hasta la pérdida. Comprueba qué derivada desaparece cuando una unidad ReLU queda inactiva."]
     ]
   },
   {
@@ -222,7 +227,8 @@ const temas=[
       ["¿Cómo cambia ln(N/df) si df aumenta con N fijo?",1,["Permanece constante","El denominador varía."],["Disminuye","El cociente es menor."],["Crece proporcionalmente","La relación es inversa y logarítmica."],["Se vuelve siempre negativo","df nunca supera N."]]
     ],
     fuentes: [
-      ["Scikit-learn · Feature extraction","https://scikit-learn.org/stable/modules/feature_extraction.html","Frecuencias de términos y ponderación TF-IDF."]
+      ["Scikit-learn · Feature extraction","https://scikit-learn.org/stable/modules/feature_extraction.html","Frecuencias de términos y ponderación TF-IDF."],
+      ["Baker, Bloom y Davis · Economic Policy Uncertainty, metodología", "https://www.policyuncertainty.com/methodology.html", "Reproduce la normalización por volumen de noticias y señala cómo afectaría al índice un cambio en el conjunto de periódicos."]
     ]
   },
   {
@@ -254,7 +260,8 @@ const temas=[
       ["¿Qué recuento falta si solo se verifican alertas?",2,["Total de casos señalados","Lo registra el sistema."],["Aciertos entre las alertas","Se observan en la revisión."],["Errores omitidos","Están fuera del grupo revisado."],["Alertas sin error real","También se comprueban al revisar."]]
     ],
     fuentes: [
-      ["Scikit-learn · Novelty and Outlier Detection","https://scikit-learn.org/stable/modules/outlier_detection.html","Aislamiento y detección de novedades."]
+      ["Scikit-learn · Novelty and Outlier Detection","https://scikit-learn.org/stable/modules/outlier_detection.html","Aislamiento y detección de novedades."],
+      ["Scikit-learn · Precision-Recall", "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html", "Compara la proporción de alertas útiles y la proporción de anomalías detectadas. Elige un umbral con una capacidad de revisión limitada."]
     ]
   },
   {
@@ -286,7 +293,8 @@ const temas=[
       ["¿Qué compara una aportación marginal en SHAP?",0,["Dos conjuntos que difieren en una variable","Mide lo añadido al conjunto."],["Predicción y dato observado fuera de la muestra","Así medirías el error y no la atribución."],["Valores máximo y medio de un mismo predictor","La atribución se define sobre la salida del modelo."],["Importancia media de dos predictores distintos","Se evalúa un predictor cada vez."]]
     ],
     fuentes: [
-      ["SHAP · An introduction to explainable AI with Shapley values","https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html","Atribuciones aditivas y límites causales."]
+      ["SHAP · An introduction to explainable AI with Shapley values","https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html","Atribuciones aditivas y límites causales."],
+      ["Lundberg y Lee · A Unified Approach to Interpreting Model Predictions", "https://papers.nips.cc/paper/2017/file/8a20a8621978632d76c43dfd28b67767-Paper.pdf", "Reconstruye la predicción a partir del valor de referencia y las contribuciones. Explica por qué repartir una interacción depende del conjunto de referencia."]
     ]
   },
   {

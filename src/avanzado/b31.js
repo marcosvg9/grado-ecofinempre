@@ -22,7 +22,10 @@ const temas=[
       ["Una unidad tiene probabilidad de inclusión 0,04. ¿Cuál es su peso inicial?", 1, ["4", "Es el porcentaje de inclusión."], ["25", "1/0,04 = 25."], ["96", "Es el porcentaje excluido."], ["0,04", "Es la probabilidad."]],
       ["Se sortean escuelas y se entrevista a todo su alumnado. ¿Cuál es la unidad primaria?", 3, ["Cada estudiante", "Es la unidad final."], ["Cada aula", "No se sortearon aulas."], ["Cada hogar", "El diseño parte de centros."], ["La escuela", "Es el grupo seleccionado."]]
     ],
-    fuentes: [["Statistics Canada · Survey Methods and Practices", "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf", "Capítulos 6 y 7 sobre diseños y estimación."]]
+    fuentes: [
+      ["Statistics Canada · Survey Methods and Practices", "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf", "Capítulos 6 y 7 sobre diseños y estimación."],
+      ["Penn State · STAT 506, Stratified Sampling", "https://online.stat.psu.edu/stat506/Lesson06", "Compara afijación proporcional y de Neyman con el mismo tamaño total. Explica qué cambia si las entrevistas cuestan distinto según el estrato."]
+    ]
   },
   {
     titulo: "Calibrado de pesos y estimador GREG",
@@ -46,7 +49,10 @@ const temas=[
       ["Un grupo representa 80 unidades y debe representar 100. ¿Por qué factor multiplicas sus pesos?", 2, ["0,80", "Invierte la relación."], ["0,25", "Es el incremento relativo."], ["1,25", "100/80 = 1,25."], ["20,00", "Es la diferencia absoluta."]],
       ["Con una discrepancia auxiliar de 12 y pendiente 3, ¿qué corrección aplica GREG?", 0, ["+36", "Multiplica 12 por 3."], ["+4", "Divide por la pendiente."], ["−36", "Invierte el signo de la discrepancia."], ["+15", "Suma magnitudes con unidades distintas."]]
     ],
-    fuentes: [["Statistics Canada · Estimation issues in surveys", "https://www150.statcan.gc.ca/n1/pub/12-206-x/2026001/03-eng.htm", "Estimación por regresión generalizada, calibrado y varianza."]]
+    fuentes: [
+      ["Statistics Canada · Estimation issues in surveys", "https://www150.statcan.gc.ca/n1/pub/12-206-x/2026001/03-eng.htm", "Estimación por regresión generalizada, calibrado y varianza."],
+      ["Lumley · survey para R, calibrate", "https://rdrr.io/cran/survey/man/calibrate.html", "Compara pesos iniciales y calibrados. Verifica los totales auxiliares y examina si los límites de los pesos permiten cumplir las restricciones."]
+    ]
   },
   {
     titulo: "Imputación de datos ausentes",
@@ -70,7 +76,10 @@ const temas=[
       ["Una empresa confirma que estuvo cerrada todo el mes y no vendió. ¿Cómo registrar las ventas?", 3, ["Media del sector", "Sustituye información observada."], ["Dato pendiente", "La empresa respondió."], ["Ventas del mes previo", "Ignora el cierre."], ["Cero observado", "Es la cifra confirmada."]],
       ["¿Qué riesgo introduce reemplazar ausencias por la misma media de clase?", 1, ["Duplicar la muestra", "El número de registros se mantiene."], ["Reducir la dispersión", "Los sustitutos se concentran en la media."], ["Suprimir los donantes", "Se conservan los informantes."], ["Elevar todos los pesos", "Se modifica el valor imputado."]]
     ],
-    fuentes: [["Statistics Canada · Survey Methods and Practices", "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf", "Tratamiento de la falta de respuesta e imputación durante el procesamiento."]]
+    fuentes: [
+      ["Statistics Canada · Survey Methods and Practices", "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf", "Tratamiento de la falta de respuesta e imputación durante el procesamiento."],
+      ["Van Buuren · Flexible Imputation of Missing Data", "https://stefvanbuuren.name/fimd/sec-nutshell", "Separa la variación dentro de cada imputación de la dispersión de las estimaciones entre imputaciones. Comprueba qué se pierde al conservar una sola."]
+    ]
   },
   {
     titulo: "Estimación en áreas pequeñas",
@@ -94,7 +103,10 @@ const temas=[
       ["Si A = 9 y D = 1, ¿qué peso recibe la estimación directa?", 0, ["0,90", "9/(9 + 1) = 0,9."], ["0,10", "Es el peso sintético."], ["0,50", "Requeriría varianzas iguales."], ["9,00", "Falta normalizar."]],
       ["¿Qué dato local aumenta la dependencia del modelo si A permanece fija?", 2, ["Una D más pequeña", "Favorece el dato directo."], ["Una tasa directa mayor", "Modifica el nivel."], ["Una D más alta", "Reduce el peso directo."], ["Una predicción más baja", "Modifica el centro de contracción."]]
     ],
-    fuentes: [["Statistics Canada · Comparison of unit level and area level small area estimators", "https://www150.statcan.gc.ca/n1/pub/12-001-x/2016001/article/14540/03-eng.htm", "Apartado 3 sobre el modelo de área de Fay y Herriot."]]
+    fuentes: [
+      ["Statistics Canada · Comparison of unit level and area level small area estimators", "https://www150.statcan.gc.ca/n1/pub/12-001-x/2016001/article/14540/03-eng.htm", "Apartado 3 sobre el modelo de área de Fay y Herriot."],
+      ["Molina y Marhuenda · The R Journal, sae", "https://journal.r-project.org/articles/RJ-2015-007/", "Contrasta la estimación directa con la de Fay-Herriot y examina cómo interviene la varianza de muestreo del área en la contracción."]
+    ]
   },
   {
     titulo: "Integración de registros administrativos",
@@ -118,7 +130,10 @@ const temas=[
       ["Dos fuentes contienen 500 y 400 unidades, con 300 comunes. ¿Cuántas aparecen solo en la primera?", 1, ["100", "Son exclusivas de la segunda."], ["200", "Se restan 300 de 500."], ["600", "Es la unión."], ["900", "Duplica las comunes."]],
       ["¿Qué permite reproducir las cifras disponibles en el avance?", 0, ["La extracción archivada", "Preserva el estado informativo de entonces."], ["La última descarga revisada", "Puede contener rectificaciones posteriores."], ["El nombre del organismo", "No distingue versiones."], ["El número de variables", "No conserva los valores."]]
     ],
-    fuentes: [["CEPE de las Naciones Unidas · Using Administrative and Secondary Sources for Official Statistics", "https://unece.org/statistics/mos/using-administrative-and-secondary-sources-official-statistics", "Conceptos, cobertura y tratamiento de fuentes administrativas."]]
+    fuentes: [
+      ["CEPE de las Naciones Unidas · Using Administrative and Secondary Sources for Official Statistics", "https://unece.org/statistics/mos/using-administrative-and-secondary-sources-official-statistics", "Conceptos, cobertura y tratamiento de fuentes administrativas."],
+      ["Eurostat · ESS Handbook for Quality and Metadata Reports", "https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf", "Distingue cobertura de la fuente y cobertura de la población objetivo. Documenta qué unidades pueden faltar simultáneamente en ambos registros."]
+    ]
   },
   {
     titulo: "Enlace de microdatos",
@@ -142,7 +157,10 @@ const temas=[
       ["De 50 parejas aceptadas, 5 son falsas. ¿Cuál es la precisión?", 2, ["10 %", "Es la proporción falsa."], ["45 %", "Confunde el recuento con la tasa."], ["90 %", "45/50 = 0,9."], ["95 %", "Resta cinco puntos sin dividir."]],
       ["Una regla de candidatos excluye a veinte parejas reales. ¿Qué magnitud limita directamente?", 3, ["El número de columnas", "La estructura sigue intacta."], ["El peso de diseño", "Depende del muestreo."], ["El total de parejas reales", "Su existencia es independiente de la regla."], ["La sensibilidad máxima", "Esas parejas ya no podrán recuperarse."]]
     ],
-    fuentes: [["Gobierno del Reino Unido · Quality assessment in data linkage", "https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage", "Errores de enlace, precisión, sensibilidad y sesgo."]]
+    fuentes: [
+      ["Gobierno del Reino Unido · Quality assessment in data linkage", "https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage", "Errores de enlace, precisión, sensibilidad y sesgo."],
+      ["Sariyar y Borg · The RecordLinkage Package, The R Journal", "https://journal.r-project.org/articles/RJ-2010-017/", "Compara la evidencia de un acuerdo en un apellido frecuente y en otro raro. Explica cómo verificarías los pares dudosos."]
+    ]
   },
   {
     titulo: "Clasificaciones CNAE y matrices de transición",
@@ -166,7 +184,10 @@ const temas=[
       ["Una clase con ventas de 80 se divide al 25 % y al 75 %. ¿Qué recibe el segundo destino?", 3, ["20", "Es el primero."], ["40", "Supone un reparto uniforme."], ["75", "Confunde porcentaje e importe."], ["60", "80 × 0,75 = 60."]],
       ["¿Qué evidencia permite estimar cuotas de empleo entre códigos?", 2, ["El orden alfabético de las clases", "No informa del tamaño."], ["La fecha de aprobación de la CNAE", "Identifica una versión."], ["Empleo con doble código", "Permite sumar por origen y destino."], ["El número de destinos admitidos", "Solo delimita combinaciones."]]
     ],
-    fuentes: [["INE · Notas introductorias de la CNAE-2025", "https://www.ine.es/daco/daco42/clasificaciones/cnae25/notas_introductorias_CNAE_2025.pdf", "Actividad principal, método descendente y tablas de correspondencia."]]
+    fuentes: [
+      ["INE · Notas introductorias de la CNAE-2025", "https://www.ine.es/daco/daco42/clasificaciones/cnae25/notas_introductorias_CNAE_2025.pdf", "Actividad principal, método descendente y tablas de correspondencia."],
+      ["Eurostat · NACE, Backcasting", "https://ec.europa.eu/eurostat/web/nace/backcasting", "Compara una correspondencia entre categorías con pesos de reparto estimados. Justifica qué variable conservar al reconstruir la serie histórica."]
+    ]
   },
   {
     titulo: "Economía no observada y exhaustividad",
@@ -190,7 +211,10 @@ const temas=[
       ["Faltan 100 horas con producción de 30 e insumos de 12 euros por hora. ¿Qué VAB falta?", 0, ["1.800 euros", "100 × (30 − 12)."], ["3.000 euros", "Es la producción."], ["1.200 euros", "Son los insumos."], ["4.200 euros", "Suma producción e insumos."]],
       ["¿Qué conviene hacer antes de comparar empleo de hogares y empresas?", 1, ["Aplicar una productividad media", "Primero hay que delimitar la brecha."], ["Armonizar cobertura", "Ambas fuentes deben referirse al mismo ámbito."], ["Sumar los dos recuentos", "Muchas unidades están en ambos."], ["Excluir todo el tiempo parcial", "Eliminaría trabajo productivo."]]
     ],
-    fuentes: [["OCDE y otros · Measuring the Non-Observed Economy. A Handbook", "https://www.oecd.org/content/dam/oecd/en/publications/reports/2002/05/measuring-the-non-observed-economy-a-handbook_g1ghge7e/9789264175358-en.pdf", "Capítulo 5 sobre métodos indirectos y ajustes de exhaustividad."]]
+    fuentes: [
+      ["OCDE y otros · Measuring the Non-Observed Economy. A Handbook", "https://www.oecd.org/content/dam/oecd/en/publications/reports/2002/05/measuring-the-non-observed-economy-a-handbook_g1ghge7e/9789264175358-en.pdf", "Capítulo 5 sobre métodos indirectos y ajustes de exhaustividad."],
+      ["Naciones Unidas · SCN 2025, exhaustividad y economía no observada", "https://unstats.un.org/unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf", "Busca el apartado sobre economía no observada. Separa producción omitida, diferencias de cobertura y actividad ya imputada antes de ampliar el VAB."]
+    ]
   },
   {
     titulo: "Calidad estadística y análisis de revisiones",
@@ -262,7 +286,10 @@ const temas=[
       ["¿En qué fase se acuerdan las necesidades de los usuarios?", 3, ["En difusión", "Se entregan los resultados."], ["Al procesar los registros", "Se transforman los datos."], ["En recogida", "Se reciben las fuentes."], ["En especificación", "Se delimitan los objetivos."]],
       ["¿Qué actividad atraviesa varias fases?", 0, ["Gestionar metadatos", "Las definiciones y versiones acompañan a los datos."], ["Enviar el cuestionario", "Es una tarea de recogida."], ["Imputar partidas omitidas", "Pertenece al procesamiento."], ["Publicar la tabla final", "Forma parte de la difusión."]]
     ],
-    fuentes: [["CEPE de las Naciones Unidas · Generic Statistical Business Process Model, versión 5.2", "https://unece.org/sites/default/files/2025-07/GSBPM%20v5.2%20%28CES%20endorsed%29.pdf", "Sección IV, fases, subprocesos y actividades transversales."]]
+    fuentes: [
+      ["CEPE de las Naciones Unidas · Generic Statistical Business Process Model, versión 5.2", "https://unece.org/sites/default/files/2025-07/GSBPM%20v5.2%20%28CES%20endorsed%29.pdf", "Sección IV, fases, subprocesos y actividades transversales."],
+      ["Naciones Unidas · National Quality Assurance Frameworks Manual", "https://unstats.un.org/unsd/methodology/dataquality/un-nqaf-manual/", "Asigna a cada fase crítica un control, una persona responsable y una evidencia de que el control se ejecutó antes de difundir."]
+    ]
   },
   {
     titulo: "Modernización de la producción estadística mediante IA",
@@ -286,7 +313,10 @@ const temas=[
       ["Se aceptan 600 de 1.200 casos y se aciertan 570. ¿Cuál es la cobertura automática?", 0, ["50 %", "600/1.200 = 0,5."], ["95 %", "Es el acierto condicionado."], ["47,5 %", "Es la fracción correcta automática sobre el total."], ["5 %", "Es el error entre aceptados."]],
       ["¿Qué prueba detecta mejor una pérdida de calidad por vocabulario nuevo?", 1, ["Repetir el entrenamiento original", "Mantiene el vocabulario antiguo."], ["Auditar casos recientes", "Contrasta predicciones actuales con etiquetas revisadas."], ["Contar parámetros del modelo", "El tamaño del modelo puede mantenerse aunque cambie la calidad."], ["Duplicar ejemplos ya evaluados", "Repite la información antigua."]]
     ],
-    fuentes: [["CEPE de las Naciones Unidas · Machine Learning for Official Statistics", "https://unece.org/sites/default/files/2022-09/ECECESSTAT20216.pdf", "Aplicaciones de clasificación y marco de calidad para algoritmos estadísticos."]]
+    fuentes: [
+      ["CEPE de las Naciones Unidas · Machine Learning for Official Statistics", "https://unece.org/sites/default/files/2022-09/ECECESSTAT20216.pdf", "Aplicaciones de clasificación y marco de calidad para algoritmos estadísticos."],
+      ["Scikit-learn · Post-tuning the decision threshold for cost-sensitive learning", "https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html", "Separa entrenamiento y elección del umbral. Compara los costes de omitir un error y revisar una observación correcta con capacidad limitada."]
+    ]
   }
 ];
 

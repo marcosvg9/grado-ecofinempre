@@ -9,7 +9,7 @@ export default ampliarSeries({
   tiempo: "4 h",
   nucleo:
     "Un impulso, un cambio transitorio y un escalón representan trayectorias diferentes. Su clasificación importa para el ajuste y la previsión. En la última observación los tres perfiles coinciden.",
-  requiere: "15.02 Pre-ajuste RegARIMA · 15.03 Efectos de calendario · 4.06 Diagnóstico de la regresión",
+  requiere: "15.03 Efectos de calendario: laborables, Semana Santa y año bisiesto · 4.06 Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad",
   abre: "15.05 X-11 frente a SEATS · 15.07 Diagnósticos de calidad · 15.08 Política de revisiones",
 
   secciones: [

@@ -9,7 +9,7 @@ export default ampliarEmpresa({
   tiempo: "4 h",
   nucleo:
     "Las cinco fuerzas explican por qué unos sectores son más rentables que otros; los recursos explican por qué unas empresas lo son más que sus competidores del mismo sector. Y como la competencia erosiona cualquier ventaja, lo que crea valor no es tenerla sino que dure.",
-  requiere: "9.02 Análisis del entorno · 7.05 Coste de capital",
+  requiere: "9.02 Análisis del entorno: PESTEL y cinco fuerzas · 5.10 Cuentas anuales: balance, PyG, ECPN, EFE y memoria",
   abre: "9.04 Estrategias competitivas · 9.10 Innovación",
   secciones: [
     {

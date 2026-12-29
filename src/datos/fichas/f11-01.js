@@ -9,8 +9,8 @@ export default ampliarBases({
   tiempo: "4 h",
   nucleo:
     "Durante milenios la renta por habitante apenas se movió: los avances técnicos se traducían en más gente, no en más nivel de vida. Lo que hay que explicar no es que la humanidad fuera pobre, sino por qué dejó de serlo en un rincón de Europa a finales del siglo XVIII.",
-  requiere: "1.01 Escasez y coste de oportunidad · 3.09 Crecimiento y productividad",
-  abre: "11.02 La primera globalización · 11.10 Divergencia y convergencia · 3.09 Solow",
+  requiere: "1.01 Escasez, coste de oportunidad y frontera de posibilidades · 1.07 Números índice, tasas de variación y deflactación",
+  abre: "11.02 La primera globalización · 11.10 Divergencia y convergencia",
   secciones: [
     {
       titulo: "Desarrollo",

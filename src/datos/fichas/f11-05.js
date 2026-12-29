@@ -9,7 +9,7 @@ export default ampliarBases({
   tiempo: "4 h",
   nucleo:
     "Tipos de cambio fijos pero ajustables, capitales controlados y política monetaria propia: durante veinticinco años el trilema pareció resuelto, y esos veinticinco años fueron los de mayor crecimiento de la historia. El sistema se rompió por una contradicción que se había señalado desde el principio.",
-  requiere: "11.04 La Gran Depresión · 3.10 Economía abierta · 3.09 Crecimiento",
+  requiere: "11.04 La Gran Depresión: causas, transmisión y respuestas · 1.07 Números índice, tasas de variación y deflactación",
   abre: "11.06 Estanflación · 11.09 España · 3.08 Política monetaria",
   secciones: [
     {

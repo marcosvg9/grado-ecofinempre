@@ -9,7 +9,7 @@ export default ampliarDerecho({
   tiempo: "4 h",
   nucleo:
     "La pregunta «¿me hago autónomo o monto una sociedad?» casi siempre se plantea como una pregunta fiscal, y casi nunca lo es. Con beneficios medios las dos vías pagan prácticamente lo mismo; lo que de verdad separa a una de otra es de qué responde el titular y qué puede hacer con el dinero que no retira.",
-  requiere: "14.01 El empresario y el Registro Mercantil · 5.09 Impuesto sobre beneficios",
+  requiere: "14.01 El empresario, las fuentes del derecho mercantil y el Registro Mercantil · 5.01 Patrimonio, masas patrimoniales y ecuación fundamental",
   abre: "14.03 Capital social y responsabilidad limitada · 14.04 Junta y administración · 12.01 Sectorización",
   secciones: [
     {

@@ -23,7 +23,10 @@ const temas = [
     ['Con demanda decreciente fija, ¿qué produce una expansión de la oferta?', 1, ['Suben salario y horas', 'Corresponde a una mayor demanda con oferta creciente.'], ['Baja w y suben las horas', 'El equilibrio avanza por la demanda.'], ['Bajan salario y horas', 'Sugiere una contracción de demanda.'], ['Sube w y caen las horas', 'Indica menor oferta.']],
     ['Con oferta 10 + w y demanda 70 − 2w, ¿qué salario equilibra?', 3, ['10 €', 'Se ofrecen 20 y se piden 50 horas.'], ['30 €', 'Es la cantidad de equilibrio.'], ['60 €', 'Falta dividir entre tres.'], ['20 €', 'Ambos lados dan 30 horas.']]
   ],
-  fuentes: [['OpenStax · Principles of Economics 3e', 'https://openstax.org/books/principles-economics-3e/pages/4-1-demand-and-supply-at-work-in-labor-markets', 'Apartado 4.1. Equilibrio y desplazamientos del mercado laboral.']]
+  fuentes: [
+    ['OpenStax · Principles of Economics 3e', 'https://openstax.org/books/principles-economics-3e/pages/4-1-demand-and-supply-at-work-in-labor-markets', 'Apartado 4.1. Equilibrio y desplazamientos del mercado laboral.'],
+    ["Gruber · The Incidence of Payroll Taxation, NBER 5053", "https://ideas.repec.org/p/nbr/nberwo/5053.html", "Compara la incidencia estimada en Chile con la que predicen las pendientes del ejercicio. ¿Qué hace difícil trasladarla a otra economía?"]
+  ]
 },
 {
   titulo: 'Educación, experiencia y ecuación de Mincer',
@@ -47,7 +50,10 @@ const temas = [
     ['Con b = 0,10, ¿qué prima exacta aproxima mejor un año más?', 0, ['10,52 %', 'exp(0,10) − 1 ≈ 0,1052.'], ['10,00 %', 'Es la aproximación lineal.'], ['0,10 %', 'Falta convertir a porcentaje.'], ['110,52 %', 'Incluyes el nivel inicial.']],
     ['¿Qué mide c + 2dX?', 2, ['La prima educativa', 'La recoge b.'], ['El salario predicho', 'Faltan intercepto y educación.'], ['La pendiente en X', 'Es la derivada del perfil.'], ['La curvatura del perfil', 'La segunda derivada es 2d.']]
   ],
-  fuentes: [['Heckman, Lochner y Todd · The Mincer Equation and Beyond', 'https://ideas.repec.org/p/nbr/nberwo/11544.html', 'Funciones salariales, escolaridad y efectos causales.']]
+  fuentes: [
+    ['Heckman, Lochner y Todd · The Mincer Equation and Beyond', 'https://ideas.repec.org/p/nbr/nberwo/11544.html', 'Funciones salariales, escolaridad y efectos causales.'],
+    ["Card · Earnings, Schooling, and Ability Revisited, NBER 4832", "https://ideas.repec.org/p/nbr/nberwo/4832.html", "Explica cómo la selección por capacidad puede modificar la interpretación del coeficiente de escolaridad."]
+  ]
 },
 {
   titulo: 'Descomposición salarial de Oaxaca-Blinder',
@@ -71,7 +77,10 @@ const temas = [
     ['Si la brecha es 7 € y el componente explicado 9 €, ¿qué queda?', 3, ['16 €', 'Has sumado ambos términos.'], ['2 €', 'Inviertes la resta.'], ['0 €', 'Los términos pueden tener signos opuestos.'], ['−2 €', '7 − 9 = −2.']],
     ['Si ambos grupos tienen iguales características medias, ¿qué componente se anula?', 1, ['El de coeficientes', 'Pueden diferir los rendimientos.'], ['El de características', 'Sus diferencias son cero.'], ['La brecha salarial total', 'Pueden variar los interceptos.'], ['El salario de referencia', 'Su nivel puede ser positivo.']]
   ],
-  fuentes: [['Ben Jann · A Stata implementation of the Blinder-Oaxaca decomposition', 'https://ideas.repec.org/p/ets/wpaper/5.html', 'Formulación e interpretación de la descomposición.']]
+  fuentes: [
+    ['Ben Jann · A Stata implementation of the Blinder-Oaxaca decomposition', 'https://ideas.repec.org/p/ets/wpaper/5.html', 'Formulación e interpretación de la descomposición.'],
+    ["Oaxaca · Male-Female Wage Differentials in Urban Labor Markets", "https://www.jstor.org/stable/2525981", "Contrasta la aplicación original con el ejercicio. Cambia el grupo de referencia y calcula de nuevo la parte asociada a dotaciones."]
+  ]
 },
 {
   titulo: 'Salario medio y efecto composición',
@@ -119,7 +128,10 @@ const temas = [
     ['Entran 90 personas al paro y salen 110. ¿Qué cambio neto resulta?', 3, ['+200', 'Es la movilidad bruta.'], ['+20', 'Inviertes el signo.'], ['−110', 'Omites las entradas.'], ['−20', '90 − 110 = −20.']],
     ['¿Qué denominador corresponde a I→P?', 0, ['Inactivos iniciales', 'Son quienes pueden pasar desde I.'], ['Parados del trimestre final', 'Mide el peso de ese origen entre destinos.'], ['Ocupados del trimestre inicial', 'Parten de E.'], ['Población activa de destino', 'Incluye otros estados y orígenes.']]
   ],
-  fuentes: [['INE · Estadística de Flujos de la Población Activa', 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176907&idp=1254735976595&menu=metodologia', 'Metodología de los flujos trimestrales de la EPA.']]
+  fuentes: [
+    ['INE · Estadística de Flujos de la Población Activa', 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176907&idp=1254735976595&menu=metodologia', 'Metodología de los flujos trimestrales de la EPA.'],
+    ["Eurostat · Labour market transitions", "https://ec.europa.eu/eurostat/web/statistics-under-development/topics/labour-market-transitions", "Comprueba qué población se sigue entre dos trimestres y distingue la probabilidad de transición del número de personas que cambia de estado."]
+  ]
 },
 {
   titulo: 'Búsqueda de empleo y emparejamiento',
@@ -143,7 +155,10 @@ const temas = [
     ['Con 50 vacantes y 200 desempleados, ¿cuál es θ?', 2, ['4', 'Es el cociente inverso.'], ['0,20', 'Divides por la suma.'], ['0,25', '50/200 = 0,25.'], ['150', 'Es una diferencia.']],
     ['Con rendimientos constantes y A fija, al duplicar U y V, ¿qué ocurre con M/U?', 1, ['Se duplica', 'También crece el denominador.'], ['Se mantiene', 'M y U se duplican.'], ['Cae a la mitad', 'M también aumenta.'], ['Se cuadruplica', 'Los exponentes suman uno.']]
   ],
-  fuentes: [['Real Academia Sueca de Ciencias · Markets with Search Frictions', 'https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2010.pdf#page=2', 'Fundamentos de búsqueda, creación de vacantes y emparejamiento.']]
+  fuentes: [
+    ['Real Academia Sueca de Ciencias · Markets with Search Frictions', 'https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2010.pdf#page=2', 'Fundamentos de búsqueda, creación de vacantes y emparejamiento.'],
+    ["Pissarides · Conferencia del Premio de Economía de 2010", "https://www.nobelprize.org/uploads/2018/06/pissarides-lecture.pdf", "Relaciona vacantes y desempleo con la función de emparejamiento. ¿Qué tasa cambia al duplicar ambos con rendimientos constantes?"]
+  ]
 },
 {
   titulo: 'Curva de Beveridge',
@@ -167,7 +182,10 @@ const temas = [
     ['Con s = 0,02 y f = 0,18, ¿cuál es el paro estacionario?', 0, ['10 %', '0,02/0,20 = 0,10.'], ['20 %', 'Sumas las tasas.'], ['18 %', 'Es la tasa de salida.'], ['2 %', 'Es la de separación.']],
     ['¿Qué observación sugiere un desplazamiento hacia fuera?', 2, ['Menor paro y más vacantes', 'Puede ser una expansión.'], ['Más paro y menos vacantes', 'Puede ser una recesión.'], ['Más vacantes a igual paro', 'La relación queda por encima.'], ['Menos vacantes al mismo paro', 'Apunta hacia dentro.']]
   ],
-  fuentes: [['Reserva Federal de Richmond · Revisiting the Beveridge Curve', 'https://www.richmondfed.org/publications/research/economic_brief/2021/eb_21-36', 'Interpretación de desplazamientos y fricciones.']]
+  fuentes: [
+    ['Reserva Federal de Richmond · Revisiting the Beveridge Curve', 'https://www.richmondfed.org/publications/research/economic_brief/2021/eb_21-36', 'Interpretación de desplazamientos y fricciones.'],
+    ["Pissarides · Conferencia del Premio de Economía de 2010", "https://www.nobelprize.org/uploads/2018/06/pissarides-lecture.pdf", "Distingue una caída de la creación de vacantes de una pérdida de eficiencia del emparejamiento. Indica qué flujo adicional pedirías."]
+  ]
 },
 {
   titulo: 'Negociación salarial y rigidez nominal',
@@ -239,7 +257,10 @@ const temas = [
     ['Una tarea ocupa el 30 % de la jornada y ahorra un tercio de su tiempo. ¿Cuál es el ahorro total a producción fija?', 1, ['30 %', 'Supones automatización completa.'], ['10 %', '0,30/3 = 0,10.'], ['33,33 %', 'Aplicas el ahorro a toda la jornada.'], ['20 %', 'Es el tiempo que aún exige la tarea como porcentaje de la jornada inicial.']],
     ['Si las horas por unidad caen un 20 %, ¿qué aumento de producción mantiene las horas totales?', 3, ['20 %', '0,8 × 1,2 = 0,96.'], ['80 %', 'Es la fracción de horas que queda por unidad.'], ['5 %', '0,8 × 1,05 = 0,84.'], ['25 %', '0,8 × 1,25 = 1.']]
   ],
-  fuentes: [['OIT · Generative AI and jobs: A 2025 update', 'https://www.ilo.org/publications/generative-ai-and-jobs-2025-update', 'Exposición según tareas y transformación del empleo.']]
+  fuentes: [
+    ['OIT · Generative AI and jobs: A 2025 update', 'https://www.ilo.org/publications/generative-ai-and-jobs-2025-update', 'Exposición según tareas y transformación del empleo.'],
+    ["Acemoglu y Restrepo · Automation and New Tasks, NBER 25684", "https://ideas.repec.org/p/nbr/nberwo/25684.html", "Clasifica las tareas que se desplazan y las de nueva creación. Examina dónde registrarías las horas de verificación."]
+  ]
 },
 ]
 

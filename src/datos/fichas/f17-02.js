@@ -9,7 +9,7 @@ export default ampliarDerecho({
   tiempo: "5 h",
   nucleo:
     "El IRPF no grava «la renta» sino cinco clases de renta con reglas propias, que después se reparten entre dos bases —general y del ahorro— que no se comunican entre sí. Casi todo lo que sorprende de este impuesto se explica por ese reparto.",
-  requiere: "17.01 El tributo · 10.03 Sistema fiscal español",
+  requiere: "17.01 El tributo: elementos, clases y aplicación",
   abre: "17.03 IRPF II · 17.07 No residentes · 5.14 Cuentas de personal",
   secciones: [
     {

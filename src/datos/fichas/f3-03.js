@@ -9,7 +9,7 @@ export default ampliarEconomia({
   tiempo: "4 h",
   nucleo:
     "La relación paro-inflación existe a corto plazo y se desvanece cuando las expectativas se ajustan. Ese desvanecimiento no es un detalle técnico: es la razón por la que ningún gobierno puede comprar empleo permanente a cambio de inflación, y por la que la política monetaria acabó organizándose en torno a las expectativas.",
-  requiere: "3.02 Inflación · 2.09 Mercados de factores",
+  requiere: "3.02 Inflación, IPC y deflactor del PIB · 1.02 Oferta, demanda y equilibrio de mercado",
   abre: "3.06 Oferta y demanda agregadas · 3.08 Política monetaria · 10.02 Mercado de trabajo español",
   secciones: [
     {

@@ -22,7 +22,10 @@ const temas=[
       ["Un fabricante almacena mercancía recién producida. ¿Dónde aparece ese uso?", 0, ["En existencias", "La variación integra la formación de capital."], ["En consumo final", "Aún no la consume un hogar."], ["En exportaciones", "No consta venta a no residentes."], ["En consumo intermedio", "Todavía no se ha utilizado."]],
       ["¿Qué transforma un precio básico en uno de adquisición si no hay márgenes?", 2, ["Los salarios pagados", "Ya intervienen en el coste."], ["La depreciación del equipo", "Corresponde al capital fijo."], ["Impuestos netos sobre el producto", "Se añaden impuestos y se restan subvenciones al producto."], ["Los dividendos distribuidos entre socios", "Distribuyen rentas de la propiedad."]]
     ],
-    fuentes: [["Naciones Unidas · Handbook on Supply and Use Tables and Input-Output Tables with Extensions and Applications", "https://digitallibrary.un.org/record/3899713?ln=en", "Equilibrios por producto y matrices de valoración."]]
+    fuentes: [
+      ["Naciones Unidas · Handbook on Supply and Use Tables and Input-Output Tables with Extensions and Applications", "https://digitallibrary.un.org/record/3899713?ln=en", "Equilibrios por producto y matrices de valoración."],
+      ["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/KS-RA-07-013", "Sigue un producto desde precios básicos hasta precios de adquisición. Comprueba por separado márgenes e impuestos netos."]
+    ]
   },
   {
     titulo: "Construcción de tablas simétricas",
@@ -46,7 +49,10 @@ const temas=[
       ["¿Qué bloque es simétrico por construcción?", 1, ["Productos por ramas", "Cruza dos clasificaciones."], ["Ramas por ramas", "Ambos ejes clasifican ramas."], ["Productos por hogares", "Los hogares son usuarios finales."], ["Ramas por ocupaciones", "El segundo eje describe puestos."]],
       ["Bajo tecnología de rama, un producto representa el 20 % del valor producido. ¿Qué cuota de energía recibe?", 3, ["El 80 % restante", "Corresponde a los demás productos."], ["Toda la energía", "Ignora el resto de la producción."], ["La mitad del gasto", "Presupone cuotas iguales entre dos productos."], ["El 20 %", "Se aplica su cuota de producción."]]
     ],
-    fuentes: [["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/cache/metadata/Annexes/naio_10_n_esms_an_3.pdf", "Transformaciones A y B para tablas producto por producto."]]
+    fuentes: [
+      ["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/cache/metadata/Annexes/naio_10_n_esms_an_3.pdf", "Transformaciones A y B para tablas producto por producto."],
+      ["Naciones Unidas · Handbook on Supply and Use Tables and Input-Output Tables", "https://unstats.un.org/unsd/nationalaccount/capdev/resources/details?resourceid=36&resourcetype=handbook", "Compara las hipótesis de tecnología de producto y de rama. Localiza la producción secundaria que obliga a elegir entre ambas."]
+    ]
   },
   {
     titulo: "Matrices de coeficientes técnicos",
@@ -70,7 +76,10 @@ const temas=[
       ["Una rama compra 12 y produce 300. ¿Cuál es el coeficiente?", 2, ["0,40", "Equivale a comprar 120."], ["25,00", "Invierte el cociente."], ["0,04", "12 dividido entre 300."], ["0,12", "Usa una base de 100."]],
       ["¿Qué representa Ax con A interior y x de producción efectiva?", 0, ["Usos intermedios interiores", "Suma por producto las necesidades de las ramas."], ["Ventas totales al exterior", "Las exportaciones son demanda final."], ["Consumo final de hogares", "Es un destino final."], ["Remuneración de asalariados", "Requiere coeficientes de renta."]]
     ],
-    fuentes: [["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/cache/metadata/Annexes/naio_10_n_esms_an_3.pdf", "Matriz de insumos y separación de importaciones."]]
+    fuentes: [
+      ["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/cache/metadata/Annexes/naio_10_n_esms_an_3.pdf", "Matriz de insumos y separación de importaciones."],
+      ["Naciones Unidas · Handbook on Supply and Use Tables and Input-Output Tables", "https://unstats.un.org/unsd/nationalaccount/capdev/resources/details?resourceid=36&resourcetype=handbook", "Construye una columna de coeficientes con insumos nacionales e importados separados. Verifica qué magnitud debe figurar en el denominador."]
+    ]
   },
   {
     titulo: "La inversa de Leontief",
@@ -94,7 +103,10 @@ const temas=[
       ["Con una rama que consume 0,25 de sí misma, ¿qué producción entrega 60 finales?", 3, ["45 unidades", "Descuenta el insumo del pedido."], ["60 unidades", "Omite el autoconsumo."], ["75 unidades", "Añade solo la primera ronda."], ["80 unidades", "80 − 0,25 × 80 = 60."]],
       ["¿Qué término recoge los insumos de los proveedores directos?", 1, ["La identidad I", "Recoge la entrega inicial."], ["La matriz A²", "Encadena dos compras."], ["La matriz A", "Recoge solo una compra."], ["La diferencia I − A", "Transforma producción en demanda final."]]
     ],
-    fuentes: [["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/cache/metadata/Annexes/naio_10_n_esms_an_3.pdf", "Modelo de demanda de Leontief y resolución de (I − A)x = y."]]
+    fuentes: [
+      ["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/cache/metadata/Annexes/naio_10_n_esms_an_3.pdf", "Modelo de demanda de Leontief y resolución de (I − A)x = y."],
+      ["Naciones Unidas · Handbook on Supply and Use Tables and Input-Output Tables", "https://unstats.un.org/unsd/nationalaccount/capdev/resources/details?resourceid=36&resourcetype=handbook", "Compara el efecto inicial de una unidad de demanda con el total tras las rondas de suministros y verifica la identidad matricial."]
+    ]
   },
   {
     titulo: "Multiplicadores de producción, empleo y rentas",
@@ -142,7 +154,10 @@ const temas=[
       ["Una columna suma 2,4 frente a una media de 2. ¿Qué índice hacia atrás obtiene?", 1, ["0,4", "Es una diferencia."], ["1,2", "Se divide 2,4 entre 2."], ["0,83", "Invierte el cociente."], ["4,8", "Multiplica los valores."]],
       ["¿Cómo se calcula la respuesta de cada rama cuando la demanda final de todas aumenta una unidad?", 2, ["Dividir por la diagonal", "La diagonal mide efectos propios."], ["Sumar cada columna", "Compara pedidos aislados."], ["Sumar cada fila", "Equivale a L por un vector de unos."], ["Restar la matriz identidad", "Elimina entregas finales."]]
     ],
-    fuentes: [["CEPAL · Inter-industry linkages between sectors", "https://www.cepal.org/sites/default/files/events/files/training_caribbean_officers_trade_indicators_and_iot.pdf#page=73", "Índices de poder y sensibilidad de dispersión."]]
+    fuentes: [
+      ["CEPAL · Inter-industry linkages between sectors", "https://www.cepal.org/sites/default/files/events/files/training_caribbean_officers_trade_indicators_and_iot.pdf#page=73", "Índices de poder y sensibilidad de dispersión."],
+      ["Eurostat · Manual of Supply, Use and Input-Output Tables", "https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/KS-RA-07-013", "Mantén constante el gasto total y cambia su reparto sectorial. Contrasta los multiplicadores antes de ordenar las ramas por importancia."]
+    ]
   },
   {
     titulo: "Actualización de matrices con RAS y GRAS",
@@ -190,7 +205,10 @@ const temas=[
       ["Se exportan 80 con un contenido extranjero del 25 %. ¿Cuánto valor nacional se incorpora?", 3, ["20", "Es el contenido extranjero."], ["80", "Es el valor bruto."], ["100", "Añade dos veces el contenido extranjero."], ["60", "80 × 0,75 = 60."]],
       ["¿Qué añade una tabla mundial al separar el origen de las importaciones?", 0, ["Proveedores por territorio", "Permite rastrear las cadenas exteriores."], ["Precios de equilibrio futuros", "El cálculo mantiene coeficientes dados."], ["Beneficios de cada empresa", "Las ramas agregan empresas."], ["Fechas de cada expedición", "Los flujos se agregan por periodo."]]
     ],
-    fuentes: [["OCDE · Trade in value-added", "https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html", "Tablas interpaíses e indicadores TiVA de exportaciones y demanda final."]]
+    fuentes: [
+      ["OCDE · Trade in value-added", "https://www.oecd.org/en/topics/sub-issues/trade-in-value-added.html", "Tablas interpaíses e indicadores TiVA de exportaciones y demanda final."],
+      ["Naciones Unidas · Handbook on Supply and Use Tables and Input-Output Tables", "https://unstats.un.org/unsd/nationalaccount/capdev/resources/details?resourceid=36&resourcetype=handbook", "Distingue origen del valor añadido, exportador directo y destino de la demanda final. Sigue un insumo que cruza dos fronteras."]
+    ]
   }
 ];
 

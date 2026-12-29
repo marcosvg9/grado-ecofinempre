@@ -28,7 +28,10 @@ const temas=[
     ["¿Qué entrega una máquina a 12 MW durante 15 minutos?",0,["3 MWh","12 × 0,25 = 3."],["48 MWh","Has dividido por el tiempo."],["12 MWh","Corresponde a una hora completa."],["180 MWh","Debes convertir minutos a horas."]],
     ["Un parque de 20 MW produce 60 MWh en 10 horas. ¿Cuál es su factor?",2,["3 %","El cociente 60/20 son horas equivalentes."],["60 %","El denominador es 200 MWh."],["30 %","60/(20 × 10) = 0,30."],["33,3 %","La fracción relevante es 60/200."]]
   ],
-  fuentes: [["EIA · Capacity factor","https://www.eia.gov/tools/glossary/index.php?id=Capacity_Factor","Definición del cociente entre generación y producción máxima en el mismo periodo."]]
+  fuentes: [
+    ["EIA · Capacity factor","https://www.eia.gov/tools/glossary/index.php?id=Capacity_Factor","Definición del cociente entre generación y producción máxima en el mismo periodo."],
+    ["EIA · Measuring electricity", "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php", "Convierte una potencia constante y un tiempo de funcionamiento en energía. Distingue una reducción de horas disponibles de una limitación de producción."]
+  ]
 },
 {
   titulo: "Mercado eléctrico y precio marginal",
@@ -58,7 +61,10 @@ const temas=[
     ["Hay 50 MWh a 20 €/MWh y 30 a 60. ¿Qué precio uniforme cubre 65 MWh?",1,["20 €/MWh","Faltan 15 MWh a ese precio."],["60 €/MWh","La segunda oferta entra parcialmente."],["40 €/MWh","Es la media simple de ofertas."],["80 €/MWh","Los precios ofertados no se suman."]],
     ["Una unidad vende 10 MWh a 70 €/MWh y su coste variable es 45 €/MWh. ¿Qué margen obtiene?",3,["700 €","Es el ingreso bruto."],["450 €","Es el coste variable."],["25 €","Es el margen por MWh."],["250 €","10 × (70 − 45) = 250."]]
   ],
-  fuentes: [["OMIE · Curvas agregadas de oferta y demanda","https://www.omie.es/es/market-results/daily/daily-market/aggragate-suply-curves","Contrasta las curvas de oferta y demanda del mercado diario con el modelo escalonado."]]
+  fuentes: [
+    ["OMIE · Curvas agregadas de oferta y demanda","https://www.omie.es/es/market-results/daily/daily-market/aggragate-suply-curves","Contrasta las curvas de oferta y demanda del mercado diario con el modelo escalonado."],
+    ["ACER · Cross-zonal electricity trade capacities and congestion management, 2024", "https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER_2024_MMR_Crosszonal_electricity_trade_capacities.pdf", "Compara los precios a ambos lados de una interconexión. Calcula en qué punto la capacidad disponible deja de permitir intercambios adicionales."]
+  ]
 },
 {
   titulo: "Coste nivelado de la electricidad y valor de la producción",
@@ -88,7 +94,10 @@ const temas=[
     ["Costes actualizados de 90.000 € y energía actualizada de 1.500 MWh. ¿Qué LCOE resulta?",3,["16,67 €/MWh","Has invertido la razón y cambiado de escala."],["90 €/MWh","Esto exigiría 1.000 MWh."],["135 €/MWh","Hay que dividir costes entre energía."],["60 €/MWh","90.000/1.500 = 60."]],
     ["Se vende 1 MWh a 100 € y 3 MWh a 20 € cada uno. ¿Cuál es el precio capturado?",0,["40 €/MWh","160 € entre 4 MWh."],["60 €/MWh","Promedias horas sin ponderarlas."],["80 €/MWh","Es la diferencia entre precios."],["160 €/MWh","Es el ingreso total en euros."]]
   ],
-  fuentes: [["Departamento de Energía de EE. UU. · Levelized Cost of Energy","https://www.energy.gov/sites/prod/files/2017/12/f46/levelized-cost.pdf","Coste de generación a lo largo de la vida de un proyecto."]]
+  fuentes: [
+    ["Departamento de Energía de EE. UU. · Levelized Cost of Energy","https://www.energy.gov/sites/prod/files/2017/12/f46/levelized-cost.pdf","Coste de generación a lo largo de la vida de un proyecto."],
+    ["EIA · Levelized cost and avoided cost of electricity", "https://www.eia.gov/TODAYinenergy/detail.php?id=35552", "Compara el coste unitario con el valor de la electricidad en las horas en que se genera. Explica por qué el precio medio anual puede inducir a error."]
+  ]
 },
 {
   titulo: "Almacenamiento, arbitraje y flexibilidad",
@@ -118,7 +127,10 @@ const temas=[
     ["¿Qué debe comprarse para entregar 90 MWh con rendimiento del 75 %?",2,["67,5 MWh","Has aplicado el rendimiento a la salida."],["90 MWh","Omites las pérdidas."],["120 MWh","90/0,75 = 120."],["112,5 MWh","El 25 % se pierde sobre la entrada."]],
     ["¿Cuánto dura una batería de 24 MWh entregables a 8 MW constantes?",1,["192 horas","Debes dividir, no multiplicar."],["3 horas","24/8 = 3."],["8 horas","Es la cifra de potencia."],["0,33 horas","Has invertido el cociente."]]
   ],
-  fuentes: [["EIA · Utility-scale batteries and pumped storage","https://www.eia.gov/todayinenergy/detail.php?id=46756","Medición del rendimiento de ciclo de distintas tecnologías de almacenamiento."]]
+  fuentes: [
+    ["EIA · Utility-scale batteries and pumped storage","https://www.eia.gov/todayinenergy/detail.php?id=46756","Medición del rendimiento de ciclo de distintas tecnologías de almacenamiento."],
+    ["EIA · Energy storage for electricity generation", "https://www.eia.gov/energyexplained/electricity/energy-storage-for-electricity-generation.php", "Reconstruye el balance entre energía comprada y vendida. Calcula el diferencial necesario para cubrir las pérdidas de un ciclo."]
+  ]
 },
 {
   titulo: "Intensidad energética y descomposición de Kaya",
@@ -148,7 +160,10 @@ const temas=[
     ["El PIB real crece un 10 % y la energía cae un 1 %. ¿Qué ocurre con la energía por unidad de PIB?",1,["Cae un 11 %","La resta de tasas es aproximada."],["Cae un 10 %","0,99/1,10 = 0,90."],["Cae un 1 %","Omites el crecimiento del PIB."],["Sube un 9 %","Has multiplicado en lugar de dividir."]],
     ["Si el PIB sube un 4 % y las emisiones suben un 2 %, ¿qué se observa?",3,["Desacoplamiento absoluto","Las emisiones aumentan."],["Intensidad constante","Los factores de crecimiento difieren."],["Menor consumo energético","Se desconoce el contenido de carbono."],["Desacoplamiento relativo","Las emisiones crecen menos que el PIB."]]
   ],
-  fuentes: [["IPCC · AR5, grupo III, capítulo 5","https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_chapter5.pdf","Factores de cambio de las emisiones y descomposición de Kaya."]]
+  fuentes: [
+    ["IPCC · AR5, grupo III, capítulo 5","https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_chapter5.pdf","Factores de cambio de las emisiones y descomposición de Kaya."],
+    ["Our World in Data · Kaya identity, drivers of CO₂ emissions", "https://ourworldindata.org/grapher/kaya-identity-co2?country=~OWID_WRL&time=1960..latest", "Contrasta los factores de actividad e intensidad en el gráfico. Comprueba si el producto de los cambios relativos reproduce el cambio total."]
+  ]
 },
 {
   titulo: "Precio del carbono y derechos de emisión",
@@ -178,7 +193,10 @@ const temas=[
     ["Una planta emite 0,4 t/MWh y el permiso vale 75 €/t. ¿Qué coste añade?",0,["30 €/MWh","0,4 × 75 = 30."],["75 €/MWh","Presupones una tonelada por MWh."],["187,50 €/MWh","Has dividido por la intensidad."],["3 €/MWh","Has desplazado un decimal."]],
     ["En un sistema básico de derechos negociables con tope fijo, ¿qué determina el mercado?",2,["El volumen de derechos emitidos","El regulador establece la oferta total."],["El daño futuro exacto","La negociación no estima ese daño."],["El precio de los derechos","Se ajusta según oferta y demanda."],["El impuesto legal por tonelada","Ese es otro instrumento."]]
   ],
-  fuentes: [["Comisión Europea · About the EU ETS","https://climate.ec.europa.eu/areas-action/carbon-markets/about-eu-ets_en","Funcionamiento del límite de emisiones y del intercambio de derechos."]]
+  fuentes: [
+    ["Comisión Europea · About the EU ETS","https://climate.ec.europa.eu/areas-action/carbon-markets/about-eu-ets_en","Funcionamiento del límite de emisiones y del intercambio de derechos."],
+    ["ICAP · Flexibility Provisions", "https://icapcarbonaction.com/en/flexibility-provisions", "Compara la posibilidad de guardar derechos y la de usarlos anticipadamente. Señala qué restricción cambia el coste de emitir hoy."]
+  ]
 },
 {
   titulo: "Coste marginal de reducción y diseño de políticas",
@@ -208,7 +226,10 @@ const temas=[
     ["Reducir una tonelada adicional cuesta 20 € en A y 50 € en B. Con costes localmente constantes, ¿qué ahorra trasladar una tonelada de B a A?",3,["70 €","Has sumado ambos costes."],["20 €","Es el coste añadido en A."],["50 €","Es el coste evitado en B."],["30 €","El ahorro neto es 50 − 20."]],
     ["Si reducir q toneladas cuesta 3q² euros, ¿cuál es el coste marginal en q = 4?",1,["48 €/t","48 € es el coste total."],["24 €/t","La derivada es 6q."],["12 €/t","Es el coste medio."],["27 €/t","Es el incremento discreto de cuatro a cinco toneladas."]]
   ],
-  fuentes: [["US EPA · Tools of the Trade","https://www.epa.gov/sites/default/files/2016-03/documents/tools.pdf","Comercio de emisiones, costes de control y diseño de programas."]]
+  fuentes: [
+    ["US EPA · Tools of the Trade","https://www.epa.gov/sites/default/files/2016-03/documents/tools.pdf","Comercio de emisiones, costes de control y diseño de programas."],
+    ["Banco Mundial e ICAP · Emissions Trading in Practice", "https://documents.worldbank.org/curated/en/230501617685724056/pdf/Emissions-Trading-in-Practice-A-Handbook-on-Design-and-Implementation.pdf", "Compara una reducción uniforme con otra que iguala costes marginales. Mantén fijo el objetivo agregado para medir el ahorro."]
+  ]
 },
 {
   titulo: "Cuentas ambientales y huella de las importaciones",

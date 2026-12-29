@@ -9,7 +9,7 @@ export default ampliarSEC({
   tiempo: "4 h",
   nucleo:
     "La productividad por ocupado es una media de las productividades de las empresas ponderada por su empleo. La diferencia entre dos países puede deberse tanto a la productividad de cada grupo como al reparto del empleo entre grupos.",
-  requiere: "3.09 Crecimiento y productividad · 2.04 Tecnología y producción",
+  requiere: "2.04 Tecnología, función de producción y rendimientos a escala · 3.01 PIB, renta nacional y agregados macroeconómicos",
   abre: "10.02 Mercado de trabajo español · 10.07 Producción, VAB y PIB · 10.09 Coste laboral unitario",
   secciones: [
     {

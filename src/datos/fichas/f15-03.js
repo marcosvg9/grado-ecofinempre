@@ -9,7 +9,7 @@ export default ampliarSeries({
   tiempo: "4 h",
   nucleo:
     "El efecto de un día hábil adicional depende de la actividad. El calendario puede alterar una tasa intertrimestral incluso cuando la evolución subyacente es estable.",
-  requiere: "15.02 Pre-ajuste RegARIMA · 15.01 El flujo del ajuste estacional · 4.05 Regresión por MCO",
+  requiere: "15.01 El flujo del ajuste estacional: de la serie bruta a la publicada · 4.05 Regresión lineal simple y múltiple por MCO",
   abre: "15.04 Valores atípicos · 15.07 Diagnósticos de calidad · 15.11 Agregación directa e indirecta",
 
   secciones: [

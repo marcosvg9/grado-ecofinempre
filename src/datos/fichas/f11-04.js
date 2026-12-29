@@ -9,7 +9,7 @@ export default ampliarBases({
   tiempo: "5 h",
   nucleo:
     "No fue un accidente bursátil sino un colapso monetario y bancario que un banco central pasivo dejó ocurrir y que el compromiso con el oro impidió combatir. De ella salieron la macroeconomía moderna, la contabilidad nacional y la idea de que un gobierno responde del ciclo.",
-  requiere: "11.03 Guerras e hiperinflaciones · 3.04 Modelo keynesiano · 3.08 Política monetaria",
+  requiere: "11.02 La primera globalización y el patrón oro, 1870-1914 · 3.04 Modelo keynesiano de renta y multiplicadores · 3.07 Dinero, bancos y creación de liquidez",
   abre: "11.05 Bretton Woods · 11.08 Crisis financieras · 3.06 Oferta y demanda agregadas",
   secciones: [
     {

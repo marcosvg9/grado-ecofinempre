@@ -489,3 +489,17 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .barraEsfuerzo i { position:absolute; top:5px; height:17px; }
 .trayectoriaINE { margin:16px 0; font-size:14px; }
 .trayectoriaINE svg { display:block; width:100%; margin-top:12px; fill:currentColor; font:13px var(--mono); }
+
+.lecturaCampus .puntoPartida {
+  background:#eff5ef;
+  color:var(--tinta);
+  border:1px solid #cddfd6;
+  border-radius:12px;
+  padding:16px 20px;
+  margin:-12px 0 24px;
+  font:400 16px/1.55 var(--sans);
+}
+.puntoPartida summary {cursor:pointer;font-weight:600;color:var(--acento)}
+.puntoPartida details {background:white;border-radius:8px;padding:12px 16px}
+.puntoPartida ul {padding-left:20px;margin:0}
+.puntoPartida a {color:var(--acento);text-underline-offset:3px}

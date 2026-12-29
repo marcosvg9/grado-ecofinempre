@@ -9,7 +9,7 @@ export default ampliarSeries({
   tiempo: "4 h",
   nucleo:
     "La herramienta recomendada por Eurostat para el sistema estadístico europeo. Su valor no está en calcular más rápido sino en que cada especificación es una decisión documentada: entender qué delega cada una es entender qué se está dejando en manos del programa.",
-  requiere: "15.05 X-11 frente a SEATS · 15.02 Pre-ajuste RegARIMA · 15.03 Efectos de calendario",
+  requiere: "15.01 El flujo del ajuste estacional: de la serie bruta a la publicada · 15.03 Efectos de calendario: laborables, Semana Santa y año bisiesto · 15.04 Valores atípicos: escalón, impulso y cambio transitorio",
   abre: "15.07 Diagnósticos de calidad · 15.08 Política de revisiones · 15.09 Benchmarking",
 
   secciones: [

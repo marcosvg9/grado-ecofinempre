@@ -1,4 +1,5 @@
 import {readFileSync,writeFileSync} from "node:fs";
+import {puntosDePartida} from "../src/datos/puntoPartida.js";
 import {TEMAS,BLOQUES} from "../src/datos/temario.js";
 import {PRERREQUISITOS} from "../src/datos/grafo.js";
 import {cargarFicha} from "../src/datos/fichas/index.js";
@@ -36,10 +37,15 @@ const lineas=[
   "- "+filas.length+" fichas en "+BLOQUES.length+" bloques. Hay "+suma("abiertas")+" preguntas abiertas, "+suma("test")+" de test y "+casos.length+" casos de cálculo.",
   "- "+duplicados.length+" grupos de preguntas repetidas y "+iguales.length+" grupos de casos con los mismos datos y nombres de campos solicitados.",
   "- "+catalogoRetos(conexiones).length+" retos con solución razonada en el [cuaderno de errores]("+url+"refuerzo). Se abren desde "+propias.length+" fichas de "+new Set(propias.map(f=>f.bloque)).size+" bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.",
-  "","## Pendientes de lectura editorial","",
-  "- "+superiores.length+" fichas tienen "+superiores.reduce((n,f)=>n+f.bases.length,0)+" requisitos directos de nivel superior. En nivel 1 ocurre en "+superiores.filter(f=>f.n===1).length+" fichas. Para cada salto, comprobar si el alumno puede resolver el primer caso sin el tema avanzado. Si puede, valorar mover ese requisito a ampliación.",
-  "- "+filas.filter(f=>f.fuentes===1).length+" fichas tienen una sola entrada en el apartado de fuentes. Revisar primero si la réplica ya documenta la serie, la edición y el método. El recuento excluye las citas dentro de otros apartados.",
-  "- "+compartidos.length+" grupos comparten enunciado de cálculo. Comparar las operaciones y el razonamiento exigidos antes de retirar una actividad.","",
+  "","## Dificultad y fuentes","",
+  "- "+Object.keys(puntosDePartida).length+" comprobaciones iniciales con solución y "+Object.values(puntosDePartida).reduce((n,f)=>n+f.ampliaciones.length,0)+" enlaces opcionales para profundizar.",
+  superiores.length?"- Revisar los requisitos de nivel superior de "+superiores.length+" fichas.":"- Todos los requisitos directos son del mismo nivel o de un nivel inferior. La dificultad real se debe contrastar con alumnos.",
+  "- "+filas.filter(f=>f.fuentes>=2).length+" fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.",
+  "- "+compartidos.length+" grupos comparten enunciado de cálculo. La relación al final permite comparar los campos que se piden.","",
+  "## Comprobaciones antes de empezar","",
+  "Cada ficha incluye una pregunta breve y una solución que se puede desplegar. Los temas de la última columna son ampliaciones opcionales.","",
+  "| Ficha | Pregunta inicial | Ampliación |","|---|---|---|",
+  ...Object.entries(puntosDePartida).map(([c,f])=>"| "+enlace(c)+" | "+f.pregunta+" | "+f.ampliaciones.map(enlace).join(", ")+" |"),"",
   "## Inventario por bloque","",
   "La columna «Nivel superior» indica los requisitos que superan la dificultad declarada. El código de la última columna identifica la ficha con la que se plantea la aplicación final. El enlace abre el reto con solución específica.",""
 ];

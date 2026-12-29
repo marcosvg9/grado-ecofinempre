@@ -1,3 +1,5 @@
+import {puntosDePartida} from "../datos/puntoPartida.js";
+import {temasPorCodigo} from "../conexiones.js";
 import {episodios} from "../multimedia.js";
 import {Icono} from "./Navegacion.jsx";
 import {Conexiones} from "./Refuerzo.jsx";
@@ -8,6 +10,23 @@ import BloqueContenido, { enLinea } from "./secciones.jsx";
 import { porId } from "../practica.js";
 import { NIVELES,TEMAS } from "../datos/temario.js";
 const TEMAS_AVANZADOS=new Set(TEMAS.filter(t=>t.area==="avance").map(t=>t.codigo));
+
+function PuntoPartida({codigo}){
+  const paso=puntosDePartida[codigo];
+  if(!paso)return null;
+  return <details className="puntoPartida">
+    <summary>Antes de empezar · Comprueba tu base</summary>
+    <p>{paso.pregunta}</p>
+    <details>
+      <summary>Ver solución razonada</summary>
+      <p>{paso.solucion}</p>
+    </details>
+    <p><strong>Para profundizar después.</strong> {paso.uso}</p>
+    <ul>{paso.ampliaciones.map(c=><li key={c}><a href={"#/ficha/"+c}>
+      {c} · {temasPorCodigo.get(c).t}
+    </a></li>)}</ul>
+  </details>;
+}
 
 export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
   const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
@@ -70,6 +89,7 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
         </p>
       )}
 
+      <PuntoPartida codigo={ficha.codigo} key={ficha.codigo}/>
       {["3.11","3.15","12.09","13.10","18.01","18.04","18.09"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/fiscal"><span>Proyecto profesional 08</span><b>Política fiscal →</b></a>}
       {["3.16","7.02","8.10","28.02","28.03","28.05"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/vivienda"><span>Proyecto profesional 09</span><b>Crisis inmobiliaria →</b></a>}
       {["10.02","10.15","21.05","31.01","31.02","31.05","31.06","31.10"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/registros"><span>Proyecto profesional 10</span><b>Registros y encuestas →</b></a>}

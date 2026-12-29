@@ -9,7 +9,7 @@ export default ampliarSeries({
   tiempo: "4 h",
   nucleo:
     "Los tres métodos clásicos producen previsiones coherentes y comparten un defecto: cada uno tira a la basura buena parte de la información disponible. Verlos como casos particulares de una misma familia deja claro exactamente cuánta.",
-  requiere: "16.02 Coherencia y la matriz de sumas · 16.01 Estructuras jerárquicas · 4.05 Regresión por MCO",
+  requiere: "16.01 Estructuras jerárquicas y agrupadas · 4.05 Regresión lineal simple y múltiple por MCO",
   abre: "16.04 Combinación óptima y MinT · 16.08 Evaluación de previsiones · 16.10 Herramientas y práctica",
 
   secciones: [

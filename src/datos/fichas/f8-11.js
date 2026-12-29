@@ -9,7 +9,7 @@ export default ampliarFinanzas({
   tiempo: "4 h",
   nucleo:
     "El fondo es el vehículo por el que la mayoría accede a los mercados, y su variable decisiva no es la rentabilidad que promete sino la comisión que cobra. La rentabilidad es incierta; la comisión es segura, se cobra sobre el patrimonio y no sobre la ganancia, y se acumula durante décadas.",
-  requiere: "8.01 Sistema financiero · 8.05 Riesgo y diversificación · 7.01 Valor temporal del dinero",
+  requiere: "8.01 Sistema financiero: intermediarios, mercados e instrumentos · 7.01 Valor temporal del dinero: capitalización y descuento",
   abre: "8.07 Eficiencia de mercados · 8.10 Gestión de riesgos · 10.04 Gasto público y pensiones",
 
   secciones: [

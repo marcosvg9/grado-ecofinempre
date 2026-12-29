@@ -9,8 +9,8 @@ export default ampliarBases({
   tiempo: "5 h",
   nucleo:
     "Un siglo largo de divergencia, quince años de convergencia acelerada al abrirse la economía, y después un país que se acerca a Europa a trompicones. La historia económica española es, en buena medida, la historia de cuándo decidió dejar de estar cerrada.",
-  requiere: "11.05 Bretton Woods · 11.06 El giro de los ochenta · 10.01 Estructura productiva española",
-  abre: "10.01 Estructura productiva · 10.02 Mercado de trabajo · 11.10 Divergencia y convergencia",
+  requiere: "11.05 Bretton Woods y la edad de oro, 1945-1973 · 10.01 Estructura productiva y especialización de la economía española",
+  abre: "10.02 Mercado de trabajo · 11.10 Divergencia y convergencia",
   secciones: [
     {
       titulo: "Desarrollo",

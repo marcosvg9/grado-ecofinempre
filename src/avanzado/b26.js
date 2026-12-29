@@ -29,7 +29,8 @@ const temas=[
     ["Si la solución libre para A es 1,2 y se prohíben cortos, ¿qué peso minimiza la varianza?",0,["100 %","Es el extremo factible más cercano al mínimo libre."],["120 %","Obliga a financiar un peso negativo de B."],["80 %","Reflejar el exceso no minimiza la función."],["50 %","El reparto uniforme ignora el mínimo calculado."]]
   ],
   fuentes: [
-    ["Eric Zivot · Portfolios of Two Risky Assets","https://bookdown.org/compfinezbook/introcompfinr/Portfolios-of-Two-Risky-Assets.html","Varianza de cartera, covarianza y pesos."]
+    ["Eric Zivot · Portfolios of Two Risky Assets","https://bookdown.org/compfinezbook/introcompfinr/Portfolios-of-Two-Risky-Assets.html","Varianza de cartera, covarianza y pesos."],
+    ["MOSEK · Portfolio Optimization Cookbook, media y varianza", "https://docs.mosek.com/MOSEKPortfolioCookbook-a4paper.pdf", "Escribe las restricciones de la cartera y compara el mínimo sin límites con el obtenido cuando la banda de pesos se vuelve vinculante."]
   ]
 },
 {
@@ -61,7 +62,8 @@ const temas=[
     ["¿Qué implica una contribución de −1 punto si la volatilidad total es del 7 %?",3,["El resto aporta 6 puntos","Descuenta dos veces la cobertura."],["La varianza es negativa","El signo de una contribución no fija el de la varianza."],["Los pesos suman menos de uno","La covarianza permite aportaciones negativas incluso con pesos positivos."],["El resto aporta 8 puntos","8 − 1 = 7 por aditividad de Euler."]]
   ],
   fuentes: [
-    ["Eric Zivot · Portfolio Risk Budgeting","https://bookdown.org/compfinezbook/introcompfinr/Risk-Budgeting.html","Derivadas, contribuciones y presupuestos de riesgo."]
+    ["Eric Zivot · Portfolio Risk Budgeting","https://bookdown.org/compfinezbook/introcompfinr/Risk-Budgeting.html","Derivadas, contribuciones y presupuestos de riesgo."],
+    ["MOSEK · Portfolio Optimization Cookbook, presupuestos de riesgo", "https://docs.mosek.com/MOSEKPortfolioCookbook-a4paper.pdf", "Comprueba que las contribuciones de Euler suman la volatilidad. Distingue la derivada parcial del cambio al financiar un activo vendiendo otro."]
   ]
 },
 {
@@ -158,7 +160,8 @@ const temas=[
     ["¿Qué residuo usarías para buscar agrupación de volatilidad pendiente?",0,["El cuadrado del residuo estandarizado","Permite detectar estructura restante en el segundo momento."],["El precio de cierre","Está en niveles y conserva la tendencia del activo."],["La media incondicional","Es una constante."],["La varianza pronosticada sin comparar con datos","No mide el error de especificación restante."]]
   ],
   fuentes: [
-    ["Financial Risk Forecasting · Univariate Volatility Models","https://financialriskforecasting.com/seminars/pdf/6.pdf","Estimación y diagnóstico de volatilidad condicional."]
+    ["Financial Risk Forecasting · Univariate Volatility Models","https://financialriskforecasting.com/seminars/pdf/6.pdf","Estimación y diagnóstico de volatilidad condicional."],
+    ["Arch · Forecasting", "https://arch.readthedocs.io/en/stable/univariate/forecasting.html", "Compara una previsión de varianza a un día con la secuencia de previsiones a varios días. Identifica cuándo es válido sumarlas."]
   ]
 },
 {
@@ -190,7 +193,8 @@ const temas=[
     ["Si los pagos difieren en 15 € y los precios finales en 60 €, ¿cuál es la delta de réplica?",2,["4 acciones","Invierte el cociente."],["15 acciones","Toma la diferencia de pagos como cantidad."],["0,25 acciones","15/60 = 0,25."],["0,75 acciones","No se calcula como complemento de la delta."]]
   ],
   fuentes: [
-    ["Pricing and Hedging Derivative Securities · Binomial and Trinomial Models","https://book.derivative-securities.org/Chapter_BinomialModel.html","Réplica, inducción hacia atrás y valoración sin arbitraje."]
+    ["Pricing and Hedging Derivative Securities · Binomial and Trinomial Models","https://book.derivative-securities.org/Chapter_BinomialModel.html","Réplica, inducción hacia atrás y valoración sin arbitraje."],
+    ["MIT OpenCourseWare · Analytics of Finance, lección 1", "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf", "Construye los pagos por estado, descuéntalos en cada nodo y explica cuándo habría que comparar continuación y ejercicio inmediato."]
   ]
 },
 {
@@ -222,7 +226,8 @@ const temas=[
     ["¿Qué operación compensa una gamma de +5 si cada opción auxiliar tiene gamma +0,1?",1,["Comprar 50 opciones","Aumenta la gamma."],["Vender 50 opciones","−50 × 0,1 = −5."],["Vender cinco acciones","Las acciones tienen gamma cero."],["Comprar cinco opciones","Añade 0,5 de gamma."]]
   ],
   fuentes: [
-    ["Pricing and Hedging Derivative Securities · The Black-Scholes Formula","https://book.derivative-securities.org/Chapter_BlackScholes.html","Sensibilidades y cobertura de opciones."]
+    ["Pricing and Hedging Derivative Securities · The Black-Scholes Formula","https://book.derivative-securities.org/Chapter_BlackScholes.html","Sensibilidades y cobertura de opciones."],
+    ["Options Industry Council · Understanding Options Greeks", "https://www.optionseducation.org/advancedconcepts/understanding-options-greeks", "Aísla el efecto local de delta y gamma. Explica qué parte de la variación de la prima queda tras una cobertura lineal discreta."]
   ]
 },
 {
@@ -254,7 +259,8 @@ const temas=[
     ["Buscas la volatilidad implícita por bisección. El precio crece con la volatilidad y en el punto medio supera la prima observada. ¿Qué haces?",3,["Elevar el extremo inferior al punto medio","Excluiría la raíz."],["Aumentar los dos extremos por igual","Alejaría el intervalo del objetivo."],["Tomar la volatilidad media como definitiva","No se ha comprobado la tolerancia."],["Reducir el extremo superior al punto medio","La raíz queda en la mitad inferior."]]
   ],
   fuentes: [
-    ["Pricing and Hedging Derivative Securities · The Black-Scholes Formula","https://book.derivative-securities.org/Chapter_BlackScholes.html","Inversión del precio y volatilidad implícita."]
+    ["Pricing and Hedging Derivative Securities · The Black-Scholes Formula","https://book.derivative-securities.org/Chapter_BlackScholes.html","Inversión del precio y volatilidad implícita."],
+    ["SciPy · optimize.bisect", "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.bisect.html", "Convierte la prima observada en una ecuación de raíz. Comprueba los signos en los extremos y distingue tolerancia numérica de horquilla de mercado."]
   ]
 },
 {
@@ -286,7 +292,8 @@ const temas=[
     ["Si multiplicas por nueve las parejas independientes manteniendo su varianza, ¿qué pasa con el error estándar?",0,["Se divide por tres","La raíz de nueve es tres."],["Se divide por nueve","Esa es la reducción de la varianza de la media."],["Se multiplica por tres","Invierte el efecto del tamaño muestral."],["Permanece constante","Confunde la media con una única pareja."]]
   ],
   fuentes: [
-    ["Pricing and Hedging Derivative Securities · Monte Carlo Methods","https://book.derivative-securities.org/Chapter_MonteCarlo.html","Simulación neutral al riesgo, error y variables antitéticas."]
+    ["Pricing and Hedging Derivative Securities · Monte Carlo Methods","https://book.derivative-securities.org/Chapter_MonteCarlo.html","Simulación neutral al riesgo, error y variables antitéticas."],
+    ["MIT OpenCourseWare · Analytics of Finance, lección 3", "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/4fa033082ff5ee58722a67fe81f0dce7_MIT15_450F10_lec03.pdf", "Compara técnicas de reducción de varianza manteniendo fijo el número de evaluaciones. Comprueba cuál es la unidad independiente para el error estándar."]
   ]
 },
 {
@@ -318,7 +325,8 @@ const temas=[
     ["Con valor de reemplazo de 70 y garantía de 90, ¿qué exposición positiva queda?",2,["−20","Falta truncar la exposición."],["70","Ignora la garantía."],["0","El máximo entre −20 y cero vale cero."],["20","Toma el valor absoluto del exceso."]]
   ],
   fuentes: [
-    ["Banco de Pagos Internacionales · Market risk terminology","https://www.bis.org/committees/bcbs/basel-framework/standard/mar/10/inforce/2022-01-01/published/2019-12-15","Ajuste de valoración crediticia y riesgo de variación del CVA."]
+    ["Banco de Pagos Internacionales · Market risk terminology","https://www.bis.org/committees/bcbs/basel-framework/standard/mar/10/inforce/2022-01-01/published/2019-12-15","Ajuste de valoración crediticia y riesgo de variación del CVA."],
+    ["Banco de Pagos Internacionales · Guidelines on counterparty credit risk management", "https://www.bis.org/publications/fsi-insight-guidelines-counterparty-credit-risk-management-executive-summary", "Explica por qué la exposición puede crecer precisamente cuando empeora la solvencia de la contraparte. Revisa el supuesto de independencia del ejemplo."]
   ]
 }
 ];

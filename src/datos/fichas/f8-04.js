@@ -9,7 +9,7 @@ export default ampliarFinanzas({
   tiempo: "5 h",
   nucleo:
     "Una acción vale el valor actual de lo que devolverá a su propietario. Los múltiplos son atajos a ese cálculo, y descomponerlos revela que un PER solo es alto o bajo en relación con el crecimiento, el riesgo y la rentabilidad del capital de la empresa concreta.",
-  requiere: "7.09 Valoración de empresas · 7.07 Política de dividendos · 7.02 Rentas",
+  requiere: "7.02 Rentas, préstamos y cuadros de amortización · 5.10 Cuentas anuales: balance, PyG, ECPN, EFE y memoria",
   abre: "8.06 CAPM y beta · 8.07 Eficiencia de mercados",
   secciones: [
     {
@@ -138,7 +138,7 @@ export default ampliarFinanzas({
             "Ese aumento **no es ahorro ni renta**: se registra en la **cuenta de revalorización**, fuera de las operaciones. Es una de las distinciones que más se confunden en el debate público, donde una subida de la bolsa se presenta a veces como enriquecimiento equivalente a una mejora de la renta.",
             "La consecuencia es que la **riqueza financiera de los hogares** es mucho más volátil que su renta disponible, y su evolución trimestral está dominada por efectos de valoración más que por flujos de ahorro.",
             "Existe además un **efecto riqueza** sobre el consumo: variaciones del valor de los activos alteran las decisiones de gasto de los hogares aunque su renta no cambie. Es un canal reconocido en el análisis macroeconómico y una de las razones por las que las cuentas de patrimonio importan para entender el consumo.",
-            "Y como se vio en la ficha 7.09, cuando las participaciones **no cotizan** hay que estimar su valor, habitualmente aplicando múltiplos de cotizadas comparables. La técnica de esta ficha se convierte allí en método estadístico.",
+            "Como se explica en la ficha 7.09, cuando las participaciones **no cotizan** hay que estimar su valor, habitualmente aplicando múltiplos de cotizadas comparables. La técnica de esta ficha se convierte allí en método estadístico.",
           ],
           cierre:
             "La distinción entre transacción y revalorización es el punto clave: comprar acciones es una operación financiera, que suban de precio no lo es. Ambas cambian la riqueza y solo la primera pasa por la cuenta financiera.",

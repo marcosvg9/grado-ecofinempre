@@ -9,7 +9,7 @@ export default ampliarDerecho({
   tiempo: "4 h",
   nucleo:
     "La LOFCA limita la coincidencia de hechos imponibles de los tributos propios autonómicos con los estatales y locales. Para entender la autonomía fiscal hay que distinguir la titularidad del tributo, el rendimiento cedido y las competencias normativas.",
-  requiere: "17.01 El tributo · 17.03 IRPF II",
+  requiere: "17.01 El tributo: elementos, clases y aplicación",
   abre: "18.05 Presupuestos autonómicos y locales · 18.06 Financiación autonómica · 18.07 Haciendas locales",
   secciones: [
     {

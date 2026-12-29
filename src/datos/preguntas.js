@@ -9468,7 +9468,7 @@ export default [
   "nivel": 3,
   "titulo": "El flujo del ajuste estacional: de la serie bruta a la publicada",
   "q": "La serie bruta crece un 27,4 % en un trimestre y la ajustada un 0,3 %. ¿Cuál es correcta?",
-  "a": "Las dos, porque miden cosas distintas. La bruta describe lo que efectivamente ocurrió, incluida la campaña de fin de año que ocurre todos los años. La ajustada describe cuánto de ese movimiento excede a lo que era esperable por el calendario, y es la única que permite comparar trimestres consecutivos. Para la interanual la bruta sí es informativa, porque compara el mismo trimestre de dos años."
+  "a": "Las dos tasas son compatibles. El 27,4 % incluye la pauta recurrente de fin de año. El 0,3 % describe la variación una vez retirados los efectos especificados. Incluso en la comparación interanual bruta puede influir un calendario distinto."
  },
  {
   "id": "15.01#3",
@@ -9477,7 +9477,7 @@ export default [
   "nivel": 3,
   "titulo": "El flujo del ajuste estacional: de la serie bruta a la publicada",
   "q": "¿Por qué la tendencia estimada por media móvil no cubre los primeros ni los últimos trimestres?",
-  "a": "Porque una media móvil centrada de cuatro términos necesita dos observaciones a cada lado, así que pierde dos puntos al principio y dos al final. Como el dato interesante es justamente el último, el pre-ajuste resuelve el problema estimando un modelo ARIMA y extendiendo la serie con predicciones, de modo que los filtros dispongan de observaciones a ambos lados incluso en el extremo."
+  "a": "La media móvil centrada 2 × 4 necesita dos observaciones a cada lado. En el ejercicio se pierden dos puntos al principio y dos al final. Para estimar el extremo podrían usarse predicciones o filtros asimétricos. Compara sus revisiones al recibir datos reales."
  },
  {
   "id": "15.01#4",
@@ -9517,19 +9517,19 @@ export default [
   "nivel": 3,
   "titulo": "El flujo del ajuste estacional: de la serie bruta a la publicada",
   "q": "¿Elimina el ajuste estacional los efectos de calendario?",
-  "a": "**No: es otra corrección, que depende de los días laborables.** Son dos correcciones distintas, y la de calendario depende de cuántos días laborables tenga cada periodo concreto. Un trimestre con dos días laborables más produce más, y eso no es estacionalidad: es aritmética del calendario de ese año.",
+  "a": "**Solo si se incorpora también la corrección de los efectos de calendario pertinentes.** Comprueba qué efectos se han estimado y retirado. Un día laborable adicional puede cambiar la producción industrial y tener un efecto distinto en el ocio.",
   "opciones": [
    "No: los efectos de calendario se corrigen únicamente en las series mensuales",
    "Sí, salvo la Semana Santa, que se corrige aparte por ser móvil",
    "Sí: la Semana Santa y los días laborables forman parte de la estacionalidad",
-   "No: es otra corrección, que depende de los días laborables"
+   "Solo si se incorpora también la corrección de los efectos de calendario pertinentes"
   ],
   "correcta": 3,
   "porque": [
-   "Se corrigen en trimestrales y mensuales por igual.",
+   "Las series trimestrales también pueden estar afectadas por el calendario.",
    "La Semana Santa es el caso más visible de efecto de calendario, y no el único: los días laborables y el año bisiesto también lo son.",
-   "La estacionalidad es el patrón que se repite cada año; el calendario varía de un año a otro sin patrón fijo.",
-   "Son dos correcciones distintas, y la de calendario depende de cuántos días laborables tenga cada periodo concreto. Un trimestre con dos días laborables más produce más, y eso no es estacionalidad: es aritmética del calendario de ese año."
+   "El patrón estacional regular y los cambios de composición del calendario pueden requerir tratamientos distintos.",
+   "Comprueba qué efectos se han estimado y retirado. Un día laborable adicional puede cambiar la producción industrial y tener un efecto distinto en el ocio."
   ]
  },
  {

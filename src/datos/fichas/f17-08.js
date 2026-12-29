@@ -9,7 +9,7 @@ export default ampliarDerecho({
   tiempo: "4 h",
   nucleo:
     "Los impuestos especiales gravan consumos concretos y pueden combinar fines recaudatorios y correctores. Para evaluar si reducen un daño hay que comparar el consumo observado con el que habría sin el impuesto.",
-  requiere: "17.05 IVA I · 10.05 Imposición óptima",
+  requiere: "17.05 IVA I: hecho imponible, devengo y base imponible",
   abre: "17.09 Imposición autonómica y local · 18.04 Reglas fiscales",
   secciones: [
     {
