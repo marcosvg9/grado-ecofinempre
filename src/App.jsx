@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+const Evidencias=React.lazy(()=>import("./componentes/Evidencias.jsx"));
 const Estudios=React.lazy(()=>import("./componentes/Estudios.jsx"));
 const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
 const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
@@ -269,6 +270,12 @@ export default function App() {
       </div>}
       {ruta.vista==="recorridos"&&<React.Suspense fallback={<p role="status">Abriendo recorrido…</p>}>
         <Recorridos id={ruta.id} registros={estado.recorridos} guardar={guardarRecorrido}/>
+      </React.Suspense>}
+      {ruta.vista==="evidencias"&&<React.Suspense fallback={<p role="status">Abriendo la carpeta…</p>}>
+        <Evidencias estado={estado} guardar={carpeta=>{
+          const ms=Date.now();
+          setEstado(prev=>conFecha({...prev,carpeta},"carpeta",ms));
+        }}/>
       </React.Suspense>}
       {ruta.vista==="trabajos"&&<Trabajos estado={estado} exportar={()=>exportarProgreso(estado)}/>}
       {enCurso&&ruta.vista!=="examen"&&<div className="recordatorioEx"><a href={verIntento(enCurso)}>Continuar examen en curso →</a>{enCurso.limite>0&&" · El reloj sigue en marcha"}</div>}

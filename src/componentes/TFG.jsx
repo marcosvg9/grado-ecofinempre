@@ -7,6 +7,7 @@ import {alDia,calendario,clases,defendido,entregar,escalas,exportarTFG,fechaES,f
 import {Descargar} from "./Controles.jsx";
 import {Replica} from "./Seminario.jsx";
 import Oral from "./Oral.jsx";
+import {Fuentes,Historial,Registro,Revision} from "./CalidadTFG.jsx";
 import "./tfg.css";
 
 const raiz="#/laboratorio/tfg";
@@ -63,8 +64,8 @@ function Evidencia({id,c,t,guardar,ambos}){
     <strong>{c.fuente}</strong>
     <div className="enlacesCaso">{c.fuentes.map(([titulo,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{titulo} ↗</a>)}</div>
     <p>{c.metodo}</p>
-    <p>Escribe tu hipótesis antes de abrir los resultados. Anota qué cambio te haría reconsiderarla.</p>
-    <details><summary>Comparar resultados y descargar los programas</summary>
+    <Registro t={t} guardar={guardar}/>
+    {t.apertura&&<div><h3>Comparar resultados y descargar los programas</h3>
       <div className="tablaLab" tabIndex={0}><table>
         <caption>Comparación de especificaciones</caption>
         <thead><tr><th>Indicador</th>{c.opciones.map(o=><th key={o}>{o}</th>)}</tr></thead>
@@ -81,7 +82,7 @@ function Evidencia({id,c,t,guardar,ambos}){
       <Descargar nombre={nombre+"-resultados"} filas={a.tabla}>Descargar resultados seleccionados ↓</Descargar>
       <p>El CSV de datos contiene la muestra original. El código aplica la selección y calcula los indicadores de arriba en el mismo orden.</p>
       <Replica nombre={nombre} archivos={a.archivos} bloque={null}/>
-    </details>
+    </div>}
     <a href={c.enlace[0]}>{c.enlace[1]} →</a>
     {id==="pib"&&<div className="enlacesCaso"><a href="#/laboratorio/investigacion/pib">Consultar el archivo por fechas →</a><a href="#/multimedia/15.08">Ensayar el caso de revisiones →</a></div>}
   </section>;
@@ -97,7 +98,8 @@ function Tribunal({c,t,editar}){
     <Oral key={i} visible bloquear={bloquear} ficha={{pregunta}} tribunal={fin=>editar("orales",i,fin)}/>
     <label htmlFor="respuestaTFG">Respuesta escrita o notas del turno de {clases[i].toLowerCase()}</label>
     <textarea id="respuestaTFG" rows={4} maxLength={1500} value={t.replicas[i]} onChange={e=>editar("replicas",i,e.target.value)}/>
-    {defendido(t,i)&&<details key={i}><summary>Contrastar con la respuesta de referencia</summary><p>{respuesta}</p></details>}
+    {defendido(t,i)&&!t.apertura&&<button className="botonMini" onClick={()=>saltar("evidencia")}>Abre los resultados antes de contrastar la respuesta ↑</button>}
+    {defendido(t,i)&&t.apertura&&<details key={i}><summary>Contrastar con la respuesta de referencia</summary><p>{respuesta}</p></details>}
     <p role="status">{clases.filter((_,j)=>defendido(t,j)).length} de 3 preguntas respondidas{t.orales[i]?" · Exposición completada":""}</p>
   </div>;
 }
@@ -114,7 +116,7 @@ function Cuaderno({id,c,t,guardar}){
   const editar=(campo,i,x)=>guardar(modificar(t,campo,i,x));
   const ambos=useMemo(()=>[analizar(id),analizar(id,true)],[id]);
   const nota=puntuacion(t);
-  const memoria=exportarTFG(c,t,ambos);
+  const memoria=t.apertura?exportarTFG(c,t,ambos):"";
   const siguiente=hitos.findIndex((_,i)=>!alDia(t,i));
   return <>
     <p className="eyebrow">TFG {c.num} · {c.area}</p>
@@ -126,10 +128,12 @@ function Cuaderno({id,c,t,guardar}){
     </div>
     <Plan t={t} guardar={guardar}/>
     <h2>Cuaderno de investigación</h2>
-    <p>Los borradores se conservan en este navegador. Al entregar guardas una copia local de ese apartado. Una nueva entrega del mismo apartado sustituye la anterior. La memoria descargable incluye las dos especificaciones y tus respuestas.</p>
+    <p>Los borradores se conservan en este navegador. Al entregar guardas una copia local de ese apartado. La memoria privada incluye las dos especificaciones, los borradores y tus respuestas.</p>
+    <Historial t={t} guardar={guardar}/>
     {hitos.map((h,i)=>{
       const e=t.entregas[i],listo=alDia(t,i);
       return <React.Fragment key={i}>
+        {i===2&&<Fuentes {...{t,guardar,c}}/>}
         {i===1&&<Evidencia {...{id,c,t,guardar,ambos}}/>}
         <section className="mmPapel" id={"hito"+i} tabIndex={-1}>
           <div className="mmFila"><h2><label htmlFor={"tfg"+i}>{i+1}. {h}</label></h2><b>{pesos[i]} puntos</b></div>
@@ -153,9 +157,10 @@ function Cuaderno({id,c,t,guardar}){
           <option value="">{alDia(t,i)?"Valorar":"Sin entregar"}</option>{escalas.map((s,j)=><option key={s} value={j}>{j} · {s}</option>)}
         </select></div>)}
       <p role="status">{nota===null?realizadas(t)+" de 6 entregas al día · "+t.rubrica.filter(n=>n!==null).length+" criterios valorados":"Nota orientativa · "+fmt(nota)+"/100"}</p>
-      <div className="mmFila"><a className="boton" download={"Memoria-TFG-"+id+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(memoria.toWellFormed?.()??memoria)}>Descargar memoria y rúbrica ↓</a>
+      <div className="mmFila">{t.apertura?<a className="boton" download={"Memoria-TFG-"+id+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(memoria.toWellFormed?.()??memoria)}>Descargar memoria y rúbrica ↓</a>:<button className="botonMini" onClick={()=>saltar("evidencia")}>Abre los resultados para descargar la memoria ↑</button>}
         <a href="#/ajustes">Exportar progreso →</a></div>
     </section>
+    <Revision {...{id,c,t,guardar,ambos}}/>
   </>;
 }
 

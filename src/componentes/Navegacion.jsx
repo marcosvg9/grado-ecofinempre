@@ -39,8 +39,8 @@ const menu=[
 ];
 export default function Navegacion({ruta,estudiados,vencidas}){
   const [abierto,mostrar]=useState(false),toggle=useRef(null);
-  const seccion=({plan:"",temario:"plan",bloque:"plan",ficha:"plan",itinerario:"ruta",desarrollo:"examen"})[ruta.vista]??(ruta.vista==="laboratorio"&&ruta.id?.startsWith("datos")?"laboratorio/datos":ruta.vista);
-  const nombre=ruta.tema?"Reto entre asignaturas":ruta.vista==="ajustes"?"Preferencias":ruta.vista==="desarrollo"?"Examen de desarrollo":menu.flatMap(([k,v])=>v).find(([,t,u])=>u===seccion)?.[1]||"Búsqueda";
+  const seccion=({evidencias:"trabajos",plan:"",temario:"plan",bloque:"plan",ficha:"plan",itinerario:"ruta",desarrollo:"examen"})[ruta.vista]??(ruta.vista==="laboratorio"&&ruta.id?.startsWith("datos")?"laboratorio/datos":ruta.vista);
+  const nombre=ruta.vista==="evidencias"?"Carpeta de evidencias":ruta.tema?"Reto entre asignaturas":ruta.vista==="ajustes"?"Preferencias":ruta.vista==="desarrollo"?"Examen de desarrollo":menu.flatMap(([k,v])=>v).find(([,t,u])=>u===seccion)?.[1]||"Búsqueda";
   const hechos=TEMAS.filter(t=>estudiados[t.codigo]).length;
   useEffect(()=>{
     mostrar(false);

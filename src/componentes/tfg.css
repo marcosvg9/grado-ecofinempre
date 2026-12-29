@@ -33,3 +33,11 @@
  .tfg .mmFila h2{font-size:23px}
  .tfg textarea,.tfg select,.tfg input{font-size:16px}
 }
+
+.tfgRegistro,.tfgHistorial{background:#edf4ef;border-radius:12px;padding:18px;margin:18px 0}
+.tfgRegistro .botonMini{margin-right:12px}
+.tfgHistorial details{padding:10px 0;border-top:1px solid var(--linea)}
+.tfgFuentes fieldset{border:1px solid var(--linea);border-radius:12px;min-width:0;margin:18px 0;padding:16px}
+.tfgFuentes label{display:block;margin:10px 0}
+.tfgFuentes :is(input,textarea,select){display:block;font:inherit;width:100%;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #acbfb7;border-radius:8px;background:white;color:var(--tinta)}
+.tfgFuentes :is(button,a),.tfgHistorial,.tfgRegistro{overflow-wrap:anywhere;white-space:normal}

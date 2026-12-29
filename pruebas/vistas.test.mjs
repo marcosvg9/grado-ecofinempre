@@ -1,3 +1,4 @@
+import {proyecto} from "../src/tfg.js";
 import {nuevoEnsayo} from "../src/notasEdiciones.js";
 import {empezar,blanco} from "../src/recorridos.js";
 import {casosRecorridos} from "../src/casosRecorridos.js";
@@ -24,11 +25,11 @@ import {cargarFicha} from "../src/datos/fichas/index.js";
 test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y todas las fichas",async t=>{
   const dir=await mkdtemp(resolve(".prueba-"));
   t.after(()=>rm(dir,{recursive:true,force:true}));
-  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos","Recorridos","Ediciones","TallerSQL"];
+  const nombres=["Plan","Bloque","Ficha","Laboratorio","Itinerarios","Ruta","Examen","Progreso","Inicio","EvaluacionGuiada","Navegacion","Refuerzo","Competencias","Multimedia","Simulaciones","Investigacion","TFG","Trabajos","Buscador","Proyectos","Recorridos","Ediciones","TallerSQL","Evidencias"];
   const input=Object.fromEntries(nombres.map(n=>[n,resolve("src/componentes/"+n+".jsx")]));
   await build({configFile:false,logLevel:"error",build:{ssr:true,outDir:dir,rollupOptions:{input,output:{entryFileNames:"[name].mjs"}}}});
   const vista=async nombre=>(await import(pathToFileURL(join(dir,nombre+".mjs")))).default;
-  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos,Recorridos,Ediciones,TallerSQL]=await Promise.all(nombres.map(vista));
+  const [Plan,Bloque,Ficha,Laboratorio,Itinerarios,Ruta,Examen,Progreso,Inicio,EvaluacionGuiada,Navegacion,Refuerzo,Competencias,Multimedia,Simulaciones,Investigacion,TFG,Trabajos,Buscador,Proyectos,Recorridos,Ediciones,TallerSQL,Evidencias]=await Promise.all(nombres.map(vista));
   const props={historial:{},estudiados:{},repaso:{}};
   const render=(componente,datos)=>renderToStaticMarkup(h(componente,{...props,...datos}));
   for(const [id,casos] of Object.entries(casosRecorridos)){
@@ -88,10 +89,19 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(TFG,{id:"pib"}),/pasado del PIB/);
   for(const id of ["pib","rentas","formacion","cartera"]){
     assert.ok(render(TFG,{}).includes("#/laboratorio/tfg/"+id));
-    const s=render(TFG,{id});
+    const cerrado=render(TFG,{id});
+    assert.ok(cerrado.includes("Registrar hipótesis")&&!cerrado.includes("-principal.py")&&!cerrado.includes("Memoria-TFG-"));
+    const s=render(TFG,{id,trabajos:{[id]:{...proyecto(id),apertura:1000}}});
     for(const texto of ["Fecha de inicio","Empezar hoy","Defensa ante el tribunal","Solo cronómetro","Descargar memoria","-principal.py","-principal.R","-principal.csv","Autoevaluación sobre 100"])assert.ok(s.includes(texto),texto);
     assert.ok(!s.includes("Contrastar con la respuesta de referencia"));
   }
+  assert.ok(render(Evidencias,{estado:{}}).includes("Carpeta de evidencias"));
+  assert.ok(render(Trabajos,{estado:{}}).includes("#/evidencias"));
+  const {Portada}=await import(pathToFileURL(join(dir,"Evidencias.mjs")));
+  const pieza={titulo:"Mi resultado",incluir:true,anexo:"rentas",pregunta:"Pregunta",datos:"Fuente",metodo:"Media",tabla:"Rama;Dato (pp)\nIndustria;1,1",conclusion:"Sube",sensibilidad:"Acortar serie",limite:"Redondeo"};
+  const entrega=render(Portada,{c:{titulo:"Memoria",autor:"",piezas:[pieza,{...pieza,incluir:false,titulo:"PRIVADO"}]}});
+  for(const s of ["Imprimir o guardar PDF","Tabla-1.csv","TFG-rentas-alternativa.R","TFG-rentas-principal.py","Protocolo-rentas.txt","Industria"])assert.ok(entrega.includes(s),s);
+  assert.ok(!entrega.includes("PRIVADO"));
   const portada=render(Inicio,{estado:props,banco});
   const lateral=render(Navegacion,{ruta:{vista:"plan"}});
   for(const enlace of ["#/plan","#/diagnostico","#/desarrollo","#/proyectos/pib","#/ajustes"])assert.ok(portada.includes(enlace));

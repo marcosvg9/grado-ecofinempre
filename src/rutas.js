@@ -73,6 +73,7 @@ export function parsearRuta(hash) {
   if(nike)return {vista:"estudios",capitulo:Number(nike[1]||1)};
   if(h==="recorridos")return {vista:h};
   if(/^recorridos\/(cierre|consejo)$/.test(h))return {vista:"recorridos",id:h.split("/")[1]};
+  if(h==="evidencias")return {vista:h};
   if(h==="trabajos")return {vista:"trabajos"};
   if(h.startsWith("proyectos/pib/")&&periodos.includes(h.slice(14)))return {vista:"proyectos",id:"pib",periodo:h.slice(14)};
   if(h==="proyectos")return {vista:"proyectos"};

@@ -95,7 +95,7 @@ export function grupoBorrador(k){
 }
 const grupos=["recorridos","proyectos","tfg","integradores"];
 const clavesFecha=new Set(["estudios/pge","estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
-for(const id of ["datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
+for(const id of ["carpeta","datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
 }
@@ -103,6 +103,7 @@ export function validarEdiciones(datos){
 // Unidad indivisible de importación. Un estudio incluye hipótesis, parámetros y notas.
 export function agrupar(estado){
   const mapa=new Map();
+  if(estado.carpeta)mapa.set("carpeta",estado.carpeta);
   if(estado.empresa)mapa.set("arlanza",estado.empresa);
   for(const grupo of grupos)for(const [id,v] of Object.entries(estado[grupo]||{}))mapa.set(grupo+"/"+id,v);
   const borradores=estado.borradores||{};
@@ -130,7 +131,8 @@ export function combinar(local,archivo,elegidas={},soloTrabajos=false){
     const fecha=(desdeArchivo?archivo:local).ediciones?.[clave];
     if(fecha)ediciones[clave]=fecha;
     const pos=clave.indexOf("/"),g=clave.slice(0,pos),id=clave.slice(pos+1);
-    if(clave==="arlanza")salida.empresa=v;
+    if(clave==="carpeta")salida.carpeta=v;
+    else if(clave==="arlanza")salida.empresa=v;
     else if(grupos.includes(g)) (salida[g]??={})[id]=v;
     else Object.assign(borradores,v);
   }
@@ -144,6 +146,12 @@ export const fechaCorta=ms=>ms?new Date(ms).toLocaleString("es-ES",{dateStyle:"m
 export function listarTrabajos(estado){
   const filas=[];
   for(const [clave,v] of agrupar(estado)){
+    if(clave==="carpeta"){
+      const n=v.piezas.filter(p=>p.incluir).length;
+      filas.push({clave,tipo:"Carpeta",titulo:v.titulo||"Carpeta de evidencias",url:"#/evidencias",fecha:estado.ediciones?.carpeta,
+        fase:n?"Para revisar":"En curso",paso:n+" de "+v.piezas.length+" evidencias seleccionadas"});
+      continue;
+    }
     const [grupo,id,periodo]=clave.split("/");
     const base=grupo==="multimedia"||grupo==="estudios"||grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
     const recurso=porURL.get(grupo==="arlanza"?"#/laboratorio/arlanza":base+id);

@@ -1,3 +1,4 @@
+import {validarCalidad,resumenCalidad} from "./calidadTFG.js";
 import {hoyISO,sumarDias} from "./repaso.js";
 
 export const lineas=["pib","rentas","formacion","cartera"];
@@ -46,12 +47,16 @@ export function modificar(t,campo,i,valor){
   const r={...t,[campo]:cambiar(t[campo],i,valor)};
   if(campo!=="rubrica"){
     r.rubrica=cambiar(t.rubrica,indice,null);
+    if(t.revision)r.revision={...t.revision,anterior:true};
   }
   return r;
 }
 export function entregar(t,i,hoy=hoyISO()){
   if(!t.notas[i]?.trim()||!fechaValida(hoy)||(i===5&&!completo(t)))return t;
-  return {...t,entregas:cambiar(t.entregas,i,{fecha:hoy,texto:t.notas[i],...(i===5?{replicas:t.replicas,orales:t.orales}:{})})};
+  if(alDia(t,i))return t;
+  const anterior=t.entregas[i];
+  const historial=anterior?{historial:[{i,...anterior},...(t.historial||[])].slice(0,18)}:{};
+  return {...t,...historial,entregas:cambiar(t.entregas,i,{fecha:hoy,texto:t.notas[i],...(i===5?{replicas:t.replicas,orales:t.orales}:{})})};
 }
 export function puntuacion(t){
   if(realizadas(t)<6||t.rubrica.includes(null))return null;
@@ -74,7 +79,9 @@ export function validarTFG(datos){
     }
     const {inicio,duracion,alternativa,notas,replicas,orales,rubrica}=t;
     const entregas=t.entregas.map((e,i)=>e&&{fecha:e.fecha,texto:e.texto,...(i===5?{replicas:e.replicas,orales:e.orales}:{})});
-    validos[id]={inicio,duracion,alternativa,notas,entregas,replicas,orales,rubrica};
+    const calidad=validarCalidad(t,fechaValida);
+    omitidos+=calidad.omitidos;
+    validos[id]={...calidad.extras,inicio,duracion,alternativa,notas,entregas,replicas,orales,rubrica};
   }
   return {validos,omitidos};
 }
@@ -101,6 +108,7 @@ export function exportarTFG(tema,t,analisis){
         ...(e?["Entrega local del "+fechaES(e.fecha),...(e.texto!==t.notas[i]?[e.texto]:[]),
           ...(i===5&&!alDia(t,i)?clases.map((k,j)=>k+" · "+(e.orales[j]?"Oral. ":"")+e.replicas[j]):[])]:[])];
     }),
+    ...resumenCalidad(t),
     "Tribunal",...tema.tribunal.flatMap(([p],i)=>[p,...(t.orales[i]?["Exposición oral completada sin transcripción."]:[]),t.replicas[i]||"Sin texto"]),
     "Rúbrica orientativa",...hitos.map((h,i)=>h+" · "+(t.rubrica[i]===null?"Sin valorar":(pesos[i]*t.rubrica[i]/4)+" de "+pesos[i])),
     n===null?"Autoevaluación pendiente":"Autoevaluación · "+n+"/100"].join("\n\n");
