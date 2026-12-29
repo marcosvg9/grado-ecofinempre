@@ -189,9 +189,10 @@ export function listarTrabajos(estado){
       const fin=v[pref+"fin"],test=v[pref+"test"]!==undefined;
       fase=fin?(test?"Terminados":"Para revisar"):"En curso";
       paso=!test?"Contestar la pregunta final":fin?"Consultar el caso":"Revisar la decisión";
-      if(id==="svb"){
+      if(id==="svb"||v[pref+"lecturas"]||v[pref+"prueba"]||v[pref+"hipotesis"]){
         const leidos=(v[pref+"lecturas"]||"").split("1").length-1;
-        const respuestas=(v[pref+"examen"]||"").replaceAll("-","").length;
+        const respuestas=id==="svb"?(v[pref+"examen"]||"").replaceAll("-","").length:(v[pref+"prueba"]||"").replaceAll("-","").length+Number(test);
+        if(id!=="svb"&&fin&&(respuestas<6||leidos<10||!v[pref+"nota"]?.trim()))fase="Para revisar";
         paso=leidos+"/10 apartados · "+respuestas+"/6 respuestas · "+paso;
       }
     }else if(clave==="estudios/pge"){

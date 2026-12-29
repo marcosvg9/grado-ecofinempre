@@ -1,3 +1,4 @@
+import Expediente,{disponible} from "./ExpedienteCaso.jsx";
 import ExpedienteSVB from "./ExpedienteSVB.jsx";
 import React,{useState} from "react";
 import {ampliaciones} from "../datos/ampliaciones.js";
@@ -17,7 +18,7 @@ export function Catalogo({notas,children}){
  const pge=coincide("Hacienda pública","PGE Presupuestos Generales del Estado 2023 Hacienda pública presupuesto ingresos gasto ejecución impuestos becas pensiones vivienda deuda déficit PIB SEC 2010");
  const nike=coincide(grupos[0],"Nike y el precio de crecer ventas estrategia valoración zapatillas");
  return <main className="ec"><h1>Estudios de caso</h1>
- <p>27 casos con ejercicios y simuladores. Los recorridos más largos son Presupuestos Generales del Estado, Nike y Silicon Valley Bank. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
+ <p>27 casos con ejercicios y simuladores. Los expedientes de diez apartados incluyen documentos, lecciones del grado y una evaluación. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
  <div className="ecGrid ecFiltro"><label>Buscar un caso<input type="search" placeholder="Empresa o concepto" value={texto} onChange={e=>buscar(e.target.value)}/></label>
  <label>Área<select value={grupo} onChange={e=>elegir(e.target.value)}><option value="">Todas las áreas</option><option>Hacienda pública</option>{grupos.map(g=><option key={g}>{g}</option>)}</select></label></div>
  <p role="status">{lista.length+Number(nike)+Number(pge)} de 27 casos</p>
@@ -30,6 +31,7 @@ export function Catalogo({notas,children}){
   const items=lista.filter(c=>c.grupo===i);
   return items.length>0&&<section key={g}><h3>{g}</h3>
    {items.map(c=><a className="ecCaso" key={c.id} href={ruta(c.id)}>{c.titulo} →<span>{c.pregunta}</span>
+    {(disponible(c.id)||c.id==="svb")&&<small>Expediente · {(notas[prefijo(c.id)+"lecturas"]||"").replaceAll("0","").length}/10 apartados · </small>}
     {notas[prefijo(c.id)+"fin"]?<small>✓ Estudiado</small>:Object.keys(notas).some(k=>k.startsWith(prefijo(c.id)))&&<small>En curso</small>}</a>)}
   </section>;
  })}
@@ -78,12 +80,9 @@ export function TallerCaso({id,notas,guardar}){
  <p><a href={c.fuente} target="_blank" rel="noreferrer">Consultar la fuente · {new URL(c.fuente).hostname}</a></p>
  {id==="anthropic"&&<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noreferrer">Folleto S-1 · SEC</a>}</aside>
  {id==="svb"&&<><ExpedienteSVB notas={notas} guardar={guardar}/><h2>Práctica complementaria · Un bono sin cupones</h2></>}
+ {disponible(id)?<Expediente c={c} notas={notas} guardar={guardar} practica={practica(c)}/>:<>
  <h3>Cómo funciona</h3><p>{c.concepto}</p>
- <aside data-tipo="Supuesto"><b>Ejercicio con cifras simuladas</b>{c.supuesto}</aside>
- <h3>Del dato al resultado</h3><p>{c.calculo}</p>
- <Simulador c={c}/>
- <section className="ecReto"><b>Resuélvelo tú</b><p>{c.reto}</p>
- <details><summary>Consultar solución razonada</summary><p>{c.solucion}</p></details></section>
+ {practica(c)}
  <h2>Análisis en profundidad</h2>
  <p>Abre cada apartado para seguir los cálculos. Las cifras de los ejercicios son supuestos de clase salvo cuando se atribuyen al documento citado.</p>
  {pasos.map((t,i)=>i%2===0&&<details className="ecPaso" key={t}><summary>{i/2+1}. {t}</summary><p>{pasos[i+1]}</p></details>)}
@@ -92,9 +91,19 @@ export function TallerCaso({id,notas,guardar}){
  <small>{nota.length} / 5.000 · La nota, la pregunta final y la lectura se guardan en el grado. El simulador vuelve al ejemplo inicial al salir.</small></label>
  <fieldset><legend>{c.control}</legend>{c.opciones.map((op,i)=><label key={op}><input type="radio" name={id} checked={eleccion===String(i)} onChange={()=>guardar(k+"test",String(i))}/> {op}</label>)}
  {eleccion!==undefined&&<p role="status"><strong>{Number(eleccion)===c.correcta?"Correcto. ":"Revisa tu elección. "}</strong>{c.razon}</p>}</fieldset>
+ </>}
  <h3>Temas relacionados</h3>
  {c.temas.map(t=><p key={t}><a href={"#/ficha/"+t}>{t} · {TEMAS.find(f=>f.codigo===t).t}</a></p>)}
  <label className="ecMarca"><input type="checkbox" checked={notas[k+"fin"]==="1"} onChange={e=>guardar(k+"fin",e.target.checked?"1":"")}/> He estudiado este caso</label>
  <div className="ecFila"><a href="#/estudios">← Biblioteca</a><a href={ruta(siguiente.id)}>{siguiente.titulo} →</a></div>
  </main>;
+}
+
+function practica(c){
+ return <> <aside data-tipo="Supuesto"><b>Ejercicio con cifras simuladas</b>{c.supuesto}</aside>
+ <h3>Del dato al resultado</h3><p>{c.calculo}</p>
+ <Simulador c={c}/>
+ <section className="ecReto"><b>Resuélvelo tú</b><p>{c.reto}</p>
+ <details><summary>Consultar solución razonada</summary><p>{c.solucion}</p></details></section>
+ </>;
 }

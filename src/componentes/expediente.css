@@ -1,0 +1,16 @@
+.expCaso .expClase{margin:18px 0}
+.expCaso .expClase table.tabla td,.expCaso .expClase table.tabla th{white-space:normal;min-width:85px}
+.expCaso .expClase .tablaCaja{overflow:auto}
+.expCaso .expClase .tablaCaja tr>td:first-child{text-align:left}
+.expCaso .ecGrid label,.expCaso .ecModelo,.expCaso .ecTabla{min-width:0}
+.expCaso .ecTabla th:first-child{min-width:110px}
+.expCaso .ecTabla td:last-child{white-space:normal;min-width:70px}
+.expCaso .ecModelo figure strong{float:right}
+.expCaso .ecNota textarea,.expCaso .ecModelo input{box-sizing:border-box}
+.expCaso .ecPaso summary{line-height:1.55}
+.expCaso .ecPaso[open]>summary{margin-bottom:20px}
+.expCaso .ecPaso[open] h3:first-child{margin-top:0}
+.expCaso .ecPaso fieldset label{display:block}
+.expCaso .ecPaso .ecModelo p{padding:0}
+.expCaso .ecPaso .ecModelo .ecValor{color:white}
+.expCaso .ecPaso .ecModelo .ecValor strong{float:none}

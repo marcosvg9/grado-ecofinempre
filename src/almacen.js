@@ -53,6 +53,8 @@ function validarBorradores(datos){
       (/^pge-nota-([1-9]|1[0-4])$/.test(id)&&texto.length>0&&texto.length<=5000)||
       (/^pge-leido-([1-9]|1[0-4])$/.test(id)&&texto==="1")||
       (id==="pge-test"&&/^[012-]{14}$/.test(texto))||
+      (/^caso-[a-z]+-(lecturas|prueba|hipotesis)$/.test(id)&&id.split("-")[1]!=="svb"&&Object.hasOwn(fuentes,id.split("-")[1])&&
+        (id.endsWith("-lecturas")?/^[01]{10}$/.test(texto):id.endsWith("-prueba")?/^[012-]{2}[0123-]{3}$/.test(texto):texto.length>0&&texto.length<=5000))||
       (id==="caso-svb-alerta"&&texto.length>0&&texto.length<=5000)||
       (id==="caso-svb-lecturas"&&/^[01]{10}$/.test(texto))||
       (id==="caso-svb-examen"&&/^[012-]{6}$/.test(texto))||
