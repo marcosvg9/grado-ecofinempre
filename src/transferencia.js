@@ -1,5 +1,65 @@
 // El contraste de dos conceptos es formativo y queda fuera de las notas del test.
 const encargos=[
+  ["1.01","2.01","Una clase cuesta 25 € y ocupa dos horas en las que podrías ganar 12 €/h. Ya pagaste 8 € de matrícula irrecuperable. ¿Cuánto debe valer para ti asistir si aún puedes evitar los 25 €?",
+    "El umbral es 25 + 2 × 12 = 49 €. A ese valor hay indiferencia si el empleo es la mejor alternativa y las demás condiciones son iguales. Los 8 € ya se pagaron en ambos escenarios. Si hoy no pudieras trabajar, habría que valorar el siguiente mejor uso de esas dos horas."],
+  ["1.06","3.01","Un agricultor vende trigo por 40 € a una panadería que vende todo el pan a los hogares por 100 €. Sin otros insumos ni impuestos, ¿qué renta genera la cadena?",
+    "El agricultor añade 40 € y la panadería 100 − 40 = 60 €. En total se generan 100 €, iguales al gasto final. Sumar las dos ventas daría 140 € porque contaría dos veces el trigo. Para distribuir la renta entre trabajo y excedente faltan los salarios."],
+  ["2.13","4.03","Con igual probabilidad terminas con 64 o 144 €. Si tu utilidad es √riqueza, ¿aceptarías recibir 102 € seguros en su lugar?",
+    "La riqueza esperada es 104 €, pero la utilidad esperada es (8 + 12)/2 = 10. Su equivalente cierto es 100 €. Aceptaría 102 € con esas preferencias. La prima de riesgo es 4 €. Cambiar las probabilidades o la función de utilidad modifica la decisión."],
+  ["5.01","6.06","Una empresa tiene 20 de caja, 80 de existencias y 50 de deuda a corto plazo. Si hoy vencen 30 y no hay más cobros, ¿basta con un fondo de maniobra positivo?",
+    "El fondo de maniobra es 20 + 80 − 50 = 50 y la ratio corriente es 2. Hoy faltan 10 de efectivo. Antes de concluir que puede pagar, pediría los vencimientos y el plazo necesario para convertir las existencias en caja."],
+  ["6.08","5.10","El resultado neto es 40 y la amortización del inmovilizado, 10. Los saldos de clientes, existencias y proveedores crecen 25, 8 y 6. Sin otros ajustes, ¿cuánta caja genera la explotación?",
+    "El flujo es 40 + 10 − 25 − 8 + 6 = 23. La amortización reduce el resultado sin salida de efectivo. Clientes y existencias absorben caja y los proveedores financian parte del crecimiento. Para explicar el cambio total de tesorería faltan inversión y financiación."],
+  ["7.08","6.06","Una firma factura a crédito 3,6 M€ al año con ventas uniformes. El cobro pasa de 30 a 45 días. En un año comercial de 360 días, ¿qué financiación adicional necesita?",
+    "Las ventas diarias son 10.000 €. Los 15 días extra inmovilizan 150.000 € en clientes. Es el incremento de las necesidades operativas si no cambian otros saldos. Para estimar el pico real de tesorería revisaría la estacionalidad de las ventas."],
+  ["8.01","1.06","Un banco concede un préstamo de 50.000 € y abona el importe en la cuenta de la empresa. Antes de gastarlo, ¿qué cambia en el patrimonio neto de la empresa y en el PIB?",
+    "La empresa anota un depósito y una deuda de 50.000 € cada uno. Su patrimonio neto no cambia. El principal es una operación financiera. Para valorar el efecto posterior sobre el PIB hay que saber qué compra, dónde se produjo y en qué periodo."],
+  ["9.02","1.02","Entra un competidor. Una empresa pasa de vender 100 unidades a 12 € a vender 120 a 10 €. Con coste variable unitario de 7 €, ¿ha mejorado su posición por vender más?",
+    "La facturación sigue en 1.200 €, pero el margen de contribución baja de 500 a 360 €. Si los costes fijos se mantienen, el resultado cae 140 €. Para atribuirlo a la entrada habría que separar la presión sobre el precio de los cambios en demanda y producto."],
+  ["10.12","1.07","En el año base la producción es 200 y los consumos intermedios 120. Ahora valen 231 y 144, con índices de precios 110 y 120, base 100. ¿Cuánto crece el VAB en volumen?",
+    "A precios del año base la producción es 231/1,10 = 210 y los consumos son 144/1,20 = 120. El VAB pasa de 80 a 90, un 12,5 %. Deflactar directamente el saldo nominal de 87 por el precio de la producción ocultaría el encarecimiento relativo de los insumos."],
+  ["11.06","3.03","Tras una subida del petróleo, la inflación pasa del 3 % al 8 % y el paro del 5 % al 7 %. ¿Cómo representarías ambos movimientos en una curva de Phillips con expectativas?",
+    "La inflación aumenta 5 puntos y el paro 2. Con pendiente negativa, un desplazamiento a lo largo de una curva fija no explica ambos aumentos. Un choque de costes puede desplazar la curva hacia arriba. Para separar su efecto del cambio de expectativas pediría previsiones de inflación anteriores y posteriores."],
+  ["12.11","10.06","Un banco residente concede 70 M€ de préstamos a sociedades no financieras residentes y recupera 20 M€ de principal. ¿Dónde aparece el flujo neto en una matriz de quién financia a quién?",
+    "En préstamos F.4, la adquisición neta de activos del sector financiero frente a S.11 es de 50 M€. S.11 contrae pasivos netos por el mismo importe. Se trata de dos registros de un flujo. Para calcular B.9F de cada sector faltan las demás operaciones financieras."],
+  ["13.04","12.03","Una sociedad tiene VAB de 150, sueldos brutos de 80 y cotizaciones sociales a cargo de la empresa de 20. Si los otros impuestos netos sobre la producción son 5, ¿qué queda como excedente bruto?",
+    "D.1 suma 80 + 20 = 100. El excedente bruto de explotación es 150 − 100 − 5 = 45. Las cotizaciones del trabajador ya forman parte del sueldo bruto. Para obtener el excedente neto falta el consumo de capital fijo."],
+  ["14.07","7.02","Un contrato permite pagar 9.800 € el día 10 o 10.000 € el día 40. ¿Qué coste efectivo tiene aplazar el pago esos 30 días?",
+    "Se financian 9.800 € a cambio de 200 € adicionales. El coste del periodo es 200/9.800 ≈ 2,04 %. El descuento comercial usa otra base, 200/10.000 = 2 %. Para comparar ofertas hay que igualar plazos, comisiones y condiciones de pago."],
+  ["15.11","16.01","Dos componentes aditivos ajustados valen 60 y 45. El ajuste directo del total da 102. Si el total se fija y las correcciones deben ser iguales, ¿qué publicarías?",
+    "La suma indirecta es 105. Repartir −3 por igual deja 58,5 y 43,5. El cuadro suma 102. El reparto refleja la restricción del ejercicio. Si las series tienen precisiones distintas, contrastaría otro reparto y volvería a comprobar la estacionalidad residual."],
+  ["16.09","13.02","Para un producto, los recursos a precios de adquisición suman 250 y los empleos conocidos son 140 de consumo intermedio, 75 de consumo final y 20 de exportaciones. ¿Puedes registrar el resto como existencias?",
+    "Quedan 250 − 140 − 75 − 20 = 15. Es el saldo disponible para los usos omitidos y posibles discrepancias. Antes de asignarlo a variación de existencias comprobaría la inversión fija, los restantes empleos y que recursos y empleos tengan la misma valoración."],
+  ["17.01","1.03","En competencia, la elasticidad de oferta es 1,5 y la de demanda −0,5. Si el vendedor ingresa un nuevo impuesto unitario pequeño de 1 €, ¿cuánto soporta aproximadamente el comprador?",
+    "En el equilibrio local, la parte del comprador es 1,5/(1,5 + 0,5) = 0,75. El precio final sube unos 0,75 € y el ingreso neto del vendedor baja 0,25 €. La obligación de ingresar el tributo no determina su incidencia económica. Para cambios grandes habría que revisar las elasticidades."],
+  ["18.01","17.01","Se presupuestan ingresos tributarios por 100 M€, se reconocen derechos netos por 94 y se cobran 87 del mismo ejercicio. ¿Cómo explicarías los 13 M€ que faltan en caja frente a la previsión?",
+    "Hay 6 M€ de diferencia entre previsión y derechos y 7 M€ pendientes de cobro. La ejecución por derechos es del 94 % y se ha cobrado el 92,55 % de lo reconocido. Para atribuir los 7 M€ a impagos haría falta conocer los vencimientos."],
+  ["19.01","10.10","Dos descargas llamadas PIB.csv tienen huellas distintas. La tasa visible en ambas es 0,6 %. ¿Qué conservarías y qué comprobarías antes de anunciar una revisión?",
+    "Guardaría ambas versiones, su procedencia, fecha de publicación y descarga, y la huella de cada fichero. Compararía la misma serie, periodo y unidad sin redondear. Un cambio de formato puede alterar el fichero sin cambiar la cifra. La huella por sí sola tampoco acredita quién publicó la serie."],
+  ["20.04","4.03","La tasa de empleo del grupo tratado pasa del 60 % al 68 % y la del grupo de comparación del 55 % al 59 %. Con error estándar de la diferencia en diferencias de 2,5 puntos, ¿qué defenderías?",
+    "El efecto estimado es 8 − 4 = 4 puntos. Con aproximación normal, el intervalo al 95 % es 4 ± 4,9, de −0,9 a 8,9 puntos. Incluye cero. Para una lectura causal examinaría tendencias previas y choques diferenciales. También comprobaría que el error estándar recoge la dependencia dentro de los grupos."],
+  ["21.03","4.05","Dos grupos ganan 23 y 19 €/h de media. El primero tiene dos años más de experiencia media. Si la pendiente de referencia es 1,20 €/h por año y el modelo solo incluye experiencia y constante, ¿cómo descompones la brecha?",
+    "La brecha es de 4 €/h. A la pendiente elegida, la diferencia de experiencia aporta 2 × 1,20 = 2,40 €/h. Quedan 1,60 €/h asociados a diferencias en los coeficientes, incluida la constante. El residuo puede recoger variables omitidas y depende de la referencia elegida."],
+  ["22.10","4.05","Una regresión pronostica ventas de junio a 31 de mayo. Usa la renta de mayo, publicada el 15 de junio. Su error absoluto medio baja de 12 a 8. ¿Aceptarías la mejora?",
+    "La reducción aparente es de un tercio, pero usa un dato desconocido al emitir la predicción. Reestimaría en cada corte con la última renta publicada o una previsión obtenida entonces. Compararía los errores en los mismos meses y con idéntico horizonte."],
+  ["15.12","23.11","El 10 de julio anticipaste un crecimiento del 0,4 %. El avance fue 0,6 % y la edición siguiente 0,5 %. Si el objetivo era acertar el avance, ¿qué error debe entrar en la evaluación?",
+    "Con error definido como dato menos previsión, corresponden +0,2 puntos. Frente a la segunda edición serían +0,1. La diferencia de −0,1 corresponde a la revisión. Mantendría separados ambos objetivos y archivaría los indicadores que ya estaban disponibles el 10 de julio."],
+  ["24.03","10.07","Una rama produce 200 y adquiere insumos intermedios nacionales por 50 e importados por 30. Si son todos sus consumos intermedios, ¿qué parte de cada euro producido es VAB?",
+    "Los coeficientes de insumos nacionales e importados son 0,25 y 0,15. Quedan 1 − 0,25 − 0,15 = 0,60 de VAB por euro, o 120 en total. Restar solo los insumos nacionales sobrestimaría el VAB en 30. Son coeficientes medios del periodo."],
+  ["25.03","1.07","Los precios de exportación pasan de 100 a 110 y los de importación de 100 a 125. Si el volumen exportado aumenta un 10 %, ¿puede comprarse más volumen importado con esas ventas?",
+    "La relación real de intercambio baja a 100 × 110/125 = 88. El poder de compra de las exportaciones pasa a 1,10 × 88 = 96,8, una caída del 3,2 %. Esta cuenta no determina el saldo comercial, para el que se necesitan las importaciones efectivas."],
+  ["27.01","4.02","En casos fáciles A acierta 9 de 10 y B, 80 de 100. En difíciles A acierta 60 de 100 y B, 5 de 10. ¿Quién acierta más en total y quién con igual peso para ambos tipos?",
+    "En conjunto gana B con 85/110 = 77,27 % frente a 69/110 = 62,73 %. Al ponderar cada tipo al 50 %, A obtiene (90 + 60)/2 = 75 % y B obtiene (80 + 50)/2 = 65 %. Para elegir un método pediría la composición de los próximos casos."],
+  ["28.04","7.02","La cuota mensual de una hipoteca es 900 €, incluidos 320 de intereses. Un alquiler comparable cuesta 750 €. ¿Cuánto sale de caja y qué parte de la cuota reduce la deuda?",
+    "El propietario desembolsa 150 € más al mes por cuota que el inquilino por alquiler. De los 900 €, 580 amortizan principal y 320 son intereses. Para comparar costes económicos faltan mantenimiento, impuestos, coste de oportunidad del capital y posible cambio de valor."],
+  ["29.01","1.07","Un parque de 50 MW produce 18.000 MWh en 30 días. Otro mes de 31 días produce 18.600 MWh con idéntica capacidad. ¿Ha mejorado su utilización?",
+    "El primer factor es 18.000/(50 × 720) = 50 %. El segundo es 18.600/(50 × 744) = 50 %. La energía aumenta un 3,33 % por la duración del mes. Para comparar disponibilidad técnica necesitaría además las horas de parada y el recurso disponible."],
+  ["30.04","4.03","Las tasas de mortalidad por mil en jóvenes y mayores son 2 y 30 en A, y 3 y 25 en B. Con un patrón común del 80 % de jóvenes, ¿qué comparación obtienes y qué falta para medir su precisión?",
+    "A registra 0,8 × 2 + 0,2 × 30 = 7,6 por mil y B registra 7,4 por mil. La diferencia ajustada es 0,2 por mil. Necesitaría defunciones y exposición por estrato, además de un modelo de variación. Con otro patrón de edades podría cambiar el orden."],
+  ["31.01","4.03","Dos estratos pesan el 80 % y el 20 % de la población. Se encuesta a 100 personas por estrato y responden afirmativamente 60 y 30. ¿Qué proporción publicarías si la selección es aleatoria simple dentro de cada estrato?",
+    "La media sin ponderar es 45 %. Con los pesos poblacionales se obtiene 0,8 × 60 % + 0,2 × 30 % = 54 %. Con estratos independientes, la varianza se estima sumando las varianzas de sus proporciones multiplicadas por los pesos al cuadrado. Revisaría las fracciones de muestreo."],
+  ["31.09","10.10","En cuatro trimestres, las revisiones del avance a la segunda edición son +0,4, −0,4, +0,2 y −0,2 puntos. ¿Cómo responderías a quien afirma que el avance nunca se revisa?",
+    "La revisión media es cero por compensación. La revisión absoluta media es (0,4 + 0,4 + 0,2 + 0,2)/4 = 0,3 puntos. Se revisaron los cuatro trimestres. Ampliaría la muestra manteniendo el mismo horizonte antes de extraer una conclusión sobre el sesgo."],
   ["26.04","4.11","Dos carteras registran 10 excepciones en 400 sesiones al 97,5 %. En una aparecen seguidas. ¿Les darías la misma valoración?",
     "En ambas, la frecuencia observada del 2,5 % coincide con la prevista. El contraste de cobertura incondicional compara dos verosimilitudes iguales. La concentración temporal plantea otra pregunta sobre independencia. Examinaría las transiciones entre días con y sin excepción antes de validar el modelo."],
   ["10.15","21.04","Dos ramas pagan 10 y 30 €/h. Las horas de la primera pasan del 50 % al 75 % del total. ¿Qué ha ocurrido con la remuneración media por hora?",
@@ -25,4 +85,12 @@ const encargos=[
 export function transferencia(codigo,otro){
   const par=encargos.find(([a,b])=>codigo===a&&otro===b||codigo===b&&otro===a);
   return par?{pregunta:par[2],modelo:par[3]}:null;
+}
+
+// Un mismo caso puede abrirse desde los dos extremos. Se muestra una sola vez.
+export function catalogoRetos(conectar) {
+  return encargos.map(([a,b,pregunta]) => {
+    const [codigo,otro] = conectar(a)[0]?.codigo === b ? [a,b] : [b,a];
+    return {codigo,otro,pregunta};
+  });
 }

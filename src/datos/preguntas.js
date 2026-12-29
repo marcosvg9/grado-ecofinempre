@@ -2751,7 +2751,7 @@ export default [
   "nivel": 4,
   "titulo": "Cuentas trimestrales, revisiones y datos en tiempo real",
   "q": "El avance decía 0,7 % y el definitivo dice 0,3 %. ¿Se equivocó el instituto de estadística?",
-  "a": "No: cada versión era la mejor estimación posible con la información disponible en su fecha. El avance se elabora a treinta días con una fracción de las fuentes finales. La revisión absoluta media del proceso es de dos décimas sobre una magnitud típica de medio punto, es decir, el error es del orden de la mitad de lo que se mide."
+  "a": "La revisión acumulada es de −0,4 puntos. Para atribuirla a un error habría que reconstruir la información disponible en el avance y separar las correcciones de los efectos de nuevas fuentes, ajustes y cambios de método."
  },
  {
   "id": "10.10#1",
@@ -2796,7 +2796,7 @@ export default [
   "nivel": 4,
   "titulo": "Cuentas trimestrales, revisiones y datos en tiempo real",
   "q": "Un registro administrativo y una estimación de contabilidad nacional discrepan. ¿Cuál seguir?",
-  "a": "El registro suele adelantarse: afiliación, recaudación y aduanas son censales, se publican pronto y apenas se revisan, mientras que las cuentas son estimaciones conciliadas sujetas a revisión. Cuando ambos coinciden, la señal es fiable; cuando discrepan, lo prudente es concluir que aún no hay señal clara."
+  "a": "Depende de la pregunta. Para contar altas consultaría el registro. Para medir puestos interiores usaría las cuentas y conciliaría periodo, ámbito y unidad de medida antes de explicar la diferencia."
  },
  {
   "id": "10.10#t0",
@@ -2805,7 +2805,7 @@ export default [
   "nivel": 4,
   "titulo": "Cuentas trimestrales, revisiones y datos en tiempo real",
   "q": "Se publica el avance del PIB del trimestre con un crecimiento del 0,7 %. ¿Qué fiabilidad tiene?",
-  "a": "**Limitada: se elabora con solo una parte de la información final.** Limitada: se elabora con una fracción de la información final, y en el ejemplo ese 0,7 % acabó siendo un 0,3 %. La revisión absoluta media es de unas dos décimas, así que la diferencia entre un 0,4 % y un 0,5 % no es información.",
+  "a": "**Limitada: se elabora con solo una parte de la información final.** El avance utiliza información parcial. Para cuantificar cuánto suele cambiar, compararía muchas parejas de ediciones separadas por el mismo plazo.",
   "opciones": [
    "Alta para la tasa trimestral, baja para la interanual",
    "Alta: el INE no publica hasta tener la información completa",
@@ -2816,8 +2816,8 @@ export default [
   "porque": [
    "Ambas se revisan; no hay tal asimetría.",
    "Se publica pronto precisamente porque la utilidad de un dato decae con el tiempo, y eso obliga a estimar con lo que hay.",
-   "Limitada: se elabora con una fracción de la información final, y en el ejemplo ese 0,7 % acabó siendo un 0,3 %. La revisión absoluta media es de unas dos décimas, así que la diferencia entre un 0,4 % y un 0,5 % no es información.",
-   "La estacionalidad se corrige y no es la fuente principal de las revisiones."
+   "El avance utiliza información parcial. Para cuantificar cuánto suele cambiar, compararía muchas parejas de ediciones separadas por el mismo plazo.",
+   "El patrón estacional por sí solo no permite ordenar los trimestres por fiabilidad. Habría que comparar sus revisiones históricas."
   ]
  },
  {
@@ -2870,20 +2870,20 @@ export default [
   "bloque": 10,
   "nivel": 4,
   "titulo": "Cuentas trimestrales, revisiones y datos en tiempo real",
-  "q": "¿Qué diferencia hay entre nowcasting y predicción?",
-  "a": "**El nowcasting estima el trimestre en curso, aún sin medir.** El nowcasting estima el trimestre en curso, que ya ha ocurrido pero aún no se ha medido; no dice nada sobre el futuro. Combina indicadores de frecuencia alta para adelantar una medición pendiente. Confundirlo con predecir atribuye a la técnica una capacidad que no tiene.",
+  "q": "¿Cuál es un ejemplo de nowcasting del PIB del segundo trimestre?",
+  "a": "**Estimar el trimestre en mayo con los indicadores publicados hasta ese día.** Ya hay señales sobre parte del trimestre. El modelo estima el agregado antes de su publicación y todavía debe prever parte de la actividad de las semanas siguientes.",
   "opciones": [
-   "La predicción se refiere a variables reales y el nowcasting a variables nominales",
-   "El nowcasting estima el trimestre en curso, aún sin medir",
-   "El nowcasting es más fiable porque usa modelos más complejos",
-   "Ninguna: el nowcasting es predicción a muy corto plazo"
+   "Esperar a la revisión anual y presentarla como la cifra conocida en mayo",
+   "Estimar el trimestre en mayo con los indicadores publicados hasta ese día",
+   "Proyectar el crecimiento de los próximos diez años con un modelo más complejo",
+   "Reconstruir en mayo la serie de hace veinte años con las fuentes actuales"
   ],
   "correcta": 1,
   "porque": [
-   "Ambos pueden referirse a cualquier tipo de variable.",
-   "El nowcasting estima el trimestre en curso, que ya ha ocurrido pero aún no se ha medido; no dice nada sobre el futuro. Combina indicadores de frecuencia alta para adelantar una medición pendiente. Confundirlo con predecir atribuye a la técnica una capacidad que no tiene.",
-   "Su mayor fiabilidad no viene de la sofisticación del modelo sino de que el periodo estimado ya ocurrió.",
-   "El objeto es distinto: uno estima algo que ya pasó, el otro algo que no ha pasado."
+   "La revisión anual incorpora información posterior al corte de mayo.",
+   "Ya hay señales sobre parte del trimestre. El modelo estima el agregado antes de su publicación y todavía debe prever parte de la actividad de las semanas siguientes.",
+   "El horizonte de diez años corresponde a una proyección a largo plazo. La complejidad del modelo no determina su horizonte.",
+   "Una reconstrucción de un periodo lejano con información actual es una estimación retrospectiva."
   ]
  },
  {
@@ -10798,7 +10798,7 @@ export default [
   "nivel": 4,
   "titulo": "Agregación directa frente a indirecta y coherencia de agregados",
   "q": "Un trimestre da +0,60 % por ajuste directo y −0,03 % por indirecto. ¿Cuál es correcto?",
-  "a": "Los dos, porque son dos respuestas legítimas a la misma pregunta con los mismos datos. La discrepancia surge de la cancelación de patrones: el ajuste directo ve una estacionalidad suave en el total y la retira, mientras que el indirecto retira estacionalidades enormes en cada rama y sus irregulares ya no se cancelan al sumar. Cuanto más opuestos son los patrones, más se separan ambos métodos."
+  "a": "Los signos difieren en 0,63 puntos porcentuales. Las tasas proceden de dos cálculos distintos. Compara los diagnósticos y la estabilidad de las revisiones antes de elegir. Si la conclusión depende de la especificación, informa de esa sensibilidad."
  },
  {
   "id": "15.11#3",
@@ -10807,7 +10807,7 @@ export default [
   "nivel": 4,
   "titulo": "Agregación directa frente a indirecta y coherencia de agregados",
   "q": "¿Cuándo es preferible el ajuste indirecto y cuándo el directo?",
-  "a": "El indirecto cuando los componentes tienen patrones estacionales muy distintos, porque el directo estaría estimando un promedio que no describe bien a ninguna parte, y además permite dar a cada rama su calendario y sus atípicos. El directo cuando los patrones se parecen, porque el agregado tiene mejor relación señal-ruido —los irregulares se compensan al sumar— y su estacionalidad se estima mejor."
+  "a": "Estudiaría el indirecto si las ramas tienen calendarios propios y ajustes fiables. Probaría el directo si al agregar se reduce mucho el ruido. Compararía la estacionalidad residual y las revisiones en los mismos cortes y documentaría si necesito coherencia exacta."
  },
  {
   "id": "15.11#4",
@@ -10815,8 +10815,8 @@ export default [
   "bloque": 15,
   "nivel": 4,
   "titulo": "Agregación directa frente a indirecta y coherencia de agregados",
-  "q": "Un cuadro de cuentas trimestrales ajustado cuadra perfectamente. ¿Significa que no hubo discrepancia?",
-  "a": "El cuadre puede proceder de construir el agregado como suma o de una conciliación explícita. Los volúmenes encadenados tienen su propia no aditividad y no se debe forzar su suma por defecto."
+  "q": "Dos ramas a precios corrientes ajustadas suman 98 M€ y el total directo es 100 M€. El cuadro publicado suma 100 M€. ¿Qué información pedirías para reconstruirlo?",
+  "a": "Faltan 2 M€ para alcanzar la referencia directa. Si se mantuvo ese total, pide las correcciones por rama y comprueba que suman +2 M€. Contrasta además la fecha de corte y el método. En una serie encadenada habría que comprobar primero si procede sumar los niveles."
  },
  {
   "id": "15.11#t0",
@@ -10859,7 +10859,7 @@ export default [
    "Pueden usarse enfoques distintos si la decisión se justifica y se informa de las propiedades de agregación. El problema aquí es la falta de criterios reproducibles.",
    "El número de partidas no cambia el argumento.",
    "El supuesto excluye expresamente una política documentada.",
-   "No hay nada que aprovechar: lo que se gana en cada partida se pierde en la coherencia del conjunto."
+   "Una estrategia mixta requiere reglas explícitas. Seleccionar el resultado que conviene en cada periodo impide evaluar su estabilidad."
   ]
  },
  {
@@ -10869,19 +10869,19 @@ export default [
   "nivel": 4,
   "titulo": "Agregación directa frente a indirecta y coherencia de agregados",
   "q": "¿En qué se diferencian la no aditividad de los volúmenes encadenados y la del ajuste estacional?",
-  "a": "**Son dos fuentes de discrepancia independientes.** Son dos fuentes independientes de discrepancia: los encadenados ya no son aditivos antes de ajustar, y el ajuste añade su propia no linealidad. Confundirlas lleva a creer que corrigiendo una desaparece la otra, y a atribuir toda la discrepancia a una sola causa.",
+  "a": "**Pueden aparecer por mecanismos distintos.** El encadenamiento puede producir una diferencia en datos brutos. Ajustar por separado también puede introducir diferencias en una magnitud inicialmente aditiva.",
   "opciones": [
    "La del encadenamiento es corregible y la del ajuste no",
    "La del ajuste solo afecta a series trimestrales",
-   "Son dos fuentes de discrepancia independientes",
+   "Pueden aparecer por mecanismos distintos",
    "Son la misma cosa vista desde dos ángulos"
   ],
   "correcta": 2,
   "porque": [
-   "Ninguna se corrige: ambas se gestionan colocando la discrepancia con un criterio publicado.",
-   "El ajuste introduce no linealidad en cualquier frecuencia.",
-   "Son dos fuentes independientes de discrepancia: los encadenados ya no son aditivos antes de ajustar, y el ajuste añade su propia no linealidad. Confundirlas lleva a creer que corrigiendo una desaparece la otra, y a atribuir toda la discrepancia a una sola causa.",
-   "Tienen orígenes distintos: una viene de las ponderaciones cambiantes y la otra de que el ajuste no conmuta con la suma."
+   "La agregación de volúmenes requiere una base compatible. Las discrepancias de ajuste pueden conciliarse si la identidad es aditiva.",
+   "El ajuste de series mensuales también puede usar modelos distintos por componente.",
+   "El encadenamiento puede producir una diferencia en datos brutos. Ajustar por separado también puede introducir diferencias en una magnitud inicialmente aditiva.",
+   "Para distinguirlas hay que revisar la regla de agregación y los modelos aplicados."
   ]
  },
  {
@@ -10901,9 +10901,9 @@ export default [
   "correcta": 2,
   "porque": [
    "Puede ser considerable, hasta cambiar el signo del crecimiento de un trimestre.",
-   "El indirecto garantiza que las partes sumen el total ajustado que se publica, y la discrepancia con el ajuste directo sigue existiendo.",
+   "Un total indirecto aditivo cuadra por construcción. El resultado directo podría coincidir o diferir.",
    "Una suma coherente puede resultar del ajuste indirecto o de conciliar series antes discrepantes. Para saberlo hay que consultar el método.",
-   "La aditividad no se recupera: se impone por conciliación después del ajuste."
+   "El cuadre final no revela qué ocurrió antes de publicar."
   ]
  },
  {
@@ -12128,7 +12128,7 @@ export default [
   "nivel": 4,
   "titulo": "Aplicación a cuentas nacionales y estadística oficial",
   "q": "¿Qué distingue una restricción contable de una vinculante por norma?",
-  "a": "La contable se deriva de una definición y debe cumplirse exactamente: el PIB es la suma de sus componentes porque así se define. La vinculante por norma impone que cierto dato no se toque —el anual manda sobre el trimestral, algunos agregados tienen consecuencias jurídicas—, lo que equivale a declarar varianza cero y convierte el problema en una proyección con restricciones duras."
+  "a": "Una identidad contable se deriva de las definiciones, por ejemplo el equilibrio de recursos y empleos a precios corrientes. Fijar una cifra anual concreta como inamovible es una decisión adicional del proceso. Puede imponerse como restricción de igualdad aunque la estimación anual esté sujeta a revisión."
  },
  {
   "id": "16.09#3",
@@ -12136,8 +12136,8 @@ export default [
   "bloque": 16,
   "nivel": 4,
   "titulo": "Aplicación a cuentas nacionales y estadística oficial",
-  "q": "Un compilador coloca sistemáticamente la discrepancia en la variación de existencias. ¿Qué está declarando?",
-  "a": "La partida absorbe el descuadre por decisión del compilador. Bajo mínimos cuadrados ponderados puede interpretarse como dar mucha más flexibilidad a esa celda. La decisión no permite inferir una varianza estadística infinita."
+  "q": "En una cuenta aditiva faltan 12 M€ de empleos. Dos partidas ajustables tienen varianzas 9 y 3 en millones al cuadrado y errores incorrelacionados. ¿Cómo repartirías la diferencia y qué ocurriría si la segunda fuese fija?",
+  "a": "Minimiza x²/9 + y²/3 con x + y = 12. Las correcciones son proporcionales a las varianzas, así que sumas 9 y 3 M€. Si la segunda es fija, la primera absorbe los 12 M€. Imponer ese reparto por convenio tampoco demuestra que todo el error proceda de la primera partida."
  },
  {
   "id": "16.09#4",
@@ -33962,8 +33962,8 @@ export default [
   "bloque": 4,
   "nivel": 2,
   "titulo": "Probabilidad e inferencia: estimación e intervalos",
-  "q": "Una encuesta de 1.000 personas da un margen de $\\pm 2$ puntos. ¿Cuántas hacen falta para bajarlo a $\\pm 1$?",
-  "a": "Cuatro mil, porque el error decrece con la raíz de n: para dividir el margen entre dos hay que multiplicar la muestra por cuatro. Bajarlo a $\\pm 0{,}2$ puntos exigiría 100.000 entrevistas. Esa aritmética es la que fija el tamaño y el coste de cualquier encuesta oficial."
+  "q": "Una encuesta logra un margen de 2 puntos con 1.000 respuestas independientes. El nuevo diseño duplica la varianza para la misma muestra. ¿Cuántas respuestas necesitas para un margen de 1 punto?",
+  "a": "Con la misma confianza, varianza poblacional y fracción de muestreo despreciable, el margen es proporcional a la raíz del efecto de diseño dividido por el tamaño. Igualamos 1 = 2 × √(2 × 1.000 / n). Se necesitan 8.000 respuestas. Con 4.000 el margen aún sería de 1,41 puntos."
  },
  {
   "id": "4.03#2",
@@ -34039,7 +34039,7 @@ export default [
   "nivel": 2,
   "titulo": "Probabilidad e inferencia: estimación e intervalos",
   "q": "Un intervalo de confianza al 95 % va de 1,18 a 2,82. ¿Cómo se interpreta correctamente?",
-  "a": "**El 95 % de los intervalos así construidos contendría el parámetro.** El 95 % de los intervalos construidos así contendrían el parámetro; este contiene o no lo contiene. La aleatoriedad está en el procedimiento. Una vez calculado este intervalo concreto, ya no hay probabilidad que repartir: acertó o no acertó.",
+  "a": "**El 95 % de los intervalos así construidos contendría el parámetro.** Si repitiéramos el muestreo bajo los supuestos del procedimiento, aproximadamente el 95 % de los intervalos cubriría el valor fijo del parámetro.",
   "opciones": [
    "Hay un 95 % de probabilidad de que el parámetro esté entre 1,18 y 2,82",
    "El 95 % de las observaciones caen entre 1,18 y 2,82",
@@ -34049,9 +34049,9 @@ export default [
   "correcta": 2,
   "porque": [
    "Es la lectura natural y es incorrecta en el marco frecuentista: el parámetro es fijo y lo aleatorio es el intervalo, no al revés.",
-   "Eso describiría un intervalo de predicción sobre individuos, que es mucho más ancho y responde a otra pregunta.",
-   "El 95 % de los intervalos construidos así contendrían el parámetro; este contiene o no lo contiene. La aleatoriedad está en el procedimiento. Una vez calculado este intervalo concreto, ya no hay probabilidad que repartir: acertó o no acertó.",
-   "El «5 %» no es un error porcentual sobre la estimación puntual: es el nivel de confianza del procedimiento."
+   "Ese porcentaje de cobertura se refiere al parámetro. Para estudiar dónde caen las observaciones individuales se necesita información sobre su distribución.",
+   "Si repitiéramos el muestreo bajo los supuestos del procedimiento, aproximadamente el 95 % de los intervalos cubriría el valor fijo del parámetro.",
+   "El nivel de confianza es el 95 %. El 5 % restante es la probabilidad nominal de no cobertura, no el error relativo de esta estimación."
   ]
  },
  {
@@ -34060,8 +34060,8 @@ export default [
   "bloque": 4,
   "nivel": 2,
   "titulo": "Probabilidad e inferencia: estimación e intervalos",
-  "q": "Una encuesta de 1.000 personas da un margen de $\\pm 2$ puntos. ¿Cuántas hacen falta para bajarlo a $\\pm 1$?",
-  "a": "**4.000: el error decrece con la raíz de $n$.** Para dividir el margen entre dos hay que multiplicar la muestra por cuatro. Bajarlo a $\\pm 0{,}2$ exigiría 100.000 entrevistas, y esa aritmética es la que fija el coste de cualquier encuesta oficial.",
+  "q": "Una encuesta de 1.000 personas da un margen de ±2 puntos. Con igual confianza, variabilidad y diseño, y una fracción de muestreo despreciable, ¿qué tamaño aproximado lo reduce a ±1 punto?",
+  "a": "**4.000: el error decrece con la raíz de $n$.** El margen es proporcional a 1/√n. Dividirlo entre dos exige multiplicar la muestra por cuatro mientras se mantengan los supuestos.",
   "opciones": [
    "4.000: el error decrece con la raíz de $n$",
    "2.000: el doble de muestra para la mitad de margen",
@@ -34070,9 +34070,9 @@ export default [
   ],
   "correcta": 0,
   "porque": [
-   "Para dividir el margen entre dos hay que multiplicar la muestra por cuatro. Bajarlo a $\\pm 0{,}2$ exigiría 100.000 entrevistas, y esa aritmética es la que fija el coste de cualquier encuesta oficial.",
+   "El margen es proporcional a 1/√n. Dividirlo entre dos exige multiplicar la muestra por cuatro mientras se mantengan los supuestos.",
    "Duplicar la muestra solo reduce el margen en un factor $\\sqrt2 \\approx 1{,}41$, no a la mitad.",
-   "Ampliar un 50 % apenas mueve el margen: es exactamente el tipo de ampliación que no compensa.",
+   "Con 1.500 respuestas el margen sería 2 × √(1.000/1.500) ≈ 1,63 puntos. La decisión de coste depende de la precisión requerida.",
    "Multiplicar por diez reduciría el margen por $\\sqrt{10} \\approx 3{,}16$, mucho más de lo pedido."
   ]
  },
@@ -38529,8 +38529,8 @@ export default [
   "bloque": 6,
   "nivel": 3,
   "titulo": "Análisis del estado de flujos de efectivo",
-  "q": "¿Por qué el estado de flujos es más difícil de manipular que la cuenta de resultados?",
-  "a": "Porque su magnitud es verificable contra los extractos bancarios y no depende de estimaciones. El beneficio incorpora vidas útiles, deterioros y provisiones, todos ellos sujetos a juicio."
+  "q": "Se aplaza hasta enero un pago de 30.000 € a un proveedor por una compra ya registrada. ¿Qué cambia en diciembre y qué comprobarías en enero?",
+  "a": "Frente al pago en diciembre, el flujo de explotación y la caja al cierre aumentan 30.000 €. La deuda comercial también aumenta 30.000 €. El mero aplazamiento, sin intereses ni descuentos, deja intacto el resultado. Comprueba en enero la salida de caja y contrasta el plazo con el habitual."
  },
  {
   "id": "6.08#4",
@@ -42245,7 +42245,7 @@ export default [
   "nivel": 1,
   "titulo": "Análisis del entorno: PESTEL y cinco fuerzas",
   "q": "¿Qué explican las cinco fuerzas de Porter?",
-  "a": "**La rentabilidad media de un sector y quién se la queda.** La rentabilidad media de un sector, en función de quién captura el valor que se genera en él. La rentabilidad media depende de la estructura del sector, no del esfuerzo de sus empresas. Hay sectores donde trabajar bien apenas alcanza para sobrevivir.",
+  "a": "**La rentabilidad media de un sector y quién se la queda.** Las cinco fuerzas ayudan a explicar qué parte del valor creado retienen las empresas del sector. La estructura condiciona la rentabilidad media y la estrategia de cada empresa influye en su posición relativa.",
   "opciones": [
    "Por qué una empresa concreta es más rentable que sus competidoras",
    "La rentabilidad media de un sector y quién se la queda",
@@ -42255,7 +42255,7 @@ export default [
   "correcta": 1,
   "porque": [
    "Eso es lo que el marco no explica: la desviación respecto a la media es el objeto de la estrategia competitiva, no del análisis estructural.",
-   "La rentabilidad media de un sector, en función de quién captura el valor que se genera en él. La rentabilidad media depende de la estructura del sector, no del esfuerzo de sus empresas. Hay sectores donde trabajar bien apenas alcanza para sobrevivir.",
+   "Las cinco fuerzas ayudan a explicar qué parte del valor creado retienen las empresas del sector. La estructura condiciona la rentabilidad media y la estrategia de cada empresa influye en su posición relativa.",
    "El marco analiza quién se queda el valor, no cuánto crecerá la demanda.",
    "La eficiencia operativa es una variable de la empresa, y el análisis es del sector."
   ]

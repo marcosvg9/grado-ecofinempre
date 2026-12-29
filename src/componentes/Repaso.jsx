@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { enLinea } from "./secciones.jsx";
-import { construirSesion, reencolar, hoyISO, INTERVALOS } from "../repaso.js";
+import { construirSesion, ordenRepaso, reencolar, hoyISO, INTERVALOS } from "../repaso.js";
 
 const LETRAS = "abcdefgh";
 
@@ -21,6 +21,7 @@ export default function Repaso({ foco, preguntas, repaso, estudiados, calificar,
   const [hechas, setHechas] = useState({ bien: 0, mal: 0 });
 
   const actual = cola[i];
+  const orden = React.useMemo(() => ordenRepaso(actual, hoy), [actual, hoy]);
   const esTest = !!actual?.opciones;
   const acertada = esTest && elegida === actual.correcta;
 
@@ -59,7 +60,7 @@ export default function Repaso({ foco, preguntas, repaso, estudiados, calificar,
         const k = /^[1-9]$/.test(tecla) ? Number(tecla) - 1 : tecla.length === 1 ? LETRAS.indexOf(tecla) : -1;
         if (k < 0 || k >= actual.opciones.length) return;
         e.preventDefault();
-        elegir(k);
+        elegir(orden[k]);
       } else if (esTest && confirmar) {
         e.preventDefault();
         responder(acertada);
@@ -73,7 +74,7 @@ export default function Repaso({ foco, preguntas, repaso, estudiados, calificar,
     };
     window.addEventListener("keydown", onTecla);
     return () => window.removeEventListener("keydown", onTecla);
-  }, [actual, esTest, visible, acertada, elegir, responder]);
+  }, [actual, orden, esTest, visible, acertada, elegir, responder]);
 
   /* --- Nada que repasar --- */
   if (!cola.length) {
@@ -145,16 +146,16 @@ export default function Repaso({ foco, preguntas, repaso, estudiados, calificar,
 
         {esTest && (
           <ol className="testOpciones tarjetaOpciones">
-            {actual.opciones.map((op, k) => (
+            {orden.map((original, k) => (
               <li key={`${i}-${k}`}>
                 <button
                   className="testOpcion"
                   disabled={visible}
-                  data-estado={!visible ? "" : k === actual.correcta ? "bien" : k === elegida ? "mal" : "gris"}
-                  onClick={() => elegir(k)}
+                  data-estado={!visible ? "" : original === actual.correcta ? "bien" : original === elegida ? "mal" : "gris"}
+                  onClick={() => elegir(original)}
                 >
                   <span className="testLetra">{LETRAS[k]}</span>
-                  <span>{enLinea(op)}</span>
+                  <span>{enLinea(actual.opciones[original])}</span>
                 </button>
               </li>
             ))}
@@ -177,8 +178,11 @@ export default function Repaso({ foco, preguntas, repaso, estudiados, calificar,
               <p className="testVeredicto" data-ok={acertada} role="status">
                 {acertada
                   ? "Correcta."
-                  : `${elegida === null ? "La" : "Incorrecta: la"} buena es la ${LETRAS[actual.correcta]}.`}
+                  : `${elegida === null ? "La" : "Incorrecta: la"} buena es la ${LETRAS[orden.indexOf(actual.correcta)]}.`}
               </p>
+            )}
+            {esTest && !acertada && elegida !== null && actual.porque?.[elegida] && (
+              <p className="tarjetaA"><strong>Tu elección.</strong> {enLinea(actual.porque[elegida])}</p>
             )}
             <p className="tarjetaA">{enLinea(actual.a)}</p>
             <p className="tarjetaOrigen">

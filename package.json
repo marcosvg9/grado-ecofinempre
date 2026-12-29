@@ -7,7 +7,7 @@
     "contrastar:ediciones": "node herramientas/contrastar-ediciones.mjs",
     "contrastar:recorridos": "node herramientas/contrastar-recorridos.mjs",
     "contrastar": "node herramientas/contrastar-avanzado.mjs",
-    "indices": "node herramientas/ampliacion.mjs && node herramientas/recursos-avanzados.mjs && node herramientas/indice-preguntas.mjs && node herramientas/indice-busqueda.mjs && node herramientas/indice-grafo.mjs && node herramientas/indice-recursos.mjs",
+    "indices": "node herramientas/ampliacion.mjs && node herramientas/recursos-avanzados.mjs && node herramientas/indice-preguntas.mjs && node herramientas/indice-busqueda.mjs && node herramientas/indice-grafo.mjs && node herramientas/indice-recursos.mjs && node herramientas/auditoria-pedagogica.mjs",
     "check": "node herramientas/validar.mjs",
     "test": "node --test \"pruebas/*.test.mjs\"",
     "dev": "npm run indices && vite",

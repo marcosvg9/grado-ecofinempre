@@ -8,9 +8,9 @@ export default ampliarEmpresa({
   bloque: "Dirección de empresas",
   tiempo: "3 h",
   nucleo:
-    "La rentabilidad media de un sector depende de su estructura, no del esfuerzo de sus empresas. Las cinco fuerzas identifican quién captura el valor que se genera en una cadena, y explican por qué hay sectores donde trabajar bien no basta para ganar dinero.",
-  requiere: "2.06 Competencia perfecta · 2.07 Monopolio",
-  abre: "9.03 Recursos y capacidades · 9.04 Estrategias competitivas",
+    "¿Quién tiene margen para subir precios o imponer condiciones? Las cinco fuerzas ayudan a separar la presión del entorno de las decisiones que explican diferencias entre empresas del mismo sector.",
+  requiere: "1.02 Oferta y demanda · 9.01 La empresa",
+  abre: "2.06 Competencia perfecta · 2.07 Monopolio · 9.03 Recursos y capacidades · 9.04 Estrategias competitivas",
   secciones: [
     {
       titulo: "Desarrollo",
@@ -191,7 +191,7 @@ export default ampliarEmpresa({
               correcta: 1,
               porque: [
                 "Eso es lo que el marco no explica: la desviación respecto a la media es el objeto de la estrategia competitiva, no del análisis estructural.",
-                "La rentabilidad media de un sector, en función de quién captura el valor que se genera en él. La rentabilidad media depende de la estructura del sector, no del esfuerzo de sus empresas. Hay sectores donde trabajar bien apenas alcanza para sobrevivir.",
+                "Las cinco fuerzas ayudan a explicar qué parte del valor creado retienen las empresas del sector. La estructura condiciona la rentabilidad media y la estrategia de cada empresa influye en su posición relativa.",
                 "El marco analiza quién se queda el valor, no cuánto crecerá la demanda.",
                 "La eficiencia operativa es una variable de la empresa, y el análisis es del sector.",
               ],

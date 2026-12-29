@@ -62,6 +62,14 @@ function barajar(lista, semilla) {
   return a;
 }
 
+// Los índices guardados siempre son los del banco, aunque cambie la letra visible.
+export function ordenRepaso(pregunta, hoy) {
+  if (!pregunta?.opciones?.length) return [];
+  const indices = barajar(pregunta.opciones.map((_, i) => i), hoy + ":" + pregunta.id);
+  const giro = (pregunta.intento || 0) % indices.length;
+  return indices.slice(giro).concat(indices.slice(0, giro));
+}
+
 /* Arma la sesión del día: primero lo vencido, después preguntas nuevas de
    fichas ya estudiadas. Nunca se introduce material sin leer. */
 export function construirSesion({ preguntas, repaso, estudiados, hoy, maxNuevas = MAX_NUEVAS, maxSesion = MAX_SESION }) {
@@ -93,7 +101,7 @@ export function construirSesion({ preguntas, repaso, estudiados, hoy, maxNuevas 
    minutos después de leer la respuesta no demuestra que se recuerde, así que
    la cita de mañana que puso el primer fallo se mantiene. */
 export function reencolar(cola, pregunta) {
-  return [...cola, { ...pregunta, reintento: true }];
+  return [...cola, { ...pregunta, reintento: true, intento: (pregunta.intento || 0) + 1 }];
 }
 
 /* Resumen para la tarjeta del plan. */

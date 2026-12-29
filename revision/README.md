@@ -12,6 +12,8 @@ El registro recoge una comprobación concreta por ficha y las correcciones o lim
 | 20–31 | [Especialización aplicada](ampliacion.md) | 116 |
 | | **Total** | **333** |
 
+La [auditoría pedagógica](pedagogia.md) detalla por ficha los requisitos, las preguntas, los casos de cálculo, las fuentes y los retos con solución. Se actualiza al regenerar los índices.
+
 ## Cómo interpretar las comprobaciones
 
 Para estudiar un caso numérico, identifica primero los supuestos, las unidades y el periodo. Los ejemplos didácticos pueden utilizar tarifas simplificadas o series simuladas. Para reproducir un dato oficial, usa la fuente y la edición indicadas en la ficha. Las normas y las series estadísticas pueden cambiar.

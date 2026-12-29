@@ -9,7 +9,7 @@ export default ampliarEmpresa({
   bloque: "Contabilidad de gestión y análisis",
   tiempo: "4 h",
   nucleo:
-    "El beneficio depende de estimaciones; la caja se mueve o no se mueve. La combinación de signos de los tres flujos —explotación, inversión y financiación— sugiere hipótesis sobre la situación de la empresa, y la divergencia sostenida entre beneficio y flujo operativo merece investigar sus causas.",
+    "¿Cómo puede una empresa aumentar el flujo de explotación sin vender más? Reconstruye cobros, pagos y plazos antes de interpretar una mejora de la caja.",
   requiere: "5.10 Cuentas anuales · 6.06 Análisis patrimonial",
   abre: "6.09 Calidad del resultado · 7.04 Flujos de caja libres",
   secciones: [
@@ -19,7 +19,7 @@ export default ampliarEmpresa({
         {
           tipo: "parrafos",
           items: [
-            "El estado de flujos de efectivo tiene una virtud que ningún otro documento contable posee: **su magnitud es verificable**. El saldo de tesorería a 31 de diciembre es un hecho comprobable contra un extracto bancario. El resultado, en cambio, depende de vidas útiles estimadas, de deterioros valorados con hipótesis propias y de provisiones calculadas sobre probabilidades. Eso no hace al beneficio menos útil —mide algo que la caja no mide— pero sí lo hace más manipulable.",
+            "Un extracto permite contrastar muchos cobros y pagos. Para interpretar el **flujo de explotación** hay que comprobar además su fecha, su clasificación y la conciliación con el saldo inicial y final. Adelantar cobros o retrasar pagos puede mejorar la cifra de un ejercicio sin que cambie el margen del negocio.",
             "El modelo español calcula el flujo de explotación por el **método indirecto**: parte del resultado antes de impuestos y deshace todo lo que no fue caja. Esa construcción, que a primera vista parece un rodeo, es precisamente lo que la hace informativa, porque **muestra el camino** desde el devengo hasta la tesorería en dos bloques bien diferenciados.",
             "El primer bloque son los **ajustes por partidas sin movimiento de efectivo**: amortizaciones, deterioros, variación de provisiones, resultados por enajenación. Se añaden gastos sin pago y se restan ingresos sin cobro. Además, se neutraliza el resultado de las ventas de activos cuyo cobro figura en inversión. El segundo bloque son los **cambios en el capital corriente**: existencias, clientes y proveedores. Aquí es donde vive el fenómeno que arruina empresas rentables, porque un beneficio ya reconocido puede estar íntegramente inmovilizado en almacén y en facturas pendientes de cobro.",
             "La lectura más rápida y más potente del documento no es cuantitativa sino cualitativa: **la combinación de signos** de los tres flujos. Una empresa madura y sana genera caja en explotación, invierte menos de lo que genera y devuelve el sobrante a acreedores y accionistas: positivo, negativo, negativo. Una empresa en crecimiento genera caja pero invierte más y se financia: positivo, negativo, positivo. Una empresa en dificultades no genera caja, desinvierte para sobrevivir y aun así se endeuda: negativo, positivo, positivo. Cada patrón cuenta una historia distinta y ninguno requiere calcular un solo ratio.",
@@ -172,7 +172,7 @@ export default ampliarEmpresa({
             { q: "Resultado 48.000 €, amortización 52.000 €, aumento de NOF 60.000 €. ¿Cuánto es el flujo de explotación, si los pagos de intereses e impuestos coinciden con sus gastos y no hay más ajustes?", a: "40.000 €. La regla popular «beneficio más amortización» daría 100.000 €, más del doble. La variación del capital corriente es la partida que ese atajo ignora y la que más pesa en empresas que crecen." },
             { q: "Una empresa presenta flujos +, +, −. ¿Qué está pasando?", a: "Explotación e inversión aportan efectivo y financiación lo absorbe. Son compatibles con ventas de activos y amortización de deuda, pero también con otros cobros de inversión y dividendos." },
             { q: "El flujo de explotación es de 40.000 € y la amortización de 52.000 €. ¿Qué implica?", a: "Solo que el flujo es 12.000 € inferior a la amortización. Para juzgar la reposición hacen falta su coste y su calendario, que no coinciden necesariamente con la amortización." },
-            { q: "¿Por qué el estado de flujos es más difícil de manipular que la cuenta de resultados?", a: "Porque su magnitud es verificable contra los extractos bancarios y no depende de estimaciones. El beneficio incorpora vidas útiles, deterioros y provisiones, todos ellos sujetos a juicio." },
+            { q: "Se aplaza hasta enero un pago de 30.000 € a un proveedor por una compra ya registrada. ¿Qué cambia en diciembre y qué comprobarías en enero?", a: "Frente al pago en diciembre, el flujo de explotación y la caja al cierre aumentan 30.000 €. La deuda comercial también aumenta 30.000 €. El mero aplazamiento, sin intereses ni descuentos, deja intacto el resultado. Comprueba en enero la salida de caja y contrasta el plazo con el habitual." },
             { q: "¿Cuál es el análogo del flujo de explotación en el SEC 2010?", a: "El ahorro bruto (B.8g) es una analogía parcial. Ni B.8g mide cobros y pagos ni la capacidad de financiación B.9 equivale al flujo de caja libre." },
           ],
         },

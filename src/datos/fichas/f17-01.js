@@ -9,8 +9,8 @@ export default ampliarDerecho({
   tiempo: "4 h",
   nucleo:
     "Todo tributo se desmonta con las mismas seis piezas: hecho imponible, devengo, sujeto pasivo, base, tipo y cuota. Quien las identifica puede leer una ley fiscal que no ha estudiado nunca, porque lo que cambia entre impuestos es el contenido de cada pieza, no la estructura.",
-  requiere: "10.03 Sistema fiscal español · 1.03 Elasticidades e incidencia",
-  abre: "17.02 IRPF · 17.04 Sociedades · 17.05 IVA · 18.01 El presupuesto público",
+  requiere: "1.03 Elasticidades e incidencia",
+  abre: "10.03 Sistema fiscal español · 17.02 IRPF · 17.04 Sociedades · 17.05 IVA · 18.01 El presupuesto público",
   secciones: [
     {
       titulo: "Desarrollo",

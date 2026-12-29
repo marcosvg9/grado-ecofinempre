@@ -4,7 +4,7 @@ import React,{useState} from "react";
 import {BLOQUES} from "../datos/temario.js";
 import {conexiones,temasPorCodigo} from "../conexiones.js";
 import {prepararRonda,pendientes,origenes} from "../refuerzo.js";
-import {transferencia} from "../transferencia.js";
+import {transferencia,catalogoRetos} from "../transferencia.js";
 import {enLinea} from "./secciones.jsx";
 import {Icono} from "./Navegacion.jsx";
 
@@ -65,6 +65,28 @@ function Correccion({p,r}){
   </div>;
 }
 
+function RetosResueltos(){
+  const [bloque,elegir]=useState(1);
+  const retos=React.useMemo(()=>catalogoRetos(conexiones),[]);
+  const visibles=retos.filter(({codigo,otro})=>[codigo,otro].some(c=>temasPorCodigo.get(c).bloque===bloque));
+  return <details className="puentesFicha">
+    <summary>Retos con solución razonada <span>{retos.length} casos</span></summary>
+    <p>Elige un bloque. Después de las tres preguntas podrás escribir tu argumento y compararlo con la solución. Los datos de los enunciados son ejemplos didácticos.</p>
+    <div className="filtrosRefuerzo">
+      <select aria-label="Bloque de los retos resueltos" value={bloque} onChange={e=>elegir(+e.target.value)}>
+        {BLOQUES.map(b=><option key={b.id} value={b.id}>{b.id} · {b.nombre}</option>)}
+      </select>
+    </div>
+    <div className="pasarela casosRefuerzo">
+      {visibles.map(({codigo,otro,pregunta})=><a key={codigo} href={"#/reto/"+codigo}>
+        <small>{codigo} y {otro} · Abrir reto →</small>
+        <b>{temasPorCodigo.get(codigo).t}</b>
+        <span>{pregunta}</span>
+      </a>)}
+    </div>
+  </details>;
+}
+
 function Cuaderno({lista,ronda,indice,empezar,recorridos}){
   const [bloque,filtrar]=useState(0),[fase,ver]=useState("todas"),[limite,ampliar]=useState(10);
   const porBloque=lista.filter(e=>!bloque||indice.get(e.id).bloque===bloque);
@@ -78,6 +100,7 @@ function Cuaderno({lista,ronda,indice,empezar,recorridos}){
     {Object.entries(recorridos||{}).filter(([id,r])=>balance(id,r).some(n=>n.pendiente)).map(([id])=>
       <div className="retomarRefuerzo" key={id}><a href={"#/recorridos/"+id}>Refuerzo pendiente · {nombres[id]} →</a></div>)}
     {ronda&&<div className="retomarRefuerzo"><a href="#/refuerzo/sesion">{enCurso(ronda)?"Continuar práctica guardada":"Ver última práctica"} →</a></div>}
+    <RetosResueltos/>
     {!lista.length?<section className="papelAula">
       <h2>¿Por dónde empezar?</h2>
       <p>Elige una prueba de ocho preguntas o combina tres fichas de distintas asignaturas. Aquí se guardarán los errores y las preguntas en blanco de las pruebas tipo test.</p>

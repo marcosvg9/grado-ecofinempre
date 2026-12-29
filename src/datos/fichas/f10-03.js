@@ -9,7 +9,7 @@ export default ampliarSEC({
   tiempo: "4 h",
   nucleo:
     "Quién ingresa un impuesto en Hacienda y quién soporta su coste son cosas distintas, y la ley solo determina lo primero. La incidencia efectiva la deciden las elasticidades, y de ahí que la discusión sobre a quién grava cada figura casi nunca coincida con lo que dice el boletín oficial.",
-  requiere: "1.03 Intervención en los mercados · 1.04 Eficiencia y excedente · 4.02 Estadística descriptiva",
+  requiere: "1.03 Elasticidades e incidencia · 1.04 Eficiencia y excedente · 4.02 Estadística descriptiva",
   abre: "10.04 Gasto público y pensiones · 10.05 Imposición óptima · 10.02 Mercado de trabajo español",
   secciones: [
     {

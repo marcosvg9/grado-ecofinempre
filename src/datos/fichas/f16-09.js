@@ -176,11 +176,11 @@ export default ampliarSeries({
             },
             {
               q: "¿Qué distingue una restricción contable de una vinculante por norma?",
-              a: "La contable se deriva de una definición y debe cumplirse exactamente: el PIB es la suma de sus componentes porque así se define. La vinculante por norma impone que cierto dato no se toque —el anual manda sobre el trimestral, algunos agregados tienen consecuencias jurídicas—, lo que equivale a declarar varianza cero y convierte el problema en una proyección con restricciones duras.",
+              a: "Una identidad contable se deriva de las definiciones, por ejemplo el equilibrio de recursos y empleos a precios corrientes. Fijar una cifra anual concreta como inamovible es una decisión adicional del proceso. Puede imponerse como restricción de igualdad aunque la estimación anual esté sujeta a revisión.",
             },
             {
-              q: "Un compilador coloca sistemáticamente la discrepancia en la variación de existencias. ¿Qué está declarando?",
-              a: "La partida absorbe el descuadre por decisión del compilador. Bajo mínimos cuadrados ponderados puede interpretarse como dar mucha más flexibilidad a esa celda. La decisión no permite inferir una varianza estadística infinita.",
+              q: "En una cuenta aditiva faltan 12 M€ de empleos. Dos partidas ajustables tienen varianzas 9 y 3 en millones al cuadrado y errores incorrelacionados. ¿Cómo repartirías la diferencia y qué ocurriría si la segunda fuese fija?",
+              a: "Minimiza x²/9 + y²/3 con x + y = 12. Las correcciones son proporcionales a las varianzas, así que sumas 9 y 3 M€. Si la segunda es fija, la primera absorbe los 12 M€. Imponer ese reparto por convenio tampoco demuestra que todo el error proceda de la primera partida.",
             },
             {
               q: "¿Qué aporta este marco a la compilación de cuentas nacionales?",

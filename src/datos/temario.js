@@ -17,7 +17,7 @@ export const BLOQUES = [
     nombre: "Fundamentos y método económico",
     resumen: "Cómo piensa un economista y con qué unidades mide.",
     temas: [
-      { t: "Escasez, coste de oportunidad y frontera de posibilidades", n: 1, k: "Toda decisión económica es una renuncia. El coste relevante nunca es el dinero gastado, sino la alternativa perdida.", b: "Krugman y Wells, Introducción a la Economía" },
+      { t: "Escasez, coste de oportunidad y frontera de posibilidades", n: 1, k: "El coste de oportunidad incluye el valor del mejor uso alternativo del dinero, del tiempo y de los recursos propios.", b: "Krugman y Wells, Introducción a la Economía" },
       { t: "Oferta, demanda y equilibrio de mercado", n: 1, k: "El precio no lo fija nadie: emerge del cruce de dos planes de conducta distintos.", b: "Krugman y Wells, Introducción a la Economía" },
       { t: "Elasticidades y sus aplicaciones", n: 1, k: "La sensibilidad de la cantidad al precio decide quién paga realmente un impuesto.", b: "Varian, Microeconomía intermedia" },
       { t: "Excedente, eficiencia y análisis de bienestar", n: 2, k: "Medir la ganancia del intercambio como área permite comparar políticas alternativas.", b: "Varian, Microeconomía intermedia" },
@@ -132,7 +132,7 @@ export const BLOQUES = [
       { t: "Presupuestación y control por desviaciones", n: 3, k: "Una desviación solo informa si se descompone en efecto precio y efecto cantidad.", b: "Horngren, Contabilidad de costos" },
       { t: "Análisis patrimonial y de liquidez", n: 2, k: "Fondo de maniobra y ratios de circulante: la solvencia a corto no se lee en la cuenta de resultados.", b: "Archel Domench et al., Estados contables" },
       { t: "Análisis de rentabilidad y descomposición DuPont", n: 2, k: "El ROE se abre en margen, rotación y apalancamiento. Tres empresas distintas pueden dar el mismo número.", b: "Amat, Análisis de estados financieros" },
-      { t: "Análisis del estado de flujos de efectivo", n: 3, k: "El beneficio es una opinión, la caja es un hecho. Las tres secciones cuentan de dónde sale el dinero.", b: "Archel Domench et al., Estados contables" },
+      { t: "Análisis del estado de flujos de efectivo", n: 3, k: "El resultado se reconoce por devengo. El estado de flujos explica la variación del efectivo mediante explotación, inversión y financiación, con el efecto del tipo de cambio separado.", b: "Archel Domench et al., Estados contables" },
       { t: "Calidad del resultado y contabilidad creativa", n: 4, k: "Los devengos discrecionales son la señal de alerta. Beneficio sin caja durante años rara vez acaba bien.", b: "Amat, Contabilidad creativa" },
       { t: "Consolidación de estados financieros y grupos", n: 4, k: "Eliminar operaciones internas y reconocer socios externos para que el grupo se lea como una sola entidad.", b: "Normas para la Formulación de Cuentas Anuales Consolidadas" },
       { t: "Planificación financiera y presupuesto de tesorería", n: 3, k: "La financiación necesaria depende del calendario de cobros, pagos y vencimientos.", b: "Brealey, Myers y Allen, Principios de finanzas corporativas" },
@@ -184,7 +184,7 @@ export const BLOQUES = [
     resumen: "El bloque propio de ADE: estrategia, personas, mercado y operaciones.",
     temas: [
       { t: "La empresa: formas jurídicas y gobierno corporativo", n: 1, k: "Separar propiedad y control crea el problema de agencia que toda la gobernanza intenta contener.", b: "Iborra et al., Fundamentos de dirección de empresas" },
-      { t: "Análisis del entorno: PESTEL y cinco fuerzas", n: 1, k: "La rentabilidad media de un sector depende de su estructura, no del esfuerzo de sus empresas.", b: "Porter, Estrategia competitiva" },
+      { t: "Análisis del entorno: PESTEL y cinco fuerzas", n: 1, k: "La estructura competitiva condiciona el margen del sector. Las decisiones de cada empresa ayudan a explicar las diferencias dentro de él.", b: "Porter, Estrategia competitiva" },
       { t: "Recursos, capacidades y ventaja competitiva", n: 2, k: "Solo un recurso valioso, raro, inimitable y organizado sostiene una ventaja en el tiempo.", b: "Grant, Dirección estratégica" },
       { t: "Estrategias competitivas y corporativas", n: 2, k: "Coste, diferenciación o enfoque; y por separado, en qué negocios estar y por qué juntos.", b: "Grant, Dirección estratégica" },
       { t: "Diseño organizativo y estructuras", n: 2, k: "La estructura sigue a la estrategia, y cuando no lo hace, la estrategia no se ejecuta.", b: "Mintzberg, La estructuración de las organizaciones" },
@@ -311,7 +311,7 @@ export const BLOQUES = [
       { t: "Política de revisiones y esquemas de refresco", n: 4, k: "Cada dato nuevo cambia el pasado ya publicado. Cuánto se deja cambiar es una decisión de política estadística, no un resultado técnico.", b: "Directrices de Eurostat sobre ajuste estacional" },
       { t: "Benchmarking y conciliación: Denton y Cholette-Dagum", n: 4, k: "Cuadrar una serie trimestral con su total anual sin destrozar su perfil. El problema es viejo, la solución es un problema de optimización.", b: "Dagum y Cholette, Benchmarking, Temporal Distribution and Reconciliation" },
       { t: "Desagregación temporal: Chow-Lin, Fernández y Litterman", n: 4, k: "Construir una serie trimestral que no se observa a partir de un total anual y de indicadores que sí. Es la columna vertebral de la contabilidad trimestral.", b: "Chow y Lin, «Best Linear Unbiased Interpolation»" },
-      { t: "Agregación directa frente a indirecta y coherencia de agregados", n: 4, k: "Ajustar el total o ajustar las partes y sumarlas dan resultados distintos, y ninguna de las dos opciones es gratis.", b: "Directrices de Eurostat sobre ajuste estacional" },
+      { t: "Agregación directa frente a indirecta y coherencia de agregados", n: 4, k: "El ajuste directo y la suma de componentes ajustados pueden diferir. Compara estacionalidad residual, revisiones y coherencia de las series.", b: "Directrices de Eurostat sobre ajuste estacional" },
       { t: "Predicción, retropredicción y nowcasting", n: 4, k: "Estimar el trimestre en curso antes de que existan sus datos, y reconstruir el pasado que nunca se midió. Las dos operaciones usan el mismo aparato en direcciones opuestas.", b: "Bańbura, Giannone y Reichlin, «Nowcasting»" }
     ],
   },

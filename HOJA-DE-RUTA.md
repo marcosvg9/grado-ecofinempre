@@ -8,12 +8,16 @@ Actualización del 29 de diciembre de 2026. La primera temporada recorre las sei
 - [x] 2. Inicio según el tiempo disponible y búsqueda transversal por recurso y nivel.
 - [x] 3. Recorridos de cierre trimestral y tesorería con una segunda evaluación a los siete días.
 - [x] 4. [Laboratorio de ediciones y control de calidad](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/ediciones) y [taller de SQL y visualización](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/sql).
-- [ ] 5. Temporada de empresa y mercados en voz alta.
-- [ ] 6. Carpeta de evidencias y piloto de usabilidad.
+- [x] 5. [Empresa y mercados en voz alta](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia/empresa) con seis episodios y actividades.
+- [x] 6. Carpeta de evidencias y controles de calidad de los TFG.
+- [ ] Piloto con cinco personas, con consentimiento y sin telemetría automática. Probar recuperación, búsqueda, réplica y defensa. Repetir con datos distintos a los siete días.
+- [ ] Revisar con otro lector los trabajos y documentar las diferencias con la autoevaluación.
+- [x] [Auditoría pedagógica](revision/pedagogia.md) y casos con solución razonada en los 31 bloques.
+- [ ] Revisar los requisitos de nivel superior y las referencias metodológicas que señala el informe.
 
 ## 1. Universidad multimedia
 
-- [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con trece episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
+- [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con diecinueve episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
 - [x] Primera temporada de diez episodios con escucha continua y tres preguntas de aplicación. El episodio 06 combina lectura y audio.
 - [x] Dos clases magistrales sobre PIB y transmisión monetaria con siete pausas, modelos y defensa de las conclusiones.
 - [ ] Más temporadas y listas personales. Conservar la voz del piloto y diferenciar ejemplos didácticos de publicaciones estadísticas.
@@ -40,6 +44,8 @@ Actualización del 29 de diciembre de 2026. La primera temporada recorre las sei
 - [x] [Ajuste de horas con TRAMO-SEATS](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/ajuste) con cierres simulados y comparación de atípicos y calendario.
 - [x] [Desagregación y conciliación de la D.1](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/conciliacion) con Denton y Chow-Lin, controles anuales por rama y totales trimestrales.
 
+- [x] Talleres de anticipación y composición en evaluación causal y de incertidumbre muestral frente a revisiones.
+
 ## 5. Exámenes integradores
 
 - [x] [Primera prueba](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/integrador) con seis cálculos, dictamen, solución y autoevaluación diferenciada.
@@ -48,7 +54,7 @@ Actualización del 29 de diciembre de 2026. La primera temporada recorre las sei
 ## 6. Trabajos de fin de grado
 
 - [x] [Primera propuesta de TFG](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/investigacion) con pregunta, muestra, método, sensibilidad, cuaderno exportable y rúbrica.
-- [x] [Cuatro líneas de TFG](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/tfg) con calendario, seis entregas locales, dos especificaciones reproducibles y tres preguntas de defensa por tema.
+- [x] [Cinco líneas de TFG](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/tfg) con calendario, seis entregas locales, dos especificaciones reproducibles y tres preguntas de defensa por tema.
 
 ## Criterios de revisión
 

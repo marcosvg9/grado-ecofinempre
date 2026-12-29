@@ -9,8 +9,8 @@ export default ampliarEmpresa({
   tiempo: "4 h",
   nucleo:
     "En un presupuesto limitativo el crédito marca cuánto se puede comprometer para una finalidad. La previsión de ingresos estima lo que se espera liquidar. La obligación de pagar una tasa nace de su normativa.",
-  requiere: "17.01 El tributo · 10.04 Gasto público y Estado de bienestar",
-  abre: "18.02 El ciclo de los PGE · 18.03 Estructuras presupuestarias · 18.04 Reglas fiscales",
+  requiere: "17.01 El tributo · 1.06 Flujo circular de la renta",
+  abre: "10.04 Gasto público y Estado de bienestar · 18.02 El ciclo de los PGE · 18.03 Estructuras presupuestarias · 18.04 Reglas fiscales",
   secciones: [
     {
       titulo: "Desarrollo",

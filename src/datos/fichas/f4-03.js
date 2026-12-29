@@ -162,17 +162,17 @@ export default ampliar({
         {
           tipo: "destacado",
           parrafos: [
-            "La contabilidad nacional se presenta sin intervalos de confianza, y esa ausencia es una decisión con consecuencias que conviene entender.",
+            "¿Qué incertidumbre recoge un intervalo de confianza y qué queda fuera? Compara una encuesta de empleo, un registro y un agregado de la CNTR.",
           ],
           lista: [
-            "El **PIB no se publica con margen de error** aunque sea una estimación construida con encuestas, registros administrativos e imputaciones. La razón es que su incertidumbre no es muestral en un sentido calculable: procede de la cobertura de las fuentes, de la estimación de la economía no observada y de los métodos de imputación. No es que el dato sea exacto, es que **no existe una fórmula para su error**.",
-            "Lo que sí revela esa incertidumbre son las **revisiones**. La diferencia entre el primer dato de un trimestre y el definitivo, años después, es la medida empírica del error del avance, y no es pequeña. La ficha 10.10 la estudia con la lógica de los datos en tiempo real, que es el único intervalo de confianza honesto que tiene la contabilidad nacional.",
-            "La **EPA sí publica errores de muestreo**, porque es una encuesta con diseño probabilístico, y el INE difunde coeficientes de variación por celda. La afiliación a la Seguridad Social, en cambio, es un registro censal sin error muestral, pero mide **relaciones laborales y no personas**. La ficha 10.02 explica por qué dos fuentes correctas pueden dar cifras distintas de empleo sin que ninguna se equivoque.",
-            "El **IPC combina muestreo de establecimientos y de productos** con ponderaciones procedentes de la Encuesta de Presupuestos Familiares. Su incertidumbre es real y raramente se comunica, lo que importa cuando una décima de IPC decide la revalorización de pensiones o la actualización de contratos.",
-            "Y las **estimaciones que entran en reglas fiscales** —producto potencial, brecha de producción, saldo estructural— tienen intervalos tan anchos que el propio marco europeo ha tenido que reconocerlo. Es el ejemplo más costoso del último error típico de esta ficha: **usar una estimación muy incierta como si fuera una medición**.",
+            "**Encuesta.** Si una tasa estimada es del 12 % y su error estándar de diseño es de 0,4 puntos, la aproximación normal al 95 % da 12 ± 1,96 × 0,4, aproximadamente del 11,22 % al 12,78 %. Un sesgo de cobertura puede desplazar todo el intervalo.",
+            "**Registro.** Al contar todas las altas de un fichero se elimina la variación debida a extraer una muestra de ese fichero. Quedan posibles omisiones, duplicados y diferencias entre altas, personas y puestos. Comprueba la unidad estadística en las fichas 10.02 y 10.15.",
+            "**CNTR.** El PIB combina encuestas, registros, imputaciones y ajustes. Aplicar al conjunto el margen de una encuesta dejaría fuera otras fuentes de incertidumbre y las dependencias entre componentes.",
+            "**Revisiones.** Si una tasa pasa del 0,5 % en el avance al 0,3 % en la siguiente edición, la revisión es de −0,2 puntos. La segunda cifra también es una estimación. Esta diferencia por sí sola no determina el error del avance respecto del valor desconocido.",
+            "**Ejercicio.** Reúne avances y segundas estimaciones de muchos trimestres y calcula los percentiles 2,5 y 97,5 de las revisiones. Describen el 95 % central de la distribución histórica. Usarlos para anticipar la próxima revisión exige justificar la estabilidad del proceso y evaluar la cobertura fuera de la muestra.",
           ],
           cierre:
-            "La conclusión práctica es que la contabilidad nacional exige la actitud contraria a la que su presentación sugiere. Sus cifras vienen sin intervalo, y precisamente por eso hay que llevar el intervalo en la cabeza, sobre todo al comparar variaciones pequeñas o datos muy desagregados.",
+            "Al presentar un intervalo, especifica qué magnitud cubre, con qué procedimiento se obtuvo y qué fuentes de error quedan fuera. En la ficha 10.10 puedes comparar distintas ediciones del mismo trimestre.",
         },
       ],
     },
@@ -183,7 +183,7 @@ export default ampliar({
           tipo: "preguntas",
           items: [
             { q: "¿Por qué usar una aproximación normal para la media de 100 salarios y qué limitación tiene?", a: "El teorema central del límite justifica una aproximación para muestras independientes de la misma distribución con varianza finita. La asimetría de la lognormal ajustada es aproximadamente 3,58 y la de su media de 100 observaciones, 0,36. La aproximación puede ser imperfecta en las colas." },
-            { q: "Una encuesta de 1.000 personas da un margen de $\\pm 2$ puntos. ¿Cuántas hacen falta para bajarlo a $\\pm 1$?", a: "Cuatro mil, porque el error decrece con la raíz de n: para dividir el margen entre dos hay que multiplicar la muestra por cuatro. Bajarlo a $\\pm 0{,}2$ puntos exigiría 100.000 entrevistas. Esa aritmética es la que fija el tamaño y el coste de cualquier encuesta oficial." },
+            { q: "Una encuesta logra un margen de 2 puntos con 1.000 respuestas independientes. El nuevo diseño duplica la varianza para la misma muestra. ¿Cuántas respuestas necesitas para un margen de 1 punto?", a: "Con la misma confianza, varianza poblacional y fracción de muestreo despreciable, el margen es proporcional a la raíz del efecto de diseño dividido por el tamaño. Igualamos 1 = 2 × √(2 × 1.000 / n). Se necesitan 8.000 respuestas. Con 4.000 el margen aún sería de 1,41 puntos." },
             { q: "La tasa de paro pasa del 12,3 % al 12,2 %. ¿Ha bajado el paro?", a: "La estimación baja una décima. Para saber si el cambio es estadísticamente significativo hay que contrastar la diferencia con su propio error estándar, teniendo en cuenta el diseño y la rotación muestral." },
             { q: "¿Qué diferencia hay entre la desviación típica de 23,05 y el error estándar de 2,31?", a: "La primera dice que los salarios individuales se dispersan mucho, y no cambia por muchos datos que se recojan. El segundo dice cuánto variaría la media muestral entre muestras de 100 personas, y es la desviación típica dividida por la raíz de 100. Solo el error estándar mide la precisión de la estimación." },
             { q: "¿Por qué el dato de paro juvenil de una comunidad pequeña es menos fiable que el nacional, si es la misma encuesta?", a: "Porque el margen depende del tamaño de la submuestra, no del de la encuesta. Una celda que descansa en unos cientos de observaciones tiene un margen de varios puntos aunque el agregado nacional tenga décimas. Se publica con el mismo aspecto y no tiene la misma calidad, y por eso los institutos difunden coeficientes de variación por celda." },
@@ -225,13 +225,13 @@ export default ampliar({
               correcta: 2,
               porque: [
                 "Es la lectura natural y es incorrecta en el marco frecuentista: el parámetro es fijo y lo aleatorio es el intervalo, no al revés.",
-                "Eso describiría un intervalo de predicción sobre individuos, que es mucho más ancho y responde a otra pregunta.",
-                "El 95 % de los intervalos construidos así contendrían el parámetro; este contiene o no lo contiene. La aleatoriedad está en el procedimiento. Una vez calculado este intervalo concreto, ya no hay probabilidad que repartir: acertó o no acertó.",
-                "El «5 %» no es un error porcentual sobre la estimación puntual: es el nivel de confianza del procedimiento.",
+                "Ese porcentaje de cobertura se refiere al parámetro. Para estudiar dónde caen las observaciones individuales se necesita información sobre su distribución.",
+                "Si repitiéramos el muestreo bajo los supuestos del procedimiento, aproximadamente el 95 % de los intervalos cubriría el valor fijo del parámetro.",
+                "El nivel de confianza es el 95 %. El 5 % restante es la probabilidad nominal de no cobertura, no el error relativo de esta estimación.",
               ],
             },
             {
-              q: "Una encuesta de 1.000 personas da un margen de $\\pm 2$ puntos. ¿Cuántas hacen falta para bajarlo a $\\pm 1$?",
+              q: "Una encuesta de 1.000 personas da un margen de ±2 puntos. Con igual confianza, variabilidad y diseño, y una fracción de muestreo despreciable, ¿qué tamaño aproximado lo reduce a ±1 punto?",
               opciones: [
                 "4.000: el error decrece con la raíz de $n$",
                 "2.000: el doble de muestra para la mitad de margen",
@@ -240,9 +240,9 @@ export default ampliar({
               ],
               correcta: 0,
               porque: [
-                "Para dividir el margen entre dos hay que multiplicar la muestra por cuatro. Bajarlo a $\\pm 0{,}2$ exigiría 100.000 entrevistas, y esa aritmética es la que fija el coste de cualquier encuesta oficial.",
+                "El margen es proporcional a 1/√n. Dividirlo entre dos exige multiplicar la muestra por cuatro mientras se mantengan los supuestos.",
                 "Duplicar la muestra solo reduce el margen en un factor $\\sqrt2 \\approx 1{,}41$, no a la mitad.",
-                "Ampliar un 50 % apenas mueve el margen: es exactamente el tipo de ampliación que no compensa.",
+                "Con 1.500 respuestas el margen sería 2 × √(1.000/1.500) ≈ 1,63 puntos. La decisión de coste depende de la precisión requerida.",
                 "Multiplicar por diez reduciría el margen por $\\sqrt{10} \\approx 3{,}16$, mucho más de lo pedido.",
               ],
             },

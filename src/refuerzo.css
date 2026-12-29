@@ -54,3 +54,4 @@
   .lateral nav a {min-height:37px;padding-block:7px}
   .lateral nav {margin-bottom:13px}
 }
+.pasarela.casosRefuerzo {grid-template-columns:1fr}
