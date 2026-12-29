@@ -58,3 +58,10 @@
 .ec details.ecPaso{padding:14px 0}
 .ecPaso[open] summary{color:var(--acento)}
 .ecPaso[open] p{padding:14px 18px;background:white;border-left:3px solid var(--n1);line-height:1.8}
+.ecBanco .ecPaso[open] p{padding:0;border:0;background:transparent}
+.ecBanco .ecPaso[open] .ecCalc{padding:16px;background:#e8f1ec}
+.ecBanco .ecPaso>summary{font-size:1.04em}
+.ecBanco .ecPaso details{margin-left:10px;border:1px solid var(--linea);border-radius:8px;padding:12px;background:white}
+.ecBanco .ecPaso details summary{color:var(--tinta2)}
+.ecBanco .ecModelo strong{float:none}
+.ecBanco .ecModelo label{display:block;min-width:0}

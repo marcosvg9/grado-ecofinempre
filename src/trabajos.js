@@ -179,6 +179,11 @@ export function listarTrabajos(estado){
       const fin=v[pref+"fin"],test=v[pref+"test"]!==undefined;
       fase=fin?(test?"Terminados":"Para revisar"):"En curso";
       paso=!test?"Contestar la pregunta final":fin?"Consultar el caso":"Revisar la decisión";
+      if(id==="svb"){
+        const leidos=(v[pref+"lecturas"]||"").split("1").length-1;
+        const respuestas=(v[pref+"examen"]||"").replaceAll("-","").length;
+        paso=leidos+"/10 apartados · "+respuestas+"/6 respuestas · "+paso;
+      }
     }else if(clave==="estudios/nike"){
       const n=Object.keys(v).filter(k=>k.startsWith("nike-leido-")).length;
       const informe=!!v["nike-nota-10"]?.trim();

@@ -1,3 +1,4 @@
+import ExpedienteSVB from "./ExpedienteSVB.jsx";
 import React,{useState} from "react";
 import {ampliaciones} from "../datos/ampliaciones.js";
 import {casos,grupos} from "../datos/biblioteca.js";
@@ -12,19 +13,20 @@ export function Catalogo({notas,children}){
  const [grupo,elegir]=useState("");
  const [texto,buscar]=useState("");
  const coincide=(g,s)=>(!grupo||grupo===g)&&normalizar(s).includes(normalizar(texto.trim()));
- const lista=casos.filter(c=>coincide(grupos[c.grupo],c.titulo+" "+c.pregunta+" "+c.concepto));
+ const lista=casos.filter(c=>coincide(grupos[c.grupo],[c.id,c.titulo,c.pregunta,c.concepto,c.variable,c.hechos].join(" ")));
  const nike=coincide(grupos[0],"Nike y el precio de crecer ventas estrategia valoración zapatillas");
  return <main className="ec"><h1>Estudios de caso</h1>
- <p>Nike en diez capítulos y 25 casos con simulador y análisis paso a paso. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
+ <p>26 casos con ejercicios y simuladores. Nike y Silicon Valley Bank incluyen recorridos de diez apartados. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
  <div className="ecGrid ecFiltro"><label>Buscar un caso<input type="search" placeholder="Empresa o concepto" value={texto} onChange={e=>buscar(e.target.value)}/></label>
  <label>Área<select value={grupo} onChange={e=>elegir(e.target.value)}><option value="">Todas las áreas</option>{grupos.map(g=><option key={g}>{g}</option>)}</select></label></div>
  <p role="status">{lista.length+Number(nike)} de 26 casos</p>
+ {nike&&lista.some(c=>c.id==="svb")&&<p><a href="#/estudios/svb">Silicon Valley Bank · Abrir el expediente bancario de diez apartados →</a></p>}
  {nike&&children}
  {grupos.map((g,i)=>{
   const items=lista.filter(c=>c.grupo===i);
   return items.length>0&&<section key={g}><h3>{g}</h3>
    {items.map(c=><a className="ecCaso" key={c.id} href={ruta(c.id)}>{c.titulo} →<span>{c.pregunta}</span>
-    {notas[prefijo(c.id)+"fin"]?<small>✓ Estudiado</small>:notas[prefijo(c.id)+"nota"]&&<small>En curso</small>}</a>)}
+    {notas[prefijo(c.id)+"fin"]?<small>✓ Estudiado</small>:Object.keys(notas).some(k=>k.startsWith(prefijo(c.id)))&&<small>En curso</small>}</a>)}
   </section>;
  })}
  {!lista.length&&!nike&&<button onClick={()=>{buscar("");elegir("")}}>Mostrar todos los casos</button>}
@@ -39,7 +41,7 @@ function Simulador({c}){
  const escala=Math.max(...puntos.map(v=>Math.abs(c.modelo(v))),0.01);
  const prueba=puntos.find(v=>v>c.base)??c.min;
  const valor=Number(respuesta.trim().replace(",","."));
- const correcto=Math.abs(valor-c.modelo(prueba))<0.011;
+ const correcto=Number.isFinite(valor)&&Math.abs(valor-Number(c.modelo(prueba).toFixed(2)))<0.005001;
  return <section className="ecModelo">
  <h3>Comprueba el cálculo</h3>
  <label>{c.variable} · <strong>{numero(x)}</strong>
@@ -71,6 +73,7 @@ export function TallerCaso({id,notas,guardar}){
  <aside data-tipo="Dato"><b>Contexto documentado</b>{c.hechos}
  <p><a href={c.fuente} target="_blank" rel="noreferrer">Consultar la fuente · {new URL(c.fuente).hostname}</a></p>
  {id==="anthropic"&&<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm" target="_blank" rel="noreferrer">Folleto S-1 · SEC</a>}</aside>
+ {id==="svb"&&<><ExpedienteSVB notas={notas} guardar={guardar}/><h2>Práctica complementaria · Un bono sin cupones</h2></>}
  <h3>Cómo funciona</h3><p>{c.concepto}</p>
  <aside data-tipo="Supuesto"><b>Ejercicio con cifras simuladas</b>{c.supuesto}</aside>
  <h3>Del dato al resultado</h3><p>{c.calculo}</p>

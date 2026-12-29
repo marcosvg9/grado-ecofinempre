@@ -307,3 +307,5 @@ El ajuste simultáneo utiliza 21 restricciones independientes y verifica las 24.
 En Práctica → [Estudios de caso](https://marcosvg9.github.io/grado-ecofinempre/#/estudios) encontrarás [Nike](https://marcosvg9.github.io/grado-ecofinempre/#/estudios/nike), con diez capítulos, valoración interactiva, ejercicios y cuaderno. Exporta el progreso en Ajustes para trasladarlo a otro navegador.
 
 La biblioteca incluye también 25 casos con fuentes, ejercicios resueltos, simuladores y 110 apartados de análisis. El filtro por área permite elegir entre operaciones, crisis, economía, tecnología y finanzas del hogar. Cada cuaderno se recupera desde Mis trabajos.
+
+El [expediente de Silicon Valley Bank](https://marcosvg9.github.io/grado-ecofinempre/#/estudios/svb) incluye diez apartados, tres tablas del 10-K de 2022 descargables, una prueba de retiradas de dos días y seis preguntas de evaluación. Los saldos históricos corresponden al grupo consolidado y los escenarios de tesorería son ejercicios hipotéticos.

@@ -49,6 +49,9 @@ function validarBorradores(datos){
   if(!esObjeto(datos))return {validos,omitidos:1};
   for(const [id,texto] of Object.entries(datos)){
     if(typeof texto==="string"&&(
+      (id==="caso-svb-alerta"&&texto.length>0&&texto.length<=5000)||
+      (id==="caso-svb-lecturas"&&/^[01]{10}$/.test(texto))||
+      (id==="caso-svb-examen"&&/^[012-]{6}$/.test(texto))||
       (/^caso-[a-z]+-(nota|test|fin)$/.test(id)&&Object.hasOwn(fuentes,id.split("-")[1])&&
         (id.endsWith("-nota")?texto.length>0&&texto.length<=5000:id.endsWith("-fin")?texto==="1":/^[012]$/.test(texto)))||
       (/^nike-nota-([1-9]|10)$/.test(id)&&texto.length>0&&texto.length<=5000)||
