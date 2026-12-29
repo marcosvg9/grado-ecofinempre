@@ -1,3 +1,5 @@
+import {talleres,etiquetas} from "./talleresInvestigacion.js";
+import {taller} from "./contrastes.js";
 import {temasTFG} from "./lineasTFG.js";
 import {analizar} from "./analisisTFG.js";
 import {referencias} from "./calidadTFG.js";
@@ -45,6 +47,15 @@ export function prepararEvidencia(trabajo,estado){
       proponer("tabla","Mis cálculos entregados",textoTabla([["Medida","Mi cálculo"],...(pib?ejercicios:e.ejercicios).map(([m],i)=>[m,t.valores[i]])]));
       proponer("conclusion","Dictamen entregado",t.nota);
     }
+  }else if(grupo==="investigacion"&&Object.hasOwn(talleres,id)){
+    const c=talleres[id],modelo=estado.borradores?.["inv-"+id+"-modelo"];
+    const r=taller(id,modelo?.split("|").map(Number));
+    p.pregunta=c.encargo;
+    p.datos=[c.referencia,...c.fuentes.map(x=>x[1]),...(r.urls||[])].filter((x,i,a)=>a.indexOf(x)===i).join("\n");
+    p.metodo=r.metodo+". "+c.diccionario;
+    p.tabla=textoTabla([["Indicador","Resultado"],...etiquetas[id].map((k,i)=>[k,r.valores[i].toFixed(6)])]);
+    proponer("conclusion","Interpretación del cuaderno",estado.borradores?.["inv-"+id+"-nota1"]);
+    proponer("sensibilidad","Extensión del cuaderno",estado.borradores?.["inv-"+id+"-nota2"]);
   }else if(grupo==="integradores"){
     proponer("conclusion","Informe del último examen cerrado",estado.integradores?.[id]?.historial[0]?.informe);
   }else if(grupo==="recorridos"){

@@ -117,6 +117,7 @@ export default function Estudios({cap,idCaso,notas,guardar}){
  <h3>Para profundizar en el grado</h3>
  {l.temas.map(c=><p key={c}><a href={"#/ficha/"+c}>{c} · {TEMAS.find(t=>t.codigo===c).t}</a></p>)}
  <Fuentes/>
+ <a className="accesoMedios" href="#/laboratorio/tfg/circulante">TFG · Reconstruir el circulante de Nike en cuatro ejercicios →</a>
  <label className="ecMarca"><input type="checkbox" checked={leido(cap)} onChange={e=>guardar("nike-leido-"+cap,e.target.checked?"1":"")}/> He estudiado este capítulo</label>
  <div className="ecFila">{cap>1&&<a href={url(cap-1)}>← Anterior</a>}<a href={cap===10?"#/estudios":url(cap+1)}>{cap===10?"Volver a estudios":lecciones[cap].titulo} →</a></div>
  </main>;

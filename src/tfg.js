@@ -1,7 +1,7 @@
 import {validarCalidad,resumenCalidad} from "./calidadTFG.js";
 import {hoyISO,sumarDias} from "./repaso.js";
 
-export const lineas=["pib","rentas","formacion","cartera"];
+export const lineas=["pib","rentas","formacion","cartera","circulante"];
 export const hitos=["Pregunta e hipótesis","Datos y diseño","Método y reproducción","Resultados y sensibilidad","Limitaciones y extensión","Defensa"];
 export const pesos=[15,15,25,20,15,10];
 export const clases=["Presidencia","Metodología","Aplicación"];

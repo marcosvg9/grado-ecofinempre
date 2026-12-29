@@ -87,7 +87,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.ok(entrada.includes("#/laboratorio/tfg/pib"));
   assert.ok(render(TFG,{id:"pib",borradores:legado}).includes("Mi pregunta"));
   assert.match(render(TFG,{id:"pib"}),/pasado del PIB/);
-  for(const id of ["pib","rentas","formacion","cartera"]){
+  for(const id of ["pib","rentas","formacion","cartera","circulante"]){
     assert.ok(render(TFG,{}).includes("#/laboratorio/tfg/"+id));
     const cerrado=render(TFG,{id});
     assert.ok(cerrado.includes("Registrar hipótesis")&&!cerrado.includes("-principal.py")&&!cerrado.includes("Memoria-TFG-"));
@@ -143,7 +143,7 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.match(render(Laboratorio,{id:"datos/comite",borradores:{"comite-votos":"mmm"}}),/Empate con el tipo constante/);
   const indiceInv=render(Investigacion,{});
   assert.ok(render(Laboratorio).includes("#/laboratorio/investigacion"));
-  for(const id of ["minimo","formacion","pib","nowcasting","ajuste","conciliacion"]){
+  for(const id of ["minimo","formacion","pib","nowcasting","ajuste","conciliacion","anticipacion","incertidumbre"]){
     assert.ok(indiceInv.includes("#/laboratorio/investigacion/"+id));
     const pagina=render(Investigacion,{id});
     for(const sufijo of [".py",".R",".csv"])assert.ok(pagina.includes("investigacion-"+id+sufijo));

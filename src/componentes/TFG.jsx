@@ -16,7 +16,7 @@ const valor=x=>Number.isInteger(x)?fmt(x,0):fmt(x,5);
 function Catalogo({trabajos,borradores}){
   const plazos=proximos(trabajos,borradores);
   return <>
-    <p className="eyebrow">Seminario de investigación · 4 líneas</p>
+    <p className="eyebrow">Seminario de investigación · {lineas.length} líneas</p>
     <h1 className="titular">Trabajos de fin de grado</h1>
     <p className="lede">Elige una pregunta, contrasta tu hipótesis con datos reales y defiende el resultado. Cada línea tiene su propio calendario y cuaderno.</p>
     {!!plazos.length&&<section className="tfgAgenda"><h2>Próximas entregas</h2>

@@ -43,10 +43,10 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <p className="eyebrow">Aprendizaje aplicado · {dominados} de {CASOS.length} casos dominados</p>
     <h1 className="titular">Laboratorio</h1>
     <p className="lede">Experimenta con los datos y resuelve un caso nuevo. Para dominarlo, acierta sin ayuda dos veces con al menos tres días de separación.</p>
-    <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Replica estudios laborales, anticipa el PIB, ajusta las horas y concilia la remuneración por ramas.</span><strong>6<small>estudios</small></strong></a>
+    <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Evalúa políticas, mide la incertidumbre, anticipa el PIB y reconstruye las cifras de empleo y rentas.</span><strong>8<small>estudios</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/simulaciones"><span><b>Simulaciones profesionales →</b>Decide con información incompleta en tesorería, carteras, evaluación de políticas y política monetaria.</span><strong>4<small>simulaciones</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/integradores"><span><b>Exámenes integradores →</b>Resuelve un encargo profesional, redacta un informe y defiéndelo ante el tribunal.</span><strong>4<small>pruebas</small></strong></a>
-    <a className="portadaDatos portadaAv" href="#/laboratorio/tfg"><span><b>Trabajos de fin de grado →</b>Elige una pregunta, reproduce el análisis y defiende tus resultados.</span><strong>4<small>líneas</small></strong></a>
+    <a className="portadaDatos portadaAv" href="#/laboratorio/tfg"><span><b>Trabajos de fin de grado →</b>Elige una pregunta, reproduce el análisis y defiende tus resultados.</span><strong>5<small>líneas</small></strong></a>
     <a className="portadaDatos" href="#/proyectos"><span><b>Proyectos profesionales →</b>Prepara informes reproducibles sobre economía, empresa y finanzas.</span><strong>10<small>proyectos</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/datos">
       <span><b>Datos reales →</b>Resuelve casos con cifras del INE, Eurostat y el Banco de España. Descarga las series y comprueba tus cálculos.</span>

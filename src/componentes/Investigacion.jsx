@@ -1,3 +1,5 @@
+import Contrastes,{resumenTaller} from "./Contrastes.jsx";
+import {baseTaller} from "../opcionesTaller.js";
 import React from "react";
 import {estudios,fechas,series,revisiones,empleo,ingresos} from "../investigacion.js";
 import {programas} from "../replicaInvestigacion.js";
@@ -17,8 +19,9 @@ const configuraciones={
   formacion:{re78:"Ingresos de 1978",re74:"Placebo de 1974",re75:"Placebo de 1975",cambio:"Cambio de 1975 a 1978"},
   se:{comun:"Varianza común",separada:"Varianzas por grupo"}
 };
-const inicial={minimo:["panel",50],formacion:["re78","comun"],pib:[fechas.at(-1),4],nowcasting:["2026T3",2,0,1],ajuste:[2,1,4,16],conciliacion:[0,0,1,0]};
+const inicial={...baseTaller,minimo:["panel",50],formacion:["re78","comun"],pib:[fechas.at(-1),4],nowcasting:["2026T3",2,0,1],ajuste:[2,1,4,16],conciliacion:[0,0,1,0]};
 function resumen(id,config){
+  if(baseTaller[id])return resumenTaller(id,config);
   if(id==="ajuste"||id==="conciliacion")return resumenCNTR(id,config);
   if(id==="nowcasting")return resumenNow(config);
   const [op,v]=config;
@@ -97,6 +100,7 @@ function Archivo({r}){
 }
 
 function Modelo({id,config,cambiar,salida,apuesta,guardar}){
+  if(baseTaller[id])return <Contrastes {...{id,config,cambiar,salida,Selector,Tabla}}/>;
   if(id==="ajuste"||id==="conciliacion")return <ModeloCNTR {...{id,config,cambiar,salida,Selector,Tabla}} inicial={inicial[id]} aviso={estudios[id].amenaza}/>;
   if(id==="nowcasting")return <section className="mmPapel invModelo">
     <Nowcasting {...{salida,cambiar,Selector,Tabla,apuesta,guardar}} inicial={inicial[id]}/>
@@ -126,7 +130,7 @@ const campos=["Hipótesis y signo esperado","Interpretación y límites","Extens
 const rubrica=["He identificado la unidad de observación y reconstruido la muestra.","He contrastado los cálculos y explicado diferencias de precisión.","He separado evidencia, supuestos y causalidad.","He propuesto una prueba que podría refutar mi conclusión."];
 const opcion=(id,s)=>{
   if(!s)return inicial[id];
-  if(id==="ajuste"||id==="conciliacion")return s.split("|").map(Number);
+  if(baseTaller[id]||id==="ajuste"||id==="conciliacion")return s.split("|").map(Number);
   if(id==="nowcasting")return s.split("|").map((x,i)=>i?Number(x):x);
   const [a,b]=s.split("|");
   return [a,id==="formacion"?b:+b];
@@ -182,21 +186,22 @@ function Estudio({id,borradores,redactar}){
     <section className="mmPapel">
       <p className="selloCampus">02 · Verifica la estimación</p>
       <h2>Reproduce tu configuración</h2>
-      {id==="ajuste"?<><p>{salida.metodo}. R y Python recalculan las tasas y sus revisiones a partir de niveles ya ajustados con JDemetra+. Para volver a estimar TRAMO-SEATS desde las horas brutas, usa el generador y las instrucciones del repositorio.</p>
+      {baseTaller[id]?<p>{salida.metodo}. El CSV conserva la muestra original. Los programas aplican los supuestos seleccionados{ id==="incertidumbre"?" e incluyen los totales poblacionales y las dos tasas de horas":""}. Tus notas se guardan por separado.</p>:id==="ajuste"?<><p>{salida.metodo}. R y Python recalculan las tasas y sus revisiones a partir de niveles ya ajustados con JDemetra+. Para volver a estimar TRAMO-SEATS desde las horas brutas, usa el generador y las instrucciones del repositorio.</p>
         <div className="invEnlaces"><a href="https://github.com/marcosvg9/grado-ecofinempre#ajuste-estacional">Instrucciones →</a><a href="https://github.com/marcosvg9/grado-ecofinempre/blob/main/herramientas/AjusteCNTR.java">Código Java →</a><a href="https://github.com/marcosvg9/grado-ecofinempre/blob/main/practicas/datos/Horas-CNTR7857.csv">Serie bruta →</a></div></>:id==="conciliacion"?<p>{salida.metodo}. Los programas resuelven los sistemas completos y devuelven las 48 estimaciones separadas y las 48 conjuntas, en orden de rama y trimestre. La columna d1_anual se informa solo en T1.</p>:<p>{salida.metodo}. Al modificar los controles se actualizan los dos programas y la muestra de partida{ id==="pib"||id==="nowcasting"?" disponible en esa fecha":", antes de aplicar los filtros"}. Los programas no incluyen tus notas.</p>}
       <Replica nombre={"investigacion-"+id} archivos={salida.archivos} bloque={null}/>
     </section>
     <section className="mmPapel">
       <p className="selloCampus">03 · Cuaderno de investigación</p>
       <h2>Defiende los resultados</h2>
-      {nota(1,"Compara tu estimación con la referencia y describe una amenaza a la identificación.")}
+      {nota(1,id==="incertidumbre"?"Escribe una frase sobre el error estándar y otra sobre la revisión. Identifica periodo y unidad en cada una.":"Compara tu estimación con la referencia y describe una amenaza a la identificación.")}
       {nota(2,c.extension)}
       <p><b>Autoevaluación · {numero} de 4 criterios</b></p>
       {rubrica.map((t,i)=><label key={i} className="invCheck"><input type="checkbox" checked={marcas[i]==="1"} onChange={e=>poner("lista",marcas.slice(0,i)+(e.target.checked?"1":"0")+marcas.slice(i+1))}/>{t}</label>)}
       <p>El navegador conserva el borrador y la configuración con tu progreso. Esta autoevaluación es independiente del examen.</p>
       <a className="invBoton" download={"cuaderno-"+id+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(texto)}>Descargar cuaderno y referencias ↓</a>
     </section>
-    {["pib","nowcasting","conciliacion"].includes(id)&&<a className="accesoMedios" href="#/laboratorio/datos/ediciones">Qué sabíamos ese día · Contrastar ediciones de la CNTR →</a>}
+    {id==="formacion"&&<a className="accesoMedios" href={raiz+"/anticipacion"}>Poner a prueba la doble diferencia →</a>}
+    {["pib","nowcasting","conciliacion","incertidumbre"].includes(id)&&<a className="accesoMedios" href="#/laboratorio/datos/ediciones">Qué sabíamos ese día · Contrastar ediciones de la CNTR →</a>}
     {id==="pib"&&<a className="accesoMedios" href={raiz+"/nowcasting"}>Antes del avance · Anticipar el PIB con frecuencias mixtas →</a>}
     <div className="mmPie">{c.fichas.map(k=><a key={k} href={"#/ficha/"+k}>Ficha {k} →</a>)}<a href={c.proyecto[0]}>{c.proyecto[1]} →</a></div>
   </main>;

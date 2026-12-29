@@ -62,5 +62,21 @@ export const temasTFG={
       ["¿Usar el cierre 1760 dos veces contamina la prueba?","Es el último precio conocido al estimar y el denominador del primer rendimiento futuro. Ningún retorno de evaluación entra en la estimación."],
       ["¿Elegirías ya la mejor ventana y la presentarías como validada?","Usar la misma prueba para elegir y validar induce optimismo. Congelaría la regla y la probaría en nuevos intervalos, con costes y exposición cambiaria comparables."]
     ]
+  },
+  circulante:{
+    num:"05",area:"Investigación de empresa",titulo:"¿Explican las ventas el cambio del circulante de Nike?",
+    objetivo:"Reconstruye cuatro cierres y separa el efecto del tamaño de las ventas del cambio de circulante por dólar vendido. Averigua si descontar a los proveedores altera la lectura de 2025.",
+    fuente:"NIKE, Inc. · Cuentas consolidadas 2022–2025 · Millones de USD",
+    fuentes:[["10-K de 2023 · ejercicios 2022 y 2023","https://www.sec.gov/Archives/edgar/data/320187/000032018723000039/nke-20230531.htm"],["10-K de 2025 · ejercicios 2024 y 2025","https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm"]],
+    enlace:["#/estudios/nike/1","Abrir el caso de Nike"],
+    metodo:"En el apartado 8 de cada 10-K toma las ventas anuales V y los saldos a 31 de mayo. Define K como clientes netos más existencias menos proveedores. Repite sin descontar proveedores. Calcula r = K/V y descompón cada cambio anual en r anterior × ΔV y V actual × Δr. Suma por separado los tres efectos de cada tipo. Al usar ventas actuales para la intensidad le asignas la interacción. Una subida de K significa más fondos comprometidos en esas partidas.",
+    opciones:["Circulante comercial neto","Clientes y existencias antes de proveedores"],
+    medidas:["K en 2022 (M$)","K en 2025 (M$)","Efecto de las ventas acumulado (M$)","Efecto de la intensidad acumulado (M$)"],
+    guias:["Anticipa qué signo tendrá ΔK si cae la facturación. Fija cómo decidirás si domina el efecto ventas en cada intervalo y en el acumulado.","Localiza Revenues, Accounts receivable net, Inventories y Accounts payable. Distingue el saldo al cierre del flujo anual. Explica las exclusiones de caja y deuda financiera.","Demuestra la identidad sustituyendo K = V × r. Verifica los tres cierres de diferencias con R o Python y conserva los residuos antes del redondeo.","Reconcilia el último año partida a partida. ¿Qué cambia en el signo al excluir proveedores? Compara la suma anual de efectos con la descomposición directa entre extremos.","Reparte la interacción por mitades con pesos medios. Discute estacionalidad, conversión monetaria y por qué cuatro observaciones no bastan para identificar una relación causal.","Explica a tesorería qué saldos revisarías y qué información sobre plazos de cobro y de pago pedirías antes de renegociar con proveedores."],
+    tribunal:[
+      ["¿Qué partida cambia la lectura de 2025?","Los clientes suben 290 M$ y el inventario baja 30 M$. El aumento de 628 M$ en proveedores convierte los +260 M$ brutos en −368 M$ netos."],
+      ["¿Basta con aplicar la intensidad de 2022 a la variación total de ventas?","Eso congela el peso inicial durante todo el periodo. Encadenar actualiza el peso cada año. Los dos repartos cierran el mismo cambio neto de −1.002 M$, pero el efecto ventas encadenado es +71,50 M$ y el directo es negativo."],
+      ["¿Entraron 368 M$ en caja por esta vía?","La caída del saldo sugiere menor inversión comercial. Hay que conciliar diferencias de cambio, cambios de perímetro y partidas agrupadas en el estado de flujos antes de asignar un importe de caja."]
+    ]
   }
 };

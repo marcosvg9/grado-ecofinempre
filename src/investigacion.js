@@ -1,3 +1,4 @@
+import {talleres} from "./talleresInvestigacion.js";
 import {restaurantes,formacion} from "./datos/replicas.js";
 import {archivo,fuentes} from "./avanzado/mesaPIB.js";
 
@@ -130,5 +131,6 @@ export const estudios={
     extension:"Compara las ventanas iniciales de tres y seis observaciones. Repite sobre fechas comunes y explica cuánto de la diferencia se debe al cambio de muestra. Propón un criterio previo para elegir entre modelos.",
     amenaza:"Dos publicaciones por trimestre no reconstruyen toda la historia revisada. Hay pocas observaciones y las tasas se redondean a una décima. La segunda estimación también puede revisarse. El resultado no prueba eficiencia estadística."
   },
-  ...nuevos
+  ...nuevos,
+  ...talleres
 };

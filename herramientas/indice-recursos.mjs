@@ -40,10 +40,10 @@ for(const [k,p] of Object.entries(expedientes)){
 }
 agregar("Recorrido","recorridos/cierre",nombres.cierre,"4 semanas + 7 días",3,"INE · CNTR","D.1 remuneración horas productividad revisiones coste laboral unitario CLU composición",["10.09","10.15","13.04","21.04"]);
 agregar("Recorrido","recorridos/consejo",nombres.consejo,"4 semanas + 7 días",3,"Empresa simulada","tesorería VAN inversión circulante liquidez automatización divisas",["5.05","6.06","6.11","7.03","7.11"]);
-for(const [k,c] of Object.entries(temasTFG))agregar("TFG",lab+"tfg/"+k,c.titulo,"6–16 sem",4,c.fuente,c.area+" "+c.objetivo+" "+({rentas:"D.1 remuneración horas",pib:"revisiones",formacion:"NSW",cartera:"DAX CAC"})[k]);
+for(const [k,c] of Object.entries(temasTFG))agregar("TFG",lab+"tfg/"+k,c.titulo,"6–16 sem",4,c.fuente,c.area+" "+c.objetivo+" "+({rentas:"D.1 remuneración horas",pib:"revisiones",formacion:"NSW",cartera:"DAX CAC",circulante:"Nike proveedores clientes existencias ventas 10-K"})[k]);
 for(const [k,c] of Object.entries(casosTribunal))agregar("Integrador",lab+"integradores/"+k,c.titulo,c.tiempo+" min",3,c.fuente,c.area+" "+({empresa:"inversión VAN tesorería liquidez",politica:"diferencias en diferencias empleo",pib:"revisiones horas PIB previsión",rentas:"D.1 horas salarios"})[k]);
 for(const [k,c] of Object.entries(estudios)){
-  const fuente=({minimo:"Card y Krueger",formacion:"Dehejia y Wahba"})[k]||"INE";
+  const fuente=({minimo:"Card y Krueger",formacion:"Dehejia y Wahba",anticipacion:"NSW · Dehejia y Wahba",incertidumbre:"survey · INE"})[k]||"INE";
   agregar("Estudio",lab+"investigacion/"+k,c.titulo,"60–90 min",4,fuente,[c.tipo,c.encargo,k==="conciliacion"?"D.1 Denton Chow-Lin":"",k==="pib"?"revisiones":""].join(" "),c.fichas);
 }
 for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);

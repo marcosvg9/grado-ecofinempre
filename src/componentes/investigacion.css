@@ -85,3 +85,6 @@
  .inv .invModelo .invCifras strong {font-size:clamp(16px,5vw,21px);white-space:nowrap}
  .inv .invAjustes select {max-width:100%;text-overflow:ellipsis}
 }
+.invBrechas {margin:20px auto;background:#f5f8f6;padding:16px;border-radius:12px;color:#23483f}
+.invBrechas svg {display:block;width:100%;max-width:510px;margin:auto;font:14px var(--sans);fill:currentColor}
+.invBrechas figcaption {font-size:15px}

@@ -80,11 +80,11 @@ export function parsearRuta(hash) {
   if(h==="proyectos")return {vista:"proyectos"};
   const proyecto=/^proyectos\/(pib|prevision|reforma|pensiones|energia|valoracion|cartera|fiscal|vivienda|registros)$/.exec(h);
   if(proyecto)return {vista:"proyectos",id:proyecto[1]};
-  if(/^laboratorio\/tfg(?:\/(pib|rentas|formacion|cartera))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
+  if(/^laboratorio\/tfg(?:\/(pib|rentas|formacion|cartera|circulante))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
   if(h==="laboratorio/avanzado")return {vista:"laboratorio",id:"avanzado"};
   const avanzado=/^laboratorio\/avanzado\/(\d{2})$/.exec(h);
   if(avanzado&&BLOQUES.some(b=>b.id===+avanzado[1]&&b.area==="avance"))return {vista:"laboratorio",id:"avanzado/"+avanzado[1]};
-  if(/^laboratorio\/investigacion(?:\/(minimo|formacion|pib|nowcasting|ajuste|conciliacion))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
+  if(/^laboratorio\/investigacion(?:\/(minimo|formacion|pib|nowcasting|ajuste|conciliacion|anticipacion|incertidumbre))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
   if(/^laboratorio\/integradores(?:\/(pib|rentas|empresa|politica))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
   const simulacion=/^laboratorio\/simulaciones(?:\/(tesoreria|cartera|politicas))?$/.exec(h);
   if(simulacion)return {vista:"laboratorio",id:h.slice(12)};

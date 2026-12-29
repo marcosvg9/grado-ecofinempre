@@ -1,3 +1,4 @@
+import {circulante} from "./circulante.js";
 import {muestraRevisiones,resumenRevisiones} from "./integrador.js";
 import {edicionLocal,inicial} from "./cierre.js";
 import {periodos,publicado,ramas} from "./conciliacion.js";
@@ -148,7 +149,7 @@ cat(100*w, a[1], a-riesgo(0.5), "\\n")`);
     tabla:[["Regla","Peso DAX (%)","Volatilidad anual (%)","ES diario (%)"],["Mínima varianza",...minimo],["50/50",...base]]};
 }
 
-const calculos={pib,rentas,formacion:empleo,cartera};
+const calculos={circulante,pib,rentas,formacion:empleo,cartera};
 export function analizar(id,alternativa=false){
   return calculos[id](alternativa);
 }

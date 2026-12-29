@@ -40,7 +40,7 @@ export default function Proyectos({id,periodo="2026T2",proyectos={},editar,sinGu
     <a className="accesoMedios" href="#/recorridos">Cuatro semanas de práctica · Mesa de cierre y consejo financiero →</a>
     <a className="accesoMedios" href="#/trabajos">Mis trabajos · Retomar una entrega →</a>
     <a className="accesoMedios" href="#/laboratorio/investigacion">Máster e investigación · Replicar estudios empíricos →</a>
-    <a className="accesoMedios" href="#/laboratorio/tfg">Trabajos de fin de grado · Cuatro líneas de investigación →</a>
+    <a className="accesoMedios" href="#/laboratorio/tfg">Trabajos de fin de grado · Cinco líneas de investigación →</a>
     <article className="portadillaPIB">
       <p className="eyebrow">01 · Economía española · 3–4 horas</p>
       <h2>Estimar y revisar el PIB trimestral</h2>
