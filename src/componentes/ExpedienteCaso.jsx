@@ -92,8 +92,16 @@ export function Contenido({c,d,fichas,notas,guardar,practica}){
  const cuaderno=(id,titulo)=><label className="ecNota">{titulo}<textarea rows={id==="nota"?8:4} maxLength={5000} value={notas[k+id]||""} onChange={e=>guardar(k+id,e.target.value)}/><small>{(notas[k+id]||"").length} / 5.000 · Guardado en el grado</small></label>;
  const pasos=ampliaciones[c.id].split("\n");
  const clase=i=>[fichas[i].titulo,<Clase f={fichas[i]} puente={d.puentes[i]}/>];
+ const abrir=i=>{
+  const panel=document.getElementById("paso-"+c.id+"-"+i);
+  if(!panel)return;
+  panel.open=true;
+  panel.querySelector("summary").focus({preventScroll:true});
+  panel.scrollIntoView({block:"start"});
+ };
+ const pendientes=lecturas.indexOf("0");
  const temas=[
-  [d.apertura,<>{parrafos(d.inicio)}<p>Escribe tu primera decisión y el dato que pedirías antes de comprometerte. Volverás a ella en el apartado 9.</p>{cuaderno("hipotesis","Mi hipótesis inicial")}</>],
+  ["La decisión inicial",<>{parrafos(d.inicio)}<p>Escribe tu primera decisión y el dato que pedirías antes de comprometerte. Volverás a ella en el apartado 9.</p>{cuaderno("hipotesis","Mi hipótesis inicial")}</>],
   clase(0),
   [d.documento,<><p><a target="_blank" rel="noreferrer" href={d.fuente||c.fuente}>{d.localizador} ↗</a></p>
     <Tabla titulo={d.periodo} filas={[["Concepto","Valor","Unidad"],...d.datos]} archivo={c.id+"-datos"}/>{parrafos(d.lectura)}</>],
@@ -114,9 +122,17 @@ export function Contenido({c,d,fichas,notas,guardar,practica}){
  <h2>{d.apertura}</h2><p>{c.concepto}</p>
  <div className="ecProgreso"><progress aria-label="Apartados estudiados" max={10} value={numero}/>{numero} de 10 estudiados</div>
  <p>Los apartados 2, 5 y 8 integran lecciones del grado. En el 3 puedes descargar los datos y en el 7 contrastar dos cambios simultáneos.</p>
- {temas.map(([t,contenido],i)=><details key={i} className="ecPaso" open={i===0||undefined}>
+ <div className="ecFila">
+  {pendientes>=0&&<button onClick={()=>abrir(pendientes)}>Ir al apartado {pendientes+1}</button>}
+  <button onClick={()=>abrir(2)}>Datos reales</button>
+  <button onClick={()=>abrir(6)}>Simulador</button>
+  <button onClick={()=>abrir(8)}>Informe</button>
+  <button onClick={()=>abrir(9)}>Evaluación</button>
+ </div>
+ {temas.map(([t,contenido],i)=><details key={i} id={"paso-"+c.id+"-"+i} className="ecPaso" open={i===0||undefined}>
   <summary>{i+1}. {t} {lecturas[i]==="1"?"✓":""}</summary>
   {contenido}
   <label className="ecMarca"><input type="checkbox" checked={lecturas[i]==="1"} onChange={e=>guardar(k+"lecturas",lecturas.slice(0,i)+(e.target.checked?"1":"0")+lecturas.slice(i+1))}/> He estudiado el apartado {i+1}</label>
+ {i<9&&<p><button onClick={()=>abrir(i+1)}>Siguiente · {temas[i+1][0]} →</button></p>}
  </details>)}</section>;
 }

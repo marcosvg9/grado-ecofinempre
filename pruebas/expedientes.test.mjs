@@ -49,3 +49,13 @@ test("Expedientes con datos, dos escenarios simultáneos, evaluación y copia de
   });
  }
 });
+
+import {historicos} from "../src/datos/historicos.js";
+import {parsearRuta} from "../src/rutas.js";
+test("Catálogo completo y recorrido histórico",async()=>{
+ const ids=(await readdir("src/expedientes")).filter(s=>s.endsWith(".js")).map(s=>s.slice(0,-3));
+ assert.deepEqual(ids.sort(),casos.filter(c=>c.id!=="svb").map(c=>c.id).sort());
+ assert.equal(parsearRuta("#/estudios/historicos").idCaso,"historicos");
+ assert.equal(new Set(historicos.map(h=>h[0])).size,12);
+ historicos.forEach(([id])=>assert.equal(parsearRuta("#/estudios/"+id).idCaso,id));
+});

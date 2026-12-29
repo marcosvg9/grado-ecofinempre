@@ -1,3 +1,4 @@
+import {historicos} from "../datos/historicos.js";
 import Expediente,{disponible} from "./ExpedienteCaso.jsx";
 import ExpedienteSVB from "./ExpedienteSVB.jsx";
 import React,{useState} from "react";
@@ -10,15 +11,31 @@ const ruta=id=>"#/estudios/"+id;
 const numero=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2,useGrouping:"always"});
 const prefijo=id=>"caso-"+id+"-";
 
+function Avance({notas,id}){
+ const k=prefijo(id);
+ const n=(notas[k+"lecturas"]||"").replaceAll("0","").length;
+ const estado=notas[k+"fin"]?" · ✓ Estudiado":Object.keys(notas).some(x=>x.startsWith(k))?" · En curso":"";
+ return <small>Expediente · {n}/10 apartados{estado}</small>;
+}
+export function Historicos({notas}){
+ return <main className="ec"><a href="#/estudios">← Todos los casos</a>
+ <h1>Casos históricos</h1>
+ <p>Doce decisiones entre 1999 y 2023. Las fechas indican el periodo que estudias. Antes de leer el desenlace, anota qué información tenías entonces y cuál solo se conoció después.</p>
+ {historicos.map(([id,fecha,detalle])=><a className="ecCaso" key={id} href={ruta(id)}>
+ <small>{fecha}</small> · {casos.find(c=>c.id===id).titulo} →<span>{detalle}</span><Avance notas={notas} id={id}/></a>)}
+ </main>;
+}
+
 export function Catalogo({notas,children}){
  const [grupo,elegir]=useState("");
  const [texto,buscar]=useState("");
  const coincide=(g,s)=>(!grupo||grupo===g)&&normalizar(s).includes(normalizar(texto.trim()));
- const lista=casos.filter(c=>coincide(grupos[c.grupo],[c.id,c.titulo,c.pregunta,c.concepto,c.variable,c.hechos].join(" ")));
+ const lista=casos.filter(c=>coincide(grupos[c.grupo],[c.id,c.titulo,c.pregunta,c.concepto,c.variable,c.hechos,historicos.find(([id])=>id===c.id)?.join(" ")].join(" ")));
  const pge=coincide("Hacienda pública","PGE Presupuestos Generales del Estado 2023 Hacienda pública presupuesto ingresos gasto ejecución impuestos becas pensiones vivienda deuda déficit PIB SEC 2010");
  const nike=coincide(grupos[0],"Nike y el precio de crecer ventas estrategia valoración zapatillas");
  return <main className="ec"><h1>Estudios de caso</h1>
  <p>27 casos con ejercicios y simuladores. Los expedientes de diez apartados incluyen documentos, lecciones del grado y una evaluación. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
+ <p><a href="#/estudios/historicos">Casos históricos · Recorrer doce decisiones de 1999 a 2023 →</a></p>
  <div className="ecGrid ecFiltro"><label>Buscar un caso<input type="search" placeholder="Empresa o concepto" value={texto} onChange={e=>buscar(e.target.value)}/></label>
  <label>Área<select value={grupo} onChange={e=>elegir(e.target.value)}><option value="">Todas las áreas</option><option>Hacienda pública</option>{grupos.map(g=><option key={g}>{g}</option>)}</select></label></div>
  <p role="status">{lista.length+Number(nike)+Number(pge)} de 27 casos</p>
@@ -31,8 +48,7 @@ export function Catalogo({notas,children}){
   const items=lista.filter(c=>c.grupo===i);
   return items.length>0&&<section key={g}><h3>{g}</h3>
    {items.map(c=><a className="ecCaso" key={c.id} href={ruta(c.id)}>{c.titulo} →<span>{c.pregunta}</span>
-    {(disponible(c.id)||c.id==="svb")&&<small>Expediente · {(notas[prefijo(c.id)+"lecturas"]||"").replaceAll("0","").length}/10 apartados · </small>}
-    {notas[prefijo(c.id)+"fin"]?<small>✓ Estudiado</small>:Object.keys(notas).some(k=>k.startsWith(prefijo(c.id)))&&<small>En curso</small>}</a>)}
+    <Avance notas={notas} id={c.id}/></a>)}
   </section>;
  })}
  {!lista.length&&!nike&&!pge&&<button onClick={()=>{buscar("");elegir("")}}>Mostrar todos los casos</button>}
@@ -69,12 +85,14 @@ export function TallerCaso({id,notas,guardar}){
  const c=casos.find(t=>t.id===id);
  const pasos=ampliaciones[id].split("\n");
  const k=prefijo(id);
+ const epoca=historicos.findIndex(([uid])=>uid===id);
  const nota=notas[k+"nota"]||"";
  const eleccion=notas[k+"test"];
  const otros=casos.filter(t=>t.grupo===c.grupo);
  const siguiente=otros[(otros.indexOf(c)+1)%otros.length];
  return <main className="ec">
  <div className="ecFila"><a href="#/estudios">← Estudios de caso</a><span>{grupos[c.grupo]}</span></div>
+ {epoca>=0&&<a href="#/estudios/historicos">Casos históricos · {historicos[epoca][1]}</a>}
  <h1>{c.titulo}</h1><h2>{c.pregunta}</h2>
  <aside data-tipo="Dato"><b>Contexto documentado</b>{c.hechos}
  <p><a href={c.fuente} target="_blank" rel="noreferrer">Consultar la fuente · {new URL(c.fuente).hostname}</a></p>
@@ -95,6 +113,7 @@ export function TallerCaso({id,notas,guardar}){
  <h3>Temas relacionados</h3>
  {c.temas.map(t=><p key={t}><a href={"#/ficha/"+t}>{t} · {TEMAS.find(f=>f.codigo===t).t}</a></p>)}
  <label className="ecMarca"><input type="checkbox" checked={notas[k+"fin"]==="1"} onChange={e=>guardar(k+"fin",e.target.checked?"1":"")}/> He estudiado este caso</label>
+ {epoca>=0&&epoca+1<historicos.length&&<p><a href={ruta(historicos[epoca+1][0])}>Siguiente caso histórico · {casos.find(t=>t.id===historicos[epoca+1][0]).titulo} →</a></p>}
  <div className="ecFila"><a href="#/estudios">← Biblioteca</a><a href={ruta(siguiente.id)}>{siguiente.titulo} →</a></div>
  </main>;
 }

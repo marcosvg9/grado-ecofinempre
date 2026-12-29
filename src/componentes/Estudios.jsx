@@ -1,5 +1,5 @@
 import PGE from "./PGE.jsx";
-import {Catalogo,TallerCaso} from "./Biblioteca.jsx";
+import {Catalogo,TallerCaso,Historicos} from "./Biblioteca.jsx";
 import React,{useState} from "react";
 import {TEMAS} from "../datos/temario.js";
 import {lecciones} from "../datos/nike.js";
@@ -90,6 +90,7 @@ function Linea({s,notas,guardar}){
  return <p>{s}</p>;
 }
 export default function Estudios({cap,idCaso,notas,guardar}){
+ if(idCaso==="historicos")return <Historicos notas={notas}/>;
  if(idCaso==="pge")return <PGE key={cap} cap={cap} notas={notas} guardar={guardar}/>;
  if(idCaso)return <TallerCaso key={idCaso} id={idCaso} notas={notas} guardar={guardar}/>;
  const leido=n=>notas["nike-leido-"+n]==="1";

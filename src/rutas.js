@@ -66,6 +66,7 @@ export function parsearRuta(hash) {
   const intento=/^examen\/intento\/([1-9]\d{0,14})$/.exec(h);
   if(intento)return {vista:"examen",intento:Number(intento[1])};
   if(h==="estudios")return {vista:h};
+  if(h==="estudios/historicos")return {vista:"estudios",idCaso:"historicos"};
   if(h.startsWith("estudios/")&&Object.hasOwn(fuentes,h.slice(9)))return {vista:"estudios",idCaso:h.slice(9)};
   const pge=/^estudios\/pge(?:\/([1-9]|1[0-4]))?$/.exec(h);
   if(pge)return {vista:"estudios",idCaso:"pge",capitulo:Number(pge[1]||0)};

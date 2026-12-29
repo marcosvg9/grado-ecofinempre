@@ -14,3 +14,5 @@
 .expCaso .ecPaso .ecModelo p{padding:0}
 .expCaso .ecPaso .ecModelo .ecValor{color:white}
 .expCaso .ecPaso .ecModelo .ecValor strong{float:none}
+.expCaso>.ecPaso{scroll-margin-top:100px}
+.expCaso .ecPaso button{max-width:100%;overflow-wrap:anywhere}
