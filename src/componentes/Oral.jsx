@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from "react";
 import {tiempo} from "../multimedia.js";
 
 const criterios=["Rigor","Estructura","Claridad","Síntesis"];
-export default function Oral({visible,bloquear,ficha,registro={},guardar,alEmpezar,tribunal}){
+export default function Oral({visible,bloquear,ficha,registro={},guardar,alEmpezar,tribunal,duracion=120}){
   const [fase,fijar]=useState("inicio"),[segundos,contar]=useState(30);
   const [audio,escucha]=useState(null),[error,avisar]=useState("");
   const [puntos,puntuar]=useState(registro.rubrica||[null,null,null,null]);
@@ -40,7 +40,7 @@ export default function Oral({visible,bloquear,ficha,registro={},guardar,alEmpez
         r.start();
       }catch{soltar();avisar("Este navegador no pudo grabar. Sigue con el cronómetro.");}
     }
-    vence.current=Date.now()+120000;contar(120);fijar("exponer");
+    vence.current=Date.now()+duracion*1000;contar(duracion);fijar("exponer");
   };
   useEffect(()=>{
     if(!["preparar","exponer"].includes(fase))return;
@@ -71,9 +71,9 @@ export default function Oral({visible,bloquear,ficha,registro={},guardar,alEmpez
     puntuar([null,null,null,null]);contar(30);vence.current=Date.now()+30000;fijar("preparar");
   };
   const conMicro=typeof MediaRecorder!=="undefined"&&typeof navigator!=="undefined"&&navigator.mediaDevices?.getUserMedia;
-  const preguntas=[ficha.clave,"¿He presentado la conclusión, explicado el mecanismo y cerrado con una recomendación?","¿He indicado las unidades y explicado los términos técnicos?","¿He respondido en dos minutos con una cifra clave y una limitación?"];
+  const preguntas=[ficha.clave,"¿He presentado la conclusión, explicado el mecanismo y cerrado con una recomendación?","¿He indicado las unidades y explicado los términos técnicos?","¿He respondido en "+(duracion===60?"un minuto":"dos minutos")+" con una cifra clave y una limitación?"];
   return <section className="mmPapel mmOral">
-    <p className="selloCampus">Entrenador oral · 30 s de preparación · 2 min de exposición</p>
+    <p className="selloCampus">Entrenador oral · 30 s de preparación · {duracion/60} min de exposición</p>
     <h2>{ficha.pregunta}</h2>
     <div className="mmFila">
       <strong className="mmTiempo">{tiempo(segundos)}</strong>

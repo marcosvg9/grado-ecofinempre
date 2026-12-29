@@ -277,7 +277,7 @@ export default function App() {
         <Estudios idCaso={ruta.idCaso} cap={ruta.capitulo} notas={estado.borradores||{}} guardar={redactar}/>
       </React.Suspense>}
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
-        <Multimedia clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
+        <Multimedia otros={ruta.otros} empresa={ruta.empresa} clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
       </React.Suspense>}
       {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?

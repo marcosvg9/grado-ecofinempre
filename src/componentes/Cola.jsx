@@ -1,10 +1,12 @@
 import React,{useEffect,useRef,useState} from "react";
-import {temporada} from "../temporada.js";
+import {empresa} from "../empresaAudio.js";
+import {temporada as nacional} from "../temporada.js";
 import {episodios} from "../multimedia.js";
 
 export default function Cola({codigo,seleccionar,registro,actualizar}){
   const audio=useRef(null),inicio=useRef(registro?.fin?0:registro?.pos||0),marca=useRef(inicio.current);
   const [aviso,avisar]=useState("");
+  const segunda=empresa.includes(codigo),temporada=segunda?empresa:nacional;
   const i=temporada.indexOf(codigo);
   function guardar(a,forzar=false){
     if(!a.readyState||a.ended)return;
@@ -21,7 +23,7 @@ export default function Cola({codigo,seleccionar,registro,actualizar}){
     return ()=>{window.removeEventListener("pagehide",salida);a.pause();salida();};
   },[]);
   return <aside className="mmCola multimedia" aria-label="Reproducción continua">
-    <div><small>Temporada 01 · {i+1} de {temporada.length}{codigo==="15.03"?" · Lee la introducción en la clase":""}</small>
+    <div><small>Temporada {segunda?"02":"01"} · {i+1} de {temporada.length}{codigo==="15.03"?" · Lee la introducción en la clase":""}</small>
       <a href={"#/multimedia/"+codigo} onClick={()=>seleccionar(null)}>{episodios[codigo].titulo}</a>
       {aviso&&<small role="status">{aviso}</small>}
     </div>

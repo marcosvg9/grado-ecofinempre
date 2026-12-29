@@ -158,6 +158,13 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
     assert.match(final,/Reproduce tus tres decisiones/);
     assert.ok(final.includes("sim-"+id+".py")&&final.includes("sim-"+id+".R"));
   }
+  const segunda=render(Multimedia,{empresa:true});
+  for(const episodio of ["6.11","7.03","7.11","8.05","8.02","9.01"]){
+    assert.ok(segunda.includes("#/multimedia/"+episodio));
+    const vista=render(Multimedia,{episodio});
+    for(const texto of ["1 min de exposición","./audio/"+episodio+".mp3","Defender mi decisión","Transcripción"])assert.ok(vista.includes(texto),texto);
+    if(episodio==="9.01")assert.equal(vista.match(/<textarea/g).length,2);
+  }
   const clase=render(Multimedia,{episodio:"10.09"});
   for(const texto of ["Animar cambio","Solo cronómetro","./audio/10.09.mp3"])assert.ok(clase.includes(texto));
   assert.ok(render(Competencias,{estado:props}).includes("#/competencias/riesgo"));

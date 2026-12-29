@@ -81,6 +81,7 @@ export function limpiarSesion(anterior,claves){
   }
 }
 export function grupoBorrador(k){
+  if(/^audio-consejo-[12]$/.test(k))return "multimedia/9.01";
   if(k.startsWith("caso-")&&Object.hasOwn(fuentes,k.split("-")[1]))return "estudios/"+k.split("-")[1];
   if(k.startsWith("nike-"))return "estudios/nike";
   if(/^tfg-[0-5]$/.test(k))return "tfg/pib";
@@ -93,7 +94,7 @@ export function grupoBorrador(k){
 }
 const grupos=["recorridos","proyectos","tfg","integradores"];
 const clavesFecha=new Set(["estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
-for(const id of ["datos/ediciones","datos/sql"])clavesFecha.add(id);
+for(const id of ["datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
 }
@@ -143,7 +144,7 @@ export function listarTrabajos(estado){
   const filas=[];
   for(const [clave,v] of agrupar(estado)){
     const [grupo,id,periodo]=clave.split("/");
-    const base=grupo==="estudios"||grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
+    const base=grupo==="multimedia"||grupo==="estudios"||grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
     const recurso=porURL.get(grupo==="arlanza"?"#/laboratorio/arlanza":base+id);
     if(!recurso)continue;
     let fase="En curso",paso,plazo=null;
@@ -190,6 +191,10 @@ export function listarTrabajos(estado){
       const evaluado=v["nike-test"]&&!v["nike-test"].includes("-");
       if(n===10)fase=informe&&evaluado?"Terminados":"Para revisar";
       paso=n+" de 10 capítulos · "+(!informe?"Redactar el informe":!evaluado?"Completar evaluación":"Consultar el informe");
+    }else if(clave==="multimedia/9.01"){
+      const n=Object.values(v).filter(t=>t.trim()).length;
+      if(n===2)fase=estado.medios?.["9.01"]?.rubrica?"Terminados":"Para revisar";
+      paso=n+" de 2 objeciones · "+(n<2?"Escribir respuestas":fase==="Terminados"?"Consultar la defensa":"Defender la decisión");
     }else if(clave==="datos/ediciones"){
       const n=JSON.parse(v["ed-nota"]).fase;
       fase=n===3?"Terminados":n>0?"Para revisar":"En curso";

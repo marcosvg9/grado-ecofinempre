@@ -1,7 +1,9 @@
 // Guiones originales y puntos de entrada en segundos del reproductor.
+import empresa from "./guionesEmpresa.js";
 import temporada from "./temporada.js";
 export default {
   ...temporada,
+  ...empresa,
   "1.02": {
     "duracion": 182.25,
     "capitulos": [

@@ -57,6 +57,7 @@ function validarBorradores(datos){
       (/^nike-nota-([1-9]|10)$/.test(id)&&texto.length>0&&texto.length<=5000)||
       (/^nike-leido-([1-9]|10)$/.test(id)&&texto==="1")||
       (id==="nike-test"&&/^[012-]{8}$/.test(texto))||
+      (/^audio-consejo-[12]$/.test(id)&&texto.length>0&&texto.length<=1200)||
       validarTaller(id,texto)||
       (id.startsWith("inv-")&&validarInvestigacion(id,texto))||
       (/^mag-(?:pib-[0-3]|tipos-[0-2])$/.test(id)&&/^[012]$/.test(texto))||

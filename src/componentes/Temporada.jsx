@@ -1,3 +1,4 @@
+import {empresa} from "../empresaAudio.js";
 import React,{useState} from "react";
 import {codigos,episodios,tiempo} from "../multimedia.js";
 import guiones from "../datos/guiones.js";
@@ -27,21 +28,35 @@ function Lista({lista,medios}){
   })}</div>;
 }
 
-export default function Biblioteca({medios,escuchar}){
-  const [seccion,elegir]=useState("serie");
-  const vistos=temporada.filter(k=>medios[k]?.fin).length;
-  const seguir=temporada.find(k=>medios[k]?.pos&&!medios[k]?.fin)||temporada.find(k=>!medios[k]?.fin)||temporada[0];
+export default function Biblioteca({medios,escuchar,segunda,otros}){
+  const seccion=segunda?"empresa":otros?"otros":"serie";
+  const lista=segunda?empresa:temporada;
+  const vistos=lista.filter(k=>medios[k]?.fin).length;
+  const seguir=lista.find(k=>medios[k]?.pos&&!medios[k]?.fin)||lista.find(k=>!medios[k]?.fin)||lista[0];
   return <main className="envoltorio multimedia">
     <p className="selloCampus">Aula multimedia · {codigos.length} episodios</p>
     <h1 className="titular">Economía en voz alta</h1>
-    <div className="magOfertas">
+    {!segunda&&<div className="magOfertas">
       <a href="#/multimedia/clase/pib"><small>Clase magistral 01 · 4 pausas</small><strong>Del indicador al titular del PIB →</strong>Anticipa el dato, explica la revisión y prepara una nota.</a>
       <a href="#/multimedia/clase/tipos"><small>Clase magistral 02 · 3 pausas</small><strong>De la reunión del BCE a la cuota →</strong>Decide un tipo y calcula el impacto en una familia.</a>
-    </div>
+    </div>}
     <div className="mmFila mmNavegar" role="group" aria-label="Colección">
-      {[["serie","Contabilidad Nacional"],["otros","Fundamentos y modelos"]].map(([id,t])=><button key={id} aria-pressed={id===seccion} onClick={()=>elegir(id)}>{t}</button>)}
+      {[["serie","Contabilidad Nacional"],["empresa","Empresa y mercados"],["otros","Fundamentos y modelos"]].map(([id,t])=><a key={id} aria-current={id===seccion?"page":undefined} href={"#/multimedia"+(id==="serie"?"":"/"+id)}>{t}</a>)}
     </div>
-    {seccion==="serie"?<>
+    {segunda?<>
+      <section className="mmPlayer mmPortada empresa">
+        <p className="selloCampus">Temporada 02 · 38 min de audio</p>
+        <h2>Empresa y mercados en voz alta</h2>
+        <p>¿Firmarías la compra de una máquina si el banco te amplía el crédito? Escucha seis decisiones, pon a prueba tus cálculos y defiende cada respuesta en un minuto.</p>
+        <div className="mmFila">
+          <button onClick={()=>escuchar(seguir)}>▶ {medios[seguir]?.pos?"Continuar":"Escuchar"} desde el 0{lista.indexOf(seguir)+1}</button>
+          <a href={"#/multimedia/"+seguir}>Abrir la actividad →</a>
+        </div>
+        <progress value={vistos} max={lista.length} aria-label="Episodios finalizados"/>
+        <small>{vistos} de 6 audios finalizados · Pausa para responder en cada caso. Puedes descargar los episodios por separado.</small>
+      </section>
+      <Lista lista={empresa} medios={medios}/>
+    </>:seccion==="serie"?<>
       <section className="mmPlayer mmPortada">
         <p className="selloCampus">Temporada 01 · {tiempo(temporada.reduce((s,k)=>s+guiones[k].duracion,0))} min de audio</p>
         <h2>Cómo se cuenta la economía</h2>
@@ -59,7 +74,7 @@ export default function Biblioteca({medios,escuchar}){
         <Lista lista={clase.lista} medios={medios}/>
         <details><summary>Resolver la pregunta de la clase</summary><PreguntaClase clase={clase}/></details>
       </section>)}
-    </>:<Lista lista={codigos.filter(k=>!temporada.includes(k))} medios={medios}/>}
+    </>:<Lista lista={codigos.filter(k=>!temporada.includes(k)&&!empresa.includes(k))} medios={medios}/>}
     <p>Voz sintética en español de España. Puedes descargar cada repaso para escucharlo sin conexión.</p>
   </main>;
 }

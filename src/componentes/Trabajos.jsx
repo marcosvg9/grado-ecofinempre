@@ -14,7 +14,7 @@ export default function Trabajos({estado,exportar}){
     <p className="selloCampus">Espacio personal · En este navegador</p>
     <div className="filaTrabajo"><h1 className="titular">Mis trabajos</h1>
       <button className="cta suave" onClick={exportar}>Exportar progreso ↓</button></div>
-    <p>Recupera talleres de ediciones y SQL, recorridos, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
+    <p>Recupera el cuaderno del consejo, talleres de ediciones y SQL, recorridos, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
     {trabajos.length>0?<><div className="filaTrabajo">
       <div className="opcionesTiempo" role="group" aria-label="Estado del trabajo">{grupos.map(g=>
         <button key={g} aria-pressed={g===filtro} onClick={()=>filtrar(g)}>{g} · {coincidencias.filter(t=>g==="Todos"||g===t.fase).length}</button>
