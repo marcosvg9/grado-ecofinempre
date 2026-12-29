@@ -14,12 +14,16 @@ export function Catalogo({notas,children}){
  const [texto,buscar]=useState("");
  const coincide=(g,s)=>(!grupo||grupo===g)&&normalizar(s).includes(normalizar(texto.trim()));
  const lista=casos.filter(c=>coincide(grupos[c.grupo],[c.id,c.titulo,c.pregunta,c.concepto,c.variable,c.hechos].join(" ")));
+ const pge=coincide("Hacienda pública","PGE Presupuestos Generales del Estado 2023 Hacienda pública presupuesto ingresos gasto ejecución impuestos becas pensiones vivienda deuda déficit PIB SEC 2010");
  const nike=coincide(grupos[0],"Nike y el precio de crecer ventas estrategia valoración zapatillas");
  return <main className="ec"><h1>Estudios de caso</h1>
- <p>26 casos con ejercicios y simuladores. Nike y Silicon Valley Bank incluyen recorridos de diez apartados. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
+ <p>27 casos con ejercicios y simuladores. Los recorridos más largos son Presupuestos Generales del Estado, Nike y Silicon Valley Bank. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
  <div className="ecGrid ecFiltro"><label>Buscar un caso<input type="search" placeholder="Empresa o concepto" value={texto} onChange={e=>buscar(e.target.value)}/></label>
- <label>Área<select value={grupo} onChange={e=>elegir(e.target.value)}><option value="">Todas las áreas</option>{grupos.map(g=><option key={g}>{g}</option>)}</select></label></div>
- <p role="status">{lista.length+Number(nike)} de 26 casos</p>
+ <label>Área<select value={grupo} onChange={e=>elegir(e.target.value)}><option value="">Todas las áreas</option><option>Hacienda pública</option>{grupos.map(g=><option key={g}>{g}</option>)}</select></label></div>
+ <p role="status">{lista.length+Number(nike)+Number(pge)} de 27 casos</p>
+ {pge&&<a className="ecCaso" href={ruta("pge")}>Presupuestos Generales del Estado · 2023 →
+ <span>¿Qué pasó con el dinero de vivienda? Sigue una beca desde el BOE hasta el pago y reconstruye el déficit de España.</span>
+ <small>Hacienda pública · {Object.keys(notas).filter(k=>k.startsWith("pge-leido-")).length} de 14 capítulos leídos</small></a>}
  {nike&&lista.some(c=>c.id==="svb")&&<p><a href="#/estudios/svb">Silicon Valley Bank · Abrir el expediente bancario de diez apartados →</a></p>}
  {nike&&children}
  {grupos.map((g,i)=>{
@@ -29,7 +33,7 @@ export function Catalogo({notas,children}){
     {notas[prefijo(c.id)+"fin"]?<small>✓ Estudiado</small>:Object.keys(notas).some(k=>k.startsWith(prefijo(c.id)))&&<small>En curso</small>}</a>)}
   </section>;
  })}
- {!lista.length&&!nike&&<button onClick={()=>{buscar("");elegir("")}}>Mostrar todos los casos</button>}
+ {!lista.length&&!nike&&!pge&&<button onClick={()=>{buscar("");elegir("")}}>Mostrar todos los casos</button>}
  </main>;
 }
 

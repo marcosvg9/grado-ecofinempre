@@ -1,0 +1,15 @@
+.pge header h1{color:white;margin-top:18px}
+.pge .pgeAtajos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;margin:26px 0}
+.pgeAtajos a{border:1px solid var(--linea);border-radius:10px;background:white;padding:16px;text-decoration:none}
+.pgeAtajos small{display:block;color:var(--tinta2);font-weight:400}
+.pge .ecTabla th:first-child{min-width:120px}
+.pge .ecTabla table{width:100%;table-layout:auto}
+.pge figure div{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:end}
+.pge figure span{grid-column:1/-1}
+.pge figcaption{font-weight:bold;margin-bottom:12px}
+.pge .ecModelo,.pge .ecGrid label,.pge textarea{min-width:0;box-sizing:border-box}
+.pge .ecGrid b{float:none;display:block}
+.pge .pgeAjuste{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea);font-variant-numeric:tabular-nums;cursor:pointer}
+.pge .ecRespuesta{max-width:100%}
+.pge .ecFila button{max-width:100%;overflow-wrap:anywhere}
+.pge legend{padding:0 4px}

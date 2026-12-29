@@ -83,6 +83,7 @@ export function limpiarSesion(anterior,claves){
 export function grupoBorrador(k){
   if(/^audio-consejo-[12]$/.test(k))return "multimedia/9.01";
   if(k.startsWith("caso-")&&Object.hasOwn(fuentes,k.split("-")[1]))return "estudios/"+k.split("-")[1];
+  if(k.startsWith("pge-"))return "estudios/pge";
   if(k.startsWith("nike-"))return "estudios/nike";
   if(/^tfg-[0-5]$/.test(k))return "tfg/pib";
   if(k.startsWith("integrador-"))return "integradores/pib";
@@ -93,7 +94,7 @@ export function grupoBorrador(k){
   if(m)return (m[1]==="inv"?"investigacion/":"simulaciones/")+m[2];
 }
 const grupos=["recorridos","proyectos","tfg","integradores"];
-const clavesFecha=new Set(["estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
+const clavesFecha=new Set(["estudios/pge","estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
 for(const id of ["datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
@@ -185,6 +186,12 @@ export function listarTrabajos(estado){
         const respuestas=(v[pref+"examen"]||"").replaceAll("-","").length;
         paso=leidos+"/10 apartados · "+respuestas+"/6 respuestas · "+paso;
       }
+    }else if(clave==="estudios/pge"){
+      const n=Object.keys(v).filter(k=>k.startsWith("pge-leido-")).length;
+      const informe=!!v["pge-nota-14"]?.trim();
+      const respuestas=(v["pge-test"]||"").replaceAll("-","").length;
+      if(n===14)fase=informe&&respuestas===14?"Terminados":"Para revisar";
+      paso=n+"/14 capítulos · "+respuestas+"/14 respuestas · "+(informe?"Ver informe":"Redactar el informe");
     }else if(clave==="estudios/nike"){
       const n=Object.keys(v).filter(k=>k.startsWith("nike-leido-")).length;
       const informe=!!v["nike-nota-10"]?.trim();

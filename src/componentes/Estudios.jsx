@@ -1,3 +1,4 @@
+import PGE from "./PGE.jsx";
 import {Catalogo,TallerCaso} from "./Biblioteca.jsx";
 import React,{useState} from "react";
 import {TEMAS} from "../datos/temario.js";
@@ -89,6 +90,7 @@ function Linea({s,notas,guardar}){
  return <p>{s}</p>;
 }
 export default function Estudios({cap,idCaso,notas,guardar}){
+ if(idCaso==="pge")return <PGE key={cap} cap={cap} notas={notas} guardar={guardar}/>;
  if(idCaso)return <TallerCaso key={idCaso} id={idCaso} notas={notas} guardar={guardar}/>;
  const leido=n=>notas["nike-leido-"+n]==="1";
  const avance=lecciones.filter((_,i)=>leido(i+1)).length;
