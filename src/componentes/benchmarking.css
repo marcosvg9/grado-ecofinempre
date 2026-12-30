@@ -1,0 +1,19 @@
+.bm .titular {overflow-wrap:anywhere}
+.bm .invAjustes {gap:0 20px}
+.bm .invAjustes label {min-width:0;margin:10px 0}
+.bm summary {cursor:pointer;font-weight:600;line-height:1.55}
+.bmBotones,.bmClave {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:15px 0;font:14px var(--sans)}
+.bmBotones button,.bmClave span {padding:10px 13px;border-radius:10px;color:var(--bosque);background:#e2f1e9;border:1px solid #97bead;font:600 14px var(--sans)}
+.bmBotones button,.bmMapa button {cursor:pointer}
+.bmBotones button:hover,.bmBotones button[aria-pressed=true] {background:var(--bosque);color:white}
+.bmClave span:first-child {color:#893616;background:#fce9dc;border-color:#efc9b0}
+.bmMapa {overflow:auto;padding-bottom:6px}
+.bmMapa table {width:100%;font:13px var(--mono);border-spacing:3px}
+.bmMapa th {padding:5px;background:white}
+.bmMapa tbody th {position:sticky;left:0;box-shadow:3px 0 white}
+.bmMapa td {padding:0}
+.bmMapa td:nth-child(6),.bmMapa td:nth-child(10) {padding-left:6px}
+.bmMapa button {width:100%;min-width:51px;height:38px;border:0;border-radius:5px;font:inherit}
+.bmMapa button:is(:hover,:focus-visible,[aria-pressed=true]) {outline:2px solid #182a4e;outline-offset:0;box-shadow:inset 0 0 0 2px white}
+.bmEq {background:#f0f5f2;padding:14px;border-radius:10px;font:17px/1.7 var(--serif);overflow-wrap:anywhere}
+.bm .invPractica small {display:block;margin:7px 0}

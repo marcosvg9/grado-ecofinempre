@@ -14,7 +14,7 @@ const csv=["rama,trimestre,miles_horas,d1_anual,d1_total,d1_observada",
   ...porRama((j,i)=>[j+1,periodos[i],horas[j][i],i%4===0?metas[j][i/4]:"",total[i],publicado[j][i]].join(",")).flat()].join("\n");
 
 // Eliminación con pivote parcial sobre el sistema de Lagrange.
-function resolver(a){
+export function resolver(a){
   const n=a.length;
   for(let i=0;i<n;i++){
     let p=i;

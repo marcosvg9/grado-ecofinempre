@@ -11,6 +11,7 @@ import {ModeloCNTR,resumenCNTR} from "./ModeloCNTR.jsx";
 import Nowcasting,{resumenNow} from "./Nowcasting.jsx";
 import "./investigacion.css";
 
+const Benchmarking=React.lazy(()=>import("./Benchmarking.jsx"));
 const raiz="#/laboratorio/investigacion";
 const fecha=d=>d.split("-").reverse().join("/");
 const fondos=["#176d60","#985224","#426699"];
@@ -160,6 +161,7 @@ function Estudio({id,borradores,redactar}){
     <p className="selloCampus">{c.tipo} · {c.muestra}</p>
     <h1 className="titular">{c.titulo}</h1>
     <p className="invPregunta">{c.encargo}</p>
+    {id==="conciliacion"&&<a className="accesoMedios" href={raiz+"/benchmarking"}>Taller avanzado · Reconciliar diez ramas, servicios y total →</a>}
     <p>{c.referencia}</p>
     <div className="invEnlaces">{c.fuentes.map(([t,url])=><a target="_blank" rel="noreferrer" key={t} href={url}>{t} ↗</a>)}</div>
     <section className="mmPapel">
@@ -208,6 +210,7 @@ function Estudio({id,borradores,redactar}){
 }
 
 export default function Investigacion({id,borradores={},redactar}){
+  if(id==="benchmarking")return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><Benchmarking {...{Tabla,borradores,redactar}}/></React.Suspense>;
   if(id)return <Estudio key={id} {...{id,borradores,redactar}}/>;
   return <main className="envoltorio multimedia mag inv">
     <a className="mmVolver" href="#/laboratorio">← Laboratorio</a>
@@ -224,7 +227,16 @@ export default function Investigacion({id,borradores={},redactar}){
           <small>{c.muestra} · {estado.split("1").length-1} de 4 criterios revisados</small>
         </div><span>{abierto?"Continuar":"Empezar"} →</span>
       </a>;
-    })}</div>
+    })}
+      <a href={raiz+"/benchmarking"}>
+        <span className="invNumero">09</span><div>
+          <span className="selloCampus">Contabilidad nacional · Taller avanzado</span>
+          <h2>Benchmarking y reconciliación multivariante</h2>
+          <p>Compara Denton proporcional y Chow-Lin. Sigue una revisión desde el total hasta las diez ramas sin perder el cierre anual.</p>
+          <small>120 estimaciones · {(borradores["inv-benchmarking-lista"]||"").split("1").length-1} de 4 criterios revisados</small>
+        </div><span>{Object.keys(borradores).some(k=>k.startsWith("inv-benchmarking-"))?"Continuar":"Empezar"} →</span>
+      </a>
+    </div>
     <div className="mmPie"><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/tfg">Trabajos de fin de grado →</a></div>
   </main>;
 }

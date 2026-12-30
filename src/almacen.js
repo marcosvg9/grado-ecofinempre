@@ -1,3 +1,4 @@
+import {validaBenchmark} from "./configBenchmark.js";
 import {validarCurso} from "./curso.js";
 import {validarTutor} from "./tutor.js";
 import {validarPodcast} from "./podcast.js";
@@ -33,13 +34,14 @@ function validarInvestigacion(id,x){
   if(typeof x!=="string"||!x.length||x.length>2000)return false;
   const prefijo="inv-nowcasting-prevision-";
   if(id.startsWith(prefijo))return validaModelo(id.slice(prefijo.length))&&/^-?\d{1,2}(?:\.\d{1,4})?$/.test(x);
-  const m=/^inv-(minimo|formacion|pib|nowcasting|ajuste|conciliacion|anticipacion|incertidumbre)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
+  const m=/^inv-(minimo|formacion|pib|nowcasting|ajuste|conciliacion|benchmarking|anticipacion|incertidumbre)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
   if(!m)return false;
   const [,caso,campo]=m;
   if(campo.startsWith("nota"))return true;
   if(campo.startsWith("valor"))return x.length<=24;
   if(campo==="lista")return /^[01]{4}$/.test(x);
   if(caso==="anticipacion"||caso==="incertidumbre")return validaTaller(caso,x);
+  if(caso==="benchmarking")return validaBenchmark(x);
   if(caso==="ajuste")return /^[012]\|[01]\|[124]\|(?:[0-9]|1[0-9]|2[0-2])$/.test(x);
   if(caso==="conciliacion")return /^(?:0\|0|1\|(?:0|50|90))\|(?:1|4|16)\|(?:[0-9]|1[01])$/.test(x);
   if(caso==="nowcasting")return validaModelo(x);

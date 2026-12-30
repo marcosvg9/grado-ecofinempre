@@ -48,6 +48,7 @@ for(const [k,c] of Object.entries(estudios)){
   const fuente=({minimo:"Card y Krueger",formacion:"Dehejia y Wahba",anticipacion:"NSW · Dehejia y Wahba",incertidumbre:"survey · INE"})[k]||"INE";
   agregar("Estudio",lab+"investigacion/"+k,c.titulo,"60–90 min",4,fuente,[c.tipo,c.encargo,k==="conciliacion"?"D.1 Denton Chow-Lin":"",k==="pib"?"revisiones":""].join(" "),c.fichas);
 }
+agregar("Estudio",lab+"investigacion/benchmarking","Benchmarking y reconciliación multivariante","90 min",4,"INE","Denton proporcional Chow-Lin restricciones jerárquicas simultáneas D.1 servicios ramas CNTR revisiones GLS",["15.09","15.10","16.04","10.09"]);
 for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);
 agregar("Simulación",lab+"datos/comite","Comité de política monetaria","30 min",3,"Caso docente","tipos inflación BCE");
 agregar("Simulación",lab+"arlanza","Dirigir Distribuciones Arlanza","50 min",3,"Caso docente","tesorería empresa caja financiación");

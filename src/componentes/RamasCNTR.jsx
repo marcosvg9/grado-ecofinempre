@@ -149,6 +149,6 @@ export default function RamasCNTR({borradores={},redactar}){
       <details><summary>Fuentes de los datos</summary><ul>{fuentes.map(([id,n])=><li key={id}><a href={url(id)} target="_blank" rel="noreferrer">{n} · {id} ↗</a></li>)}</ul></details>
       {previo&&<button className="boton" onClick={()=>{if(window.confirm("¿Borrar este ejercicio para probar otro escenario?"))redactar("ed-ramas","");}}>Empezar de nuevo</button>}
     </section>
-    <div className="enlacesCampus"><a href="#/laboratorio/datos/fuentes">Integrar las cuatro fuentes →</a><a href="#/laboratorio/investigacion/conciliacion">Conciliar las ramas →</a></div>
+    <div className="enlacesCampus"><a href="#/laboratorio/datos/fuentes">Integrar las cuatro fuentes →</a><a href="#/laboratorio/investigacion/conciliacion">Conciliar las ramas →</a><a href="#/laboratorio/investigacion/benchmarking">Reconciliación multivariante →</a></div>
   </main>;
 }
