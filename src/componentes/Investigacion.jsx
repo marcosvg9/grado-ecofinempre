@@ -242,7 +242,7 @@ export default function Investigacion({id,borradores={},redactar}){
         <span className="invNumero">10</span><div>
           <span className="selloCampus">Simulador de producción · CSV local</span>
           <h2>El cierre trimestral, rama a rama</h2>
-          <p>Reconcilia cuatro niveles, protege la historia y compara metas exactas y blandas con Denton multivariante.</p>
+          <p>Compara Denton y Cholette-Dagum con cuatro niveles, ramas correlacionadas y pesos por antigüedad.</p>
           <small>240 estimaciones · {(borradores["inv-cierre-lista"]||"").split("1").length-1} de 4 criterios revisados</small>
         </div><span>{Object.keys(borradores).some(k=>k.startsWith("inv-cierre-"))?"Continuar":"Empezar"} →</span>
       </a>

@@ -1,6 +1,8 @@
 import React from "react";
 import {leerPanel,ejemplo,tipos} from "../panelCierre.js";
-import {preparar,cerrar,resumir,politicas,confianzas,baseCierre,validoCierre,salidaCSV,controlCSV} from "../motorCierre.js";
+import {Matriz,Comparacion,Limite} from "./PoliticaCierre.jsx";
+import {persistencias,correlaciones,pendientes} from "../covarianzaCierre.js";
+import {preparar,compararCierre,resumir,politicas,confianzas,baseCierre,validoCierre,salidaCSV,controlCSV} from "../motorCierre.js";
 import {replicaCierre} from "../replicaCierre.js";
 import {fmt} from "../practica.js";
 import {corregir} from "../avanzado/correccion.js";
@@ -60,11 +62,13 @@ function Importar({cargar,csv}){
     </details>
   </details>;
 }
-function Politicas({variantes,r,s,elegir}){
+function Politicas({variantes,r,s,elegir,metodos,uniforme,Tabla}){
   const max=Math.max(...variantes.map(f=>f.historia),1e-10);
   return <section className="mmPapel">
     <p className="selloCampus">02 · Coste de proteger el pasado</p>
     <h2>¿Cuánto revisarías para seguir el indicador?</h2>
+    <Comparacion {...{s,r,metodos,uniforme,Tabla,Descargar}}/>
+    <h3>Sensibilidad a λ</h3>
     {!s.historico.length?<p>Con un solo año no hay trimestres anteriores que proteger. Añade un segundo año al CSV para comparar políticas.</p>:
     s.bloquear?<p>Los {s.historico.length} datos anteriores al último año se han fijado en sus niveles previos. Cambiar λ ya no modifica el resultado.</p>:<>
       <p>Elige una fila. Una barra más corta indica menos revisión histórica. Compara también cuánto varía el cociente entre remuneración e indicador y cuánto se alejan las metas blandas.</p>
@@ -75,14 +79,19 @@ function Politicas({variantes,r,s,elegir}){
         </button>)}
       </div>
       <small>Magnitudes en M€ con norma euclídea. La variación usa el cociente escalado. El desvío agrupa todas las metas blandas.</small>
+      <Limite {...{variantes,elegir}}/>
     </>}
     <details><summary>Función objetivo y criterio de decisión</summary>
-      <p className="bmEq">rⱼₜ = m · yⱼₜ / xⱼₜ<br/>mín Σ (Δrⱼₜ)² + λ Σ histórico (yⱼₜ − pⱼₜ)² + μ Σ blandas (Sᵢ y − bᵢ)²<br/>sujeto a C y = d</p>
-      <p>y es el nivel buscado, x el indicador, p la edición previa y m la mediana de todos los indicadores ({n(s.mediana,3)}). Escalar todos los cocientes por la misma mediana da a los tres términos unidades comparables y permite cambiar la unidad del indicador sin alterar el ajuste.</p>
-      <p>El primer término es Denton proporcional multivariante. Aplica primeras diferencias dentro de cada rama, incluso entre T4 y T1. Las dos penalizaciones adicionales son decisiones de este simulador. Los pesos miden costes relativos, sin estimar la precisión de las fuentes.</p>
-      <p>En cada columna se muestra la raíz de la suma de cuadrados antes de ponderar. Por ejemplo, λ = 10 multiplica por diez el coste cuadrático de revisar la historia. El máximo absoluto y la suma de cambios absolutos son diagnósticos distintos.</p>
+      <p className="bmEq">rⱼₜ = m · yⱼₜ / xⱼₜ &nbsp; · &nbsp; eⱼₜ = rⱼₜ − cⱼ<br/>cⱼ = m · Σₐ anualⱼₐ / Σₜ xⱼₜ<br/>uₜ = eₜ − ρ eₜ₋₁</p>
+      <p>La mediana de los indicadores m es {n(s.mediana,3)}. El nivel de referencia c se calcula por rama con todos los años del panel. y es la remuneración, x las horas y p la edición previa. La corrección de nivel permite trabajar con indicadores y objetivos en unidades distintas.</p>
+      <p className="bmEq">mín (1 − ρ²) e₁ᵀ Σ⁻¹ e₁ + Σₜ₌₂ᵀ uₜᵀ Σ⁻¹ uₜ<br/>+ λ Σ histórico wₜ (yⱼₜ − pⱼₜ)² + μ Σ blandas (Sᵢ y − bᵢ)²<br/>sujeto a C y = d</p>
+      <p><b>Cholette-Dagum proporcional.</b> El error escalado sigue un AR(1) estacionario. La primera observación recibe el factor 1 − ρ². Con ρ = 0 se penaliza la distancia al nivel de referencia en cada trimestre. Al acercarse ρ a uno se favorece la continuidad entre trimestres.</p>
+      <p><b>Denton proporcional.</b> En el límite ρ = 1 desaparecen tanto la penalización inicial como el centro de rama. Con Σ identidad y sin penalizaciones extra queda la suma de cuadrados de las primeras diferencias de los cocientes escalados. La columna «Variación» siempre mide la raíz de esa suma para comparar ambos métodos.</p>
+      <p><b>Covarianza.</b> Σ es la matriz de innovaciones en la escala elegida. Con Denton pondera las primeras diferencias. El modelo por bloques asigna la misma correlación a dos ramas del mismo A10 y cero entre grupos. El modelo común usa la misma correlación para cualquier par. En ambos la varianza es uno. Los parámetros son supuestos de sensibilidad.</p>
+      <p><b>Antigüedad.</b> Con H trimestres históricos y a trimestres de distancia al último de ellos, el peso bruto es R elevado a a/(H − 1). Dividimos por su media histórica. Así el trimestre más antiguo recibe R veces el peso del más reciente. λ controla la penalización media y μ la de las metas blandas. Con λ = 0 o historia congelada, R no modifica el cierre.</p>
+      <p>La extensión a ramas correlacionadas, las metas blandas y los costes de revisión son decisiones del simulador. Los diagnósticos de revisión y desvío se muestran sin ponderar. Una revisión L2 es la raíz de la suma de los cambios al cuadrado.</p>
       <p>El sistema comprueba la compatibilidad de las ecuaciones exactas, retira las filas redundantes y resuelve las condiciones de Lagrange. Se auditan todas al final. No se imponen cotas de signo. Una cifra negativa exige revisar el escenario.</p>
-      <a href="https://www.elibrary.imf.org/display/book/9781475589870/ch006.xml" target="_blank" rel="noreferrer">FMI · Manual de cuentas trimestrales, capítulo 6, apartado 6.93 ↗</a>
+      <a href="https://www.elibrary.imf.org/display/book/9781475589870/ch006.xml" target="_blank" rel="noreferrer">FMI · Manual de cuentas trimestrales, capítulo 6, apartado 6.93 y anexo A6.27–A6.28 ↗</a>
     </details>
   </section>;
 }
@@ -122,6 +131,7 @@ function Arbol({s,r,Tabla}){
 function Cuaderno({leer,poner,s,r,config}){
   const [mostrar,comprobar]=React.useState(false),marcas=leer("lista")||"0000";
   const texto=["Cierre multivariante · ejercicio docente CNTR 2023–2025",
+    (config[7]?"Cholette-Dagum":"Denton")+" · ρ de comparación "+config[8]+" · Σ "+(config[9]?"común":"por A10")+" · correlación "+config[10]+" · razón de antigüedad "+config[11],
     "Choque "+config[0]+" M€ · A10 "+tipos[config[2]]+" · A15 "+tipos[config[3]],
     "λ "+r.lambda+" · μ "+r.mu+" · Histórico fijo "+(s.bloquear?"sí":"no"),
     "Revisión histórica L2 "+n(r.historia)+" · Mayor cambio "+n(r.maximo)+" · Variación "+n(r.rugosidad)+" · Desvío "+n(r.desvio)+" M€",
@@ -143,6 +153,11 @@ function Cuaderno({leer,poner,s,r,config}){
     </details>
     {notas.map((v,i)=><label key={v} className="invNota">{v}<textarea rows={3} maxLength={2000} value={leer("nota"+i)} onChange={e=>poner("nota"+i,e.target.value)}/></label>)}
     {lista.map((v,i)=><label key={v} className="invCheck"><input type="checkbox" checked={marcas[i]==="1"} onChange={e=>poner("lista",marcas.slice(0,i)+(e.target.checked?"1":"0")+marcas.slice(i+1))}/>{v}</label>)}
+    <details><summary>Ejercicio resuelto · Proteger 2023 sin congelarlo</summary>
+      <p>Selecciona «Cholette-Dagum · Proteger 2023». Fija ρ = 0,90, correlación 0,50 dentro de A10, λ = 1 y μ = 10. Compara los pesos uniformes con una relación de cuatro a uno entre el trimestre histórico más antiguo y el más reciente.</p>
+      <p>En 2023 la revisión L2 pasa de 346,01 a 298,60 M€. En 2024 pasa de 342,68 a 403,90 M€. Para obtener la norma anual, eleva al cuadrado las cuatro normas trimestrales, suma y extrae la raíz. La protección de 2023 desplaza parte de la revisión a 2024 y aumenta la norma conjunta.</p>
+      <p>Si el comité limita el cambio absoluto de cada celda histórica a 100 M€, λ = 1 queda descartado por su máximo de 125,85 M€. Entre los cinco candidatos, λ = 10 conserva mejor el perfil de las horas que λ = 100 y deja el máximo en 47,26 M€.</p>
+    </details>
     <p>El escenario docente y el cuaderno se conservan en Mis trabajos.</p>
     <Descargar nombre="dictamen-cierre.txt" texto={texto}>Descargar dictamen</Descargar>
   </section>;
@@ -154,34 +169,43 @@ function Replicar({s,r}){
     <h2>Exporta el cierre y verifica las cifras</h2>
     <div className="bmBotones"><Descargar nombre="niveles-cierre.csv" texto={salidaCSV(s,r)}>Niveles y revisiones</Descargar>
       <Descargar nombre="controles-cierre.csv" texto={controlCSV(r)}>Auditoría de controles</Descargar></div>
-    <p>Las réplicas devuelven las {s.n} cifras en el orden de «Niveles y revisiones». R usa descomposición QR y Python resuelve el sistema de Lagrange. Ambos comprueban todas las restricciones exactas. El CSV numérico de réplica incluye indicador y valor previo (x), ecuaciones independientes (C), metas blandas (S) y auditoría (A). Los índices empiezan en 1.</p>
+    <p>Las réplicas devuelven las {s.n} cifras en el orden de «Niveles y revisiones». R usa descomposición QR y Python resuelve el sistema de Lagrange. Ambos comprueban todas las restricciones exactas. El CSV numérico de réplica incluye indicador y valor previo (x), ecuaciones independientes (C), metas blandas (S), auditoría (A) y entradas no nulas de la matriz de covarianza (V). Los índices empiezan en 1.</p>
     <Replica archivos={archivos} nombre="replica-cierre" bloque={null}/>
   </section>;
 }
-function escenario(csv,config){
-  const [delta,compensa,a10,a15,lambda,mu,fijo]=config;
+function escenario(csv,config,matriz){
+  const [delta,compensa,a10,a15,lambda,mu,fijo,metodo,persistencia,grupo,gamma,razon]=config;
   try{
     const panel=leerPanel(csv||ejemplo({delta,compensa:!!compensa,a10:tipos[a10],a15:tipos[a15]}));
     const s=preparar(panel,!!fijo);
-    const variantes=(fijo||!s.historico.length?[lambda]:politicas).map(l=>cerrar(s,l,mu));
-    return {s,r:variantes.find(f=>f.lambda===lambda),variantes};
+    const opciones={rho:metodo?persistencia:1,persistencia,grupo,gamma,razon,matriz};
+    return {s,...compararCierre(s,lambda,mu,opciones)};
   }catch(error){return {error:error.message};}
 }
 export default function Cierre({Tabla,borradores,redactar}){
   const pref="inv-cierre-",leer=k=>borradores[pref+k]||"",poner=(k,v)=>redactar(pref+k,v);
   const [csv,archivo]=React.useState(""),[local,ajustar]=React.useState(baseCierre);
+  const [matriz,asignar]=React.useState(null);
+  const [panelId,nuevoPanel]=React.useState(0);
   const guardado=leer("modelo");
-  const cadena=csv?local.join("|"):validoCierre(guardado)?guardado:baseCierre.join("|");
+  const cadena=csv||matriz?local.join("|"):validoCierre(guardado)?guardado:baseCierre.join("|");
   const config=cadena.split("|").map(Number);
-  const {s,r,variantes,error}=React.useMemo(()=>escenario(csv,cadena.split("|").map(Number)),[csv,cadena]);
+  if(config.length===7)config.push(...baseCierre.slice(7));
+  const codigo=config.join("|");
+  const {s,r,variantes,metodos,uniforme,error}=React.useMemo(()=>escenario(csv,codigo.split("|").map(Number),matriz),[csv,codigo,matriz]);
   function cambiar(k,v){
     const c=config.slice();c[k]=v;
-    if(csv)ajustar(c);else poner("modelo",c.join("|"));
+    if(csv||matriz)ajustar(c);else poner("modelo",c.join("|"));
   }
+  function cargarMatriz(m){
+    ajustar(config);
+    asignar(m);
+  }
+  const preset=c=>poner("modelo",c.join("|"));
   const campo=(k,titulo,valores,etiquetas,disabled=false)=><Campo {...{titulo,valores,etiquetas,disabled}} actual={config[k]} cambiar={v=>cambiar(k,v)}/>;
   return <main className="envoltorio multimedia mag inv bm ci">
     <a className="mmVolver" href="#/laboratorio/investigacion/benchmarking">← Benchmarking y reconciliación multivariante</a>
-    <p className="selloCampus">Simulador de producción · Denton multivariante</p>
+    <p className="selloCampus">Simulador de producción · Denton y Cholette-Dagum</p>
     <h1 className="titular">El cierre trimestral, rama a rama</h1>
     <p className="invPregunta">¿Qué parte de la historia estás dispuesto a revisar para encajar las nuevas cifras del trimestre?</p>
     <section className="mmPapel">
@@ -189,12 +213,13 @@ export default function Cierre({Tabla,borradores,redactar}){
       <h2>{csv?"Política para tu panel":"Configura la nueva edición"}</h2>
       {!csv&&<>
         <p>Partimos de la D.1 y las horas asalariadas ajustadas de la CNTR. Los datos hasta A10 proceden del INE. La división en 15 grupos y 20 ramas, los controles de revisión y las dos ediciones del ejercicio son simulados.</p>
-        <div className="bmBotones">
-          <button onClick={()=>poner("modelo",baseCierre.join("|"))}>Cierre de referencia</button>
+        {!matriz&&<div className="bmBotones">
+          <button onClick={()=>preset(baseCierre)}>Cierre de referencia</button>
+          <button onClick={()=>preset([500,1,2,1,1,10,0,1,.9,0,.5,4])}>Cholette-Dagum · Proteger 2023</button>
           <button onClick={()=>poner("modelo","500|1|2|2|1|10|0")}>Dos metas exactas</button>
           <button onClick={()=>poner("modelo","500|1|2|1|1|10|1")}>Congelar 2023 y 2024</button>
           <button onClick={()=>poner("modelo","500|0|2|1|1|10|0")}>Provocar descuadre</button>
-        </div>
+        </div>}
         <div className="invAjustes">
           {campo(0,"Cambio del total en 2025T2",[-500,0,500],["−500 M€","0 M€","+500 M€"])}
           {campo(1,"Contrapartida en 2025T4",[1,0],["Compensar íntegramente","Sin compensar"])}
@@ -205,14 +230,26 @@ export default function Cierre({Tabla,borradores,redactar}){
         <details><summary>Origen del panel y supuestos de desagregación</summary>
           <p>Edición del 23 de diciembre de 2026. La remuneración de asalariados se expresa en millones de euros corrientes y las horas en miles. Los controles anuales suman los cuatro trimestres ajustados. No son una fuente independiente.</p>
           <p>Los grupos docentes dividen B-E en B-D y E, G-I en G-H e I, M-N en M y N, O-Q en O-P y Q, y R-T en R-S y T. Dentro de O-Q repartimos el 35 % a O, el 30 % a P y el 35 % a Q. Aplicamos las mismas proporciones fijas a las horas y a la D.1. La plantilla contiene el detalle de todas las ramas.</p>
-          <p>El ejercicio compara el ajuste con esos niveles previos. Incluso sin choque puede haber cambios por el criterio de Denton. Las revisiones no representan diferencias observadas entre publicaciones del INE.</p>
+          <p>El ejercicio compara el ajuste con esos niveles previos. Incluso sin choque puede haber cambios por el ajuste al indicador. Las revisiones no representan diferencias observadas entre publicaciones del INE.</p>
           <div className="invEnlaces">{[67825,67827].map((id,i)=><a key={id} href={"https://www.ine.es/jaxiT3/Tabla.htm?t="+id} target="_blank" rel="noreferrer">INE · {i?"Horas asalariadas":"Remuneración"} ↗</a>)}</div>
         </details>
       </>}
-      <Importar {...{csv}} cargar={v=>{archivo(v);ajustar(baseCierre);}}/>
+      <Importar {...{csv}} cargar={v=>{archivo(v);asignar(null);ajustar(baseCierre);nuevoPanel(i=>i+1);}}/>
+      <h3>Modelo de ajuste y revisiones</h3>
+      <div className="invAjustes">
+        {campo(7,"Método activo",[0,1],["Denton proporcional","Cholette-Dagum proporcional"])}
+        {campo(8,"Persistencia de Cholette-Dagum · ρ",persistencias,persistencias.map(v=>n(v,3)))}
+        {campo(9,"Covarianza de innovaciones",[0,1],["Por grupos A10","Común a todas las ramas"],!!matriz||!config[10])}
+        {campo(10,"Correlación entre ramas",correlaciones,correlaciones.map(v=>v?n(v):"0 · Independencia"),!!matriz)}
+      </div>
+      {matriz?<div className="invAviso"><p>Matriz propia activa. Se aplican sus valores en lugar de los dos controles de covarianza. El escenario es temporal y no se guarda en Mis trabajos.</p>
+        <button className="boton" onClick={()=>asignar(null)}>Descartar matriz propia</button></div>:
+        <p>La persistencia afecta solo a Cholette-Dagum. La matriz y los pesos se aplican a ambos métodos. Los parámetros del ejemplo son supuestos docentes.</p>}
+      {s&&r&&<Matriz key={panelId} {...{s,r,Tabla,Descargar}} asignar={cargarMatriz}/>}
       <div className="invAjustes">
         {campo(6,"Historia anterior al último año",[0,1],["Permitir revisiones","Fijar todos los niveles previos"],s?.T===4)}
         {campo(4,"Penalización histórica · λ",politicas,politicas.map(peso),!!config[6]||s?.T===4)}
+        {campo(11,"Peso del más antiguo frente al más reciente",pendientes,pendientes.map(v=>v===1?"Uniforme":"× "+v),!!config[6]||s?.T===4||!config[4])}
         {campo(5,"Peso de las metas blandas · μ",confianzas,confianzas.map(peso),s?.blandas.length===0)}
       </div>
       {error?<div className="invAviso" role="alert"><b>Estimación detenida</b><p>{error}</p>
@@ -229,10 +266,10 @@ export default function Cierre({Tabla,borradores,redactar}){
         </>}
     </section>
     {!error&&<>
-      <Politicas {...{variantes,r,s}} elegir={v=>cambiar(4,v)}/>
+      <Politicas {...{variantes,r,s,metodos,uniforme,Tabla}} elegir={v=>cambiar(4,v)}/>
       <Arbol key={csv?"local":"ejemplo"} {...{s,r,Tabla}}/>
       <Replicar {...{s,r}}/>
-      {!csv&&<Cuaderno {...{leer,poner,s,r,config}}/>}
+      {!csv&&!matriz&&<Cuaderno {...{leer,poner,s,r,config}}/>}
     </>}
     <div className="mmPie"><a href="#/laboratorio/investigacion">Máster e investigación →</a><a href="#/trabajos">Mis trabajos →</a></div>
   </main>;
