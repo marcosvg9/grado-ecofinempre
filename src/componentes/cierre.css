@@ -1,0 +1,17 @@
+.ci .ciImportar {border:1px solid #bdd4c6;border-radius:10px;padding:14px;background:#f5faf7}
+.ci input[type=file] {display:block;width:100%;margin:12px 0;font:14px var(--sans)}
+.ci li {margin:10px 0;line-height:1.55}
+.ci select:disabled {background:#f4f4f4;color:#646b68}
+.ciFrontera {margin:15px 0;overflow:auto}
+.ciFrontera>div,.ciFrontera>button {box-sizing:border-box;display:grid;align-items:center;grid-template-columns:42px minmax(160px,1fr) 105px 92px;width:100%;min-width:450px;gap:8px;padding:10px;text-align:right;font:14px var(--mono);color:var(--bosque);border:1px solid transparent}
+.ciFrontera>div {font:600 14px var(--sans)}
+.ciFrontera>button {background:white;cursor:pointer;border-top-color:var(--linea)}
+.ci .ciFrontera>button:hover,.ci .ciFrontera>button[aria-pressed=true] {color:var(--bosque);border:1px solid var(--acento);border-radius:8px;background:#ecf5f0}
+.ciFrontera button span:nth-child(2) {position:relative;isolation:isolate;padding:7px}
+.ciFrontera i {position:absolute;inset:0 auto 0 0;background:#b9daca;border-radius:4px;z-index:-1}
+.ciFrontera button[aria-pressed=true] i {background:#efd099}
+.ci .magTabla {max-width:100%}
+@media(max-width:580px){
+ .ciFrontera>div,.ciFrontera>button {grid-template-columns:28px 1fr 72px 52px;font-size:12px;gap:3px;padding:7px 2px;min-width:274px}
+ .ciFrontera>div {font-size:11px}
+}

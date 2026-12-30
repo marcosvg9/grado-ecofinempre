@@ -11,6 +11,7 @@ import {ModeloCNTR,resumenCNTR} from "./ModeloCNTR.jsx";
 import Nowcasting,{resumenNow} from "./Nowcasting.jsx";
 import "./investigacion.css";
 
+const Cierre=React.lazy(()=>import("./CierreRamas.jsx"));
 const Benchmarking=React.lazy(()=>import("./Benchmarking.jsx"));
 const raiz="#/laboratorio/investigacion";
 const fecha=d=>d.split("-").reverse().join("/");
@@ -210,6 +211,7 @@ function Estudio({id,borradores,redactar}){
 }
 
 export default function Investigacion({id,borradores={},redactar}){
+  if(id==="cierre")return <React.Suspense fallback={<p role="status">Abriendo el cierre…</p>}><Cierre {...{Tabla,borradores,redactar}}/></React.Suspense>;
   if(id==="benchmarking")return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><Benchmarking {...{Tabla,borradores,redactar}}/></React.Suspense>;
   if(id)return <Estudio key={id} {...{id,borradores,redactar}}/>;
   return <main className="envoltorio multimedia mag inv">
@@ -235,6 +237,14 @@ export default function Investigacion({id,borradores={},redactar}){
           <p>Compara Denton proporcional y Chow-Lin. Sigue una revisión desde el total hasta las diez ramas sin perder el cierre anual.</p>
           <small>120 estimaciones · {(borradores["inv-benchmarking-lista"]||"").split("1").length-1} de 4 criterios revisados</small>
         </div><span>{Object.keys(borradores).some(k=>k.startsWith("inv-benchmarking-"))?"Continuar":"Empezar"} →</span>
+      </a>
+      <a href={raiz+"/cierre"}>
+        <span className="invNumero">10</span><div>
+          <span className="selloCampus">Simulador de producción · CSV local</span>
+          <h2>El cierre trimestral, rama a rama</h2>
+          <p>Reconcilia cuatro niveles, protege la historia y compara metas exactas y blandas con Denton multivariante.</p>
+          <small>240 estimaciones · {(borradores["inv-cierre-lista"]||"").split("1").length-1} de 4 criterios revisados</small>
+        </div><span>{Object.keys(borradores).some(k=>k.startsWith("inv-cierre-"))?"Continuar":"Empezar"} →</span>
       </a>
     </div>
     <div className="mmPie"><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/tfg">Trabajos de fin de grado →</a></div>

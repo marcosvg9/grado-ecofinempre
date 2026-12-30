@@ -1,6 +1,6 @@
 # Hoja de ruta del grado
 
-Actualización del 30 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
+Actualización del 31 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
 
 ## Prioridades de continuidad del aprendizaje
 
@@ -31,6 +31,7 @@ Actualización del 30 de diciembre de 2026. La primera temporada recorre las sei
 - [x] Diagnóstico de residuos y estabilidad de seis ajustes de horas en 27 cierres con JDemetra+, R y Python.
 - [x] [Simulación de cierre de empleo y rentas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/produccion) con informe y revisión de la D.1.
 - [x] [Integración de EPA, afiliación, ETCL y CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/fuentes) con estimación de la D.11, control histórico y defensa ante comité.
+- [x] [Simulador de cierre jerárquico](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/cierre) con Denton multivariante, restricciones blandas, protección del histórico e importación local de CSV.
 - [x] [Benchmarking y reconciliación multivariante](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/benchmarking) con diez ramas, controles simultáneos, revisiones y contraste en R y Python.
 - [x] [Estimación de D.11 por ramas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/cnae), comparación de la EPA con ambas CNAE y descomposición del salario medio de la CNTR.
 - [ ] Conservar los próximos cortes completos de niveles junto a los dos ya archivados. Los anexos de tasas tienen una ventana limitada.

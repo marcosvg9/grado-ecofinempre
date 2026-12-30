@@ -17,7 +17,8 @@
     "build": "npm run indices && npm run check && npm test && vite build",
     "preview": "vite preview",
     "portatil": "npm run indices && node herramientas/portatil.mjs",
-    "contrastar:benchmarking": "node herramientas/contrastar-benchmarking.mjs"
+    "contrastar:benchmarking": "node herramientas/contrastar-benchmarking.mjs",
+    "contrastar:cierre": "node herramientas/contrastar-cierre.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

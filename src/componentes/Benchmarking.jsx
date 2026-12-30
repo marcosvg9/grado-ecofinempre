@@ -183,6 +183,7 @@ export default function Benchmarking({Tabla,borradores,redactar}){
     <h1 className="titular">Benchmarking y reconciliación multivariante</h1>
     <p className="invPregunta">Se revisa el total del trimestre. ¿Qué ramas deben cambiar para mantener los importes anuales y el subtotal de servicios?</p>
     <p>Reconstruye 120 cifras de remuneración de asalariados (D.1) con las horas asalariadas de diez ramas. Usamos series ajustadas de estacionalidad y calendario del INE, edición del 23 de diciembre de 2026.</p>
+    <a className="accesoMedios" href="#/laboratorio/investigacion/cierre">Simulador de producción · Proteger la historia y cargar una jerarquía CSV →</a>
     <details><summary>Leer los datos y entender el encargo</summary>
       <p>Sumamos la D.1 trimestral publicada para construir los controles anuales. Reproducimos el total nacional y el agregado G-T con sus ramas, sin contar dos veces las manufacturas. El detalle individual solo interviene en la evaluación, salvo que fijes una celda. La D.1 incluye salarios y cotizaciones sociales a cargo de los empleadores.</p>
       <p>Es una reconstrucción retrospectiva. No es una estimación en tiempo real ni una réplica del procedimiento oficial. Las revisiones son experimentos docentes. Las series ajustadas pueden diferir de las brutas al agregarlas.</p>
