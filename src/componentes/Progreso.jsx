@@ -1,3 +1,4 @@
+import {BalanceMensual} from "./Curso.jsx";
 import {balance,situacion} from "../recorridos.js";
 import {nombres} from "../casosRecorridos.js";
 import {ResumenCompetencias} from "./Competencias.jsx";
@@ -133,6 +134,7 @@ export default function Progreso({estado,banco}){
           {notas[4]&&<> · Caso nuevo · {notas[4].aciertos}/4</>}</p>;
       })}
     </section>
+    <BalanceMensual estado={estado}/>
     <ResumenCompetencias estado={estado}/>
     <ResumenRefuerzo refuerzo={estado.refuerzo}/>
     <Consejo datos={d}/>

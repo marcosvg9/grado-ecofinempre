@@ -1,3 +1,4 @@
+import {Curso} from "./Curso.jsx";
 import {AccesoRuta} from "./Itinerarios.jsx";
 import React, { useState, useMemo } from "react";
 import { PRERREQUISITOS } from "../datos/grafo.js";
@@ -45,7 +46,7 @@ function Fila({ codigo, abre, faltan, estudiada, irAFicha, alternar, onRuta }) {
   );
 }
 
-export default function Ruta({ estudiados, irAFicha, alternar, perfil, historial }) {
+export default function Ruta({ curso, guardarCurso, estudiados, irAFicha, alternar, perfil, historial }) {
   const [modo, setModo] = useState("progresion");
   const [verBloqueadas, setVerBloqueadas] = useState(false);
   const [destino, setDestino] = useState(null);
@@ -80,6 +81,7 @@ export default function Ruta({ estudiados, irAFicha, alternar, perfil, historial
         ahora · {r.bloqueadas.length} bloqueadas
       </p>
 
+      <Curso {...{curso,guardarCurso,estudiados}}/>
       {destino && camino && (
         <div className="rutaCamino">
           <p className="rutaCaminoTitulo">

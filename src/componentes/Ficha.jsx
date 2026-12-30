@@ -29,6 +29,13 @@ function PuntoPartida({codigo}){
 }
 
 export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
+  const [foco,cambiarFoco]=React.useState(false);
+  React.useEffect(()=>{
+    if(!foco)return;
+    const salir=e=>{if(e.key==="Escape"&&!e.defaultPrevented)cambiarFoco(false);};
+    window.addEventListener("keydown",salir);
+    return ()=>window.removeEventListener("keydown",salir);
+  },[foco]);
   const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
   const arlanza=ETAPAS.some(e=>e.fichas.includes(ficha.codigo));
   const volverRuta=rutaPersonal?.tramos.some(tramo=>tramo.includes(ficha.codigo));
@@ -48,7 +55,7 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
   const simulacion=posicion("escenarioCuentas","sensibilidad","replica");
   const evaluar=posicion("preguntas","test");
   return (
-    <div className="envoltorio estrecho lecturaCampus">
+    <div className="envoltorio estrecho lecturaCampus" data-foco={foco}>
       <div className="metaFicha">
         <span>Ficha {ficha.codigo}</span>
         <span>·</span>
@@ -76,7 +83,9 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
           <option value="" disabled>Índice de la ficha</option>
           {ficha.secciones.map((s,i)=><option key={i} value={i}>{i+1} · {s.atajo&&s.atajo!==s.titulo?s.atajo+" · ":""}{s.titulo}</option>)}
         </select>
-        <button onClick={()=>saltar(0)}>Teoría</button>
+        <button className="focoFicha" aria-pressed={foco} onClick={()=>cambiarFoco(!foco)}
+          title={foco?"Salir del modo estudio (Esc)":"Ocultar la navegación del campus"}>{foco?"Salir":"Modo estudio"}</button>
+        {!foco&&<button onClick={()=>saltar(0)}>Teoría</button>}
         {practicas>=0&&<button onClick={()=>saltar(practicas)}>Practicar</button>}
         {simulacion>=0?<button onClick={()=>saltar(simulacion)}>Simular</button>:
           TEMAS_AVANZADOS.has(ficha.codigo)&&<a href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}>Simular</a>}

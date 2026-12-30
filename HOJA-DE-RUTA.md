@@ -72,3 +72,9 @@ Actualización del 30 de diciembre de 2026. La primera temporada recorre las sei
 ## Comités de presupuesto
 
 - [x] Telefónica y Banco Santander. Decisiones con datos publicados del ejercicio 2024, control de umbrales, sensibilidad, acta y réplicas en R y Python. El catálogo incluye ahora 29 casos.
+
+## Campus de estudio
+
+- [x] Mi ruta incluye un calendario de hasta dos semestres de doce semanas. El plan fija las siguientes 20 a 100 fichas pendientes según el ritmo elegido y se acorta al final del temario. Fechas exportables en ICS y CSV y restauración en la copia de progreso.
+- [x] Modo estudio en cada ficha. Se puede recuperar la navegación con el botón de salida o Escape.
+- [x] Balance mensual en Mi progreso. Se basa en las marcas vigentes y los historiales locales conservados. No mide tiempo de conexión.

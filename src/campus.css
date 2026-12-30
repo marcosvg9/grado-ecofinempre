@@ -228,3 +228,24 @@
   .franja,.lateral,.pasosFicha,.saltar,.veloCampus {display:none}
   .contenidoCampus {margin:0}
 }
+
+body:has(.lecturaCampus[data-foco=true]) :is(.franja,.lateral){display:none}
+body:has(.lecturaCampus[data-foco=true]) .contenidoCampus{margin-left:0}
+.lecturaCampus[data-foco=true] .focoFicha{background:var(--bosque);color:white}
+.lecturaCampus[data-foco=true] .pasosFicha{box-shadow:0 2px var(--acento)}
+.planCurso{background:white;border:1px solid var(--linea);border-radius:14px;padding:clamp(16px,3vw,28px);margin:24px 0;font:15px/1.6 var(--sans);overflow-wrap:anywhere}
+.planCurso h2{font:400 28px/1.2 var(--serif);margin:8px 0}
+.planCurso p{margin:14px 0}
+.planCurso :is(input,select){appearance:auto;min-width:0;max-width:100%;padding:10px;font:16px var(--sans);background:white;color:var(--tinta);border:1px solid #aebfb7;border-radius:8px}
+.ajusteCurso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:15px}
+.ajusteCurso label,.semanaCurso{display:grid;gap:6px;min-width:0}
+.planCurso details,.semanaCurso{border-top:1px solid var(--linea);padding:14px 0}
+.planCurso summary{cursor:pointer;color:var(--acento);font-weight:600}
+.semanaCurso[aria-current]{background:#edf5ee;padding:12px}
+.semanaCurso a{color:var(--acento)}
+.planCurso .enlacesCampus{flex-wrap:wrap}
+@media(max-width:680px){
+  .lecturaCampus .pasosFicha .focoFicha{flex:0 1 auto;padding-inline:8px}
+  .lecturaCampus .pasosFicha button,.lecturaCampus .pasosFicha a{font-size:12px}
+  .lecturaCampus .seccion{scroll-margin-top:145px}
+}

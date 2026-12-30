@@ -337,7 +337,7 @@ export default function App() {
 
       {ruta.vista === "ruta" && (
         <main className="envoltorio contenido">
-          <Ruta {...datosRuta} irAFicha={irAFicha} alternar={alternar} />
+          <Ruta {...datosRuta} curso={estado.curso} guardarCurso={curso=>setEstado(prev=>({...prev,curso}))} irAFicha={irAFicha} alternar={alternar} />
         </main>
       )}
 
