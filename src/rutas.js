@@ -44,7 +44,7 @@ export function parsearRuta(hash) {
   if(foco&&porTema.has(foco[2]))return foco[1]==="repaso"?{vista:"repaso",foco:foco[2]}:{vista:"ficha",codigo:foco[2],practicar:true};
   if(h==="refuerzo"||h==="refuerzo/sesion")return {vista:"refuerzo",sesion:h.endsWith("/sesion")};
   if(h.startsWith("reto/")&&TEMAS.some(t=>t.codigo===h.slice(5)))return {vista:"refuerzo",tema:h.slice(5)};
-  if (["diagnostico","desarrollo","ajustes"].includes(h)) return {vista:h};
+  if (["diagnostico","desarrollo","ajustes","tutor"].includes(h)) return {vista:h};
   if (h==="plan")return {vista:"temario"};
   if (h.startsWith("plan/")&&BLOQUES.some(b=>b.area===h.slice(5)))return {vista:"temario",area:h.slice(5)};
   if (h.startsWith("ficha/")) {

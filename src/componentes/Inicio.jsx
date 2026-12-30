@@ -52,6 +52,7 @@ export default function Inicio({estado,banco}){
     {ultimo&&<a className="accesoMedios" href={ultimo.url}>Retomar · {ultimo.titulo} · {ultimo.paso} →</a>}
     <div className="enlacesCampus accesosHoy">
       {codigo&&<a href={"#/ficha/"+codigo}>{borrador?"Retomar ficha":"Siguiente ficha"} · {codigo}</a>}
+      <a href="#/tutor">Tutor · Plan semanal</a>
       <a href="#/diagnostico">Diagnóstico</a>
       <a href="#/repaso">Repaso{cola?" · "+cola:""}</a>
       <a href="#/desarrollo">{aula.escrito?aula.escrito.fin?"Revisar entrega":"Continuar examen":"Examen de desarrollo"}</a>

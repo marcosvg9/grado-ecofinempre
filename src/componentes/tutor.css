@@ -1,0 +1,11 @@
+.tutor .destacado,.tutor .correccionTutor{background:#edf5ee}
+.tutor .papelAula a.cta{color:white}
+.tutor .correccionTutor{border-radius:12px;padding:18px}
+.diaTutor,.filaTutor,.entradaTutor{border-top:1px solid var(--linea);padding:14px 0}
+.diaTutor{display:grid;grid-template-columns:6.5em 1fr auto;align-items:center;text-decoration:none;gap:12px}
+.diaTutor:hover{background:#f4f8f6}
+.diaTutor time,.tutor small{font-size:14px;color:var(--tinta2)}
+.filaTutor{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.filaTutor .cta{margin:0}
+.tutor summary{cursor:pointer;font-weight:600}
+@media(max-width:550px){.diaTutor{grid-template-columns:1fr auto;gap:4px}.diaTutor time{grid-column:1/-1}.filaTutor .cta{padding:9px}}

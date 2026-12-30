@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+const Tutor=React.lazy(()=>import("./componentes/Tutor.jsx"));
 const Evidencias=React.lazy(()=>import("./componentes/Evidencias.jsx"));
 const Estudios=React.lazy(()=>import("./componentes/Estudios.jsx"));
 const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
@@ -307,6 +308,9 @@ export default function App() {
           empresa={estado.empresa} guardarEmpresa={empresa=>{const ms=Date.now();setEstado(prev=>conFecha({...prev,empresa},"arlanza",ms));}} rutaPersonal={rutaPersonal}/>
       )}
 
+      {ruta.vista==="tutor"&&<React.Suspense fallback={<p role="status">Preparando el plan…</p>}>
+        <Tutor estado={estado} registrar={dato=>setEstado(prev=>({...prev,tutor:[...(prev.tutor||[]),dato].slice(-120)}))}/>
+      </React.Suspense>}
       {ruta.vista==="refuerzo"&&(indice?
         <Refuerzo key={ruta.tema||(ruta.sesion?"sesion":"lista")} ruta={ruta} indice={indice}
           recorridos={estado.recorridos} refuerzo={estado.refuerzo} estudiados={estado.estudiados} actuar={accionRonda}/>:
