@@ -222,9 +222,15 @@ Las decisiones y notas viajan con la copia de progreso. Cambiar opciones en el b
 
 La aplicación debe seguir funcionando sin servicios de IA de pago. Las explicaciones, el cálculo y la corrección se ejecutan localmente y la narración se reproduce desde los archivos incluidos. La directiva `connect-src` limita las conexiones de datos al propio sitio y a las fuentes oficiales del INE, Eurostat, BCE y Banco de España. Las simulaciones se pueden usar sin conexión en la edición portátil.
 
+## Tutor
+
+En `#/tutor` se ordenan las recomendaciones de las diez competencias. El plan cubre siete días a partir de hoy. Al cambiar las evidencias, puede cambiar también el plan. La prueba breve plantea cinco cálculos, uno por cada competencia prioritaria. El historial conserva los últimos 120 intentos corregidos y distingue las pistas de los aciertos independientes. Se guarda localmente y viaja en la copia general.
+
 ## Aula multimedia
 
-En `#/multimedia` hay diecinueve episodios con voz sintética en español de España. Diez forman la temporada de Contabilidad Nacional, seis integran Empresa y mercados en voz alta y tres tratan oferta y demanda, IS-LM y regresión. La temporada permite escuchar los audios en orden mientras se navega. Abrir la clase individual detiene el reproductor continuo. En Semana Santa hay tres apartados de lectura y tres narrados. Los otros dieciocho episodios tienen seis capítulos de audio. Todos incluyen transcripción, control de velocidad y descarga en MP3. En los trece episodios originales, al cambiar de capítulo el gráfico adopta los supuestos de ese tramo. Puedes animar el cambio, avanzar por pasos y modificar los parámetros del caso.
+En `#/multimedia` hay 22 episodios con voz sintética en español de España. Diez forman la temporada de Contabilidad Nacional, seis integran Empresa y mercados en voz alta, tres estudian el efecto de un curso de soldadura en `#/multimedia/causal` y tres tratan oferta y demanda, IS-LM y regresión. La temporada permite escuchar los audios en orden mientras se navega. Abrir la clase individual detiene el reproductor continuo. En Semana Santa hay tres apartados de lectura y tres narrados. Los otros 21 episodios tienen seis capítulos de audio. Todos incluyen transcripción, control de velocidad y descarga en MP3. En los trece episodios originales, al cambiar de capítulo el gráfico adopta los supuestos de ese tramo. Puedes animar el cambio, avanzar por pasos y modificar los parámetros del caso.
+
+En `#/multimedia/listas` se pueden crear hasta veinte listas personales, mezclar colecciones, reordenar episodios y reanudar la escucha. El reproductor ofrece saltos de quince segundos y controles del sistema en navegadores compatibles. La copia de progreso incluye listas y velocidad.
 
 En `#/multimedia/empresa` puedes escuchar la segunda temporada completa o abrir un caso. Cada episodio incluye seis capítulos, una pregunta y un simulador. Los supuestos siguen al audio hasta que seleccionas otro escenario o mueves un control. En el TFG puedes replicar la comparación de carteras en R y Python. El cuaderno final conserva las dos respuestas escritas en la copia del progreso.
 
@@ -233,6 +239,8 @@ En **Exponer** dispones de 30 segundos para preparar la respuesta y dos minutos 
 El cronómetro funciona sin permisos. La grabación opcional usa el micrófono del navegador en un entorno compatible y seguro. El audio del ensayo queda en memoria y se descarta al salir de la clase. Descárgalo antes si quieres conservarlo. La plataforma reproduce MP3 estáticos sin servicios de voz externos. La compilación portátil los incorpora al HTML.
 
 ### Clases magistrales y panel europeo
+
+- En `#/multimedia/clase/consejo` y `#/multimedia/clase/riesgos` hay dos recorridos con tres episodios de empresa por clase, seis pausas en total y una defensa final en cada recorrido.
 
 - En `#/multimedia/clase/pib` y `#/multimedia/clase/tipos` se combinan cuatro episodios y tres narraciones nuevas. Cada pausa admite lectura o audio, predicción, explicación y cambio de supuestos. Se puede retomar desde la primera pregunta pendiente.
 - En `#/laboratorio/datos/europa` se conservan las ediciones del PIB del 30 de octubre y 7 de diciembre de 2026 junto a la copia consultada el 28 de diciembre. Las series y sus unidades se identifican en `src/panelEuropeo.js`. Las consultas son manuales y temporales. Descarga el CSV antes de salir para conservarlo. La comparación de tipos utiliza meses completos de días naturales del BCE y la media mensual del euríbor publicada por el Banco de España.
