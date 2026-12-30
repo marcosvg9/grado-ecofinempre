@@ -67,3 +67,7 @@ Actualización del 30 de diciembre de 2026. La primera temporada recorre las sei
 ## Tutor y continuidad
 
 - [x] [Tutor local](https://marcosvg9.github.io/grado-ecofinempre/#/tutor) con priorización de errores en las 333 fichas, plan móvil de siete días y diez familias de cálculos didácticos. El historial distingue ayuda y acierto autónomo. La práctica de cinco preguntas es independiente del examen y conserva las respuestas corregidas, no la pregunta en curso.
+
+## Comités de presupuesto
+
+- [x] Telefónica y Banco Santander. Decisiones con datos publicados del ejercicio 2024, control de umbrales, sensibilidad, acta y réplicas en R y Python. El catálogo incluye ahora 29 casos.

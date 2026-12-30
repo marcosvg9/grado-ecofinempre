@@ -1,3 +1,4 @@
+import Consejo from "./Consejo.jsx";
 import PGE from "./PGE.jsx";
 import {Catalogo,TallerCaso,Historicos} from "./Biblioteca.jsx";
 import React,{useState} from "react";
@@ -90,6 +91,7 @@ function Linea({s,notas,guardar}){
  return <p>{s}</p>;
 }
 export default function Estudios({cap,idCaso,notas,guardar}){
+ if(["telefonica","santander"].includes(idCaso))return <Consejo key={idCaso} id={idCaso} notas={notas} guardar={guardar}/>;
  if(idCaso==="historicos")return <Historicos notas={notas}/>;
  if(idCaso==="pge")return <PGE key={cap} cap={cap} notas={notas} guardar={guardar}/>;
  if(idCaso)return <TallerCaso key={idCaso} id={idCaso} notas={notas} guardar={guardar}/>;

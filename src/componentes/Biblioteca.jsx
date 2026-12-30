@@ -1,3 +1,4 @@
+import {empresas} from "../consejo.js";
 import {historicos} from "../datos/historicos.js";
 import Expediente,{disponible} from "./ExpedienteCaso.jsx";
 import ExpedienteSVB from "./ExpedienteSVB.jsx";
@@ -31,14 +32,17 @@ export function Catalogo({notas,children}){
  const [texto,buscar]=useState("");
  const coincide=(g,s)=>(!grupo||grupo===g)&&normalizar(s).includes(normalizar(texto.trim()));
  const lista=casos.filter(c=>coincide(grupos[c.grupo],[c.id,c.titulo,c.pregunta,c.concepto,c.variable,c.hechos,historicos.find(([id])=>id===c.id)?.join(" ")].join(" ")));
+ const consejos=Object.entries(empresas).filter(([,e])=>coincide(grupos[0],e.nombre+" "+e.titulo+" "+e.concepto));
  const pge=coincide("Hacienda pública","PGE Presupuestos Generales del Estado 2023 Hacienda pública presupuesto ingresos gasto ejecución impuestos becas pensiones vivienda deuda déficit PIB SEC 2010");
  const nike=coincide(grupos[0],"Nike y el precio de crecer ventas estrategia valoración zapatillas");
  return <main className="ec"><h1>Estudios de caso</h1>
- <p>27 casos con ejercicios y simuladores. Los expedientes de diez apartados incluyen documentos, lecciones del grado y una evaluación. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
+ <p>29 casos con ejercicios y simuladores. Los expedientes de diez apartados incluyen documentos, lecciones del grado y una evaluación. Elige una decisión y comprueba con números qué cambiaría tu respuesta.</p>
  <p><a href="#/estudios/historicos">Casos históricos · Recorrer doce decisiones de 1999 a 2023 →</a></p>
  <div className="ecGrid ecFiltro"><label>Buscar un caso<input type="search" placeholder="Empresa o concepto" value={texto} onChange={e=>buscar(e.target.value)}/></label>
  <label>Área<select value={grupo} onChange={e=>elegir(e.target.value)}><option value="">Todas las áreas</option><option>Hacienda pública</option>{grupos.map(g=><option key={g}>{g}</option>)}</select></label></div>
- <p role="status">{lista.length+Number(nike)+Number(pge)} de 27 casos</p>
+ <p role="status">{lista.length+consejos.length+Number(nike)+Number(pge)} de 29 casos</p>
+ {consejos.map(([id,e])=><a key={id} className="ecCaso" href={ruta(id)}>{e.nombre} · {e.titulo} →
+ <span>Comité de presupuesto · Datos de 2024, escenario y defensa con R y Python</span><small>{notas["consejo-"+id+"-nota"]?"Acta guardada":"Preparar acta"}</small></a>)}
  {pge&&<a className="ecCaso" href={ruta("pge")}>Presupuestos Generales del Estado · 2023 →
  <span>¿Qué pasó con el dinero de vivienda? Sigue una beca desde el BOE hasta el pago y reconstruye el déficit de España.</span>
  <small>Hacienda pública · {Object.keys(notas).filter(k=>k.startsWith("pge-leido-")).length} de 14 capítulos leídos</small></a>}

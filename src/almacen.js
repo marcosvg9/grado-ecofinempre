@@ -54,6 +54,8 @@ function validarBorradores(datos){
   if(!esObjeto(datos))return {validos,omitidos:1};
   for(const [id,texto] of Object.entries(datos)){
     if(typeof texto==="string"&&(
+      (/^consejo-(telefonica|santander)-nota$/.test(id)&&texto.length>0&&texto.length<=3000)||
+      (/^consejo-(telefonica|santander)-voto$/.test(id)&&/^[012]$/.test(texto))||
       (/^pge-nota-([1-9]|1[0-4])$/.test(id)&&texto.length>0&&texto.length<=5000)||
       (/^pge-leido-([1-9]|1[0-4])$/.test(id)&&texto==="1")||
       (id==="pge-test"&&/^[012-]{14}$/.test(texto))||

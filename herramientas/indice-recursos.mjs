@@ -19,6 +19,8 @@ function agregar(tipo,ruta,titulo,duracion,nivel,fuente,temas="",fichas=[]){
   recursos.push({tipo,url:"#/"+ruta,titulo,duracion,nivel,fuente,temas,fichas});
 }
 agregar("Estudio de caso","estudios/pge","Presupuestos Generales del Estado · 2023","14 capítulos",2,"BOE · IGAE · Eurostat","PGE Hacienda pública presupuesto ejecución gasto impuestos ingresos becas pensiones vivienda deuda déficit PIB SEC 2010",["18.01","18.02","18.03","18.04","18.05","18.06","18.07","18.08","18.09","3.11","13.01"]);
+agregar("Caso empresarial","estudios/telefonica","Telefónica · Inversión y ventas","25 min",3,"Telefónica 2024","CapEx ingresos intensidad inversión R Python",["7.03"]);
+agregar("Caso empresarial","estudios/santander","Santander · Ratio de eficiencia","25 min",3,"Santander 2024","Costes entidad bancaria ingresos R Python",["6.08"]);
 agregar("Caso empresarial","estudios/nike","Nike y el precio de crecer","10 capítulos",2,"NIKE · 10-K 2025","Desayuno Royale estrategia margen inventario valoración descuento de flujos WACC PER",["5.05","5.10","6.08","7.04","7.05","7.08","7.09","9.02","9.04","9.07","9.08","2.05","6.01","8.05"]);
 for(const c of biblioteca)agregar("Estudio de caso","estudios/"+c.id,c.titulo,c.id==="svb"||existsSync("src/expedientes/"+c.id+".js")?"10 apartados":"Taller",2,new URL(c.fuente).hostname,c.id+" "+c.pregunta+" "+c.variable,c.temas);
 const lab="laboratorio/";
