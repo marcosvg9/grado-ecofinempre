@@ -6,6 +6,7 @@ import {balanceNota,casoNota,listo,nuevoEnsayo,pasoNota,validarEnsayo} from "../
 import {replicaCalidad,replicaCambio,replicaPares} from "../replicaEdiciones.js";
 import {Replica} from "./Seminario.jsx";
 import {Descargar,Lineas} from "./Controles.jsx";
+import {magnitudes,triangulo,replicarTriangulo} from "../triangulo.js";
 import "./ediciones.css";
 
 const raiz="#/laboratorio/datos/";
@@ -22,6 +23,52 @@ function Tabla({titulo,cab,filas}){
 function Indicadores({items}){
   return <dl className="edCifras">{items.map(([t,v])=><div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>;
 }
+function Triangulo({fecha,cambiar}){
+  const [k,seleccionar]=useState("pib");
+  const {filas,fechas,n,resumen:r,unidad}=triangulo(fecha,k);
+  const nombre="revisiones-"+k+"-"+fecha;
+  const csv=[["periodo",k+"_unidad",...fechas],...filas.map(f=>[f.periodo,unidad,...fechas.map(d=>f.celdas[d]??"")])];
+  const mayores=r&&filas.filter(f=>f.fin&&Math.abs(Math.abs(f.revision)-r.maximo)<1e-10);
+  return <section className="panelLab">
+    <p className="selloCampus">CNTR · Tasas trimestrales ajustadas y aportaciones</p>
+    <h2>Triángulo de revisiones</h2>
+    <p>Elige una fecha y comprueba cuánto cambió cada trimestre. La revisión se calcula restando el avance a la segunda publicación.</p>
+    <div className="edFiltros">
+      <label>Información disponible hasta<input type="date" value={fecha} onChange={e=>cambiar(e.target.value)}/></label>
+      <label>Magnitud<select value={k} onChange={e=>seleccionar(e.target.value)}>{Object.entries(magnitudes).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
+    </div>
+    {k==="productividad"&&<p>Estimación con tasas redondeadas a una décima. Si g es el crecimiento del PIB y h el de horas en %, el PIB por hora varía un 100 × (g − h) / (100 + h) por ciento. El cálculo con niveles puede diferir.</p>}
+    {unidad==="pp"&&<p>Aportación al crecimiento trimestral del PIB en puntos porcentuales. Las dos demandas pueden compensarse y la suma puede diferir del PIB por redondeo.</p>}
+    <div aria-live="polite">
+      {r?<Indicadores items={[["Pares completos",n],["Media con signo",pp(r.media)],["Media absoluta",pp(r.absoluta)],["Raíz cuadrática media",pp(r.rms)]]}/>:
+        <p>{filas.length?"Aún falta la segunda publicación.":"No hay avances archivados para esta fecha."}</p>}
+    </div>
+    {r&&<p>{r.maximo>0?<>Mayor cambio absoluto · {mayores.map(f=>f.periodo+" ("+pp(f.revision)+")").join(", ")}.</>:"Los valores publicados coinciden a la precisión disponible."} La media con signo puede ocultar cambios opuestos. La raíz cuadrática media da más peso a los cambios grandes. Con pocos pares evita concluir que existe un sesgo sistemático.</p>}
+    {filas.length>0&&<>
+      <Tabla titulo={magnitudes[k]+" · Pulsa cada valor para abrir su nota del INE"} cab={["Trimestre","Avance ("+unidad+")","Segunda ("+unidad+")","Revisión"]}
+        filas={filas.slice().reverse().map(f=>[f.periodo,enlace(f.url,num(f.avance)),f.fin?enlace(f.enlace,num(f.segunda)):"Pendiente",
+          f.fin?<b className={f.revision>0?"edSube":f.revision<0?"edBaja":""}>{pp(f.revision)}</b>:"—"])}/>
+      <h3>Una columna por publicación</h3>
+      <p>Lee una fila para seguir el mismo trimestre en el tiempo. El punto indica que aún no se había publicado. El guion indica que falta esa observación en el archivo.</p>
+      {unidad==="%"&&<p>Tras la segunda nota, solo se muestran los cortes completos disponibles de octubre y diciembre de 2026. Las tasas se recalculan con niveles y se redondean a una décima antes de calcular el PIB por hora. Estos cortes posteriores quedan fuera de los promedios.</p>}
+      <div className="edMatriz">
+        <Tabla titulo={magnitudes[k]+" ("+unidad+") · Fechas de publicación"} cab={["Trimestre",...fechas.map(fechaES)]}
+          filas={filas.map(f=>[f.periodo,...fechas.map(d=>d<f.inicio?"·":f.celdas[d]==null?"—":
+            <span className={d===f.inicio?"edPrimera":d===f.fin?"edSegunda":""}>{num(f.celdas[d])}</span>)])}/>
+      </div>
+      <Descargar nombre={nombre+"-matriz"} filas={csv}>Matriz completa en CSV ↓</Descargar>
+      {r&&<details><summary>Replicar los {n} pares con R y Python</summary>
+        <p>MR es la media con signo, MAR la media absoluta y RMS la raíz de la media de los cuadrados de las revisiones.</p>
+        <Replica archivos={replicarTriangulo(fecha,k)} nombre={nombre} bloque={null}/></details>}
+    </>}
+    <div className="edPrueba">
+      <h3>Práctica de cierre</h3>
+      <p>Compara el PIB y las horas antes y después de la segunda nota de 2026T3. Si la tasa de horas se mantiene y la del PIB sube, ¿qué ocurre con el crecimiento del PIB por hora?</p>
+      <details><summary>Comprobar el razonamiento</summary><p>Sube. Divide la revisión del PIB por 1 + h/100, manteniendo h fijo. Que las tasas de horas coincidan a una décima no garantiza que los niveles sean idénticos. Contrástalos en «Explorar el archivo».</p></details>
+    </div>
+  </section>;
+}
+
 function Pares({notas}){
   const {n,media,absoluta}=resumenPares(notas);
   const csv=[["trimestre","fecha_avance","avance_pct","fuente_avance","fecha_segunda","segunda_pct","fuente_segunda","revision_pp"],
@@ -194,8 +241,9 @@ export default function Ediciones({borradores={},redactar}){
     <div className="edAcciones" role="group" aria-label="Modo de trabajo">
       <button aria-pressed={modo==="nota"} onClick={()=>elegir("nota")}>Redactar a ciegas</button>
       <button aria-pressed={modo==="archivo"} onClick={()=>elegir("archivo")}>Explorar el archivo</button>
+      <button aria-pressed={modo==="triangulo"} onClick={()=>elegir("triangulo")}>Triángulo de revisiones</button>
     </div>
-    {modo==="nota"?<Nota {...{borradores,redactar}}/>:<Archivo {...{fecha,cambiar}}/>}
+    {modo==="nota"?<Nota {...{borradores,redactar}}/>:modo==="triangulo"?<Triangulo {...{fecha,cambiar}}/>:<Archivo {...{fecha,cambiar}}/>}
     <div className="enlacesCampus"><a href="#/laboratorio/investigacion/nowcasting">Previsión del PIB →</a><a href="#/laboratorio/investigacion/pib">Seminario de revisiones →</a><a href="#/recorridos/cierre">Mesa de cierre →</a></div>
   </main>;
 }

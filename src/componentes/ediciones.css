@@ -30,3 +30,10 @@
   .edLab .edFiltros{gap:0}
   .edLab .edAcciones button{padding:9px 10px}
 }
+.edLab .edSube{color:#106350}
+.edLab .edBaja{color:#993824}
+.edMatriz .edTabla th:first-child{position:sticky;left:0;background:#eff5f1}
+.edMatriz td{text-align:center;color:#596863}
+.edMatriz span{font-weight:600;color:var(--tinta)}
+.edMatriz :is(.edPrimera,.edSegunda){display:inline-block;min-width:55px;padding:4px 7px;border-radius:6px;background:#d6eee4}
+.edMatriz .edSegunda{background:#ffedc8}

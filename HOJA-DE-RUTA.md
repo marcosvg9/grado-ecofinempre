@@ -27,6 +27,7 @@ Actualización del 30 de diciembre de 2026. La primera temporada recorre las sei
 ## 2. Laboratorio económico actualizado
 
 - [x] [Cierre trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/cierre) con cuatro series del INE bajo demanda, archivo de octubre y diciembre, comparación de tasas, CSV y réplicas en R y Python.
+- [x] Triángulo de revisiones de la CNTR con 11 pares de notas para PIB, horas, PIB por hora estimado y aportaciones de las dos demandas. La matriz incorpora dos cortes completos para las tasas y separa los cambios posteriores.
 - [ ] Incorporar más ediciones fechadas. Conservar las anteriores para estudiar qué información se conocía en cada momento.
 - [x] Panel europeo con consultas en línea a Eurostat, BCE y Banco de España. Incluye frecuencia, unidad, ajuste y fecha de consulta.
 
