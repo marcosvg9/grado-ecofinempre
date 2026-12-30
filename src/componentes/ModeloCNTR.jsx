@@ -1,3 +1,4 @@
+import DiagnosticoCNTR from "./DiagnosticoCNTR.jsx";
 import React from "react";
 import {fmt} from "../practica.js";
 import {calendarios,estacional,replicaAjuste} from "../ajuste.js";
@@ -55,6 +56,7 @@ function Horas({r,i,poner,Tabla}){
       <p>Hasta {f.t} · {f.antes||"Ninguno"}</p><p>Hasta {f.fin} · {f.despues||"Ninguno"}</p>
       <p>{r.auto?"AO representa un impulso aislado, LS un salto de nivel y TC un cambio que se amortigua. Las fechas son candidatos del modelo. Contrástalas con información económica antes de asignarles una causa.":"Detección desactivada. Actívala para investigar si un episodio extremo está alterando el patrón estacional."}</p>
     </details>
+    <DiagnosticoCNTR {...{r,i,Tabla}}/>
     <h3>Estabilidad en 23 cierres comunes</h3>
     <p>Revisión media de <b>{pp(r.resumen[0])}</b> y revisión absoluta media de <b>{pp(r.resumen[1])}</b>. La raíz de la media cuadrática es {pp(r.resumen[2])} y el máximo absoluto, {pp(r.resumen[3])}. Una media próxima a cero puede ocultar revisiones de signos opuestos.</p>
     <details><summary>Auditar la muestra y el modelo</summary>

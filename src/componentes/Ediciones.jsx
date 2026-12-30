@@ -6,7 +6,7 @@ import {balanceNota,casoNota,listo,nuevoEnsayo,pasoNota,validarEnsayo} from "../
 import {replicaCalidad,replicaCambio,replicaPares} from "../replicaEdiciones.js";
 import {Replica} from "./Seminario.jsx";
 import {Descargar,Lineas} from "./Controles.jsx";
-import {magnitudes,triangulo,replicarTriangulo} from "../triangulo.js";
+import {edicion,soloNota,magnitudes,triangulo,replicarTriangulo} from "../triangulo.js";
 import "./ediciones.css";
 
 const raiz="#/laboratorio/datos/";
@@ -24,19 +24,21 @@ function Indicadores({items}){
   return <dl className="edCifras">{items.map(([t,v])=><div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>;
 }
 function Triangulo({fecha,cambiar}){
-  const [k,seleccionar]=useState("pib");
+  const [k,seleccionar]=useState("pib"),[elegida,elegir]=useState("");
   const {filas,fechas,n,resumen:r,unidad}=triangulo(fecha,k);
+  const fila=filas.find(f=>f.periodo===elegida)||filas.at(-1);
   const nombre="revisiones-"+k+"-"+fecha;
   const csv=[["periodo",k+"_unidad",...fechas],...filas.map(f=>[f.periodo,unidad,...fechas.map(d=>f.celdas[d]??"")])];
   const mayores=r&&filas.filter(f=>f.fin&&Math.abs(Math.abs(f.revision)-r.maximo)<1e-10);
   return <section className="panelLab">
-    <p className="selloCampus">CNTR · Tasas trimestrales ajustadas y aportaciones</p>
+    <p className="selloCampus">CNTR · Empleo, rentas y producción · Series ajustadas</p>
     <h2>Triángulo de revisiones</h2>
     <p>Elige una fecha y comprueba cuánto cambió cada trimestre. La revisión se calcula restando el avance a la segunda publicación.</p>
     <div className="edFiltros">
       <label>Información disponible hasta<input type="date" value={fecha} onChange={e=>cambiar(e.target.value)}/></label>
       <label>Magnitud<select value={k} onChange={e=>seleccionar(e.target.value)}>{Object.entries(magnitudes).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
     </div>
+    <p><b>{k.endsWith("A")?"Variación interanual":"Variación intertrimestral"}</b> · {fechas.length} publicaciones disponibles. El empleo total incluye el trabajo por cuenta propia. Para la remuneración media se usan solo los ETC asalariados.</p>
     {k==="productividad"&&<p>Estimación con tasas redondeadas a una décima. Si g es el crecimiento del PIB y h el de horas en %, el PIB por hora varía un 100 × (g − h) / (100 + h) por ciento. El cálculo con niveles puede diferir.</p>}
     {unidad==="pp"&&<p>Aportación al crecimiento trimestral del PIB en puntos porcentuales. Las dos demandas pueden compensarse y la suma puede diferir del PIB por redondeo.</p>}
     <div aria-live="polite">
@@ -49,8 +51,14 @@ function Triangulo({fecha,cambiar}){
         filas={filas.slice().reverse().map(f=>[f.periodo,enlace(f.url,num(f.avance)),f.fin?enlace(f.enlace,num(f.segunda)):"Pendiente",
           f.fin?<b className={f.revision>0?"edSube":f.revision<0?"edBaja":""}>{pp(f.revision)}</b>:"—"])}/>
       <h3>Una columna por publicación</h3>
-      <p>Lee una fila para seguir el mismo trimestre en el tiempo. El punto indica que aún no se había publicado. El guion indica que falta esa observación en el archivo.</p>
-      {unidad==="%"&&<p>Tras la segunda nota, solo se muestran los cortes completos disponibles de octubre y diciembre de 2026. Las tasas se recalculan con niveles y se redondean a una décima antes de calcular el PIB por hora. Estos cortes posteriores quedan fuera de los promedios.</p>}
+      <p>Lee una fila para seguir el mismo trimestre en el tiempo. El punto indica que aún no se había publicado. El guion indica que la fuente de la matriz no incluye esa observación. Puedes consultar los niveles de octubre y diciembre en «Explorar el archivo».</p>
+      <p>{soloNota(k)?"La fuente es el texto de cada nota. Solo se recoge la cifra del trimestre de referencia.":"Cada anexo aporta las observaciones que publicó para ese trimestre. Las ediciones posteriores no entran en la media de pares. La ventana de las tablas cambia y las revisiones anuales pueden introducir cambios metodológicos."}</p>
+      <div className="edPrueba">
+        <label>Seguir un trimestre<select value={fila.periodo} onChange={e=>elegir(e.target.value)}>{filas.map(f=><option key={f.periodo}>{f.periodo}</option>)}</select></label>
+        <Tabla titulo={magnitudes[k]+" · "+fila.periodo+" · Evolución documentada"} cab={["Fecha","Publicación","Valor","Desde avance","Fuente"]}
+          filas={Object.entries(fila.celdas).map(([d,v])=>[fechaES(d),d===fila.inicio?"Avance":d===fila.fin?"Segunda":"Posterior",num(v)+" "+unidad,pp(v-fila.avance),
+            soloNota(k)?enlace(d===fila.inicio?fila.url:fila.enlace,"Nota"):enlace(edicion(d).anexo,"XLSX")])}/>
+      </div>
       <div className="edMatriz">
         <Tabla titulo={magnitudes[k]+" ("+unidad+") · Fechas de publicación"} cab={["Trimestre",...fechas.map(fechaES)]}
           filas={filas.map(f=>[f.periodo,...fechas.map(d=>d<f.inicio?"·":f.celdas[d]==null?"—":
@@ -231,13 +239,14 @@ function Nota({borradores,redactar}){
     <p className="nota">El borrador se guarda en este navegador en «Mis trabajos». La aplicación calcula los errores numéricos. Tú evalúas el texto.</p>
   </section>;
 }
-export default function Ediciones({borradores={},redactar}){
-  const [modo,elegir]=useState("nota"),[fecha,cambiar]=useState(cortes.at(-1).fecha);
+export default function Ediciones({borradores={},redactar,revisiones}){
+  const [modo,elegir]=useState(revisiones?"triangulo":"nota"),[fecha,cambiar]=useState(cortes.at(-1).fecha);
   return <main className="envoltorio laboratorio datos mmCierre edLab">
     <div className="lineaLab"><a href={raiz.slice(0,-1)}>← Datos reales</a><a href={raiz+"sql"}>Taller de SQL →</a></div>
     <p className="selloCampus">CNTR · Laboratorio de ediciones y control de calidad</p>
     <h1 className="titular">Qué sabíamos ese día</h1>
     <p className="lede">Prepara una nota antes de ver el dato. Después, reconstruye cada publicación y explica por qué cambió la tasa.</p>
+    <a className="accesoMedios" href={raiz+"produccion"}>Simular el cierre de empleo y rentas →</a>
     <div className="edAcciones" role="group" aria-label="Modo de trabajo">
       <button aria-pressed={modo==="nota"} onClick={()=>elegir("nota")}>Redactar a ciegas</button>
       <button aria-pressed={modo==="archivo"} onClick={()=>elegir("archivo")}>Explorar el archivo</button>

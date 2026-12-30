@@ -37,3 +37,8 @@
 .edMatriz span{font-weight:600;color:var(--tinta)}
 .edMatriz :is(.edPrimera,.edSegunda){display:inline-block;min-width:55px;padding:4px 7px;border-radius:6px;background:#d6eee4}
 .edMatriz .edSegunda{background:#ffedc8}
+.cnFases{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.cnFases span{font:600 14px/1.5 var(--sans);padding:6px 12px;border-radius:20px;background:#e6eee9;color:var(--tinta)}
+.cnFases span[aria-current]{background:var(--bosque);color:white}
+.edLab .panelLab fieldset{display:grid;gap:10px;padding:14px;border:1px solid var(--linea);border-radius:8px;margin:14px 0;min-width:0}
+.edLab .panelLab>select,.edLab .panelLab label select{white-space:normal;height:auto}

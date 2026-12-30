@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "contrastar:oficial": "node herramientas/contrastar-oficial.mjs",
     "contrastar:ediciones": "node herramientas/contrastar-ediciones.mjs",
     "contrastar:recorridos": "node herramientas/contrastar-recorridos.mjs",
     "contrastar": "node herramientas/contrastar-avanzado.mjs",

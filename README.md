@@ -16,10 +16,15 @@ La [portada](https://marcosvg9.github.io/grado-ecofinempre/#/) propone tareas de
 
 ## Ediciones y control de calidad
 
-En [Qué sabíamos ese día](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/ediciones) se puede redactar una previsión de 2026T3 antes de abrir el avance y evaluar la revisión en una segunda entrega. Los textos se autoevalúan. En el archivo se elige una fecha límite y se consultan dos tipos de evidencia.
+En [Qué sabíamos ese día](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/ediciones) se puede redactar una previsión de 2026T3 antes de abrir el avance y evaluar la revisión en una segunda entrega. Los textos se autoevalúan. En el archivo se elige una fecha límite y se consultan tres tipos de evidencia.
 
 - Las notas del INE conservan once pares de tasas trimestrales del PIB en volumen entre 2024T1 y 2026T3. Se mantiene la décima publicada. La revisión media usa solo parejas completas de avance y segunda publicación del mismo trimestre.
+- El [triángulo de revisiones](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/triangulo) muestra 15 magnitudes. Los 22 anexos del INE contienen 164 combinaciones de trimestre y edición, incluidas las bases anteriores a 2024. Las filas de la matriz siguen los 11 trimestres objetivo. Para ETC asalariados, D.1 por ETC asalariado y demanda exterior se toma el trimestre de referencia de cada nota. Los huecos en anexos se dejan vacíos.
 - Las tablas 67822, 67825 y 67827 conservan los niveles de 2023T1 a 2026T3 en los cortes del [30 de octubre](https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm) y del [23 de diciembre](https://www.ine.es/dyngs/Prensa/CNTR3T26.htm). Se calculan las tasas desde los niveles, con descomposición simétrica del cambio del numerador y del denominador. Para contrastar D.1 y horas se usa el cuadro de rentas y empleo de la [CNA de septiembre](https://www.ine.es/dyngs/Prensa/CNA2025.htm). Los límites de redondeo acumulan media unidad del último decimal de cada término.
+
+En el [cierre de empleo y rentas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/produccion) se depura un duplicado docente, se justifica un modelo de horas y se reconstruye la D.1 con los componentes publicados. El cierre es retrospectivo. Las horas brutas son de diciembre, mientras que los cálculos de rentas parten de los niveles ajustados de cada edición. Se puntúan cuatro controles técnicos. La defensa del ajuste y la redacción quedan para la autoevaluación. «Mis trabajos» permite reanudar el ejercicio y descargar el informe al terminar.
+
+Para regenerar los anexos, ejecuta `python3 herramientas/anexos-cntr.py CARPETA` con openpyxl. El programa reutiliza los originales de esa carpeta o los descarga del INE. Comprueba fechas, etiquetas, frecuencias y magnitudes de las notas antes de generar la tabla con la huella de cada libro. Ejecuta `npm run contrastar:oficial` con R y Python para reproducir los 162 diagnósticos, 45 comparaciones de revisiones y el cierre.
 
 El [taller de SQL](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/sql) toma dos tablas del corte de diciembre y duplica una fila en una copia de práctica. Incluye SQLite autocontenido, CSV de origen y un gráfico SVG descargable. La variación de D.1 del último trimestre es una simulación.
 
@@ -313,6 +318,8 @@ node herramientas/contrastar-investigacion.mjs
 ```
 
 El generador comprueba el SHA-256 del JAR y ejecuta `herramientas/AjusteCNTR.java`. Cruza tres calendarios y dos opciones de detección con 27 finales de muestra de 2020T1 a 2026T3, conservando seis niveles por ajuste con seis decimales en `src/datos/ajustes.js`. Usa RSA1 con logaritmos impuestos, modelo airline, calendario genérico con o sin laborables y bisiesto y opción de Pascua estándar de seis días. Se reestiman los parámetros en cada cierre. Solo varía el final de la serie bruta de una misma edición, sin reconstruir versiones históricas de la fuente. El navegador y los programas de R y Python calculan las revisiones sobre estas salidas. Java solo interviene al regenerar la base de ajustes.
+
+El segundo pase guarda en `src/datos/diagnosticosCNTR.js` las innovaciones del preajuste y todos los niveles ajustados de cada corte. Se calcula Ljung–Box con ocho retardos y dos parámetros de media móvil, con referencia aproximada χ² de seis grados de libertad. El retardo cuatro del crecimiento logarítmico ajustado y las medias por trimestre son indicios descriptivos. Los programas de réplica toman las salidas de JDemetra+ como datos de entrada.
 
 ### Conciliación de rentas
 

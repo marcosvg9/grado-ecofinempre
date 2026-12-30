@@ -1,37 +1,45 @@
+import anexos from "./datos/anexosCNTR.js";
 import {archivo} from "./avanzado/mesaPIB.js";
 import {programa} from "./avanzado/programa.js";
 import {aFecha} from "./ediciones.js";
 
+// Orden de extracción documentado en herramientas/anexos-cntr.py.
+const columnas=["pib","horas","etc","d1","prodHora","nacional","pibA","horasA","etcA","d1A","prodHoraA"];
 export const magnitudes={
-  pib:"PIB en volumen",horas:"Horas trabajadas",productividad:"PIB por hora (aprox.)",
-  nacional:"Demanda nacional",exterior:"Demanda exterior"
+  pib:"PIB en volumen",horas:"Horas trabajadas",etc:"Puestos ETC totales",d1:"D.1 a precios corrientes",
+  prodHora:"PIB por hora publicado",productividad:"PIB por hora (aprox.)",nacional:"Demanda nacional",exterior:"Demanda exterior",
+  pibA:"PIB en volumen · interanual",horasA:"Horas · interanual",etcA:"ETC totales · interanual",
+  d1A:"D.1 · interanual",asalA:"ETC asalariados · interanual",mediaA:"D.1 por ETC asalariado · interanual",
+  prodHoraA:"PIB por hora publicado · interanual"
 };
-const porPeriodo=new Map(archivo.map(x=>[x.periodo,x]));
-const tasa=(g,h)=>100*(g-h)/(100+h);
-const valor=(k,g,h,n,e)=>({pib:g,horas:h,productividad:tasa(g,h),nacional:n,exterior:e})[k];
 const media=a=>a.reduce((s,x)=>s+x,0)/a.length;
-const decima=(b,a)=>Math.round(1000*(b/a-1))/10;
-
-function recalcular(c,periodo,k){
-  const i=c.datos.findIndex(x=>x.periodo===periodo);
-  if(i<1)return null;
-  const b=c.datos[i],a=c.datos[i-1];
-  return valor(k,decima(b.volumen,a.volumen),decima(b.horas,a.horas))??null;
+const ficha=new Map(anexos.map(e=>[e.fecha,e]));
+export const edicion=fecha=>ficha.get(fecha);
+export const soloNota=k=>["exterior","asalA","mediaA"].includes(k);
+function dato(e,t,k){
+  const v=e.datos[t];
+  if(!v)return null;
+  if(k==="productividad")return 100*(v[0]-v[1])/(100+v[1]);
+  if(!soloNota(k))return v[columnas.indexOf(k)];
+  if(t!==e.objetivo)return null;
+  if(k==="exterior"){
+    const f=archivo.find(x=>x.periodo===t);
+    return e.fecha===f.fechaAvance?f.e1:f.e2;
+  }
+  return k==="asalA"?e.asal:e.media;
 }
-
 export function triangulo(fecha,k){
-  const {disponibles,notas}=aFecha(fecha);
+  const {notas}=aFecha(fecha);
   const aporte=["nacional","exterior"].includes(k);
   const fechas=notas.flatMap(x=>x.fin?[x.inicio,x.fin]:[x.inicio]);
   const filas=notas.map(x=>{
-    const f=porPeriodo.get(x.periodo);
-    const avance=valor(k,x.avance,f.h1,f.n1,f.e1);
-    const segunda=x.fin?valor(k,x.segunda,f.h2,f.n2,f.e2):null;
-    const celdas={[x.inicio]:avance};
-    if(x.fin)celdas[x.fin]=segunda;
-    if(!aporte&&x.fin)for(const c of disponibles){
-      if(c.fecha>x.fin)celdas[c.fecha]=recalcular(c,x.periodo,k);
+    const celdas={};
+    for(const d of fechas){
+      if(d<x.inicio)continue;
+      const v=dato(edicion(d),x.periodo,k);
+      if(v!=null)celdas[d]=v;
     }
+    const avance=celdas[x.inicio],segunda=celdas[x.fin]??null;
     const revision=x.fin?Number((segunda-avance).toFixed(12)):null;
     return {...x,avance,segunda,celdas,revision};
   });

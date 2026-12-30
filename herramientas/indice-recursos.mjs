@@ -51,6 +51,8 @@ for(const [k,c] of Object.entries(estudios)){
 for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);
 agregar("Simulación",lab+"datos/comite","Comité de política monetaria","30 min",3,"Caso docente","tipos inflación BCE");
 agregar("Simulación",lab+"arlanza","Dirigir Distribuciones Arlanza","50 min",3,"Caso docente","tesorería empresa caja financiación");
+agregar("Taller",lab+"datos/produccion","Cierre de empleo y rentas · CNTR 2026T3","45 min",4,"INE","D.1 D.11 D.12 ETC salarios ajuste estacional cotizaciones revisión TRAMO-SEATS",["10.15","10.09","15.03","21.04"]);
+agregar("Taller",lab+"datos/triangulo","Triángulo de revisiones de la CNTR","25 min",4,"INE","horas ETC D.1 productividad remuneración media anexos ediciones",["10.15","15.08","23.11"]);
 agregar("Taller",lab+"datos/ediciones","Qué sabíamos ese día · Ediciones de la CNTR y control de calidad","50 min",4,"INE · CNTR y CNA","D.1 D.11 D.12 PIB horas ETC metodología avance revisiones sesgo previsión",["10.15","13.04","23.11"]);
 agregar("Taller",lab+"datos/sql","La fila que cambia el total · SQL y visualización","35 min",3,"INE · CNTR","SQLite duplicados unión ramas D.1 horas remuneración gráficos",["21.04","10.15"]);
 agregar("Taller",lab+"datos/cierre","Cierre trimestral de la CNTR","50 min",4,"INE","D.1 horas PIB revisiones previsión rentas");

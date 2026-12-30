@@ -7,6 +7,7 @@ import {fmt,numero} from "../practica.js";
 import {TEMAS} from "../datos/temario.js";
 import {Descargar} from "./Controles.jsx";
 
+const Produccion=React.lazy(()=>import("./ProduccionCNTR.jsx"));
 const Ediciones=React.lazy(()=>import("./Ediciones.jsx"));
 const TallerSQL=React.lazy(()=>import("./TallerSQL.jsx"));
 const inicio="#/laboratorio/datos";
@@ -65,6 +66,8 @@ function Catalogo({historial}){
     </div>
     <a className="accesoMedios" href="#/laboratorio/datos/cierre">Cierre trimestral · Consultar el INE y preparar una nota para dirección →</a>
     <div className="magOfertas">
+      <a href={inicio+"/produccion"}><small>CNTR · Simulación de 2026T3</small><strong>Cierre de empleo y rentas →</strong>Depura el lote, elige el ajuste, reconstruye la D.1 y explica la revisión.</a>
+      <a href={inicio+"/triangulo"}><small>CNTR · 22 publicaciones</small><strong>Triángulo de revisiones →</strong>Sigue la historia de un trimestre en los anexos del INE.</a>
       <a href={inicio+"/ediciones"}><small>CNTR · Ediciones y control de calidad</small><strong>Qué sabíamos ese día →</strong>Anticipa el dato y explica las revisiones de ocho series.</a>
       <a href={inicio+"/sql"}><small>SQL y visualización</small><strong>La fila que cambia el total →</strong>Audita dos tablas, comprueba el agregado y descarga tu gráfico.</a>
       <a href="#/laboratorio/datos/europa"><small>Series oficiales · 3 fuentes</small><strong>Panel europeo →</strong>Compara el PIB y los tipos de interés por fecha.</a>
@@ -246,9 +249,9 @@ function Taller({t,h,guardar}){
 export default function DatosReales({borradores,redactar,id,historial,guardar}){
   if(id==="europa")return <PanelEuropeo/>;
   if(id==="comite")return <Comite borradores={borradores} redactar={redactar}/>;
-  if(id==="ediciones"||id==="sql"){
-    const TallerDatos=id==="ediciones"?Ediciones:TallerSQL;
-    return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><TallerDatos borradores={borradores} redactar={redactar}/></React.Suspense>;
+  if(["ediciones","triangulo","produccion","sql"].includes(id)){
+    const TallerDatos=id==="produccion"?Produccion:id==="sql"?TallerSQL:Ediciones;
+    return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><TallerDatos key={id} revisiones={id==="triangulo"} borradores={borradores} redactar={redactar}/></React.Suspense>;
   }
   if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;
   return Object.hasOwn(TALLER,id)?<Taller key={id} t={TALLER[id]} h={historial[id]} guardar={guardar}/>:<Catalogo historial={historial}/>;

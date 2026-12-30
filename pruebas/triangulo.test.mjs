@@ -22,7 +22,7 @@ test("Triángulo · cifras redondeadas, aportaciones y estimación de productivi
   assert.equal(x.filas.at(-1).revision,0.1);
   assert.equal(calcular("horas").filas.at(-1).revision,0);
   assert.ok(Math.abs(calcular("productividad").filas.at(-1).revision-10/100.5)<1e-10);
-  assert.equal(Object.keys(x.filas[0].celdas).length,4);
+  assert.equal(Object.keys(x.filas[0].celdas).length,18);
   assert.equal(Object.keys(calcular("exterior").filas[0].celdas).length,2);
   assert.equal(calcular("nacional").filas.at(-1).revision,0.1);
 });

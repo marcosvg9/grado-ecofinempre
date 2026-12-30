@@ -12,7 +12,8 @@ import java.util.*;
 public class AjusteCNTR {
   public static void main(String[] args) throws Exception {
     double[] y=Files.lines(Path.of(args[0])).skip(1).mapToDouble(s->Double.parseDouble(s.split(",")[1])).toArray();
-    System.out.println("modo,fin,atipicos,m5,m4,m3,m2,m1,m0");
+    boolean diagnostico=args.length>1&&args[1].equals("diagnostico");
+    if(!diagnostico)System.out.println("modo,fin,atipicos,m5,m4,m3,m2,m1,m0");
     for(int modo=0;modo<6;modo++)for(int n=73;n<=y.length;n++){
       var spec=TramoSeatsSpecification.RSA1.clone();
       var tramo=spec.getTramoSpecification();
@@ -36,6 +37,11 @@ public class AjusteCNTR {
       var sa=resultado.getData("sa",TsData.class);
       var pre=resultado.get("preprocessing",PreprocessingModel.class);
       if(sa==null || pre==null || sa.getLength()!=n)throw new IllegalStateException(modo+" "+n);
+      if(diagnostico){
+        // Una línea por especificación y cierre. Se conservan las innovaciones y la SA del mismo corte.
+        System.out.println("["+modo+","+n+","+Arrays.toString(pre.getFullResiduals().internalStorage())+","+Arrays.toString(sa.internalStorage())+"]");
+        continue;
+      }
       var lista=new StringJoiner(" ");
       for(var o:pre.description.getOutliers()){
         var p=new TsPeriod(TsFrequency.Quarterly,o.getPosition());

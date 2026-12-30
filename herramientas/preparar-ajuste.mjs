@@ -27,3 +27,19 @@ export const ajustes=[
 ${ajustes.map(f=>JSON.stringify(f)).join(",\n")}
 ];
 `);
+
+// El segundo pase usa la misma especificación y entrega los residuos y la SA completa.
+const diagnosticos=execFileSync("java",["-cp",jar,"herramientas/AjusteCNTR.java",csv,"diagnostico"],{encoding:"utf8"})
+  .trim().split(/\r?\n/).map((l,i)=>{
+    const [modo,n,residuos,sa]=JSON.parse(l);
+    assert.equal(modo,Math.floor(i/27));
+    assert.equal(n,73+i%27);
+    assert.equal(residuos.length,n-5);
+    assert.equal(sa.length,n);
+    assert.ok(sa.every(x=>Number.isFinite(x)&&x>0)&&residuos.every(Number.isFinite));
+    assert.ok(sa.slice(-6).every((x,j)=>Math.abs(x-ajustes[i][j+1])<5.1e-7));
+    // Reutilizar el redondeo de Java en los seis niveles compartidos.
+    return [residuos.map(x=>+x.toPrecision(10)),sa.slice(0,-6).map(x=>+x.toFixed(6)).concat(ajustes[i].slice(1))];
+  });
+assert.equal(diagnosticos.length,162);
+writeFileSync("src/datos/diagnosticosCNTR.js","// JDemetra+ 2.2.6. Residuos del preajuste y horas ajustadas por cierre.\nexport default [\n"+diagnosticos.map(v=>JSON.stringify(v)).join(",\n")+"\n];\n");
