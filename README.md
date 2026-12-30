@@ -188,7 +188,7 @@ navegable. No hay que tocar ningún componente.
 
 El [taller por ramas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/cnae) utiliza 23 trimestres desde 2021T1. Elige como objetivo uno de los tres primeros trimestres de 2026 y compara las dos clasificaciones de la EPA. Las agrupaciones de secciones son aproximaciones para medir el salto entre perímetros. La doble codificación permite calcular diferencias netas, pero no identifica flujos entre actividades.
 
-Descarga los originales de `https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/ID.csv` conservando como nombre el número de tabla y la extensión CSV. Ejecuta `python3 herramientas/preparar-ramas.py CARPETA`. El generador registra las huellas SHA-256, comprueba los totales y conserva los datos en `src/datos/cnaeCNTR.js`. Las descargas posteriores pueden reflejar revisiones desde el 30/12/2026.
+Descarga los originales de `https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/ID.csv` conservando como nombre el número de tabla y la extensión CSV. Ejecuta `python3 herramientas/preparar-ramas.py CARPETA`. El generador registra las huellas SHA-256, comprueba los totales y conserva los datos en `src/datos/ramasCNTR.js`. Las descargas posteriores pueden reflejar revisiones desde el 30/12/2026.
 
 - EPA 65190 y 79309, asalariados de ambos sexos en miles de personas, CNAE 2009 y 2025.
 - ETCL 6039, coste salarial total de ambas jornadas en euros por trabajador y mes. Se mantienen los pesos EPA del trimestre base para calcular tasas por agrupación. La señal de R y S cubre también T por hipótesis. En agricultura se prolonga la última tasa interanual disponible de D.11 por puesto.
