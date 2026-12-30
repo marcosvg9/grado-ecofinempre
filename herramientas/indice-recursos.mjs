@@ -57,7 +57,7 @@ for(const c of TALLERES)agregar("Taller",lab+"datos/"+c.id,c.titulo,"25 min",3,c
 for(const c of CASOS)agregar("Práctica",lab+c.id,c.titulo,"15 min",2,"Caso docente",c.objetivo+" "+c.area,[c.id]);
 for(const c of casos)agregar("Simulador",lab+"avanzado/"+c.id,c.titulo,"30 min",4,"Laboratorio "+c.id,c.metodo+" "+c.datos.slice(0,100),[c.tema]);
 for(const [k,c] of Object.entries(episodios))agregar("Audio","multimedia/"+k,c.titulo,tiempo(audios[k].duracion)+" min"+(audios[k].lectura?" + lectura":""),2,"Aula",c.materia+" "+c.pregunta,[k]);
-for(const [k,c] of Object.entries(cursos))agregar("Clase","multimedia/clase/"+k,c.titulo,"25 min",3,"Aula",c.pasos.map(v=>v.titulo).join(" "),c.pasos.map(v=>v.ficha||v.id));
+for(const [k,c] of Object.entries(cursos))agregar("Clase","multimedia/clase/"+k,c.titulo,c.url?"19 min":"25 min",3,"Aula",c.pasos.map(v=>v.titulo).join(" "),c.pasos.map(v=>v.ficha||v.id));
 for(const c of ITINERARIOS)agregar("Itinerario","ruta/"+c.id,c.titulo,"3 etapas",1,"Plan de estudios",c.meta,c.tramos.flat().filter(Boolean));
 if(new Set(recursos.map(r=>r.url)).size!==recursos.length)throw Error("Destino duplicado");
 writeFileSync(new URL("../src/datos/recursosCampus.js",import.meta.url),

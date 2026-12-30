@@ -3,6 +3,36 @@ import nuevos from "./datos/magistrales.js";
 
 export const audios={...guiones,...nuevos};
 export const cursos={
+  consejo:{titulo:"De la caja al consejo de administración",pasos:[
+    {id:"6.11",titulo:"El circulante",corte:2,
+      pregunta:"Clientes aumenta 50.000 €, existencias 30.000 € y proveedores 20.000 €. ¿Cuánto dinero adicional queda comprometido?",
+      opciones:["100.000 €","60.000 €","40.000 €"],bien:1,
+      razon:"Las dos primeras partidas absorben 80.000 €. Proveedores financia 20.000 €. La diferencia de 60.000 € es la necesidad adicional de fondos. En el modelo retrasa un cobro y comprueba por qué la línea necesaria depende también del calendario."},
+    {id:"7.03",titulo:"El valor de la máquina",corte:2,
+      pregunta:"El proyecto genera 39.000 € cada año y al final recupera 10.000 € de circulante. ¿Qué flujo del proyecto descuentas en el tercer año?",
+      opciones:["49.000 €","39.000 €","49.000 € más el préstamo"],bien:0,
+      razon:"Se recuperan los 10.000 € una sola vez. El préstamo pertenece al plan de financiación. Comprueba qué sucede al bajar de 39.000 a 36.000 € y al ampliar la línea sin mejorar las ventas."},
+    {id:"9.01",titulo:"El voto",corte:2,
+      pregunta:"Ventas recorta los flujos anuales a 36.000 € y se mantiene la línea de 32.000 €. ¿Qué propones antes de recibir nuevos pedidos?",
+      opciones:["Firmar con la antigua previsión","Firmar si aumenta la línea","Aplazar y verificar ventas y financiación"],bien:2,
+      razon:"Con el supuesto revisado, el VAN es de unos −2.960 € y faltan 5.000 € de crédito. Ampliar la línea resuelve la liquidez inicial. Para defender la creación de valor hace falta además revisar los flujos. Compara un cobro único con una mejora recurrente.",inicio:[36,32,0]}
+  ],url:"#/laboratorio/simulaciones/tesoreria",accion:"Asumir la dirección financiera",
+  defensa:"Tienes un minuto para defender el voto. Da el VAN, el déficit de financiación y una condición comercial que te haría cambiar de decisión."},
+  riesgos:{titulo:"Tres riesgos ante el comité de inversión",pasos:[
+    {id:"7.11",titulo:"Divisas",corte:2,
+      pregunta:"Se esperan 100.000 USD y se han vendido 70.000 a plazo. Si cada dólar pierde un céntimo de euro, ¿cuánto disminuye el cobro neto?",
+      opciones:["1.000 €","700 €","300 €"],bien:2,
+      razon:"Los 30.000 USD sin cubrir pierden 0,01 € cada uno. Reduce ahora el cobro a 60.000 USD. Tendrás que comprar dólares para cumplir el contrato y el signo de la exposición cambia."},
+    {id:"8.02",titulo:"Tipos de interés",corte:2,
+      pregunta:"Dos títulos vencen a cinco años. El tipo pasa del 4 al 5 %. ¿Cuál pierde más en porcentaje y cuál en euros por título en este ejemplo?",
+      opciones:["El cupón cero en ambas medidas","El cupón cero en porcentaje y el de cupón de 6 € en euros","El de cupón de 6 € en porcentaje y el cupón cero en euros"],bien:1,
+      razon:"El cupón cero pierde un 4,67 % sobre 82,19 €, unos 3,84 €. El otro pierde un 4,20 % sobre 108,90 €, unos 4,57 €. Para comparar carteras, fija primero si igualas nominales o importes invertidos."},
+    {id:"8.05",titulo:"Riesgo de estimación",corte:2,
+      pregunta:"La cartera a partes iguales cumple las restricciones de la optimización. ¿Dónde tiene garantizada la cartera óptima una varianza menor o igual con el mismo estimador?",
+      opciones:["En la muestra de estimación","En las siguientes cien sesiones","En cualquier periodo con caídas"],bien:0,
+      razon:"La cartera 50/50 estaba entre las alternativas. Fuera de muestra cambian las covarianzas. Acorta la ventana a cien retornos y comprueba si el signo de la diferencia de volatilidad coincide con el de la pérdida en la cola."}
+  ],url:"#/laboratorio/simulaciones/cartera",accion:"Tomar decisiones de cartera",
+  defensa:"Explica en un minuto qué importe sigue expuesto, en qué unidad medirías la pérdida y cómo evaluarías la cartera fuera de muestra."},
   pib:{titulo:"Del indicador al titular del PIB",pasos:[
     {id:"23.11",titulo:"La sorpresa",corte:3,
       pregunta:"Las ventas suben un 3 % frente al 2 % esperado. Partes de un crecimiento del PIB del 0,4 % y cada punto de sorpresa lo mueve 0,1 puntos. ¿Qué previsión firmas?",

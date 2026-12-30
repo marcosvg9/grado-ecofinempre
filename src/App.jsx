@@ -236,8 +236,10 @@ export default function App() {
   const irABloque = (id) => { window.location.hash = `#/bloque/${id}`; };
   const [escucha,escuchar]=useState(null);
   useEffect(()=>{if(ruta.episodio||ruta.clase)escuchar(null);},[ruta.episodio,ruta.clase]);
+  const iniciarCola=(codigo,pistas,nombre)=>escuchar({codigo,pistas,nombre});
+  const configurarPodcast=useCallback(cambios=>setEstado(prev=>({...prev,podcast:{listas:[],velocidad:1,...prev.podcast,...cambios}})),[]);
   const actualizarMedios=useCallback((codigo,cambios)=>setEstado(prev=>({
-    ...prev,medios:{...prev.medios,[codigo]:{...prev.medios?.[codigo],...cambios}}
+    ...prev,medios:{...prev.medios,[codigo]:{...prev.medios?.[codigo],...(cambios.pos!==undefined?{ultima:Date.now()}:{}),...cambios}}
   })),[]);
   const guardarAula=useCallback(cambios=>setEstado(prev=>({...prev,aula:{...prev.aula,...cambios}})),[]);
   const volver = () => { window.location.hash = "#/plan"; };
@@ -251,7 +253,7 @@ export default function App() {
   return (
     <>
       <Navegacion ruta={ruta} estudiados={estado.estudiados} vencidas={vencidas}/>
-      {escucha&&!ruta.episodio&&!ruta.clase&&<React.Suspense fallback={null}><Cola key={escucha} codigo={escucha} seleccionar={escuchar} registro={estado.medios?.[escucha]} actualizar={actualizarMedios}/></React.Suspense>}
+      {escucha&&!ruta.episodio&&!ruta.clase&&<React.Suspense fallback={null}><Cola {...escucha} seleccionar={codigo=>escuchar(codigo?{...escucha,codigo}:null)} medios={estado.medios||{}} velocidad={estado.podcast?.velocidad||1} configurar={configurarPodcast} actualizar={actualizarMedios}/></React.Suspense>}
       <div data-escucha={!!escucha} id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
         {sinGuardar==="otra"?"El progreso ha cambiado en otra pestaña. Descarga esta versión, recarga la página y usa Preferencias para combinar los trabajos.":"No se pudo guardar en este navegador. Descarga el progreso antes de cerrar."}
@@ -284,7 +286,7 @@ export default function App() {
         <Estudios idCaso={ruta.idCaso} cap={ruta.capitulo} notas={estado.borradores||{}} guardar={redactar}/>
       </React.Suspense>}
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
-        <Multimedia otros={ruta.otros} empresa={ruta.empresa} clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={escuchar} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
+        <Multimedia otros={ruta.otros} empresa={ruta.empresa} clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={iniciarCola} podcast={estado.podcast} configurar={configurarPodcast} listas={ruta.listas} causa={ruta.causa} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
       </React.Suspense>}
       {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?

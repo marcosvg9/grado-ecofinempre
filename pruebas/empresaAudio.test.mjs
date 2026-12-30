@@ -1,3 +1,4 @@
+import {causal} from "../src/causaAudio.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {empresa,casosEmpresa} from "../src/empresaAudio.js";
@@ -11,7 +12,7 @@ import guiones from "../src/datos/guiones.js";
 
 test("Temporada 02 conserva los trece episodios previos y suma 38 minutos",()=>{
   assert.equal(empresa.length,6);
-  assert.equal(codigos.filter(k=>!empresa.includes(k)).length,13);
+  assert.equal(codigos.filter(k=>!empresa.includes(k)&&!causal.includes(k)).length,13);
   assert.deepEqual(parsearRuta("#/multimedia/empresa"),{vista:"multimedia",empresa:true});
   assert.equal(empresa.reduce((s,k)=>s+guiones[k].duracion,0),2280);
   for(const k of empresa){

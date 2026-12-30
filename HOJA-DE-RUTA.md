@@ -1,6 +1,6 @@
 # Hoja de ruta del grado
 
-Actualización del 29 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
+Actualización del 30 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
 
 ## Prioridades de continuidad del aprendizaje
 
@@ -17,10 +17,12 @@ Actualización del 29 de diciembre de 2026. La primera temporada recorre las sei
 
 ## 1. Universidad multimedia
 
-- [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con diecinueve episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
+- [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con 22 episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
 - [x] Primera temporada de diez episodios con escucha continua y tres preguntas de aplicación. El episodio 06 combina lectura y audio.
 - [x] Dos clases magistrales sobre PIB y transmisión monetaria con siete pausas, modelos y defensa de las conclusiones.
-- [ ] Más temporadas y listas personales. Conservar la voz del piloto y diferenciar ejemplos didácticos de publicaciones estadísticas.
+- [x] [Tres episodios de econometría causal](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia/causal) con datos simulados y [listas personales](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia/listas) que conservan orden y velocidad en la copia de progreso. Los controles externos dependen del navegador.
+- [x] Dos clases de 19 minutos con los audios de empresa, seis decisiones, simuladores y defensa.
+- [ ] Ampliar las series de macroeconomía, finanzas públicas e historia económica. El episodio 06 de la primera temporada mantiene la lectura inicial.
 
 ## 2. Laboratorio económico actualizado
 

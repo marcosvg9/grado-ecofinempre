@@ -1,3 +1,4 @@
+import {validarPodcast} from "./podcast.js";
 import {validaTaller} from "./opcionesTaller.js";
 import {fuentes} from "./datos/fuentesCasos.js";
 import {validarTaller} from "./notasEdiciones.js";
@@ -68,7 +69,7 @@ function validarBorradores(datos){
       (/^audio-consejo-[12]$/.test(id)&&texto.length>0&&texto.length<=1200)||
       validarTaller(id,texto)||
       (id.startsWith("inv-")&&validarInvestigacion(id,texto))||
-      (/^mag-(?:pib-[0-3]|tipos-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
+      (/^mag-(?:pib-[0-3]|(?:tipos|consejo|riesgos)-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
       (/^sim-(tesoreria|cartera|politicas)-pasos$/.test(id)&&/^[012]{1,3}$/.test(texto))||
       (/^sim-(tesoreria|cartera|politicas)-nota-[0-2]$/.test(id)&&texto.length>0&&texto.length<=500)||
       (id==="comite-votos"&&/^[smb]{1,3}$/.test(texto))||
@@ -113,6 +114,7 @@ export function leerProgreso() {
       if(limpia)estado.carpeta=limpia;
       else delete estado.carpeta;
     }
+    if("podcast" in estado)estado.podcast=validarPodcast(estado.podcast).podcast;
     if("medios" in estado)estado.medios=validarMedios(estado.medios).validos;
     if("casos" in estado)estado.casos=validarCasos(estado.casos).validos;
     if("refuerzo" in estado)estado.refuerzo=validarRefuerzo(estado.refuerzo).refuerzo;
@@ -278,6 +280,11 @@ export function validarProgreso(bruto) {
     descartados+=esObjeto(datos.ediciones)?Object.keys(datos.ediciones).length-Object.keys(fechas).length:1;
     if(Object.keys(fechas).length)extras.ediciones=fechas;
   }
+  if("podcast" in datos){
+    const {podcast,omitidos}=validarPodcast(datos.podcast);
+    if(podcast&&(podcast.listas.length||podcast.velocidad!==1))extras.podcast=podcast;
+    descartados+=omitidos;
+  }
   if("medios" in datos){
     const {validos,omitidos}=validarMedios(datos.medios);
     if(Object.keys(validos).length)extras.medios=validos;
@@ -367,7 +374,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !extras.borradores && !extras.carpeta && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.recorridos && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !extras.borradores && !extras.carpeta && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.recorridos && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios && !extras.podcast) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

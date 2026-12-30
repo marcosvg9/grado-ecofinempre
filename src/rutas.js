@@ -31,7 +31,9 @@ const ids=new Set(BLOQUES.map(b=>b.id));
 export function parsearRuta(hash) {
   const h = String(hash || "").replace(/^#\/?/, "");
 
-  if(["multimedia/clase/pib","multimedia/clase/tipos"].includes(h))return {vista:"multimedia",clase:h.split("/")[2]};
+  if(["multimedia/clase/consejo","multimedia/clase/riesgos","multimedia/clase/pib","multimedia/clase/tipos"].includes(h))return {vista:"multimedia",clase:h.split("/")[2]};
+  if(h==="multimedia/causal")return {vista:"multimedia",causa:true};
+  if(h==="multimedia/listas")return {vista:"multimedia",listas:true};
   if(h==="multimedia/otros")return {vista:"multimedia",otros:true};
   if(h==="multimedia/empresa")return {vista:"multimedia",empresa:true};
   if(h==="multimedia")return {vista:"multimedia"};

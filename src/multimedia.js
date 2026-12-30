@@ -1,3 +1,4 @@
+import {casosCausa} from "./causaAudio.js";
 import {casosEmpresa} from "./empresaAudio.js";
 import {casosSerie} from "./temporada.js";
 import {mercado,islm} from "./modelos.js";
@@ -6,6 +7,7 @@ import {clu,denton} from "./practica.js";
 export const episodios={
   ...casosSerie,
   ...casosEmpresa,
+  ...casosCausa,
   "1.02":{
     titulo:"¿Quién se queda sin entrada?",materia:"Oferta y demanda",
     pregunta:"El ayuntamiento propone limitar a 20 € la entrada del teatro. Explica qué ocurrirá con el precio, las ventas y las personas que esperan. ¿Cómo evaluarías el acceso?",
@@ -63,6 +65,7 @@ export const formato=(x,d=2)=>Number(x.toFixed(d)).toLocaleString("es-ES",{maxim
 export function calcular(codigo,valores){
   if(Object.hasOwn(casosEmpresa,codigo))return casosEmpresa[codigo].calcular(...valores);
   const [a,b]=valores;
+  if(Object.hasOwn(casosCausa,codigo))return {datos:casosCausa[codigo].calcular(a,b)};
   if(Object.hasOwn(casosSerie,codigo))return {datos:casosSerie[codigo].calcular(a,b)};
   if(codigo==="1.02"){
     const m=mercado(b,0,a);
@@ -94,6 +97,7 @@ export function validarMedios(bruto){
     if(!codigos.includes(codigo)||!v||typeof v!=="object"){omitidos++;continue;}
     const entrada={};
     if(Number.isFinite(v.pos)&&v.pos>=0&&v.pos<=3600)entrada.pos=v.pos;
+    if(Number.isSafeInteger(v.ultima)&&v.ultima>0&&v.ultima<8640000000000000&&entrada.pos!==undefined)entrada.ultima=v.ultima;
     if(v.fin===true)entrada.fin=true;
     if(Array.isArray(v.rubrica)&&v.rubrica.length===4&&v.rubrica.every(n=>[0,1,2].includes(n)))entrada.rubrica=v.rubrica;
     if(Object.keys(entrada).length)validos[codigo]=entrada;

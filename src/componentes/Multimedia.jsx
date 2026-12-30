@@ -1,3 +1,5 @@
+import {causal} from "../causaAudio.js";
+import {velocidades} from "../podcast.js";
 import React,{useEffect,useRef,useState} from "react";
 import {episodios,tiempo} from "../multimedia.js";
 import guiones from "../datos/guiones.js";
@@ -11,13 +13,13 @@ import {Icono} from "./Navegacion.jsx";
 import Biblioteca,{PreguntaClase} from "./Temporada.jsx";
 import {temporada,clases} from "../temporada.js";
 
-function Clase({codigo,registro,actualizar,borradores,redactar}){
-  const segunda=empresa.includes(codigo),lista=segunda?empresa:temporada;
+function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redactar}){
+  const segunda=empresa.includes(codigo),tercera=causal.includes(codigo),lista=tercera?causal:segunda?empresa:temporada;
   const ficha=episodios[codigo],{capitulos,duracion,lectura}=guiones[codigo];
   const tramo=clases.find(c=>c.lista.at(-1)===codigo);
   const siguiente=lista.includes(codigo)?lista[lista.indexOf(codigo)+1]:null;
   const audio=useRef(null),inicio=useRef(registro.pos<duracion?registro.pos:0),marca=useRef(inicio.current);
-  const [pos,mover]=useState(inicio.current),[velocidad,ritmo]=useState(1),[error,avisar]=useState(false);
+  const [pos,mover]=useState(inicio.current),[velocidad,ritmo]=useState(podcast?.velocidad||1),[error,avisar]=useState(false);
   const [ensayando,bloquear]=useState(false);
   const [modo,elegir]=useState("modelo");
   const enlace=globalThis.audiosGrado?.[codigo]||"./audio/"+codigo+".mp3";
@@ -47,7 +49,7 @@ function Clase({codigo,registro,actualizar,borradores,redactar}){
   };
   const modos=[["modelo",segunda?"Resolver":"Visualizar"],["guion","Transcripción"],["oral","Exponer"]];
   return <main className="envoltorio multimedia">
-    <a className="mmVolver" href={segunda?"#/multimedia/empresa":"#/multimedia"}>← {segunda?"Empresa y mercados en voz alta":"Todos los episodios"}</a>
+    <a className="mmVolver" href={tercera?"#/multimedia/causal":segunda?"#/multimedia/empresa":"#/multimedia"}>← {tercera?"Econometría causal":segunda?"Empresa y mercados en voz alta":"Todos los episodios"}</a>
     <p className="selloCampus">{codigo} · {ficha.materia}</p>
     <h1 className="titular">{ficha.titulo}</h1>
     {lectura&&<details className="mmPapel mmLectura" open>
@@ -72,11 +74,11 @@ function Clase({codigo,registro,actualizar,borradores,redactar}){
             onPause={e=>tiempoActual(e.currentTarget,true)}
             onSeeked={e=>tiempoActual(e.currentTarget,true)}
             onEnded={e=>tiempoActual(e.currentTarget,true)}
-            onRateChange={e=>ritmo(e.currentTarget.playbackRate)}/>
+            onRateChange={e=>{const v=e.currentTarget.playbackRate;ritmo(v);if(velocidades.includes(v)&&v!==podcast?.velocidad)configurar({velocidad:v});}}/>
           {error&&<p role="alert">No se pudo cargar el audio. Puedes leer la transcripción y usar el modelo.</p>}
           <div className="mmFila">
             <label>Velocidad <select value={velocidad} onChange={e=>{ritmo(+e.target.value);audio.current.playbackRate=+e.target.value;}}>
-              {[.75,1,1.15,1.25,1.5,1.75,2].map(n=><option key={n} value={n}>{String(n).replace(".",",")}×</option>)}
+              {velocidades.map(n=><option key={n} value={n}>{String(n).replace(".",",")}×</option>)}
             </select></label>
             <a href={enlace} download={"repaso-"+codigo+".mp3"}>Descargar MP3</a>
           </div>
@@ -108,7 +110,7 @@ function Clase({codigo,registro,actualizar,borradores,redactar}){
     <div className="mmPie"><a href={"#/ficha/"+codigo}>Leer la ficha →</a><a href={"#/practicar/"+codigo}>Resolver casos →</a><a href={"#/reto/"+codigo}>Evaluarme →</a></div>
   </main>;
 }
-export default function Multimedia({otros,empresa:segunda,clase,borradores,redactar,episodio,medios={},actualizar,escuchar}){
+export default function Multimedia({podcast,configurar,listas,causa,otros,empresa:segunda,clase,borradores,redactar,episodio,medios={},actualizar,escuchar}){
   if(clase)return <Magistral key={clase} id={clase} borradores={borradores} redactar={redactar}/>;
-  return episodio?<Clase borradores={borradores} redactar={redactar} key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca otros={otros} segunda={segunda} medios={medios} escuchar={escuchar}/>;
+  return episodio?<Clase podcast={podcast} configurar={configurar} borradores={borradores} redactar={redactar} key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca podcast={podcast} configurar={configurar} listas={listas} causa={causa} otros={otros} segunda={segunda} medios={medios} escuchar={escuchar}/>;
 }

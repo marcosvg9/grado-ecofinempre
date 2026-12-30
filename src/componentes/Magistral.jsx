@@ -4,6 +4,7 @@ import {taylor,transmision} from "../panelEuropeo.js";
 import {tiempo} from "../multimedia.js";
 import {fmt} from "../practica.js";
 import {Ajuste,Datos} from "./Controles.jsx";
+import {casosEmpresa} from "../empresaAudio.js";
 import Visual from "./Visual.jsx";
 
 const modelos={
@@ -31,6 +32,18 @@ function Modelo({id}){
     {m.controles.map(([nombre,min,max,paso,unidad],j)=><Ajuste key={nombre} {...{nombre,min,max,paso,unidad}} v={x[j]} set={v=>editar(x.map((a,i)=>i===j?v:a))}/>)}
     <Datos filas={m.ver(...x)}/>
     <p>{m.nota}</p><button onClick={()=>editar(m.base)}>Restablecer ejemplo</button>
+  </section>;
+}
+function EscenarioEmpresa({paso}){
+  const caso=casosEmpresa[paso.id],base=paso.inicio||caso.escenas[paso.corte];
+  const [x,editar]=useState(base);
+  const {datos,nota}=caso.calcular(...x);
+  return <section className="magModelo">
+    <h2>Cambia el supuesto</h2>
+    {caso.controles.map(([nombre,min,max,paso,unidad],j)=><Ajuste key={nombre} {...{nombre,min,max,paso,unidad}} d={paso===.01?2:0} v={x[j]} set={v=>editar(x.map((a,i)=>i===j?v:a))}/>)}
+    <Datos filas={datos.map(([k,v,u])=>[k,fmt(v,3)+" "+u])}/>
+    <p>{nota}</p><details><summary>Supuestos y cálculo</summary>{caso.reglas}</details>
+    <button onClick={()=>editar(base)}>Restablecer ejemplo</button>
   </section>;
 }
 function Tramo({paso,respuesta,elegir,seguir,siguiente}){
@@ -77,7 +90,7 @@ function Tramo({paso,respuesta,elegir,seguir,siguiente}){
         <div className="mmPregunta" role="status"><strong>{correcta?"Correcto":"Solución · "+opciones[bien]}</strong><p>{razon}</p>
           <button onClick={()=>responder("")}>Volver a intentarlo</button>
         </div>
-        {modelos[id]?<Modelo id={id}/>:<Visual codigo={id} escena={corte}/>}
+        {casosEmpresa[id]?<EscenarioEmpresa paso={paso}/>:modelos[id]?<Modelo id={id}/>:<Visual codigo={id} escena={corte}/>}
         <div className="mmPie">{siguiente&&<button className="mmAccion" onClick={seguir}>Continuar · {siguiente.titulo} →</button>}</div>
       </>}
     </section>
@@ -95,8 +108,8 @@ export default function Magistral({id,borradores={},redactar}){
     <h1 className="titular" ref={cabecera} tabIndex={-1}>{titulo}</h1>
     <nav className="magPasos" aria-label="Partes de la clase">{pasos.map((p,j)=><button key={p.id} aria-pressed={j===indice} onClick={()=>ir(j)}>{j+1}. {p.titulo}{borradores[prefijo+j]!=null?" ✓":""}</button>)}</nav>
     <Tramo key={indice} paso={pasos[indice]} respuesta={borradores[prefijo+indice]} elegir={v=>redactar(prefijo+indice,v)} siguiente={pasos[proxima]} seguir={()=>ir(proxima)}/>
-    {!pendientes.length&&<div className="mmPregunta"><h2>Defiende tu conclusión</h2><p>{id==="pib"?"En 60 segundos, separa previsión, avance y revisión. ¿Qué titular cambiarías después de consultar la última edición?":"¿Cómo explicarías que el euríbor baje el día de una subida de tipos? Distingue expectativas, plazo y fecha de revisión."}</p>
-      <a className="accesoMedios" href={"#/laboratorio/datos/"+destino}>{accion} →</a></div>}
-    <div className="mmPie"><span>Las respuestas se guardan en este navegador, fuera del examen.</span><a href="#/laboratorio/datos/europa">Contrastar las series oficiales →</a></div>
+    {!pendientes.length&&<div className="mmPregunta"><h2>Defiende tu conclusión</h2><p>{cursos[id].defensa||(id==="pib"?"En 60 segundos, separa previsión, avance y revisión. ¿Qué titular cambiarías después de consultar la última edición?":"¿Cómo explicarías que el euríbor baje el día de una subida de tipos? Distingue expectativas, plazo y fecha de revisión.")}</p>
+      <a className="accesoMedios" href={cursos[id].url||"#/laboratorio/datos/"+destino}>{accion} →</a></div>}
+    <div className="mmPie"><span>Las respuestas se guardan en este navegador, fuera del examen.</span>{cursos[id].url?<a href="#/multimedia/empresa">Volver a los episodios de empresa →</a>:<a href="#/laboratorio/datos/europa">Contrastar las series oficiales →</a>}</div>
   </main>;
 }
