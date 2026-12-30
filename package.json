@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "contrastar:ramas": "node herramientas/contrastar-ramas.mjs",
     "contrastar:fuentes": "node herramientas/contrastar-fuentes.mjs",
     "contrastar:oficial": "node herramientas/contrastar-oficial.mjs",
     "contrastar:ediciones": "node herramientas/contrastar-ediciones.mjs",

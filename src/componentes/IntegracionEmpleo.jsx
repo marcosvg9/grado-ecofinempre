@@ -1,3 +1,4 @@
+import {Tabla,Cifras} from "./TablasEmpleo.jsx";
 import React from "react";
 import {Ajuste,Lineas} from "./Controles.jsx";
 import {Replica} from "./Seminario.jsx";
@@ -23,15 +24,6 @@ const fuentes=[
   ["CNTR · Horas asalariadas · CNTR8175",serie("CNTR8175")],
   ["CNTR · Sueldos y salarios · CNTR7495",serie("CNTR7495")]
 ];
-function Tabla({titulo,cab,filas}){
-  return <div className="edTabla" tabIndex={0} role="region" aria-label={titulo}>
-    <table><caption>{titulo}</caption><thead><tr>{cab.map(v=><th key={v} scope="col">{v}</th>)}</tr></thead>
-    <tbody>{filas.map(([t,...datos])=><tr key={t}><th scope="row">{t}</th>{datos.map((v,i)=><td key={i}>{v}</td>)}</tr>)}</tbody></table>
-  </div>;
-}
-function Cifras({items}){
-  return <dl className="edCifras" aria-live="polite">{items.map(([t,v])=><div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>;
-}
 function Historia({r,diciembre}){
   const k=diciembre?"diciembre":"octubre";
   const variantes=[...new Set([0,50,r.peso,100])].sort((a,b)=>a-b).map(simPeso=>simular(simPeso));
@@ -182,6 +174,6 @@ export default function IntegracionEmpleo({borradores={},redactar}){
       <p className="nota">Cada paso fija tus respuestas. El borrador se guarda en este navegador y en tu copia de progreso.</p>
       {guardado&&<button className="boton" onClick={()=>{if(window.confirm("¿Borrar este ejercicio y volver a elegir los pesos?"))redactar("ed-fuentes","");}}>Empezar de nuevo</button>}
     </section>
-    <div className="enlacesCampus"><a href="#/ficha/10.15">Empleo en contabilidad nacional →</a><a href="#/proyectos/registros">Integrar un registro con la EPA →</a><a href="#/laboratorio/datos/produccion">Cierre de empleo y rentas →</a></div>
+    <div className="enlacesCampus"><a href="#/laboratorio/datos/cnae">Estimar por ramas →</a><a href="#/ficha/10.15">Empleo en contabilidad nacional →</a><a href="#/proyectos/registros">Integrar un registro con la EPA →</a><a href="#/laboratorio/datos/produccion">Cierre de empleo y rentas →</a></div>
   </main>;
 }

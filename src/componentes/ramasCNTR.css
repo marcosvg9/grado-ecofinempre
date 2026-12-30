@@ -1,0 +1,10 @@
+.ramLab .ramGraf{margin:22px 0;padding:16px;background:#f2f6f2;border-radius:12px;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.ramGraf figcaption{font-weight:600;margin-bottom:12px}
+.ramGraf>div:not(.ramLeyenda){display:grid;grid-template-columns:37px 1fr 85px;align-items:center;gap:6px}
+.ramGraf .ramLeyenda{display:flex;justify-content:space-between;font-size:12px;gap:8px;margin-bottom:7px}
+.ramGraf>div:not(.ramLeyenda)>span{position:relative;height:29px;background:linear-gradient(to right,transparent calc(50% - .5px),#869c91 calc(50% - .5px),#869c91 calc(50% + .5px),transparent calc(50% + .5px))}
+.ramGraf i{position:absolute;height:13px;top:8px;border-radius:3px}
+.ramGraf b{text-align:right;font-weight:500}
+.ramLab .panelLab>button{margin-top:14px}
+.ramLab .panelLab .ajuste{margin:20px 0 0}
+.ramLab .edCifras dd{font-size:clamp(20px,2.4vw,27px)}

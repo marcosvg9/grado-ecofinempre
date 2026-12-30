@@ -184,6 +184,18 @@ navegable. No hay que tocar ningún componente.
 | `preguntas` | autoevaluación con respuesta oculta                        |
 | `fuentes`   | bibliografía comentada                                     |
 
+## Masa salarial por ramas y cambio de CNAE
+
+El [taller por ramas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/cnae) utiliza 23 trimestres desde 2021T1. Elige como objetivo uno de los tres primeros trimestres de 2026 y compara las dos clasificaciones de la EPA. Las agrupaciones de secciones son aproximaciones para medir el salto entre perímetros. La doble codificación permite calcular diferencias netas, pero no identifica flujos entre actividades.
+
+Descarga los originales de `https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/ID.csv` conservando como nombre el número de tabla y la extensión CSV. Ejecuta `python3 herramientas/preparar-ramas.py CARPETA`. El generador registra las huellas SHA-256, comprueba los totales y conserva los datos en `src/datos/cnaeCNTR.js`. Las descargas posteriores pueden reflejar revisiones desde el 30/12/2026.
+
+- EPA 65190 y 79309, asalariados de ambos sexos en miles de personas, CNAE 2009 y 2025.
+- ETCL 6039, coste salarial total de ambas jornadas en euros por trabajador y mes. Se mantienen los pesos EPA del trimestre base para calcular tasas por agrupación. La señal de R y S cubre también T por hipótesis. En agricultura se prolonga la última tasa interanual disponible de D.11 por puesto.
+- CNTR 67825 y 67827, D.11 en millones de euros y puestos asalariados en miles, datos originales. Se usan diez ramas mutuamente excluyentes, sin añadir la manufactura a la industria ni los servicios agregados a sus componentes.
+
+El peso elegido mezcla tasas de la señal directa y de la D.11 del trimestre anterior, ambas interanuales. La estimación total utiliza cuotas de D.11 de un año antes. El histórico de evaluación empieza en 2022T2 y termina antes del objetivo. Para separar el cambio del salario medio se promedian los dos órdenes de sustitución de salarios y cuotas de puestos. Los programas de réplica reproducen las cifras del escenario, incluidas las diferencias de clasificación en G y J. Ejecuta `npm run contrastar:ramas` con R y Python y `npm run build` para validar la aplicación.
+
 ## Integrar fuentes de empleo
 
 El [comité de empleo y salarios](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/fuentes) estima la tasa interanual de D.11 sin ajustar. La práctica reproduce la llegada de las señales con una única edición retrospectiva de 2021T1 a 2026T3. Se evalúan 17 trimestres antes de abrir el objetivo reservado. El coste salarial del trimestre anterior se usa hasta incorporar la ETCL corriente. La diferencia respecto a la CNTR se reparte simétricamente entre el crecimiento de los puestos y el crecimiento de D.11 por puesto. La atribución es contable.

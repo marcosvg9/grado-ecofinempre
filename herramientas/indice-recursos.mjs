@@ -51,6 +51,7 @@ for(const [k,c] of Object.entries(estudios)){
 for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);
 agregar("Simulación",lab+"datos/comite","Comité de política monetaria","30 min",3,"Caso docente","tipos inflación BCE");
 agregar("Simulación",lab+"arlanza","Dirigir Distribuciones Arlanza","50 min",3,"Caso docente","tesorería empresa caja financiación");
+agregar("Taller",lab+"datos/cnae","La masa salarial, rama a rama","50 min",4,"INE","EPA ETCL CNTR CNAE 2009 2025 D.11 sueldos puestos composición ramas de actividad aportaciones",["10.09","10.15","21.04","21.05"]);
 agregar("Taller",lab+"datos/fuentes","Integrar EPA, afiliación, ETCL y CNTR","50 min",4,"INE y TGSS","Empleo asalariado puestos horas D.11 masa salarial coste salarial indicador sintético comité técnico",["10.02","10.15","21.05","31.01","31.05"]);
 agregar("Taller",lab+"datos/produccion","Cierre de empleo y rentas · CNTR 2026T3","45 min",4,"INE","D.1 D.11 D.12 ETC salarios ajuste estacional cotizaciones revisión TRAMO-SEATS",["10.15","10.09","15.03","21.04"]);
 agregar("Taller",lab+"datos/triangulo","Triángulo de revisiones de la CNTR","25 min",4,"INE","horas ETC D.1 productividad remuneración media anexos ediciones",["10.15","15.08","23.11"]);
