@@ -87,6 +87,7 @@ export function grupoBorrador(k){
   if(k.startsWith("nike-"))return "estudios/nike";
   if(/^tfg-[0-5]$/.test(k))return "tfg/pib";
   if(k.startsWith("integrador-"))return "integradores/pib";
+  if(k==="ed-fuentes")return "datos/fuentes";
   if(k==="ed-produccion")return "datos/produccion";
   if(k==="ed-nota")return "datos/ediciones";
   if(k.startsWith("ed-sql-"))return "datos/sql";
@@ -96,7 +97,7 @@ export function grupoBorrador(k){
 }
 const grupos=["recorridos","proyectos","tfg","integradores"];
 const clavesFecha=new Set(["estudios/pge","estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
-for(const id of ["carpeta","datos/produccion","datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
+for(const id of ["carpeta","datos/fuentes","datos/produccion","datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
 }
@@ -212,6 +213,10 @@ export function listarTrabajos(estado){
       const n=Object.values(v).filter(t=>t.trim()).length;
       if(n===2)fase=estado.medios?.["9.01"]?.rubrica?"Terminados":"Para revisar";
       paso=n+" de 2 objeciones · "+(n<2?"Escribir respuestas":fase==="Terminados"?"Consultar la defensa":"Defender la decisión");
+    }else if(clave==="datos/fuentes"){
+      const j=JSON.parse(v["ed-fuentes"]).fase;
+      fase=j===4?"Terminados":j===3?"Para revisar":"En curso";
+      paso=["Contrastar unidades","Elegir pesos","Incorporar la ETCL","Defender la estimación","Consultar informe"][j];
     }else if(clave==="datos/produccion"){
       const j=JSON.parse(v["ed-produccion"]).fase;
       fase=j===5?"Terminados":j===4?"Para revisar":"En curso";

@@ -1,3 +1,4 @@
+import {valido as validarFuentes} from "./mesaFuentes.js";
 import {validarExpediente} from "./expedienteCNTR.js";
 import {archivo} from "./avanzado/mesaPIB.js";
 
@@ -33,6 +34,7 @@ export function balanceNota(e){
   return {error,revision:f.posterior-f.avance,final:f.posterior-numero(e.tasa)};
 }
 export function validarTaller(id,x){
+  if(id==="ed-fuentes")return validarFuentes(x);
   if(id==="ed-produccion")return validarExpediente(x);
   if(id==="ed-nota")return validarEnsayo(x);
   if(id==="ed-sql-titulo")return typeof x==="string"&&x.length>0&&x.length<=96;

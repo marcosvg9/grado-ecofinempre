@@ -184,6 +184,17 @@ navegable. No hay que tocar ningún componente.
 | `preguntas` | autoevaluación con respuesta oculta                        |
 | `fuentes`   | bibliografía comentada                                     |
 
+## Integrar fuentes de empleo
+
+El [comité de empleo y salarios](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/fuentes) estima la tasa interanual de D.11 sin ajustar. La práctica reproduce la llegada de las señales con una única edición retrospectiva de 2021T1 a 2026T3. Se evalúan 17 trimestres antes de abrir el objetivo reservado. El coste salarial del trimestre anterior se usa hasta incorporar la ETCL corriente. La diferencia respecto a la CNTR se reparte simétricamente entre el crecimiento de los puestos y el crecimiento de D.11 por puesto. La atribución es contable.
+
+Para regenerar el corte del 30 de diciembre de 2026 con los originales archivados, coloca en una carpeta los siguientes ficheros.
+
+- Un JSON por código, llamado `CODIGO.json`, de `https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/CODIGO?nult=23`. Para descargas posteriores amplía la ventana hasta incluir 2021T1 y comprueba las revisiones antes de cambiar de edición. La EPA usa EPA450287 y la ETCL, ETCL14396. Los asalariados de la CNTR se identifican con CNTR7935, CNTR8019, CNTR8097 y CNTR8175, y los sueldos y salarios con CNTR7495.
+- El libro de [afiliación media por regímenes](https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8/EST10/EST290/EST291?changeLanguage=es) de 2001 a noviembre de 2026, guardado como `afiliacion.xlsx`. La aproximación por cuenta ajena suma las columnas B, C, D, G e I. El trimestre se obtiene con una media simple de los tres meses. No se añade de nuevo la columna de cuidadores.
+
+Ejecuta `python3 herramientas/preparar-fuentes.py CARPETA` con openpyxl. Las huellas de los originales y los agregados se guardan en `src/datos/fuentesEmpleo.js`. Los 92 valores de empleo de la CNTR se cotejaron con el [CSV de la tabla 67827](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/67827.csv). La diferencia entre personas y puestos en 2021T2 se conserva y se discute en el taller. Ejecuta `npm run contrastar:fuentes` para probar las 21 ponderaciones con R y Python y `npm run build` para validar la aplicación.
+
 ## Datos reales y ediciones
 
 En [Datos reales](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos) abre «Comparar ediciones de la CNTR». Selecciona un trimestre y consulta las tasas y sus revisiones. Los cinco casos que usan la CNTR se abren con la publicación del 23 de diciembre de 2026 y permiten repetir el cálculo con el avance del 30 de octubre. [Fuentes y filtros](practicas/datos/Fuentes.md) documenta cada extracción. El bloque 21 conserva su ejemplo histórico de octubre.

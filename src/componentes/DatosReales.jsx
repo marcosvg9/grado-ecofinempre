@@ -7,6 +7,7 @@ import {fmt,numero} from "../practica.js";
 import {TEMAS} from "../datos/temario.js";
 import {Descargar} from "./Controles.jsx";
 
+const Integracion=React.lazy(()=>import("./IntegracionEmpleo.jsx"));
 const Produccion=React.lazy(()=>import("./ProduccionCNTR.jsx"));
 const Ediciones=React.lazy(()=>import("./Ediciones.jsx"));
 const TallerSQL=React.lazy(()=>import("./TallerSQL.jsx"));
@@ -66,6 +67,7 @@ function Catalogo({historial}){
     </div>
     <a className="accesoMedios" href="#/laboratorio/datos/cierre">Cierre trimestral · Consultar el INE y preparar una nota para dirección →</a>
     <div className="magOfertas">
+      <a href={inicio+"/fuentes"}><small>EPA · TGSS · ETCL · CNTR</small><strong>Integrar las fuentes de empleo →</strong>Estima la masa salarial y defiende el resultado ante el comité.</a>
       <a href={inicio+"/produccion"}><small>CNTR · Simulación de 2026T3</small><strong>Cierre de empleo y rentas →</strong>Depura el lote, elige el ajuste, reconstruye la D.1 y explica la revisión.</a>
       <a href={inicio+"/triangulo"}><small>CNTR · 22 publicaciones</small><strong>Triángulo de revisiones →</strong>Sigue la historia de un trimestre en los anexos del INE.</a>
       <a href={inicio+"/ediciones"}><small>CNTR · Ediciones y control de calidad</small><strong>Qué sabíamos ese día →</strong>Anticipa el dato y explica las revisiones de ocho series.</a>
@@ -249,8 +251,8 @@ function Taller({t,h,guardar}){
 export default function DatosReales({borradores,redactar,id,historial,guardar}){
   if(id==="europa")return <PanelEuropeo/>;
   if(id==="comite")return <Comite borradores={borradores} redactar={redactar}/>;
-  if(["ediciones","triangulo","produccion","sql"].includes(id)){
-    const TallerDatos=id==="produccion"?Produccion:id==="sql"?TallerSQL:Ediciones;
+  if(["ediciones","triangulo","produccion","fuentes","sql"].includes(id)){
+    const TallerDatos=id==="fuentes"?Integracion:id==="produccion"?Produccion:id==="sql"?TallerSQL:Ediciones;
     return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><TallerDatos key={id} revisiones={id==="triangulo"} borradores={borradores} redactar={redactar}/></React.Suspense>;
   }
   if(id==="cierre")return <Cierre borradores={borradores} redactar={redactar}/>;

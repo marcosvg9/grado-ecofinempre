@@ -30,6 +30,7 @@ Actualización del 30 de diciembre de 2026. La primera temporada recorre las sei
 - [x] [Triángulo de revisiones](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/triangulo) con 22 anexos y sus notas, 11 pares de publicaciones y 15 magnitudes de producción, empleo y rentas.
 - [x] Diagnóstico de residuos y estabilidad de seis ajustes de horas en 27 cierres con JDemetra+, R y Python.
 - [x] [Simulación de cierre de empleo y rentas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/produccion) con informe y revisión de la D.1.
+- [x] [Integración de EPA, afiliación, ETCL y CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/fuentes) con estimación de la D.11, control histórico y defensa ante comité.
 - [ ] Conservar los próximos cortes completos de niveles junto a los dos ya archivados. Los anexos de tasas tienen una ventana limitada.
 - [x] Panel europeo con consultas en línea a Eurostat, BCE y Banco de España. Incluye frecuencia, unidad, ajuste y fecha de consulta.
 
