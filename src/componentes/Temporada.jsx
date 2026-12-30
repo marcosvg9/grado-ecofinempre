@@ -1,3 +1,4 @@
+import {colecciones,serieDe} from "../radioEconomia.js";
 import {causal} from "../causaAudio.js";
 import {retomar} from "../podcast.js";
 import Listas from "./Listas.jsx";
@@ -31,12 +32,13 @@ function Lista({lista,medios}){
   })}</div>;
 }
 
-export default function Biblioteca({medios,escuchar,segunda,otros,listas,causa,podcast,configurar}){
-  const seccion=listas?"listas":causa?"causal":segunda?"empresa":otros?"otros":"serie";
-  const lista=causa?causal:segunda?empresa:otros?codigos.filter(k=>!temporada.includes(k)&&!empresa.includes(k)&&!causal.includes(k)):temporada;
+export default function Biblioteca({serie,medios,escuchar,segunda,otros,listas,causa,podcast,configurar}){
+  const coleccion=colecciones[serie];
+  const seccion=serie|| (listas?"listas":causa?"causal":segunda?"empresa":otros?"otros":"serie");
+  const lista=coleccion?coleccion.lista:causa?causal:segunda?empresa:otros?codigos.filter(k=>!temporada.includes(k)&&!empresa.includes(k)&&!causal.includes(k)&&!serieDe(k)):temporada;
   const vistos=lista.filter(k=>medios[k]?.fin).length;
   const seguir=retomar(lista,medios);
-  const iniciar=()=>escuchar(seguir,lista,causa?"Econometría causal":segunda?"Empresa y mercados":otros?"Fundamentos y modelos":"Contabilidad Nacional");
+  const iniciar=()=>escuchar(seguir,lista,coleccion?coleccion.nombre:causa?"Econometría causal":segunda?"Empresa y mercados":otros?"Fundamentos y modelos":"Contabilidad Nacional");
   return <main className="envoltorio multimedia">
     <p className="selloCampus">Aula multimedia · {codigos.length} episodios</p>
     <h1 className="titular">Economía en voz alta</h1>
@@ -45,23 +47,24 @@ export default function Biblioteca({medios,escuchar,segunda,otros,listas,causa,p
       <a href="#/multimedia/clase/tipos"><small>Clase magistral 02 · 3 pausas</small><strong>De la reunión del BCE a la cuota →</strong>Decide un tipo y calcula el impacto en una familia.</a>
     </div>}
     <div className="mmFila mmNavegar" role="group" aria-label="Colección">
-      {[["serie","Contabilidad Nacional"],["empresa","Empresa y mercados"],["causal","Econometría causal"],["otros","Fundamentos y modelos"],["listas","Mis listas"]].map(([id,t])=><a key={id} aria-current={id===seccion?"page":undefined} href={"#/multimedia"+(id==="serie"?"":"/"+id)}>{t}</a>)}
+      {[["serie","Contabilidad Nacional"],["empresa","Empresa y mercados"],["causal","Econometría causal"],...Object.entries(colecciones).map(([k,c])=>[k,c.nombre]),["otros","Fundamentos y modelos"],["listas","Mis listas"]].map(([id,t])=><a key={id} aria-current={id===seccion?"page":undefined} href={"#/multimedia"+(id==="serie"?"":"/"+id)}>{t}</a>)}
     </div>
     {segunda&&<div className="magOfertas">
       <a href="#/multimedia/clase/consejo"><small>Clase 03 · 19 min · 3 pausas</small><strong>De la caja al consejo de administración →</strong>Combina los episodios 1, 2 y 6 y decide si firmas la compra.</a>
       <a href="#/multimedia/clase/riesgos"><small>Clase 04 · 19 min · 3 pausas</small><strong>Tres riesgos ante el comité de inversión →</strong>Conecta los episodios 3, 5 y 4. Explica la exposición y pon a prueba la cartera.</a>
     </div>}
-    {listas?<Listas {...{podcast,configurar,medios,escuchar}}/>:causa||otros?<section>
+    {listas?<Listas {...{podcast,configurar,medios,escuchar}}/>:coleccion||causa||otros?<section>
       <div className="mmPlayer mmPortada">
-        <p className="selloCampus">{causa?"Serie 03":"Repasos"} · {tiempo(lista.reduce((s,k)=>s+guiones[k].duracion,0))} min</p>
-        <h2>{causa?"¿Cuánto vale un curso de soldadura?":"Fundamentos y modelos"}</h2>
-        <p>{causa?"Tres historias de una misma fábrica. Descubre qué nómina falta, qué mide un sorteo y por qué una prima nocturna cambia la conclusión. Datos simulados.":"Del precio de una entrada a la pendiente de una regresión."}</p>
+        <p className="selloCampus">{coleccion?coleccion.nombre:causa?"Serie 03":"Repasos"} · {tiempo(lista.reduce((s,k)=>s+guiones[k].duracion,0))} min</p>
+        <h2>{coleccion?coleccion.titulo:causa?"¿Cuánto vale un curso de soldadura?":"Fundamentos y modelos"}</h2>
+        <p>{coleccion?coleccion.descripcion:causa?"Tres historias de una misma fábrica. Descubre qué nómina falta, qué mide un sorteo y por qué una prima nocturna cambia la conclusión. Datos simulados.":"Del precio de una entrada a la pendiente de una regresión."}</p>
         <div className="mmFila"><button onClick={iniciar}>▶ {medios[seguir]?.pos?"Continuar":"Escuchar"} · {episodios[seguir].titulo}</button>
         <a href={"#/multimedia/"+seguir}>Abrir la actividad →</a></div>
         <progress value={vistos} max={lista.length} aria-label="Episodios finalizados"/>
         <small>{vistos} de {lista.length} finalizados</small>
       </div>
       <Lista lista={lista} medios={medios}/>
+      {coleccion&&<p className="nota">Cada episodio incluye seis capítulos, una simulación con cifras didácticas, una pregunta de aplicación y una defensa oral. Puedes cambiar los supuestos o saltar a un capítulo desde la transcripción.</p>}
     </section>:segunda?<>
       <section className="mmPlayer mmPortada empresa">
         <p className="selloCampus">Temporada 02 · 38 min de audio</p>

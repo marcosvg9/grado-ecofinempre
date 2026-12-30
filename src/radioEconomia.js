@@ -1,0 +1,83 @@
+export const colecciones={
+  macro:{nombre:"Macroeconomía",titulo:"Del titular del PIB a la economía de casa",descripcion:"Compara el crecimiento medio con el ritmo trimestral y distingue los intereses de la cuota de una hipoteca.",lista:["3.14","3.16"]},
+  fiscal:{nombre:"Finanzas públicas",titulo:"¿En qué año cuenta la factura?",descripcion:"Sigue el gasto de un ayuntamiento desde la entrega hasta el pago. Después cambia de escala y examina la deuda de un país.",lista:["18.09","3.11"]},
+  historia:{nombre:"Historia económica",titulo:"Dos crisis vistas desde el mostrador",descripcion:"Una panadería durante la Gran Depresión y una fábrica ante la crisis del petróleo. Separa las cifras históricas de los supuestos de cada negocio.",lista:["11.04","11.06"]}
+};
+export const serieDe=codigo=>Object.keys(colecciones).find(k=>colecciones[k].lista.includes(codigo));
+const prueba=(pregunta,opciones,correcta,razon)=>({pregunta,opciones,correcta,razon});
+export const radio={
+  "3.14":{
+    titulo:"Crecer sin avanzar",materia:"Arrastre del PIB",
+    pregunta:"La media del año anterior fue 100 y el último trimestre cerró en 103. Este año se mantiene en 102 desde el primer trimestre. ¿Publicarías que la economía se acelera?",
+    modelo:"La media aumenta un 2 %, pero el primer trimestre cae un 0,97 % respecto a 103 y los otros tres quedan planos. El arrastre era del 3 %. El nuevo perfil resta un punto a ese escenario. Para hablar de aceleración compararía tasas trimestrales consecutivas y comprobaría el ajuste estacional.",
+    clave:"¿He indicado el denominador de cada tasa y el supuesto del arrastre?",
+    reglas:"Índice trimestral de volumen ajustado. Fijamos la media anterior en 100. El cierre anterior es C y los cuatro trimestres nuevos valen N. El arrastre es C − 100 y el crecimiento anual N − 100, en %. Al mover C se supone que los otros tres trimestres anteriores se compensan para mantener la media en 100.",
+    controles:[["Cierre del año anterior",95,105,0.5,"índice"],["Nivel de los cuatro trimestres nuevos",95,105,0.5,"índice"]],
+    base:[100,100],fin:[103,102],escenas:[[100,100],[103,103],[103,103],[103,103],[103,102],[103,102]],
+    reto:"Mantén el cierre en 103. ¿Qué niveles nuevos permiten que la media anual crezca mientras el primer trimestre cae?",
+    calcular:(c,n)=>[["Arrastre",c-100,"%"],["Primer trimestre",100*(n-c)/c,"%"],["Media anual · variación",n-100,"%"]],
+    prueba:prueba("Si los cuatro trimestres nuevos valen 101, ¿cuál es el crecimiento medio anual?",["−1,94 %","+1 %","+3 %"],1,"Compara 101 con la media previa de 100. El −1,94 % compara 101 con el cierre de 103.")
+  },
+  "3.16":{
+    titulo:"Dos vecinos y una subida de tipos",materia:"Transmisión monetaria",
+    pregunta:"Dos hogares deben 120.000 € cada uno. Solo uno revisa hoy su tipo, que sube un punto. ¿Cuánto consumo mensual se pierde si absorbe el 40 % del sobrecoste con ahorro?",
+    modelo:"A capital constante, los intereses del hogar variable aumentan en 1.200 € anuales, unos 100 € al mes. Reduce el ahorro en 40 € y el consumo en 60 €. En el contrato fijo no hay cambio inmediato. Para generalizar necesito el calendario de revisión, la amortización y el efecto sobre los ahorradores.",
+    clave:"¿He separado el gasto por intereses, el cambio de la cuota y la reacción del consumo?",
+    reglas:"Ejercicio de flujo de caja a capital fijo, sin comisiones. El incremento mensual de intereses es 120.000 × subida en puntos / 1.200. Se reparte entre menor ahorro y menor consumo. Solo se simula el hogar que revisa el tipo. En un préstamo amortizable también cambia el principal que se devuelve cada mes.",
+    controles:[["Subida del tipo",0,3,0.1,"pp"],["Parte absorbida por el ahorro",0,100,5,"%"]],
+    base:[0,0],fin:[1,40],escenas:[[0,0],[0,0],[1,0],[1,0],[1,40],[1,40]],
+    reto:"Duplica la subida del tipo y ajusta el porcentaje financiado con ahorro hasta mantener la caída del consumo en 60 €.",
+    calcular:(p,s)=>[["Interés adicional",100*p,"€/mes"],["Cambio del ahorro",-p*s,"€/mes"],["Cambio del consumo",-p*(100-s),"€/mes"]],
+    prueba:prueba("El tipo sube dos puntos. ¿Qué fracción del coste debe absorber el ahorro para que el consumo caiga solo 60 €?",["30 %","40 %","70 %"],2,"De los 200 € adicionales, 140 € salen del ahorro. El 30 % restante reduce el consumo.")
+  },
+  "18.09":{
+    titulo:"La factura que cruzó el año",materia:"Caja y devengo",
+    pregunta:"Tesorería ha pagado 90.000 €. Al abrir el ejercicio había 10.000 € pendientes y al cerrarlo quedan 20.000 €. Reconcilia los pagos y el gasto por material consumido.",
+    modelo:"El gasto asciende a 100.000 €. Resto 10.000 € que cancelan la obligación anterior y sumo 20.000 € por entregas del ejercicio sin pagar. En febrero el pago extingue una cuenta pendiente. Registrarlo otra vez como compra duplicaría el gasto. Verificaría albaranes y saldos de proveedores.",
+    clave:"¿He identificado el momento de la entrega y los dos signos del ajuste?",
+    reglas:"Pagos del ejercicio fijos en 90 miles de euros. Se supone que el material se acepta y consume al entregarse. Gasto = pagos + pendientes finales − pendientes iniciales. Solo hay deudas comerciales por estas compras, sin anticipos, bajas ni reclasificaciones. Para conciliar el saldo total con el SEC harían falta otros ajustes.",
+    controles:[["Pendiente al inicio",0,50,1,"miles de €"],["Pendiente al cierre",0,50,1,"miles de €"]],
+    base:[0,0],fin:[10,20],escenas:[[0,20],[0,0],[0,20],[10,0],[10,20],[10,20]],
+    reto:"Invierte los saldos pendientes. Con los mismos pagos, ¿en qué dirección cambia el gasto respecto a la caja?",
+    calcular:(a,b)=>[["Pagos",90,"miles de €"],["Ajuste de devengo",b-a,"miles de €"],["Gasto",90+b-a,"miles de €"]],
+    prueba:prueba("Quedan 5.000 € al cierre y había 15.000 € al inicio. Con 90.000 € de pagos, ¿cuánto se ha devengado?",["80.000 €","90.000 €","100.000 €"],0,"La deuda con proveedores se reduce en 10.000 €. Parte de la caja atiende gastos de otro ejercicio.")
+  },
+  "3.11":{
+    titulo:"Más deuda, menos peso",materia:"Dinámica de la deuda",
+    pregunta:"El PIB inicial y la deuda inicial son de 100 M€ cada uno. El tipo efectivo es el 3 %. Compara un crecimiento nominal del 5 % con otro del 1 % y calcula el saldo primario estabilizador.",
+    modelo:"Sin saldo primario ni ajustes, la deuda asciende a 103 M€. Con PIB de 105 M€ representa el 98,10 %. Con PIB de 101 M€ representa el 101,98 %. En el segundo escenario, un superávit primario de 2 M€ devuelve la ratio al 100 %. Equivale al 1,98 % del PIB final.",
+    clave:"¿He precisado si el saldo está en euros o en proporción al PIB final?",
+    reglas:"Deuda final = 100 + 3 − saldo primario en millones. PIB final = 100 × (1 + crecimiento nominal / 100). Un saldo positivo es superávit. Sin ajustes entre déficit y deuda. Para conservar la ratio inicial del 100 %, la deuda final debe igualar al PIB final.",
+    controles:[["Crecimiento nominal",-5,10,0.5,"%"],["Saldo primario",-6,8,0.5,"M€"]],
+    base:[3,0],fin:[5,0],escenas:[[3,0],[3,0],[3,0],[5,0],[5,0],[1,0]],
+    reto:"Con crecimiento nominal del 1 %, busca el superávit que devuelve la ratio al 100 %. ¿En qué unidades lo has calculado?",
+    calcular:(g,s)=>[["Deuda final",103-s,"M€"],["PIB nominal final",100+g,"M€"],["Deuda sobre PIB",100*(103-s)/(100+g),"%"]],
+    prueba:prueba("El PIB nominal cae un 2 %. ¿Qué saldo mantiene la ratio inicial?",["Déficit de 2 M€","Superávit de 5 M€","Superávit de 3 M€"],1,"El PIB termina en 98 M€. Los 5 M€ cubren los 3 M€ de intereses y reducen la deuda en 2 M€.")
+  },
+  "11.04":{
+    titulo:"Mil barras para pagar una deuda",materia:"Gran Depresión y deflación",
+    fuente:["Federal Reserve History · The Great Depression","https://www.federalreservehistory.org/essays/great-depression","La contracción estadounidense comenzó en 1929 y hubo pánicos bancarios en 1930 y 1931. Las cifras de la panadería son ficticias."],
+    pregunta:"¿Cómo puede una caída de precios del 20 % elevar un 25 % la carga de una deuda fija expresada en barras de pan?",
+    modelo:"Con 100 dólares de deuda a 10 centavos por barra hacen falta ingresos de 1.000 barras. A 8 centavos hacen falta 1.250. Si la deuda también baja un 20 %, bastan de nuevo 1.000. Es un ejemplo de deflación de deudas. No conocemos los costes ni podemos explicar toda la depresión con este mecanismo.",
+    clave:"¿He distinguido el importe nominal, su equivalencia en producto y el margen efectivo?",
+    reglas:"La deuda inicial es 100 dólares. Barras equivalentes = 100 × deuda en dólares / precio en centavos. Se admiten fracciones como unidad de medida. La comparación usa ingresos brutos, sin costes ni intereses.",
+    controles:[["Precio de la barra",5,15,0.5,"centavos"],["Reducción de la deuda",0,50,5,"%"]],
+    base:[10,0],fin:[8,0],escenas:[[10,0],[10,0],[10,0],[8,0],[8,0],[8,20]],
+    reto:"Baja el precio a ocho centavos. ¿Cuánto debe perdonar el banco para recuperar la carga inicial?",
+    calcular:(p,q)=>[["Deuda nominal",100-q,"$"],["Equivalencia en pan",100*(100-q)/p,"barras"],["Cambio de la carga",10*(100-q)/p-100,"%"]],
+    prueba:prueba("A cinco centavos y con una quita del 25 %, ¿cuántas barras equivalen a la deuda?",["750","1.250","1.500"],2,"Quedan 75 dólares. Dividir por 0,05 da 1.500 barras. Una quita del 25 % solo compensa parte de la caída del precio.")
+  },
+  "11.06":{
+    titulo:"El barril y la fábrica",materia:"Crisis del petróleo de 1973",
+    fuente:["Federal Reserve History · Oil Shock of 1973–74","https://www.federalreservehistory.org/essays/oil-shock-of-1973-74","Los precios de 2,90 y 11,65 dólares por barril son históricos. El factor cuatro es un redondeo didáctico. El consumo y los costes de la fábrica son ficticios."],
+    pregunta:"¿Por qué un precio del combustible cuatro veces mayor no implica que la fábrica cuadruplique el precio de sus productos?",
+    modelo:"De cada 100 dólares de coste inicial solo 10 corresponden al combustible. Con intensidad constante pasan a 40 y el coste total a 130. Si se reduce el consumo a la mitad, el coste queda en 110. El precio de venta también depende del margen, la demanda y la competencia. Falta valorar la inversión necesaria para ahorrar energía.",
+    clave:"¿He separado el precio del insumo, el coste de producir y la traslación al precio de venta?",
+    reglas:"Coste inicial por pieza de 100 dólares, con 90 de costes no energéticos constantes. Gasto energético = 10 × factor de precio × (1 − ahorro físico / 100). Se omite la inversión para adaptar el proceso. El aumento de coste por pieza no equivale a inflación agregada.",
+    controles:[["Factor de precio",1,5,0.25,"veces"],["Ahorro de combustible por pieza",0,80,5,"%"]],
+    base:[1,0],fin:[4,50],escenas:[[1,0],[4,0],[4,0],[4,0],[4,50],[4,50]],
+    reto:"Mantén el precio multiplicado por cuatro. ¿Cuánto combustible habría que ahorrar para recuperar el coste inicial sin contar la inversión?",
+    calcular:(p,q)=>{const energia=10*p*(1-q/100);return [["Combustible",energia,"$/pieza"],["Coste total",90+energia,"$/pieza"],["Variación del coste",energia-10,"%"]];},
+    prueba:prueba("Con un precio cuatro veces mayor, ¿qué ahorro físico deja el gasto energético en 10 dólares?",["75 %","50 %","25 %"],0,"Hay que consumir una cuarta parte. Así, 10 × 4 × 0,25 = 10. Esto no demuestra que la inversión sea rentable.")
+  }
+};

@@ -1,3 +1,4 @@
+import {radio} from "./radioEconomia.js";
 import {casosCausa} from "./causaAudio.js";
 import {casosEmpresa} from "./empresaAudio.js";
 import {casosSerie} from "./temporada.js";
@@ -8,6 +9,7 @@ export const episodios={
   ...casosSerie,
   ...casosEmpresa,
   ...casosCausa,
+  ...radio,
   "1.02":{
     titulo:"¿Quién se queda sin entrada?",materia:"Oferta y demanda",
     pregunta:"El ayuntamiento propone limitar a 20 € la entrada del teatro. Explica qué ocurrirá con el precio, las ventas y las personas que esperan. ¿Cómo evaluarías el acceso?",
@@ -65,6 +67,7 @@ export const formato=(x,d=2)=>Number(x.toFixed(d)).toLocaleString("es-ES",{maxim
 export function calcular(codigo,valores){
   if(Object.hasOwn(casosEmpresa,codigo))return casosEmpresa[codigo].calcular(...valores);
   const [a,b]=valores;
+  if(Object.hasOwn(radio,codigo))return {datos:radio[codigo].calcular(a,b)};
   if(Object.hasOwn(casosCausa,codigo))return {datos:casosCausa[codigo].calcular(a,b)};
   if(Object.hasOwn(casosSerie,codigo))return {datos:casosSerie[codigo].calcular(a,b)};
   if(codigo==="1.02"){

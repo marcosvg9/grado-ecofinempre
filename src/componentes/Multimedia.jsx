@@ -1,3 +1,4 @@
+import {colecciones,serieDe} from "../radioEconomia.js";
 import {causal} from "../causaAudio.js";
 import {velocidades} from "../podcast.js";
 import React,{useEffect,useRef,useState} from "react";
@@ -14,7 +15,8 @@ import Biblioteca,{PreguntaClase} from "./Temporada.jsx";
 import {temporada,clases} from "../temporada.js";
 
 function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redactar}){
-  const segunda=empresa.includes(codigo),tercera=causal.includes(codigo),lista=tercera?causal:segunda?empresa:temporada;
+  const serie=serieDe(codigo),coleccion=colecciones[serie];
+  const segunda=empresa.includes(codigo),tercera=causal.includes(codigo),lista=coleccion?coleccion.lista:tercera?causal:segunda?empresa:temporada;
   const ficha=episodios[codigo],{capitulos,duracion,lectura}=guiones[codigo];
   const tramo=clases.find(c=>c.lista.at(-1)===codigo);
   const siguiente=lista.includes(codigo)?lista[lista.indexOf(codigo)+1]:null;
@@ -49,7 +51,7 @@ function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redacta
   };
   const modos=[["modelo",segunda?"Resolver":"Visualizar"],["guion","Transcripción"],["oral","Exponer"]];
   return <main className="envoltorio multimedia">
-    <a className="mmVolver" href={tercera?"#/multimedia/causal":segunda?"#/multimedia/empresa":"#/multimedia"}>← {tercera?"Econometría causal":segunda?"Empresa y mercados en voz alta":"Todos los episodios"}</a>
+    <a className="mmVolver" href={serie?"#/multimedia/"+serie:tercera?"#/multimedia/causal":segunda?"#/multimedia/empresa":"#/multimedia"}>← {coleccion?coleccion.nombre:tercera?"Econometría causal":segunda?"Empresa y mercados en voz alta":"Todos los episodios"}</a>
     <p className="selloCampus">{codigo} · {ficha.materia}</p>
     <h1 className="titular">{ficha.titulo}</h1>
     {lectura&&<details className="mmPapel mmLectura" open>
@@ -104,13 +106,16 @@ function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redacta
         <div hidden={modo!=="oral"}><Oral duracion={segunda?60:120} visible={modo==="oral"} bloquear={bloquear} ficha={ficha} registro={registro} guardar={guardar} alEmpezar={()=>audio.current.pause()}/></div>
       </div>
     </div>
+    {ficha.prueba&&<PreguntaClase clase={ficha.prueba}/>}
+    {ficha.fuente&&<section className="mmPapel"><h2>Qué está documentado</h2><p>{ficha.fuente[2]}</p>
+      <a href={ficha.fuente[1]} target="_blank" rel="noreferrer">{ficha.fuente[0]} ↗</a></section>}
     {tramo&&<PreguntaClase clase={tramo}/>}
     {siguiente&&<a className="accesoMedios" href={"#/multimedia/"+siguiente}>Siguiente episodio · {episodios[siguiente].titulo} →</a>}
     {temporada.includes(codigo)&&<a className="accesoMedios" href="#/laboratorio/datos/cierre">Aplicar lo aprendido · Cierre trimestral con datos del INE →</a>}
     <div className="mmPie"><a href={"#/ficha/"+codigo}>Leer la ficha →</a><a href={"#/practicar/"+codigo}>Resolver casos →</a><a href={"#/reto/"+codigo}>Evaluarme →</a></div>
   </main>;
 }
-export default function Multimedia({podcast,configurar,listas,causa,otros,empresa:segunda,clase,borradores,redactar,episodio,medios={},actualizar,escuchar}){
+export default function Multimedia({serie,podcast,configurar,listas,causa,otros,empresa:segunda,clase,borradores,redactar,episodio,medios={},actualizar,escuchar}){
   if(clase)return <Magistral key={clase} id={clase} borradores={borradores} redactar={redactar}/>;
-  return episodio?<Clase podcast={podcast} configurar={configurar} borradores={borradores} redactar={redactar} key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca podcast={podcast} configurar={configurar} listas={listas} causa={causa} otros={otros} segunda={segunda} medios={medios} escuchar={escuchar}/>;
+  return episodio?<Clase podcast={podcast} configurar={configurar} borradores={borradores} redactar={redactar} key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca serie={serie} podcast={podcast} configurar={configurar} listas={listas} causa={causa} otros={otros} segunda={segunda} medios={medios} escuchar={escuchar}/>;
 }

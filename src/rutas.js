@@ -1,3 +1,4 @@
+import {colecciones} from "./radioEconomia.js";
 import {fuentes} from "./datos/fuentesCasos.js";
 import {periodos} from "./avanzado/mesaPIB.js";
 import {codigos} from "./multimedia.js";
@@ -32,6 +33,7 @@ export function parsearRuta(hash) {
   const h = String(hash || "").replace(/^#\/?/, "");
 
   if(["multimedia/clase/consejo","multimedia/clase/riesgos","multimedia/clase/pib","multimedia/clase/tipos"].includes(h))return {vista:"multimedia",clase:h.split("/")[2]};
+  if(h.startsWith("multimedia/")&&Object.hasOwn(colecciones,h.slice(11)))return {vista:"multimedia",serie:h.slice(11)};
   if(h==="multimedia/causal")return {vista:"multimedia",causa:true};
   if(h==="multimedia/listas")return {vista:"multimedia",listas:true};
   if(h==="multimedia/otros")return {vista:"multimedia",otros:true};

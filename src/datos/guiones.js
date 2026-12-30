@@ -1,3 +1,4 @@
+import radio from "./guionesRadio.js";
 import causa from "./guionesCausa.js";
 // Guiones originales y puntos de entrada en segundos del reproductor.
 import empresa from "./guionesEmpresa.js";
@@ -6,6 +7,7 @@ export default {
   ...temporada,
   ...empresa,
   ...causa,
+  ...radio,
   "1.02": {
     "duracion": 182.25,
     "capitulos": [
