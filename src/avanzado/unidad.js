@@ -19,7 +19,7 @@ export function unidad(codigo,t){
         ...(s.proyecto ? [s.proyecto] : []),
       ] : []),
       parte("Errores típicos","acordeon",t.errores.map(([t,d])=>({t,d}))),
-      {titulo:"Puente con la contabilidad nacional",contenido:[{tipo:"destacado",parrafos:[t.puente]}]},
+      {titulo:t.tituloPuente||"Puente con la contabilidad nacional",contenido:[{tipo:"destacado",parrafos:[t.puente]}]},
       {...parte("Compruébate","preguntas",t.preguntas.map(([q,a])=>({q,a}))),...(s ? {atajo:"Autoevaluación"} : {})},
       parte("Test","test",t.test.map(([q,correcta,...opciones])=>({
         q,correcta,opciones:opciones.map(par=>par[0]),porque:opciones.map(par=>par[1]),

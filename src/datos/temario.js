@@ -94,6 +94,12 @@ export const BLOQUES = [
       { t: "Desestacionalización y extracción de señal", n: 4, k: "X-13 y TRAMO/SEATS descomponen una serie en tendencia, estacionalidad e irregular bajo supuestos explícitos.", b: "Dagum y Bianconcini, Seasonal Adjustment Methods" },
       { t: "Máxima verosimilitud e inferencia", n: 4, k: "Una vez observados los datos, ¿qué parámetro hace más verosímil esa muestra bajo el modelo elegido?", b: "R, UCBAdmissions y distribución binomial" },
       { t: "Logit, probit y efectos marginales", n: 4, k: "Una diferencia en el índice lineal, una razón de odds y un cambio en puntos porcentuales describen magnitudes distintas. Tradúcelas al perfil que interesa.", b: "R, UCBAdmissions y glm" },
+      { t: "Programación lineal, dualidad y precios sombra", n: 3, k: "Cuando dos recursos limitan el plan de producción, un precio por recurso permite comprobar si queda margen para mejorar.", b: "MIT, Optimization" },
+      { t: "Optimización entera y costes de apertura", n: 3, k: "Una máquina se instala o se descarta. El óptimo continuo sirve como cota para medir lo que cuesta esa indivisibilidad.", b: "OR-Tools, Mixed Integer Optimization" },
+      { t: "Inferencia bayesiana y predicción posterior", n: 4, k: "Una muestra pequeña puede producir una tasa extrema. La fuerza de la información previa determina cuánto cambia el pronóstico.", b: "Johnson, Ott y Dogucu, Bayes Rules!" },
+      { t: "Monte Carlo por cadenas de Markov y Metropolis", n: 4, k: "Las visitas de una cadena permiten integrar una distribución difícil. Su dependencia determina la precisión de la estimación.", b: "Peng, Advanced Statistical Computing" },
+      { t: "Regresión cuantílica y heterogeneidad distributiva", n: 4, k: "Una brecha entre grupos cerca de la mediana puede ocultar otra muy distinta en la cola superior.", b: "Koenker, Quantile Regression" },
+      { t: "Modelos de recuento y exposición", n: 4, k: "Comparar incidencias exige conocer cuánto tiempo o cuántas unidades estuvieron expuestas a cada riesgo.", b: "Penn State, Poisson Regression" },
     ],
   },
   {
@@ -196,6 +202,10 @@ export const BLOQUES = [
       { t: "Gestión de proyectos, PERT, camino crítico y valor ganado", n: 3, k: "Gastar menos de lo previsto puede esconder un retraso. Compara el coste real con el presupuesto del trabajo efectivamente aceptado.", b: "GAO, Cost Estimating and Assessment Guide" },
       { t: "Fabricar o comprar con capacidad limitada", n: 3, k: "El coste que desaparece al subcontratar y el margen que genera la capacidad liberada fijan cuánto conviene pagar por un proveedor.", b: "OpenStax, Managerial Accounting, 10.3" },
       { t: "Cuadro de mando integral e incentivos", n: 3, k: "Un promedio favorable puede ocultar un fallo crítico. Diseña indicadores, umbrales y controles antes de vincularlos a la remuneración.", b: "Kaplan y Norton, The Balanced Scorecard" },
+      { t: "Teoría de colas y capacidad de servicio", n: 3, k: "La variabilidad concentra las llegadas y dispara la espera cuando el servicio se aproxima a la saturación.", b: "MIT, Markov Processes and Queues" },
+      { t: "Inventarios, lote económico y punto de pedido", n: 3, k: "El tamaño del lote equilibra costes de pedido y almacenamiento. El momento de pedir depende del plazo y del riesgo de ruptura.", b: "MIT, Inventory" },
+      { t: "Localización de instalaciones y cobertura", n: 3, k: "Una ubicación barata puede alejar la planta de sus clientes o dejar una parte de los pedidos fuera del plazo prometido.", b: "SCIP, Facility Location" },
+      { t: "Optimización logística y redes de transporte", n: 3, k: "La ruta más barata para un envío puede consumir la capacidad que otro cliente necesita más.", b: "SCIP, Transportation" },
     ],
   },
   {

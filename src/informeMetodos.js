@@ -7,7 +7,7 @@ const cuadro=t=>"<table><caption>"+esc(t.titulo)+"</caption><thead>"+fila(t.cab,
 const parrafos=a=>a.map(x=>"<p>"+esc(x)+"</p>").join("");
 export function informe(id,config,r,notas){
   const c=opciones[id];
-  const max=Math.max(...r.barras.map(b=>b[1]),1e-10);
+  const max=Math.max(r.escalaBarras||0,...r.barras.map(b=>b[1]),1e-10);
   return `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(c.titulo)}</title><style>
 body{max-width:970px;margin:3em auto;padding:0 1em;color:#173b35;font:16px/1.5 system-ui}

@@ -19,7 +19,8 @@
     "portatil": "npm run indices && node herramientas/portatil.mjs",
     "contrastar:benchmarking": "node herramientas/contrastar-benchmarking.mjs",
     "contrastar:cierre": "node herramientas/contrastar-cierre.mjs",
-    "contrastar:metodos": "node herramientas/contrastar-metodos.mjs"
+    "contrastar:metodos": "node herramientas/contrastar-metodos.mjs",
+    "contrastar:operaciones": "node herramientas/contrastar-operaciones.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

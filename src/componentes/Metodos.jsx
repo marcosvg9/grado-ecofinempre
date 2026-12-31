@@ -9,7 +9,7 @@ import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
 
 function Perfil({r}){
-  const [indice,seleccionar]=React.useState(0);
+  const [indice,seleccionar]=React.useState(r.indiceInicial??0);
   const fila=r.perfil[indice];
   const escala=Math.max(.001,...r.perfil.flatMap(f=>f.slice(1).map(Math.abs)));
   const x=i=>14+612*i/(r.perfil.length-1);
@@ -69,7 +69,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
     return <label className="invNota">{titulo}<small>{ayuda}</small>
       <textarea rows={3} maxLength={2000} value={notas[i]} onChange={e=>poner("nota"+i,e.target.value)}/></label>;
   }
-  const max=Math.max(...r.barras.map(b=>b[1]),1e-10);
+  const max=Math.max(r.escalaBarras||0,...r.barras.map(b=>b[1]),1e-10);
   return <main className="envoltorio multimedia mag inv mt">
     <a className="mmVolver" href="#/laboratorio/investigacion">← Máster e investigación</a>
     <p className="selloCampus">{c.tipo} · {c.muestra}</p>
@@ -79,7 +79,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
     <nav className="invEnlaces" aria-label="Fuentes del estudio">{r.links.map(([t,u])=><a target="_blank" rel="noreferrer" key={t} href={u}>{t} ↗</a>)}</nav>
     <section className="mmPapel">
       <p className="selloCampus">01 · Diseña el contraste</p>
-      <h2>¿Qué información vas a utilizar?</h2>
+      <h2>{id==="fabrica"?"Organiza la producción":"¿Qué información vas a utilizar?"}</h2>
       <p>{r.contexto}</p>
       <details><summary>Escribe tu hipótesis antes de calcular</summary>{nota(0,"Hipótesis",r.hipotesis)}</details>
       <div className="invAjustes">{c.campos.map(([t,o],i)=><label key={t}>{t}
@@ -94,7 +94,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      <small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>
+      {id!=="fabrica"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>
@@ -107,7 +107,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}
       <p className="invAviso">{r.limite}</p>
       <details><summary>Supuestos, fórmulas y orden de salida</summary>{r.metodo.map(s=><p key={s}>{s}</p>)}</details>
-      {r.csv&&<a className="invBoton" download="ajuste-conjunto-resultados.csv" href={"data:text/csv;charset=utf-8,"+encodeURIComponent(r.csv)}>Descargar las 520 estimaciones y sus bandas ↓</a>}
+      {r.csv&&<a className="invBoton" download={r.nombreCSV||"ajuste-conjunto-resultados.csv"} href={"data:text/csv;charset=utf-8,"+encodeURIComponent(r.csv)}>{r.textoCSV||"Descargar las 520 estimaciones y sus bandas"} ↓</a>}
       <Replica nombre={"investigacion-"+id} archivos={r.archivos} bloque={null}/>
     </section>
     <section className="mmPapel">

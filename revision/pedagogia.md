@@ -4,15 +4,15 @@ Este inventario comprueba la estructura de las actividades y señala qué convie
 
 ## Qué puede practicar el alumno
 
-- 333 fichas en 31 bloques. Hay 1589 preguntas abiertas, 1339 de test y 999 casos de cálculo.
+- 343 fichas en 31 bloques. Hay 1629 preguntas abiertas, 1379 de test y 1029 casos de cálculo.
 - 0 grupos de preguntas repetidas y 0 grupos de casos con los mismos datos y nombres de campos solicitados.
-- 66 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 86 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
+- 74 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 101 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
 
 ## Dificultad y fuentes
 
 - 28 comprobaciones iniciales con solución y 37 enlaces opcionales para profundizar.
 - Todos los requisitos directos son del mismo nivel o de un nivel inferior. La dificultad real se debe contrastar con alumnos.
-- 333 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
+- 343 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
 - 12 grupos comparten enunciado de cálculo. La relación al final permite comparar los campos que se piden.
 
 ## Comprobaciones antes de empezar
@@ -84,7 +84,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [2.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.08) | Oligopolio y teoría de juegos | 3 | 5 | 4 | 3 | 5 | — | 6.01 |
 | [2.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.09) | Mercados de factores y determinación de salarios | 3 | 5 | 4 | 3 | 6 | — | 1.01 |
 | [2.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.10) | Fallos de mercado: externalidades, bienes públicos, información | 3 | 5 | 4 | 3 | 5 | — | 1.04 |
-| [2.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.11) | Ventaja comparativa y ganancias del comercio | 2 | 5 | 4 | 3 | 5 | — | 1.01 |
+| [2.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.11) | Ventaja comparativa y ganancias del comercio | 2 | 5 | 4 | 3 | 5 | — | [9.17 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.11) |
 | [2.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.12) | Política comercial: aranceles, cuotas y uniones aduaneras | 3 | 5 | 4 | 3 | 5 | — | 1.04 |
 | [2.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13) | Incertidumbre, utilidad esperada y demanda de seguro | 4 | 4 | 4 | 3 | 2 | — | [4.03 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.13) |
 | [2.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14) | Equilibrio general, intercambio y bienestar | 4 | 4 | 4 | 3 | 2 | — | 1.01 |
@@ -126,6 +126,12 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [4.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.10) | Desestacionalización y extracción de señal | 4 | 7 | 5 | 3 | 6 | — | 10.10 |
 | [4.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) | Máxima verosimilitud e inferencia | 4 | 4 | 4 | 3 | 2 | — | [26.04 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.11) |
 | [4.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) | Logit, probit y efectos marginales | 4 | 4 | 4 | 3 | 2 | — | 1.05 |
+| [4.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.13) | Programación lineal, dualidad y precios sombra | 3 | 4 | 4 | 3 | 3 | — | [9.12 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.13) |
+| [4.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.14) | Optimización entera y costes de apertura | 3 | 4 | 4 | 3 | 3 | — | [9.16 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.14) |
+| [4.15](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.15) | Inferencia bayesiana y predicción posterior | 4 | 4 | 4 | 3 | 3 | — | [23.10 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.15) |
+| [4.16](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.16) | Monte Carlo por cadenas de Markov y Metropolis | 4 | 4 | 4 | 3 | 3 | — | [26.09 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.16) |
+| [4.17](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.17) | Regresión cuantílica y heterogeneidad distributiva | 4 | 4 | 4 | 3 | 3 | — | [9.15 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.17) |
+| [4.18](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.18) | Modelos de recuento y exposición | 4 | 4 | 4 | 3 | 3 | — | [25.02 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.18) |
 
 ### 5. Contabilidad financiera
 
@@ -153,10 +159,10 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 |---|---|---:|---:|---:|---:|---:|---|---|
 | [6.01](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.01) | Coste completo frente a coste variable | 2 | 5 | 4 | 3 | 5 | — | 5.05 |
 | [6.02](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.02) | Sistemas de costes por órdenes y por procesos | 2 | 5 | 4 | 3 | 4 | — | 9.09 |
-| [6.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.03) | Costes ABC y asignación de indirectos | 3 | 5 | 4 | 3 | 4 | — | 5.05 |
+| [6.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.03) | Costes ABC y asignación de indirectos | 3 | 5 | 4 | 3 | 4 | — | [9.14 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/6.03) |
 | [6.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.04) | Punto muerto y apalancamiento operativo | 2 | 5 | 4 | 3 | 4 | — | [9.12 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/6.04) |
 | [6.05](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.05) | Presupuestación y control por desviaciones | 3 | 5 | 4 | 3 | 5 | — | 9.11 |
-| [6.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.06) | Análisis patrimonial y de liquidez | 2 | 5 | 4 | 3 | 5 | — | [5.01 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/6.06) |
+| [6.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.06) | Análisis patrimonial y de liquidez | 2 | 5 | 4 | 3 | 5 | — | [7.08 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/6.06) |
 | [6.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.07) | Análisis de rentabilidad y descomposición DuPont | 2 | 5 | 4 | 3 | 5 | — | [9.13 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/6.07) |
 | [6.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.08) | Análisis del estado de flujos de efectivo | 3 | 5 | 4 | 3 | 5 | — | [5.10 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/6.08) |
 | [6.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/6.09) | Calidad del resultado y contabilidad creativa | 4 | 5 | 4 | 3 | 5 | — | 5.04 |
@@ -213,6 +219,10 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [9.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.11) | Gestión de proyectos, PERT, camino crítico y valor ganado | 3 | 4 | 4 | 3 | 3 | — | [31.11 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.11) |
 | [9.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.12) | Fabricar o comprar con capacidad limitada | 3 | 4 | 4 | 3 | 2 | — | [6.04 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.12) |
 | [9.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.13) | Cuadro de mando integral e incentivos | 3 | 4 | 4 | 3 | 2 | — | [6.07 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.13) |
+| [9.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.14) | Teoría de colas y capacidad de servicio | 3 | 4 | 4 | 3 | 3 | — | [6.03 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.14) |
+| [9.15](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.15) | Inventarios, lote económico y punto de pedido | 3 | 4 | 4 | 3 | 3 | — | [4.17 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.15) |
+| [9.16](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.16) | Localización de instalaciones y cobertura | 3 | 4 | 4 | 3 | 3 | — | [4.14 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.16) |
+| [9.17](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.17) | Optimización logística y redes de transporte | 3 | 4 | 4 | 3 | 3 | — | [2.11 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.17) |
 
 ### 10. Economía española y contabilidad nacional
 
@@ -426,7 +436,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [23.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.07) | Filtro de Kalman | 4 | 4 | 4 | 3 | 2 | — | 4.10 |
 | [23.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.08) | Modelos de factores dinámicos | 4 | 4 | 4 | 3 | 2 | — | 4.10 |
 | [23.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.09) | MIDAS y regresiones con frecuencias mixtas | 4 | 4 | 4 | 3 | 2 | — | 4.09 |
-| [23.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.10) | Vectores autorregresivos bayesianos (BVAR) | 4 | 4 | 4 | 3 | 2 | — | 4.09 |
+| [23.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.10) | Vectores autorregresivos bayesianos (BVAR) | 4 | 4 | 4 | 3 | 2 | — | [4.15 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/23.10) |
 | [23.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.11) | Nowcasting y estimación en tiempo real | 4 | 4 | 4 | 3 | 6 | — | [3.14 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/23.11) |
 | [23.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.12) | Combinación y evaluación de previsiones | 4 | 4 | 4 | 3 | 2 | — | 4.10 |
 
@@ -448,7 +458,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | Ficha | Tema | Nivel | Abiertas | Test | Casos | Fuentes | Nivel superior | Conexión |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | [25.01](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.01) | Balanza comercial y tasa de cobertura | 3 | 4 | 4 | 3 | 2 | — | 3.10 |
-| [25.02](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.02) | Gravedad comercial y resistencia multilateral | 3 | 4 | 4 | 3 | 2 | — | 2.11 |
+| [25.02](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.02) | Gravedad comercial y resistencia multilateral | 3 | 4 | 4 | 3 | 2 | — | [4.18 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/25.02) |
 | [25.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.03) | Relación real de intercambio y poder de compra | 4 | 4 | 4 | 3 | 2 | — | [1.07 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/25.03) |
 | [25.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.04) | Balanza de pagos y discrepancia estadística | 4 | 4 | 4 | 3 | 2 | — | 12.10 |
 | [25.05](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/25.05) | Posición de inversión internacional y riesgo de valoración | 4 | 4 | 4 | 3 | 2 | — | 12.10 |
@@ -470,7 +480,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [26.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.06) | Valoración binomial y probabilidades neutrales al riesgo | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
 | [26.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.07) | Sensibilidades de una opción y cobertura delta-gamma | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
 | [26.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.08) | Volatilidad implícita y búsqueda por bisección | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
-| [26.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.09) | Valoración por Monte Carlo y variables antitéticas | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
+| [26.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.09) | Valoración por Monte Carlo y variables antitéticas | 4 | 4 | 4 | 3 | 2 | — | [4.16 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/26.09) |
 | [26.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.10) | Riesgo de contraparte y ajuste de valoración crediticia | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
 
 ### 27. Economía del comportamiento

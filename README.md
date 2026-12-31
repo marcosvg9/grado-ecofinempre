@@ -1,6 +1,6 @@
 # Grado autodidacta — Economía, Finanzas, Contabilidad y Empresa
 
-Plan de 333 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
+Plan de 343 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
 
 Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12), [10.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.13) y [10.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.14) incluyen laboratorios de doble deflactación, PIB regional y turismo. Cada uno distingue la simulación didáctica de la réplica con datos oficiales de Eurostat o del INE y permite descargar los datos, el código de R y el de Python.
 
@@ -58,7 +58,7 @@ El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 traba
 
 ## Seminarios con datos y simulación
 
-Las 333 fichas reúnen 999 ejercicios de cálculo. Los bloques 1 a 19 incorporan 217 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Las 343 fichas reúnen 1.029 ejercicios de cálculo. Los bloques 1 a 19 incorporan 227 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|
@@ -114,7 +114,7 @@ Los bloques 20 a 31 incluyen 116 seminarios con 348 ejercicios de cálculo y 12 
 
 [Economía laboral avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/21) incluye diez seminarios con ejercicios autocorregibles. El [proyecto de la CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.04) permite contrastar los cálculos con el laboratorio en R y Python y valorar el informe sobre diez puntos.
 
-Consulta la [revisión académica de las 333 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
+Consulta la [revisión académica de las 343 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
 
 ## Puesta en marcha
 
@@ -142,7 +142,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
-        temario.js            los 333 temas con bloques, niveles, ideas y fuentes
+        temario.js            los 343 temas con bloques, niveles, ideas y fuentes
         fichas/
           index.js            registro de fichas escritas
           f5-01.js            ficha en formato de datos
@@ -227,7 +227,13 @@ El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarr
 
 ## Máster e investigación
 
-En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y diez laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación, cierre jerárquico, benchmarking retrospectivo, revisiones, turismo y ajuste conjunto. Los catorce estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y once laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación, cierre jerárquico, benchmarking retrospectivo, revisiones, turismo, ajuste conjunto y producción de muebles. Los quince estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+
+### Investigación operativa y empresa
+
+[Dirigir una fábrica de muebles](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/fabrica) parte de los volúmenes de 31 árboles del conjunto público [trees](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/trees.html). Los lotes, las condiciones de transformación, la demanda y los costes son supuestos docentes. El alumno compara políticas de fabricación, refuerzo de personal y reservas de madera. Puede descargar los programas, el perfil de sensibilidad en CSV y su informe.
+
+La orden `npm run contrastar:operaciones` ejecuta las réplicas en R y Python de los 30 casos de las fichas 4.13–4.18 y 9.14–9.17 y de 28 configuraciones de fábrica. Las cadenas de Markov usan una semilla fija en cada lenguaje y se contrastan con sus masas estacionarias exactas.
 
 ### Evaluación retrospectiva y previsión
 

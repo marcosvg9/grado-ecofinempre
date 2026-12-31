@@ -18,7 +18,7 @@ test("mapa completo y sin doble cómputo, con tres casos y al menos dos pregunta
   assert.equal(new Set(excepciones).size,excepciones.length);
   assert.ok(excepciones.every(k=>porTema.has(k)));
   assert.equal(datos.grupos.length,10);
-  assert.equal(datos.total,333);
+  assert.equal(datos.total,343);
   assert.equal(datos.grupos.reduce((a,g)=>a+g.total,0),datos.total);
   assert.equal(new Set(datos.grupos.flatMap(c=>c.filas.map(f=>f.tema.codigo))).size,datos.total);
   for(const g of datos.grupos){

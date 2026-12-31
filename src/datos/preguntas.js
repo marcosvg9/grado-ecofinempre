@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   2928 preguntas de 333 fichas: 1589 abiertas y 1339 de test.
+   3008 preguntas de 343 fichas: 1629 abiertas y 1379 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -35580,6 +35580,750 @@ export default [
   ]
  },
  {
+  "id": "4.13#0",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "¿Qué representa una variable dual?",
+  "a": "El valor marginal de relajar una restricción dentro de un intervalo estable."
+ },
+ {
+  "id": "4.13#1",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "¿Qué prueba una brecha dual nula?",
+  "a": "Que ambos planes factibles son óptimos."
+ },
+ {
+  "id": "4.13#2",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "¿Puede sobrar un recurso valioso en el mercado?",
+  "a": "Sí. Su valor marginal dentro de este taller puede ser cero."
+ },
+ {
+  "id": "4.13#3",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "¿Por qué comprobar los ejes?",
+  "a": "Una solución óptima puede producir un solo bien."
+ },
+ {
+  "id": "4.13#t0",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "Con M = H = 90, ¿cuántas unidades de A produce el vértice interior?",
+  "a": "**30.** Ambos recursos se agotan con 30 A y 30 B.",
+  "opciones": [
+   "45",
+   "30",
+   "60",
+   "90"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Usa solo madera.",
+   "Ambos recursos se agotan con 30 A y 30 B.",
+   "Suma las piezas.",
+   "Confunde horas con unidades."
+  ]
+ },
+ {
+  "id": "4.13#t1",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "Una restricción presenta holgura positiva en el óptimo. Su precio dual óptimo es…",
+  "a": "**Cero.** Lo exige la complementariedad.",
+  "opciones": [
+   "El margen unitario",
+   "Siempre negativo",
+   "El coste histórico",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Depende del producto.",
+   "El signo aquí es no negativo.",
+   "Es un coste contable.",
+   "Lo exige la complementariedad."
+  ]
+ },
+ {
+  "id": "4.13#t2",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "¿Qué certifica un dual factible de 850 € en maximización?",
+  "a": "**El máximo no supera 850 €.** Es una cota superior.",
+  "opciones": [
+   "El máximo no supera 850 €",
+   "Ganancia mínima de 850 €",
+   "Un plan ejecutable de 850 €",
+   "Un óptimo único"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es una cota superior.",
+   "Invierte la desigualdad.",
+   "Falta el primal.",
+   "Puede haber empates."
+  ]
+ },
+ {
+  "id": "4.13#t3",
+  "codigo": "4.13",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Programación lineal, dualidad y precios sombra",
+  "q": "Si H supera 2M, una hora más permite ganar…",
+  "a": "**0 €.** La madera ya limita toda la producción.",
+  "opciones": [
+   "10 €",
+   "15 €",
+   "0 €",
+   "35 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ese precio rige en el interior.",
+   "Es el valor interior de la madera.",
+   "La madera ya limita toda la producción.",
+   "Es el margen completo de B."
+  ]
+ },
+ {
+  "id": "4.14#0",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "¿Qué decide d?",
+  "a": "La activación de la línea."
+ },
+ {
+  "id": "4.14#1",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "¿Para qué sirve la relajación?",
+  "a": "Para acotar el óptimo entero y descartar ramas."
+ },
+ {
+  "id": "4.14#2",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "¿Por qué enumerar B basta en el ejemplo?",
+  "a": "Para cada B conviene fabricar todo el A que quepa, porque tiene margen positivo."
+ },
+ {
+  "id": "4.14#3",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "¿Cuándo ignorar F?",
+  "a": "Si el pago ya es irreversible y común a todas las opciones."
+ },
+ {
+  "id": "4.14#t0",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "Con 57 pies³ y consumo de 11, caben…",
+  "a": "**5.** Se consumen 55.",
+  "opciones": [
+   "6",
+   "5,18",
+   "5",
+   "4"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Exige 66.",
+   "Es la relajación.",
+   "Se consumen 55.",
+   "Todavía cabe otra pieza."
+  ]
+ },
+ {
+  "id": "4.14#t1",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "Si d = 0 y 0 ≤ n ≤ 50d, entonces…",
+  "a": "**n = 0.** El límite se anula.",
+  "opciones": [
+   "n = 0",
+   "n = 50",
+   "n queda libre",
+   "n ≥ 1"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El límite se anula.",
+   "Requiere abrir.",
+   "La cota sigue vigente.",
+   "Sería incompatible."
+  ]
+ },
+ {
+  "id": "4.14#t2",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "El techo de una rama es 42 y ya se logran 44. Para maximizar conviene…",
+  "a": "**Podar esa rama.** No mejora el plan.",
+  "opciones": [
+   "Elevar el fijo",
+   "Abandonar el plan de 44",
+   "Redondear a 43",
+   "Podar esa rama"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Cambia el problema.",
+   "Ya es factible.",
+   "Sobrepasa el techo.",
+   "No mejora el plan."
+  ]
+ },
+ {
+  "id": "4.14#t3",
+  "codigo": "4.14",
+  "bloque": 4,
+  "nivel": 3,
+  "titulo": "Optimización entera y costes de apertura",
+  "q": "Margen 30 y apertura 90. ¿Cuándo aparece beneficio positivo?",
+  "a": "**4 unidades.** Dejan 30 € netos.",
+  "opciones": [
+   "3 unidades",
+   "4 unidades",
+   "2 unidades",
+   "1 unidad"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Solo cubren el fijo.",
+   "Dejan 30 € netos.",
+   "Faltan 30 €. ",
+   "Faltan 60 €."
+  ]
+ },
+ {
+  "id": "4.15#0",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "¿Qué añade un fracaso a Beta(a,b)?",
+  "a": "Una unidad al segundo parámetro."
+ },
+ {
+  "id": "4.15#1",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "¿Puede la predictiva ser positiva con cero éxitos?",
+  "a": "Sí, si la previa asigna masa a probabilidades positivas."
+ },
+ {
+  "id": "4.15#2",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "¿Qué ocurre si n crece y k queda fijo?",
+  "a": "El peso relativo de la previa tiende a cero."
+ },
+ {
+  "id": "4.15#3",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "¿Por qué separar departamentos?",
+  "a": "Pueden tener distinta capacidad y distintas poblaciones de solicitantes."
+ },
+ {
+  "id": "4.15#t0",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "Previa Beta(3,2) y cuatro éxitos en seis. La posterior es…",
+  "a": "**Beta(7,4).** Añade cuatro éxitos y dos fallos.",
+  "opciones": [
+   "Beta(7,8)",
+   "Beta(4,2)",
+   "Beta(5,6)",
+   "Beta(7,4)"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Añade todos los intentos como fallos.",
+   "Olvida la previa.",
+   "Intercambia resultados.",
+   "Añade cuatro éxitos y dos fallos."
+  ]
+ },
+ {
+  "id": "4.15#t1",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "Con Beta(6,4) posterior, ¿cuántos éxitos se esperan en 20?",
+  "a": "**12.** 20 × 0,6.",
+  "opciones": [
+   "6",
+   "8",
+   "12",
+   "20"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es un parámetro.",
+   "Son los fallos esperados.",
+   "20 × 0,6.",
+   "Supone certeza."
+  ]
+ },
+ {
+  "id": "4.15#t2",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "Con k = 20 y n = 80, el peso previo es…",
+  "a": "**20 %.** 20 de 100.",
+  "opciones": [
+   "20 %",
+   "25 %",
+   "80 %",
+   "4 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "20 de 100.",
+   "Divide solo por n.",
+   "Es el peso de los datos.",
+   "Invierte la proporción."
+  ]
+ },
+ {
+  "id": "4.15#t3",
+  "codigo": "4.15",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Inferencia bayesiana y predicción posterior",
+  "q": "Una previa simétrica arrastra una tasa de 0,3 hacia…",
+  "a": "**0,5.** Ambos parámetros son iguales.",
+  "opciones": [
+   "Cero",
+   "0,5",
+   "Uno",
+   "0,3 exacto"
+  ],
+  "correcta": 1,
+  "porque": [
+   "No es su centro.",
+   "Ambos parámetros son iguales.",
+   "Daría solo éxitos.",
+   "La muestra informa, pero su peso es finito."
+  ]
+ },
+ {
+  "id": "4.16#0",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "¿Por qué basta conocer pesos relativos?",
+  "a": "La constante común se cancela en el cociente."
+ },
+ {
+  "id": "4.16#1",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "¿Qué hace un rechazo?",
+  "a": "Repite el estado previo en la trayectoria."
+ },
+ {
+  "id": "4.16#2",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "¿Qué garantiza descartar mil pasos?",
+  "a": "Por sí solo nada. Es una elección que debe contrastarse."
+ },
+ {
+  "id": "4.16#3",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "¿Qué significa un tamaño efectivo pequeño?",
+  "a": "La precisión equivale a la de pocas extracciones independientes."
+ },
+ {
+  "id": "4.16#t0",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "Con propuesta simétrica y cociente 0,4 se acepta con probabilidad…",
+  "a": "**0,4.** Es inferior a uno.",
+  "opciones": [
+   "0,4",
+   "1",
+   "0,6",
+   "2,5"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es inferior a uno.",
+   "Solo si el cociente alcanza uno.",
+   "Es el rechazo.",
+   "Invierte el cociente."
+  ]
+ },
+ {
+  "id": "4.16#t1",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "Si el factor de autocorrelación es 4 y N = 800, el tamaño efectivo vale…",
+  "a": "**200.** Divide N entre cuatro.",
+  "opciones": [
+   "3.200",
+   "400",
+   "200",
+   "800"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Multiplica el factor.",
+   "Usa su raíz.",
+   "Divide N entre cuatro.",
+   "Ignora la dependencia."
+  ]
+ },
+ {
+  "id": "4.16#t2",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "Con potencia cero y dos hipótesis equiprobables queda…",
+  "a": "**50 % en cada una.** Se recupera la previa.",
+  "opciones": [
+   "La máxima verosimilitud",
+   "Una sola hipótesis",
+   "La media empírica",
+   "50 % en cada una"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La evidencia no pesa.",
+   "Ambas mantienen masa.",
+   "Depende de datos.",
+   "Se recupera la previa."
+  ]
+ },
+ {
+  "id": "4.16#t3",
+  "codigo": "4.16",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Monte Carlo por cadenas de Markov y Metropolis",
+  "q": "Para pasar de error Monte Carlo 2 a 1 manteniendo la varianza, hace falta…",
+  "a": "**Cuadruplicarlo.** El error cae con la raíz del tamaño.",
+  "opciones": [
+   "Duplicar el tamaño efectivo",
+   "Cuadruplicarlo",
+   "Reducirlo a la mitad",
+   "Quitar los rechazos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Solo divide por raíz de dos.",
+   "El error cae con la raíz del tamaño.",
+   "Empeora el error.",
+   "Distorsiona el objetivo."
+  ]
+ },
+ {
+  "id": "4.17#0",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "¿Qué minimiza la mediana?",
+  "a": "La suma de desviaciones absolutas."
+ },
+ {
+  "id": "4.17#1",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "¿Para qué se usa τ?",
+  "a": "Para fijar qué parte de la distribución condicional se estima."
+ },
+ {
+  "id": "4.17#2",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "¿Cómo obtienes el cuantil del Nordeste?",
+  "a": "Suma intercepto y pendiente del indicador."
+ },
+ {
+  "id": "4.17#3",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "¿Qué pasa si duplicas todas las rentas?",
+  "a": "Intercepto y pendiente también se duplican."
+ },
+ {
+  "id": "4.17#t0",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "Con τ = 0,8 y residuo positivo 10 la pérdida es…",
+  "a": "**8.** 0,8 × 10.",
+  "opciones": [
+   "2",
+   "8",
+   "10",
+   "64"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Usa el peso opuesto.",
+   "0,8 × 10.",
+   "Falta ponderar.",
+   "No se eleva al cuadrado."
+  ]
+ },
+ {
+  "id": "4.17#t1",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "Para n = 9 y τ = 0,75 se usa la observación ordenada…",
+  "a": "**7.** Techo de 6,75.",
+  "opciones": [
+   "6",
+   "9",
+   "8",
+   "7"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Redondea hacia abajo.",
+   "Es el máximo.",
+   "Añade una posición.",
+   "Techo de 6,75."
+  ]
+ },
+ {
+  "id": "4.17#t2",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "Si el intercepto es 40 y la pendiente binaria −6, el segundo grupo tiene…",
+  "a": "**34.** Se suman ambos.",
+  "opciones": [
+   "46",
+   "−6",
+   "34",
+   "40"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte el signo.",
+   "Solo mide la brecha.",
+   "Se suman ambos.",
+   "Es el grupo de referencia."
+  ]
+ },
+ {
+  "id": "4.17#t3",
+  "codigo": "4.17",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Regresión cuantílica y heterogeneidad distributiva",
+  "q": "¿Qué modelo coincide con dos cuantiles empíricos ajustados por separado?",
+  "a": "**Constante e indicador de grupo.** Permite dos niveles libres.",
+  "opciones": [
+   "Constante e indicador de grupo",
+   "Solo constante",
+   "Solo el indicador",
+   "Mínimos cuadrados"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Permite dos niveles libres.",
+   "Obliga a compartir nivel.",
+   "Fija en cero la referencia.",
+   "Estima medias."
+  ]
+ },
+ {
+  "id": "4.18#0",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "¿Cuándo coinciden las razones de cuentas y tasas?",
+  "a": "Cuando las exposiciones son iguales."
+ },
+ {
+  "id": "4.18#1",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "¿Qué hace el offset?",
+  "a": "Impone proporcionalidad entre exposición y media a características fijas."
+ },
+ {
+  "id": "4.18#2",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "¿Qué indica exp(β) = 1,2?",
+  "a": "Una tasa un 20 % mayor, con lo demás constante."
+ },
+ {
+  "id": "4.18#3",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "¿Qué es sobredispersión?",
+  "a": "Varianza condicional mayor que la media del modelo Poisson."
+ },
+ {
+  "id": "4.18#t0",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "Treinta incidencias en 600 horas equivalen a…",
+  "a": "**5 por cien horas.** 30/600 × 100.",
+  "opciones": [
+   "0,5 por hora",
+   "20 por hora",
+   "30 por hora",
+   "5 por cien horas"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Desplaza un decimal.",
+   "Invierte las unidades.",
+   "Ignora el tiempo.",
+   "30/600 × 100."
+  ]
+ },
+ {
+  "id": "4.18#t1",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "Al triplicar la exposición con tasa fija, la media…",
+  "a": "**Se triplica.** Es exposición por tasa.",
+  "opciones": [
+   "Permanece igual",
+   "Se triplica",
+   "Se divide por tres",
+   "Sube tres eventos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La tasa es constante.",
+   "Es exposición por tasa.",
+   "Invierte la escala.",
+   "El cambio es multiplicativo."
+  ]
+ },
+ {
+  "id": "4.18#t2",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "Si β = 0, la razón de tasas es…",
+  "a": "**1.** Exp(0) = 1.",
+  "opciones": [
+   "1",
+   "0",
+   "−1",
+   "100"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Exp(0) = 1.",
+   "Confunde logaritmo y razón.",
+   "La razón es positiva.",
+   "Confunde escala y porcentaje."
+  ]
+ },
+ {
+  "id": "4.18#t3",
+  "codigo": "4.18",
+  "bloque": 4,
+  "nivel": 4,
+  "titulo": "Modelos de recuento y exposición",
+  "q": "¿Qué cuestiona la sobredispersión con media bien especificada?",
+  "a": "**Los errores estándar de Poisson.** La fórmula supone equidispersión.",
+  "opciones": [
+   "El signo de la exposición",
+   "La inclusión de ceros",
+   "Los errores estándar de Poisson",
+   "La definición de recuento"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es positiva por construcción.",
+   "Son válidos.",
+   "La fórmula supone equidispersión.",
+   "Los sucesos siguen siendo enteros."
+  ]
+ },
+ {
   "id": "5.01#0",
   "codigo": "5.01",
   "bloque": 5,
@@ -43760,6 +44504,502 @@ export default [
    "Incluye todos los compromisos del periodo.",
    "Descarta precisamente los fallos.",
    "Mezcla dinero con pedidos."
+  ]
+ },
+ {
+  "id": "9.14#0",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "¿Cuándo es estable M/M/1?",
+  "a": "Cuando la tasa media de servicio supera a la de entradas."
+ },
+ {
+  "id": "9.14#1",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "¿Qué diferencia hay entre L y Lq?",
+  "a": "La ocupación media del servidor."
+ },
+ {
+  "id": "9.14#2",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "¿Qué mide 1/μ?",
+  "a": "El tiempo medio de atención."
+ },
+ {
+  "id": "9.14#3",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "¿Por qué una espera media corta no garantiza el plazo?",
+  "a": "Una parte de los usuarios puede sufrir esperas muy por encima de esa media."
+ },
+ {
+  "id": "9.14#t0",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "Llegan tres trabajos por hora y se sirven cinco. El tiempo medio total es…",
+  "a": "**30 min.** 60/(5−3).",
+  "opciones": [
+   "12 min",
+   "18 min",
+   "30 min",
+   "60 min"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Solo servicio.",
+   "Es la espera.",
+   "60/(5−3).",
+   "Equivale a un margen de una unidad."
+  ]
+ },
+ {
+  "id": "9.14#t1",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "Una cola media de seis y 12 entradas por hora implican una espera de…",
+  "a": "**30 min.** Little da 6/12 horas.",
+  "opciones": [
+   "30 min",
+   "2 min",
+   "6 min",
+   "72 min"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Little da 6/12 horas.",
+   "Invierte las unidades.",
+   "Confunde personas y minutos.",
+   "Multiplica en vez de dividir."
+  ]
+ },
+ {
+  "id": "9.14#t2",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "La utilización de un servidor estable puede ser…",
+  "a": "**85 %.** Queda capacidad media.",
+  "opciones": [
+   "120 %",
+   "100 %",
+   "−10 %",
+   "85 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Excede capacidad.",
+   "No hay margen.",
+   "Las tasas son positivas.",
+   "Queda capacidad media."
+  ]
+ },
+ {
+  "id": "9.14#t3",
+  "codigo": "9.14",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Teoría de colas y capacidad de servicio",
+  "q": "Pasar de uno a dos servidores independientes exige…",
+  "a": "**Modelar el servicio paralelo.** Cambia la dinámica de estados.",
+  "opciones": [
+   "Duplicar las llegadas",
+   "Modelar el servicio paralelo",
+   "Eliminar la espera",
+   "Dividir siempre Wq por dos"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Son externas.",
+   "Cambia la dinámica de estados.",
+   "Todavía puede haber cola.",
+   "La respuesta es no lineal."
+  ]
+ },
+ {
+  "id": "9.15#0",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "¿Qué pasa si D se cuadruplica?",
+  "a": "El lote óptimo se duplica."
+ },
+ {
+  "id": "9.15#1",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "¿Qué ocurre con h al aumentar el coste de financiación?",
+  "a": "Sube si incluye el coste del capital, lo que reduce Q*."
+ },
+ {
+  "id": "9.15#2",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "¿Qué se controla al emitir pedidos?",
+  "a": "La posición de inventario."
+ },
+ {
+  "id": "9.15#3",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "¿Por qué revisar la tarifa por volumen?",
+  "a": "Puede cambiar el coste de compra y desplazar el óptimo."
+ },
+ {
+  "id": "9.15#t0",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "Con Q = 800 y consumo uniforme, el inventario de ciclo medio es…",
+  "a": "**400.** Es Q/2.",
+  "opciones": [
+   "800",
+   "400",
+   "200",
+   "Cero"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el máximo.",
+   "Es Q/2.",
+   "Lo divide dos veces.",
+   "Solo al agotar el lote."
+  ]
+ },
+ {
+  "id": "9.15#t1",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "Si K se divide por cuatro, Q*…",
+  "a": "**Se reduce a la mitad.** Depende de √K.",
+  "opciones": [
+   "Se cuadruplica",
+   "Se mantiene",
+   "Se divide por cuatro",
+   "Se reduce a la mitad"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Cambio inverso.",
+   "K interviene.",
+   "Olvida la raíz.",
+   "Depende de √K."
+  ]
+ },
+ {
+  "id": "9.15#t2",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "Demanda diaria 8, plazo 6 días y reserva 12. El punto de pedido vale…",
+  "a": "**60.** 8 × 6 + 12.",
+  "opciones": [
+   "48",
+   "36",
+   "60",
+   "96"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Falta la reserva.",
+   "Resta la reserva.",
+   "8 × 6 + 12.",
+   "Confunde reserva con plazo."
+  ]
+ },
+ {
+  "id": "9.15#t3",
+  "codigo": "9.15",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Inventarios, lote económico y punto de pedido",
+  "q": "En el EOQ básico óptimo se igualan…",
+  "a": "**Coste de ordenar y mantener el ciclo.** Lo implica la condición de primer orden.",
+  "opciones": [
+   "Coste de ordenar y mantener el ciclo",
+   "Ventas y margen",
+   "Lote y demanda anual",
+   "Plazo y consumo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Lo implica la condición de primer orden.",
+   "No intervienen.",
+   "Solo en un caso especial.",
+   "Sus unidades difieren."
+  ]
+ },
+ {
+  "id": "9.16#0",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "¿Qué impide xᵢⱼ ≤ yⱼ?",
+  "a": "Asignar pedidos a una planta cerrada."
+ },
+ {
+  "id": "9.16#1",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "¿Qué objetivo protege al cliente más lejano?",
+  "a": "Minimizar la distancia máxima."
+ },
+ {
+  "id": "9.16#2",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "¿Qué cambia si los pedidos se pueden dividir?",
+  "a": "Las asignaciones pueden ser fracciones."
+ },
+ {
+  "id": "9.16#3",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "¿Qué expresa un ahorro neto negativo?",
+  "a": "La alternativa de referencia tiene menor coste bajo los supuestos."
+ },
+ {
+  "id": "9.16#t0",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "Con fijo adicional 600 y ahorro de 50 por viaje, la indiferencia llega con…",
+  "a": "**12 viajes.** 600/50.",
+  "opciones": [
+   "12 viajes",
+   "10 viajes",
+   "13 viajes",
+   "30 viajes"
+  ],
+  "correcta": 0,
+  "porque": [
+   "600/50.",
+   "Solo ahorra 500.",
+   "Ya hay ahorro neto.",
+   "Excede el umbral."
+  ]
+ },
+ {
+  "id": "9.16#t1",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "Al minimizar la peor distancia eliges el problema de…",
+  "a": "**Centro.** Protege el máximo.",
+  "opciones": [
+   "Mediana",
+   "Asignación sin costes",
+   "Centro",
+   "Lote económico"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Minimiza una suma.",
+   "No evalúa distancia.",
+   "Protege el máximo.",
+   "Equilibra inventarios."
+  ]
+ },
+ {
+  "id": "9.16#t2",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "Si y vale cero, una asignación no negativa limitada por y vale…",
+  "a": "**Cero.** Cierra el flujo.",
+  "opciones": [
+   "Uno",
+   "Cero",
+   "Media unidad",
+   "Cualquier fracción"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Viola el límite.",
+   "Cierra el flujo.",
+   "Sigue siendo positiva.",
+   "Requiere apertura."
+  ]
+ },
+ {
+  "id": "9.16#t3",
+  "codigo": "9.16",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Localización de instalaciones y cobertura",
+  "q": "¿Qué descarta primero una ubicación con coste bajo y un viaje de 140 km?",
+  "a": "**Un límite obligatorio de 100 km.** Incumple cobertura.",
+  "opciones": [
+   "Una media de 80 km",
+   "Un máximo de 150 km",
+   "Una tarifa fija",
+   "Un límite obligatorio de 100 km"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es compatible.",
+   "Permite 140.",
+   "Afecta al coste.",
+   "Incumple cobertura."
+  ]
+ },
+ {
+  "id": "9.17#0",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "¿Cuántas ecuaciones independientes hay en dos por dos equilibrado?",
+  "a": "Tres. Una suma se obtiene de las restantes."
+ },
+ {
+  "id": "9.17#1",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "¿Qué indica un ciclo con coste negativo?",
+  "a": "Si puede recorrerse con flujo positivo, hay una mejora factible."
+ },
+ {
+  "id": "9.17#2",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "¿Qué cambia si duplicas todas las tarifas?",
+  "a": "El plan óptimo se conserva y el coste se duplica."
+ },
+ {
+  "id": "9.17#3",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "¿Cuándo haría falta elegir arcos con binarias?",
+  "a": "Cuando usar una ruta implica un fijo de activación."
+ },
+ {
+  "id": "9.17#t0",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "Con x = 14, París sirve a Lisboa…",
+  "a": "**4.** Madrid ya cubre diez.",
+  "opciones": [
+   "14",
+   "10",
+   "6",
+   "4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Supera su capacidad.",
+   "Desaprovecha la ventaja madrileña.",
+   "Son los pedidos a Barcelona.",
+   "Madrid ya cubre diez."
+  ]
+ },
+ {
+  "id": "9.17#t1",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "Al intercambiar un par factible se ahorran…",
+  "a": "**734 km.** 1.131 menos 397.",
+  "opciones": [
+   "397 km",
+   "734 km",
+   "1.131 km",
+   "1.528 km"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Solo una ventaja.",
+   "1.131 menos 397.",
+   "Falta la otra ruta.",
+   "Suma las ventajas."
+  ]
+ },
+ {
+  "id": "9.17#t2",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "Si las dos ofertas son diez y se piden 22 viajes, el modelo sin faltantes es…",
+  "a": "**Inviable.** Faltan dos plazas.",
+  "opciones": [
+   "Degenerado",
+   "Ilimitado",
+   "Inviable",
+   "Óptimo"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Describe otro fenómeno.",
+   "Hay cotas físicas.",
+   "Faltan dos plazas.",
+   "No hay plan factible."
+  ]
+ },
+ {
+  "id": "9.17#t3",
+  "codigo": "9.17",
+  "bloque": 9,
+  "nivel": 3,
+  "titulo": "Optimización logística y redes de transporte",
+  "q": "Un coste reducido cero en una ruta sin uso sugiere…",
+  "a": "**Posible óptimo alternativo.** Comprueba que exista movimiento factible.",
+  "opciones": [
+   "Posible óptimo alternativo",
+   "Un ahorro seguro",
+   "Un error en toda la matriz",
+   "Demanda nula"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Comprueba que exista movimiento factible.",
+   "El coste marginal sería nulo.",
+   "Puede haber empate.",
+   "No se deduce."
   ]
  }
 ];

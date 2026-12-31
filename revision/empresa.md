@@ -102,3 +102,12 @@ Se distinguen los supuestos de los ejemplos, los resultados recalculados y el al
 **Fuentes de contraste.** [Ley de Sociedades de Capital, arts. 4, 29 y 198–200](https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544), [INE, IPC base 2025, ponderaciones](https://www.ine.es/metodologia/t25/metodologia_IPC_base_2025.pdf#page=19), [Eurostat, componentes del coste laboral](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Labour_cost_structural_statistics_-_levels), [Departamento de Justicia de EE. UU., concentración](https://www.justice.gov/atr/merger-guidelines/applying-merger-guidelines/guideline-1) y [MIT, inventarios y lote económico](https://www.ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/6c8fec8f99bcf7059b73b82e96d43901_MIT2_854F16_Inventory.pdf#page=44).
 
 Fuentes complementarias de los bloques 8 y 9 · [AEAT, ETF](https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa/ley-medidas-prevencion-lucha-contra-fiscal.html) · [OCDE, TiVA](https://www.oecd.org/content/dam/oecd/en/topics/policy-sub-issues/trade-in-value-added/tiva-2023-ESP.pdf#page=6) · [Christensen Institute](https://www.christenseninstitute.org/wp-content/uploads/2018/11/Driving-Disruption.pdf#page=5).
+
+## Operaciones y logística
+
+| Ficha | Control | Alcance |
+|---|---|---|
+| 9.14 | La espera es el tiempo total menos el servicio. | Las 80 horas son supuestas. |
+| 9.15 | En el lote continuo coinciden los costes de ordenar y mantener. | La demanda de kits es una transformación docente de AirPassengers. |
+| 9.16 | Ahorros unitarios de 1.131 y 397 km. | Distancias históricas de eurodist y tarifas hipotéticas. |
+| 9.17 | El coste mínimo se verifica enumerando las asignaciones enteras factibles. | Cambiar un par de rutas reduce 734 km. |

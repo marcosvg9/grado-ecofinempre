@@ -12,6 +12,7 @@ export function decision(codigo,t){
   f.tiempo="90–120 min";
   f.secciones.splice(1,0,{titulo:t.metodo,atajo:"Modelo",contenido:[{tipo:"parrafos",items:t.modelo}]});
   const m=seminario(t.taller,t.marco,t.pregunta,t.respuesta,t.datos,t.entradas,t.salidas,t.formulas,t.calcular);
+  if(t.replica)m.archivos=t.replica(m.archivos.csv);
   const [control,unidadControl,min,max,interpretar]=t.control;
   m.escenarios=t.datos.filas.map(([nombre,inicio,...fijos],i)=>({
     caso:nombre,esSEC:true,control,unidad:unidadControl,min,max,inicio,etiquetas:m.etiquetas,

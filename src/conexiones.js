@@ -9,6 +9,7 @@ for(const [codigo,bases] of Object.entries(PRERREQUISITOS)){
 
 // Relaciones de aplicación que no imponen nuevos requisitos para leer una ficha.
 const puentes=[
+  ["7.08","6.06","Compara el circulante operativo con la liquidez disponible a corto plazo."],
   ["15.11","16.01","Comprueba si ajustar las ramas por separado mantiene la suma del agregado."],
   ["28.04","7.02","Compara la cuota hipotecaria con el coste de uso y separa intereses de devolución de principal."],
   ["1.08","20.02","Convierte los supuestos de un modelo en relaciones causales que puedas discutir."],
@@ -34,6 +35,15 @@ const puentes=[
   ["10.09","21.09","Descompón el coste laboral y examina qué ocurre al imputar remuneración al trabajo autónomo."],
   ["10.02","10.15","Contrasta el empleo de los hogares residentes con el de las unidades productoras residentes."],
   ["23.11","15.12","Reproduce una previsión con la información disponible en su fecha original."],
+  ["4.13","9.12","Valora con el dual la capacidad que libera un proveedor."],
+  ["4.14","9.16","Activa un almacén mediante una variable binaria y acota sus envíos."],
+  ["4.15","23.10","Compara cómo cambia una previsión al variar la fuerza de la información previa."],
+  ["4.16","26.09","Compara la precisión de simulaciones independientes y trayectorias autocorrelacionadas."],
+  ["4.17","9.15","Usa el coste de quedarse corto para elegir un cuantil de demanda."],
+  ["4.18","25.02","Separa el uso de una media multiplicativa del supuesto de distribución Poisson."],
+  ["9.14","6.03","Imputa las paradas por minutos de espera o por intervenciones y compara los incentivos."],
+  ["9.15","7.08","Valora el capital inmovilizado por el tamaño de los lotes."],
+  ["9.17","2.11","Asigna rutas atendiendo a la ventaja comparativa de los orígenes."],
   ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
 ];
 

@@ -25,6 +25,15 @@ export const opciones={
     ["Cambio de nivel en 2020T2",["Varianza habitual","Permitir un salto adicional"]],
     ["Restricciones exactas",["Anuales por rama","Anuales y total trimestral"]],
     ["Periodo de evaluación",["2013–2025","2013–2019","2020–2021","2022–2025"]]
+  ]},
+  fabrica:{titulo:"Dirigir una fábrica de muebles",tipo:"Investigación operativa · Empresa",texto:"Decide cuántos bancos y mesas fabricar esta semana. Compara dos turnos, negocia el precio del refuerzo y mide el coste de proteger las existencias.",muestra:"31 árboles · 3 lotes",base:[0,80,10,80,300,0,0],campos:[
+    ["Lote de madera",["L1 · 162 pies³","L2 · 241 pies³","L3 · 532,3 pies³"]],
+    ["Rendimiento del corte",{50:"50 %",65:"65 %",80:"80 %",90:"90 %"}],
+    ["Reserva mínima",{0:"0 pies³",10:"10 pies³",30:"30 pies³",60:"60 pies³"}],
+    ["Capacidad semanal",{80:"80 horas",120:"120 horas",160:"160 horas"}],
+    ["Precio de 40 h extra",{200:"200 €",300:"300 €",400:"400 €",600:"600 €",900:"900 €"}],
+    ["Decisión de personal",["Elegir el mayor margen","Solo jornada normal","Contratar refuerzo"]],
+    ["Prioridad de pedidos",["Maximizar margen","Bancos primero","Mesas primero"]]
   ]}
 };
 export function validaMetodos(id,s){

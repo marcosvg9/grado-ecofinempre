@@ -222,7 +222,7 @@ export default function Investigacion({id,borradores={},redactar}){
     <a className="mmVolver" href="#/laboratorio">← Laboratorio</a>
     <p className="selloCampus">Estudios empíricos · R y Python</p>
     <h1 className="titular">Máster e investigación</h1>
-    <p className="invPregunta">Replica estudios, anticipa el PIB o reconstruye las cifras de empleo y rentas. Cambia un supuesto y explica qué parte de la conclusión se mantiene.</p>
+    <p className="invPregunta">Replica estudios, anticipa el PIB o planifica la producción de una fábrica. Cambia un supuesto y explica qué parte de la conclusión se mantiene.</p>
     <div className="invEstudios">{Object.entries(estudios).map(([k,c],j)=>{
       const estado=borradores["inv-"+k+"-lista"]||"";
       const abierto=Object.keys(borradores).some(x=>x.startsWith("inv-"+k+"-"));

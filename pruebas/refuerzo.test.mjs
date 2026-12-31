@@ -45,7 +45,7 @@ test("sesiones antiguas, blancos y diagnóstico sin fecha, sin corregir exámene
   assert.ok(sincronizar({examenes:[otro,examen],refuerzo:cerrado},indice).errores[id].corregida);
 });
 
-test("333 fichas con un reto de tres temas y al menos dos bloques",()=>{
+test("343 fichas con un reto de tres temas y al menos dos bloques",()=>{
   let casos=0;
   for(const [codigo,t] of temasPorCodigo){
     const vistas=conexiones(codigo);

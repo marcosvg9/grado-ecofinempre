@@ -44,7 +44,8 @@ const TIPOS = new Set([
   "parrafos", "rejilla", "pasos", "tabla", "acordeon",
   "escenarioCuentas", "prediccionPIB", "viajeros", "pedidoInterior", "suministroGas", "riesgoDiario", "cuentaGEI", "escenariosINE", "revisionCNTR", "ensayoAhorro", "accesoVivienda", "seminario", "replica", "sensibilidad", "preguntas", "destacado", "fuentes", "diario", "grafico", "test",
 ]);
-const SECCIONES = ["Errores típicos", "Compruébate", "Para profundizar", "Puente con la contabilidad nacional"];
+const SECCIONES = ["Errores típicos", "Compruébate", "Para profundizar"];
+const CONEXIONES = ["Puente con la contabilidad nacional", "Aplicación en otra materia"];
 const CAMPOS = ["tiempo", "nucleo", "requiere", "abre"];
 
 /* Cada entrada de «requiere»/«abre» empieza por el código; el resto es una
@@ -86,6 +87,7 @@ for (const archivo of archivos) {
     if (partir(txt || "").some((x) => x.math)) err(`fórmula en ${donde}: los títulos no la renderizan`);
 
   const titulos = f.secciones.map((s) => s.titulo);
+  if (!CONEXIONES.some(t=>titulos.includes(t))) err("falta la conexión entre asignaturas");
   for (const req of SECCIONES) if (!titulos.includes(req)) err(`falta sección «${req}»`);
   for (const k of CAMPOS) if (!f[k]) err(`falta campo ${k}`);
 

@@ -30,7 +30,7 @@ export function seminario(titulo,marco,pregunta,respuesta,datos,variables,salida
   const modeloSEC=escenarios[0];
   const archivos=programa(fuente+" "+dic+". a = "+etiquetas[0]+", b = "+etiquetas[1],
     [["caso",...args],...filas].map(v=>v.join(",")).join("\n"),"caso a b",
-    `from math import sqrt, exp${formulas.includes("ceiling(")?", ceil as ceiling":""}
+    `from math import sqrt, exp${formulas.includes("floor(")?", floor":""}${formulas.includes("ceiling(")?", ceil as ceiling":""}
 for caso, *fila in datos:
     ${args.join(", ")}${args.length===1?",":""} = map(float, fila)
     a = ${pyA}
