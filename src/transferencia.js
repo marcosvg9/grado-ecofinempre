@@ -1,5 +1,13 @@
 // El contraste de dos conceptos es formativo y queda fuera de las notas del test.
 const encargos=[
+  ["21.11","4.17","De diez episodios, cuatro terminan en la semana dos y otros tres se censuran ese día. En la semana cuatro se observa otra salida. ¿Coinciden las medianas de seguimiento y de espera estimada?",
+    "El seguimiento mediano termina en la semana dos. La curva de espera vale 0,6 en esa fecha y cae a 0,6 × 2/3 = 0,4 en la semana cuatro. La mediana estimada de reempleo es cuatro semanas."],
+  ["21.12","4.11","Dos cohortes tienen el mismo porcentaje de reempleo al año, pero una concentra todas sus salidas en enero. ¿Basta con modelar el indicador anual para comparar el ritmo?",
+    "El indicador anual pierde las fechas. Compararía curvas de supervivencia y conjuntos en riesgo por periodo, revisando si una única razón de riesgos es defendible ante esa concentración inicial."],
+  ["21.13","4.12","Un probit predice bien quién trabaja usando el acceso a guardería. ¿Basta eso para excluir el acceso a guardería de la ecuación de salario?",
+    "La capacidad predictiva ayuda a explicar la participación. Todavía debo descartar que el acceso a cuidados permita elegir empleos con otros horarios o mejor remuneración a igualdad de los demás regresores."],
+  ["21.14","2.09","Una empresa paga 9 € por hora durante 100 horas. Al subir a 10 €, las horas pasan a 95. ¿Qué diferencia hay entre el coste simulado con horas fijas y el observado?",
+    "El coste adicional mecánico son 100 €. Con las nuevas horas la masa pasa de 900 a 950 € y crece 50 €. La diferencia son cinco horas al nuevo precio. Atribuir la caída de horas a la tarifa requiere evidencia adicional."],
   ["2.15","9.06","Una prima de 50 € eleva el ingreso esperado en 15 € si el técnico se esfuerza. El esfuerzo cuesta 12 € y deja una utilidad neta de 48 €. Otra empresa le ofrece 52 € seguros. ¿Servirá el contrato?",
     "El esfuerzo es preferible por 3 €, pero la alternativa externa supera en 4 € su utilidad. Aumentaría el fijo en 4 € para igualarla, o algo más para asegurar la aceptación, sin alterar la ventaja del esfuerzo."],
   ["2.16","9.08","Un cliente valora el paquete básico en 75 € y el completo en 130 €. El básico cuesta 45 €. ¿Cuánto puedes pedir por el completo si el comprador puede elegir libremente?",

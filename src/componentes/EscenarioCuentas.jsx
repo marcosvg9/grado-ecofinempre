@@ -105,7 +105,7 @@ function Matriz({bonos}){
   </div>;
 }
 
-const indicadores={"2.16":1,"2.17":1,"4.16":1,"4.17":1,"9.14":1,"9.16":1,"9.17":1,"3.14":1,"3.15":1,"9.12":1,"9.13":1,"10.15":1,"4.12":1,"3.12":1,"3.13":1,"13.11":2};
+const indicadores={"21.12":1,"2.16":1,"2.17":1,"4.16":1,"4.17":1,"9.14":1,"9.16":1,"9.17":1,"3.14":1,"3.15":1,"9.12":1,"9.13":1,"10.15":1,"4.12":1,"3.12":1,"3.13":1,"13.11":2};
 const numero=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
 const eje=n=>Math.abs(n)>=100000?n.toLocaleString("es-ES",{notation:"compact",maximumFractionDigits:1}):numero(n);
 function Curva({modelo,unidad,x,indice}){

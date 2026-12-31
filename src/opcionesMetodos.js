@@ -34,6 +34,11 @@ export const opciones={
     ["Precio de 40 h extra",{200:"200 €",300:"300 €",400:"400 €",600:"600 €",900:"900 €"}],
     ["Decisión de personal",["Elegir el mayor margen","Solo jornada normal","Contratar refuerzo"]],
     ["Prioridad de pedidos",["Maximizar margen","Bancos primero","Mesas primero"]]
+  ]},
+  duracion:{titulo:"Duración del desempleo y vuelta al trabajo",tipo:"Econometría laboral · Supervivencia",texto:"¿Cuánto tiempo pasa hasta el primer reempleo? Reconstruye dos curvas de Kaplan–Meier y comprueba si el ritmo relativo de salida se mantiene con el tiempo.",muestra:"3.343 episodios",base:[13,0,0],campos:[
+    ["Horizonte",{4:"8 semanas",8:"16 semanas",13:"26 semanas",20:"40 semanas",26:"52 semanas"}],
+    ["102 casos sin clasificar",["Excluir","Censurar","Tratar como reempleos"]],
+    ["Empates en Cox",["Breslow","Efron"]]
   ]}
 };
 export function validaMetodos(id,s){

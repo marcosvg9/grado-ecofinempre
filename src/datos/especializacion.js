@@ -133,6 +133,30 @@ export default [
         "n": 4,
         "k": "Para estimar el efecto de una herramienta sobre el empleo hay que pasar de tareas a horas y de horas a producción demandada.",
         "b": "OIT · Generative AI and jobs: A 2025 update"
+      },
+      {
+        "t": "Duración del desempleo y estimador de Kaplan–Meier",
+        "n": 4,
+        "k": "Si la entrevista termina antes de encontrar trabajo, sabemos algo sobre la espera. ¿Cómo aprovechar esa información sin inventar una fecha de salida?",
+        "b": "Ecdat · UnempDur"
+      },
+      {
+        "t": "Modelo de Cox y riesgos proporcionales",
+        "n": 4,
+        "k": "¿Tiene sentido resumir con una sola cifra la diferencia de ritmo de reempleo entre solicitantes y el resto?",
+        "b": "Ecdat · UnempDur"
+      },
+      {
+        "t": "Selección muestral y corrección de Heckman",
+        "n": 4,
+        "k": "Una encuesta registra salarios únicamente de quienes trabajan. ¿Qué necesitas suponer para estimar la oferta salarial de toda la población estudiada?",
+        "b": "Wooldridge · mroz"
+      },
+      {
+        "t": "Microsimulación salarial y cobertura de un suelo por hora",
+        "n": 4,
+        "k": "Dos sectores con igual salario medio pueden necesitar presupuestos muy distintos para elevar sus salarios más bajos. ¿Cómo calcularías la diferencia?",
+        "b": "Wooldridge · mroz"
       }
     ]
   },

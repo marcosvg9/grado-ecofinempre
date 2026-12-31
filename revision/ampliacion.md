@@ -1,6 +1,6 @@
 # Ejercicios de especialización
 
-Las 116 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los 12 [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.
+Las 120 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los 12 [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.
 
 ## 20. Econometría causal y evaluación de políticas públicas
 
@@ -31,6 +31,10 @@ Las 116 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 | 21.08 | **Un convenio con salario congelado**. El salario es 14 + 0,5 × 16 = 22 €. A precios iniciales equivale a 22/1,04 ≈ 21,15 €. La variación real es 100 × (1/1,04 − 1) ≈ −3,85 %. | Una congelación aislada admite varias causas. Para estudiar rigidez examina la frecuencia de congelaciones y recortes entre trabajadores comparables. |
 | 21.09 | **El trabajo de los propietarios**. La cuota asalariada es 48 %. Cada hora asalariada recibe 48/3 = 16 €. Imputar ese importe añade 0,5 × 16 = 8 millones y eleva la cuota al 56 %. | Si la hora autónoma se valora al 75 % de la asalariada, la imputación baja a 6 millones y la cuota al 54 %. Estos escenarios ilustran sensibilidad, sin establecer límites estadísticos. |
 | 21.10 | **Automatizar borradores de informes**. Cada informe pasa de 10 a 10 × (1 − 0,40 × 0,50) = 8 horas. Para 115 informes hacen falta 920 horas, un 8 % menos. | Con 1.000/8 = 125 informes se recuperan las horas iniciales. La plantilla dependerá además de jornadas, reasignaciones y necesidades de revisión. |
+| 21.11 | **El error de contar a quien deja la encuesta como empleado**. Sale una de las cinco. S₂ = 0,8 × 0,8 = 0,64. Si cada visita dista dos semanas, el área hasta la semana cuatro es 2 × (1 + 0,8) = 3,6 semanas. | Contar solo los tres reempleos sobre diez daría 70 % aún sin trabajo. Convertir las tres pérdidas de contacto en reempleos daría 40 %. Ambas reglas imputan desenlaces sin justificarlos. |
+| 21.12 | **Las dos primeras semanas bajo igualdad de riesgos**. Con HR = 1 se esperan 500 × 1.795/3.241 ≈ 276,92 reempleos de solicitantes. Su contribución es 68 menos esa cifra, es decir, -208,92. | Este tramo empuja el coeficiente hacia valores negativos. Para estimar la razón global hay que incorporar las demás fechas con sus denominadores actualizados. |
+| 21.13 | **Una exclusión discutible**. El ajuste ponderado da δ ≈ −0,26421. Para 12 años, la media observada del log salario es 1,12730 y la media de λ es 0,68508. El intercepto estimado es 1,12730 + 0,26421 × 0,68508 ≈ 1,30830. | Los cuidados también pueden condicionar distancia, flexibilidad, ocupación o experiencia acumulada. Excluirlos de la ecuación salarial es un supuesto fuerte. El ajuste ilustra el procedimiento y deja abierta su validez empírica. |
+| 21.14 | **¿Qué exigiría un suelo de tres dólares?**. Las 178 acumulan 216.304 horas y una masa de 423.311,4608 USD. El aumento sería 3 × 216.304 − 423.311,4608 = 225.600,5392 USD anuales. | El promedio por afectada ronda los 1.267,42 USD al año. No puede interpretarse como gasto público ni como variación de renta neta. |
 
 ## 22. Inteligencia artificial y aprendizaje automático en economía
 
@@ -192,4 +196,4 @@ Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 pregun
 
 ### Energía, demografía y estadística oficial
 
-Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 116 seminarios, 348 ejercicios y doce proyectos reproducibles. Ver [manual de prácticas](../practicas/avanzado/README.md).
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 120 seminarios, 360 ejercicios y doce proyectos de bloque, además del laboratorio de duración del desempleo. Ver [manual de prácticas](../practicas/avanzado/README.md).

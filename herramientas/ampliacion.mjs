@@ -4,7 +4,7 @@ import {readFile,writeFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 const unidades=[
   [20,10,"Econometría causal y evaluación de políticas públicas","Cómo construir una comparación creíble y distinguir un efecto del sesgo de selección."],
-  [21,10,"Economía laboral avanzada","Salarios, transiciones y poder de negociación. De las decisiones individuales a las rentas agregadas."],
+  [21,14,"Economía laboral avanzada","Salarios, transiciones y poder de negociación. De las decisiones individuales a las rentas agregadas."],
   [22,12,"Inteligencia artificial y aprendizaje automático en economía","Del primer modelo predictivo a la validación y supervisión de procesos estadísticos."],
   [23,12,"Macroeconometría avanzada y predicción económica","Identificación de perturbaciones, señales no observadas y previsión con información incompleta."],
   [24,8,"Análisis input-output y cadenas de valor","Cómo se propaga un pedido por las cadenas de producción y dónde se genera el valor."],
@@ -54,7 +54,7 @@ Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 pregun
 
 ### Energía, demografía y estadística oficial
 
-Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 116 seminarios, 348 ejercicios y doce proyectos reproducibles. Ver [manual de prácticas](../practicas/avanzado/README.md).
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 120 seminarios, 360 ejercicios y doce proyectos de bloque, además del laboratorio de duración del desempleo. Ver [manual de prácticas](../practicas/avanzado/README.md).
 `);
 const idx=new URL("fichas/index.js",raiz),s=await readFile(idx,"utf8");
 const ant=s.replace(/  \/\/ Inicio ampliación[\s\S]*?  \/\/ Fin ampliación\n/,"");

@@ -47,6 +47,10 @@ const puentes=[
   ["2.15","9.06","Comprueba si una política de primas consigue retener al equipo y cambia su esfuerzo."],
   ["2.16","9.08","Calcula cuánto deja de ingresar la empresa cuando un cliente puede cambiar de tarifa."],
   ["2.17","9.17","Distingue la asignación eficiente de una ruta del precio que exige el mecanismo de compra."],
+  ["21.11","4.17","Contrasta la mediana de las esperas observadas con la mediana de Kaplan–Meier."],
+  ["21.12","4.11","Compara una verosimilitud binaria con la verosimilitud parcial de las salidas."],
+  ["21.13","4.12","Investiga por qué se observa el salario solo de quienes trabajan."],
+  ["21.14","2.09","Introduce una respuesta de las horas al coste por hora."],
   ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
 ];
 

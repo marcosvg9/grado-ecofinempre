@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   3032 preguntas de 346 fichas: 1641 abiertas y 1391 de test.
+   3064 preguntas de 350 fichas: 1657 abiertas y 1407 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -19984,6 +19984,502 @@ export default [
    "Olvida la implantación.",
    "Descuenta dos veces parte de la capacidad.",
    "Suma las horas fijas a las disponibles."
+  ]
+ },
+ {
+  "id": "21.11#0",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "¿Cómo entra una censura en el producto?",
+  "a": "Participa en el riesgo hasta su fecha y luego desaparece sin contar como salida."
+ },
+ {
+  "id": "21.11#1",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "¿Por qué elegir un horizonte común?",
+  "a": "Permite comparar áreas bajo ambas curvas sobre el mismo intervalo con soporte en los dos grupos."
+ },
+ {
+  "id": "21.11#2",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "¿Qué representa 1 − S(8)?",
+  "a": "La probabilidad acumulada estimada de reempleo hasta la semana ocho."
+ },
+ {
+  "id": "21.11#3",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "¿Qué sesgo amenaza una encuesta de stock?",
+  "a": "Los episodios largos tienen mayor probabilidad de estar presentes en la fecha de entrevista."
+ },
+ {
+  "id": "21.11#t0",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "Con 50 en riesgo, cinco salidas y nueve censuras al final, el factor de supervivencia es…",
+  "a": "**0,90.** El salto utiliza 5/50.",
+  "opciones": [
+   "0,72",
+   "0,90",
+   "0,82",
+   "0,10"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la fracción que continúa observada.",
+   "El salto utiliza 5/50.",
+   "Solo descuenta censuras.",
+   "Es la fracción de salidas."
+  ]
+ },
+ {
+  "id": "21.11#t1",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "Si S pasa de 0,55 a 0,50 en la semana 12 y sigue descendiendo, la mediana vale…",
+  "a": "**12 semanas.** Es el primer cruce del umbral.",
+  "opciones": [
+   "10",
+   "14",
+   "12 semanas",
+   "No se alcanza"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Todavía superaba 0,5.",
+   "No se exige caer estrictamente por debajo.",
+   "Es el primer cruce del umbral.",
+   "Se alcanzó exactamente la mitad."
+  ]
+ },
+ {
+  "id": "21.11#t2",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "Dos intervalos de dos semanas comienzan con S de 1 y 0,75. La media restringida es…",
+  "a": "**3,5 semanas.** 2 × (1 + 0,75).",
+  "opciones": [
+   "3,5 semanas",
+   "1,75 semanas",
+   "4 semanas",
+   "1,5 semanas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "2 × (1 + 0,75).",
+   "Falta el ancho.",
+   "Ignora el salto.",
+   "Falta el primer tramo."
+  ]
+ },
+ {
+  "id": "21.11#t3",
+  "codigo": "21.11",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Duración del desempleo y estimador de Kaplan–Meier",
+  "q": "Si quienes consiguen empleo dejan de contestar antes de notificarlo, preocupa…",
+  "a": "**La censura informativa.** El abandono contiene información sobre la salida.",
+  "opciones": [
+   "La inflación",
+   "La colinealidad",
+   "El redondeo",
+   "La censura informativa"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No se usan cifras monetarias.",
+   "No hay regresores.",
+   "Es un problema de selección.",
+   "El abandono contiene información sobre la salida."
+  ]
+ },
+ {
+  "id": "21.12#0",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "¿Qué elimina la comparación en un mismo instante?",
+  "a": "La intensidad de referencia común."
+ },
+ {
+  "id": "21.12#1",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "¿Cómo se codifica una razón de uno?",
+  "a": "Con β igual a cero."
+ },
+ {
+  "id": "21.12#2",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "¿Qué magnitud se compara con cero al ajustar?",
+  "a": "La suma de las contribuciones a la derivada respecto a β."
+ },
+ {
+  "id": "21.12#3",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "¿Qué indica una tendencia en los residuos de Schoenfeld?",
+  "a": "Conviene examinar si cambia el coeficiente con el tiempo."
+ },
+ {
+  "id": "21.12#t0",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "Si β = log(2), ¿cuánto vale la razón?",
+  "a": "**2.** Se exponencia el coeficiente.",
+  "opciones": [
+   "0,5",
+   "0,69",
+   "2",
+   "4"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Invierte los grupos.",
+   "Es el coeficiente aproximado.",
+   "Se exponencia el coeficiente.",
+   "Basta una exponencial."
+  ]
+ },
+ {
+  "id": "21.12#t1",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "Con 40 sin solicitud, 20 con solicitud y HR = 2, el peso esperado de solicitantes es…",
+  "a": "**50 %.** Los dos grupos suman 40 unidades de peso cada uno.",
+  "opciones": [
+   "50 %",
+   "33 %",
+   "67 %",
+   "100 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Los dos grupos suman 40 unidades de peso cada uno.",
+   "Olvida el riesgo relativo.",
+   "Duplica la cuota sin normalizar.",
+   "También tienen peso los demás."
+  ]
+ },
+ {
+  "id": "21.12#t2",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "Breslow asigna p = 0,4 a seis salidas. Se observan dos de solicitantes. Su contribución es…",
+  "a": "**−0,4.** Dos menos 2,4.",
+  "opciones": [
+   "2,4",
+   "0,4",
+   "−2",
+   "−0,4"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es la esperanza.",
+   "Invierte la resta.",
+   "Falta aplicar p.",
+   "Dos menos 2,4."
+  ]
+ },
+ {
+  "id": "21.12#t3",
+  "codigo": "21.12",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Modelo de Cox y riesgos proporcionales",
+  "q": "Si la razón cambia mucho entre tramos, ¿qué estudiarías?",
+  "a": "**Una interacción con el tiempo.** Permite que el coeficiente cambie.",
+  "opciones": [
+   "Un único recuento final",
+   "Una interacción con el tiempo",
+   "Eliminar las censuras",
+   "Suprimir el grupo base"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Perderías la evolución.",
+   "Permite que el coeficiente cambie.",
+   "Seleccionaría episodios completos.",
+   "Impide la comparación."
+  ]
+ },
+ {
+  "id": "21.13#0",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "¿Qué representa δ?",
+  "a": "La covarianza de los errores de resultado y selección, normalizado el segundo a varianza uno."
+ },
+ {
+  "id": "21.13#1",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "¿Por qué ponderar por ocupadas?",
+  "a": "Cada media salarial resume tantas observaciones como ocupadas hay en su celda."
+ },
+ {
+  "id": "21.13#2",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "¿Qué sucede si p vale cero?",
+  "a": "Falta soporte para estimar la media observada en esa celda y la razón no está definida."
+ },
+ {
+  "id": "21.13#3",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "¿Qué supone excluir los cuidados?",
+  "a": "Que condicionando por los regresores salariales no afectan directamente al salario potencial."
+ },
+ {
+  "id": "21.13#t0",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "Con p = 0,5 y densidad 0,399, la razón de Mills de las seleccionadas vale…",
+  "a": "**0,798.** Se divide por p.",
+  "opciones": [
+   "0,1995",
+   "0,798",
+   "0,5",
+   "1,253"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se ha multiplicado.",
+   "Se divide por p.",
+   "Es la probabilidad.",
+   "Se invirtió el cociente."
+  ]
+ },
+ {
+  "id": "21.13#t1",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "Con media observada 1,2, λ media 0,5 y δ = 0,2, el intercepto es…",
+  "a": "**1,1.** 1,2 menos 0,1.",
+  "opciones": [
+   "1,3",
+   "1,0",
+   "0,1",
+   "1,1"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Invierte el ajuste.",
+   "Olvida la media de λ.",
+   "Es el término de selección.",
+   "1,2 menos 0,1."
+  ]
+ },
+ {
+  "id": "21.13#t2",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "¿Qué variable puede invalidar la exclusión de los cuidados?",
+  "a": "**La flexibilidad remunerada del puesto si los cuidados la condicionan.** Hay un canal salarial directo.",
+  "opciones": [
+   "La flexibilidad remunerada del puesto si los cuidados la condicionan",
+   "El código aleatorio de fila",
+   "La unidad monetaria común",
+   "El orden del fichero"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Hay un canal salarial directo.",
+   "No altera la oferta.",
+   "Solo cambia la escala.",
+   "No cambia el modelo."
+  ]
+ },
+ {
+  "id": "21.13#t3",
+  "codigo": "21.13",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Selección muestral y corrección de Heckman",
+  "q": "Para reflejar la estimación de la primera etapa en un bootstrap individual…",
+  "a": "**Reestima ambas etapas en cada remuestra completa.** Conserva el proceso de selección.",
+  "opciones": [
+   "Fija λ para siempre",
+   "Remuestrea solo ocupadas",
+   "Reestima ambas etapas en cada remuestra completa",
+   "Reordena las seis filas"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Omite la primera fuente de error.",
+   "Faltan las no seleccionadas.",
+   "Conserva el proceso de selección.",
+   "La estimación permanece igual."
+  ]
+ },
+ {
+  "id": "21.14#0",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "¿Cómo se clasifica a quien ya cobra el umbral?",
+  "a": "Queda fuera del recuento porque su tarifa no cambia."
+ },
+ {
+  "id": "21.14#1",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "¿Qué mide la pendiente entre dos tarifas?",
+  "a": "Las horas afectadas mientras el conjunto se mantiene fijo."
+ },
+ {
+  "id": "21.14#2",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "¿Por qué puede variar la incidencia y apenas el coste?",
+  "a": "Pueden entrar muchas personas muy próximas al suelo o con pocas horas."
+ },
+ {
+  "id": "21.14#3",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "¿Qué falta para medir renta disponible?",
+  "a": "Incorporar impuestos, prestaciones, cotizaciones y recursos del hogar."
+ },
+ {
+  "id": "21.14#t0",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "Con tarifas de 2 y 6 USD y diez horas cada una, un suelo de 4 añade…",
+  "a": "**20 USD.** Diez horas por dos dólares.",
+  "opciones": [
+   "0 USD",
+   "40 USD",
+   "20 USD",
+   "80 USD"
+  ],
+  "correcta": 2,
+  "porque": [
+   "La media oculta la cola inferior.",
+   "Solo se ajusta una tarifa.",
+   "Diez horas por dos dólares.",
+   "Es la masa original."
+  ]
+ },
+ {
+  "id": "21.14#t1",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "Si las afectadas suman 500 horas y 1.200 USD, con suelo 3 el incremento es…",
+  "a": "**300 USD.** 1.500 menos 1.200.",
+  "opciones": [
+   "300 USD",
+   "1.500 USD",
+   "1.200 USD",
+   "100 USD"
+  ],
+  "correcta": 0,
+  "porque": [
+   "1.500 menos 1.200.",
+   "Es la nueva masa.",
+   "Es la masa anterior.",
+   "Mezcla personas y horas."
+  ]
+ },
+ {
+  "id": "21.14#t2",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "Con ocho afectadas entre cuarenta ocupadas y sesenta entrevistadas, la incidencia entre ocupadas es…",
+  "a": "**20 %.** Ocho dividido por cuarenta.",
+  "opciones": [
+   "13,33 %",
+   "80 %",
+   "15 %",
+   "20 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Usa todas las entrevistadas.",
+   "Es el complemento.",
+   "No usa el denominador solicitado.",
+   "Ocho dividido por cuarenta."
+  ]
+ },
+ {
+  "id": "21.14#t3",
+  "codigo": "21.14",
+  "bloque": 21,
+  "nivel": 4,
+  "titulo": "Microsimulación salarial y cobertura de un suelo por hora",
+  "q": "Al elevar el suelo sin cambiar horas ni empleo, la función de coste es…",
+  "a": "**Convexa por tramos lineales.** Suma máximos de funciones afines con pesos positivos.",
+  "opciones": [
+   "Cóncava",
+   "Convexa por tramos lineales",
+   "Siempre estrictamente creciente",
+   "Discontinua"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La pendiente no disminuye.",
+   "Suma máximos de funciones afines con pesos positivos.",
+   "Puede haber tramos sin afectadas.",
+   "Una tarifa recién alcanzada aporta cero en el umbral."
   ]
  },
  {

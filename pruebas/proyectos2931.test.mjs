@@ -65,7 +65,7 @@ test("31.09 · conservación de pares, signos, métricas y revisión del PIB por
 });
 test("20–31 · cobertura de talleres y proyectos reproducibles",async()=>{
   const temas=TEMAS.filter(t=>t.bloque>=20);
-  assert.equal(temas.length,116);
+  assert.equal(temas.length,120);
   const bloques=[];
   for(const t of temas){
     const f=await cargarFicha(t.codigo),p=f.secciones.flatMap(s=>s.contenido);
@@ -76,5 +76,5 @@ test("20–31 · cobertura de talleres y proyectos reproducibles",async()=>{
       bloques.push(t.bloque);
     }
   }
-  assert.deepEqual(bloques.sort((a,b)=>a-b),Array.from({length:12},(_,i)=>20+i));
+  assert.deepEqual(bloques.sort((a,b)=>a-b),[20,21,21,21,21,21,22,23,24,25,26,27,28,29,30,31]);
 });

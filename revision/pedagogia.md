@@ -4,15 +4,15 @@ Este inventario comprueba la estructura de las actividades y señala qué convie
 
 ## Qué puede practicar el alumno
 
-- 346 fichas en 31 bloques. Hay 1641 preguntas abiertas, 1391 de test y 1038 casos de cálculo.
+- 350 fichas en 31 bloques. Hay 1657 preguntas abiertas, 1407 de test y 1050 casos de cálculo.
 - 0 grupos de preguntas repetidas y 0 grupos de casos con los mismos datos y nombres de campos solicitados.
-- 77 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 106 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
+- 81 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 112 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
 
 ## Dificultad y fuentes
 
 - 28 comprobaciones iniciales con solución y 37 enlaces opcionales para profundizar.
 - Todos los requisitos directos son del mismo nivel o de un nivel inferior. La dificultad real se debe contrastar con alumnos.
-- 346 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
+- 350 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
 - 12 grupos comparten enunciado de cálculo. La relación al final permite comparar los campos que se piden.
 
 ## Comprobaciones antes de empezar
@@ -82,7 +82,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [2.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.06) | Competencia perfecta y equilibrio de la industria | 2 | 5 | 4 | 3 | 5 | — | 29.02 |
 | [2.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.07) | Monopolio, discriminación de precios y regulación | 2 | 5 | 4 | 3 | 5 | — | 14.10 |
 | [2.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.08) | Oligopolio y teoría de juegos | 3 | 5 | 4 | 3 | 5 | — | 6.01 |
-| [2.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.09) | Mercados de factores y determinación de salarios | 3 | 5 | 4 | 3 | 6 | — | 1.01 |
+| [2.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.09) | Mercados de factores y determinación de salarios | 3 | 5 | 4 | 3 | 6 | — | [21.14 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.09) |
 | [2.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.10) | Fallos de mercado: externalidades, bienes públicos, información | 3 | 5 | 4 | 3 | 5 | — | 1.04 |
 | [2.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.11) | Ventaja comparativa y ganancias del comercio | 2 | 5 | 4 | 3 | 5 | — | [9.17 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.11) |
 | [2.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.12) | Política comercial: aranceles, cuotas y uniones aduaneras | 3 | 5 | 4 | 3 | 5 | — | 1.04 |
@@ -128,7 +128,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [4.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.09) | Series temporales: estacionariedad, ARIMA y cointegración | 4 | 7 | 5 | 3 | 9 | — | 15.02 |
 | [4.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.10) | Desestacionalización y extracción de señal | 4 | 7 | 5 | 3 | 6 | — | 10.10 |
 | [4.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) | Máxima verosimilitud e inferencia | 4 | 4 | 4 | 3 | 2 | — | [26.04 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.11) |
-| [4.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) | Logit, probit y efectos marginales | 4 | 4 | 4 | 3 | 2 | — | 1.05 |
+| [4.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) | Logit, probit y efectos marginales | 4 | 4 | 4 | 3 | 2 | — | [21.13 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.12) |
 | [4.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.13) | Programación lineal, dualidad y precios sombra | 3 | 4 | 4 | 3 | 3 | — | [9.12 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.13) |
 | [4.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.14) | Optimización entera y costes de apertura | 3 | 4 | 4 | 3 | 3 | — | [9.16 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.14) |
 | [4.15](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.15) | Inferencia bayesiana y predicción posterior | 4 | 4 | 4 | 3 | 3 | — | [23.10 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.15) |
@@ -408,6 +408,10 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [21.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.08) | Negociación salarial y rigidez nominal | 4 | 4 | 4 | 3 | 2 | — | 10.02 |
 | [21.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.09) | Participación de las rentas laborales | 4 | 4 | 4 | 3 | 3 | — | [10.09 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.09) |
 | [21.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.10) | Automatización, inteligencia artificial y empleo | 4 | 4 | 4 | 3 | 2 | — | 1.02 |
+| [21.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.11) | Duración del desempleo y estimador de Kaplan–Meier | 4 | 4 | 4 | 3 | 2 | — | [4.17 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.11) |
+| [21.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.12) | Modelo de Cox y riesgos proporcionales | 4 | 4 | 4 | 3 | 2 | — | [4.11 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.12) |
+| [21.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.13) | Selección muestral y corrección de Heckman | 4 | 4 | 4 | 3 | 2 | — | [4.12 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.13) |
+| [21.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.14) | Microsimulación salarial y cobertura de un suelo por hora | 4 | 4 | 4 | 3 | 2 | — | [2.09 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.14) |
 
 ### 22. Inteligencia artificial y aprendizaje automático en economía
 

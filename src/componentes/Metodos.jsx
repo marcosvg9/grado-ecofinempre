@@ -32,6 +32,32 @@ function Perfil({r}){
   </figure>;
 }
 
+function Supervivencia({r}){
+  const [indice,seleccionar]=React.useState(r.indiceInicial);
+  const fila=r.perfil[indice],fin=r.perfil.length-1;
+  const x=i=>36+382*i/fin,y=v=>174-1.56*v;
+  const marcas=[0,Math.floor(fin/2),fin];
+  return <figure className="mtPerfil">
+    <figcaption>{r.eje}</figcaption>
+    <svg viewBox="0 0 442 203" role="img" aria-label="Curvas escalonadas de Kaplan–Meier. La tabla por intervalos ofrece los valores exactos de seguimiento.">
+      {[0,25,50,75,100].map(v=><g key={v}>
+        <path d={"M36 "+y(v)+"H418"} stroke="#79918e" opacity={v===50?1:.4}/>
+        <text x="30" y={y(v)+4} fontSize="13" textAnchor="end" fill="currentColor">{v}</text>
+      </g>)}
+      {marcas.map(i=><text key={i} x={x(i)} y="194" fontSize="13" textAnchor="middle" fill="currentColor">{i*2}</text>)}
+      <path d={"M"+x(indice)+" 10V174"} stroke="currentColor" strokeDasharray="3 3"/>
+      {r.etiquetas.map((t,j)=><g key={t} stroke={j?"#a14b1c":"#00685d"} strokeWidth="2.6">
+        <path fill="none" strokeDasharray={j?"6 3":undefined} d={r.perfil.map((f,i)=>i?"H"+x(i)+"V"+y(f[j+1]):"M36 18").join(" ")}/>
+        <circle cx={x(indice)} cy={y(fila[j+1])} r="4" fill="white"/>
+      </g>)}
+    </svg>
+    <label>Tiempo hasta el reempleo · <strong>{fila[0]}</strong>
+      <input type="range" min="0" max={fin} value={indice} aria-valuetext={fila[0]} onChange={e=>seleccionar(+e.target.value)}/>
+    </label>
+    <output>{r.etiquetas.map((t,j)=><span key={t}>{t} · <b>{fmt(fila[j+1],2)} %</b><br/>{r.riesgos[indice][j]} en seguimiento al cierre</span>)}</output>
+  </figure>;
+}
+
 function Balance({delta,actual,elegir}){
   const max=Math.max(.001,...delta.map(Math.abs));
   const sectores=opciones.conjunto.campos[0][1];
@@ -94,14 +120,14 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {id!=="fabrica"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
+      {id!=="fabrica"&&id!=="duracion"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>
       <h2>{r.detalle}</h2>
       {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
       {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
-      <Perfil key={codigo} r={r}/>
+      {r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
       {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}
