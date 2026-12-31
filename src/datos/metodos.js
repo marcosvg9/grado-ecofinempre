@@ -1,6 +1,7 @@
 // CNTR, edición 23/12/2026. D.1 en M€, horas asalariadas en miles. Series ajustadas y brutas (B).
 // https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/67825.csv · SHA256 a4dad10677814433de9f8649f69cd1e0611f1a81ef499cdd4450c0e4c18a5ac6
 // https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/67827.csv · SHA256 4824689790ae1bb162db05c7b88574650d3160bf66b7bab6c246e8899554edf5
+export const totalAjustado=[118786, 117172, 117096, 117099, 117428, 118747, 119570, 120556, 122623, 123963, 124610, 125823, 125568, 126468, 127364, 128625, 130101, 131381, 132668, 133990, 134725, 136485, 138839, 140600, 143292, 145945, 147615, 148981, 146519, 127867, 142510, 144970, 146199, 146719, 154370, 156905, 159045, 162272, 165699, 169267, 172616, 176054, 179687, 183023, 186049, 188749, 191991, 195512, 198686, 202113, 205673, 210789];
 // Eurostat 2026-11-30T23:00:00+0100 · pernoctaciones ES, FR, IT, PT · e = estimación
 export const urlTurismo="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?lang=en&freq=M&unit=NR&nace_r2=I551-I553&c_resid=TOTAL&geo=ES&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2017-01&untilTimePeriod=2025-12";
 export const trimestres=[

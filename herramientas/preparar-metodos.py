@@ -61,5 +61,7 @@ for a in range(2021,2026):
         x=[d['value'][k] for k in keys]
         assert min(x)>0
         meses.append(dict(t=t,x=x,flags=[d.get('status',{}).get(k,'') for k in keys]))
+# Control transversal publicado de forma independiente de las ramas evaluadas.
+cab += 'export const totalAjustado='+json.dumps([int(datos['67825',t,'Total']) for t in periodos])+';\n'
 cab += '// Eurostat '+d['updated']+' · pernoctaciones ES, FR, IT, PT · e = estimación\nexport const urlTurismo="'+url+'";\n'
 Path('src/datos/metodos.js').write_text(cab+exportar('trimestres',filas)+exportar('meses',meses))

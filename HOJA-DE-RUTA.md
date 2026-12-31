@@ -35,7 +35,7 @@ Actualización del 31 de diciembre de 2026. La primera temporada recorre las sei
 - [x] Comparar reconstrucciones con trimestres ocultos y medir el coste de imponer el total. Estudiar el orden del ajuste mediante una aproximación con horas publicadas.
 - [x] Auditar revisiones de cuatro magnitudes de la CNTR y generar informes locales con supuestos y diagnósticos.
 - [x] Aplicar Kalman y reconciliación de previsiones a cuatro destinos europeos con datos públicos de Eurostat.
-- [ ] Estimar conjuntamente la estacionalidad y las restricciones sobre las series brutas y contrastar el resultado con el ajuste por etapas.
+- [x] [Ajuste estacional y benchmarking conjunto](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/conjunto) con controles anuales y trimestrales, dos rutas por etapas, bandas condicionales y contraste matricial en R y Python.
 - [x] [Benchmarking y reconciliación multivariante](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/benchmarking) con diez ramas, controles simultáneos, revisiones y contraste en R y Python.
 - [x] [Estimación de D.11 por ramas](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/datos/cnae), comparación de la EPA con ambas CNAE y descomposición del salario medio de la CNTR.
 - [ ] Conservar los próximos cortes completos de niveles junto a los dos ya archivados. Los anexos de tasas tienen una ventana limitada.

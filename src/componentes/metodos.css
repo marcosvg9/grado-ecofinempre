@@ -14,3 +14,15 @@
  .mt .invBarras>div>div{min-width:0}
  .mt .invAjustes label{min-width:0}
 }
+.mtBalance{margin:24px 0}
+.mtBalance .mtEscala{display:flex;justify-content:space-between;margin:0 78px 5px 54px;font-size:13px;font-weight:600}
+.mt .mtBalance button{display:grid;grid-template-columns:46px minmax(0,1fr) 70px;gap:4px;align-items:center;width:100%;border:1px solid transparent;border-radius:6px;padding:7px 4px;min-height:40px;box-shadow:none;background:transparent;color:var(--tinta);font-size:15px;text-align:left}
+.mt .mtBalance button:is(:hover,[aria-pressed=true]){background:#edf6f1;border-color:#427767}
+.mtBalance button span{position:relative;height:22px;background:linear-gradient(to right,#f7eee8 49.8%,#7f8e89 49.8% 50.2%,#e0efe9 50.2%);border-radius:4px}
+.mtBalance i{position:absolute;height:12px;top:5px;border-radius:3px}
+.mtBalance strong{text-align:right;font:14px var(--mono)}
+@media(max-width:500px){
+ .mtBalance .mtEscala{font-size:12px;margin:0 64px 5px 42px}
+ .mt .mtBalance button{grid-template-columns:34px minmax(0,1fr) 56px;font-size:13px}
+ .mtBalance strong{font-size:12px}
+}

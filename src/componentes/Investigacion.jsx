@@ -164,6 +164,7 @@ function Estudio({id,borradores,redactar}){
     <p className="selloCampus">{c.tipo} · {c.muestra}</p>
     <h1 className="titular">{c.titulo}</h1>
     <p className="invPregunta">{c.encargo}</p>
+    {["ajuste","conciliacion"].includes(id)&&<a className="accesoMedios" href={raiz+"/conjunto"}>Ajuste estacional y benchmarking conjunto →</a>}
     {id==="conciliacion"&&<a className="accesoMedios" href={raiz+"/benchmarking"}>Taller avanzado · Reconciliar diez ramas, servicios y total →</a>}
     <p>{c.referencia}</p>
     <div className="invEnlaces">{c.fuentes.map(([t,url])=><a target="_blank" rel="noreferrer" key={t} href={url}>{t} ↗</a>)}</div>

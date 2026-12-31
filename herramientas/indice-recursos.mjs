@@ -53,6 +53,7 @@ agregar("Estudio",lab+"investigacion/cierre","El cierre trimestral, rama a rama"
 agregar("Estudio",lab+"investigacion/metodos","¿Qué método recupera mejor el trimestre?","90 min",4,"INE","Denton proporcional Cholette-Dagum Chow-Lin evaluación retrospectiva benchmarking horas ajuste estacional CNTR A10",["15.09","15.10","10.09"]);
 agregar("Estudio",lab+"investigacion/revisiones","¿Cuánto cambia la primera cifra?","40 min",4,"INE","revisiones CNTR persistencia sesgo estabilidad error MAE RMSE PIB ETC D.1 horas",["10.15","15.08","23.11"]);
 agregar("Estudio",lab+"investigacion/turismo","Prever la demanda turística europea","90 min",4,"Eurostat","turismo pernoctaciones Kalman espacio de estados frecuencias mixtas previsiones jerárquicas MinT WLS bottom-up top-down",["16.04","23.11"]);
+agregar("Estudio",lab+"investigacion/conjunto","Ajuste estacional y benchmarking conjunto","90 min",4,"INE","D.1 remuneración A10 CNTR espacio de estados modelo estructural suavizado Kalman reconciliación multivariante restricciones anuales trimestrales incertidumbre",["15.09","15.11","16.04","23.06","23.07"]);
 for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);
 agregar("Simulación",lab+"datos/comite","Comité de política monetaria","30 min",3,"Caso docente","tipos inflación BCE");
 agregar("Simulación",lab+"arlanza","Dirigir Distribuciones Arlanza","50 min",3,"Caso docente","tesorería empresa caja financiación");

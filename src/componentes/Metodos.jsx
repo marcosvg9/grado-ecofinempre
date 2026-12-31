@@ -5,6 +5,7 @@ import {corregir} from "../avanzado/correccion.js";
 import {opciones,validaMetodos} from "../opcionesMetodos.js";
 import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
+import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
 
 function Perfil({r}){
@@ -29,6 +30,23 @@ function Perfil({r}){
     <div><small>{r.perfil[0][0]}</small><small>{r.perfil.at(-1)[0]}</small></div>
     <output>{r.etiquetas.map((t,i)=><span key={t}>{t} · <b>{fmt(fila[i+1],3)}</b></span>)}</output>
   </figure>;
+}
+
+function Balance({delta,actual,elegir}){
+  const max=Math.max(.001,...delta.map(Math.abs));
+  const sectores=opciones.conjunto.campos[0][1];
+  return <div className="mtBalance">
+    <h3>Ganancia de precisión por rama</h3>
+    <p>Selecciona una rama para explorarla. Las barras a la derecha indican cuánto baja el MAE conjunto frente a las etapas ponderadas, en M€.</p>
+    <div className="mtEscala"><span>Mayor error</span><span>Menor error</span></div>
+    {delta.map((v,i)=><button type="button" key={ramas[i]} aria-pressed={i===actual}
+      title={sectores[i]} aria-label={sectores[i]+" · ganancia de "+fmt(v)+" millones"}
+      onClick={()=>elegir(i)}>
+      <b>{ramas[i]}</b>
+      <span aria-hidden="true"><i style={{width:50*Math.abs(v)/max+"%",[v<0?"right":"left"]:"50%",background:v<0?"#a14b1c":"#00685d"}}/></span>
+      <strong>{v>0?"+":""}{fmt(v)}</strong>
+    </button>)}
+  </div>;
 }
 
 const rubrica=["Identifico la fuente y la unidad de medida.","Distingo datos observados y supuestos del ejercicio.","Reproduzco los dos cálculos.","Defiendo la conclusión ante un cambio de escenario."];
@@ -82,12 +100,14 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       <p className="selloCampus">02 · Examina el resultado</p>
       <h2>{r.detalle}</h2>
       {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
+      {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
       <Perfil key={codigo} r={r}/>
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
       {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {r.ejemplo&&<details><summary>Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?</summary><p>{r.ejemplo}</p></details>}
+      {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}
       <p className="invAviso">{r.limite}</p>
       <details><summary>Supuestos, fórmulas y orden de salida</summary>{r.metodo.map(s=><p key={s}>{s}</p>)}</details>
+      {r.csv&&<a className="invBoton" download="ajuste-conjunto-resultados.csv" href={"data:text/csv;charset=utf-8,"+encodeURIComponent(r.csv)}>Descargar las 520 estimaciones y sus bandas ↓</a>}
       <Replica nombre={"investigacion-"+id} archivos={r.archivos} bloque={null}/>
     </section>
     <section className="mmPapel">
@@ -110,6 +130,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       <label className="invCheck"><input type="checkbox" checked={incluir} onChange={e=>incluirNotas(e.target.checked)}/>Incluir mis notas en el informe local</label>
       <a className="invBoton" download={"informe-"+id+".html"} href={"data:text/html;charset=utf-8,"+encodeURIComponent(archivo)}>Descargar informe ↓</a>
     </section>
+    {id==="metodos"&&<a className="accesoMedios" href="#/laboratorio/investigacion/conjunto">Estimar el ajuste y el benchmarking conjuntamente →</a>}
     <a className="accesoMedios" href={r.siguiente[0]}>{r.siguiente[1]} →</a>
     <div className="mmPie"><a href={r.otro[0]}>{r.otro[1]} →</a><a href="#/trabajos">Mis trabajos →</a></div>
   </main>;

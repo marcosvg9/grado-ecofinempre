@@ -1,6 +1,7 @@
+const sectores=["A · Agricultura","B–E · Industria","F · Construcción","G–I · Comercio, transporte y hostelería","J · Información","K · Finanzas","L · Inmobiliarias","M–N · Profesionales y auxiliares","O–Q · AAPP, educación y sanidad","R–T · Otros servicios"];
 export const opciones={
   metodos:{titulo:"¿Qué método recupera mejor el trimestre?",tipo:"Benchmarking · CNTR",texto:"Oculta la remuneración trimestral. Compara tres métodos, cambia el orden del ajuste y cierra las diez ramas.",muestra:"52 trimestres",base:[3,90,0,0],campos:[
-    ["Rama CNAE 2009",["A · Agricultura","B–E · Industria","F · Construcción","G–I · Comercio, transporte y hostelería","J · Información","K · Finanzas","L · Inmobiliarias","M–N · Profesionales y auxiliares","O–Q · AAPP, educación y sanidad","R–T · Otros servicios"]],
+    ["Rama CNAE 2009",sectores],
     ["Persistencia AR(1)",{0:"0",50:"0,50",90:"0,90",99:"0,99"}],
     ["Periodo de evaluación",["2013–2025","2013–2019","2020–2021","2022–2025"]],
     ["Método para cerrar las ramas",["Denton proporcional","Chow-Lin","Cholette-Dagum","Ajuste posterior"]]
@@ -16,6 +17,14 @@ export const opciones={
     ["Método de la tabla",["Base","Bottom-up","Top-down","WLS","MinT"]],
     ["Evaluación",["2024–2025","2024","2025"]],
     ["Mes para auditar",Array.from({length:24},(_,i)=>(2024+Math.floor(i/12))+"-"+String(i%12+1).padStart(2,"0"))]
+  ]},
+  conjunto:{titulo:"Ajuste estacional y benchmarking conjunto",tipo:"Espacio de estados · CNTR",texto:"Estima la estacionalidad desde las cifras brutas. Compara el ajuste por etapas con el modelo conjunto y comprueba qué ramas ganan precisión al imponer el total.",muestra:"520 datos brutos · 10 ramas",base:[3,15,5,0,1,0],campos:[
+    ["Rama CNAE 2009",sectores],
+    ["Innovación del nivel · σ",{5:"0,5 % · suave",15:"1,5 % · intermedia",40:"4 % · flexible"}],
+    ["Innovación estacional · σ",{1:"0,1 % · estable",5:"0,5 % · intermedia",20:"2 % · flexible"}],
+    ["Cambio de nivel en 2020T2",["Varianza habitual","Permitir un salto adicional"]],
+    ["Restricciones exactas",["Anuales por rama","Anuales y total trimestral"]],
+    ["Periodo de evaluación",["2013–2025","2013–2019","2020–2021","2022–2025"]]
   ]}
 };
 export function validaMetodos(id,s){
