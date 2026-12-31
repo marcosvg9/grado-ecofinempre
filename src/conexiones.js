@@ -56,6 +56,12 @@ const puentes=[
   ["26.12","8.09","Valora el patrimonio con una opción sobre los activos."],
   ["26.13","7.08","Identifica el día de mayor déficit de caja."],
   ["26.14","7.06","Compara ampliar capital con vender activos."],
+  ["17.11","4.02","Estudia cuánto se pierde al reducir una distribución a su media."],
+  ["17.12","21.01","Traduce la retirada de una ayuda a incentivos para trabajar."],
+  ["22.13","4.03","Distingue la probabilidad de avisar de la de acertar dado un aviso."],
+  ["23.13","4.09","Contrasta la estabilidad de la media antes de extrapolar."],
+  ["24.09","29.06","Valora el carbono a lo largo de toda la cadena interior."],
+  ["24.10","9.15","Relaciona la restricción del proveedor con el inventario de seguridad."],
   ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
 ];
 

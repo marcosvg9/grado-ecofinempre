@@ -237,6 +237,12 @@ export default [
         "n": 4,
         "k": "Un clasificador puede acertar en casi todos los registros y desplazar una parte sustancial del total de una rama.",
         "b": "UNECE · Machine Learning for Official Statistics"
+      },
+      {
+        "t": "Aprendizaje no supervisado y regímenes del ciclo",
+        "n": 4,
+        "k": "Agrupar meses por semejanza produce una señal cuya utilidad se comprueba después, con fechas externas al ajuste.",
+        "b": "BLS · UNRATE"
       }
     ]
   },
@@ -317,6 +323,12 @@ export default [
         "n": 4,
         "k": "Dos modelos modestos pueden formar una buena previsión conjunta si sus errores se compensan.",
         "b": "Hyndman y Athanasopoulos · Forecasting: Principles and Practice"
+      },
+      {
+        "t": "Rupturas estructurales y estabilidad de la media",
+        "n": 4,
+        "k": "La fecha que mejor separa dos medias depende de la ventana y de los cambios que se permiten en el modelo.",
+        "b": "Zeileis et al. · strucchange"
       }
     ]
   },
@@ -373,6 +385,18 @@ export default [
         "n": 4,
         "k": "El país que exporta el bien terminado puede haber generado solo una parte de su valor.",
         "b": "OCDE · Trade in value-added"
+      },
+      {
+        "t": "Huella interior de carbono con tablas input-output",
+        "n": 4,
+        "k": "La intensidad del producto final omite las emisiones de los proveedores que hacen posible su fabricación.",
+        "b": "INE · Tablas Input-Output 2022"
+      },
+      {
+        "t": "Disrupciones de suministro y cuellos de botella",
+        "n": 4,
+        "k": "Cuando varios proveedores están al límite, el pedido factible lo determina la capacidad más restrictiva por unidad entregada.",
+        "b": "INE · Tablas Input-Output 2022"
       }
     ]
   },

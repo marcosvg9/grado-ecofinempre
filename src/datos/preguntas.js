@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   3096 preguntas de 354 fichas: 1673 abiertas y 1423 de test.
+   3144 preguntas de 360 fichas: 1697 abiertas y 1447 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -13700,6 +13700,254 @@ export default [
   ]
  },
  {
+  "id": "17.11#0",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "¿Cómo mantienes constante la media de una celda?",
+  "a": "Asignando la mitad del peso a cada base simétrica respecto de la media."
+ },
+ {
+  "id": "17.11#1",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "¿Por qué aislar el tramo negativo?",
+  "a": "Truncarlo a cero para simular evita aplicar tipos positivos a bases negativas, aunque se altera la suma original."
+ },
+ {
+  "id": "17.11#2",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "¿Qué aporta el recargo a una base de 50.000 €?",
+  "a": "Cero, porque no alcanza el último umbral autonómico."
+ },
+ {
+  "id": "17.11#3",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "¿Cómo se traduce un ahorro medio en coste?",
+  "a": "Se multiplica por el peso correspondiente, incluyendo las observaciones sin ahorro si entraron en la media."
+ },
+ {
+  "id": "17.11#t0",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "Con base suficiente, ¿cuánto ahorra subir 500 € el mínimo madrileño dentro del primer tramo?",
+  "a": "**42,50 €.** Se valora al 8,5 %.",
+  "opciones": [
+   "500 €",
+   "42,50 €",
+   "47,50 €",
+   "0 €"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es el cambio de mínimo.",
+   "Se valora al 8,5 %.",
+   "Usa el tipo estatal.",
+   "La cuota del mínimo sí cambia."
+  ]
+ },
+ {
+  "id": "17.11#t1",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "Con base de 67.320,40 €, un punto adicional sobre el exceso de 57.320,40 € aporta…",
+  "a": "**100 €.** Quedan 10.000 € sujetos al recargo.",
+  "opciones": [
+   "673,20 €",
+   "10 €",
+   "100 €",
+   "573,20 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Grava toda la base.",
+   "Un punto es una centésima.",
+   "Quedan 10.000 € sujetos al recargo.",
+   "El umbral queda fuera."
+  ]
+ },
+ {
+  "id": "17.11#t2",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "¿Qué identifica el importe de una celda dividido por sus liquidaciones?",
+  "a": "**Su media.** Se conoce el primer momento.",
+  "opciones": [
+   "Su media",
+   "Su mediana",
+   "Su varianza",
+   "Su máximo"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se conoce el primer momento.",
+   "Requiere la distribución.",
+   "Falta el segundo momento.",
+   "El extremo no se observa."
+  ]
+ },
+ {
+  "id": "17.11#t3",
+  "codigo": "17.11",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Microsimulación de una reforma del IRPF",
+  "q": "¿Qué impone la simulación estática?",
+  "a": "**Bases fijas.** Aísla la reforma mecánica.",
+  "opciones": [
+   "Tipos idénticos",
+   "Un único tramo",
+   "Cuotas constantes",
+   "Bases fijas"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La regla cambia.",
+   "Pueden existir varios.",
+   "Son el resultado.",
+   "Aísla la reforma mecánica."
+  ]
+ },
+ {
+  "id": "17.12#0",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "¿Qué significa un tipo superior al 100 %?",
+  "a": "La pérdida de ayudas y el aumento del impuesto exceden la ganancia bruta en ese intervalo."
+ },
+ {
+  "id": "17.12#1",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "¿Qué pierde una base de 23.500 € al subir 1.000 € con retirada del 60 %?",
+  "a": "Solo quedaban 300 € de ayuda."
+ },
+ {
+  "id": "17.12#2",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "¿Qué sucede con retirada cero?",
+  "a": "La ayuda permanece en 2.400 € y el tipo efectivo coincide con el fiscal de intervalo."
+ },
+ {
+  "id": "17.12#3",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "¿Qué falta para medir participación laboral?",
+  "a": "Una alternativa sin empleo, sus prestaciones y los costes asociados a trabajar."
+ },
+ {
+  "id": "17.12#t0",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "Si quedan 350 € de una subida de 1.000 €, ¿cuál es el tipo efectivo?",
+  "a": "**65 %.** Se pierden 650 €.",
+  "opciones": [
+   "35 %",
+   "350 %",
+   "65 %",
+   "0 %"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la fracción conservada.",
+   "Se están usando euros.",
+   "Se pierden 650 €.",
+   "Hay una pérdida parcial."
+  ]
+ },
+ {
+  "id": "17.12#t1",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "¿Dónde se agota la ayuda con retirada del 30 %?",
+  "a": "**28.000 €.** Se recorren 8.000 € desde el umbral.",
+  "opciones": [
+   "28.000 €",
+   "24.000 €",
+   "20.000 €",
+   "22.400 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se recorren 8.000 € desde el umbral.",
+   "Corresponde al 60 %.",
+   "Ahí empieza la retirada.",
+   "Exigiría retirada íntegra euro por euro."
+  ]
+ },
+ {
+  "id": "17.12#t2",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "Con 100 € de ayuda restante y retirada potencial de 300 €, se pierden…",
+  "a": "**100 €.** La ayuda tiene suelo cero.",
+  "opciones": [
+   "300 €",
+   "200 €",
+   "0 €",
+   "100 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Ignora el límite.",
+   "Es el exceso teórico.",
+   "Aún quedaba ayuda.",
+   "La ayuda tiene suelo cero."
+  ]
+ },
+ {
+  "id": "17.12#t3",
+  "codigo": "17.12",
+  "bloque": 17,
+  "nivel": 4,
+  "titulo": "Tipos marginales efectivos y retirada de prestaciones",
+  "q": "Al cruzar dos tramos continuos, ¿cómo combinar los tipos?",
+  "a": "**Por euros en cada tramo.** Reproduce la diferencia de cuotas.",
+  "opciones": [
+   "Con el más alto",
+   "Por euros en cada tramo",
+   "Por personas",
+   "Por meses"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Exagera la carga.",
+   "Reproduce la diferencia de cuotas.",
+   "Aquí hay un solo perfil.",
+   "El ejercicio usa bases anuales."
+  ]
+ },
+ {
   "id": "18.01#0",
   "codigo": "18.01",
   "bloque": 18,
@@ -21971,6 +22219,130 @@ export default [
   ]
  },
  {
+  "id": "22.13#0",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "¿Por qué invertir el signo del crecimiento industrial?",
+  "a": "Permite orientar ambos ejes hacia el deterioro sin cambiar las distancias euclídeas."
+ },
+ {
+  "id": "22.13#1",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "¿Qué fija el centro de un grupo?",
+  "a": "La media de sus observaciones minimiza la suma de distancias cuadráticas."
+ },
+ {
+  "id": "22.13#2",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "¿Puede una alerta preceder a una recesión y puntuarse como falsa?",
+  "a": "Sí. El criterio contemporáneo exige coincidencia en el mismo mes."
+ },
+ {
+  "id": "22.13#3",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "¿Qué limita la evaluación?",
+  "a": "Solo hay dos episodios, con meses dependientes e información revisada."
+ },
+ {
+  "id": "22.13#t0",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "Con 12 aciertos recesivos y 4 falsas alarmas, la precisión vale…",
+  "a": "**75 %.** Doce de dieciséis avisos.",
+  "opciones": [
+   "25 %",
+   "33 %",
+   "75 %",
+   "Faltan las omisiones"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es la fracción de falsas alarmas.",
+   "Divide falsas por verdaderas.",
+   "Doce de dieciséis avisos.",
+   "Se necesitan para sensibilidad."
+  ]
+ },
+ {
+  "id": "22.13#t1",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "¿Qué se reserva para evaluar?",
+  "a": "**USREC.** Es la referencia externa.",
+  "opciones": [
+   "La media del entrenamiento",
+   "USREC",
+   "El horizonte de cambio",
+   "Las coordenadas iniciales"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se usa para estandarizar.",
+   "Es la referencia externa.",
+   "Se necesita para transformar.",
+   "Arrancan el algoritmo."
+  ]
+ },
+ {
+  "id": "22.13#t2",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "En la mediatriz de los centros, la puntuación vale…",
+  "a": "**Cero.** Las distancias coinciden.",
+  "opciones": [
+   "Uno",
+   "La media de desempleo",
+   "La separación de los centros",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "No hay normalización a uno.",
+   "Las unidades son distintas.",
+   "Es parte del denominador.",
+   "Las distancias coinciden."
+  ]
+ },
+ {
+  "id": "22.13#t3",
+  "codigo": "22.13",
+  "bloque": 22,
+  "nivel": 4,
+  "titulo": "Aprendizaje no supervisado y regímenes del ciclo",
+  "q": "Con centros fijos, elevar el umbral puede…",
+  "a": "**Reducir avisos.** Se exige más deterioro.",
+  "opciones": [
+   "Reducir avisos",
+   "Crear nuevos centros",
+   "Aumentar siempre la precisión",
+   "Ampliar la muestra recesiva"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se exige más deterioro.",
+   "No hay reestimación.",
+   "También se pierden aciertos.",
+   "La referencia es externa."
+  ]
+ },
+ {
   "id": "23.01#0",
   "codigo": "23.01",
   "bloque": 23,
@@ -23459,6 +23831,130 @@ export default [
   ]
  },
  {
+  "id": "23.13#0",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "¿Cuántos cortes se comparan?",
+  "a": "Desde 6 hasta 42 incluidos hay 37 candidatos."
+ },
+ {
+  "id": "23.13#1",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "¿Qué identifica k?",
+  "a": "El último mes del régimen inicial. El nuevo empieza en k + 1."
+ },
+ {
+  "id": "23.13#2",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "¿Por qué recortar los extremos?",
+  "a": "Evita estimar una media con muy pocas observaciones y limita la influencia de un atípico aislado."
+ },
+ {
+  "id": "23.13#3",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "¿Una menor SCR demuestra una ruptura?",
+  "a": "El modelo con dos medias puede imitar al de una sola. Hay que evaluar si la ganancia supera lo esperable por azar."
+ },
+ {
+  "id": "23.13#t0",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "Con 48 meses y k igual a 18, ¿cuántos quedan después?",
+  "a": "**30.** Se resta 18 a 48.",
+  "opciones": [
+   "18",
+   "30",
+   "29",
+   "31"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Corresponden al primer grupo.",
+   "Se resta 18 a 48.",
+   "El mes 19 pertenece al segundo.",
+   "El 18 cierra el primero."
+  ]
+ },
+ {
+  "id": "23.13#t1",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "Si las dos medias coinciden, la reducción de SCR es…",
+  "a": "**Cero.** Se obtiene el mismo ajuste.",
+  "opciones": [
+   "La media global",
+   "El tamaño de la muestra",
+   "Siempre positiva",
+   "Cero"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Sus unidades difieren.",
+   "Falta la diferencia cuadrada.",
+   "El ajuste puede empatar.",
+   "Se obtiene el mismo ajuste."
+  ]
+ },
+ {
+  "id": "23.13#t2",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "¿Qué decisión introduce información futura?",
+  "a": "**Usar hoy el corte óptimo de toda la serie futura.** Se usan meses aún desconocidos.",
+  "opciones": [
+   "Usar hoy el corte óptimo de toda la serie futura",
+   "Fijar un recorte antes del análisis",
+   "Guardar la fecha de cada cálculo",
+   "Truncar la muestra en cada origen"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Se usan meses aún desconocidos.",
+   "Es una regla previa.",
+   "Facilita auditarlo.",
+   "Evita anticipación."
+  ]
+ },
+ {
+  "id": "23.13#t3",
+  "codigo": "23.13",
+  "bloque": 23,
+  "nivel": 4,
+  "titulo": "Rupturas estructurales y estabilidad de la media",
+  "q": "¿Qué mide el criterio minimizado?",
+  "a": "**Desviaciones cuadráticas intragrupo.** Se centran por régimen.",
+  "opciones": [
+   "El número de recesiones",
+   "La duración de cada fase",
+   "Desviaciones cuadráticas intragrupo",
+   "El mayor error de predicción"
+  ],
+  "correcta": 2,
+  "porque": [
+   "No usa esa etiqueta.",
+   "Es una restricción.",
+   "Se centran por régimen.",
+   "Se suman residuos de ajuste."
+  ]
+ },
+ {
   "id": "24.01#0",
   "codigo": "24.01",
   "bloque": 24,
@@ -24448,6 +24944,254 @@ export default [
    "Pueden abastecer a otros países.",
    "Falta el destino final.",
    "Se pierde el consumidor de destino."
+  ]
+ },
+ {
+  "id": "24.09#0",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "¿Qué mide g?",
+  "a": "Las toneladas equivalentes por millón de euros de producción."
+ },
+ {
+  "id": "24.09#1",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "¿Cómo se tratan los alquileres imputados?",
+  "a": "Comparten la intensidad media inmobiliaria por falta de un desglose independiente."
+ },
+ {
+  "id": "24.09#2",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "¿Por qué puede aparecer el propio sector en las indirectas?",
+  "a": "Compra insumos de su rama o abastece a proveedores que a su vez le venden."
+ },
+ {
+  "id": "24.09#3",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "¿Qué necesitas para incorporar importaciones?",
+  "a": "Flujos por origen e intensidades y tecnologías extranjeras compatibles."
+ },
+ {
+  "id": "24.09#t0",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "Con g = 8 y una intensidad ampliada de 35, un pedido de 2 M€ genera indirectamente…",
+  "a": "**54 t.** Dos veces la diferencia.",
+  "opciones": [
+   "70 t",
+   "54 t",
+   "16 t",
+   "27 t"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Incluye directas.",
+   "Dos veces la diferencia.",
+   "Son directas.",
+   "Es por un millón."
+  ]
+ },
+ {
+  "id": "24.09#t1",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "¿Qué figura en la diagonal de la identidad incluida en L?",
+  "a": "**Un uno.** Representa el pedido inicial.",
+  "opciones": [
+   "El coeficiente ambiental",
+   "El porcentaje importado",
+   "La tasa de inflación",
+   "Un uno"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La intensidad se incorpora después.",
+   "Se usa la red interior.",
+   "La tabla es anual.",
+   "Representa el pedido inicial."
+  ]
+ },
+ {
+  "id": "24.09#t2",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "¿Qué preserva repartir emisiones proporcionalmente a la producción?",
+  "a": "**El total de la actividad.** Las participaciones suman uno.",
+  "opciones": [
+   "El total de la actividad",
+   "Igual emisión absoluta",
+   "La huella mundial",
+   "La tecnología exacta"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Las participaciones suman uno.",
+   "Las producciones pueden diferir.",
+   "Faltan cadenas extranjeras.",
+   "Es una hipótesis de reparto."
+  ]
+ },
+ {
+  "id": "24.09#t3",
+  "codigo": "24.09",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Huella interior de carbono con tablas input-output",
+  "q": "Duplicar la demanda con A y g fijos produce…",
+  "a": "**El doble de emisiones.** El modelo es lineal.",
+  "opciones": [
+   "La mitad de emisiones",
+   "La misma huella total",
+   "El doble de emisiones",
+   "Cuatro veces la huella"
+  ],
+  "correcta": 2,
+  "porque": [
+   "No hay economías de escala.",
+   "Solo la intensidad es constante.",
+   "El modelo es lineal.",
+   "No aparece demanda al cuadrado."
+  ]
+ },
+ {
+  "id": "24.10#0",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "¿Qué ocurre con capacidad cero de un insumo indispensable?",
+  "a": "Sin existencias ni sustitución la producción adicional es cero."
+ },
+ {
+  "id": "24.10#1",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "¿Cómo se interpreta una holgura?",
+  "a": "Es capacidad residual sin usar una vez servido el pedido factible."
+ },
+ {
+  "id": "24.10#2",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "¿Cuándo deja de aportar ampliar una única capacidad?",
+  "a": "Al aparecer otra restricción vinculante o alcanzarse la demanda."
+ },
+ {
+  "id": "24.10#3",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "¿Por qué no sumar los pedidos máximos aislados?",
+  "a": "Podrían usar dos veces la misma capacidad de un proveedor compartido."
+ },
+ {
+  "id": "24.10#t0",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "Un pedido de 10 requiere 0,2 por unidad y hay 1,2 disponibles. ¿Qué se entrega sin otros límites?",
+  "a": "**6.** La capacidad se divide por 0,2.",
+  "opciones": [
+   "10",
+   "1,2",
+   "6",
+   "0,24"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Faltaría insumo.",
+   "Son unidades de insumo.",
+   "La capacidad se divide por 0,2.",
+   "Multiplica en sentido contrario."
+  ]
+ },
+ {
+  "id": "24.10#t1",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "Con techos de 4 y 7 y demanda de 12, ampliar solo el segundo permite entregar…",
+  "a": "**4.** El primer límite sigue activo.",
+  "opciones": [
+   "4",
+   "7",
+   "11",
+   "12"
+  ],
+  "correcta": 0,
+  "porque": [
+   "El primer límite sigue activo.",
+   "El menor techo es cuatro.",
+   "Los insumos son complementarios.",
+   "La demanda supera la capacidad."
+  ]
+ },
+ {
+  "id": "24.10#t2",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "¿Qué magnitud entra en el numerador del techo?",
+  "a": "**Capacidad libre del proveedor.** Descuenta compromisos previos.",
+  "opciones": [
+   "Ventas anuales del cliente",
+   "Capacidad libre del proveedor",
+   "Producción total histórica",
+   "Importaciones agregadas"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Incluyen otros pedidos.",
+   "Descuenta compromisos previos.",
+   "Puede estar comprometida.",
+   "No miden la holgura del proveedor."
+  ]
+ },
+ {
+  "id": "24.10#t3",
+  "codigo": "24.10",
+  "bloque": 24,
+  "nivel": 4,
+  "titulo": "Disrupciones de suministro y cuellos de botella",
+  "q": "Dos proveedores empatan como único par limitante. ¿Qué permite aumentar el pedido sin sustitución?",
+  "a": "**Ampliar ambos con demanda pendiente.** Se relajan los dos límites.",
+  "opciones": [
+   "Ampliar solo el primero",
+   "Ampliar solo el segundo",
+   "Aumentar el precio del pedido",
+   "Ampliar ambos con demanda pendiente"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Persiste el segundo.",
+   "Persiste el primero.",
+   "No libera capacidad.",
+   "Se relajan los dos límites."
   ]
  },
  {

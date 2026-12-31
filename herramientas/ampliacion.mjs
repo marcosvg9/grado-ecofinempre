@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 const unidades=[
   [20,10,"Econometría causal y evaluación de políticas públicas","Cómo construir una comparación creíble y distinguir un efecto del sesgo de selección."],
   [21,14,"Economía laboral avanzada","Salarios, transiciones y poder de negociación. De las decisiones individuales a las rentas agregadas."],
-  [22,12,"Inteligencia artificial y aprendizaje automático en economía","Del primer modelo predictivo a la validación y supervisión de procesos estadísticos."],
-  [23,12,"Macroeconometría avanzada y predicción económica","Identificación de perturbaciones, señales no observadas y previsión con información incompleta."],
-  [24,8,"Análisis input-output y cadenas de valor","Cómo se propaga un pedido por las cadenas de producción y dónde se genera el valor."],
+  [22,13,"Inteligencia artificial y aprendizaje automático en economía","Del primer modelo predictivo a la validación y supervisión de procesos estadísticos."],
+  [23,13,"Macroeconometría avanzada y predicción económica","Identificación de perturbaciones, señales no observadas y previsión con información incompleta."],
+  [24,10,"Análisis input-output y cadenas de valor","Cómo se propaga un pedido por las cadenas de producción y dónde se genera el valor."],
   [25,10,"Economía internacional y geopolítica económica","Cómo se conectan el comercio de bienes, las divisas y las decisiones de política comercial."],
   [26,14,"Finanzas cuantitativas avanzadas","Cómo valorar flujos y derivados y medir el riesgo cuando las pérdidas se concentran en pocos días."],
   [27,8,"Economía del comportamiento","Cómo influyen el contexto, los grupos de referencia y el tiempo en una decisión."],
@@ -40,7 +40,9 @@ for(const [id,n,nombre,resumen] of unidades){
   bloques.push({id,nombre,resumen,area:"avance",temas});
   registro.push("");
 }
-registro.push(`### Profundización de IA e input-output
+registro.push(`Las fichas 22.13, 23.13, 24.09 y 24.10 se comprueban con **npm run contrastar:360** junto a los laboratorios fiscal y de recesiones.
+
+### Profundización de IA e input-output
 
 Las veinte fichas de los bloques 22 y 24 añaden sesenta casos y ochenta preguntas. Las soluciones numéricas se contrastan con claves separadas en \`pruebas/aplicados.test.mjs\`. En 22.10 se reconstruye cada pronóstico con la serie truncada antes del mes objetivo. En 24.05 se comprueba cada balance de producto y el multiplicador de la tabla 7 del INE. Los supuestos, unidades y procedimientos de reproducción se describen en el [manual de prácticas](../practicas/avanzado/README.md).
 
@@ -54,7 +56,7 @@ Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 pregun
 
 ### Energía, demografía y estadística oficial
 
-Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 124 seminarios, 372 ejercicios y doce proyectos de bloque, además de los laboratorios de duración del desempleo y riesgo bancario. Ver [manual de prácticas](../practicas/avanzado/README.md).
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 128 seminarios, 384 ejercicios y doce proyectos de bloque, además de los laboratorios de duración del desempleo, riesgo bancario y detección de recesiones. Ver [manual de prácticas](../practicas/avanzado/README.md).
 `);
 const idx=new URL("fichas/index.js",raiz),s=await readFile(idx,"utf8");
 const ant=s.replace(/  \/\/ Inicio ampliación[\s\S]*?  \/\/ Fin ampliación\n/,"");

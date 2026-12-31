@@ -22,7 +22,8 @@
     "contrastar:metodos": "node herramientas/contrastar-metodos.mjs",
     "contrastar:operaciones": "node herramientas/contrastar-operaciones.mjs",
     "contrastar:laboral": "node herramientas/contrastar-laboral.mjs",
-    "contrastar:banca": "node herramientas/contrastar-banca.mjs"
+    "contrastar:banca": "node herramientas/contrastar-banca.mjs",
+    "contrastar:360": "node herramientas/contrastar-360.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

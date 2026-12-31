@@ -1,5 +1,17 @@
 // El contraste de dos conceptos es formativo y queda fuera de las notas del test.
 const encargos=[
+  ["17.11","4.02","Se cobra el 10 % del exceso sobre 20.000 €. Compara dos bases de 20.000 con otras de 10.000 y 30.000 €. ¿Qué oculta la media?",
+    "En ambos casos la media es 20.000 €. El primer par tributa cero y el segundo suma 1.000 €. La media pierde la posición de cada base respecto al umbral y, con ella, parte de la recaudación."],
+  ["17.12","21.01","De 1.000 € adicionales quedan 122 €. Aceptar las horas exige 150 € en desplazamiento. ¿Cómo cambia la comparación monetaria?",
+    "El saldo tras desplazamiento es −28 €. El incentivo depende de los costes de trabajar, además del impuesto y las ayudas. Aún faltarían las preferencias por tiempo libre y los posibles beneficios futuros."],
+  ["22.13","4.03","En 100 meses hay cinco recesivos y el modelo avisa en los cinco y en otros quince. ¿Qué probabilidad empírica interesa al recibir un aviso?",
+    "La frecuencia de recesión condicionada a un aviso es 5/20, un 25 %. La sensibilidad de 5/5 responde a la pregunta inversa. Una recesión poco frecuente puede generar este contraste."],
+  ["23.13","4.09","Al añadir un año de recuperación, el corte mínimo cambia seis meses. ¿Cómo auditarías una previsión que usó esa fecha revisada?",
+    "Reconstruiría el corte con la información disponible en cada origen. Después compararía errores con una ventana móvil que solo usara el pasado. Usar la fecha revisada adelanta información."],
+  ["24.09","29.06","La cadena emite 400 t y la planta final 60 t incluidas en ellas. Con 80 € por tonelada, ¿qué diferencia hay entre valorar toda la cadena y solo la planta?",
+    "La diferencia es de 340 × 80 = 27.200 €. Valorar las emisiones con ese precio es un escenario. Para calcular la factura hay que identificar instalaciones cubiertas, derechos y repercusión."],
+  ["24.10","9.15","Consumo diario de 30 unidades, reserva de 120 y retraso del proveedor de seis días. ¿Cuándo aparece la restricción y cuánto falta?",
+    "La reserva alcanza para cuatro días completos. Al comenzar el quinto se agota y faltan 60 unidades para llegar a la entrega, suponiendo consumo uniforme y ausencia de otras entradas."],
   ["26.11","8.01","Prestas un millón al 5 % y te financias al 3 %. Con PD del 4 % y LGD del 40 %, ¿qué queda para pagar gastos y remunerar capital si toda la exposición está dispuesta?",
     "El diferencial bruto anual de 20.000 € se reduce en 16.000 € de pérdida esperada. Quedan 4.000 € antes de gastos y coste de capital, suponiendo saldos constantes y sin ajustar los intereses por la fecha del impago."],
   ["26.12","8.09","Al vencimiento de una deuda de 100 los activos pueden valer 80 o 140. Descompón ambos pagos y explica por qué la volatilidad interesa a los accionistas.",

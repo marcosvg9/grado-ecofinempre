@@ -10,7 +10,7 @@ import banco from "../src/datos/preguntas.js";
 
 test("Todas las fichas de especialización tienen un laboratorio de su propia materia",()=>{
   const nuevas=TEMAS.filter(t=>t.area==="avance");
-  assert.equal(nuevas.length,124);
+  assert.equal(nuevas.length,128);
   assert.deepEqual([...new Set(nuevas.map(t=>t.bloque))],casos.map(c=>c.id));
   for(const c of casos){
     assert.ok(nuevas.some(t=>t.codigo===c.tema&&t.bloque===c.id));

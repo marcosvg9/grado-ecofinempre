@@ -1,6 +1,6 @@
 # Ejercicios de especialización
 
-Las 124 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los 12 [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.
+Las 128 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los 12 [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.
 
 ## 20. Econometría causal y evaluación de políticas públicas
 
@@ -52,6 +52,7 @@ Las 124 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 | 22.10 | **Una previsión al cierre de marzo**. La media admisible es (98 + 102)/2 = 100. Usar febrero y marzo daría 105,5. | La diferencia de 5,5 puntos mide cuánto cambia el predictor. Para medir el sesgo en el error de previsión hacen falta varios cortes y sus resultados. |
 | 22.11 | **Compra con presupuesto limitado**. El gasto asciende a 36 + 20 = 56 €. Quedan 14 € tras comprar A, suficientes para 2 unidades enteras de B. | La cesta corregida cuesta 46 €. Es viable, pero para afirmar que maximiza utilidad habría que conocer preferencias y comparar alternativas. |
 | 22.12 | **Un error entre cien empresas**. El acierto es 99/100 = 99 %. La facturación asignada queda en 60 millones frente a 100 reales. | El error relativo es −40 %. Una realización mide la desviación observada. Estimar el sesgo medio requiere estudiar más casos o repeticiones. |
+| 22.13 | **Clasificación mensual con horizonte de tres meses**. Con s > 0 hay 63 avisos. De los 20 meses recesivos se detectan 20. Quedan 43 falsos positivos y 153 verdaderos negativos. | La precisión es 20/63 = 31,75 %. Si una omisión cuesta dos puntos y una falsa alarma uno, el modelo pierde 43 puntos frente a 40 sin emitir avisos. |
 
 ## 23. Macroeconometría avanzada y predicción económica
 
@@ -69,6 +70,7 @@ Las 124 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 | 23.10 | **Una pendiente con información previa**. Las precisiones son 25 y 100/9. La media es [25 × 0 + (100/9) × 0,6]/(25 + 100/9) ≈ 0,185. | La varianza es 1/(25 + 100/9) ≈ 0,0277. La previa pesa más por su menor varianza. En un sistema completo importan también las covarianzas. |
 | 23.11 | **Una sorpresa industrial**. La noticia es 1 − 1,5 = −0,5 puntos. Su contribución es 0,2 × (−0,5) = −0,1 puntos. | La previsión baja al 0,5 % si nada más cambia. Otras revisiones simultáneas podrían modificar el resultado final. |
 | 23.12 | **Dos modelos para dos trimestres**. Las medias son 1 y 2,5 %. Sus errores en valor absoluto son 0 y 0,5 puntos. MAE = 0,25 y RMSE = √(0,25/2) ≈ 0,354 puntos. | El MAE de A es 1 y el de B es 0,5 puntos. El promedio mejora ambos en estas dos fechas. Amplía la prueba antes de elegir pesos. |
+| 23.13 | **El paro entre enero de 2007 y diciembre de 2010**. El mínimo se obtiene con 23 meses antes y 25 después. La nueva media empieza en diciembre de 2008 y pasa de 5,1174 % a 9,3600 %. La SCR baja a 21,75. | Mover el corte un mes sube la SCR a 21,90. Fechas próximas casi empatan. La elección retrospectiva no prueba que en diciembre ya se conociera la ruptura. |
 
 ## 24. Análisis input-output y cadenas de valor
 
@@ -82,6 +84,8 @@ Las 124 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 | 24.06 | **¿Qué rama arrastra más producción?**. La referencia común es 3,75/2 = 1,875. Hacia atrás resulta 1,25/1,875 ≈ 0,67. Hacia delante resulta 1,75/1,875 ≈ 0,93. | Un pedido simultáneo de una unidad por rama requiere 1,75 de energía. Si solo crece el transporte, se necesitan 0,5. El escenario determina la lectura. |
 | 24.07 | **Un ciclo de ajuste**. Tras multiplicar las filas por 2 y 1, las columnas suman 30 y 50. Sus factores son 4/3 y 0,8. La primera fila pasa a (26,67, 16) y la segunda a (13,33, 24), con redondeo. | Las filas suman 42,67 y 37,33. Hay que iterar sin redondear. Incluso al converger, los márgenes no identifican los intercambios reales. |
 | 24.08 | **Una pieza cruza dos fronteras**. A genera 30 y B genera 100 − 30 = 70. El contenido extranjero de la exportación de B es 30/100 = 30 %. C absorbe los 100. | Las exportaciones brutas de A y B suman 130. La pieza aparece dos veces. Si A también importase insumos, habría que rastrear su procedencia. |
+| 24.09 | **Diez millones en alimentos, bebidas y tabaco**. La intensidad ampliada es 284,066962 t por M€. Para el pedido completo se obtienen 2.840,67 t, de las cuales 2.516,93 t son indirectas. | El resultado omite la cadena extranjera y el uso del producto en casa. Comparar dos procesos requiere también cantidades físicas equivalentes. |
+| 24.10 | **Vehículos con 0,50 M€ de metalurgia y 0,50 M€ de energía**. Los techos son 0,50 / 0,10652021 ≈ 4,69 M€ y 0,50 / 0,09204431 ≈ 5,43 M€. De los diez millones, quedan pendientes 5,31 M€. | Cuando metalurgia alcance aproximadamente 0,579 M€, energía limitará el pedido. Comprar más metal por sí solo dejará de aumentar la entrega. |
 
 ## 25. Economía internacional y geopolítica económica
 
@@ -186,6 +190,8 @@ Las 124 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 | 31.11 | **Una entrega que retrasa la publicación**. El análisis termina tras máx(3, 5) + 2 + 1 = 8 días. Con la mejora se necesitan máx(3, 4) + 2 + 1 = 7 días. | Se gana un día si las fases posteriores arrancan de inmediato y no hay reprocesamiento. El GSBPM clasifica las tareas y el calendario concreto fija sus dependencias. |
 | 31.12 | **Clasificación automática de actividad**. La cobertura es 800/1.000 = 80 %. El acierto automático es 784/800 = 98 %. Se deriva el 20 % a revisión, sin contar el trabajo extraordinario de auditoría. | Si una empresa mal clasificada aporta el 15 % de las ventas de una rama, revisa el efecto en esa rama. Para medir el acierto global faltan los resultados de la vía manual. |
 
+Las fichas 22.13, 23.13, 24.09 y 24.10 se comprueban con **npm run contrastar:360** junto a los laboratorios fiscal y de recesiones.
+
 ### Profundización de IA e input-output
 
 Las veinte fichas de los bloques 22 y 24 añaden sesenta casos y ochenta preguntas. Las soluciones numéricas se contrastan con claves separadas en `pruebas/aplicados.test.mjs`. En 22.10 se reconstruye cada pronóstico con la serie truncada antes del mes objetivo. En 24.05 se comprueba cada balance de producto y el multiplicador de la tabla 7 del INE. Los supuestos, unidades y procedimientos de reproducción se describen en el [manual de prácticas](../practicas/avanzado/README.md).
@@ -200,4 +206,4 @@ Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 pregun
 
 ### Energía, demografía y estadística oficial
 
-Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 124 seminarios, 372 ejercicios y doce proyectos de bloque, además de los laboratorios de duración del desempleo y riesgo bancario. Ver [manual de prácticas](../practicas/avanzado/README.md).
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 128 seminarios, 384 ejercicios y doce proyectos de bloque, además de los laboratorios de duración del desempleo, riesgo bancario y detección de recesiones. Ver [manual de prácticas](../practicas/avanzado/README.md).

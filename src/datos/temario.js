@@ -362,6 +362,8 @@ export const BLOQUES = [
       { t: "Impuestos Especiales y fiscalidad ambiental", n: 2, k: "Gravan consumos concretos por razones que no son recaudatorias: corregir una externalidad o desincentivar un consumo.", b: "Ley 38/1992 de Impuestos Especiales" },
       { t: "Imposición autonómica y local", n: 2, k: "Tres niveles de administración gravan a la vez, y el reparto de quién puede crear qué tributo es el nervio del sistema.", b: "LOFCA; RDLeg 2/2004 de Haciendas Locales" },
       { t: "Armonización fiscal en la Unión Europea", n: 3, k: "La imposición indirecta está armonizada y la directa apenas. Esa asimetría explica la competencia fiscal entre Estados miembros.", b: "Directiva 2006/112/CE; paquete BEPS" },
+      { t: "Microsimulación de una reforma del IRPF", n: 4, k: "Dos poblaciones con idéntica base media pueden pagar cuotas distintas si atraviesan umbrales de la tarifa.", b: "AEAT · Madrid 2024" },
+      { t: "Tipos marginales efectivos y retirada de prestaciones", n: 4, k: "El incentivo económico de una mejora depende del impuesto adicional y de la ayuda que se pierde durante el recorrido.", b: "OCDE · Taxing Wages" },
     ],
   },
   {

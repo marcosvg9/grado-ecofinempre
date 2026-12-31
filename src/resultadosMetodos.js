@@ -129,4 +129,6 @@ function turismo(config){
 import {estudioBanca} from "./estudioBanca.js";
 import {estudioDuracion} from "./estudioDuracion.js";
 import {estudioFabrica} from "./fabrica.js";
-export const preparar={banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};
+import {estudioFiscal} from "./avanzado/fiscalidad.js";
+import {estudioCiclo} from "./avanzado/ciclo.js";
+export const preparar={reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};

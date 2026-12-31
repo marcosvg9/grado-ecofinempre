@@ -4,15 +4,15 @@ Este inventario comprueba la estructura de las actividades y señala qué convie
 
 ## Qué puede practicar el alumno
 
-- 354 fichas en 31 bloques. Hay 1673 preguntas abiertas, 1423 de test y 1062 casos de cálculo.
+- 360 fichas en 31 bloques. Hay 1697 preguntas abiertas, 1447 de test y 1080 casos de cálculo.
 - 0 grupos de preguntas repetidas y 0 grupos de casos con los mismos datos y nombres de campos solicitados.
-- 85 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 117 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
+- 91 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 127 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
 
 ## Dificultad y fuentes
 
 - 28 comprobaciones iniciales con solución y 37 enlaces opcionales para profundizar.
 - Todos los requisitos directos son del mismo nivel o de un nivel inferior. La dificultad real se debe contrastar con alumnos.
-- 354 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
+- 360 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
 - 12 grupos comparten enunciado de cálculo. La relación al final permite comparar los campos que se piden.
 
 ## Comprobaciones antes de empezar
@@ -118,14 +118,14 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | Ficha | Tema | Nivel | Abiertas | Test | Casos | Fuentes | Nivel superior | Conexión |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | [4.01](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.01) | Álgebra lineal y optimización aplicadas a la economía | 2 | 7 | 5 | 3 | 9 | — | 1.05 |
-| [4.02](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.02) | Estadística descriptiva y distribuciones | 1 | 7 | 5 | 3 | 9 | — | 8.05 |
-| [4.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.03) | Probabilidad e inferencia: estimación e intervalos | 2 | 7 | 5 | 3 | 9 | — | [2.13 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.03) |
+| [4.02](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.02) | Estadística descriptiva y distribuciones | 1 | 7 | 5 | 3 | 9 | — | [17.11 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.02) |
+| [4.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.03) | Probabilidad e inferencia: estimación e intervalos | 2 | 7 | 5 | 3 | 9 | — | [22.13 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.03) |
 | [4.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.04) | Contraste de hipótesis y errores de tipo I y II | 2 | 7 | 5 | 3 | 9 | — | 26.04 |
 | [4.05](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.05) | Regresión lineal simple y múltiple por MCO | 2 | 7 | 5 | 3 | 9 | — | 15.02 |
 | [4.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.06) | Diagnóstico: heterocedasticidad, autocorrelación, multicolinealidad | 3 | 7 | 5 | 3 | 9 | — | [15.04 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.06) |
 | [4.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.07) | Variables instrumentales y endogeneidad | 4 | 7 | 5 | 3 | 6 | — | 11.10 |
 | [4.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.08) | Datos de panel: efectos fijos y aleatorios | 4 | 7 | 5 | 3 | 9 | — | 1.05 |
-| [4.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.09) | Series temporales: estacionariedad, ARIMA y cointegración | 4 | 7 | 5 | 3 | 9 | — | 15.02 |
+| [4.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.09) | Series temporales: estacionariedad, ARIMA y cointegración | 4 | 7 | 5 | 3 | 9 | — | [23.13 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.09) |
 | [4.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.10) | Desestacionalización y extracción de señal | 4 | 7 | 5 | 3 | 6 | — | 10.10 |
 | [4.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) | Máxima verosimilitud e inferencia | 4 | 4 | 4 | 3 | 2 | — | [26.04 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.11) |
 | [4.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) | Logit, probit y efectos marginales | 4 | 4 | 4 | 3 | 2 | — | [21.13 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/4.12) |
@@ -355,6 +355,8 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [17.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.08) | Impuestos Especiales y fiscalidad ambiental | 2 | 5 | 4 | 3 | 5 | — | [1.03 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/17.08) |
 | [17.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.09) | Imposición autonómica y local | 2 | 5 | 4 | 3 | 6 | — | [18.05 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/17.09) |
 | [17.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.10) | Armonización fiscal en la Unión Europea | 3 | 5 | 4 | 3 | 5 | — | 5.09 |
+| [17.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.11) | Microsimulación de una reforma del IRPF | 4 | 4 | 4 | 3 | 5 | — | [4.02 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/17.11) |
+| [17.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/17.12) | Tipos marginales efectivos y retirada de prestaciones | 4 | 4 | 4 | 3 | 5 | — | [21.01 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/17.12) |
 
 ### 18. Presupuesto y financiación pública
 
@@ -398,7 +400,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 
 | Ficha | Tema | Nivel | Abiertas | Test | Casos | Fuentes | Nivel superior | Conexión |
 |---|---|---:|---:|---:|---:|---:|---|---|
-| [21.01](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.01) | Oferta y demanda de trabajo | 3 | 4 | 4 | 3 | 2 | — | 1.02 |
+| [21.01](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.01) | Oferta y demanda de trabajo | 3 | 4 | 4 | 3 | 2 | — | [17.12 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.01) |
 | [21.02](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.02) | Educación, experiencia y ecuación de Mincer | 3 | 4 | 4 | 3 | 2 | — | 4.05 |
 | [21.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.03) | Descomposición salarial de Oaxaca-Blinder | 4 | 4 | 4 | 3 | 2 | — | [4.05 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.03) |
 | [21.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.04) | Salario medio y efecto composición | 4 | 4 | 4 | 3 | 3 | — | [10.15 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/21.04) |
@@ -429,6 +431,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [22.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/22.10) | Validación temporal y fugas de información | 4 | 4 | 4 | 3 | 4 | — | [4.05 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/22.10) |
 | [22.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/22.11) | IA generativa y agentes económicos | 4 | 4 | 4 | 3 | 2 | — | 4.05 |
 | [22.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/22.12) | IA en la estadística oficial | 4 | 4 | 4 | 3 | 2 | — | 4.02 |
+| [22.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/22.13) | Aprendizaje no supervisado y regímenes del ciclo | 4 | 4 | 4 | 3 | 4 | — | [4.03 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/22.13) |
 
 ### 23. Macroeconometría avanzada y predicción económica
 
@@ -446,6 +449,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [23.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.10) | Vectores autorregresivos bayesianos (BVAR) | 4 | 4 | 4 | 3 | 2 | — | [4.15 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/23.10) |
 | [23.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.11) | Nowcasting y estimación en tiempo real | 4 | 4 | 4 | 3 | 6 | — | [3.14 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/23.11) |
 | [23.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.12) | Combinación y evaluación de previsiones | 4 | 4 | 4 | 3 | 2 | — | 4.10 |
+| [23.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/23.13) | Rupturas estructurales y estabilidad de la media | 4 | 4 | 4 | 3 | 3 | — | [4.09 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/23.13) |
 
 ### 24. Análisis input-output y cadenas de valor
 
@@ -459,6 +463,8 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [24.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/24.06) | Encadenamientos hacia delante y hacia atrás | 4 | 4 | 4 | 3 | 2 | — | 10.07 |
 | [24.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/24.07) | Actualización de matrices con RAS y GRAS | 4 | 4 | 4 | 3 | 2 | — | 10.07 |
 | [24.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/24.08) | Modelos multirregionales y comercio en valor añadido (TiVA) | 4 | 4 | 4 | 3 | 2 | — | 10.07 |
+| [24.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/24.09) | Huella interior de carbono con tablas input-output | 4 | 4 | 4 | 3 | 3 | — | [29.06 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/24.09) |
+| [24.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/24.10) | Disrupciones de suministro y cuellos de botella | 4 | 4 | 4 | 3 | 2 | — | [9.15 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/24.10) |
 
 ### 25. Economía internacional y geopolítica económica
 
@@ -529,7 +535,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [29.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.03) | Coste nivelado de la electricidad y valor de la producción | 4 | 4 | 4 | 3 | 2 | — | 7.03 |
 | [29.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.04) | Almacenamiento, arbitraje y flexibilidad | 4 | 4 | 4 | 3 | 2 | — | 2.06 |
 | [29.05](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.05) | Intensidad energética y descomposición de Kaya | 4 | 4 | 4 | 3 | 2 | — | 3.09 |
-| [29.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.06) | Precio del carbono y derechos de emisión | 4 | 4 | 4 | 3 | 2 | — | 2.10 |
+| [29.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.06) | Precio del carbono y derechos de emisión | 4 | 4 | 4 | 3 | 2 | — | [24.09 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/29.06) |
 | [29.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.07) | Coste marginal de reducción y diseño de políticas | 4 | 4 | 4 | 3 | 2 | — | 2.10 |
 | [29.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/29.08) | Cuentas ambientales y huella de las importaciones | 4 | 4 | 4 | 3 | 4 | — | 12.01 |
 

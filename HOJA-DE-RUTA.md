@@ -77,7 +77,7 @@ Actualización del 31 de diciembre de 2026. La primera temporada recorre las sei
 
 ## Tutor y continuidad
 
-- [x] [Tutor local](https://marcosvg9.github.io/grado-ecofinempre/#/tutor) con priorización de errores en las 354 fichas, plan móvil de siete días y diez familias de cálculos didácticos. El historial distingue ayuda y acierto autónomo. La práctica de cinco preguntas es independiente del examen y conserva las respuestas corregidas, no la pregunta en curso.
+- [x] [Tutor local](https://marcosvg9.github.io/grado-ecofinempre/#/tutor) con priorización de errores en las 360 fichas, plan móvil de siete días y diez familias de cálculos didácticos. El historial distingue ayuda y acierto autónomo. La práctica de cinco preguntas es independiente del examen y conserva las respuestas corregidas, no la pregunta en curso.
 
 ## Comités de presupuesto
 
@@ -97,6 +97,6 @@ Se prioriza la formación fuera de la contabilidad nacional trimestral. Las prá
 - [x] Tres de microeconomía (principal y agente, contratos, subastas y diseño de mecanismos).
 - [x] Cuatro de trabajo (Kaplan–Meier, Cox, selección de Heckman y microsimulación salarial) y un laboratorio de duración del desempleo.
 - [x] Cuatro de riesgos (PD, LGD y EAD en una ficha, Merton, liquidez y pruebas de resistencia) y un laboratorio bancario.
-- [ ] Dos de fiscalidad (microsimulación de IRPF y tipos marginales efectivos) y un laboratorio de reforma fiscal.
-- [ ] Dos de análisis de datos (aprendizaje no supervisado y rupturas estructurales) y un laboratorio de detección de recesiones con indicadores mensuales.
-- [ ] Dos de tablas input-output (huella de carbono y disrupciones de suministro) con tablas anuales y cuentas ambientales.
+- [x] Dos de fiscalidad (microsimulación de IRPF y tipos marginales efectivos) y un laboratorio de reforma fiscal.
+- [x] Dos de análisis de datos (aprendizaje no supervisado y rupturas estructurales) y un laboratorio de detección de recesiones con indicadores mensuales.
+- [x] Dos de tablas input-output (huella de carbono y disrupciones de suministro) con tablas anuales y cuentas ambientales.

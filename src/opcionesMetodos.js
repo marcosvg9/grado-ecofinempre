@@ -46,6 +46,19 @@ export const opciones={
     ["Aumento de APR",{0:"0 %",5:"5 %",10:"10 %",20:"20 %"}],
     ["Salidas adicionales",{0:"0 %",10:"10 %",20:"20 %",30:"30 %",50:"50 %"}],
     ["Recorte de HQLA",{0:"0 %",10:"10 %",20:"20 %"}]
+  ]},
+  reformairpf:{titulo:"Reforma del IRPF en Madrid",tipo:"Fiscalidad · Microsimulación",texto:"Modifica el mínimo y el tipo superior. ¿Qué hogares ganan y cuánto conservan si también se retira una prestación?",muestra:"AEAT 2024 · 10 tramos y 20 perfiles sintéticos",base:[1000,1,20,22000,60],campos:[
+    ["Subida del mínimo de Madrid",{0:"Sin cambio",500:"500 €",1000:"1.000 €"}],
+    ["Recargo sobre el último tramo",{0:"Sin cambio",1:"1 punto",2:"2 puntos"}],
+    ["Dispersión dentro del tramo",{0:"Sin dispersión",20:"±20 %",40:"±40 %"}],
+    ["Base del hogar",{18000:"18.000 €",22000:"22.000 €",23500:"23.500 €",24000:"24.000 €",28000:"28.000 €",60000:"60.000 €",80000:"80.000 €"}],
+    ["Retirada de la ayuda",{0:"Sin retirada",30:"30 %",60:"60 %"}]
+  ]},
+  recesiones:{titulo:"Detección mensual de recesiones",tipo:"Macroeconometría · Aprendizaje no supervisado",texto:"Clasifica meses con paro y producción industrial. Contrasta las alertas con la cronología de Estados Unidos y mide el coste de equivocarte.",muestra:"FRED · 1989–2024 · 432 meses",base:[3,1,1,2007],campos:[
+    ["Cambio en los últimos",{1:"1 mes",3:"3 meses",6:"6 meses"}],
+    ["Umbral de la señal",{0:"−0,5",1:"0",2:"+0,5"}],
+    ["Persistencia mínima",{1:"1 mes",2:"2 meses"}],
+    ["Evaluación",{2007:"2007–2024",2018:"2018–2024"}]
   ]}
 };
 export function validaMetodos(id,s){

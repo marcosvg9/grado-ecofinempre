@@ -8,6 +8,27 @@ import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
 
+const estadosMes=["Expansión sin aviso","Recesión omitida","Falsa alarma","Recesión detectada"];
+function CalendarioCiclo({filas,indice,seleccionar}){
+  return <div className="calendarioCiclo">
+    <strong>Alertas mes a mes</strong>
+    <p>Selecciona un mes para ver su distancia al umbral en el gráfico.</p>
+    <table aria-label="Clasificación mensual del ciclo">
+      <thead><tr><th scope="col">Año</th>{Array.from("EFMAMJJASOND",(m,i)=><th key={i} scope="col">{m}</th>)}</tr></thead>
+      <tbody>{filas.filter((_,i)=>i%12===0).map(([mes],j)=><tr key={mes}>
+        <th scope="row">{mes.slice(0,4)}</th>
+        {filas.slice(12*j,12*j+12).map(([t,,a,y],k)=>{
+          const estado=a*2+y,i=12*j+k;
+          return <td key={t}><button type="button" aria-label={t+" · "+estadosMes[estado]} aria-pressed={i===indice}
+            data-estado={estado} onClick={()=>seleccionar(i)}>{["·","−","+","✓"][estado]}</button></td>;
+        })}
+      </tr>)}</tbody>
+    </table>
+    <small>✓ Recesión detectada · + Falsa alarma · − Recesión omitida · Los puntos indican expansión sin aviso.</small>
+    <p role="status">{filas[indice][0]} · {estadosMes[2*filas[indice][2]+filas[indice][3]]} · Distancia {fmt(filas[indice][1],3)}</p>
+  </div>;
+}
+
 function Perfil({r}){
   const [indice,seleccionar]=React.useState(r.indiceInicial??0);
   const fila=r.perfil[indice];
@@ -29,6 +50,7 @@ function Perfil({r}){
     </label>
     <div><small>{r.perfil[0][0]}</small><small>{r.perfil.at(-1)[0]}</small></div>
     <output>{r.etiquetas.map((t,i)=><span key={t}>{t} · <b>{fmt(fila[i+1],3)}</b></span>)}</output>
+    {r.clasificacion&&<CalendarioCiclo filas={r.clasificacion} indice={indice} seleccionar={seleccionar}/>}
   </figure>;
 }
 
@@ -137,7 +159,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
+      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&id!=="recesiones"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>
