@@ -1,0 +1,116 @@
+import React from "react";
+import {Replica} from "./Seminario.jsx";
+import {fmt} from "../practica.js";
+import {corregir} from "../avanzado/correccion.js";
+import {opciones,validaMetodos} from "../opcionesMetodos.js";
+import {preparar} from "../resultadosMetodos.js";
+import {informe} from "../informeMetodos.js";
+import "./metodos.css";
+
+function Perfil({r}){
+  const [indice,seleccionar]=React.useState(0);
+  const fila=r.perfil[indice];
+  const escala=Math.max(.001,...r.perfil.flatMap(f=>f.slice(1).map(Math.abs)));
+  const x=i=>14+612*i/(r.perfil.length-1);
+  const y=v=>107-91*v/escala;
+  return <figure className="mtPerfil">
+    <figcaption>{r.eje}</figcaption>
+    <svg viewBox="0 0 640 214" aria-hidden="true">
+      <path d="M14 107H626" stroke="#79918e"/>
+      <path d={"M"+x(indice)+" 8v198"} stroke="#79918e" strokeDasharray="4 4"/>
+      {r.etiquetas.map((t,j)=><g key={t} stroke={j?"#a14b1c":"#00685d"}>
+        <polyline strokeWidth="3" strokeDasharray={j?"7 4":undefined} fill="none" points={r.perfil.map((f,i)=>x(i)+","+y(f[j+1])).join(" ")}/>
+        <circle cx={x(indice)} cy={y(fila[j+1])} r="5" fill="white" strokeWidth="3"/>
+      </g>)}
+    </svg>
+    <label>Explorar el gráfico · <strong>{fila[0]}</strong>
+      <input type="range" min="0" max={r.perfil.length-1} value={indice} aria-valuetext={fila[0]} onChange={e=>seleccionar(+e.target.value)}/>
+    </label>
+    <div><small>{r.perfil[0][0]}</small><small>{r.perfil.at(-1)[0]}</small></div>
+    <output>{r.etiquetas.map((t,i)=><span key={t}>{t} · <b>{fmt(fila[i+1],3)}</b></span>)}</output>
+  </figure>;
+}
+
+const rubrica=["Identifico la fuente y la unidad de medida.","Distingo datos observados y supuestos del ejercicio.","Reproduzco los dos cálculos.","Defiendo la conclusión ante un cambio de escenario."];
+export default function Metodos({id,Tabla,borradores,redactar}){
+  const c=opciones[id],pref="inv-"+id+"-";
+  const leer=k=>borradores[pref+k]||"",poner=(k,v)=>redactar(pref+k,v);
+  const codigo=validaMetodos(id,leer("modelo"))?leer("modelo"):c.base.join("|");
+  const config=codigo.split("|").map(Number);
+  const r=React.useMemo(()=>preparar[id](codigo.split("|").map(Number)),[id,codigo]);
+  const marcas=leer("lista")||"0000",notas=[0,1,2].map(i=>leer("nota"+i));
+  const [incluir,incluirNotas]=React.useState(false);
+  const archivo=React.useMemo(()=>informe(id,codigo.split("|").map(Number),r,incluir?notas:[]),
+    [id,codigo,r,incluir,...notas]);
+  function cambiar(v){
+    if(codigo===v)return;
+    poner("modelo",v);
+    for(const k of ["valor0","valor1","lista"])if(leer(k))poner(k,"");
+  }
+  function nota(i,titulo,ayuda){
+    return <label className="invNota">{titulo}<small>{ayuda}</small>
+      <textarea rows={3} maxLength={2000} value={notas[i]} onChange={e=>poner("nota"+i,e.target.value)}/></label>;
+  }
+  const max=Math.max(...r.barras.map(b=>b[1]),1e-10);
+  return <main className="envoltorio multimedia mag inv mt">
+    <a className="mmVolver" href="#/laboratorio/investigacion">← Máster e investigación</a>
+    <p className="selloCampus">{c.tipo} · {c.muestra}</p>
+    <h1 className="titular">{c.titulo}</h1>
+    <p className="invPregunta">{c.texto}</p>
+    <p>{r.fuente}</p>
+    <nav className="invEnlaces" aria-label="Fuentes del estudio">{r.links.map(([t,u])=><a target="_blank" rel="noreferrer" key={t} href={u}>{t} ↗</a>)}</nav>
+    <section className="mmPapel">
+      <p className="selloCampus">01 · Diseña el contraste</p>
+      <h2>¿Qué información vas a utilizar?</h2>
+      <p>{r.contexto}</p>
+      <details><summary>Escribe tu hipótesis antes de calcular</summary>{nota(0,"Hipótesis",r.hipotesis)}</details>
+      <div className="invAjustes">{c.campos.map(([t,o],i)=><label key={t}>{t}
+        <select value={config[i]} onChange={e=>cambiar(config.map((v,j)=>j===i?+e.target.value:v).join("|"))}>
+          {Object.entries(o).map(([v,s])=><option key={v} value={v}>{s}</option>)}
+        </select></label>)}</div>
+      <button className="boton" disabled={codigo===c.base.join("|")} onClick={()=>cambiar(c.base.join("|"))}>Restaurar escenario inicial</button>
+      <p><small>Al cambiar de escenario se conservan las notas y se reinician los cálculos del cuaderno y la autoevaluación.</small></p>
+      <div className="invCifras" role="status">{r.cifras.map(([t,x])=><div key={t}><small>{t}</small><strong>{x}</strong></div>)}</div>
+      <h3>{r.leyenda}</h3>
+      <div className="invBarras">{r.barras.map(([t,x],i)=><div key={t}><span>{t}</span>
+        <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
+      <p>{r.lectura}</p>
+      {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
+      <small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>
+    </section>
+    <section className="mmPapel">
+      <p className="selloCampus">02 · Examina el resultado</p>
+      <h2>{r.detalle}</h2>
+      {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
+      <Perfil key={codigo} r={r}/>
+      {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
+      {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
+      {r.ejemplo&&<details><summary>Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?</summary><p>{r.ejemplo}</p></details>}
+      <p className="invAviso">{r.limite}</p>
+      <details><summary>Supuestos, fórmulas y orden de salida</summary>{r.metodo.map(s=><p key={s}>{s}</p>)}</details>
+      <Replica nombre={"investigacion-"+id} archivos={r.archivos} bloque={null}/>
+    </section>
+    <section className="mmPapel">
+      <p className="selloCampus">03 · Cuaderno de investigación</p>
+      <h2>Defiende tu decisión</h2>
+      <div className="invPractica">
+        <p>Responde con dos decimales, sin separadores de miles. Para comprobar los cálculos se usa la precisión completa.</p>
+        {r.preguntas.map(([t,x,ayuda],i)=>{
+          const k="valor"+i,v=leer(k),estado=corregir(v,x);
+          return <div key={k}><label>{t}<input value={v} maxLength={24} inputMode="decimal" onChange={e=>poner(k,e.target.value)}/></label>
+            <span role="status">{v&&(estado==="formato"?"Introduce un número.":estado==="acierto"?"Correcto.":ayuda)}</span>
+            <details><summary>Ver solución</summary><p>{ayuda} Resultado aproximado de {fmt(x,4)}.</p></details></div>;
+        })}
+      </div>
+      {nota(1,"Conclusión","Incluye una cifra, la alternativa de comparación y la principal limitación.")}
+      {nota(2,"Sensibilidad",r.reto)}
+      <p><b>Autoevaluación · {marcas.split("1").length-1} de 4 criterios</b></p>
+      {rubrica.map((t,i)=><label key={t} className="invCheck"><input type="checkbox" checked={marcas[i]==="1"} onChange={e=>poner("lista",marcas.slice(0,i)+(e.target.checked?"1":"0")+marcas.slice(i+1))}/>{t}</label>)}
+      <p>El informe HTML incluye el escenario, el gráfico de barras, la interpretación y las tablas. Puedes imprimirlo o guardarlo como PDF desde el navegador.</p>
+      <label className="invCheck"><input type="checkbox" checked={incluir} onChange={e=>incluirNotas(e.target.checked)}/>Incluir mis notas en el informe local</label>
+      <a className="invBoton" download={"informe-"+id+".html"} href={"data:text/html;charset=utf-8,"+encodeURIComponent(archivo)}>Descargar informe ↓</a>
+    </section>
+    <a className="accesoMedios" href={r.siguiente[0]}>{r.siguiente[1]} →</a>
+    <div className="mmPie"><a href={r.otro[0]}>{r.otro[1]} →</a><a href="#/trabajos">Mis trabajos →</a></div>
+  </main>;
+}

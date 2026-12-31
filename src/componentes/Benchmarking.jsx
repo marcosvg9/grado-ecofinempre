@@ -241,6 +241,7 @@ export default function Benchmarking({Tabla,borradores,redactar}){
         <a className="invBoton" download="cuaderno-benchmarking.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(texto.toWellFormed?.()??texto)}>Descargar cuaderno y referencias ↓</a>
       </section>
     </>}
+    <a className="accesoMedios" href="#/laboratorio/investigacion/metodos">Evaluar la reconstrucción en 52 trimestres →</a>
     <div className="mmPie"><a href="#/laboratorio/investigacion/conciliacion">Caso inicial de cuatro ramas →</a><a href="#/laboratorio/datos/cnae">Masa salarial por ramas →</a><a href="#/trabajos">Mis trabajos →</a></div>
   </main>;
 }

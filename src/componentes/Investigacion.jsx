@@ -11,6 +11,8 @@ import {ModeloCNTR,resumenCNTR} from "./ModeloCNTR.jsx";
 import Nowcasting,{resumenNow} from "./Nowcasting.jsx";
 import "./investigacion.css";
 
+import {opciones} from "../opcionesMetodos.js";
+const Metodos=React.lazy(()=>import("./Metodos.jsx"));
 const Cierre=React.lazy(()=>import("./CierreRamas.jsx"));
 const Benchmarking=React.lazy(()=>import("./Benchmarking.jsx"));
 const raiz="#/laboratorio/investigacion";
@@ -211,6 +213,7 @@ function Estudio({id,borradores,redactar}){
 }
 
 export default function Investigacion({id,borradores={},redactar}){
+  if(Object.hasOwn(opciones,id))return <React.Suspense fallback={<p role="status">Abriendo el estudio…</p>}><Metodos key={id} {...{id,Tabla,borradores,redactar}}/></React.Suspense>;
   if(id==="cierre")return <React.Suspense fallback={<p role="status">Abriendo el cierre…</p>}><Cierre {...{Tabla,borradores,redactar}}/></React.Suspense>;
   if(id==="benchmarking")return <React.Suspense fallback={<p role="status">Abriendo el taller…</p>}><Benchmarking {...{Tabla,borradores,redactar}}/></React.Suspense>;
   if(id)return <Estudio key={id} {...{id,borradores,redactar}}/>;
@@ -246,6 +249,13 @@ export default function Investigacion({id,borradores={},redactar}){
           <small>240 estimaciones · {(borradores["inv-cierre-lista"]||"").split("1").length-1} de 4 criterios revisados</small>
         </div><span>{Object.keys(borradores).some(k=>k.startsWith("inv-cierre-"))?"Continuar":"Empezar"} →</span>
       </a>
+      {Object.entries(opciones).map(([k,c],j)=><a key={k} href={raiz+"/"+k}>
+        <span className="invNumero">{11+j}</span><div>
+          <span className="selloCampus">{c.tipo}</span>
+          <h2>{c.titulo}</h2><p>{c.texto}</p>
+          <small>{c.muestra} · {(borradores["inv-"+k+"-lista"]||"").split("1").length-1} de 4 criterios revisados</small>
+        </div><span>{Object.keys(borradores).some(x=>x.startsWith("inv-"+k+"-"))?"Continuar":"Empezar"} →</span>
+      </a>)}
     </div>
     <div className="mmPie"><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/tfg">Trabajos de fin de grado →</a></div>
   </main>;

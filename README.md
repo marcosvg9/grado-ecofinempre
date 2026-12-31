@@ -227,7 +227,19 @@ El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarr
 
 ## Máster e investigación
 
-En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y seis laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación multivariante y cierre jerárquico. Los diez estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y nueve laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación, cierre jerárquico, benchmarking retrospectivo, revisiones y turismo. Los trece estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+
+### Evaluación retrospectiva y previsión
+
+Los tres estudios generan informes HTML locales imprimibles con la configuración activa, las fuentes y las tablas. Las notas son opcionales. En los ejercicios de CNTR se utilizan exclusivamente datos publicados y métodos documentados públicamente. Los escenarios son docentes.
+
+- [Reconstrucción trimestral](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/metodos) compara Denton proporcional, Chow-Lin y Cholette-Dagum en diez ramas de 2013 a 2025. La ruta de ajuste posterior usa como aproximación la razón de horas ajustadas a brutas. El cierre proyecta las estimaciones sobre la suma trimestral bajo pérdida cuadrática con pesos iguales.
+- [Revisiones](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/revisiones) empareja once avances y segundas estimaciones, prueba distintos cortes y mide la influencia del mayor cambio.
+- [Demanda turística](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/turismo) emplea 240 observaciones de Eurostat de 2021 a 2025 y simula calendarios de recepción. Contrasta Kalman, bottom-up, top-down, WLS y MinT con evaluación de origen móvil en 2024 y 2025.
+
+Para regenerar los paneles, descarga los CSV 67825 y 67827 y el JSON de Eurostat desde las URL de `src/datos/metodos.js`. Ejecuta `python3 herramientas/preparar-metodos.py directorio_csv eurostat.json` desde la raíz. Las consultas vivas pueden devolver otra edición. Comprueba las fechas y las huellas antes de sustituir las instantáneas. Las revisiones proceden del archivo de anexos de la aplicación. Ejecuta `npm run contrastar:metodos` con R base y Python 3 para verificar los programas descargables en 55 escenarios.
+
+### Simulador de cierre jerárquico
 
 El [simulador de cierre jerárquico](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/cierre) compara Denton proporcional y Cholette-Dagum AR(1) con restricciones simultáneas. Incluye penalizaciones por antigüedad de las revisiones y por desviaciones de las metas blandas. Los controles anuales por rama y los totales trimestrales son exactos. El detalle bajo A10 es una desagregación docente de la CNTR con cuotas fijas, sin pretensión de reproducir una clasificación oficial de 15 grupos. Se comprueba cada igualdad, incluso si es redundante. La tolerancia absoluta es de un euro. No hay restricciones de no negatividad.
 

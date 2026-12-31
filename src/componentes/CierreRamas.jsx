@@ -208,6 +208,7 @@ export default function Cierre({Tabla,borradores,redactar}){
     <p className="selloCampus">Simulador de producción · Denton y Cholette-Dagum</p>
     <h1 className="titular">El cierre trimestral, rama a rama</h1>
     <p className="invPregunta">¿Qué parte de la historia estás dispuesto a revisar para encajar las nuevas cifras del trimestre?</p>
+    <p className="invAviso">Utiliza únicamente datos y métodos publicados. Si cargas un CSV o una matriz, comprueba su procedencia y excluye cualquier información confidencial. Las descargas de réplica incorporan los valores del escenario.</p>
     <section className="mmPapel">
       <p className="selloCampus">01 · {csv?"CSV local · solo en memoria":"Caso docente · CNTR 2023–2025"}</p>
       <h2>{csv?"Política para tu panel":"Configura la nueva edición"}</h2>
@@ -271,6 +272,7 @@ export default function Cierre({Tabla,borradores,redactar}){
       <Replicar {...{s,r}}/>
       {!csv&&!matriz&&<Cuaderno {...{leer,poner,s,r,config}}/>}
     </>}
+    <a className="accesoMedios" href="#/laboratorio/investigacion/metodos">Evaluar la reconstrucción en 52 trimestres →</a>
     <div className="mmPie"><a href="#/laboratorio/investigacion">Máster e investigación →</a><a href="#/trabajos">Mis trabajos →</a></div>
   </main>;
 }
