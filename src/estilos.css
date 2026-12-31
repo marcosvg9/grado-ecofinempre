@@ -453,6 +453,9 @@ b .refFicha:hover, i .refFicha:hover { color: var(--acento); }
 .modelosPIB b { font:18px var(--mono); color:var(--acento); }
 
 .simulacionCuentas input { display:block; width:100%; margin:8px 0; min-height:32px; accent-color:var(--acento); }
+.ensayoPuja { margin-top:22px; border-top:1px solid var(--linea); }
+.ensayoPuja h3 { font:600 24px var(--serif); margin:18px 0 8px; }
+.ensayoPuja .botonMini { white-space:normal; }
 .simulacionCuentas dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:14px; }
 .simulacionCuentas dl div { border-left:3px solid var(--acento); padding-left:12px; }
 .simulacionCuentas dt { font-size:15px; }

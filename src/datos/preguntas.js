@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   3008 preguntas de 343 fichas: 1629 abiertas y 1379 de test.
+   3032 preguntas de 346 fichas: 1641 abiertas y 1391 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -17132,6 +17132,378 @@ export default [
    "La fórmula solo usa totales.",
    "Siguen los presupuestos.",
    "Los recursos no cambian."
+  ]
+ },
+ {
+  "id": "2.15#0",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "¿Qué sucede si p₁ y p₀ coinciden y c es positivo?",
+  "a": "El resultado no distingue las acciones. Ninguna prima por ese resultado compensa la diferencia de coste."
+ },
+ {
+  "id": "2.15#1",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "¿Por qué puede ser útil elevar el fijo?",
+  "a": "Mejora la participación sin alterar la diferencia entre acciones cuando hay neutralidad al riesgo."
+ },
+ {
+  "id": "2.15#2",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "¿Qué significa una ventaja de esfuerzo igual a cero?",
+  "a": "Ambos esfuerzos maximizan la utilidad condicional a aceptar. El alto no queda garantizado."
+ },
+ {
+  "id": "2.15#3",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "¿Cómo investigarías el efecto de una prima en la planta?",
+  "a": "Compararía grupos con asignación aleatoria de la prima, vigilaría cambios de composición y mediría también calidad, tiempos y tareas desplazadas."
+ },
+ {
+  "id": "2.15#t0",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "La probabilidad sube de 0,3 a 0,5 y el esfuerzo cuesta 8 €. ¿En qué prima hay indiferencia?",
+  "a": "**40 €.** La mejora de 0,2 multiplicada por 40 cubre 8.",
+  "opciones": [
+   "16 €",
+   "40 €",
+   "8 €",
+   "80 €"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Usa solo la probabilidad alta.",
+   "La mejora de 0,2 multiplicada por 40 cubre 8.",
+   "La prima se cobra únicamente si hay éxito.",
+   "La ventaja ya sería positiva."
+  ]
+ },
+ {
+  "id": "2.15#t1",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "Con agente neutral al riesgo, subir F en 5 € sin cambiar B…",
+  "a": "**Aumenta ambas utilidades internas en 5 €.** El atractivo frente a salir mejora.",
+  "opciones": [
+   "Aumenta la diferencia entre esfuerzos en 5 €",
+   "Reduce el coste de esfuerzo",
+   "Aumenta ambas utilidades internas en 5 €",
+   "Eleva R en 5 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Ambos reciben el mismo incremento.",
+   "El coste es un parámetro independiente.",
+   "El atractivo frente a salir mejora.",
+   "R es externo al contrato."
+  ]
+ },
+ {
+  "id": "2.15#t2",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "Si U₁ = 60, U₀ = 62 y R = 59, el agente…",
+  "a": "**Acepta y elige bajo.** 62 es la utilidad más alta.",
+  "opciones": [
+   "Acepta y elige bajo",
+   "Se marcha",
+   "Acepta y elige alto",
+   "Es indiferente"
+  ],
+  "correcta": 0,
+  "porque": [
+   "62 es la utilidad más alta.",
+   "Ambas acciones superan 59.",
+   "60 es menor que 62.",
+   "Las tres cifras difieren."
+  ]
+ },
+ {
+  "id": "2.15#t3",
+  "codigo": "2.15",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Principal y agente, esfuerzo oculto e incentivos",
+  "q": "Con éxito valorado en 100 €, p₁ = 0,8, F = 35 y B = 25, ¿qué queda al principal con esfuerzo alto?",
+  "a": "**25 €.** 80 − 35 − 20.",
+  "opciones": [
+   "20 €",
+   "45 €",
+   "55 €",
+   "25 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Descuenta la prima completa.",
+   "Olvida el coste esperado de la prima.",
+   "Es el pago esperado al agente.",
+   "80 − 35 − 20."
+  ]
+ },
+ {
+  "id": "2.16#0",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "¿Qué información está oculta al ofrecer el catálogo?",
+  "a": "La valoración unitaria del cliente, conocida por él antes de elegir."
+ },
+ {
+  "id": "2.16#1",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "¿Por qué la tarifa pequeña afecta al ingreso del lote grande?",
+  "a": "Determina la utilidad alternativa del comprador de valoración alta."
+ },
+ {
+  "id": "2.16#2",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "¿Qué ocurre con la renta del alto si el lote básico desaparece y la salida vale cero?",
+  "a": "En este modelo el vendedor puede extraer todo el valor del alto con participación débil."
+ },
+ {
+  "id": "2.16#3",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "¿Cuándo deja de ser suficiente comparar dos lotes y la salida?",
+  "a": "Si se permite acumular pedidos, revender o combinar contratos, también deben comprobarse esas desviaciones."
+ },
+ {
+  "id": "2.16#t0",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "Si θL = 4, θH = 7 y qL = 5, ¿qué renta mínima recibe el tipo alto al servir a ambos?",
+  "a": "**15 €.** La diferencia unitaria es 3 y se aplica a cinco unidades.",
+  "opciones": [
+   "35 €",
+   "20 €",
+   "15 €",
+   "0 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es su valoración bruta del básico.",
+   "Es el máximo pago del bajo.",
+   "La diferencia unitaria es 3 y se aplica a cinco unidades.",
+   "Podría imitar al bajo y ganar 15 €."
+  ]
+ },
+ {
+  "id": "2.16#t1",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "Con valores unitarios 3 y 8, si la cantidad aumenta en dos, el incremento compatible del pago está entre…",
+  "a": "**6 y 16 €.** Cada valoración multiplica las dos unidades adicionales.",
+  "opciones": [
+   "6 y 16 €",
+   "3 y 8 €",
+   "0 y 6 €",
+   "16 y 22 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Cada valoración multiplica las dos unidades adicionales.",
+   "Son valores por unidad.",
+   "Por debajo de 6 el bajo querría más cantidad.",
+   "Por encima de 16 el alto preferiría el básico."
+  ]
+ },
+ {
+  "id": "2.16#t2",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "Si ambas tarifas bajan un euro, para quien ya prefería estrictamente el grande…",
+  "a": "**Se mantiene su preferencia.** Gana un euro con cada compra.",
+  "opciones": [
+   "El básico pasa a ser mejor",
+   "La diferencia se duplica",
+   "La salida mejora",
+   "Se mantiene su preferencia"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Su utilidad aumenta lo mismo.",
+   "Un cambio común se cancela.",
+   "La opción de salir sigue valiendo cero.",
+   "Gana un euro con cada compra."
+  ]
+ },
+ {
+  "id": "2.16#t3",
+  "codigo": "2.16",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Selección adversa y diseño de menús de contratos",
+  "q": "Con coste q²/2, θL = 5, θH = 9 y π = 0,5, ¿qué cantidad básica maximiza el beneficio del menú?",
+  "a": "**1.** Se resta 0,5 × 4 / 0,5 a cinco.",
+  "opciones": [
+   "5",
+   "1",
+   "0",
+   "9"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la cantidad eficiente con información completa.",
+   "Se resta 0,5 × 4 / 0,5 a cinco.",
+   "El ajuste no llega a cinco.",
+   "Es la cantidad del tipo alto."
+  ]
+ },
+ {
+  "id": "2.17#0",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "¿Qué parte del pago puede cambiar el ganador con su propia oferta mientras siga ganando?",
+  "a": "Ninguna. Su precio crítico depende de las ofertas ajenas y del tope."
+ },
+ {
+  "id": "2.17#1",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "¿Qué diferencia hay entre el presupuesto y el valor del servicio?",
+  "a": "El primero limita el desembolso. El segundo mide el beneficio bruto de recibir la entrega."
+ },
+ {
+  "id": "2.17#2",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "¿Por qué perjudica al comprador que dos participantes coordinen sus ofertas?",
+  "a": "Pueden elevar la segunda oferta y el pago sin variar el coste de producción del ganador."
+ },
+ {
+  "id": "2.17#3",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "¿Qué condición de calidad necesita el modelo de un solo atributo?",
+  "a": "Los participantes deben ofrecer la misma prestación verificable. Si hay diferencias relevantes hay que modelarlas en la asignación y el pago."
+ },
+ {
+  "id": "2.17#t0",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "Con ofertas de coste 48, 62 y 95 € y un tope de 55 €, ¿qué se paga al ganador?",
+  "a": "**55 €.** El tope es menor que la segunda oferta.",
+  "opciones": [
+   "48 €",
+   "62 €",
+   "0 €",
+   "55 €"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Es su oferta, inferior al umbral.",
+   "Supera el límite anunciado.",
+   "Hay una oferta admisible.",
+   "El tope es menor que la segunda oferta."
+  ]
+ },
+ {
+  "id": "2.17#t1",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "Si tu coste es 100 € y el umbral ajeno vale 80 €, ganar declarando 70 € implica…",
+  "a": "**Perder 20 €.** Cobras 80 y gastas 100.",
+  "opciones": [
+   "Ganar 10 €",
+   "Perder 20 €",
+   "Perder 30 €",
+   "Quedar fuera"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La oferta no es tu coste.",
+   "Cobras 80 y gastas 100.",
+   "El pago no es 70.",
+   "70 está por debajo del umbral."
+  ]
+ },
+ {
+  "id": "2.17#t2",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "En una subasta inversa de primer precio, ¿qué cobra el ganador?",
+  "a": "**Su propia oferta.** Por eso puede convenir añadir margen.",
+  "opciones": [
+   "Su propia oferta",
+   "El segundo coste real",
+   "El tope siempre",
+   "La media de las ofertas"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Por eso puede convenir añadir margen.",
+   "Los costes privados no son públicos.",
+   "Solo si se adjudica a ese precio.",
+   "Es otra regla."
+  ]
+ },
+ {
+  "id": "2.17#t3",
+  "codigo": "2.17",
+  "bloque": 2,
+  "nivel": 4,
+  "titulo": "Subastas, precios críticos y diseño de mecanismos",
+  "q": "El comprador valora la entrega en 900 €, paga 720 € y el ganador incurre en 600 €. ¿Cuál es el excedente conjunto?",
+  "a": "**300 €.** El pago se cancela al sumar ambos excedentes.",
+  "opciones": [
+   "180 €",
+   "120 €",
+   "300 €",
+   "720 €"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es el del comprador.",
+   "Es la renta del ganador.",
+   "El pago se cancela al sumar ambos excedentes.",
+   "Es la transferencia."
   ]
  },
  {

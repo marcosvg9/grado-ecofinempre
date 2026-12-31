@@ -115,3 +115,11 @@ Fuentes de contraste · [Banco Mundial, cadenas de valor](https://www.worldb
 | 4.18 | Se agregan nueve observaciones de lana A por tensión, con 401, 216 y 221 roturas. | El denominador de exposición es común. |
 
 Los ficheros de práctica toman sus cifras de los conjuntos públicos de [R datasets](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/00Index.html). Cada ficha identifica la serie y los supuestos.
+
+## Contratos e información privada
+
+| Ficha | Control cuantitativo | Supuesto que condiciona la decisión |
+|---|---|---|
+| 2.15 | En lana A se cuentan 1, 4 y 4 éxitos de nueve en L frente a 5, 7 y 8 en M. A 36 € en Hasta30 la ventaja de esfuerzo vale cero y la de participación es 6 €. | Las frecuencias observadas calibran probabilidades hipotéticas. La tensión del hilo no identifica la conducta del trabajador. |
+| 2.16 | Para el par de 21 y 33,8 pies³ con valores 6 y 12, la renta es 126 € y el pago del lote grande 279,60 €. | Dos restricciones se cumplen con igualdad. Se verifica la autoselección débil y una alternativa estricta. |
+| 2.17 | Para Lisboa se pagan 1.000 € y quedan 332 € de renta. Barcelona se adjudica por 645 € y Ginebra queda desierta con el tope inicial. | Un ganador por ruta, sin capacidades compartidas. Se comprueba el precio crítico y el caso de igualdad con el tope. |

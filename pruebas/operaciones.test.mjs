@@ -37,7 +37,7 @@ test("Fábrica · contraste por enumeración de todas las combinaciones de produ
   }
 });
 
-for(const k of ["4.13","4.14","4.15","4.16","4.17","4.18","9.14","9.15","9.16","9.17"]){
+for(const k of ["2.15","2.16","2.17","4.13","4.14","4.15","4.16","4.17","4.18","9.14","9.15","9.16","9.17"]){
   test(k+" · tres prácticas, resultados del simulador y corrección con decimales",async()=>{
     const ficha=await cargarFicha(k);
     const bloques=ficha.secciones.flatMap(s=>s.contenido);
@@ -63,3 +63,56 @@ for(const k of ["4.13","4.14","4.15","4.16","4.17","4.18","9.14","9.15","9.16","
     }
   });
 }
+
+async function modelos(codigo){
+  return (await cargarFicha(codigo)).secciones.flatMap(s=>s.contenido).find(b=>b.tipo==="escenarioCuentas").variantes;
+}
+
+test("2.15 · comparaciones de utilidad y primera prima entera estricta",async()=>{
+  for(const [i,m] of (await modelos("2.15")).entries()){
+    const umbrales=[40,37,28];
+    for(let x=m.min;x<=m.max;x++){
+      const [a,b]=m.calcular(x);
+      const [baja,alta,fuera]=m.balance(x).filas.map(f=>f.at(-1));
+      assert.ok(Math.abs(a-alta+baja)<1e-8&&Math.abs(b-alta+fuera)<1e-8);
+      assert.equal(a>0&&b>0,x>=umbrales[i]);
+    }
+  }
+});
+
+test("2.16 · participación y compatibilidad en ambos sentidos",async()=>{
+  const cantidades=[[10.3,22.6],[21,33.8],[34.5,55.4]];
+  for(const [i,m] of (await modelos("2.16")).entries()){
+    const [q,Q]=cantidades[i];
+    for(let x=m.min;x<=m.max;x++){
+      const [renta,precio]=m.calcular(x);
+      const [L,H]=m.balance(x).filas;
+      assert.ok(L[2]>=L[1]&&L[2]>=L[3]&&H[3]>=H[1]&&H[3]>=H[2]);
+      assert.ok(Math.abs(x*Q-precio-renta)<1e-8);
+      assert.ok(x*Q-(precio+0.01)<x*q-6*q);
+    }
+  }
+});
+
+test("2.17 · pujar el coste domina débilmente incluso con topes, empates y ofertas perdedoras",async()=>{
+  for(const m of await modelos("2.17")){
+    const {comparar,costes}=m.subasta;
+    for(const tope of [0,150,157,158,500,513,636,645,668,1000,1178,1500]){
+      const [pago,renta]=m.calcular(tope);
+      const resultados=costes.map((c,i)=>comparar(tope,i,c));
+      assert.equal(resultados.filter(v=>v.gana).length,Number(pago>0));
+      assert.equal(resultados.find(v=>v.gana)?.umbral??0,pago);
+      assert.equal(resultados.reduce((a,v)=>a+v.segundo,0),renta);
+      for(const [i,c] of costes.entries()){
+        for(let oferta=0;oferta<=2000;oferta++){
+          const r=comparar(tope,i,oferta);
+          const ganador=[...costes].map((v,j)=>j===i?oferta:v);
+          const minimo=Math.min(...ganador);
+          assert.equal(r.gana,minimo<=tope&&ganador.indexOf(minimo)===i);
+          assert.equal(r.primero,r.gana?oferta-c:0);
+          assert.ok(r.segundo<=resultados[i].segundo);
+        }
+      }
+    }
+  }
+});

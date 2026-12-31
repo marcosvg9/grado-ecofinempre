@@ -39,7 +39,53 @@ function Simulacion({modelo,nombre}){
       </div>)}</dl>
       <p className="parrafo">{modelo.interpretar(x)}</p>
     </div>
-    <button className="botonMini" type="button" onClick={()=>cambiar(modelo.inicio)}>Restablecer ejemplo</button>
+    {modelo.balance&&<BalanceContrato tabla={modelo.balance(x)}/>}
+    <button className="botonMini" type="button" onClick={()=>cambiar(modelo.inicio)}>{modelo.subasta?"Restablecer tope":"Restablecer ejemplo"}</button>
+    {modelo.subasta&&<Puja subasta={modelo.subasta} tope={x}/>}
+  </div>;
+}
+
+function Puja({subasta,tope}){
+  const {operadores,costes,comparar}=subasta;
+  const [i,elegir]=useState(0);
+  const [oferta,ofertar]=useState(costes[0]);
+  const {umbral,gana,sincera,segundo,primero}=comparar(tope,i,oferta);
+  return <section className="ensayoPuja">
+    <h3>Ahora pujas tú</h3>
+    <p>Elige tu origen. Los rivales mantienen las ofertas de la tabla y los empates se resuelven por orden de fila. Este ensayo conserva el tope de arriba y compara ambos mecanismos con las mismas pujas.</p>
+    <div role="group" aria-label="Tu empresa de transporte" className="accionesTaller">
+      {operadores.map((nombre,j)=><button type="button" key={nombre} className="botonMini"
+        aria-pressed={i===j} onClick={()=>{elegir(j);ofertar(costes[j]);}}>{nombre}</button>)}
+    </div>
+    <p>Tu coste es <b>{costes[i]} €</b>. El precio crítico es <b>{umbral} €</b>.</p>
+    <label>Tu oferta desde {operadores[i]} · <b>{oferta} €</b>
+      <input type="range" min="0" max="2000" value={oferta} aria-valuetext={oferta+" euros"}
+        onChange={e=>ofertar(+e.target.value)}/>
+    </label>
+    <div className="accionesTaller">
+      <button type="button" className="botonMini" onClick={()=>ofertar(costes[i])}>Declarar mi coste</button>
+      <button type="button" className="botonMini" disabled={umbral===0} onClick={()=>ofertar(umbral-1)}>Pedir un euro menos que el umbral</button>
+      <button type="button" className="botonMini" onClick={()=>ofertar(umbral+1)}>Superar el umbral en un euro</button>
+    </div>
+    <BalanceContrato tabla={{titulo:"Tu resultado con la oferta elegida · euros",cab:["Regla","Cobro","Beneficio"],
+      filas:[["Primer precio",gana?oferta:0,primero],["Segundo precio",gana?umbral:0,segundo]]}}/>
+    <p role="status">{gana?"Te adjudican la entrega. ":"No te adjudican la entrega. "}
+      Tu beneficio con segundo precio es de {segundo} €. Declarar tu coste te daría {sincera} €.
+      {sincera>segundo?" Tu oferta te cuesta "+(sincera-segundo)+" € frente a declarar tu coste.":" Tu oferta iguala el beneficio de declarar tu coste."}</p>
+    <small>En primer precio los rivales también podrían adaptar sus ofertas. Esta comparación mantiene sus cifras fijas para aislar el efecto de la regla de pago.</small>
+  </section>;
+}
+
+function BalanceContrato({tabla}){
+  return <div className="tablaCaja" role="region" aria-label={tabla.titulo} tabIndex={0}>
+    <table className="tabla">
+      <caption>{tabla.titulo}</caption>
+      <thead><tr>{tabla.cab.map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
+      <tbody>{tabla.filas.map(([nombre,...valores])=><tr key={nombre}>
+        <th scope="row">{nombre}</th>
+        {valores.map((v,i)=><td key={tabla.cab[i+1]}>{typeof v==="number"?numero(v):v}</td>)}
+      </tr>)}</tbody>
+    </table>
   </div>;
 }
 
@@ -59,7 +105,7 @@ function Matriz({bonos}){
   </div>;
 }
 
-const indicadores={"4.16":1,"4.17":1,"9.14":1,"9.16":1,"9.17":1,"3.14":1,"3.15":1,"9.12":1,"9.13":1,"10.15":1,"4.12":1,"3.12":1,"3.13":1,"13.11":2};
+const indicadores={"2.16":1,"2.17":1,"4.16":1,"4.17":1,"9.14":1,"9.16":1,"9.17":1,"3.14":1,"3.15":1,"9.12":1,"9.13":1,"10.15":1,"4.12":1,"3.12":1,"3.13":1,"13.11":2};
 const numero=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
 const eje=n=>Math.abs(n)>=100000?n.toLocaleString("es-ES",{notation:"compact",maximumFractionDigits:1}):numero(n);
 function Curva({modelo,unidad,x,indice}){

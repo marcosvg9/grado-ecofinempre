@@ -18,10 +18,21 @@ stopifnot(all(UCBAdmissions[1,2,1:3]==c(89,17,202)),all(colSums(UCBAdmissions[,2
 assert.equal(control.status,0,control.stderr);
 console.log("Seis conjuntos contrastados con R.");
 const trabajos=[];
-for(const codigo of ["4.13","4.14","4.15","4.16","4.17","4.18","9.14","9.15","9.16","9.17"]){
+for(const codigo of ["2.15","2.16","2.17","4.13","4.14","4.15","4.16","4.17","4.18","9.14","9.15","9.16","9.17"]){
   const contenido=(await cargarFicha(codigo)).secciones.flatMap(s=>s.contenido);
   const {archivos}=contenido.find(b=>b.tipo==="replica");
   const filas=contenido.find(b=>b.tipo==="seminario").casos.map(c=>[c.nombre,...c.campos.map(f=>f[1])]);
+  if(codigo.startsWith("2.")){
+    const origen={
+      "2.15":'t(sapply(c(25,30,35),function(k) with(subset(warpbreaks,wool=="A" & tension!="H"),tapply(breaks<=k,droplevels(tension),sum))))',
+      "2.16":'matrix(trees$Volume[c(1,9,12,17,21,26)],ncol=2,byrow=TRUE)',
+      "2.17":'as.matrix(eurodist)[c("Lisbon","Barcelona","Geneva"),c("Madrid","Paris","Lyons")]'
+    }[codigo];
+    const cols={"2.15":"y,z","2.16":"z,w","2.17":"y,z,w"}[codigo];
+    const validar=spawnSync("Rscript",["--vanilla","-"],{encoding:"utf8",input:
+      'd <- read.csv(text="'+archivos.csv.trim()+'")\nstopifnot(all(as.matrix(subset(d,select=c('+cols+')))=='+origen+'))'});
+    assert.equal(validar.status,0,validar.stderr);
+  }
   trabajos.push({codigo,archivos,filas});
 }
 function agregar(config){

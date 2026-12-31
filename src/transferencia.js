@@ -1,5 +1,11 @@
 // El contraste de dos conceptos es formativo y queda fuera de las notas del test.
 const encargos=[
+  ["2.15","9.06","Una prima de 50 € eleva el ingreso esperado en 15 € si el técnico se esfuerza. El esfuerzo cuesta 12 € y deja una utilidad neta de 48 €. Otra empresa le ofrece 52 € seguros. ¿Servirá el contrato?",
+    "El esfuerzo es preferible por 3 €, pero la alternativa externa supera en 4 € su utilidad. Aumentaría el fijo en 4 € para igualarla, o algo más para asegurar la aceptación, sin alterar la ventaja del esfuerzo."],
+  ["2.16","9.08","Un cliente valora el paquete básico en 75 € y el completo en 130 €. El básico cuesta 45 €. ¿Cuánto puedes pedir por el completo si el comprador puede elegir libremente?",
+    "El básico le deja 30 € de excedente. El precio del completo debe ser como máximo 100 € para conservar ese excedente. A 100 € hay empate, así que para asegurar la elección bajaría ligeramente el precio."],
+  ["2.17","9.17","Dos transportistas presentan costes de 640 y 810 € para una ruta. En una subasta inversa de segundo precio, ¿qué ocurre si entra un tercero con un coste de 700 € y todos pujan su coste?",
+    "La misma empresa sigue haciendo el trayecto por un coste real de 640 €. El pago baja de 810 a 700 € y la renta del ganador cae de 170 a 60 €. El ahorro de caja del comprador es una transferencia entre las partes."],
   ["4.13","9.12","Un proveedor cobra 12 € más por pieza que el coste evitable interno. Cada pieza libera dos horas valoradas a 9 € por hora en el dual. ¿Aceptarías cien unidades?",
     "El ahorro neto potencial es 2 × 9 − 12 = 6 € por pieza. Antes de extrapolar a 600 € comprobaría si las doscientas horas adicionales mantienen el precio sombra y si hay demanda para aprovecharlas."],
   ["4.14","9.16","Un centro con capacidad para 500 envíos y coste fijo de 800 € atiende 50 pedidos. El modelo permite abrirlo al 10 %. ¿Qué coste mínimo está ocultando?",

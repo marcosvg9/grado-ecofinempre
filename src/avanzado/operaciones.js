@@ -4,6 +4,9 @@ import {programa} from "./programa.js";
 const mit="https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/";
 const scip="https://scipbook.readthedocs.io/en/latest/";
 const bibliografia={
+  agente:["Premio Nobel de Economía 2016 · Teoría de contratos","https://www.nobelprize.org/prizes/economic-sciences/2016/press-release/","Identifica las señales que informan sobre el esfuerzo y qué tareas puede desplazar una prima."],
+  menu:["Stole · Contratos de autoselección","https://ocw.mit.edu/courses/14-124-microeconomic-theory-iv-spring-2017/pages/lecture-notes/","En la sección 3, reconstruye las restricciones de participación y de incentivos de los dos tipos."],
+  subasta:["MIT · Mechanism Design II","https://ocw.mit.edu/courses/6-254-game-theory-with-engineering-applications-spring-2010/4bad561319453ce5c37ff094549c5486_MIT6_254S10_lec20.pdf","Compara el pago de Vickrey con la externalidad que el ganador impone a los demás."],
   dual:["MIT · Optimization",mit+"283796c9f0729a97f410a65ca4b70471_MIT2_854F16_Optimization.pdf#page=55","Formulación y sensibilidad de programas lineales."],
   entera:["OR-Tools · Optimización entera","https://developers.google.com/optimization/mip","Decisiones binarias y variables enteras."],
   bayes:["Bayes Rules! · Modelo beta-binomial","https://www.bayesrulesbook.com/chapter-3.html","Actualización de probabilidades en datos categóricos."],
@@ -39,6 +42,14 @@ export function operacion(codigo,t){
     taller,marco,pregunta,respuesta,encargo,dictamen,entradas,salidas,formulas,calcular,
     datos:{filas,fuente,enlaces:[{ref,url}],expresiones:t.expresiones},
     preguntas,test,errores,fuentes:[bibliografia[id],[ref,url,fuente]]});
+  if(t.balance){
+    const modelos=ficha.secciones.flatMap(s=>s.contenido).find(b=>b.tipo==="escenarioCuentas").variantes;
+    for(const [i,m] of modelos.entries()){
+      const valores=filas[i].slice(2);
+      m.balance=x=>t.balance(x,...valores);
+      if(t.pujar)m.subasta=t.pujar(valores);
+    }
+  }
   if(codigo==="4.16"){
     const taller=ficha.secciones.flatMap(s=>s.contenido).find(b=>b.tipo==="seminario");
     for(const c of taller.casos)c.enunciado+=" Supón dos hipótesis con igual probabilidad previa. Usa D = y log(u/w) + (z−y) log((1−u)/(1−w)) y compara la evidencia completa con la potencia x/100.";

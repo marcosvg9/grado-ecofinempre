@@ -1,6 +1,6 @@
 /* GENERADO por herramientas/indice-grafo.mjs — no editar a mano.
    Prerrequisitos de cada ficha, tomados del campo «requiere».
-   343 fichas · 578 aristas. */
+   346 fichas · 585 aristas. */
 
 export const PRERREQUISITOS = {
   "1.01": [],
@@ -28,6 +28,9 @@ export const PRERREQUISITOS = {
   "2.12": ["2.11", "1.04", "1.03"],
   "2.13": ["2.01", "4.03"],
   "2.14": ["2.02", "2.06"],
+  "2.15": ["2.10", "2.13"],
+  "2.16": ["2.07", "2.10", "2.15"],
+  "2.17": ["2.08", "2.16"],
   "3.01": ["1.06", "1.07"],
   "3.02": ["1.07", "3.01"],
   "3.03": ["3.02", "1.02"],

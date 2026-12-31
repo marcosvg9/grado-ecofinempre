@@ -50,6 +50,9 @@ export const BLOQUES = [
       { t: "Política comercial: aranceles, cuotas y uniones aduaneras", n: 3, k: "Un arancel reparte: el consumidor pierde más de lo que ganan el productor y el Estado juntos, y la diferencia no se la queda nadie.", b: "Krugman y Obstfeld, Economía internacional" },
       { t: "Incertidumbre, utilidad esperada y demanda de seguro", n: 4, k: "Dos contratos con el mismo pago medio pueden dejarte con riquezas muy distintas en el peor estado. ¿Cuánto pagarías por eliminar esa dispersión?", b: "MIT, Uncertainty y EuStockMarkets" },
       { t: "Equilibrio general, intercambio y bienestar", n: 4, k: "Al cambiar el precio de un bien cambia también el valor de lo que posee cada hogar. Los mercados se vacían conjuntamente cuando los planes individuales son compatibles.", b: "MIT, Microeconomic Theory y USPersonalExpenditure" },
+      { t: "Principal y agente, esfuerzo oculto e incentivos", n: 4, k: "Una prima puede inducir más cuidado y aun así dejar al trabajador por debajo de lo que ganaría fuera. ¿Qué condiciones debe cumplir el contrato?", b: "Holmström y Hart, teoría de contratos" },
+      { t: "Selección adversa y diseño de menús de contratos", n: 4, k: "Si el cliente de mayor demanda puede comprar el paquete pequeño, su alternativa limita cuánto puedes cobrarle por el grande.", b: "Stole, Mechanism Design and Self-Selection Contracts" },
+      { t: "Subastas, precios críticos y diseño de mecanismos", n: 4, k: "Para contratar un transporte, ¿por qué pagar la segunda oferta más barata a quien presenta la primera?", b: "MIT, Mechanism Design II" },
     ],
   },
   {

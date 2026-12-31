@@ -44,6 +44,9 @@ const puentes=[
   ["9.14","6.03","Imputa las paradas por minutos de espera o por intervenciones y compara los incentivos."],
   ["9.15","7.08","Valora el capital inmovilizado por el tamaño de los lotes."],
   ["9.17","2.11","Asigna rutas atendiendo a la ventaja comparativa de los orígenes."],
+  ["2.15","9.06","Comprueba si una política de primas consigue retener al equipo y cambia su esfuerzo."],
+  ["2.16","9.08","Calcula cuánto deja de ingresar la empresa cuando un cliente puede cambiar de tarifa."],
+  ["2.17","9.17","Distingue la asignación eficiente de una ruta del precio que exige el mecanismo de compra."],
   ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
 ];
 

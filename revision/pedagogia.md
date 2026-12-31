@@ -4,15 +4,15 @@ Este inventario comprueba la estructura de las actividades y señala qué convie
 
 ## Qué puede practicar el alumno
 
-- 343 fichas en 31 bloques. Hay 1629 preguntas abiertas, 1379 de test y 1029 casos de cálculo.
+- 346 fichas en 31 bloques. Hay 1641 preguntas abiertas, 1391 de test y 1038 casos de cálculo.
 - 0 grupos de preguntas repetidas y 0 grupos de casos con los mismos datos y nombres de campos solicitados.
-- 74 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 101 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
+- 77 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 106 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
 
 ## Dificultad y fuentes
 
 - 28 comprobaciones iniciales con solución y 37 enlaces opcionales para profundizar.
 - Todos los requisitos directos son del mismo nivel o de un nivel inferior. La dificultad real se debe contrastar con alumnos.
-- 343 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
+- 346 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
 - 12 grupos comparten enunciado de cálculo. La relación al final permite comparar los campos que se piden.
 
 ## Comprobaciones antes de empezar
@@ -88,6 +88,9 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [2.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.12) | Política comercial: aranceles, cuotas y uniones aduaneras | 3 | 5 | 4 | 3 | 5 | — | 1.04 |
 | [2.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13) | Incertidumbre, utilidad esperada y demanda de seguro | 4 | 4 | 4 | 3 | 2 | — | [4.03 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.13) |
 | [2.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14) | Equilibrio general, intercambio y bienestar | 4 | 4 | 4 | 3 | 2 | — | 1.01 |
+| [2.15](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.15) | Principal y agente, esfuerzo oculto e incentivos | 4 | 4 | 4 | 3 | 3 | — | [9.06 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.15) |
+| [2.16](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.16) | Selección adversa y diseño de menús de contratos | 4 | 4 | 4 | 3 | 3 | — | [9.08 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.16) |
+| [2.17](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.17) | Subastas, precios críticos y diseño de mecanismos | 4 | 4 | 4 | 3 | 3 | — | [9.17 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/2.17) |
 
 ### 3. Macroeconomía
 
@@ -211,9 +214,9 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [9.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.03) | Recursos, capacidades y ventaja competitiva | 2 | 5 | 4 | 3 | 5 | — | [5.10 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.03) |
 | [9.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.04) | Estrategias competitivas y corporativas | 2 | 5 | 4 | 3 | 5 | — | 1.02 |
 | [9.05](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.05) | Diseño organizativo y estructuras | 2 | 5 | 4 | 3 | 5 | — | 14.04 |
-| [9.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.06) | Dirección de personas: motivación, liderazgo y compensación | 2 | 5 | 4 | 3 | 5 | — | 14.04 |
+| [9.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.06) | Dirección de personas: motivación, liderazgo y compensación | 2 | 5 | 4 | 3 | 5 | — | [2.15 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.06) |
 | [9.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.07) | Marketing estratégico: segmentación y posicionamiento | 2 | 5 | 4 | 3 | 5 | — | 5.10 |
-| [9.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.08) | Marketing mix y política de precios | 2 | 5 | 4 | 3 | 5 | — | 6.04 |
+| [9.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.08) | Marketing mix y política de precios | 2 | 5 | 4 | 3 | 5 | — | [2.16 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.08) |
 | [9.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.09) | Operaciones y cadena de suministro | 3 | 5 | 4 | 3 | 5 | — | 6.02 |
 | [9.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.10) | Innovación, emprendimiento y modelos de negocio | 3 | 5 | 4 | 3 | 5 | — | 5.10 |
 | [9.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/9.11) | Gestión de proyectos, PERT, camino crítico y valor ganado | 3 | 4 | 4 | 3 | 3 | — | [31.11 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/9.11) |

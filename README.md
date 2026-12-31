@@ -1,6 +1,6 @@
 # Grado autodidacta — Economía, Finanzas, Contabilidad y Empresa
 
-Plan de 343 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
+Plan de 346 temas en 31 bloques con 15 prácticas, ocho talleres de coyuntura, doce simuladores de especialización con datos reales, cinco itinerarios con prueba de nivel y el caso de Distribuciones Arlanza. El progreso se guarda en cada navegador. Consulta [el laboratorio](LABORATORIO.md) para probar la edición autónoma, reproducir los cálculos en R y Python o mover tu progreso.
 
 Las fichas [10.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.12), [10.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.13) y [10.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.14) incluyen laboratorios de doble deflactación, PIB regional y turismo. Cada uno distingue la simulación didáctica de la réplica con datos oficiales de Eurostat o del INE y permite descargar los datos, el código de R y el de Python.
 
@@ -50,20 +50,20 @@ Los proyectos [08 · política fiscal](https://marcosvg9.github.io/grado-ecofine
 
 Los bloques 5, 6, 9 y 18 y las dos ampliaciones del 7 añaden 48 seminarios con 144 ejercicios. Consulta las [fuentes de contabilidad, empresa y sector público](practicas/avanzado/Prioridad6.md).
 
-Los bloques 15 y 16 cubren los 22 seminarios de series temporales. Los bloques 2 y 3 incluyen 27 seminarios de microeconomía y macroeconomía. Consulta las [fuentes, supuestos y ventanas de evaluación](practicas/avanzado/Prioridades34.md).
+Los bloques 15 y 16 cubren los 22 seminarios de series temporales. Los bloques 2 y 3 incluyen 33 seminarios de microeconomía y macroeconomía. Consulta las [fuentes, supuestos y ventanas de evaluación](practicas/avanzado/Prioridades34.md).
 
 Los bloques 10, 12 y 13 reúnen 37 seminarios y 111 ejercicios. Las series y supuestos se documentan en [Fuentes de los seminarios y proyectos](practicas/avanzado/SEC.md).
 
-El bloque 4 reúne doce seminarios y 36 ejercicios. Las fichas 4.01 a 4.10 trabajan con publicaciones históricas del INE, el experimento M-Pasandaz y UKgas. Cada réplica incluye los datos y dos programas independientes.
+El bloque 4 reúne 18 seminarios y 54 ejercicios. Las fichas 4.01 a 4.10 trabajan con publicaciones históricas del INE, el experimento M-Pasandaz y UKgas. Cada réplica incluye los datos y dos programas independientes.
 
 ## Seminarios con datos y simulación
 
-Las 343 fichas reúnen 1.029 ejercicios de cálculo. Los bloques 1 a 19 incorporan 227 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
+Las 346 fichas reúnen 1.038 ejercicios de cálculo. Los bloques 1 a 19 incorporan 230 seminarios con su propio simulador. Los 116 de especialización se apoyan en los doce laboratorios de bloque. Abre cada ficha y pulsa **Simular** para experimentar, consultar los datos y descargar los programas. Usa R base o Python 3.8 en adelante.
 
 | Bloque | Seminarios |
 |---|---|
 | Fundamentos | [Elasticidad del aceite](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.03) y [contraste experimental](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.08) |
-| Microeconomía | [Utilidad esperada](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13) y [equilibrio general](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14) |
+| Microeconomía | [Utilidad esperada](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.13), [equilibrio general](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.14), [incentivos](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.15), [menús de contratos](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.16) y [subastas](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.17) |
 | Macroeconomía | [Elección intertemporal](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.12) y [modelo neokeynesiano](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/3.13) |
 | Métodos cuantitativos | [Álgebra, estadística, econometría y series temporales](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/4), [máxima verosimilitud](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.11) y [logit y probit](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/4.12) |
 | Contabilidad nacional | [Empleo](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/10.15), [cuentas financieras](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/12.11) y [SCN 2025 y propuesta de SEC 2030](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/13.11) |
@@ -114,7 +114,7 @@ Los bloques 20 a 31 incluyen 116 seminarios con 348 ejercicios de cálculo y 12 
 
 [Economía laboral avanzada](https://marcosvg9.github.io/grado-ecofinempre/#/bloque/21) incluye diez seminarios con ejercicios autocorregibles. El [proyecto de la CNTR](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/21.04) permite contrastar los cálculos con el laboratorio en R y Python y valorar el informe sobre diez puntos.
 
-Consulta la [revisión académica de las 343 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
+Consulta la [revisión académica de las 346 fichas](revision/README.md) para localizar cálculos comprobados, supuestos y fuentes por materia.
 
 ## Puesta en marcha
 
@@ -142,7 +142,7 @@ Para dejar de usarlo: Ctrl+C en la terminal.
       estilos.css             sistema visual único
       almacen.js              guardado del progreso en localStorage
       datos/
-        temario.js            los 343 temas con bloques, niveles, ideas y fuentes
+        temario.js            los 346 temas con bloques, niveles, ideas y fuentes
         fichas/
           index.js            registro de fichas escritas
           f5-01.js            ficha en formato de datos
@@ -229,11 +229,15 @@ El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarr
 
 En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y once laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación, cierre jerárquico, benchmarking retrospectivo, revisiones, turismo, ajuste conjunto y producción de muebles. Los quince estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
 
+### Microeconomía de contratos
+
+Las fichas [2.15](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.15), [2.16](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.16) y [2.17](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/2.17) permiten comparar utilidades, diseñar tarifas y pujar en una subasta inversa. Los datos de partida de R corresponden a roturas de hilo, volúmenes de madera y distancias históricas. Las condiciones de contratación son supuestos de los ejercicios. En la subasta, los programas reproducen la asignación con ofertas sinceras. La práctica adicional permite desviarse de la oferta sincera y observar el resultado con ambos sistemas de pago.
+
 ### Investigación operativa y empresa
 
 [Dirigir una fábrica de muebles](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/fabrica) parte de los volúmenes de 31 árboles del conjunto público [trees](https://stat.ethz.ch/R-manual/R-patched/library/datasets/html/trees.html). Los lotes, las condiciones de transformación, la demanda y los costes son supuestos docentes. El alumno compara políticas de fabricación, refuerzo de personal y reservas de madera. Puede descargar los programas, el perfil de sensibilidad en CSV y su informe.
 
-La orden `npm run contrastar:operaciones` ejecuta las réplicas en R y Python de los 30 casos de las fichas 4.13–4.18 y 9.14–9.17 y de 28 configuraciones de fábrica. Las cadenas de Markov usan una semilla fija en cada lenguaje y se contrastan con sus masas estacionarias exactas.
+La orden `npm run contrastar:operaciones` ejecuta las réplicas en R y Python de los 39 casos de las fichas 2.15–2.17, 4.13–4.18 y 9.14–9.17 y de 28 configuraciones de fábrica. Las cadenas de Markov usan una semilla fija en cada lenguaje y se contrastan con sus masas estacionarias exactas.
 
 ### Evaluación retrospectiva y previsión
 
