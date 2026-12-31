@@ -51,6 +51,11 @@ const puentes=[
   ["21.12","4.11","Compara una verosimilitud binaria con la verosimilitud parcial de las salidas."],
   ["21.13","4.12","Investiga por qué se observa el salario solo de quienes trabajan."],
   ["21.14","2.09","Introduce una respuesta de las horas al coste por hora."],
+  ["8.01","1.06","Registra la creación simultánea del préstamo y del depósito en el balance de la empresa."],
+  ["26.11","8.01","Descuenta las pérdidas esperadas del margen de intermediación."],
+  ["26.12","8.09","Valora el patrimonio con una opción sobre los activos."],
+  ["26.13","7.08","Identifica el día de mayor déficit de caja."],
+  ["26.14","7.06","Compara ampliar capital con vender activos."],
   ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
 ];
 

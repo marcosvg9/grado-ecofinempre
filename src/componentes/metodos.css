@@ -26,3 +26,23 @@
  .mt .mtBalance button{grid-template-columns:34px minmax(0,1fr) 56px;font-size:13px}
  .mtBalance strong{font-size:12px}
 }
+.mapaBanca{background:#f3f8f6;padding:16px;border-radius:12px;color:#183e36;margin-block:22px}
+.mapaBanca table{width:100%;border-spacing:4px;table-layout:fixed;font-size:14px}
+.mapaBanca th:first-child{width:60px}
+.mapaBanca th,.mapaBanca td{text-align:center;padding:0}
+.mt .mapaBanca button{border:0;box-shadow:none;background:#d3eee2;color:#154c39;font:600 14px/1.3 system-ui;width:100%;min-height:50px;border-radius:5px;padding:3px}
+.mt .mapaBanca button[data-estado=Capital]{background:#ffe5ba;color:#663d00}
+.mt .mapaBanca button[data-estado=Liquidez]{background:#dce7fa;color:#233c67}
+.mt .mapaBanca button[data-estado=Ambos]{background:#f9d5cf;color:#71251b}
+.mt .mapaBanca button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #153d36}
+.mt .mapaBanca button:is(:hover,:focus-visible){outline:2px solid #153d36;outline-offset:1px}
+.mapaBanca .bancaCorto{display:none}
+@media(max-width:650px){
+ .mapaBanca{padding:10px}
+ .mapaBanca .bancaLargo{display:none}
+ .mapaBanca .bancaCorto{display:block}
+ .mapaBanca table{border-spacing:3px;font-size:12px}
+ .mt .mapaBanca button{font-size:13px;min-height:44px;padding:0}
+ .mapaBanca th:first-child{width:15%}
+ .mapaBanca p.bancaCorto{font-size:14px;line-height:1.55}
+}

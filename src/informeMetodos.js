@@ -23,6 +23,7 @@ ${r.barras.map(([t,x])=>'<div>'+esc(t)+' · '+fmt(x,3)+' '+esc(r.unidad)+'<br><i
 ${parrafos([r.lectura,...r.cifras.map(v=>v.join(" · "))])}
 <section>${r.tablas.map(cuadro).join("")}</section>
 <h2>${esc(r.detalle)}</h2>${parrafos(r.explicacion)}
+${r.tablaMapa?"<section>"+cuadro(r.tablaMapa)+"</section>":""}
 ${r.tituloEjemplo?"<h3>"+esc(r.tituloEjemplo)+"</h3>"+parrafos([r.ejemplo]):""}
 <aside>${esc(r.limite)}</aside>
 <h2>Metodología</h2>${parrafos(r.metodo)}

@@ -509,6 +509,30 @@ export default [
         "n": 4,
         "k": "¿Cuánto pierde valor un contrato si la contraparte puede incumplir justo cuando nos debe dinero?",
         "b": "Banco de Pagos Internacionales · Market risk terminology"
+      },
+      {
+        "t": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+        "n": 4,
+        "k": "Una cartera puede sufrir más impagos que otra y perder menos dinero. ¿Cómo afectan las garantías y el uso de líneas disponibles?",
+        "b": "Santander · Crédito minorista"
+      },
+      {
+        "t": "Modelo de Merton y distancia al impago",
+        "n": 4,
+        "k": "¿Cómo cambia el riesgo de un acreedor cuando los activos de la empresa se vuelven más volátiles?",
+        "b": "NIKE · Balance consolidado"
+      },
+      {
+        "t": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+        "n": 4,
+        "k": "Una entidad con patrimonio positivo puede quedarse sin medios de pago. ¿Qué recursos podría movilizar si no se renueva la financiación?",
+        "b": "Santander · Pilar 3 de 2025"
+      },
+      {
+        "t": "Pruebas de resistencia y escenarios inversos de solvencia",
+        "n": 4,
+        "k": "¿Cuánta pérdida adicional o cuánto crecimiento del riesgo bastaría para agotar un margen de capital?",
+        "b": "Santander · Pilar 3 de 2025"
       }
     ]
   },

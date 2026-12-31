@@ -1,5 +1,5 @@
 /* GENERADO POR herramientas/indice-preguntas.mjs — no editar a mano.
-   3064 preguntas de 350 fichas: 1657 abiertas y 1407 de test.
+   3096 preguntas de 354 fichas: 1673 abiertas y 1423 de test.
    Para regenerar: node herramientas/indice-preguntas.mjs */
 
 export default [
@@ -26928,6 +26928,502 @@ export default [
    "El producto es 0,8 por 0,05.",
    "Es la masa previa acumulada.",
    "Usa como base a quienes ya incumplieron."
+  ]
+ },
+ {
+  "id": "26.11#0",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "¿Cómo entra el saldo no dispuesto?",
+  "a": "Se multiplica por un factor de conversión antes de sumarlo al dispuesto."
+ },
+ {
+  "id": "26.11#1",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "¿Qué mide la severidad?",
+  "a": "La fracción que se pierde si hay impago."
+ },
+ {
+  "id": "26.11#2",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "¿Por qué puede fallar el producto de medias?",
+  "a": "El producto ignora la covarianza entre PD y LGD dentro del tramo."
+ },
+ {
+  "id": "26.11#3",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "¿Qué modifica la dependencia entre impagos?",
+  "a": "La distribución conjunta de pérdidas y su cola, aun manteniendo las pérdidas marginales medias."
+ },
+ {
+  "id": "26.11#t0",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "Con 60 dispuestos, 40 disponibles y CCF del 25 %, la EAD es…",
+  "a": "**70.** Se añaden diez unidades.",
+  "opciones": [
+   "100",
+   "60",
+   "70",
+   "25"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Convierte todo el límite.",
+   "Ignora el uso futuro.",
+   "Se añaden diez unidades.",
+   "Confunde un porcentaje con un saldo."
+  ]
+ },
+ {
+  "id": "26.11#t1",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "Con EAD de 1 M€, PD del 2 % y LGD del 40 %, la pérdida media es…",
+  "a": "**8.000 €.** Un millón por 0,02 por 0,4.",
+  "opciones": [
+   "8.000 €",
+   "20.000 €",
+   "400.000 €",
+   "800 €"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Un millón por 0,02 por 0,4.",
+   "Falta la severidad.",
+   "Es la pérdida condicionada.",
+   "Revisa los decimales."
+  ]
+ },
+ {
+  "id": "26.11#t2",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "Si recuperas en valor actual 75 de una deuda de 100 sin otros costes, la LGD es…",
+  "a": "**25 %.** Se pierde una cuarta parte.",
+  "opciones": [
+   "75 %",
+   "25 %",
+   "100 %",
+   "0 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Es la recuperación.",
+   "Se pierde una cuarta parte.",
+   "Se ha recuperado una parte.",
+   "Queda una pérdida."
+  ]
+ },
+ {
+  "id": "26.11#t3",
+  "codigo": "26.11",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Riesgo de crédito y pérdida esperada con PD, LGD y EAD",
+  "q": "Dos carteras tienen igual EL. ¿Qué puede distinguir su cola?",
+  "a": "**Compartir un deudor dominante.** Concentra las pérdidas en un mismo evento.",
+  "opciones": [
+   "Cambiar euros por miles",
+   "Reordenar registros",
+   "Renombrar el tramo",
+   "Compartir un deudor dominante"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Solo cambia la escala.",
+   "La exposición permanece.",
+   "Es una etiqueta.",
+   "Concentra las pérdidas en un mismo evento."
+  ]
+ },
+ {
+  "id": "26.12#0",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "¿Cuándo se comprueba la insolvencia en el modelo básico?",
+  "a": "Al vencimiento de la deuda."
+ },
+ {
+  "id": "26.12#1",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "¿Qué deriva se usa al valorar?",
+  "a": "El tipo continuo libre de riesgo si los activos no distribuyen pagos."
+ },
+ {
+  "id": "26.12#2",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "¿Qué representa DD?",
+  "a": "La distancia estandarizada entre el logaritmo esperado de los activos al vencimiento y el logaritmo del nominal."
+ },
+ {
+  "id": "26.12#3",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "¿Cómo recuperarías el valor de la deuda?",
+  "a": "Restaría el valor de la opción del accionista al valor de los activos."
+ },
+ {
+  "id": "26.12#t0",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "Al vencimiento V vale 90 y B vale 110. El accionista recibe…",
+  "a": "**0.** La opción vence fuera del dinero.",
+  "opciones": [
+   "−20",
+   "0",
+   "20",
+   "90"
+  ],
+  "correcta": 1,
+  "porque": [
+   "La responsabilidad es limitada.",
+   "La opción vence fuera del dinero.",
+   "Es el déficit.",
+   "Lo recibe el acreedor."
+  ]
+ },
+ {
+  "id": "26.12#t1",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "Si DD = 0, la probabilidad física de impago es…",
+  "a": "**50 %.** Φ(0) = 0,5.",
+  "opciones": [
+   "0 %",
+   "100 %",
+   "25 %",
+   "50 %"
+  ],
+  "correcta": 3,
+  "porque": [
+   "La distancia nula sitúa el umbral en el centro.",
+   "También existe una cola superior.",
+   "La normal es simétrica.",
+   "Φ(0) = 0,5."
+  ]
+ },
+ {
+  "id": "26.12#t2",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "Con μ = 6 %, r = 3 %, σ = 30 % y T = 1, DD − d₂ vale…",
+  "a": "**0,10.** Es 0,03/0,30.",
+  "opciones": [
+   "0,10",
+   "0,03",
+   "−0,10",
+   "0,30"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Es 0,03/0,30.",
+   "Falta estandarizar.",
+   "Se invirtieron las derivas.",
+   "Es la volatilidad."
+  ]
+ },
+ {
+  "id": "26.12#t3",
+  "codigo": "26.12",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Modelo de Merton y distancia al impago",
+  "q": "¿Qué representa el patrimonio en este modelo?",
+  "a": "**Una opción de compra.** Recibe el exceso sobre B si es positivo.",
+  "opciones": [
+   "Un bono seguro",
+   "Una opción de venta",
+   "Una opción de compra",
+   "Un depósito"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Su pago es residual.",
+   "El valor aumenta al subir los activos.",
+   "Recibe el exceso sobre B si es positivo.",
+   "No promete una devolución fija."
+  ]
+ },
+ {
+  "id": "26.13#0",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "¿Qué plazo cubre el LCR?",
+  "a": "Treinta días naturales de tensión."
+ },
+ {
+  "id": "26.13#1",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "¿Cómo entra el plazo en la NSFR?",
+  "a": "Las fuentes y necesidades se ponderan según su estabilidad y liquidez en un horizonte de un año."
+ },
+ {
+  "id": "26.13#2",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "¿Por qué desagregar por moneda?",
+  "a": "La conversión inmediata puede encarecerse o dejar de estar disponible."
+ },
+ {
+  "id": "26.13#3",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "¿Qué limita la venta de activos?",
+  "a": "Los gravámenes existentes, la profundidad de mercado y las pérdidas al realizar el precio."
+ },
+ {
+  "id": "26.13#t0",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "Con salidas de 100 y entradas de 90 bajo el tope general, el neto es…",
+  "a": "**25.** Cien menos 75.",
+  "opciones": [
+   "10",
+   "75",
+   "90",
+   "25"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Olvida el límite.",
+   "Son las entradas reconocidas.",
+   "Son las entradas antes del tope.",
+   "Cien menos 75."
+  ]
+ },
+ {
+  "id": "26.13#t1",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "Con 120 líquidos y 80 de salidas netas, el LCR vale…",
+  "a": "**150 %.** 120/80 multiplicado por cien.",
+  "opciones": [
+   "40 %",
+   "150 %",
+   "66,67 %",
+   "120 %"
+  ],
+  "correcta": 1,
+  "porque": [
+   "Se ha restado.",
+   "120/80 multiplicado por cien.",
+   "Se ha invertido la ratio.",
+   "Falta dividir por el neto."
+  ]
+ },
+ {
+  "id": "26.13#t2",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "¿Qué compara la NSFR?",
+  "a": "**Financiación estable disponible y requerida.** Ambas se ponderan a un año.",
+  "opciones": [
+   "Depósitos y beneficios",
+   "Caja e intereses",
+   "Financiación estable disponible y requerida",
+   "Créditos dudosos y activos"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Mezcla saldo y flujo.",
+   "No mide financiación estructural.",
+   "Ambas se ponderan a un año.",
+   "Es una cuestión de calidad crediticia."
+  ]
+ },
+ {
+  "id": "26.13#t3",
+  "codigo": "26.13",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Liquidez bancaria, cobertura a 30 días y financiación estable",
+  "q": "Si las entradas ya alcanzan el tope y aumentan con salidas fijas…",
+  "a": "**El LCR del caso queda igual.** Las entradas adicionales no se reconocen.",
+  "opciones": [
+   "El LCR del caso queda igual",
+   "El LCR se duplica",
+   "La NSFR debe caer",
+   "El neto pasa a cero"
+  ],
+  "correcta": 0,
+  "porque": [
+   "Las entradas adicionales no se reconocen.",
+   "El numerador no cambia.",
+   "Faltan datos de plazos.",
+   "Lo impide el límite."
+  ]
+ },
+ {
+  "id": "26.14#0",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "¿Puede bajar la ratio sin pérdidas?",
+  "a": "Sí, si suben los APR mientras el capital permanece constante."
+ },
+ {
+  "id": "26.14#1",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "¿Qué determina el test inverso?",
+  "a": "La frontera de combinaciones que llevan al resultado límite."
+ },
+ {
+  "id": "26.14#2",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "¿Qué supone el impacto uno a uno?",
+  "a": "Cada euro de pérdida adicional se resta del CET1 sin compensaciones."
+ },
+ {
+  "id": "26.14#3",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "¿Cómo expresarías una caída de 13 a 11,5 %?",
+  "a": "Una disminución de 1,5 puntos porcentuales o 150 puntos básicos."
+ },
+ {
+  "id": "26.14#t0",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "Con K = 120 y APR = 1.000, si los APR suben a 1.200 y K no cambia, la ratio pasa a…",
+  "a": "**10 %.** 120 entre 1.200.",
+  "opciones": [
+   "10 %",
+   "12 %",
+   "14,4 %",
+   "20 %"
+  ],
+  "correcta": 0,
+  "porque": [
+   "120 entre 1.200.",
+   "Conserva el denominador anterior.",
+   "Multiplica la ratio por el crecimiento.",
+   "Es el crecimiento de los APR."
+  ]
+ },
+ {
+  "id": "26.14#t1",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "Con capital 130, APR 1.000 y objetivo 12 %, ¿qué pérdida agota el margen?",
+  "a": "**10.** 130 menos 120.",
+  "opciones": [
+   "120",
+   "13",
+   "10",
+   "0"
+  ],
+  "correcta": 2,
+  "porque": [
+   "Es el capital objetivo.",
+   "Confunde ratio e importe.",
+   "130 menos 120.",
+   "Hay margen positivo."
+  ]
+ },
+ {
+  "id": "26.14#t2",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "Si faltan 6 de capital y la meta es el 12 %, con capital fijo necesitas reducir los APR en…",
+  "a": "**50.** El 12 % de 50 equivale a 6.",
+  "opciones": [
+   "6",
+   "50",
+   "72",
+   "0,72"
+  ],
+  "correcta": 1,
+  "porque": [
+   "El efecto sobre la meta sería 0,72.",
+   "El 12 % de 50 equivale a 6.",
+   "Revisa la división.",
+   "Se multiplicó en vez de dividir."
+  ]
+ },
+ {
+  "id": "26.14#t3",
+  "codigo": "26.14",
+  "bloque": 26,
+  "nivel": 4,
+  "titulo": "Pruebas de resistencia y escenarios inversos de solvencia",
+  "q": "Una prueba inversa comienza eligiendo…",
+  "a": "**Un resultado límite.** Se buscan los choques que lo alcanzarían.",
+  "opciones": [
+   "La frecuencia exacta de crisis",
+   "El beneficio más probable",
+   "La cotización futura",
+   "Un resultado límite"
+  ],
+  "correcta": 3,
+  "porque": [
+   "Puede desconocerse.",
+   "Eso sería una previsión central.",
+   "No es necesaria aquí.",
+   "Se buscan los choques que lo alcanzarían."
   ]
  },
  {

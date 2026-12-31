@@ -1,3 +1,4 @@
+import banca from "./riesgoBancario.js";
 import seminarios from "./seminarios26.js";
 const temas=[
 {
@@ -335,4 +336,4 @@ export default temas.map((t,i)=>{
   const s=seminarios[i];
   return {...t,seminario:s,preguntas:[...t.preguntas,...s.preguntas],
     test:[...t.test,...s.test],fuentes:[...t.fuentes,...(s.fuentes??[])]};
-});
+}).concat(banca);

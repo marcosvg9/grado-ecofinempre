@@ -4,15 +4,15 @@ Este inventario comprueba la estructura de las actividades y señala qué convie
 
 ## Qué puede practicar el alumno
 
-- 350 fichas en 31 bloques. Hay 1657 preguntas abiertas, 1407 de test y 1050 casos de cálculo.
+- 354 fichas en 31 bloques. Hay 1673 preguntas abiertas, 1423 de test y 1062 casos de cálculo.
 - 0 grupos de preguntas repetidas y 0 grupos de casos con los mismos datos y nombres de campos solicitados.
-- 81 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 112 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
+- 85 retos con solución razonada en el [cuaderno de errores](https://marcosvg9.github.io/grado-ecofinempre/#/refuerzo). Se abren desde 117 fichas de 31 bloques. Un caso puede aparecer en ambos sentidos. En las demás fichas se pide argumentar la conexión con ayuda de las ideas clave.
 
 ## Dificultad y fuentes
 
 - 28 comprobaciones iniciales con solución y 37 enlaces opcionales para profundizar.
 - Todos los requisitos directos son del mismo nivel o de un nivel inferior. La dificultad real se debe contrastar con alumnos.
-- 350 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
+- 354 fichas tienen al menos dos entradas en el apartado de fuentes. El recuento excluye las citas dentro de otros apartados. Dos entradas pueden proceder de la misma institución.
 - 12 grupos comparten enunciado de cálculo. La relación al final permite comparar los campos que se piden.
 
 ## Comprobaciones antes de empezar
@@ -63,7 +63,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [1.03](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.03) | Elasticidades y sus aplicaciones | 1 | 5 | 4 | 3 | 5 | — | 2.12 |
 | [1.04](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.04) | Excedente, eficiencia y análisis de bienestar | 2 | 5 | 4 | 3 | 5 | — | 2.10 |
 | [1.05](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.05) | Pensamiento marginal e incentivos | 1 | 5 | 4 | 3 | 5 | — | 4.01 |
-| [1.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.06) | Flujo circular de la renta y agentes económicos | 1 | 5 | 4 | 3 | 7 | — | [3.01 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/1.06) |
+| [1.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.06) | Flujo circular de la renta y agentes económicos | 1 | 5 | 4 | 3 | 7 | — | [8.01 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/1.06) |
 | [1.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.07) | Números índice, tasas de variación y deflactación | 1 | 5 | 4 | 3 | 5 | — | 3.01 |
 | [1.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.08) | Modelos económicos: supuestos, causalidad y falsación | 2 | 5 | 4 | 3 | 5 | — | 20.02 |
 | [1.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/1.09) | Historia del pensamiento económico | 2 | 5 | 4 | 3 | 5 | — | [11.04 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/1.09) |
@@ -201,7 +201,7 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [8.06](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.06) | CAPM, beta y modelos multifactor | 3 | 5 | 4 | 3 | 5 | — | 7.05 |
 | [8.07](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.07) | Eficiencia de mercados y finanzas conductuales | 3 | 5 | 4 | 3 | 5 | — | 7.02 |
 | [8.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.08) | Derivados I: futuros y forwards | 4 | 5 | 4 | 3 | 5 | — | 7.01 |
-| [8.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.09) | Derivados II: opciones y Black-Scholes | 4 | 5 | 4 | 3 | 5 | — | 7.12 |
+| [8.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.09) | Derivados II: opciones y Black-Scholes | 4 | 5 | 4 | 3 | 5 | — | [26.12 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/8.09) |
 | [8.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.10) | Gestión de riesgos: VaR, cobertura y regulación bancaria | 4 | 5 | 4 | 3 | 5 | — | 26.03 |
 | [8.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/8.11) | Fondos de inversión e inversión colectiva | 2 | 5 | 4 | 3 | 5 | — | [7.01 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/8.11) |
 
@@ -489,6 +489,10 @@ La columna «Nivel superior» indica los requisitos que superan la dificultad de
 | [26.08](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.08) | Volatilidad implícita y búsqueda por bisección | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
 | [26.09](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.09) | Valoración por Monte Carlo y variables antitéticas | 4 | 4 | 4 | 3 | 2 | — | [4.16 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/26.09) |
 | [26.10](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.10) | Riesgo de contraparte y ajuste de valoración crediticia | 4 | 4 | 4 | 3 | 2 | — | 8.09 |
+| [26.11](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.11) | Riesgo de crédito y pérdida esperada con PD, LGD y EAD | 4 | 4 | 4 | 3 | 2 | — | [8.01 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/26.11) |
+| [26.12](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.12) | Modelo de Merton y distancia al impago | 4 | 4 | 4 | 3 | 2 | — | [8.09 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/26.12) |
+| [26.13](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.13) | Liquidez bancaria, cobertura a 30 días y financiación estable | 4 | 4 | 4 | 3 | 3 | — | [7.08 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/26.13) |
+| [26.14](https://marcosvg9.github.io/grado-ecofinempre/#/ficha/26.14) | Pruebas de resistencia y escenarios inversos de solvencia | 4 | 4 | 4 | 3 | 2 | — | [7.06 · solución](https://marcosvg9.github.io/grado-ecofinempre/#/reto/26.14) |
 
 ### 27. Economía del comportamiento
 

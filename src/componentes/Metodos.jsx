@@ -58,6 +58,23 @@ function Supervivencia({r}){
   </figure>;
 }
 
+function MapaBanca({r,config,cambiar}){
+  return <div className="mapaBanca">
+    <h3>Metas incumplidas por escenario</h3>
+    <p>Selecciona una celda para actualizar el informe. Las filas indican el aumento de APR y las columnas el de salidas brutas.</p>
+    <table><thead><tr><th scope="col">APR</th>{r.mapa[0].celdas.map(c=><th key={c.f} scope="col">+{c.f} %</th>)}</tr></thead>
+      <tbody>{r.mapa.map(({a,celdas})=><tr key={a}><th scope="row">+{a} %</th>
+        {celdas.map(({f,estado,cet,liq})=><td key={f}><button type="button" data-estado={estado}
+          aria-label={"APR +"+a+" %, salidas +"+f+" %, objetivos incumplidos · "+estado}
+          title={"CET1 "+fmt(cet,2)+" % · LCR "+fmt(liq,2)+" %"}
+          aria-pressed={a===config[2]&&f===config[3]}
+          onClick={()=>cambiar([config[0],config[1],a,f,config[4]].join("|"))}><span className="bancaLargo">{estado}</span><span className="bancaCorto">{{Capital:"C",Liquidez:"L",Ambos:"C+L",Ninguno:"✓"}[estado]}</span></button></td>)}
+      </tr>)}</tbody></table>
+    <p className="bancaCorto">✓ Cumple ambas metas · C Falta capital · L Falta liquidez · C+L Faltan ambos</p>
+    <p role="status">Con APR +{config[2]} % y salidas +{config[3]} % · CET1 <b>{r.cifras[0][1]}</b> · LCR <b>{r.cifras[1][1]}</b></p>
+  </div>;
+}
+
 function Balance({delta,actual,elegir}){
   const max=Math.max(.001,...delta.map(Math.abs));
   const sectores=opciones.conjunto.campos[0][1];
@@ -120,14 +137,14 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {id!=="fabrica"&&id!=="duracion"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
+      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>
       <h2>{r.detalle}</h2>
       {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
       {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
-      {r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
+      {r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
       {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}

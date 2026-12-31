@@ -39,6 +39,13 @@ export const opciones={
     ["Horizonte",{4:"8 semanas",8:"16 semanas",13:"26 semanas",20:"40 semanas",26:"52 semanas"}],
     ["102 casos sin clasificar",["Excluir","Censurar","Tratar como reempleos"]],
     ["Empates en Cox",["Breslow","Efron"]]
+  ]},
+  banca:{titulo:"Comité de riesgos bancarios",tipo:"Finanzas cuantitativas · Pruebas de resistencia",texto:"¿Puede un banco cubrir sus pagos y quedarse corto de capital? Ajusta los impagos, las recuperaciones y la presión de liquidez. Decide qué medida tomarías primero.",muestra:"21 tramos de crédito · Pilar 3 de 2025",base:[4,5,10,20,10],campos:[
+    ["PD anual",{1:"Sin cambio",2:"Doble",4:"Cuádruple",8:"Ocho veces"}],
+    ["Aumento de LGD",{0:"0 puntos",5:"5 puntos",15:"15 puntos"}],
+    ["Aumento de APR",{0:"0 %",5:"5 %",10:"10 %",20:"20 %"}],
+    ["Salidas adicionales",{0:"0 %",10:"10 %",20:"20 %",30:"30 %",50:"50 %"}],
+    ["Recorte de HQLA",{0:"0 %",10:"10 %",20:"20 %"}]
   ]}
 };
 export function validaMetodos(id,s){

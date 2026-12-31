@@ -126,6 +126,7 @@ function turismo(config){
     archivos:replicaTurismo(config),siguiente:[base+"metodos","Volver a la reconstrucción trimestral"],otro:["#/ficha/16.04","Conciliación de previsiones"]
   };
 }
+import {estudioBanca} from "./estudioBanca.js";
 import {estudioDuracion} from "./estudioDuracion.js";
 import {estudioFabrica} from "./fabrica.js";
-export const preparar={duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};
+export const preparar={banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};

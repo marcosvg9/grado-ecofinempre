@@ -9,7 +9,7 @@ const unidades=[
   [23,12,"Macroeconometría avanzada y predicción económica","Identificación de perturbaciones, señales no observadas y previsión con información incompleta."],
   [24,8,"Análisis input-output y cadenas de valor","Cómo se propaga un pedido por las cadenas de producción y dónde se genera el valor."],
   [25,10,"Economía internacional y geopolítica económica","Cómo se conectan el comercio de bienes, las divisas y las decisiones de política comercial."],
-  [26,10,"Finanzas cuantitativas avanzadas","Cómo valorar flujos y derivados y medir el riesgo cuando las pérdidas se concentran en pocos días."],
+  [26,14,"Finanzas cuantitativas avanzadas","Cómo valorar flujos y derivados y medir el riesgo cuando las pérdidas se concentran en pocos días."],
   [27,8,"Economía del comportamiento","Cómo influyen el contexto, los grupos de referencia y el tiempo en una decisión."],
   [28,8,"Economía inmobiliaria y del suelo","Del valor de una parcela al acceso a la vivienda y la respuesta de la oferta."],
   [29,8,"Economía energética y medioambiental","De la producción de electricidad al coste social de las emisiones y la transición energética."],
@@ -54,7 +54,7 @@ Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 pregun
 
 ### Energía, demografía y estadística oficial
 
-Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 120 seminarios, 360 ejercicios y doce proyectos de bloque, además del laboratorio de duración del desempleo. Ver [manual de prácticas](../practicas/avanzado/README.md).
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 124 seminarios, 372 ejercicios y doce proyectos de bloque, además de los laboratorios de duración del desempleo y riesgo bancario. Ver [manual de prácticas](../practicas/avanzado/README.md).
 `);
 const idx=new URL("fichas/index.js",raiz),s=await readFile(idx,"utf8");
 const ant=s.replace(/  \/\/ Inicio ampliación[\s\S]*?  \/\/ Fin ampliación\n/,"");

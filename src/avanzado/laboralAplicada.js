@@ -1,3 +1,4 @@
+import {tema,caso,proyecto} from "./temaAplicado.js";
 import {fmt} from "./comun.js";
 import {curva,fuenteParo,fuenteKM,fuenteCox} from "./duracion.js";
 import {replicaDuracion,replicaSeleccion,replicaSuelo} from "./replicaDuracion.js";
@@ -9,21 +10,6 @@ const base="UnempDur · se excluyen 102 casos sin desenlace clasificado. Se cuen
 const grupo=i=>i?"Con solicitud":"Sin solicitud";
 const datosMroz="Mroz · mujeres casadas en EE. UU., 1975. Los grupos indican años de educación.";
 const n=x=>fmt(x,5);
-const caso=(nombre,enunciado,campos,pista,...solucion)=>({nombre,enunciado,campos,pista,solucion,negativos:true});
-function proyecto(id,texto,variantes,archivos){
-  return {titulo:"Simulación y réplica",atajo:"Simular",contenido:[
-    {tipo:"parrafos",items:[texto]},
-    {tipo:"escenarioCuentas",nombre:id,variantes},
-    {tipo:"replica",nombre:"laboral-"+id.replace(".","-"),archivos,bloque:null}
-  ]};
-}
-function tema(t){
-  const [titulo,objetivo,...modelo]=t.modelo;
-  const [aplicacion,...analisis]=t.aplicacion;
-  return {...t,tituloPuente:"Aplicación en otra materia",seminario:{titulo,objetivo,modelo,aplicacion,analisis,casos:t.casos,proyecto:t.proyecto},
-    test:t.test.map(([p,i,...op])=>[p,i,...op.map(x=>x.split("|"))])};
-}
-
 const km=tema({
   titulo:"Duración del desempleo y estimador de Kaplan–Meier",
   nucleo:"Si la entrevista termina antes de encontrar trabajo, sabemos algo sobre la espera. ¿Cómo aprovechar esa información sin inventar una fecha de salida?",

@@ -9,8 +9,8 @@ El registro recoge una comprobación concreta por ficha y las correcciones o lim
 | 10, 15, 16 y 19 | [Economía española, estadística e integridad de datos](estadistica.md) | 40 |
 | 12–14 y 17 | [Cuentas nacionales, derecho y fiscalidad](normativa.md) | 42 |
 | 18 | [Presupuestos y financiación pública](presupuestos.md) | 10 |
-| 20–31 | [Especialización aplicada](ampliacion.md) | 120 |
-| | **Total** | **350** |
+| 20–31 | [Especialización aplicada](ampliacion.md) | 124 |
+| | **Total** | **354** |
 
 La [auditoría pedagógica](pedagogia.md) detalla por ficha los requisitos, las preguntas, los casos de cálculo, las fuentes y los retos con solución. Se actualiza al regenerar los índices.
 

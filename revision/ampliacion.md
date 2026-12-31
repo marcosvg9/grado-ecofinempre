@@ -1,6 +1,6 @@
 # Ejercicios de especialización
 
-Las 120 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los 12 [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.
+Las 124 fichas incluyen un caso didáctico. Este índice recoge el paso de cálculo y la lectura del resultado. Las fuentes se encuentran en cada ficha. Los 12 [simuladores con datos reales](../practicas/avanzado/README.md) se comprueban por separado en R y Python.
 
 ## 20. Econometría causal y evaluación de políticas públicas
 
@@ -112,6 +112,10 @@ Las 120 fichas incluyen un caso didáctico. Este índice recoge el paso de cálc
 | 26.08 | **Una prima de ocho euros**. Al 20 % se obtienen 7,97 €, por debajo de 8. Al 25 % se obtienen 9,95 €. Tras dos pasos la raíz está entre el 20 % y el 25 %. | La solución es aproximadamente 20,09 %. Para acotar el error de σ usa el ancho del intervalo. Para verificar el precio vuelve a introducir la volatilidad obtenida. |
 | 26.09 | **Precisión de una simulación**. El error estándar es 2/√400 = 0,10 €. La banda aproximada es 8,40 ± 0,196 €, entre 8,204 y 8,596 €. | Para reducir el error estándar a 0,05 € con dispersión similar harían falta unas 1.600 parejas. La banda no incorpora un posible error del modelo. |
 | 26.10 | **Dos fechas de liquidación posibles**. Los incrementos son 0,02 y 0,03. CVA = 0,60 × (0,98 × 100.000 × 0,02 + 0,95 × 60.000 × 0,03) = 2.202 €. | Si el valor libre de riesgo de contraparte es 25.000 €, el valor ajustado unilateral es 22.798 €. Quedan fuera el incumplimiento propio y los costes de financiación. |
+| 26.11 | **Crédito residencial con PD entre el 2,5 % y el 10 %**. 12.721 × 0,0409 × 0,1404 ≈ 73,05 M€. La pérdida publicada para esa banda es 82 M€. La diferencia ronda 8,95 M€. | Al duplicar la PD media se obtienen 146,10 M€. Evalúa el incremento restando el cálculo inicial de 73,05 M€. Restar los 82 M€ publicados mezclaría dos métodos. |
+| 26.12 | **Un balance convertido en una opción**. Con T = 1, μ = 6 %, r = 3 % y σ = 30 %, DD = [ln(36.579/23.366) + 0,06 − 0,045]/0,30 ≈ 1,544. Al sustituir μ por r se obtiene d₂ ≈ 1,444. | La cola física es 6,13 % y la de valoración 7,44 %. Son consecuencias de las hipótesis impuestas sobre un balance simplificado. |
+| 26.13 | **¿Por qué no cuadra exactamente la ratio publicada?**. La resta da 203.791 M€, un millón menos que los 203.792 publicados como neto ajustado. El cociente de 299.005 entre 203.791 da una cobertura aproximada del 146,72 %. | El LCR comunicado del 147 % es una media de doce ratios. El cociente de magnitudes medias pondera de otra manera los meses. Mantén identificada la diferencia de un millón y documenta qué denominador eliges. |
+| 26.14 | **¿Cuánto capital absorbería una tensión de crédito?**. Supón un impacto adicional de 4.000 M€ y un aumento del 10 % en APR. Quedan 80.739 M€ sobre 692.373 M€. La ratio cae al 11,66 % y el margen es 80.739 − 0,12 × 692.373 = −2.345,76 M€. | Con APR fijos harían falta 2.345,76 M€ de CET1. Con capital fijo se requerirían 19.548 M€ menos de APR. Compara los costes y el efecto sobre la oferta de crédito. |
 
 ## 27. Economía del comportamiento
 
@@ -196,4 +200,4 @@ Los bloques 27 y 28 añaden 48 talleres con 96 respuestas numéricas y 64 pregun
 
 ### Energía, demografía y estadística oficial
 
-Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 120 seminarios, 360 ejercicios y doce proyectos de bloque, además del laboratorio de duración del desempleo. Ver [manual de prácticas](../practicas/avanzado/README.md).
+Las últimas 28 fichas aportan 84 casos, 168 respuestas numéricas y 112 preguntas. En 29.08 se comprueba la escala y el cierre de la matriz de emisiones. En 30.05 se reconstruyen las trayectorias demográficas desde una base común. En 31.09 se cotejan las primeras dos entregas de cada trimestre de la CNTR de 2024 y 2025. En total, los bloques 20 a 31 cuentan con 124 seminarios, 372 ejercicios y doce proyectos de bloque, además de los laboratorios de duración del desempleo y riesgo bancario. Ver [manual de prácticas](../practicas/avanzado/README.md).

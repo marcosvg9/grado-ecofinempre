@@ -1,5 +1,13 @@
 // El contraste de dos conceptos es formativo y queda fuera de las notas del test.
 const encargos=[
+  ["26.11","8.01","Prestas un millón al 5 % y te financias al 3 %. Con PD del 4 % y LGD del 40 %, ¿qué queda para pagar gastos y remunerar capital si toda la exposición está dispuesta?",
+    "El diferencial bruto anual de 20.000 € se reduce en 16.000 € de pérdida esperada. Quedan 4.000 € antes de gastos y coste de capital, suponiendo saldos constantes y sin ajustar los intereses por la fecha del impago."],
+  ["26.12","8.09","Al vencimiento de una deuda de 100 los activos pueden valer 80 o 140. Descompón ambos pagos y explica por qué la volatilidad interesa a los accionistas.",
+    "Los acreedores reciben 80 o 100 y los accionistas cero o 40. El pago residual es convexo. A igualdad de valor inicial y de los demás parámetros del modelo, mayor volatilidad eleva el valor de la opción."],
+  ["26.13","7.08","Una empresa tiene 40 de caja, paga 90 el día 2 y cobra 120 el día 25. ¿Qué tensión oculta el saldo de fin de mes y cómo la trasladarías al banco?",
+    "El cierre es positivo en 70, pero el día 2 faltan 50. Pediría un calendario diario de vencimientos, activos movilizables y líneas comprometidas. Una ratio a treinta días no prueba que cada pago pueda atenderse a tiempo."],
+  ["26.14","7.06","Faltan 12 M€ de capital para una meta del 12 %. Una venta de activos recortaría 100 M€ de APR y causaría una pérdida neta de 3 M€. ¿Basta con vender?",
+    "La reducción de APR libera 12 M€ de capital objetivo, pero la pérdida consume 3 M€ de CET1. Aún faltarían 3 M€. Compararía emitir ese importe con reducir otros 25 M€ de APR sin pérdidas adicionales."],
   ["21.11","4.17","De diez episodios, cuatro terminan en la semana dos y otros tres se censuran ese día. En la semana cuatro se observa otra salida. ¿Coinciden las medianas de seguimiento y de espera estimada?",
     "El seguimiento mediano termina en la semana dos. La curva de espera vale 0,6 en esa fecha y cae a 0,6 × 2/3 = 0,4 en la semana cuatro. La mediana estimada de reempleo es cuatro semanas."],
   ["21.12","4.11","Dos cohortes tienen el mismo porcentaje de reempleo al año, pero una concentra todas sus salidas en enero. ¿Basta con modelar el indicador anual para comparar el ritmo?",

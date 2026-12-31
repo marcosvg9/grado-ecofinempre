@@ -118,7 +118,8 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
       {["10.04","13.07","30.05","30.08"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/pensiones"><span>Proyecto profesional 04</span><b>Pensiones y demografía →</b></a>}
       {["3.14","4.01","4.02","4.03","4.04","4.05","4.06","4.07","4.08","4.09","4.10","10.09","15.08","23.11","31.09"].includes(ficha.codigo) && <a className="abrirPractica" href="#/proyectos/pib"><span>Proyecto profesional · CNTR</span><b>Estimar y revisar el PIB →</b></a>}
       {["21.05","21.06","21.11","21.12"].includes(ficha.codigo)&&<a className="abrirPractica" href="#/laboratorio/investigacion/duracion"><span>Laboratorio de empleo</span><b>Duración del desempleo →</b></a>}
-      {TEMAS_AVANZADOS.has(ficha.codigo)&&!["21.11","21.12","21.13","21.14"].includes(ficha.codigo)&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}><span>Datos reales · R y Python</span><b>Simulador del bloque →</b></a>}
+      {["8.10","26.10","26.11","26.12","26.13","26.14"].includes(ficha.codigo)&&<a className="abrirPractica" href="#/laboratorio/investigacion/banca"><span>Laboratorio bancario</span><b>Comité de riesgos bancarios →</b></a>}
+      {TEMAS_AVANZADOS.has(ficha.codigo)&&!["21.11","21.12","21.13","21.14","26.11","26.12","26.13","26.14"].includes(ficha.codigo)&&<a className="abrirPractica" href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}><span>Datos reales · R y Python</span><b>Simulador del bloque →</b></a>}
       {caso && <a className="abrirPractica" href={"#/laboratorio/"+caso.id}>
         <span>{caso.objetivo}</span><b>Practicar en el laboratorio →</b>
       </a>}
