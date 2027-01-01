@@ -7,7 +7,11 @@ import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
-import {camposMesa} from "../disenoEstadistico.js";
+import RobustezMesa from "./RobustezMesa.jsx";
+import {robustezMesa,opcionesRiesgo} from "../avanzado/robustezMesa.js";
+import {replicaRobustez} from "../avanzado/replicaRobustez.js";
+import {resumenRobustez,anexarRobustez} from "../avanzado/informeRobustez.js";
+import {validaRobustez,camposMesa} from "../disenoEstadistico.js";
 import {GuardarMesa,GraficoMesa} from "./MesaEstadistica.jsx";
 import GraficoTerritorio from "./GraficoTerritorio.jsx";
 import Estructural from "./Estructural.jsx";
@@ -137,6 +141,13 @@ export default function Metodos({id,Tabla,borradores,redactar}){
   const config=codigo.split("|").map(Number);
   const ref=id==="mesa"&&validaMetodos(id,leer("referencia"))?leer("referencia"):"";
   const r=React.useMemo(()=>preparar[id](codigo.split("|").map(Number),ref?ref.split("|").map(Number):undefined),[id,codigo,ref]);
+  const riesgo=validaRobustez(leer("robustez"))?leer("robustez"):opcionesRiesgo.join("|");
+  const paquete=React.useMemo(()=>{
+    if(id!=="mesa")return null;
+    const cfg=codigo.split("|").map(Number);
+    const t=robustezMesa(cfg,r.guardado,riesgo.split("|").map(Number));
+    return {t,res:resumenRobustez(cfg,t),archivos:replicaRobustez(cfg,t)};
+  },[id,codigo,r,riesgo]);
   const campos=r.mesa?camposMesa(config):c.campos;
   const marcas=leer("lista")||"0000",notas=[0,1,2].map(i=>leer("nota"+i));
   const [incluir,incluirNotas]=React.useState(false);
@@ -152,8 +163,8 @@ export default function Metodos({id,Tabla,borradores,redactar}){
     const extra=prob&&anexoRegimenes(ajuste,prob,prueba);
     const resultado=extra?{...anexo,datos:[...anexo.datos,...extra.datos],metodo:[...anexo.metodo,...extra.metodo],
       links:[...anexo.links,...fuentesRegimenes]}:anexo;
-    return informe(id,codigo.split("|").map(Number),resultado,incluir?notas:[]);
-  },[id,codigo,r,incluir,...notas,contraste,abierto,coste,ajuste,prob,prueba]);
+    return informe(id,codigo.split("|").map(Number),paquete?anexarRobustez(resultado,paquete.res):resultado,incluir?notas:[]);
+  },[id,codigo,r,paquete,incluir,...notas,contraste,abierto,coste,ajuste,prob,prueba]);
   function cambiar(v){
     if(codigo===v)return;
     poner("modelo",v);
@@ -202,15 +213,16 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
       {r.mesa?<GraficoMesa key={codigo} r={r}/>:r.graficoES?<GraficoTerritorio key={codigo} r={r}/>:id==="estructural"?<Estructural {...{r,config,cambiar}}/>:id==="monetario"?<ImpulsoMonetario {...{r,config,cambiar}}/>:r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
-      {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
+      {r.mesa?<details><summary>Ver los pronósticos por fecha</summary><Tabla {...r.datos[0]}/></details>:r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}
       <p className="invAviso">{r.limite}</p>
       <details><summary>Supuestos, fórmulas y orden de salida</summary>{r.metodo.map(s=><p key={s}>{s}</p>)}</details>
       {r.csv&&<a className="invBoton" download={r.nombreCSV||"ajuste-conjunto-resultados.csv"} href={"data:text/csv;charset=utf-8,"+encodeURIComponent(r.csv)}>{r.textoCSV||"Descargar las 520 estimaciones y sus bandas"} ↓</a>}
       <Replica nombre={"investigacion-"+id} archivos={r.archivos} bloque={null}/>
     </section>
+    {paquete&&<RobustezMesa {...{paquete,config,cambiar,Tabla}} guardar={v=>poner("robustez",v)}/>}
     <section className="mmPapel">
-      <p className="selloCampus">03 · Cuaderno de investigación</p>
+      <p className="selloCampus">{paquete?"04":"03"} · Cuaderno de investigación</p>
       <h2>Defiende tu decisión</h2>
       <div className="invPractica">
         <p>Responde con dos decimales, sin separadores de miles. Para comprobar los cálculos se usa la precisión completa.</p>

@@ -1,0 +1,35 @@
+.rbMesa{overflow-wrap:anywhere}
+.rbTramos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:22px 0}
+.rbTramos div{border-top:5px solid #507a71;background:#eaf3ef;color:#19443e;padding:14px}
+.rbTramos div:nth-child(2){border-color:#965019;background:#fff2de;color:#7a400c}
+.rbTramos div:last-child{border-color:#4f538d;background:#eeeeff;color:#373967}
+.rbTramos small,.rbTramos b{display:block}
+.rbTramos b{font-size:15px;margin-top:5px}
+.rbModelos select{max-width:100%;margin:8px 0 8px 10px;padding:8px;font-size:16px;background:white;color:#203e38;border:1px solid #72958e;border-radius:8px}
+.rbModelos .rbFila{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));align-items:center;gap:12px;width:100%;text-align:left;padding:10px 6px;font-size:14px;box-sizing:border-box;border:1px solid transparent;border-bottom-color:#d1dfd9;border-radius:0;color:#153932;background:white}
+.rbModelos button.rbFila{cursor:pointer;box-shadow:none;font-family:inherit}
+.rbModelos button.rbFila:is(:hover,[aria-pressed=true]){background:#e8f4ee;border:1px solid #156455;border-radius:8px}
+.rbModelos .rbCab{font-weight:bold;background:#f0f5f2;margin-top:12px}
+.rbFila small,.rbFila i{display:block}
+.rbFila i{height:6px;border-radius:3px;margin-top:5px;background:#a95822}
+.rbFila span:last-child i{background:#505589}
+.rbSolo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rbIntervalos{padding:18px;background:#eff6f2;color:#123e34;margin:16px auto;border-radius:16px}
+.rbIntervalos figcaption{font-weight:650}
+.rbIntervalos>div{padding:8px 12px}
+.rbIntervalos .rbActiva{background:white;border-radius:10px;box-shadow:inset 0 0 0 1px #91b6a5}
+.rbExtremos,.rbDescargas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px}
+.rbEje{position:relative;height:24px;background:linear-gradient(90deg,transparent 49.8%,#56685e 49.8%,#56685e 50.2%,transparent 50.2%)}
+.rbEje i,.rbEje b{position:absolute;top:50%;border-radius:8px}
+.rbEje i{height:6px;transform:translateY(-50%);background:#147564}
+.rbEje b{width:12px;height:12px;background:#a44c13;border:2px solid white;transform:translate(-50%,-50%)}
+@media(max-width:600px){
+ .rbTramos{grid-template-columns:1fr}
+ .rbTramos div{display:flex;align-items:center;justify-content:space-between;padding:8px;gap:6px}
+ .rbTramos b{margin:0;font-size:13px}
+ .rbModelos .rbFila{font-size:12px;gap:4px;padding:10px 2px}
+ .rbModelos select{display:block;margin-left:0}
+ .rbIntervalos{padding:10px}
+ .rbIntervalos>div{padding:8px 5px}
+ .rbExtremos{font-size:12px}
+}

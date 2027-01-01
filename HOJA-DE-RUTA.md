@@ -135,3 +135,10 @@ El comando `npm run contrastar:territorio` verifica los 38 escenarios en R base 
 - [x] Mesa de análisis con tres bases públicas, ecuaciones MCO, transformaciones, retardos y reserva final de evaluación.
 - [x] Comparación persistente con A, errores estándar clásicos y HC1, Durbin–Watson, gráficos, CSV de residuos y exportación de código en Python 3 y R base. Los cálculos de la web se realizan en JavaScript local.
 - [x] Contraste reproducible de 37 especificaciones con `npm run contrastar:mesa`.
+
+## Fase 3 · Robustez e incertidumbre
+
+- [x] Mesa de análisis con 20 ecuaciones, selección por validación cronológica, reestimación y prueba final. El orden de presentación no interviene en la selección.
+- [x] Bootstrap circular por pares de errores frente al modelo A o la media de entrenamiento. Sensibilidad a la longitud de los bloques.
+- [x] Monte Carlo con 1.000 extracciones normales, bandas predictivas condicionales y escenarios de volatilidad. Gráfico, medidas de cobertura y amplitud, informe, tres CSV y réplicas en R base y Python 3.
+- [x] Contraste de 37 escenarios con `npm run contrastar:robustez`.

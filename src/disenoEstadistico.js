@@ -1,3 +1,4 @@
+export const validaRobustez=s=>typeof s==="string"&&/^(80|90|95)\|[012]\|(50|100|150|200)\|(127|2027|73)$/.test(s);
 export const paneles=[
   ["Actividad y tipos · EE. UU.",["Paro (%)","Producción industrial (índice)","Tipo efectivo (%)"]],
   ["Curva del Tesoro · EE. UU.",["Bono a 10 años (%)","Bono a 2 años (%)","Letra a 3 meses (%)"]],
@@ -20,7 +21,7 @@ export function camposMesa([d,y]){
  ];
 }
 export const mesa={titulo:"Mesa de análisis estadístico",tipo:"Investigación libre · Mínimos cuadrados",muestra:"Tres bases públicas",
- texto:"Elige qué quieres prever. Guarda una primera ecuación, cambia las explicativas y comprueba si mejora la predicción en datos reservados.",
+ texto:"Elige qué quieres prever. Compara 20 ecuaciones. Evalúa la predicción en datos reservados y mide la incertidumbre con bootstrap y Monte Carlo.",
  base:[0,0,1,3,1,0,1,1]};
 mesa.campos=camposMesa(mesa.base);
 export const comparables=(a,b)=>[0,1,2,7].every(i=>a[i]===b[i]);

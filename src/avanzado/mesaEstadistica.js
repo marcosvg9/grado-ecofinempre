@@ -26,7 +26,7 @@ export function estudioMesa(c,guardado=null){
  const cambio=c[2]===0?"en niveles":c[2]===1?"en primeras diferencias":c[2]===2?"en logaritmos":"en puntos logarítmicos";
  return {mesa:r,comparacion,guardado,a,fuente:fuente+" En el CSV, v1, v2 y v3 corresponden en orden a "+paneles[d][1].join(", ")+".",
  links:series.length?series.map(s=>[s,"https://fred.stlouisfed.org/series/"+s]):[["Synth · Panel regional","https://search.r-project.org/CRAN/refmans/Synth/html/basque.html"]],
- contexto:"La ecuación predice un periodo por delante. Elige Y y las explicativas X. Los coeficientes se estiman una sola vez. En la reserva se incorporan los valores observados de periodos anteriores, sin volver a estimar.",
+ contexto:"La ecuación predice un periodo por delante. Elige Y y las explicativas X. Los coeficientes de la ecuación actual se fijan antes de la prueba. En la reserva se incorporan los valores observados de periodos anteriores, sin volver a estimar.",
  hipotesis:"Elige una explicación económica antes de ver el error. ¿Qué información adicional debería aportar X frente a usar solo el pasado de Y?",
  cifras:[["R² de ajuste",f(r.r2)],["RMSE de prueba",f(rmse)],["Mejora sobre la media",fmt(ganancia,2)+" %"],["Durbin–Watson",f(dw)]],
  leyenda:"Error en la reserva · "+primera[0]+" a "+ultimo[0],unidad:"",decimalesBarras:5,
@@ -46,7 +46,7 @@ export function estudioMesa(c,guardado=null){
  "R² = 1 − SSE/SST en ajuste. EE clásico usa SSE/(n − k). Para HC1 se ponderan los cuadrados de los residuos por las columnas de (X′X)⁻¹X′, con corrección n/(n − k). HC1 admite heterocedasticidad y no corrige autocorrelación. DW = Σ(eₜ − eₜ₋₁)² / Σeₜ².",
  "Las réplicas reproducen la ecuación actual. Imprimen n, k, media de ajuste, R², DW, MAE, RMSE, RMSE de referencia, coeficientes, errores estándar clásicos y HC1 y ternas de observado, previsto y error en orden cronológico. Recupera A para descargar su réplica."],
  preguntas:[["¿Cuál es el primer error de la reserva?",primera[3],"Resta la previsión al valor observado en "+primera[0]+"."],["¿Qué mejora porcentual obtienes frente a la media?",ganancia,"Calcula 100 × (1 − RMSE actual / RMSE de referencia) con valores sin redondear. Puede ser negativa."]],
- reto:"Guarda un modelo sencillo. Añade explicativas, compara los dos errores con la misma reserva y defiende si compensa la complejidad.",
+ reto:"Compara el modelo elegido en validación con el actual. ¿Cambia tu conclusión al alargar los bloques o al duplicar la volatilidad? Distingue la diferencia de RMSE de la cobertura predictiva.",
  archivos:replicaMesa(c),csv,nombreCSV:"estimacion-"+c.join("-")+".csv",textoCSV:"Descargar ajuste, previsiones y residuos",
  siguiente:["#/ficha/4.06","Diagnosticar los residuos"],otro:["#/laboratorio/investigacion/bvar","Probar un VAR bayesiano"]};
 }

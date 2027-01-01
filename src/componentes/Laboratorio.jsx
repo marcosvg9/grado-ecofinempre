@@ -46,7 +46,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <p className="eyebrow">Aprendizaje aplicado · {dominados} de {CASOS.length} casos dominados</p>
     <h1 className="titular">Laboratorio</h1>
     <p className="lede">Experimenta con los datos y resuelve un caso nuevo. Para dominarlo, acierta sin ayuda dos veces con al menos tres días de separación.</p>
-    <a className="portadaDatos" href="#/laboratorio/investigacion/mesa"><span><b>Mesa de análisis estadístico →</b>Elige las variables, estima tu ecuación y enfrenta dos modelos con datos reservados.</span><strong>3<small>bases de datos</small></strong></a>
+    <a className="portadaDatos" href="#/laboratorio/investigacion/mesa"><span><b>Mesa de análisis estadístico →</b>Compara 20 ecuaciones en datos reservados y simula la incertidumbre con bootstrap y Monte Carlo.</span><strong>3<small>bases de datos</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Estudia la desigualdad, explora un mapa regional, construye un control sintético y contrasta tus conclusiones con datos publicados.</span><strong>28<small>estudios</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/simulaciones"><span><b>Simulaciones profesionales →</b>Decide con información incompleta en tesorería, carteras, evaluación de políticas y política monetaria.</span><strong>4<small>simulaciones</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/integradores"><span><b>Exámenes integradores →</b>Resuelve un encargo profesional, redacta un informe y defiéndelo ante el tribunal.</span><strong>4<small>pruebas</small></strong></a>
