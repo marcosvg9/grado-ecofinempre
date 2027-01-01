@@ -40,6 +40,8 @@ export function parsearRuta(hash) {
   if(h==="multimedia/empresa")return {vista:"multimedia",empresa:true};
   if(h==="multimedia")return {vista:"multimedia"};
   if(h.startsWith("multimedia/")&&codigos.includes(h.slice(11)))return {vista:"multimedia",episodio:h.slice(11)};
+  if(h==="colecciones"||h==="mapa")return {vista:h};
+  if(h.startsWith("mapa/")&&porTema.has(h.slice(5)))return {vista:"mapa",codigo:h.slice(5)};
   if(h==="competencias")return {vista:"competencias"};
   if(h.startsWith("competencias/")&&competencias.some(c=>c.id===h.slice(13)))return {vista:"competencias",grupo:h.slice(13)};
   const foco=/^(repaso|practicar)\/(\d{1,2}\.\d{2})$/.exec(h);

@@ -1,4 +1,5 @@
 import React,{useState} from "react";
+import {Huella} from "./RadarCampus.jsx";
 import {mapa,siguientePaso} from "../competencias.js";
 import {hoyISO} from "../repaso.js";
 import {Icono} from "./Navegacion.jsx";
@@ -78,6 +79,7 @@ function Lista({datos}){
         </div>
         {!!pendientes&&<p>{pendientes} en revisión en <a href="#/refuerzo">Mis errores</a>.</p>}
         <div className="accionesMapa">
+          <a href={"#/mapa/"+t.codigo}>Ver conexiones</a>
           <a href={"#/practicar/"+t.codigo}>Resolver casos →</a>
           {vencidas+nuevas>0?<a href={"#/repaso/"+t.codigo}>Repasar test ({vencidas+nuevas}) →</a>:
            <small>{proxima?"Próximo repaso · "+fecha(proxima):"Marca la ficha para activar el repaso."}</small>}
@@ -96,6 +98,10 @@ export default function Competencias({estado,grupo}){
     <p className="lede">{seleccion?.objetivo||"Compara lo que has estudiado con lo que sabes aplicar y lo que recuerdas semanas después."}</p>
     <Cifras datos={foco}/>
     <Criterios/>
+    {seleccion&&<section className="detalleCasos"><h2>Práctica por ficha</h2>
+      <p>Un cuadro por ficha, en orden de temario. Abre cualquiera para practicar. Cada caso distinto resuelto sin consultar la solución suma una unidad.</p>
+      <Huella grupo={seleccion}/>
+    </section>}
     <Propuesta filas={foco.filas}/>
     {seleccion?<Lista datos={seleccion}/>:<section className="gruposMapa">
       <h2>Explora tus competencias</h2>

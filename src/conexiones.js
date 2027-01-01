@@ -65,6 +65,14 @@ const puentes=[
   ["26.03","8.10","Relaciona el umbral de pérdidas con el tamaño medio de las pérdidas que lo superan."]
 ];
 
+export function entorno(codigo){
+ if(!temasPorCodigo.has(codigo))return null;
+ const temas=ids=>ids.map(id=>temasPorCodigo.get(id));
+ return {tema:temasPorCodigo.get(codigo),antes:temas(PRERREQUISITOS[codigo]),despues:temas(siguientes.get(codigo)),
+  enlaces:puentes.filter(([a,b])=>codigo===a||codigo===b)
+   .map(([a,b,motivo])=>({tema:temasPorCodigo.get(a===codigo?b:a),motivo}))};
+}
+
 function buscar(codigo,haciaBases){
   const vistos=new Set([codigo]),cola=[{codigo,saltos:0}];
   for(const actual of cola){

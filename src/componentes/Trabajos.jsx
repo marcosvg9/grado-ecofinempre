@@ -61,7 +61,7 @@ export function RevisarCopia({local,copia,aplicar,cancelar,exportar}){
       <p>El archivo contiene {cantidad(resumen.estudiados,"ficha estudiada","fichas estudiadas")}, {cantidad(resumen.repaso,"pregunta","preguntas")} de repaso, {cantidad(archivo.examenes?.length||0,"examen","exámenes")} tipo test y {cantidad(b.size,"trabajo")}. Entradas inválidas descartadas · {resumen.descartados}.</p>
       <ul>{[...new Set(filas[1].map(t=>t.tipo))].map(tipo=><li key={tipo}>{tipo} · {filas[1].filter(t=>t.tipo===tipo).length}</li>)}</ul>
       <p>Prácticas · {Object.keys(archivo.practicas||{}).length} / Talleres · {Object.keys(archivo.talleres||{}).length} / Simuladores avanzados · {Object.keys(archivo.avanzados||{}).length} / Itinerarios · {Object.keys(archivo.perfil?.resultados||{}).length}</p>
-      <p>Se combinarán los trabajos de ambas copias. El resto del progreso se sustituirá por el del archivo, incluidos los tests, el repaso, las notas de fichas, las preferencias y los audios en curso.</p>
+      <p>Se combinarán los trabajos de ambas copias. El resto del progreso se sustituirá por el del archivo, incluidos los tests, el repaso, las notas de fichas, las preferencias, las colecciones, los favoritos y los audios en curso.</p>
       <button className="cta suave" onClick={exportar}>Guardar copia actual antes de importar ↓</button></>}
     <p>{ambos.length? "Hay versiones distintas. Selecciona la que quieras conservar en cada trabajo.":"No hay versiones en conflicto."}</p>
     {ambos.map(k=>{

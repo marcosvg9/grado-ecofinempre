@@ -22,6 +22,9 @@ import {porItinerario} from "./itinerarios.js";
 import Laboratorio from "./componentes/Laboratorio.jsx";
 import {registrarTaller} from "./coyuntura.js";
 import { registrar, fechaLocal } from "./practica.js";
+import {baseCampus,catalogo} from "./miCampus.js";
+import {Guardar,Estanteria} from "./componentes/Estanteria.jsx";
+import MapaTemas from "./componentes/MapaTemas.jsx";
 import Inicio from "./componentes/Inicio.jsx";
 import Navegacion from "./componentes/Navegacion.jsx";
 import EvaluacionGuiada from "./componentes/EvaluacionGuiada.jsx";
@@ -243,6 +246,10 @@ export default function App() {
     ...prev,medios:{...prev.medios,[codigo]:{...prev.medios?.[codigo],...(cambios.pos!==undefined?{ultima:Date.now()}:{}),...cambios}}
   })),[]);
   const guardarAula=useCallback(cambios=>setEstado(prev=>({...prev,aula:{...prev.aula,...cambios}})),[]);
+  const campus=estado.campus||baseCampus;
+  const cambiarCampus=cambios=>setEstado(prev=>({...prev,campus:{...baseCampus,...prev.campus,...cambios}}));
+  const biblioteca={campus,cambiar:cambiarCampus};
+  const recurso=window.location.hash.replace(/^(#\/proyectos\/pib)\/\d{4}T\d$/,"$1").replace(/^(#\/estudios\/(nike|pge))\/\d+$/,"$1");
   const volver = () => { window.location.hash = "#/plan"; };
 
   const siguiente = ficha
@@ -253,7 +260,7 @@ export default function App() {
 
   return (
     <>
-      <Navegacion ruta={ruta} estudiados={estado.estudiados} vencidas={vencidas}/>
+      <Navegacion guardar={ruta.vista!=="ficha"&&catalogo.has(recurso)&&<Guardar key={recurso} url={recurso} {...biblioteca} compacto/>} ruta={ruta} estudiados={estado.estudiados} vencidas={vencidas}/>
       {escucha&&!ruta.episodio&&!ruta.clase&&<React.Suspense fallback={null}><Cola {...escucha} seleccionar={codigo=>escuchar(codigo?{...escucha,codigo}:null)} medios={estado.medios||{}} velocidad={estado.podcast?.velocidad||1} configurar={configurarPodcast} actualizar={actualizarMedios}/></React.Suspense>}
       <div data-escucha={!!escucha} id="contenido" tabIndex={-1} className="contenidoCampus" data-grande={!!estado.aula?.grande}>
       {sinGuardar && <div role="alert" className="envoltorio avisoLocal">
@@ -289,6 +296,8 @@ export default function App() {
       {ruta.vista==="multimedia"&&<React.Suspense fallback={<p role="status">Abriendo el aula multimedia…</p>}>
         <Multimedia serie={ruta.serie} otros={ruta.otros} empresa={ruta.empresa} clase={ruta.clase} borradores={estado.borradores} redactar={redactar} escuchar={iniciarCola} podcast={estado.podcast} configurar={configurarPodcast} listas={ruta.listas} causa={ruta.causa} episodio={ruta.episodio} medios={estado.medios} actualizar={actualizarMedios}/>
       </React.Suspense>}
+      {ruta.vista==="colecciones"&&<Estanteria {...biblioteca}/>}
+      {ruta.vista==="mapa"&&<MapaTemas estado={estado} codigo={ruta.codigo} {...biblioteca}/>}
       {ruta.vista==="competencias"&&<Competencias key={ruta.grupo||"mapa"} grupo={ruta.grupo} estado={estado}/>}
       {(ruta.vista==="progreso"||ruta.vista==="examen")&&(!preguntas?
         <div className="envoltorio"><p role="status">Cargando banco de preguntas…</p></div>:
@@ -315,7 +324,7 @@ export default function App() {
         <Refuerzo key={ruta.tema||(ruta.sesion?"sesion":"lista")} ruta={ruta} indice={indice}
           recorridos={estado.recorridos} refuerzo={estado.refuerzo} estudiados={estado.estudiados} actuar={accionRonda}/>:
         <p role="status" className="envoltorio">Cargando el cuaderno…</p>)}
-      {ruta.vista==="plan"&&<Inicio estado={estado} banco={preguntas}/>}
+      {ruta.vista==="plan"&&<Inicio estado={estado} banco={preguntas} cambiar={cambiarCampus}/>}
       {ruta.vista==="temario"&&<Plan estudiados={estado.estudiados} perfil={estado.perfil} area={ruta.area}/>}
       {ruta.vista==="ajustes"&&<Copias estado={estado} guardar={guardarAula} importar={importar}
         exportar={()=>exportarProgreso(estado)} reiniciar={()=>{
@@ -365,7 +374,7 @@ export default function App() {
 
       {ruta.vista === "ficha" &&
         (ficha && ficha.codigo === ruta.codigo ? (
-          <Ficha casosGuardados={estado.casos} anotarCaso={anotarCaso} practicar={ruta.practicar} registrarTest={registrarTest} refuerzo={estado.refuerzo} estudiados={estado.estudiados} key={ficha.codigo} rutaPersonal={rutaPersonal}
+          <Ficha guardarEnBiblioteca={<Guardar url={"#/ficha/"+ficha.codigo} {...biblioteca}/>} casosGuardados={estado.casos} anotarCaso={anotarCaso} practicar={ruta.practicar} registrarTest={registrarTest} refuerzo={estado.refuerzo} estudiados={estado.estudiados} key={ficha.codigo} rutaPersonal={rutaPersonal}
             ficha={ficha} borradores={estado.borradores} redactar={redactar} sinGuardar={sinGuardar}
             estudiado={!!estado.estudiados[ficha.codigo]}
             alternar={alternar}

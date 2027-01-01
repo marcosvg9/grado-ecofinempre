@@ -4,6 +4,7 @@ import {validoCierre} from "./motorCierre.js";
 import {validaBenchmark} from "./configBenchmark.js";
 import {validarCurso} from "./curso.js";
 import {validarTutor} from "./tutor.js";
+import {validarCampus} from "./miCampus.js";
 import {validarPodcast} from "./podcast.js";
 import {validaTaller} from "./opcionesTaller.js";
 import {fuentes} from "./datos/fuentesCasos.js";
@@ -133,6 +134,7 @@ export function leerProgreso() {
     }
     if("curso" in estado)estado.curso=validarCurso(estado.curso);
     if("tutor" in estado)estado.tutor=validarTutor(estado.tutor);
+    if("campus" in estado)estado.campus=validarCampus(estado.campus).campus;
     if("podcast" in estado)estado.podcast=validarPodcast(estado.podcast).podcast;
     if("medios" in estado)estado.medios=validarMedios(estado.medios).validos;
     if("casos" in estado)estado.casos=validarCasos(estado.casos).validos;
@@ -309,6 +311,11 @@ export function validarProgreso(bruto) {
     if(tutor.length)extras.tutor=tutor;
     descartados+=Array.isArray(datos.tutor)?datos.tutor.length-tutor.length:1;
   }
+  if("campus" in datos){
+    const {campus,omitidos}=validarCampus(datos.campus);
+    if(campus)extras.campus=campus;
+    descartados+=omitidos;
+  }
   if("podcast" in datos){
     const {podcast,omitidos}=validarPodcast(datos.podcast);
     if(podcast&&(podcast.listas.length||podcast.velocidad!==1))extras.podcast=podcast;
@@ -403,7 +410,7 @@ export function validarProgreso(bruto) {
   const conPracticas=Object.keys(practicas).length>0;
   const nEst = Object.keys(estudiados).length;
   const nRep = Object.keys(repaso).length;
-  if (!nEst && !nRep && !extras.borradores && !extras.carpeta && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.recorridos && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios && !extras.podcast && !extras.tutor && !extras.curso) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
+  if (!nEst && !nRep && !extras.borradores && !extras.carpeta && !conPracticas && !extras.empresa && !extras.perfil && !extras.talleres && !extras.avanzados && !extras.recorridos && !extras.proyectos && !extras.tfg && !extras.integradores && !extras.examenes && !extras.aula && !extras.refuerzo && !extras.casos && !extras.medios && !extras.campus && !extras.podcast && !extras.tutor && !extras.curso) return { ok: false, error: "El archivo no contiene ningún progreso aprovechable." };
 
   return { ok: true, estado: { estudiados, notas, repaso, ...extras, ...(conPracticas ? { practicas } : {}) }, resumen: { estudiados: nEst, repaso: nRep, descartados } };
 }

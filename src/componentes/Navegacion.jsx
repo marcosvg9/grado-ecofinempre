@@ -15,6 +15,8 @@ const trazos={
   diagnostico:"M21 12a9 9 0 1 1-9-9m4 9a4 4 0 1 1-4-4m0 4 9-9m-4 0v4h4",
   examen:"M8 5H5v16h14V5h-3M8 3h8v4H8zM8 11h8m-8 4h6",
   refuerzo:"M6 3h14v18H6zM3 7h5M3 12h5M3 17h5M10 12l2 2 5-5",
+  marca:"M6 3h12v18l-6-4-6 4ZM9 8h6",
+  red:"M12 9V6m0 3L6 15m6-6 6 6M9 3h6v4H9zM3 15h6v5H3zM15 15h6v5h-6z",
   competencias:"M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 18l2 2 5-6",
   progreso:"M3 20h18M5 16v-4m6 4V8m6 8V5",
   buscar:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
@@ -33,18 +35,18 @@ export function Icono({id,tam=20}){
   return <svg aria-hidden="true" width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={trazos[id]}/></svg>;
 }
 const menu=[
-  ["Estudio",[["inicio","Inicio",""],["libro","Plan de estudios","plan"],["ruta","Mi ruta","ruta"],["avance","Tutor","tutor"],["repaso","Repaso","repaso"],["audio","Multimedia","multimedia"]]],
+  ["Estudio",[["inicio","Inicio",""],["libro","Plan de estudios","plan"],["red","Mapa de temas","mapa"],["marca","Colecciones","colecciones"],["ruta","Mi ruta","ruta"],["avance","Tutor","tutor"],["repaso","Repaso","repaso"],["audio","Multimedia","multimedia"]]],
   ["Práctica",[["lab","Laboratorio","laboratorio"],["empresa","Estudios de caso","estudios"],["datos","Datos reales","laboratorio/datos"],["proyectos","Proyectos","proyectos"],["recorridos","Recorridos","recorridos"],["trabajos","Mis trabajos","trabajos"]]],
   ["Evaluación",[["diagnostico","Diagnóstico","diagnostico"],["examen","Exámenes","examen"],["refuerzo","Mis errores","refuerzo"],["progreso","Mi progreso","progreso"],["competencias","Competencias","competencias"]]]
 ];
-export default function Navegacion({ruta,estudiados,vencidas}){
+export default function Navegacion({ruta,estudiados,vencidas,guardar}){
   const [abierto,mostrar]=useState(false),toggle=useRef(null);
   const seccion=({evidencias:"trabajos",plan:"",temario:"plan",bloque:"plan",ficha:"plan",itinerario:"ruta",desarrollo:"examen"})[ruta.vista]??(ruta.vista==="laboratorio"&&ruta.id?.startsWith("datos")?"laboratorio/datos":ruta.vista);
   const nombre=ruta.vista==="evidencias"?"Carpeta de evidencias":ruta.tema?"Reto entre asignaturas":ruta.vista==="ajustes"?"Preferencias":ruta.vista==="desarrollo"?"Examen de desarrollo":menu.flatMap(([k,v])=>v).find(([,t,u])=>u===seccion)?.[1]||"Búsqueda";
   const hechos=TEMAS.filter(t=>estudiados[t.codigo]).length;
   useEffect(()=>{
     mostrar(false);
-    document.title=(ruta.codigo?"Ficha "+ruta.codigo:nombre)+" · Grado de Economía, Finanzas, Contabilidad y Empresa";
+    document.title=(ruta.codigo?nombre+" · "+ruta.codigo:nombre)+" · Grado de Economía, Finanzas, Contabilidad y Empresa";
   },[ruta,nombre]);
   useEffect(()=>{
     if(!abierto)return;
@@ -58,6 +60,7 @@ export default function Navegacion({ruta,estudiados,vencidas}){
       <button className="abrirMenu" ref={toggle} onClick={()=>mostrar(!abierto)} aria-controls="menuCampus" aria-expanded={abierto} aria-label={abierto?"Cerrar menú":"Abrir menú"}><Icono id={abierto?"cerrar":"abrir"}/></button>
       <span className="migasCampus">{nombre}{ruta.codigo&&<><Icono id="mas" tam={14}/>Ficha {ruta.codigo}</>}</span>
       <a className="consultaCampus" href="#/buscar" aria-label="Buscar en el grado"><Icono id="buscar" tam={17}/><span>Buscar en el grado…</span><kbd>/</kbd></a>
+      {guardar}
       <a className="configCampus" href="#/ajustes" title="Preferencias y copia de seguridad" aria-label="Preferencias y copia de seguridad"><Icono id="ajustes"/></a>
     </header>
     {abierto&&<button className="veloCampus" aria-label="Cerrar navegación" onClick={()=>mostrar(false)}/>}
