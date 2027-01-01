@@ -104,3 +104,4 @@ Se prioriza la formación fuera de la contabilidad nacional trimestral. Las prá
 ## Detección de recesiones
 
 - [x] Selección de la regla antes de 2020, prueba separada hasta 2024 y contraste de Sahm con paro revisado y en tiempo real. Cuatro criterios de coste, exploración de los 216 meses, informe y réplicas en R y Python.
+- [x] Comparación mensual de Markov, logit y probit. Filtro secuencial, umbrales por modelo, Brier, detección por episodio, ejercicio de transición y código reproducible.

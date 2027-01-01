@@ -7,6 +7,8 @@ import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
+import Regimenes from "./Regimenes.jsx";
+import {ajustarRegimenes,compararRegimenes,anexoRegimenes,fuentesRegimenes} from "../avanzado/regimenes.js";
 import ValidacionCiclo from "./ValidacionCiclo.jsx";
 import {comparar,tablasComparacion,metodoComparacion} from "../avanzado/validacionCiclo.js";
 
@@ -127,12 +129,18 @@ export default function Metodos({id,Tabla,borradores,redactar}){
   const [incluir,incluirNotas]=React.useState(false);
   const [coste,abierto]=(leer("prueba")||"2|0").split("|").map(Number);
   const contraste=React.useMemo(()=>id==="recesiones"?comparar(coste):null,[id,coste]);
+  const [peso,umbral,prueba]=(leer("regimenes")||"2|0|0").split("|").map(Number);
+  const ajuste=React.useMemo(()=>id==="recesiones"?ajustarRegimenes():null,[id]);
+  const prob=React.useMemo(()=>ajuste&&compararRegimenes(ajuste,peso,umbral),[ajuste,peso,umbral]);
   const archivo=React.useMemo(()=>{
     const anexo=contraste&&abierto?{...r,
       datos:[...r.datos,...tablasComparacion(contraste)],
       metodo:[...r.metodo,"Caso guiado independiente. Cada omisión cuesta "+coste+" puntos. La regla de menor coste previo usa cambios a "+contraste.regla[0]+" meses, umbral "+fmt((contraste.regla[1]-1)/2,1)+" y persistencia de "+contraste.regla[2]+" meses.",...metodoComparacion]}:r;
-    return informe(id,codigo.split("|").map(Number),anexo,incluir?notas:[]);
-  },[id,codigo,r,incluir,...notas,contraste,abierto,coste]);
+    const extra=prob&&anexoRegimenes(ajuste,prob,prueba);
+    const resultado=extra?{...anexo,datos:[...anexo.datos,...extra.datos],metodo:[...anexo.metodo,...extra.metodo],
+      links:[...anexo.links,...fuentesRegimenes]}:anexo;
+    return informe(id,codigo.split("|").map(Number),resultado,incluir?notas:[]);
+  },[id,codigo,r,incluir,...notas,contraste,abierto,coste,ajuste,prob,prueba]);
   function cambiar(v){
     if(codigo===v)return;
     poner("modelo",v);
@@ -149,7 +157,8 @@ export default function Metodos({id,Tabla,borradores,redactar}){
     <h1 className="titular">{c.titulo}</h1>
     <p className="invPregunta">{c.texto}</p>
     <p>{r.fuente}</p>
-    <nav className="invEnlaces" aria-label="Fuentes del estudio">{r.links.map(([t,u])=><a target="_blank" rel="noreferrer" key={t} href={u}>{t} ↗</a>)}</nav>
+    <nav className="invEnlaces" aria-label="Fuentes del estudio">{(prob?[...r.links,...fuentesRegimenes]:r.links).map(([t,u])=><a target="_blank" rel="noreferrer" key={t} href={u}>{t} ↗</a>)}</nav>
+    {prob&&<Regimenes a={ajuste} r={prob} Tabla={Tabla} abierto={!!prueba} guardar={(k,u,v)=>poner("regimenes",[k,u,Number(v)].join("|"))}/>}
     {contraste&&<ValidacionCiclo r={contraste} Tabla={Tabla} abierto={!!abierto} guardar={(k,v)=>poner("prueba",k+"|"+Number(v))}/>}
     <section className="mmPapel">
       <p className="selloCampus">{contraste?"01 · Simulador libre":"01 · Diseña el contraste"}</p>
@@ -200,6 +209,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       {nota(2,"Sensibilidad",r.reto)}
       <p><b>Autoevaluación · {marcas.split("1").length-1} de 4 criterios</b></p>
       {rubrica.map((t,i)=><label key={t} className="invCheck"><input type="checkbox" checked={marcas[i]==="1"} onChange={e=>poner("lista",marcas.slice(0,i)+(e.target.checked?"1":"0")+marcas.slice(i+1))}/>{t}</label>)}
+      {prob&&<p>El informe recoge los tres modelos y sus parámetros. {prueba?"Incluye también la prueba de probabilidades de 2020–2024.":"Abre la prueba de los tres modelos para añadir sus resultados de 2020–2024."}</p>}
       {contraste&&<p>{abierto?"El anexo del informe incluye los resultados del caso guiado.":"Para incluir el caso guiado en el informe abre antes la prueba 2020–2024."}</p>}
       <p>El informe HTML incluye el escenario, el gráfico de barras, la interpretación y las tablas. Puedes imprimirlo o guardarlo como PDF desde el navegador.</p>
       <label className="invCheck"><input type="checkbox" checked={incluir} onChange={e=>incluirNotas(e.target.checked)}/>Incluir mis notas en el informe local</label>

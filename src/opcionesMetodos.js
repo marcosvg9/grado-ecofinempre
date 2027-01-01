@@ -54,7 +54,7 @@ export const opciones={
     ["Base del hogar",{18000:"18.000 €",22000:"22.000 €",23500:"23.500 €",24000:"24.000 €",28000:"28.000 €",60000:"60.000 €",80000:"80.000 €"}],
     ["Retirada de la ayuda",{0:"Sin retirada",30:"30 %",60:"60 %"}]
   ]},
-  recesiones:{titulo:"Detección mensual de recesiones",tipo:"Macroeconometría · Aprendizaje no supervisado",texto:"Elige una regla con datos hasta 2019 y ponla a prueba en 2020–2024. Compara el paro y la producción industrial con la regla de Sahm.",muestra:"FRED · 1989–2024 · 432 meses",base:[3,1,1,2007],campos:[
+  recesiones:{titulo:"Detección mensual de recesiones",tipo:"Macroeconometría · Aprendizaje no supervisado",texto:"Compara Markov, logit y probit con datos de paro y producción industrial. Prueba los umbrales elegidos hasta 2019 y explora las señales de k medias y Sahm.",muestra:"FRED · 1989–2024 · 432 meses",base:[3,1,1,2007],campos:[
     ["Cambio en los últimos",{1:"1 mes",3:"3 meses",6:"6 meses"}],
     ["Umbral de la señal",{0:"−0,5",1:"0",2:"+0,5"}],
     ["Persistencia mínima",{1:"1 mes",2:"2 meses"}],

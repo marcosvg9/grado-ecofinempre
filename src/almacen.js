@@ -34,6 +34,7 @@ const CLAVE = "grado-autodidacta:v1";
 const fechasArchivo=new Set(archivo.flatMap(f=>[f.fechaICM,f.fechaIPI,f.fechaAvance,f.fechaPosterior]));
 function validarInvestigacion(id,x){
   if(typeof x!=="string"||!x.length||x.length>2000)return false;
+  if(id==="inv-recesiones-regimenes")return /^(1|2|5|10)\|(0|5|[1-9][05])\|[01]$/.test(x);
   if(id==="inv-recesiones-prueba")return /^(1|2|5|10)\|[01]$/.test(x);
   const prefijo="inv-nowcasting-prevision-";
   if(id.startsWith(prefijo))return validaModelo(id.slice(prefijo.length))&&/^-?\d{1,2}(?:\.\d{1,4})?$/.test(x);
