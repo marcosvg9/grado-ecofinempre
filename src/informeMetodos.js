@@ -19,7 +19,7 @@ i{display:inline-block;border-bottom:10px solid #206859}tr,aside{break-inside:av
 <body><header>Máster e investigación · ${esc(c.tipo)}</header><h1>${esc(c.titulo)}</h1>
 ${parrafos([r.fuente,r.contexto,c.campos.map(([t,o],i)=>t+" · "+o[config[i]]).join("\n")])}
 <h2>${esc(r.leyenda)}</h2>
-${r.barras.map(([t,x])=>'<div>'+esc(t)+' · '+fmt(x,3)+' '+esc(r.unidad)+'<br><i style="width:'+100*x/max+'%"></i></div>').join("")}
+${r.barras.map(([t,x])=>'<div>'+esc(t)+' · '+fmt(x,r.decimalesBarras??3)+' '+esc(r.unidad)+'<br><i style="width:'+100*x/max+'%"></i></div>').join("")}
 ${parrafos([r.lectura,...r.cifras.map(v=>v.join(" · "))])}
 <section>${r.tablas.map(cuadro).join("")}</section>
 <h2>${esc(r.detalle)}</h2>${parrafos(r.explicacion)}

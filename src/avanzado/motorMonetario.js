@@ -11,17 +11,17 @@ const cambios=series.slice(1).map(([,u,z,r],i)=>[u-series[i][1],100*Math.log(z/s
 export const shocks=[-50,-25,25,50,100];
 export const horizontes=24, extracciones=512;
 const matriz=(m,n,f)=>Array.from({length:m},(_,i)=>Array.from({length:n},(_,j)=>f(i,j)));
-const tras=A=>matriz(A[0].length,A.length,(i,j)=>A[j][i]);
-const mult=(A,B)=>matriz(A.length,B[0].length,(i,j)=>{
+export const tras=A=>matriz(A[0].length,A.length,(i,j)=>A[j][i]);
+export const mult=(A,B)=>matriz(A.length,B[0].length,(i,j)=>{
   let s=0;
   for(let k=0;k<B.length;k++)s+=A[i][k]*B[k][j];
   return s;
 });
-const cruz=A=>mult(tras(A),A);
+export const cruz=A=>mult(tras(A),A);
 const sumar=(A,B)=>matriz(A.length,A[0].length,(i,j)=>A[i][j]+B[i][j]);
 const restar=(A,B)=>matriz(A.length,A[0].length,(i,j)=>A[i][j]-B[i][j]);
 const diagonal=v=>matriz(v.length,v.length,(i,j)=>i===j?v[i]:0);
-function chol(A){
+export function chol(A){
   const n=A.length,L=matriz(n,n,()=>0);
   for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
     let s=A[i][j];
@@ -31,7 +31,7 @@ function chol(A){
   }
   return L;
 }
-function inversaTriangular(L){
+export function inversaTriangular(L){
   const n=L.length,B=diagonal(Array(n).fill(1));
   for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
     for(let k=j;k<i;k++)B[i][j]-=L[i][k]*B[k][j];
@@ -48,7 +48,7 @@ export function estimarMonetario(fin,lambda){
   const B=mult(V,mult(tras(X),Y));
   const S=sumar(diagonal([.04,1,.04]),sumar(cruz(restar(Y,mult(X,B))),mult(tras(B),mult(L,B))));
   const n=Y.length,nu=n+6;
-  return {B,V,S,n,nu,cov:S.map(f=>f.map(v=>v/(nu-4))),csv:"mes,paro,industria,fedfunds\n"+datos.map(f=>f.join(",")).join("\n")};
+  return {X,Y,B,V,S,n,nu,cov:S.map(f=>f.map(v=>v/(nu-4))),csv:"mes,paro,industria,fedfunds\n"+datos.map(f=>f.join(",")).join("\n")};
 }
 
 // Mismas filas y columnas (paro, industria, tipo) tras deshacer la permutación.

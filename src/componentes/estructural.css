@@ -1,0 +1,14 @@
+.estComparar figure{background:#f3f8f6;padding:clamp(12px,3vw,24px);border:1px solid #d5e5e0;border-radius:14px;color:#183e36;margin:18px 0}
+.estComparar figcaption,.estComparar label{font-weight:600}
+.estComparar svg,.estComparar input{display:block;width:100%;margin:12px 0;accent-color:#176d60}
+.estComparar input{min-height:28px;cursor:pointer}
+.estComparar svg text{font:16px var(--sans);fill:#264941}
+.estModos,.estComparar output,.estPartes{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0;font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.mt .estModos button{font:inherit;border:1px solid #176d60;padding:7px 12px;color:#12534a;background:white;border-radius:8px;cursor:pointer}
+.mt .estModos button[aria-pressed=true]{background:#176d60;color:white}
+.estComparar output span{border-top:3px solid #00685d;padding-top:4px}
+.estComparar output span+span{border-top:3px dashed #ab4b20}
+.estComparar output small{flex-basis:100%}
+.estPartes>div{flex:1;background:white;padding:8px;border-radius:7px}
+.estPartes b{display:block}
+@media(max-width:540px){.estComparar svg text{font-size:20px}.estPartes{gap:4px;font-size:13px}.estPartes>div{padding:5px}.estModos button{flex:auto}}

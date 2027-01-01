@@ -86,6 +86,14 @@ export const opciones={
     ["Orden contemporáneo",{0:"Paro → industria → tipo",1:"Tipo → paro → industria"}],
     ["Variable de respuesta",{0:"Tasa de paro",1:"Producción industrial",2:"Tipo efectivo"}],
     ["Horizonte de previsión",Object.fromEntries(Array.from({length:24},(_,i)=>[i+1,i===0?"1 mes · impacto":(i+1)+" meses"]))]
+  ]},
+  estructural:{titulo:"Proyecciones locales, signos y descomposición histórica",tipo:"Macroeconometría estructural · Taller integrado",texto:"Compara las respuestas de Jordà y del BVAR a una sorpresa de tipos. Usa los mismos supuestos para reconstruir un episodio histórico.",muestra:"FRED · 1989–2024",base:[10,5,1,2020,1,12],campos:[
+    ["Precisión previa λ",{1:"1 · menor contracción",10:"10 · mayor contracción"}],
+    ["Identificación de la sorpresa",{0:"Cholesky · tipo al final",1:"Signos 1 mes · P10",2:"Signos 1 mes · P50",3:"Signos 1 mes · P90",4:"Signos 3 meses · P10",5:"Signos 3 meses · P50",6:"Signos 3 meses · P90"}],
+    ["Impulso hipotético",{0:"−25 pb",1:"+25 pb",2:"+50 pb"}],
+    ["Episodio histórico",{2008:"2008–2009",2020:"2020–2021",2022:"2022–2023"}],
+    ["Variable de respuesta",{0:"Tasa de paro",1:"Producción industrial",2:"Tipo efectivo"}],
+    ["Horizonte y mes del episodio",Object.fromEntries(Array.from({length:24},(_,i)=>[i+1,i===0?"1 mes · impacto":(i+1)+" meses"]))]
   ]}
 };
 export function validaMetodos(id,s){

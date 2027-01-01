@@ -2,8 +2,7 @@ import {programa} from "./programa.js";
 import {extracciones,horizontes} from "./motorMonetario.js";
 
 export const cabecera="orden H variable respuesta p05 p95 fevd_paro fevd_industria fevd_tipo varianza";
-export function replicaMonetaria(csv,lambda,pb){
-  return programa("FRED · UNRATE INDPRO FEDFUNDS. Orden 0 tipo al final, 1 al principio. Variable 0 paro, 1 industria, 2 tipo.",csv,cabecera,`
+export const estimacionPython=(lambda,pb)=>`
 from math import sqrt, log, cos, pi
 
 # Regresión en cambios mensuales, tres retardos.
@@ -42,6 +41,26 @@ B=mm(V,mm(tr(X),Y))
 E=add(Y,mm(X,B),-1)
 S=add(diag([.04,1,.04]),add(mm(tr(E),E),mm(tr(B),mm(L,B))))
 cov=[[v/(nu-4) for v in row] for row in S]
+`;
+export const estimacionR=(lambda,pb)=>`
+g <- cbind(diff(d$paro),100*diff(log(d$industria)),diff(d$fedfunds))
+A <- embed(g,4)
+Y <- A[,1:3]
+X <- cbind(1,A[,-(1:3)])
+nu <- nrow(Y)+6
+shock <- ${pb}/100
+H <- ${horizontes}
+D <- ${extracciones}
+L <- diag(c(.01,${lambda}*rep((1:3)^2,each=3)))
+V <- solve(L+crossprod(X))
+B <- V %*% crossprod(X,Y)
+E <- Y-X %*% B
+S <- diag(c(.04,1,.04))+crossprod(E)+crossprod(B,L %*% B)
+covar <- S/(nu-4)
+`;
+export function replicaMonetaria(csv,lambda,pb){
+  return programa("FRED · UNRATE INDPRO FEDFUNDS. Orden 0 tipo al final, 1 al principio. Variable 0 paro, 1 industria, 2 tipo.",csv,cabecera,`
+${estimacionPython(lambda,pb)}
 def path(beta,sigma,p):
     C=chol([[sigma[i][j] for j in p] for i in p])
     P=[[C[p.index(i)][p.index(j)] for j in range(3)] for i in range(3)]
@@ -88,20 +107,7 @@ for o,p in enumerate(orders):
             x=sorted(draws[o][h][j])
             var=sum(sq[j])
             print(o,h+1,j,ir[j],quantile(x,.05),quantile(x,.95),*[100*v/var for v in sq[j]],var)`,`
-g <- cbind(diff(d$paro),100*diff(log(d$industria)),diff(d$fedfunds))
-A <- embed(g,4)
-Y <- A[,1:3]
-X <- cbind(1,A[,-(1:3)])
-nu <- nrow(Y)+6
-shock <- ${pb}/100
-H <- ${horizontes}
-D <- ${extracciones}
-L <- diag(c(.01,${lambda}*rep((1:3)^2,each=3)))
-V <- solve(L+crossprod(X))
-B <- V %*% crossprod(X,Y)
-E <- Y-X %*% B
-S <- diag(c(.04,1,.04))+crossprod(E)+crossprod(B,L %*% B)
-covar <- S/(nu-4)
+${estimacionR(lambda,pb)}
 orders <- list(1:3,c(3,1,2))
 path <- function(beta,sigma,p){
   P <- t(chol(sigma[p,p]))[order(p),order(p)]

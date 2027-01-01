@@ -117,3 +117,7 @@ Ejecutar `npm run contrastar:tres` para cotejar los 326 escenarios con R base y 
 ## Transmisión monetaria · enero de 2027
 
 - [x] BVAR de tres variables y tres retardos, respuestas en niveles y logaritmos, bandas puntuales al 90 % y descomposición de la varianza para dos órdenes recursivos. Los programas de R base y Python 3 reproducen las 4.320 filas con `npm run contrastar:monetario`.
+
+## Identificación estructural · enero de 2027
+
+- [x] Proyecciones locales de Jordà con intervalos HAC, comparación de Cholesky con signos impuestos durante uno o tres meses y descomposición histórica en tres episodios. El comando `npm run contrastar:estructural` compara las 9.072 filas de las réplicas en R y Python con el navegador.

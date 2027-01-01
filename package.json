@@ -25,6 +25,7 @@
     "contrastar:banca": "node herramientas/contrastar-banca.mjs",
     "contrastar:360": "node herramientas/contrastar-360.mjs",
     "contrastar:regimenes": "node herramientas/contrastar-regimenes.mjs",
+    "contrastar:estructural": "node herramientas/contrastar-estructural.mjs",
     "contrastar:monetario": "node herramientas/contrastar-monetario.mjs",
     "contrastar:tres": "node herramientas/contrastar-tres.mjs"
   },

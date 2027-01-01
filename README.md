@@ -231,7 +231,7 @@ El [examen de desarrollo](https://marcosvg9.github.io/grado-ecofinempre/#/desarr
 
 ## Máster e investigación
 
-En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y diecinueve laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación, cierre jerárquico, benchmarking retrospectivo, revisiones, turismo, ajuste conjunto, producción de muebles, duración del desempleo, riesgos bancarios, fiscalidad, detección de recesiones, fusiones de empresas, predicción bayesiana, curva de tipos e impulsos monetarios. Los veintitrés estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
+En `#/laboratorio/investigacion` hay dos réplicas parciales de resultados publicados, dos aplicaciones al PIB español y veinte laboratorios sobre horas, rentas, sensibilidad causal, incertidumbre, reconciliación, cierre jerárquico, benchmarking retrospectivo, revisiones, turismo, ajuste conjunto, producción de muebles, duración del desempleo, riesgos bancarios, fiscalidad, detección de recesiones, fusiones de empresas, predicción bayesiana, curva de tipos, impulsos monetarios e identificación estructural. Los veinticuatro estudios incluyen datos, controles de sensibilidad, programas para R base y Python 3, preguntas de cálculo, autoevaluación y un cuaderno exportable. Los cambios se guardan en la copia habitual de progreso. Las descargas de código no contienen las notas del alumno.
 
 ### Microeconomía de contratos
 

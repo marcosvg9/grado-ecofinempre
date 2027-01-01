@@ -46,7 +46,7 @@ function Seleccion({historial,rutaPersonal,talleres,avanzados}){
     <p className="eyebrow">Aprendizaje aplicado · {dominados} de {CASOS.length} casos dominados</p>
     <h1 className="titular">Laboratorio</h1>
     <p className="lede">Experimenta con los datos y resuelve un caso nuevo. Para dominarlo, acierta sin ayuda dos veces con al menos tres días de separación.</p>
-    <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Simula una fusión, analiza un choque de tipos con un VAR bayesiano, interpreta la curva de tipos y contrasta tus conclusiones con datos publicados.</span><strong>23<small>estudios</small></strong></a>
+    <a className="portadaDatos" href="#/laboratorio/investigacion"><span><b>Máster e investigación →</b>Simula una fusión, analiza un choque de tipos con un VAR bayesiano, interpreta la curva de tipos y contrasta tus conclusiones con datos publicados.</span><strong>24<small>estudios</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/simulaciones"><span><b>Simulaciones profesionales →</b>Decide con información incompleta en tesorería, carteras, evaluación de políticas y política monetaria.</span><strong>4<small>simulaciones</small></strong></a>
     <a className="portadaDatos" href="#/laboratorio/integradores"><span><b>Exámenes integradores →</b>Resuelve un encargo profesional, redacta un informe y defiéndelo ante el tribunal.</span><strong>4<small>pruebas</small></strong></a>
     <a className="portadaDatos portadaAv" href="#/laboratorio/tfg"><span><b>Trabajos de fin de grado →</b>Elige una pregunta, reproduce el análisis y defiende tus resultados.</span><strong>5<small>líneas</small></strong></a>

@@ -135,4 +135,5 @@ import {estudioFusion} from "./avanzado/fusiones.js";
 import {estudioBvar} from "./avanzado/bvar.js";
 import {estudioCurva} from "./avanzado/curva.js";
 import {estudioMonetario} from "./avanzado/monetario.js";
-export const preparar={monetario:estudioMonetario,fusiones:estudioFusion,bvar:estudioBvar,curva:estudioCurva,reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};
+import {estudioEstructural} from "./avanzado/estructural.js";
+export const preparar={estructural:estudioEstructural,monetario:estudioMonetario,fusiones:estudioFusion,bvar:estudioBvar,curva:estudioCurva,reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};
