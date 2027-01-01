@@ -4,6 +4,7 @@ import {opciones} from "../src/opcionesMetodos.js";
 import {estudioFiscal} from "../src/avanzado/fiscalidad.js";
 import {estudioCiclo} from "../src/avanzado/ciclo.js";
 
+import {comparar,costes,replicaValidacion} from "../src/avanzado/validacionCiclo.js";
 const programas=[];
 for(const codigo of ["17.11","17.12","22.13","23.13","24.09","24.10"]){
   const {default:f}=await import("../src/datos/fichas/f"+codigo.replace(".","-")+".js");
@@ -20,12 +21,15 @@ for(const [id,estudio] of Object.entries({reformairpf:estudioFiscal,recesiones:e
     programas.push({codigo:id+" "+config,archivos,filas:[vector]});
   }
 }
+for(const k of costes){
+  programas.push({codigo:"Validación Sahm "+k,archivos:replicaValidacion(k),filas:[comparar(k).vector]});
+}
 for(const idioma of ["R","py"]){
   const r=idioma==="R";
   const codigo=programas.map(({archivos})=>r?"local({\n"+archivos.R+"\n})":"exec("+JSON.stringify(archivos.py)+",{})").join("\n");
   const salida=execFileSync(r?"Rscript":"python3",r?["--vanilla","-"]:["-"],{input:codigo,encoding:"utf8",maxBuffer:8e6}).trim().split("\n");
   for(const {codigo,filas} of programas){
-    assert.match(salida.shift(),/^(grupo |variacion_MEUR |VP )/);
+    assert.match(salida.shift(),/^(grupo |variacion_MEUR |VP |h nivel )/);
     for(const esperada of filas){
       const leida=salida.shift().trim().split(/\s+/).map(Number);
       assert.equal(leida.length,esperada.length,codigo);
@@ -33,5 +37,5 @@ for(const idioma of ["R","py"]){
     }
   }
   assert.equal(salida.length,0);
-  console.log(idioma+" · "+(programas.length-6)+" configuraciones de laboratorio y "+n+" simulaciones de las seis fichas contrastadas.");
+  console.log(idioma+" · "+(programas.length-6-costes.length)+" configuraciones de laboratorio y "+n+" simulaciones de las seis fichas y "+costes.length+" validaciones de Sahm contrastadas.");
 }

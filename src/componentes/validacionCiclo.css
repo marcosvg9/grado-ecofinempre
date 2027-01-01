@@ -1,0 +1,29 @@
+.pruebaCiclo .tramosCiclo{margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;list-style:none}
+.tramosCiclo li{display:grid;gap:4px;background:#edf5f1;color:#214c42;padding:14px;border-top:3px solid #347962;font-size:15px}
+.tramosCiclo li[data-abierto=false]{background:#fff4e5;color:#75421e;border-color:#ad6023}
+.pruebaCiclo fieldset{margin:22px 0 0;padding:0;min-width:0;border:none}
+.pruebaCiclo legend,.mesSahm label{font-weight:600}
+.pesosCiclo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.pesosCiclo button,.saltosSahm .botonMini{background:white;border:1px solid #90ab9f;color:var(--bosque);font:600 15px var(--sans);min-height:44px;border-radius:9px;padding:8px;cursor:pointer}
+.pruebaCiclo button[aria-pressed=true]{background:var(--bosque);color:white;border-color:var(--bosque)}
+.pruebaCiclo button:focus-visible{outline:3px solid #ad6023;outline-offset:2px}
+.elegidaCiclo,.mesSahm{border:1px solid #c9ded6;border-radius:14px;background:#f5faf7;padding:18px;margin:18px 0;color:#163e34}
+.elegidaCiclo p{margin:6px 0}
+.pruebaCiclo .mesSahm h3{margin-top:0}
+.saltosSahm,.extremosSahm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}
+.mesSahm input{display:block;width:100%;margin:12px 0 0;accent-color:#176d60}
+.extremosSahm{margin:0 0 15px;justify-content:space-between}
+.parSahm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.parSahm>div{background:white;border-top:3px solid #176d60;padding:12px;display:grid;gap:5px}
+.parSahm>div+div{border-color:#a14b1c}
+.parSahm strong{font:400 26px var(--serif)}
+.pruebaCiclo>small{display:block;margin-top:18px;color:var(--tinta2)}
+@media(max-width:600px){
+ .pruebaCiclo .tramosCiclo{grid-template-columns:1fr}
+ .tramosCiclo li{grid-template-columns:auto 1fr;gap:12px;padding:10px;border-top:0;border-left:3px solid #347962}
+ .pesosCiclo{grid-template-columns:repeat(2,1fr)}
+ .mesSahm{padding:10px}
+ .parSahm>div{padding:8px}
+ .parSahm strong{font-size:21px}
+ .parSahm small{font-size:13px}
+}

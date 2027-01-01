@@ -100,3 +100,7 @@ Se prioriza la formación fuera de la contabilidad nacional trimestral. Las prá
 - [x] Dos de fiscalidad (microsimulación de IRPF y tipos marginales efectivos) y un laboratorio de reforma fiscal.
 - [x] Dos de análisis de datos (aprendizaje no supervisado y rupturas estructurales) y un laboratorio de detección de recesiones con indicadores mensuales.
 - [x] Dos de tablas input-output (huella de carbono y disrupciones de suministro) con tablas anuales y cuentas ambientales.
+
+## Detección de recesiones
+
+- [x] Selección de la regla antes de 2020, prueba separada hasta 2024 y contraste de Sahm con paro revisado y en tiempo real. Cuatro criterios de coste, exploración de los 216 meses, informe y réplicas en R y Python.

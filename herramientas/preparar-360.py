@@ -8,15 +8,15 @@ base = Path(sys.argv[1])
 destino = Path(__file__).resolve().parents[1] / "src/avanzado"
 # https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE (sustituir el identificador)
 series = []
-for nombre in ("UNRATE", "INDPRO", "USREC"):
+for nombre in ("UNRATE", "INDPRO", "USREC", "SAHMCURRENT", "SAHMREALTIME"):
     with (base / (nombre+".csv")).open() as f:
         series.append({r["observation_date"][:7]: r[nombre] for r in csv.DictReader(f)})
-filas = ["mes,paro,industria,recesion"]
+filas = ["mes,paro,industria,recesion,sahm_revisada,sahm_tiempo_real"]
 for y in range(1989, 2025):
     for m in range(1,13):
         mes = f"{y}-{m:02}"
         valores = [s[mes] for s in series]
-        assert float(valores[1]) > 0 and valores[2] in ("0","1")
+        assert all(valores) and float(valores[1]) > 0 and valores[2] in ("0","1")
         filas.append(",".join([mes]+valores))
 (destino/"cicloUSA.js").write_text("export default `"+"\n".join(filas)+"`;\n")
 

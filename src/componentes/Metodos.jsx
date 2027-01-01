@@ -7,6 +7,8 @@ import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
+import ValidacionCiclo from "./ValidacionCiclo.jsx";
+import {comparar,tablasComparacion,metodoComparacion} from "../avanzado/validacionCiclo.js";
 
 const estadosMes=["Expansión sin aviso","Recesión omitida","Falsa alarma","Recesión detectada"];
 function CalendarioCiclo({filas,indice,seleccionar}){
@@ -123,8 +125,14 @@ export default function Metodos({id,Tabla,borradores,redactar}){
   const r=React.useMemo(()=>preparar[id](codigo.split("|").map(Number)),[id,codigo]);
   const marcas=leer("lista")||"0000",notas=[0,1,2].map(i=>leer("nota"+i));
   const [incluir,incluirNotas]=React.useState(false);
-  const archivo=React.useMemo(()=>informe(id,codigo.split("|").map(Number),r,incluir?notas:[]),
-    [id,codigo,r,incluir,...notas]);
+  const [coste,abierto]=(leer("prueba")||"2|0").split("|").map(Number);
+  const contraste=React.useMemo(()=>id==="recesiones"?comparar(coste):null,[id,coste]);
+  const archivo=React.useMemo(()=>{
+    const anexo=contraste&&abierto?{...r,
+      datos:[...r.datos,...tablasComparacion(contraste)],
+      metodo:[...r.metodo,"Caso guiado independiente. Cada omisión cuesta "+coste+" puntos. La regla de menor coste previo usa cambios a "+contraste.regla[0]+" meses, umbral "+fmt((contraste.regla[1]-1)/2,1)+" y persistencia de "+contraste.regla[2]+" meses.",...metodoComparacion]}:r;
+    return informe(id,codigo.split("|").map(Number),anexo,incluir?notas:[]);
+  },[id,codigo,r,incluir,...notas,contraste,abierto,coste]);
   function cambiar(v){
     if(codigo===v)return;
     poner("modelo",v);
@@ -142,8 +150,9 @@ export default function Metodos({id,Tabla,borradores,redactar}){
     <p className="invPregunta">{c.texto}</p>
     <p>{r.fuente}</p>
     <nav className="invEnlaces" aria-label="Fuentes del estudio">{r.links.map(([t,u])=><a target="_blank" rel="noreferrer" key={t} href={u}>{t} ↗</a>)}</nav>
+    {contraste&&<ValidacionCiclo r={contraste} Tabla={Tabla} abierto={!!abierto} guardar={(k,v)=>poner("prueba",k+"|"+Number(v))}/>}
     <section className="mmPapel">
-      <p className="selloCampus">01 · Diseña el contraste</p>
+      <p className="selloCampus">{contraste?"01 · Simulador libre":"01 · Diseña el contraste"}</p>
       <h2>{id==="fabrica"?"Organiza la producción":"¿Qué información vas a utilizar?"}</h2>
       <p>{r.contexto}</p>
       <details><summary>Escribe tu hipótesis antes de calcular</summary>{nota(0,"Hipótesis",r.hipotesis)}</details>
@@ -191,6 +200,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       {nota(2,"Sensibilidad",r.reto)}
       <p><b>Autoevaluación · {marcas.split("1").length-1} de 4 criterios</b></p>
       {rubrica.map((t,i)=><label key={t} className="invCheck"><input type="checkbox" checked={marcas[i]==="1"} onChange={e=>poner("lista",marcas.slice(0,i)+(e.target.checked?"1":"0")+marcas.slice(i+1))}/>{t}</label>)}
+      {contraste&&<p>{abierto?"El anexo del informe incluye los resultados del caso guiado.":"Para incluir el caso guiado en el informe abre antes la prueba 2020–2024."}</p>}
       <p>El informe HTML incluye el escenario, el gráfico de barras, la interpretación y las tablas. Puedes imprimirlo o guardarlo como PDF desde el navegador.</p>
       <label className="invCheck"><input type="checkbox" checked={incluir} onChange={e=>incluirNotas(e.target.checked)}/>Incluir mis notas en el informe local</label>
       <a className="invBoton" download={"informe-"+id+".html"} href={"data:text/html;charset=utf-8,"+encodeURIComponent(archivo)}>Descargar informe ↓</a>

@@ -9,8 +9,8 @@ export const fuentesCiclo=[
   ["Zeileis et al. · strucchange","https://www.jstatsoft.org/article/view/v007i02","Contrastes de estabilidad, cambios desconocidos y seguimiento."]
 ];
 export const meses=csv.split("\n").slice(1).map(f=>{
-  const [mes,u,i,y]=f.split(",");
-  return {mes,u:+u,i:+i,y:+y};
+  const [mes,u,i,y,revisada,original]=f.split(",");
+  return {mes,u:+u,i:+i,y:+y,revisada:+revisada,original:+original};
 });
 const par=fn=>[fn(0),fn(1)];
 const distancia=(x,y)=>suma(par(i=>(x[i]-y[i])**2));
@@ -34,8 +34,8 @@ export function entrenar(lag,serie=meses){
   const resultado=z.map((x,j)=>({...serie[j+12],z:x,puntuacion:(distancia(x,c[0])-distancia(x,c[1]))/separacion}));
   return {c,mu,sd,resultado};
 }
-export function evaluar([lag,nivel,persistencia,desde]){
-  const {c,mu,sd,resultado}=entrenar(lag);
+export function evaluar([lag,nivel,persistencia,desde],ajuste=entrenar(lag)){
+  const {c,mu,sd,resultado}=ajuste;
   const umbral=(nivel-1)/2;
   const filas=resultado.map(({mes,y,puntuacion},i)=>{
     const alarma=+(puntuacion>umbral&&(persistencia===1||resultado[i-1]?.puntuacion>umbral));
@@ -57,14 +57,11 @@ export const ventanas=[2007,2018,2020].map(y=>{
   const mejor=cortes.reduce((a,b)=>a.residuos<=b.residuos?a:b);
   return {y,tramo,cortes,total,mejor};
 });
-export function replicaCiclo([lag,nivel,persistencia,desde],ficha=0){
-  const cab=["VP FP FN VN centro0_paro centro0_ind centro1_paro centro1_ind","grupo nivel VP FP","grupo corte antes despues"][ficha];
-  return programa("FRED · BLS, Board of Governors y NBER · UNRATE, INDPRO y USREC mensuales, 1989–2024",csv,cab,
-`from statistics import mean
+export const pythonCiclo=`from statistics import mean
 filas = list(datos)
 u = [float(f[1]) for f in filas]
 ind = [float(f[2]) for f in filas]
-def evaluar(lag,nivel,persistencia,desde):
+def evaluar(lag,nivel,persistencia,desde,mensual=False):
     X = [(u[i]-u[i-lag],100*(1-ind[i]/ind[i-lag])) for i in range(12,len(u))]
     mu = [mean(z) for z in zip(*X[:204])]
     sd = [mean((x[j]-mu[j])**2 for x in X[:204])**.5 for j in range(2)]
@@ -79,21 +76,18 @@ def evaluar(lag,nivel,persistencia,desde):
         c = nuevos
     a,b = sorted(c,key=sum)
     m = [0]*4
+    avisos = []
     anterior = False
     for f,z in zip(filas[12:],Z):
         supera = (d(z,a)-d(z,b))/(2*d(a,b)**.5) > (nivel-1)/2
         aviso = supera and (persistencia==1 or anterior)
         if int(f[0][:4])>=desde: m[3-2*aviso-int(f[3])] += 1
+        avisos.append(int(aviso))
         anterior = supera
+    if mensual: return avisos
     return m+list(a)+list(b)
-${ficha===1?`for g,lag in enumerate([1,3,6]):
-    for k in range(7): print(g,k,*evaluar(lag,1+(k-2)/2,1,2007)[:2])`:ficha===2?`for g,y in enumerate([2007,2018,2020]):
-    a = [v for f,v in zip(filas,u) if y<=int(f[0][:4])<y+4]
-    def sc(x): return sum((v-mean(x))**2 for v in x)
-    cortes = range(6,43)
-    mejor = min(cortes,key=lambda k:sc(a[:k])+sc(a[k:]))
-    for k in cortes: print(g,k,mean(a[:k]),mean(a[k:]))`:`print(*evaluar(${[lag,nivel,persistencia,desde]}))`}`,
-`evaluar <- function(lag,nivel,persistencia,desde){
+`;
+export const rCiclo=`evaluar <- function(lag,nivel,persistencia,desde,mensual=FALSE){
   i <- 13:nrow(d)
   x <- cbind(d$paro[i]-d$paro[i-lag],100*(1-d$industria[i]/d$industria[i-lag]))
   a <- x[1:204,]
@@ -104,10 +98,22 @@ ${ficha===1?`for g,lag in enumerate([1,3,6]):
   s <- drop(sweep(z,2,colMeans(cc)) %*% dir)/sqrt(sum(dir^2))
   supera <- s>(nivel-1)/2
   aviso <- supera & (persistencia==1 | c(FALSE,head(supera,-1)))
+  if(mensual) return(as.integer(aviso))
   idx <- d$mes[i]>=paste0(desde,"-01")
   c(tabulate((4-2*aviso-d$recesion[i])[idx],4),as.vector(t(cc)))
 }
-${ficha===1?`for(g in 0:2) for(k in 0:6)
+`;
+export function replicaCiclo([lag,nivel,persistencia,desde],ficha=0){
+  const cab=["VP FP FN VN centro0_paro centro0_ind centro1_paro centro1_ind","grupo nivel VP FP","grupo corte antes despues"][ficha];
+  return programa("FRED · BLS, Board of Governors, NBER y Claudia Sahm · UNRATE, INDPRO, USREC, SAHMCURRENT y SAHMREALTIME",csv,cab,
+`${pythonCiclo}${ficha===1?`for g,lag in enumerate([1,3,6]):
+    for k in range(7): print(g,k,*evaluar(lag,1+(k-2)/2,1,2007)[:2])`:ficha===2?`for g,y in enumerate([2007,2018,2020]):
+    a = [v for f,v in zip(filas,u) if y<=int(f[0][:4])<y+4]
+    def sc(x): return sum((v-mean(x))**2 for v in x)
+    cortes = range(6,43)
+    mejor = min(cortes,key=lambda k:sc(a[:k])+sc(a[k:]))
+    for k in cortes: print(g,k,mean(a[:k]),mean(a[k:]))`:`print(*evaluar(${[lag,nivel,persistencia,desde]}))`}`,
+`${rCiclo}${ficha===1?`for(g in 0:2) for(k in 0:6)
   cat(g,k,evaluar(c(1,3,6)[g+1],1+(k-2)/2,1,2007)[1:2],"\\n")`:ficha===2?`for(g in 0:2){
   y <- c(2007,2018,2020)[g+1]
   a <- d$paro[as.numeric(substr(d$mes,1,4)) %in% (y:(y+3))]
@@ -130,8 +136,10 @@ export function estudioCiclo(config){
   });
   return {
     clasificacion:filas,vector:[...matriz,...c.flat()],fuente:"Estados Unidos · 1989–2024. Series mensuales de FRED. Paro del BLS y producción industrial de la Reserva Federal, con ajuste estacional. Cronología USREC basada en el NBER.",
-    links:fuentesCiclo.slice(0,4).map(f=>f.slice(0,2)),
-    contexto:"Entrena dos grupos con los 204 meses de 1990 a 2006. La cronología solo se abre al evaluar. Modifica el horizonte del cambio, el umbral y la confirmación. ¿Aceptarías dos falsas alarmas para recuperar un mes omitido?",
+    links:[...fuentesCiclo.slice(0,4).map(f=>f.slice(0,2)),
+      ["Sahm · Serie revisada","https://fred.stlouisfed.org/series/SAHMCURRENT"],
+      ["Sahm · Tiempo real","https://fred.stlouisfed.org/series/SAHMREALTIME"]],
+    contexto:"Entrena dos grupos con los 204 meses de 1990 a 2006. La cronología solo interviene al evaluar las reglas. Modifica el horizonte del cambio, el umbral y la confirmación. ¿Aceptarías dos falsas alarmas para recuperar un mes omitido?",
     hipotesis:"¿Qué pasará en una recesión de dos meses si exiges confirmación?",
     cifras:[["Meses detectados",vp+" de "+(vp+fn)],["Falsas alarmas",String(fp)],["Sensibilidad",pct(vp,vp+fn)],["Precisión de las alertas",pct(vp,vp+fp)]],
     leyenda:"Coste de dos reglas · cada omisión vale dos falsas alarmas",
@@ -153,7 +161,7 @@ export function estudioCiclo(config){
       "Salida de los programas en orden VP, FP, FN, VN y dos pares de coordenadas. USREC marca desde el mes siguiente al pico hasta el valle, ambos incluidos. El coste 2 a 1 es un supuesto del ejercicio."],
     csv:"mes,distancia,aviso,usrec\n"+filas.map(f=>f.join(",")).join("\n"),nombreCSV:"clasificacion-mensual.csv",textoCSV:"Descargar la clasificación por mes",archivos:replicaCiclo(config),
     preguntas:[["¿Cuántos meses recesivos quedan sin aviso?",fn,"Localiza la fila sin aviso y la columna de recesión."],["¿Cuántos puntos cuesta tu regla?",fp+2*fn,"Suma falsas alarmas y dos veces las omisiones."]],
-    reto:"Fija en R o Python una regla con los años anteriores a 2020 y explica qué perderías al escogerla después de ver la pandemia. Calcula el coste si una omisión valiera cinco puntos.",
+    reto:"Compara la primera señal de Sahm con ambas ediciones. Explica por qué el coste de clasificar meses puede penalizar una regla diseñada para detectar el comienzo de un episodio.",
     siguiente:["#/ficha/22.13","Reconstruir los centros"],otro:["#/ficha/23.13","Localizar un cambio de media"]
   };
 }
