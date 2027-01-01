@@ -131,4 +131,7 @@ import {estudioDuracion} from "./estudioDuracion.js";
 import {estudioFabrica} from "./fabrica.js";
 import {estudioFiscal} from "./avanzado/fiscalidad.js";
 import {estudioCiclo} from "./avanzado/ciclo.js";
-export const preparar={reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};
+import {estudioFusion} from "./avanzado/fusiones.js";
+import {estudioBvar} from "./avanzado/bvar.js";
+import {estudioCurva} from "./avanzado/curva.js";
+export const preparar={fusiones:estudioFusion,bvar:estudioBvar,curva:estudioCurva,reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};

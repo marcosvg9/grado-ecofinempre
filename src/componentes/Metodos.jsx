@@ -36,13 +36,17 @@ function CalendarioCiclo({filas,indice,seleccionar}){
 function Perfil({r}){
   const [indice,seleccionar]=React.useState(r.indiceInicial??0);
   const fila=r.perfil[indice];
-  const escala=Math.max(.001,...r.perfil.flatMap(f=>f.slice(1).map(Math.abs)));
+  const escala=Math.max(.001,...r.perfil.flatMap(f=>f.slice(1).map(Math.abs)),...(r.banda||[]).flat().map(Math.abs));
+  const borde=j=>r.banda.map((f,i)=>x(i)+","+y(f[j]));
   const x=i=>14+612*i/(r.perfil.length-1);
   const y=v=>107-91*v/escala;
   return <figure className="mtPerfil">
     <figcaption>{r.eje}</figcaption>
     <svg viewBox="0 0 640 214" aria-hidden="true">
+      {r.recesion?.map((v,i)=>v?<rect key={i} x={x(i)-306/(r.perfil.length-1)} y="8" width={612/(r.perfil.length-1)} height="198" fill="#e1d3c4"/>:null)}
+      {r.banda&&<polygon points={[...borde(0),...borde(1).reverse()].join(" ")} fill="#f3d9bd"/>}
       <path d="M14 107H626" stroke="#79918e"/>
+      {r.corte!=null&&<path d={"M14 "+y(r.corte)+"H626"} stroke="#42445b" strokeWidth="2" strokeDasharray="3 4"/>}
       <path d={"M"+x(indice)+" 8v198"} stroke="#79918e" strokeDasharray="4 4"/>
       {r.etiquetas.map((t,j)=><g key={t} stroke={j?"#a14b1c":"#00685d"}>
         <polyline strokeWidth="3" strokeDasharray={j?"7 4":undefined} fill="none" points={r.perfil.map((f,i)=>x(i)+","+y(f[j+1])).join(" ")}/>
@@ -54,6 +58,8 @@ function Perfil({r}){
     </label>
     <div><small>{r.perfil[0][0]}</small><small>{r.perfil.at(-1)[0]}</small></div>
     <output>{r.etiquetas.map((t,i)=><span key={t}>{t} · <b>{fmt(fila[i+1],3)}</b></span>)}</output>
+    {r.banda&&<p role="status">Banda predictiva del 95 % en naranja claro · {fmt(r.banda[indice][0],3)} a {fmt(r.banda[indice][1],3)} · {fila[1]>=r.banda[indice][0]&&fila[1]<=r.banda[indice][1]?"Dentro":"Fuera"}</p>}
+    {r.recesion&&<p role="status">Fondo sombreado en meses objetivo de recesión · Umbral punteado de {r.corte} pb<br/>{fila[0]} · {r.recesion[indice]?"Recesión":"Expansión"} · {r.etiquetas.map((t,j)=>t+" ("+(fila[j+1]<r.corte?"aviso":"sin aviso")+")").join(" · ")}</p>}
     {r.clasificacion&&<CalendarioCiclo filas={r.clasificacion} indice={indice} seleccionar={seleccionar}/>}
   </figure>;
 }
@@ -177,7 +183,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&id!=="recesiones"&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
+      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&!["recesiones","curva","fusiones"].includes(id)&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>

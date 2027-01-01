@@ -59,6 +59,25 @@ export const opciones={
     ["Umbral de la señal",{0:"−0,5",1:"0",2:"+0,5"}],
     ["Persistencia mínima",{1:"1 mes",2:"2 meses"}],
     ["Evaluación",{2007:"2007–2024",2018:"2018–2024"}]
+  ]},
+  fusiones:{titulo:"Demanda, poder de mercado y fusiones",tipo:"Organización industrial",texto:"Estima la demanda de helado y simula una fusión entre competidores. ¿Qué ahorro de costes evita que el precio suba?",muestra:"Ecdat · 30 observaciones",base:[4,20,1],campos:[
+    ["Empresas antes de fusionarse",{"3":"3 empresas","4":"4 empresas","6":"6 empresas","8":"8 empresas"}],
+    ["Ahorro de coste marginal",{"0":"0 %","10":"10 %","20":"20 %","30":"30 %","40":"40 %","50":"50 %","75":"75 %"}],
+    ["Estimación de demanda",{"0":"Solo precio","1":"Precio, renta y temperatura"}]
+  ]},
+  bvar:{titulo:"Predicción con un VAR bayesiano",tipo:"Econometría bayesiana",texto:"Pronostica el paro y la producción industrial mes a mes. Examina la distribución posterior y comprueba la cobertura de las bandas predictivas.",muestra:"FRED · 1989–2024",base:[2020,120,10,0,0],campos:[
+    ["Año de evaluación",{"2008":"2008","2020":"2020","2024":"2024"}],
+    ["Ventana móvil",{"60":"5 años","120":"10 años","180":"15 años"}],
+    ["Precisión previa λ",{"1":"1 · baja","10":"10 · media","100":"100 · alta"}],
+    ["Media previa del retardo propio",{"0":"0","50":"0,5"}],
+    ["Variable evaluada",{"0":"Cambio del paro","1":"Crecimiento industrial"}]
+  ]},
+  curva:{titulo:"Curva de tipos y alertas de recesión",tipo:"Economía financiera",texto:"Separa la prima por plazo del rendimiento a diez años. Mide las falsas alarmas y el coste de pasar por alto una recesión.",muestra:"FRED · 1990–2024",base:[12,3,25,1992,5],campos:[
+    ["Horizonte",{"6":"6 meses","12":"12 meses","18":"18 meses"}],
+    ["Tramo corto",{"2":"2 años","3":"3 meses"}],
+    ["Umbral de alerta",{"0":"−25 pb","25":"0 pb","50":"+25 pb"}],
+    ["Meses evaluados",{"1992":"1992–2024","2000":"2000–2024","2010":"2010–2024"}],
+    ["Coste de una omisión",{"1":"1 punto","5":"5 puntos","10":"10 puntos"}]
   ]}
 };
 export function validaMetodos(id,s){

@@ -24,7 +24,8 @@
     "contrastar:laboral": "node herramientas/contrastar-laboral.mjs",
     "contrastar:banca": "node herramientas/contrastar-banca.mjs",
     "contrastar:360": "node herramientas/contrastar-360.mjs",
-    "contrastar:regimenes": "node herramientas/contrastar-regimenes.mjs"
+    "contrastar:regimenes": "node herramientas/contrastar-regimenes.mjs",
+    "contrastar:tres": "node herramientas/contrastar-tres.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

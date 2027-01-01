@@ -1,6 +1,6 @@
 # Hoja de ruta del grado
 
-Actualización del 31 de diciembre de 2026. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
+Actualización del 1 de enero de 2027. La primera temporada recorre las seis prioridades con un caso de Contabilidad Nacional. Las siguientes entregas ampliarán la cobertura por materias. Requisito permanente para todas las entregas: la aplicación debe funcionar sin servicios de IA de pago. Mantener el cálculo y la evaluación en el navegador, los audios pregrabados y el acceso sin claves. Las consultas estadísticas son opcionales.
 
 ## Prioridades de continuidad del aprendizaje
 
@@ -105,3 +105,10 @@ Se prioriza la formación fuera de la contabilidad nacional trimestral. Las prá
 
 - [x] Selección de la regla antes de 2020, prueba separada hasta 2024 y contraste de Sahm con paro revisado y en tiempo real. Cuatro criterios de coste, exploración de los 216 meses, informe y réplicas en R y Python.
 - [x] Comparación mensual de Markov, logit y probit. Filtro secuencial, umbrales por modelo, Brier, detección por episodio, ejercicio de transición y código reproducible.
+## Tres estudios aplicados · enero de 2027
+
+- [x] Organización industrial. Demanda de helado, equilibrio de Cournot, fusión con ahorro de costes y reparto de excedentes.
+- [x] Econometría bayesiana. BVAR conjugado, ventanas móviles e intervalos para parámetros y predicciones.
+- [x] Economía financiera. Curva del Tesoro, prima por plazo y alertas de recesión a 6, 12 y 18 meses.
+
+Ejecutar `npm run contrastar:tres` para cotejar los 326 escenarios con R base y Python 3.
