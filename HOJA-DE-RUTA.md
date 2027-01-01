@@ -129,3 +129,9 @@ Ejecutar `npm run contrastar:tres` para cotejar los 326 escenarios con R base y 
 - [x] Muestra histórica de gasto de 23.972 hogares. Curva de Lorenz, S80/S20, descomposición de Theil y simulación de redistribución.
 
 El comando `npm run contrastar:territorio` verifica los 38 escenarios en R base y Python 3 contra los cálculos del navegador. Los datos públicos se incluyen en las réplicas. El script `herramientas/datos-investigacion.R` documenta su extracción.
+
+## Entorno estadístico · primera entrega
+
+- [x] Mesa de análisis con tres bases públicas, ecuaciones MCO, transformaciones, retardos y reserva final de evaluación.
+- [x] Comparación persistente con A, errores estándar clásicos y HC1, Durbin–Watson, gráficos, CSV de residuos y exportación de código en Python 3 y R base. Los cálculos de la web se realizan en JavaScript local.
+- [x] Contraste reproducible de 37 especificaciones con `npm run contrastar:mesa`.

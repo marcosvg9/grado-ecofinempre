@@ -7,6 +7,8 @@ import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
+import {camposMesa} from "../disenoEstadistico.js";
+import {GuardarMesa,GraficoMesa} from "./MesaEstadistica.jsx";
 import GraficoTerritorio from "./GraficoTerritorio.jsx";
 import Estructural from "./Estructural.jsx";
 import ImpulsoMonetario from "./ImpulsoMonetario.jsx";
@@ -133,7 +135,9 @@ export default function Metodos({id,Tabla,borradores,redactar}){
   const leer=k=>borradores[pref+k]||"",poner=(k,v)=>redactar(pref+k,v);
   const codigo=validaMetodos(id,leer("modelo"))?leer("modelo"):c.base.join("|");
   const config=codigo.split("|").map(Number);
-  const r=React.useMemo(()=>preparar[id](codigo.split("|").map(Number)),[id,codigo]);
+  const ref=id==="mesa"&&validaMetodos(id,leer("referencia"))?leer("referencia"):"";
+  const r=React.useMemo(()=>preparar[id](codigo.split("|").map(Number),ref?ref.split("|").map(Number):undefined),[id,codigo,ref]);
+  const campos=r.mesa?camposMesa(config):c.campos;
   const marcas=leer("lista")||"0000",notas=[0,1,2].map(i=>leer("nota"+i));
   const [incluir,incluirNotas]=React.useState(false);
   const [coste,abierto]=(leer("prueba")||"2|0").split("|").map(Number);
@@ -176,10 +180,11 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       <h2>{id==="fabrica"?"Organiza la producción":"¿Qué información vas a utilizar?"}</h2>
       <p>{r.contexto}</p>
       <details><summary>Escribe tu hipótesis antes de calcular</summary>{nota(0,"Hipótesis",r.hipotesis)}</details>
-      <div className="invAjustes">{c.campos.map(([t,o],i)=><label key={t}>{t}
-        <select value={config[i]} onChange={e=>cambiar(config.map((v,j)=>j===i?+e.target.value:v).join("|"))}>
+      <div className="invAjustes">{campos.map(([t,o],i)=><label key={t}>{t}
+        <select disabled={!!r.mesa&&config[4]===0&&(i===3||i===5)} value={config[i]} onChange={e=>cambiar(config.map((v,j)=>j===i?+e.target.value:v).join("|"))}>
           {Object.entries(o).map(([v,s])=><option key={v} value={v}>{s}</option>)}
         </select></label>)}</div>
+      {r.mesa&&<GuardarMesa {...{r,config,cambiar}} guardar={v=>poner("referencia",v)}/>}
       <button className="boton" disabled={codigo===c.base.join("|")} onClick={()=>cambiar(c.base.join("|"))}>Restaurar escenario inicial</button>
       <p><small>Al cambiar de escenario se conservan las notas y se reinician los cálculos del cuaderno y la autoevaluación.</small></p>
       <div className="invCifras" role="status">{r.cifras.map(([t,x])=><div key={t}><small>{t}</small><strong>{x}</strong></div>)}</div>
@@ -195,7 +200,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       <h2>{r.detalle}</h2>
       {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
       {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
-      {r.graficoES?<GraficoTerritorio key={codigo} r={r}/>:id==="estructural"?<Estructural {...{r,config,cambiar}}/>:id==="monetario"?<ImpulsoMonetario {...{r,config,cambiar}}/>:r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
+      {r.mesa?<GraficoMesa key={codigo} r={r}/>:r.graficoES?<GraficoTerritorio key={codigo} r={r}/>:id==="estructural"?<Estructural {...{r,config,cambiar}}/>:id==="monetario"?<ImpulsoMonetario {...{r,config,cambiar}}/>:r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
       {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}

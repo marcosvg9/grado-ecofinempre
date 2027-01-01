@@ -1,0 +1,11 @@
+.mesGuardado,.mesGrafico{padding:clamp(12px,3vw,24px);background:#eff6f2;color:#143f36;border:1px solid #cae0d6;border-radius:16px;margin:20px auto;overflow-wrap:anywhere}
+.mesGuardado small,.mesGuardado strong,.mesGrafico figcaption{display:block;font-weight:650;margin-bottom:12px}
+.mesGuardado strong{font:600 16px/1.65 var(--mono)}
+.mesGuardado>div,.mesGrafico>div,.mesGrafico output{display:flex;flex-wrap:wrap;gap:10px}
+.mesGuardado .boton:disabled{opacity:.55}
+.mesGrafico button{border:1px solid #397668;background:white;color:#1b5446;border-radius:22px;padding:9px 16px;cursor:pointer;font-size:15px}
+.mesGrafico button[aria-pressed=true]{color:white;background:#16534b}
+.mesGrafico svg,.mesGrafico input{display:block;width:100%;margin:12px auto;accent-color:#176d60}
+.mesGrafico output{justify-content:space-between;font-size:15px}
+.mesGrafico output span{padding:5px 0}
+@media(max-width:500px){.mesGrafico button{padding:9px 12px}.mesGuardado strong{font-size:14px}}

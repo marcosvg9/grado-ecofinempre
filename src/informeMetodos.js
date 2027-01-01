@@ -1,3 +1,4 @@
+import {camposMesa} from "./disenoEstadistico.js";
 import {opciones} from "./opcionesMetodos.js";
 import {fmt} from "./practica.js";
 
@@ -17,7 +18,7 @@ caption{font-weight:bold}aside{padding:1em;border-left:3px solid #b47529}p{white
 i{display:inline-block;border-bottom:10px solid #206859}tr,aside{break-inside:avoid}h2,caption{break-after:avoid}
 @media print{body{font-size:10pt;margin:0}table{font-size:8pt}}@media screen{section{overflow:auto}}</style>
 <body><header>Máster e investigación · ${esc(c.tipo)}</header><h1>${esc(c.titulo)}</h1>
-${parrafos([r.fuente,r.contexto,c.campos.map(([t,o],i)=>t+" · "+o[config[i]]).join("\n")])}
+${parrafos([r.fuente,r.contexto,(id==="mesa"?camposMesa(config):c.campos).map(([t,o],i)=>t+" · "+o[config[i]]).join("\n")])}
 <h2>${esc(r.leyenda)}</h2>
 ${r.barras.map(([t,x])=>'<div>'+esc(t)+' · '+fmt(x,r.decimalesBarras??3)+' '+esc(r.unidad)+'<br><i style="width:'+100*x/max+'%"></i></div>').join("")}
 ${parrafos([r.lectura,...r.cifras.map(v=>v.join(" · "))])}

@@ -137,4 +137,5 @@ import {estudioCurva} from "./avanzado/curva.js";
 import {estudioMonetario} from "./avanzado/monetario.js";
 import {estudioEstructural} from "./avanzado/estructural.js";
 import {estudiosTerritorio} from "./avanzado/territorio.js";
-export const preparar={...estudiosTerritorio,estructural:estudioEstructural,monetario:estudioMonetario,fusiones:estudioFusion,bvar:estudioBvar,curva:estudioCurva,reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};
+import {estudioMesa} from "./avanzado/mesaEstadistica.js";
+export const preparar={mesa:estudioMesa,...estudiosTerritorio,estructural:estudioEstructural,monetario:estudioMonetario,fusiones:estudioFusion,bvar:estudioBvar,curva:estudioCurva,reformairpf:estudioFiscal,recesiones:estudioCiclo,banca:estudioBanca,duracion:estudioDuracion,fabrica:estudioFabrica,metodos:ensayo,revisiones:ediciones,turismo,conjunto:estudioConjunto};

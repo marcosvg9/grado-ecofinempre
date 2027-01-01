@@ -1,3 +1,4 @@
+import {mesa} from "./disenoEstadistico.js";
 const sectores=["A · Agricultura","B–E · Industria","F · Construcción","G–I · Comercio, transporte y hostelería","J · Información","K · Finanzas","L · Inmobiliarias","M–N · Profesionales y auxiliares","O–Q · AAPP, educación y sanidad","R–T · Otros servicios"];
 export const opciones={
   metodos:{titulo:"¿Qué método recupera mejor el trimestre?",tipo:"Benchmarking · CNTR",texto:"Oculta la remuneración trimestral. Compara tres métodos, cambia el orden del ajuste y cierra las diez ramas.",muestra:"52 trimestres",base:[3,90,0,0],campos:[
@@ -108,7 +109,8 @@ export const opciones={
     ["Escala de equivalencia",["Gasto del hogar","Por raíz del tamaño","Por persona"]],
     ["Fracción que se reparte",{0:"0 %",10:"10 %",25:"25 %"}],
     ["Descomposición",["Tamaño del municipio","Miembros del hogar"]]
-  ]}
+  ]},
+  mesa
 };
 export function validaMetodos(id,s){
   return typeof s==="string"&&Object.hasOwn(opciones,id)&&s.split("|").length===opciones[id].campos.length&&
