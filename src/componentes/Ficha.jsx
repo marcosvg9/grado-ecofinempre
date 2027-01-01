@@ -1,3 +1,4 @@
+import {useLector,GuiaLectura} from "./Lector.jsx";
 import {puntosDePartida} from "../datos/puntoPartida.js";
 import {temasPorCodigo} from "../conexiones.js";
 import {episodios} from "../multimedia.js";
@@ -28,14 +29,9 @@ function PuntoPartida({codigo}){
   </details>;
 }
 
-export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
-  const [foco,cambiarFoco]=React.useState(false);
-  React.useEffect(()=>{
-    if(!foco)return;
-    const salir=e=>{if(e.key==="Escape"&&!e.defaultPrevented)cambiarFoco(false);};
-    window.addEventListener("keydown",salir);
-    return ()=>window.removeEventListener("keydown",salir);
-  },[foco]);
+export default function Ficha({ ficha, guardarEnBiblioteca, casosGuardados, anotarCaso, practicar, registrarTest, refuerzo, estudiados, borradores, redactar, sinGuardar, rutaPersonal, estudiado, alternar, volver, siguiente, irA }) {
+  const lector=useLector(ficha);
+  const {foco,modo,marca}=lector;
   const talleres=TALLERES.filter(t=>t.fichas.includes(ficha.codigo));
   const arlanza=ETAPAS.some(e=>e.fichas.includes(ficha.codigo));
   const volverRuta=rutaPersonal?.tramos.some(tramo=>tramo.includes(ficha.codigo));
@@ -55,7 +51,7 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
   const simulacion=posicion("escenarioCuentas","sensibilidad","replica");
   const evaluar=posicion("preguntas","test");
   return (
-    <div className="envoltorio estrecho lecturaCampus" data-foco={foco}>
+    <div className="envoltorio estrecho lecturaCampus" data-foco={foco} {...lector.props}>
       <div className="metaFicha">
         <span>Ficha {ficha.codigo}</span>
         <span>·</span>
@@ -75,22 +71,20 @@ export default function Ficha({ ficha, casosGuardados, anotarCaso, practicar, re
 
       <h1 className="titular">{ficha.titulo}</h1>
       <p className="nucleo">{enLinea(ficha.nucleo)}</p>
+      {!foco&&marca!=null&&<button type="button" className="retomarLectura" onClick={()=>modo(true,marca)}>
+        <Icono id="libro" tam={19}/><span>Retomar lectura · {marca+1}. {ficha.secciones[marca].titulo}</span><Icono id="ir"/>
+      </button>}
+      {!foco&&guardarEnBiblioteca}
       {episodios[ficha.codigo]&&<a className="accesoMedios" href={"#/multimedia/"+ficha.codigo}>
         <Icono id="audio"/><span>Escuchar, visualizar y exponer · {episodios[ficha.codigo].titulo}</span><Icono id="ir"/>
       </a>}
-      <nav className="pasosFicha" aria-label="Guía de lectura">
-        <select aria-label="Índice de la ficha" value="" onChange={e=>saltar(+e.target.value)}>
-          <option value="" disabled>Índice de la ficha</option>
-          {ficha.secciones.map((s,i)=><option key={i} value={i}>{i+1} · {s.atajo&&s.atajo!==s.titulo?s.atajo+" · ":""}{s.titulo}</option>)}
-        </select>
-        <button className="focoFicha" aria-pressed={foco} onClick={()=>cambiarFoco(!foco)}
-          title={foco?"Salir del modo estudio (Esc)":"Ocultar la navegación del campus"}>{foco?"Salir":"Modo estudio"}</button>
-        {!foco&&<button onClick={()=>saltar(0)}>Teoría</button>}
+      <GuiaLectura lector={lector} ficha={ficha} saltar={saltar}>
+        <button onClick={()=>saltar(0)}>Teoría</button>
         {practicas>=0&&<button onClick={()=>saltar(practicas)}>Practicar</button>}
         {simulacion>=0?<button onClick={()=>saltar(simulacion)}>Simular</button>:
           TEMAS_AVANZADOS.has(ficha.codigo)&&<a href={"#/laboratorio/avanzado/"+parseInt(ficha.codigo,10)}>Simular</a>}
         {evaluar>=0&&<button onClick={()=>saltar(evaluar)}>Evaluar</button>}
-      </nav>
+      </GuiaLectura>
       {(ficha.requiere || ficha.abre) && (
         <p className="requisitos">
           {ficha.requiere && <>Requiere: {enLinea(ficha.requiere)}. </>}

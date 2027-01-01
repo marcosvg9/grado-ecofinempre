@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import {CuentaGEI,EscenariosINE,RevisionCNTR} from "./Proyectos2931.jsx";
 import {EnsayoAhorro,AccesoVivienda} from "./Proyectos2728.jsx";
 import {RiesgoDiario,SuministroGas} from "./Proyectos2526.jsx";
@@ -383,6 +384,7 @@ function Grafico({
   alto = 380,
   nota,
 }) {
+  const id=React.useId();
   const W = 640;
   const H = alto;
   const ml = 54, mr = 84, mt = 20, mb = 46;
@@ -415,12 +417,13 @@ function Grafico({
   return (
     <>
       <figure className="grafico">
+      <Ampliable titulo={etiquetaAria} panel={nota&&<p className="notaTabla">{enLinea(nota)}</p>}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={etiquetaAria} preserveAspectRatio="xMidYMid meet">
           {/* Una punta de flecha por color usado: el marcador no hereda
               el trazo de forma fiable en todos los navegadores. */}
           <defs>
             {[...new Set(series.filter((s) => s.flecha).map((s) => s.color || "acento"))].map((c) => (
-              <marker key={c} id={`f-${c}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <marker key={c} id={`${id}-f-${c}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 0 L 10 5 L 0 10 z" fill={COLOR(c)} />
               </marker>
             ))}
@@ -493,7 +496,7 @@ function Grafico({
                   strokeWidth={s.grosor || 2}
                   strokeDasharray={TRAZO[s.trazo]}
                   strokeLinejoin="round"
-                  markerEnd={s.flecha ? `url(#f-${s.color || "acento"})` : undefined}
+                  markerEnd={s.flecha ? `url(#${id}-f-${s.color || "acento"})` : undefined}
                 />
                 {s.nombre && (
                   <text className="gSerie" x={ex} y={ey} textAnchor={dentro ? "end" : "start"} fill={COLOR(s.color)}>
@@ -527,6 +530,7 @@ function Grafico({
             </text>
           ))}
         </svg>
+      </Ampliable>
       </figure>
       {nota && <p className="notaTabla">{enLinea(nota)}</p>}
     </>

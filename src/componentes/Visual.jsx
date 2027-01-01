@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React,{useEffect,useState} from "react";
 import {episodios,calcular,formato} from "../multimedia.js";
 
@@ -34,6 +35,7 @@ function Comparacion({codigo,m}){
   </div>;
 }
 function Grafico({codigo,valores,m}){
+  const recorte=React.useId();
   if(!ejes[codigo])return <Comparacion codigo={codigo} m={m}/>;
   const [xt,yt,xlabel,ylabel,...leyenda]=ejes[codigo];
   const [a,b]=valores,x=escala(xt,57,446),y=escala(yt,210,29);
@@ -45,12 +47,12 @@ function Grafico({codigo,valores,m}){
   return <>
     <div className="mmLeyenda">{leyenda.map((nombre,i)=><span key={nombre} style={{color:[verde,ocre,"#364573"][i]}}>● {nombre}</span>)}</div>
     <svg className="mmGrafico" viewBox="0 0 472 265" role="img" aria-label={ylabel+" según "+xlabel+". "+m.datos.map(([k,v,u])=>k+" "+formato(v)+" "+u).join(". ")}>
-      <defs><clipPath id="recorteEconomia"><rect x="50" y="23" width="403" height="194"/></clipPath></defs>
+      <defs><clipPath id={recorte}><rect x="50" y="23" width="403" height="194"/></clipPath></defs>
       <text x="12" y="15">{ylabel}</text>
       {yt.map(v=><g key={v}><line x1="57" x2="446" y1={y(v)} y2={y(v)} stroke={v===0?"#9daea7":"#dce4dd"}/><text x="48" y={y(v)+5} textAnchor="end">{v}</text></g>)}
       {xt.map(v=><text key={v} x={x(v)} y="231" textAnchor="middle">{codigo==="10.09"?v*100+"%":v}</text>)}
       <text x="252" y="257" textAnchor="middle">{xlabel}</text>
-      <g clipPath="url(#recorteEconomia)">
+      <g clipPath={"url(#"+recorte+")"}>
         {codigo==="1.02"&&<>
           {linea(b-70,35,b-20,10,verde)}{linea(10,10,85,35,ocre)}
           {linea(0,a,100,a,gris,true)}{punto(m.cantidadLibre,m.equilibrio,"#173b32")}
@@ -108,11 +110,9 @@ export default function Visual({codigo,escena}){
     if(paso===1)mover(0);
     animar(!activo);
   };
-  return <section className="mmPapel mmVisual">
-    <h2>Explora el modelo</h2>
-    <p>{ficha.reto}</p>
-    <Grafico {...{codigo,valores,m}}/>
+  const controles=<>
     {ejes[codigo]&&<div className="mmDatos">{m.datos.map(([k,v,u])=><div key={k}><small>{k}</small><strong>{formato(v)} <small>{u}</small></strong></div>)}</div>}
+    <div className="mmVisualMandos">
     <div className="mmFila mmPasos">
       <button onClick={()=>ir(Math.max(0,paso-.25))} disabled={paso===0}>−25 %</button>
       <button onClick={alternar}>{activo?"Pausar":paso===1?"Animar cambio":"Continuar"}</button>
@@ -124,6 +124,15 @@ export default function Visual({codigo,escena}){
     {ficha.controles.map(([titulo,min,max,step,u],i)=><label key={titulo}>{titulo} <b>{formato(objetivo[i])} {u}</b>
       <input type="range" min={min} max={max} step={step} value={objetivo[i]} onChange={e=>{ir(1);cambiar(objetivo.map((v,j)=>j===i?+e.target.value:v));}}/>
     </label>)}
+    </div>
+  </>;
+  return <section className="mmPapel mmVisual">
+    <h2>Explora el modelo</h2>
+    <p>{ficha.reto}</p>
+    <Ampliable titulo={ficha.titulo} panel={controles}>
+      <Grafico {...{codigo,valores,m}}/>
+    </Ampliable>
+    {controles}
     <div className="mmFila"><button onClick={()=>{ir(1);cambiar(ficha.fin);}}>Restaurar ejemplo</button><small>Escenario didáctico</small></div>
     <details><summary>Supuestos y cálculo</summary><p>{ficha.reglas}</p>
       {codigo==="15.09"&&<p>Sumas ajustadas por año · {[0,4,8].map(i=>formato(400+m.ajuste.slice(i,i+4).reduce((s,z)=>s+z,0))).join(" · ")} M€</p>}

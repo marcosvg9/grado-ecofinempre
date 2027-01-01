@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {ecuacion,paneles,cortes} from "../disenoEstadistico.js";
 import {fmt} from "../avanzado/comun.js";
@@ -23,9 +24,14 @@ export function GraficoMesa({r}){
  const top=Math.max(...valores.flat(),...modo?[0]:[]),min=Math.min(...valores.flat(),...modo?[0]:[]);
  const x=j=>82+516*j/(filas.length-1),y=v=>218-196*(v-min)/(top-min||1);
  const colores=["#155950","#ac4a12","#54439a"];
+ const panel=<>
+   <div>{["Predicciones","Errores"].map((n,j)=><button type="button" key={j} aria-pressed={modo===j} onClick={()=>elegir(j)}>{n}</button>)}</div>
+   <label>Periodo de prueba · <b>{filas[i][0]}</b><input type="range" min="0" max={filas.length-1} value={i} aria-valuetext={filas[i][0]} onChange={e=>ver(+e.target.value)}/></label>
+   <output>{nombres.map((t,j)=><span key={t} style={{color:colores[j],borderTop:"3px "+["solid","dashed","dotted"][j]}}>{t} · <b>{fmt(valores[i][j],5)}</b></span>)}</output>
+ </>;
  return <figure className="mesGrafico">
    <figcaption>{r.eje}</figcaption>
-   <div>{["Predicciones","Errores"].map((n,j)=><button type="button" key={j} aria-pressed={modo===j} onClick={()=>elegir(j)}>{n}</button>)}</div>
+   <Ampliable titulo={r.eje} panel={panel}>
    <svg viewBox="0 0 640 266" aria-hidden="true">
     {[0,.5,1].map(t=>{const v=min+t*(top-min);return <g key={t}>
      <path d={"M82 "+y(v)+"H598"} stroke="#c1d9d3"/><text x="74" textAnchor="end" y={y(v)+5} fontSize="17" fill="currentColor">{fmt(v,2)}</text></g>})}
@@ -37,7 +43,7 @@ export function GraficoMesa({r}){
      <circle cx={x(i)} cy={y(valores[i][j])} r="5" strokeWidth="2" fill="white"/>
     </g>)}
    </svg>
-   <label>Periodo de prueba · <b>{filas[i][0]}</b><input type="range" min="0" max={filas.length-1} value={i} aria-valuetext={filas[i][0]} onChange={e=>ver(+e.target.value)}/></label>
-   <output>{nombres.map((t,j)=><span key={t} style={{color:colores[j],borderTop:"3px "+["solid","dashed","dotted"][j]}}>{t} · <b>{fmt(valores[i][j],5)}</b></span>)}</output>
+   </Ampliable>
+   {panel}
  </figure>;
 }

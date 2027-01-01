@@ -1,0 +1,75 @@
+.lecturaCampus .guiaLectura .avanceLectura{position:absolute;inset:auto 0 0;height:3px;background:var(--linea)}
+.avanceLectura i{display:block;height:100%;background:var(--acento)}
+.lecturaCampus .guiaLectura :is(button,select,a){min-height:44px}
+.lecturaCampus .guiaLectura select{text-overflow:ellipsis}
+.lecturaCampus .retomarLectura{width:100%;margin-block:14px;cursor:pointer;display:flex;align-items:center;text-align:left;gap:12px;padding:13px 15px;border:1px solid var(--linea);border-radius:11px;color:var(--acento);background:var(--papel2);font:600 15px/1.45 var(--sans)}
+.retomarLectura svg{flex:none}
+.retomarLectura svg:last-child{margin-left:auto}
+.lecturaCampus .retomarLectura:hover{border-color:var(--acento)}
+.lecturaCampus .seccion{overflow-wrap:anywhere;min-width:0}
+.lecturaCampus .seccion :is(.paso>div,.respuesta,.testOpcion>*,.preguntaT,.rejillaFila>div,.errorBtn>*){min-width:0}
+.lecturaCampus .seccion :is(.rejillaFila>div,.operacion,.sim){overflow-x:auto}
+.lecturaCampus .seccion .formula{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.lecturaCampus .seccion :is(.preguntaBtn,.botonMini,.boton),.lecturaCampus .pieFicha button{min-height:44px}
+.lecturaCampus .seccion .borrador{font-size:16px}
+.lecturaCampus[data-foco=true].estrecho{
+
+  max-width:760px;margin-inline:auto;min-height:100vh;
+  color:var(--tinta);background:var(--papel);
+}
+[data-grande=false] .lecturaCampus[data-foco=true][data-libro=true]{--cuerpo:19px}
+.lecturaCampus[data-foco=true][data-libro=true]{--letraLector:var(--serif)}
+.lecturaCampus[data-foco=true]>.guiaLectura{flex-wrap:nowrap;gap:8px;box-shadow:none;padding-block:9px}
+.lecturaCampus[data-foco=true]>.guiaLectura select{flex:1}
+.lecturaCampus[data-foco=true]>.guiaLectura button{flex:none}
+.lecturaCampus[data-foco=true]>.guiaLectura :is(button,select){background:var(--papel2);border-color:var(--linea);color:var(--acento)}
+.lecturaCampus[data-foco=true]>.guiaLectura :is(.focoFicha,.finLectura,button[aria-pressed=true]){background:var(--acento);color:var(--papel2)}
+.lecturaCampus[data-foco=true]>.guiaLectura button.tipografia{font:20px/1 var(--serif);min-width:44px}
+.lecturaCampus[data-foco=true]>.guiaLectura button:hover{border-color:var(--acento)}
+.lecturaCampus[data-foco=true]>:is(.abrirPractica,.puentesFicha,.enlacesFicha,.accesoMedios){display:none}
+.lecturaCampus[data-foco=true]>.seccion{scroll-margin-top:78px;margin-block:48px}
+.lecturaCampus[data-foco=true] :is(.seccion .parrafo,.seccion .lista li,.preguntaT,.respuesta,.errorD,.errorT,.pasoDesc,.fuente,.muestraLectura){
+  font:400 var(--cuerpo)/1.72 var(--letraLector,var(--sans));text-align:start;
+}
+.lecturaCampus[data-foco=true] .parrafo{margin-bottom:1.12em}
+.lecturaCampus[data-foco=true] .seccionTit{font-size:calc(var(--cuerpo) + 8px);line-height:1.25}
+.lecturaCampus[data-foco=true] .puntoPartida,.lecturaCampus[data-foco=true] .puntoPartida details{background:var(--papel2);border-color:var(--linea)}
+.lecturaCampus[data-foco=true] .testOpcion{font-size:calc(var(--cuerpo) - 1px)}
+body:has(.tiposLectura[open]){overflow:hidden}
+.lecturaCampus .tiposLectura{
+ width:min(92vw,400px);background:var(--papel);color:var(--tinta);border:1px solid var(--linea);padding:clamp(16px,4vw,25px);
+ border-radius:17px;max-height:90dvh;overscroll-behavior:contain;font:14px/1.5 var(--sans);overflow-wrap:anywhere;
+}
+.tiposLectura::backdrop{background:#071d1899}
+.tiposLectura h2{margin:0 0 16px;font:26px var(--serif)}
+.tiposLectura fieldset{margin:12px 0;padding:0;border:none;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
+.tiposLectura legend{color:var(--tinta2);margin-bottom:6px;font-weight:600}
+.lecturaCampus .guiaLectura .tiposLectura fieldset button{flex:1;justify-content:center;padding:8px 7px;font-size:14px}
+.lecturaCampus .tiposLectura .finLectura{justify-content:center;width:100%;font-size:15px}
+.tiposLectura .muestraLectura{margin:20px 0 10px;padding-block:12px;border-block:1px solid var(--linea)}
+.tiposLectura .muestraLectura+p{color:var(--tinta2)}
+@media screen{
+  body:has(.lecturaCampus[data-tono=Sepia]){background:#f6eddb}
+  .lecturaCampus[data-tono=Sepia]{--tinta:#462e1c;--tinta2:#654b35;--papel:#f6eddb;--papel2:#fff9ed;--acento:#754315;--linea:#d9c9b0}
+  body:has(.lecturaCampus[data-tono=Noche]){background:#10231f}
+  .lecturaCampus[data-tono=Noche]{
+    color-scheme:dark;--papel:#10231f;--papel2:#19322c;--tinta:#edf2eb;--tinta2:#b4ccc4;
+    --linea:#3d5a50;--acento:#8ce4c5;--alerta:#ffc888;--n1:#a4d5ad;--n2:#8ce4c5;--n3:#9bccff;--n4:#e1b5ee;
+  }
+  .lecturaCampus[data-tono=Noche] .testOpcion[data-estado=bien]{background:#24483d}
+  .lecturaCampus[data-tono=Noche] .testOpcion[data-estado=mal]{background:#48341c}
+  .lecturaCampus[data-tono=Noche] :is(.avisoGuiado,.estadoCaso,.testVeredicto[data-ok=false]){color:var(--alerta)}
+}
+@media(max-width:680px){
+  .lecturaCampus[data-foco=false] .guiaLectura{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .lecturaCampus[data-foco=false] .guiaLectura select{grid-column:span 3}
+  .lecturaCampus[data-foco=false] .guiaLectura .focoFicha{padding:4px;line-height:1.18}
+  .lecturaCampus[data-foco=false] .guiaLectura :is(button,a){font-size:13px}
+  .lecturaCampus .metaFicha{letter-spacing:.07em;gap:7px}
+  .lecturaCampus .seccion .pregunta{padding:14px 11px}
+  .lecturaCampus .seccion .destacado{padding:14px 13px}
+  .lecturaCampus .pieFicha button{width:100%;margin:0}
+}
+@media print{
+  .lecturaCampus .retomarLectura,.lecturaCampus .guiaLectura{display:none}
+}

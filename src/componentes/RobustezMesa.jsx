@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {Replica} from "./Seminario.jsx";
 import {fmt} from "../avanzado/comun.js";
@@ -53,8 +54,13 @@ function Bandas({mc,nivel}){
  const max=Math.max(...datos.flatMap(v=>v.slice(1,5))),min=Math.min(...datos.flatMap(v=>v.slice(1,5)));
  const X=i=>72+507*i/(datos.length-1),Y=v=>217-189*(v-min)/(max-min||1);
  const curva=k=>datos.map((v,i)=>X(i)+","+Y(v[k]));
+ const panel=<>
+   <label>Explorar las bandas · <b>{fecha}</b><input type="range" min="0" max={datos.length-1} value={j} aria-valuetext={fecha} onChange={e=>ver(+e.target.value)}/></label>
+   <output><span>Observado <b>{f(y)}</b></span><span>Previsión <b>{f(p)}</b></span><span>{k?"Dentro":"Fuera"} · [{f(li)}, {f(ls)}]</span></output>
+ </>;
  return <figure className="mesGrafico">
    <figcaption>Intervalo predictivo del {nivel} % · Un paso</figcaption>
+   <Ampliable titulo={"Intervalo predictivo del "+nivel+" % · Un paso"} panel={panel}>
    <svg viewBox="0 0 640 258" role="img" aria-label="Banda predictiva, previsión discontinua y serie observada. Los círculos marcan observaciones fuera de la banda.">
     <polygon fill="#c6dfd5" points={[...curva(3),...curva(4).reverse()].join(" ")}/>
     {[min,(max+min)/2,max].map((v,i)=><g key={i}><path d={"M72 "+Y(v)+"H579"} stroke="#adc4bc"/><text x="66" y={Y(v)+5} textAnchor="end" fill="currentColor" fontSize="16">{fmt(v,2)}</text></g>)}
@@ -65,8 +71,8 @@ function Bandas({mc,nivel}){
     <circle cx={X(j)} cy={Y(y)} fill="#153c39" r="6"/>
     {[0,datos.length-1].map(i=><text key={i} x={X(i)} y="246" textAnchor="middle" fill="currentColor" fontSize="16">{datos[i][0]}</text>)}
    </svg>
-   <label>Explorar las bandas · <b>{fecha}</b><input type="range" min="0" max={datos.length-1} value={j} aria-valuetext={fecha} onChange={e=>ver(+e.target.value)}/></label>
-   <output><span>Observado <b>{f(y)}</b></span><span>Previsión <b>{f(p)}</b></span><span>{k?"Dentro":"Fuera"} · [{f(li)}, {f(ls)}]</span></output>
+   </Ampliable>
+   {panel}
    <small>Verde continuo para la observación, ocre discontinuo para la previsión. Los círculos huecos señalan fallos de cobertura.</small>
  </figure>;
 }
