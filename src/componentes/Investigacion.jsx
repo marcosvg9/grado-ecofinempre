@@ -223,6 +223,7 @@ export default function Investigacion({id,borradores={},redactar}){
     <p className="selloCampus">Estudios empíricos · R y Python</p>
     <h1 className="titular">Máster e investigación</h1>
     <p className="invPregunta">Replica estudios, anticipa el PIB o planifica la producción de una fábrica. Cambia un supuesto y explica qué parte de la conclusión se mantiene.</p>
+    <a className="abrirPractica" href={raiz+"/espacial"}><span>Itinerario · Economía aplicada en España</span><b>Del mapa regional al control sintético y la desigualdad →</b></a>
     <div className="invEstudios">{Object.entries(estudios).map(([k,c],j)=>{
       const estado=borradores["inv-"+k+"-lista"]||"";
       const abierto=Object.keys(borradores).some(x=>x.startsWith("inv-"+k+"-"));

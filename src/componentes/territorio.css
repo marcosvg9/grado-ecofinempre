@@ -1,0 +1,8 @@
+.mtPerfil.terMapa .terRed{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:20px auto}
+.mt .terRed button{padding:10px 0;min-height:44px;background:#ffe4c3;color:#763513;font-weight:700;font-size:clamp(11px,2.4vw,16px);border:2px solid transparent;border-radius:8px;cursor:pointer}
+.mt .terRed button[data-alto=true]{background:#c9e8dc;color:#104e43}
+.mt .terRed button[data-vecino=true]{border:2px dashed currentColor}
+.mt .terRed button[aria-pressed=true]{color:white;background:#193e3a;box-shadow:0 0 0 2px #193e3a}
+.mt .terRed button small{display:block;color:inherit;font-size:14px}
+.mt .terRed button:focus-visible{outline:3px solid #914612}
+@media(max-width:500px){.mt .terMapa{padding:9px}.mtPerfil.terMapa .terRed{gap:3px}}

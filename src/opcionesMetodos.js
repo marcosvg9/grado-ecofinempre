@@ -94,6 +94,20 @@ export const opciones={
     ["Episodio histórico",{2008:"2008–2009",2020:"2020–2021",2022:"2022–2023"}],
     ["Variable de respuesta",{0:"Tasa de paro",1:"Producción industrial",2:"Tipo efectivo"}],
     ["Horizonte y mes del episodio",Object.fromEntries(Array.from({length:24},(_,i)=>[i+1,i===0?"1 mes · impacto":(i+1)+" meses"]))]
+  ]},
+  espacial:{titulo:"¿Se parecen las economías vecinas?",tipo:"Econometría espacial",texto:"Explora la renta por habitante en el mapa, contrasta la dependencia espacial y compara MCO, SAR y SEM.",muestra:"15 comunidades peninsulares",base:[1997,1],campos:[
+    ["Año de comparación",{1970:"1970",1980:"1980",1990:"1990",1997:"1997"}],
+    ["Vecindad",{1:"Frontera común",2:"Hasta dos fronteras"}]
+  ]},
+  sintetico:{titulo:"Un control sintético para el País Vasco",tipo:"Evaluación causal",texto:"Construye una trayectoria alternativa con otras comunidades. Retira un donante y contrasta el resultado con placebos.",muestra:"1955–1997",base:[1955,1,0],campos:[
+    ["Ajuste previo",{1955:"1955–1969",1960:"1960–1969"}],
+    ["Penalización λ",{1:"0,01",10:"0,10"}],
+    ["Donantes",{0:"Las 16 comunidades",10:"Sin Cataluña",14:"Sin Madrid"}]
+  ]},
+  desigualdad:{titulo:"¿Cómo se distribuye el gasto de los hogares?",tipo:"Economía del bienestar",texto:"Dibuja la curva de Lorenz, descompón el índice de Theil y simula una transferencia con presupuesto equilibrado.",muestra:"23.972 hogares españoles · 1980",base:[1,10,0],campos:[
+    ["Escala de equivalencia",["Gasto del hogar","Por raíz del tamaño","Por persona"]],
+    ["Fracción que se reparte",{0:"0 %",10:"10 %",25:"25 %"}],
+    ["Descomposición",["Tamaño del municipio","Miembros del hogar"]]
   ]}
 };
 export function validaMetodos(id,s){

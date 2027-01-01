@@ -38,7 +38,7 @@ function validarInvestigacion(id,x){
   if(id==="inv-recesiones-prueba")return /^(1|2|5|10)\|[01]$/.test(x);
   const prefijo="inv-nowcasting-prevision-";
   if(id.startsWith(prefijo))return validaModelo(id.slice(prefijo.length))&&/^-?\d{1,2}(?:\.\d{1,4})?$/.test(x);
-  const m=/^inv-(minimo|formacion|pib|nowcasting|ajuste|conciliacion|benchmarking|cierre|metodos|conjunto|fabrica|duracion|banca|reformairpf|recesiones|fusiones|bvar|monetario|estructural|curva|turismo|revisiones|anticipacion|incertidumbre)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
+  const m=/^inv-(minimo|formacion|pib|nowcasting|ajuste|conciliacion|benchmarking|cierre|metodos|conjunto|fabrica|duracion|banca|reformairpf|recesiones|fusiones|bvar|monetario|estructural|espacial|sintetico|desigualdad|curva|turismo|revisiones|anticipacion|incertidumbre)-(nota[0-2]|valor[01]|lista|modelo)$/.exec(id);
   if(!m)return false;
   const [,caso,campo]=m;
   if(campo.startsWith("nota"))return true;

@@ -7,6 +7,7 @@ import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
+import GraficoTerritorio from "./GraficoTerritorio.jsx";
 import Estructural from "./Estructural.jsx";
 import ImpulsoMonetario from "./ImpulsoMonetario.jsx";
 import Regimenes from "./Regimenes.jsx";
@@ -187,14 +188,14 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,r.decimalesBarras??3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&!["recesiones","curva","fusiones","monetario","estructural"].includes(id)&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
+      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&!r.graficoES&&!["recesiones","curva","fusiones","monetario","estructural"].includes(id)&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>
       <h2>{r.detalle}</h2>
       {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
       {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
-      {id==="estructural"?<Estructural {...{r,config,cambiar}}/>:id==="monetario"?<ImpulsoMonetario {...{r,config,cambiar}}/>:r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
+      {r.graficoES?<GraficoTerritorio key={codigo} r={r}/>:id==="estructural"?<Estructural {...{r,config,cambiar}}/>:id==="monetario"?<ImpulsoMonetario {...{r,config,cambiar}}/>:r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
       {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}

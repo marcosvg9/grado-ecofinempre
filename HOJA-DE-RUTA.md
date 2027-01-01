@@ -121,3 +121,11 @@ Ejecutar `npm run contrastar:tres` para cotejar los 326 escenarios con R base y 
 ## Identificación estructural · enero de 2027
 
 - [x] Proyecciones locales de Jordà con intervalos HAC, comparación de Cholesky con signos impuestos durante uno o tres meses y descomposición histórica en tres episodios. El comando `npm run contrastar:estructural` compara las 9.072 filas de las réplicas en R y Python con el navegador.
+
+## Economía aplicada en España
+
+- [x] Econometría espacial sobre 15 comunidades peninsulares con contigüidad de uno y dos pasos, 999 permutaciones de Moran y estimación en malla de SAR y SEM.
+- [x] Control sintético del País Vasco con pesos convexos regularizados, sensibilidad a los donantes y placebos espaciales. Adaptación docente con corte en 1970.
+- [x] Muestra histórica de gasto de 23.972 hogares. Curva de Lorenz, S80/S20, descomposición de Theil y simulación de redistribución.
+
+El comando `npm run contrastar:territorio` verifica los 38 escenarios en R base y Python 3 contra los cálculos del navegador. Los datos públicos se incluyen en las réplicas. El script `herramientas/datos-investigacion.R` documenta su extracción.
