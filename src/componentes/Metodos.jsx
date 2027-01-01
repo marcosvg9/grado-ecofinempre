@@ -7,6 +7,7 @@ import {preparar} from "../resultadosMetodos.js";
 import {informe} from "../informeMetodos.js";
 import {ramas} from "../datos/jerarquiaCNTR.js";
 import "./metodos.css";
+import ImpulsoMonetario from "./ImpulsoMonetario.jsx";
 import Regimenes from "./Regimenes.jsx";
 import {ajustarRegimenes,compararRegimenes,anexoRegimenes,fuentesRegimenes} from "../avanzado/regimenes.js";
 import ValidacionCiclo from "./ValidacionCiclo.jsx";
@@ -164,6 +165,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
     <p className="invPregunta">{c.texto}</p>
     <p>{r.fuente}</p>
     <nav className="invEnlaces" aria-label="Fuentes del estudio">{(prob?[...r.links,...fuentesRegimenes]:r.links).map(([t,u])=><a target="_blank" rel="noreferrer" key={t} href={u}>{t} ↗</a>)}</nav>
+    {id==="bvar"&&<a className="abrirPractica" href="#/laboratorio/investigacion/monetario"><span>Segunda práctica · BVAR estructural</span><b>Simular una sorpresa de tipos →</b></a>}
     {prob&&<Regimenes a={ajuste} r={prob} Tabla={Tabla} abierto={!!prueba} guardar={(k,u,v)=>poner("regimenes",[k,u,Number(v)].join("|"))}/>}
     {contraste&&<ValidacionCiclo r={contraste} Tabla={Tabla} abierto={!!abierto} guardar={(k,v)=>poner("prueba",k+"|"+Number(v))}/>}
     <section className="mmPapel">
@@ -183,14 +185,14 @@ export default function Metodos({id,Tabla,borradores,redactar}){
         <div aria-hidden="true"><i style={{width:100*x/max+"%",background:i%2?"#985224":"#176d60"}}/></div><b>{fmt(x,3)} {r.unidad}</b></div>)}</div>
       <p>{r.lectura}</p>
       {r.tablas.map(t=><Tabla key={t.titulo} {...t}/>)}
-      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&!["recesiones","curva","fusiones"].includes(id)&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
+      {id!=="fabrica"&&id!=="duracion"&&id!=="banca"&&id!=="reformairpf"&&!["recesiones","curva","fusiones","monetario"].includes(id)&&<small>MAE es el error absoluto medio. RMSE es la raíz del error cuadrático medio.</small>}
     </section>
     <section className="mmPapel">
       <p className="selloCampus">02 · Examina el resultado</p>
       <h2>{r.detalle}</h2>
       {r.explicacion.slice(0,2).map(s=><p key={s}>{s}</p>)}
       {r.delta&&<Balance delta={r.delta} actual={config[0]} elegir={i=>cambiar([i,...config.slice(1)].join("|"))}/>}
-      {r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
+      {id==="monetario"?<ImpulsoMonetario {...{r,config,cambiar}}/>:r.mapa?<MapaBanca {...{r,config,cambiar}}/>:r.riesgos?<Supervivencia key={codigo} r={r}/>:<Perfil key={codigo} r={r}/>}
       {r.explicacion.slice(2).map(s=><p key={s}>{s}</p>)}
       {r.datos.map(t=><Tabla key={t.titulo} {...t}/>)}
       {r.ejemplo&&<details><summary>{r.tituloEjemplo||"Caso resuelto · ¿Por qué empeora una rama al cuadrar el total?"}</summary><p>{r.ejemplo}</p></details>}
@@ -221,6 +223,7 @@ export default function Metodos({id,Tabla,borradores,redactar}){
       <label className="invCheck"><input type="checkbox" checked={incluir} onChange={e=>incluirNotas(e.target.checked)}/>Incluir mis notas en el informe local</label>
       <a className="invBoton" download={"informe-"+id+".html"} href={"data:text/html;charset=utf-8,"+encodeURIComponent(archivo)}>Descargar informe ↓</a>
     </section>
+    {id==="bvar"&&<a className="accesoMedios" href="#/laboratorio/investigacion/monetario">Continuar con impulsos monetarios y descomposición de la varianza →</a>}
     {id==="metodos"&&<a className="accesoMedios" href="#/laboratorio/investigacion/conjunto">Estimar el ajuste y el benchmarking conjuntamente →</a>}
     <a className="accesoMedios" href={r.siguiente[0]}>{r.siguiente[1]} →</a>
     <div className="mmPie"><a href={r.otro[0]}>{r.otro[1]} →</a><a href="#/trabajos">Mis trabajos →</a></div>

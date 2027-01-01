@@ -78,6 +78,14 @@ export const opciones={
     ["Umbral de alerta",{"0":"−25 pb","25":"0 pb","50":"+25 pb"}],
     ["Meses evaluados",{"1992":"1992–2024","2000":"2000–2024","2010":"2010–2024"}],
     ["Coste de una omisión",{"1":"1 punto","5":"5 puntos","10":"10 puntos"}]
+  ]},
+  monetario:{titulo:"Impulsos monetarios y descomposición de la varianza",tipo:"Econometría bayesiana · BVAR estructural",texto:"Simula una sorpresa de tipos. Compara dos órdenes de Cholesky y sigue durante 24 meses el paro, la industria y el tipo de interés.",muestra:"FRED · 1989–2024",base:[2019,10,3,0,1,12],campos:[
+    ["Final de la muestra",{2007:"Diciembre de 2007",2019:"Diciembre de 2019",2024:"Diciembre de 2024"}],
+    ["Precisión previa λ",{1:"1 · menor contracción",10:"10 · mayor contracción"}],
+    ["Sorpresa de tipos",{0:"−50 pb",1:"−25 pb",2:"+25 pb",3:"+50 pb",4:"+100 pb"}],
+    ["Orden contemporáneo",{0:"Paro → industria → tipo",1:"Tipo → paro → industria"}],
+    ["Variable de respuesta",{0:"Tasa de paro",1:"Producción industrial",2:"Tipo efectivo"}],
+    ["Horizonte de previsión",Object.fromEntries(Array.from({length:24},(_,i)=>[i+1,i===0?"1 mes · impacto":(i+1)+" meses"]))]
   ]}
 };
 export function validaMetodos(id,s){

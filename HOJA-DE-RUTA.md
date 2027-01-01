@@ -105,6 +105,7 @@ Se prioriza la formación fuera de la contabilidad nacional trimestral. Las prá
 
 - [x] Selección de la regla antes de 2020, prueba separada hasta 2024 y contraste de Sahm con paro revisado y en tiempo real. Cuatro criterios de coste, exploración de los 216 meses, informe y réplicas en R y Python.
 - [x] Comparación mensual de Markov, logit y probit. Filtro secuencial, umbrales por modelo, Brier, detección por episodio, ejercicio de transición y código reproducible.
+
 ## Tres estudios aplicados · enero de 2027
 
 - [x] Organización industrial. Demanda de helado, equilibrio de Cournot, fusión con ahorro de costes y reparto de excedentes.
@@ -112,3 +113,7 @@ Se prioriza la formación fuera de la contabilidad nacional trimestral. Las prá
 - [x] Economía financiera. Curva del Tesoro, prima por plazo y alertas de recesión a 6, 12 y 18 meses.
 
 Ejecutar `npm run contrastar:tres` para cotejar los 326 escenarios con R base y Python 3.
+
+## Transmisión monetaria · enero de 2027
+
+- [x] BVAR de tres variables y tres retardos, respuestas en niveles y logaritmos, bandas puntuales al 90 % y descomposición de la varianza para dos órdenes recursivos. Los programas de R base y Python 3 reproducen las 4.320 filas con `npm run contrastar:monetario`.
