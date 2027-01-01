@@ -287,7 +287,7 @@ Para regenerar los extractos, reúne `njmin.zip`, `nswre74_control.txt` y `nswre
 
 ## Simulaciones profesionales
 
-En `#/laboratorio/simulaciones` se reúnen el comité monetario y tres casos de decisión. Tesorería toma como escala la caja operativa publicada por Inditex y simula una empresa ficticia. Gestión de carteras recorre 150 sesiones históricas del DAX y el CAC. Evaluación de políticas usa tasas anuales de la EPA y distingue entre una comparación descriptiva y una interpretación causal.
+En `#/laboratorio/simulaciones` se reúnen seis mandatos de cinco rondas, el comité monetario y tres casos breves de decisión. Tesorería toma como escala la caja operativa publicada por Inditex y simula una empresa ficticia. Gestión de carteras recorre 150 sesiones históricas del DAX y el CAC. Evaluación de políticas usa tasas anuales de la EPA y distingue entre una comparación descriptiva y una interpretación causal.
 
 Las decisiones y notas viajan con la copia de progreso. Cambiar opciones en el balance no modifica el acta. Cada nuevo caso ofrece descargas del acta, de los datos numéricos y de dos programas independientes para reproducir las tres rondas. Para contrastar las 81 trayectorias ejecuta `node herramientas/contrastar-simulaciones.mjs` con Rscript y Python 3 instalados.
 
@@ -408,3 +408,9 @@ El [expediente de Silicon Valley Bank](https://marcosvg9.github.io/grado-ecofine
 Abre [la mesa](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/investigacion/mesa) y guarda la ecuación inicial como A. En «Robustez e incertidumbre», carga la ecuación elegida en validación. Compara los RMSE finales y prueba varias longitudes de bloque. La fracción de victorias describe las réplicas emparejadas. Cambia la volatilidad futura y observa cómo se mueven la cobertura y la amplitud manteniendo el pronóstico fijo.
 
 Los programas de la sección de robustez reproducen las 20 especificaciones y sus diagnósticos sin conexión. El CSV de sensibilidad usa índices desde cero para datos, variables, transformaciones, retardo y reserva, en el orden de los selectores. La máscara 0 excluye las X, 1 y 2 incluyen una cada vez y 3 incorpora ambas. El retardo de X es irrelevante en el modelo sin X.
+
+## Mandatos profesionales
+
+En [Simulaciones](https://marcosvg9.github.io/grado-ecofinempre/#/laboratorio/simulaciones) aparecen seis mandatos de cinco decisiones. El BCE, la AIReF, la CNMC, el Banco de España y la dirección financiera utilizan escenarios ficticios. El fondo toma las 51 últimas observaciones del DAX en EuStockMarkets y aplica un coste de ejecución hipotético. En los seis casos la rúbrica es docente y los acontecimientos se mantienen fijos al comparar dos estrategias. Las partidas del balance se calculan con cifras sin redondear.
+
+Cada mandato guarda el acta en Mis trabajos. El contrafactual es temporal y se puede descargar su réplica antes de salir. Los archivos de R base y Python 3 contienen los datos y las decisiones sin incluir notas personales. Ejecuta `npm run contrastar:mandatos` con Rscript y python3 para reproducir los 1.458 itinerarios y cotejar 60.750 valores por lenguaje, incluidos los costes de cada decisión y la puntuación acumulada.

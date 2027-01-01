@@ -157,6 +157,15 @@ test("React genera el plan, el bloque 19, todos los laboratorios, la prueba y to
   assert.ok(retoPib.includes("avCNTR3T26.htm")&&retoPib.includes("0,200 pp"));
   const indiceSim=render(Simulaciones,{});
   assert.ok(render(Laboratorio).includes("#/laboratorio/simulaciones"));
+  for(const id of ["bce","airef","cnmc","supervision","direccion","fondo"]){
+    assert.ok(indiceSim.includes("#/laboratorio/simulaciones/"+id));
+    const inicio=render(Simulaciones,{id});
+    assert.match(inicio,/Decisión 1 de 5/);
+    assert.doesNotMatch(inicio,/Reproduce tu mandato|Se revelan los cierres|3995/);
+    const fin=render(Simulaciones,{id,borradores:{["sim-"+id+"-pasos"]:"01210"}});
+    assert.match(fin,/Evaluación del mandato/);
+    for(const suf of [".py",".R",".csv"])assert.ok(fin.includes("mandato-"+id+suf)&&fin.includes("alternativa-"+id+suf));
+  }
   for(const id of ["tesoreria","cartera","politicas"]){
     assert.ok(indiceSim.includes("#/laboratorio/simulaciones/"+id));
     const inicioSim=render(Simulaciones,{id});

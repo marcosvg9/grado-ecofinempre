@@ -239,8 +239,9 @@ export function listarTrabajos(estado){
       fase="Para revisar";
     }else{
       const n=(grupo==="datos"?v["comite-votos"]:v["sim-"+id+"-pasos"])?.length||0;
-      if(n===3)fase="Terminados";
-      paso=n===3?"Ver el balance":"Tomar la decisión "+(n+1)+" de 3";
+      const total=/^(bce|airef|cnmc|supervision|direccion|fondo)$/.test(id)?5:3;
+      if(n===total)fase="Terminados";
+      paso=n===total?"Ver el balance":"Tomar la decisión "+(n+1)+" de "+total;
     }
     const fecha=estado.ediciones?.[clave]||v.historial?.[0]?.fecha;
     filas.push({...recurso,clave,titulo:recurso.titulo+(periodo?" · "+periodo:""),url:recurso.url+(periodo?"/"+periodo:""),fecha,fase,paso,plazo});

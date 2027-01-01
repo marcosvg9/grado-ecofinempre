@@ -9,6 +9,7 @@ import {CASOS} from "../src/practica.js";
 import {episodios,tiempo} from "../src/multimedia.js";
 import {audios,cursos} from "../src/magistrales.js";
 import {estudios} from "../src/investigacion.js";
+import {mandatos} from "../src/mandatos.js";
 import {casosSim} from "../src/simulaciones.js";
 import {casosTribunal} from "../src/tribunal.js";
 import {temasTFG} from "../src/lineasTFG.js";
@@ -68,6 +69,7 @@ agregar("Estudio",lab+"investigacion/curva","Curva de tipos y alertas de recesi�
 agregar("Estudio",lab+"investigacion/banca","Comité de riesgos bancarios","90 min",4,"Santander · Pilar 3","PD LGD EAD crédito capital estrés bancario solvencia liquidez impago APR CET1 LCR HQLA pruebas de resistencia",["8.10","26.10","26.11","26.12","26.13","26.14"]);
 agregar("Estudio",lab+"investigacion/duracion","Duración del desempleo y vuelta al trabajo","90 min",4,"McCall · Ecdat","Kaplan Meier Cox supervivencia censura reempleo solicitud prestación riesgo Breslow Efron",["21.05","21.06","21.11","21.12"]);
 agregar("Estudio",lab+"investigacion/fabrica","Dirigir una fábrica de muebles","90 min",4,"R · trees","optimización entera producción turnos capacidad inventario bancos mesas margen precio sombra",["4.13","4.14","9.09","9.12","9.14","9.15","9.16","9.17"]);
+for(const [k,c] of Object.entries(mandatos))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"35 min",3,k==="fondo"?"EuStockMarkets":"Caso docente",c.rol+" "+c.mision+" "+k,c.fichas);
 for(const [k,c] of Object.entries(casosSim))agregar("Simulación",lab+"simulaciones/"+k,c.titulo,"30 min",3,"Caso docente",c.tema+" "+c.encargo+" "+k,c.fichas);
 agregar("Simulación",lab+"datos/comite","Comité de política monetaria","30 min",3,"Caso docente","tipos inflación BCE");
 agregar("Simulación",lab+"arlanza","Dirigir Distribuciones Arlanza","50 min",3,"Caso docente","tesorería empresa caja financiación");

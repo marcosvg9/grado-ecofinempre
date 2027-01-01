@@ -91,7 +91,7 @@ export function parsearRuta(hash) {
   if(avanzado&&BLOQUES.some(b=>b.id===+avanzado[1]&&b.area==="avance"))return {vista:"laboratorio",id:"avanzado/"+avanzado[1]};
   if(/^laboratorio\/investigacion(?:\/(minimo|formacion|pib|nowcasting|ajuste|conciliacion|benchmarking|cierre|metodos|conjunto|fabrica|duracion|banca|reformairpf|recesiones|fusiones|bvar|monetario|estructural|espacial|sintetico|desigualdad|mesa|curva|turismo|revisiones|anticipacion|incertidumbre))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
   if(/^laboratorio\/integradores(?:\/(pib|rentas|empresa|politica))?$/.test(h))return {vista:"laboratorio",id:h.slice(12)};
-  const simulacion=/^laboratorio\/simulaciones(?:\/(tesoreria|cartera|politicas))?$/.exec(h);
+  const simulacion=/^laboratorio\/simulaciones(?:\/(tesoreria|cartera|politicas|bce|airef|cnmc|supervision|direccion|fondo))?$/.exec(h);
   if(simulacion)return {vista:"laboratorio",id:h.slice(12)};
   if (h === "laboratorio") return { vista: "laboratorio" };
   const lab = /^laboratorio\/(examen|arlanza|datos(?:\/[a-z]+)?|\d{1,2}\.\d{2})$/.exec(h);

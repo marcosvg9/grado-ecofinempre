@@ -85,6 +85,8 @@ function validarBorradores(datos){
       validarTaller(id,texto)||
       (id.startsWith("inv-")&&validarInvestigacion(id,texto))||
       (/^mag-(?:pib-[0-3]|(?:tipos|consejo|riesgos)-[0-2])$/.test(id)&&/^[012]$/.test(texto))||
+      (/^sim-(bce|airef|cnmc|supervision|direccion|fondo)-pasos$/.test(id)&&/^[012]{1,5}$/.test(texto))||
+      (/^sim-(bce|airef|cnmc|supervision|direccion|fondo)-nota-[0-4]$/.test(id)&&texto.length>0&&texto.length<=500)||
       (/^sim-(tesoreria|cartera|politicas)-pasos$/.test(id)&&/^[012]{1,3}$/.test(texto))||
       (/^sim-(tesoreria|cartera|politicas)-nota-[0-2]$/.test(id)&&texto.length>0&&texto.length<=500)||
       (id==="comite-votos"&&/^[smb]{1,3}$/.test(texto))||

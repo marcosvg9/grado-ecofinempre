@@ -142,3 +142,9 @@ El comando `npm run contrastar:territorio` verifica los 38 escenarios en R base 
 - [x] Bootstrap circular por pares de errores frente al modelo A o la media de entrenamiento. Sensibilidad a la longitud de los bloques.
 - [x] Monte Carlo con 1.000 extracciones normales, bandas predictivas condicionales y escenarios de volatilidad. Gráfico, medidas de cobertura y amplitud, informe, tres CSV y réplicas en R base y Python 3.
 - [x] Contraste de 37 escenarios con `npm run contrastar:robustez`.
+
+## Fase 4 · Simulaciones profesionales de cinco rondas
+
+- [x] Seis mandatos de política monetaria, evaluación fiscal, competencia, supervisión bancaria, dirección financiera y gestión de fondos.
+- [x] Noticias al confirmar, efectos diferidos, acta con motivos, evaluación desglosada y comparación retrospectiva bajo los mismos acontecimientos. Integración en Mis trabajos y en la copia de progreso.
+- [x] Contraste de las 1.458 trayectorias con R base y Python 3 mediante `npm run contrastar:mandatos`.

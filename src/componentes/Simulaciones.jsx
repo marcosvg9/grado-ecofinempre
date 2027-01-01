@@ -5,6 +5,8 @@ import {fmt} from "../practica.js";
 import {Replica} from "./Seminario.jsx";
 import {Descargar,Lineas} from "./Controles.jsx";
 import "./simulaciones.css";
+import Mandato,{Misiones} from "./Mandato.jsx";
+import {mandatos} from "../mandatos.js";
 
 const raiz="#/laboratorio/simulaciones";
 const pasos=id=>"sim-"+id+"-pasos";
@@ -15,12 +17,14 @@ const destinos=[...Object.entries(casosSim).map(([id,c])=>[id,c.tema,c.titulo,ra
   ["comite","Política monetaria","¿Subes o bajas los tipos?","#/laboratorio/datos/comite","comite-votos"]];
 
 function Indice({borradores}){
-  const n=destinos.filter(d=>borradores[d[4]]?.length===3).length;
+  const n=destinos.filter(d=>borradores[d[4]]?.length===3).length+Object.keys(mandatos).filter(id=>borradores[pasos(id)]?.length===5).length;
   return <main className="envoltorio multimedia sim">
     <a className="mmVolver" href="#/laboratorio">← Laboratorio</a>
-    <p className="selloCampus">Práctica aplicada · {n} de 4 completas</p>
+    <p className="selloCampus">Práctica aplicada · {n} de 10 completas</p>
     <h1 className="titular">Simulaciones profesionales</h1>
     <p>En cada ronda decides con la información disponible. Después se abre el siguiente periodo y puedes contrastar tu decisión con una alternativa.</p>
+    <Misiones borradores={borradores}/>
+    <h2>Casos breves · tres rondas</h2>
     <div className="simLista">{destinos.map(([id,tema,titulo,url,clave],i)=>{
       const j=borradores[clave]?.length||0;
       return <a key={id} href={url}>
@@ -159,5 +163,6 @@ function Caso({id,borradores,redactar}){
   </main>;
 }
 export default function Simulaciones({id,borradores={},redactar}){
+  if(Object.hasOwn(mandatos,id))return <Mandato key={id} {...{id,borradores,redactar}}/>;
   return id?<Caso key={id} {...{id,borradores,redactar}}/>:<Indice borradores={borradores}/>;
 }

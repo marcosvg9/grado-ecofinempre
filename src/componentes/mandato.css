@@ -1,0 +1,17 @@
+.mandato .simProgreso span {white-space:nowrap}
+.mandato .simCierre summary {cursor:pointer;font-size:14px;font-weight:650}
+.mandato .simCierre details[open] {border-top:1px solid var(--linea);margin-top:12px;padding:8px 0}
+.mandato .simCierre details[open] summary {margin-bottom:12px}
+.mandato .simEnlaces {margin-top:14px}
+.mandato .simEnsayo button {margin:4px 0}
+.mandato .mmColumnas .replicaTaller {margin-top:18px}
+.mandato .simEnsayo select {min-width:0;text-overflow:ellipsis}
+.mandato .magOpciones button {text-align:left}
+.mandato .magOpciones button[aria-pressed=true] {border-left:5px solid var(--acento)}
+.mandato .mmPlayer {overflow-wrap:anywhere}
+@media(max-width:450px){
+ .mandato .simProgreso span {font-size:11px}
+ .mandato .simProgreso {gap:4px}
+ .mandato .simCierre {padding:14px}
+ .mandato .mmPapel {padding:16px}
+}
