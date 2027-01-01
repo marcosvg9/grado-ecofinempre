@@ -64,6 +64,7 @@ export default function Biblioteca({serie,medios,escuchar,segunda,otros,listas,c
         <small>{vistos} de {lista.length} finalizados</small>
       </div>
       <Lista lista={lista} medios={medios}/>
+      {serie==="prediccion"&&<p><a href="#/laboratorio/investigacion/mesa">Continuar con la mesa de análisis y el bootstrap por bloques →</a></p>}
       {coleccion&&<p className="nota">Cada episodio incluye seis capítulos, una simulación con cifras didácticas, una pregunta de aplicación y una defensa oral. Puedes cambiar los supuestos o saltar a un capítulo desde la transcripción.</p>}
     </section>:segunda?<>
       <section className="mmPlayer mmPortada empresa">

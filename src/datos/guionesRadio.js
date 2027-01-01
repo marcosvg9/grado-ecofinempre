@@ -50,5 +50,21 @@ export default {
     [35.44,"El coste unitario","Si mantienes el consumo de energía por pieza, esos diez dólares pasan a cuarenta. Los otros noventa siguen igual. Fabricar la misma pieza cuesta ahora ciento treinta dólares."],
     [47.44,"La respuesta","¿Y si consigues gastar la mitad de combustible por pieza? El coste total baja a ciento diez."],
     [54.58,"Del coste al precio","Antes de trasladar esa subida al precio de venta, piensa en el margen, en la competencia y en lo que cuesta adaptar la fábrica. ¿Quién acaba pagando el ajuste?"]
+  ]),
+"23.12":episodio(75.245,[
+    [0,"El pedido de harina","Es lunes y gestionas una panadería. Pronto tendrás que pedir la harina de la semana que viene. Tienes dos modelos para prever cuántos sacos vas a necesitar. ¿Con cuál te quedas?"],
+    [12.69,"El sobre cerrado","Primero, ajustas los dos modelos con el historial del año pasado. Reservas enero y dejas febrero en un sobre cerrado para evaluar tu elección."],
+    [23.24,"Cuánto cuesta equivocarse","Imagina que te cuestan lo mismo un saco de más y uno de menos. Decides comparar los errores en valor absoluto. Así evitas que un exceso compense una falta."],
+    [36.72,"La elección de enero","En enero gana el segundo modelo y anotas tu decisión. Ahora sí, abrimos el sobre. Dentro están los resultados de dos semanas de febrero."],
+    [47.9,"Las dos semanas","En esas dos semanas, el primer modelo se equivocó en dos sacos cada vez. El segundo acertó de pleno la primera semana, pero en la segunda se desvió en tres."],
+    [61.9,"Un envío urgente","El segundo sigue ganando por medio saco de media. ¿Y si un fallo grande te obliga a pagar un envío urgente? Prueba a elevar los errores al cuadrado. ¿Cambia el ganador?"]
+  ]),
+  "4.03":episodio(82.79,[
+    [0,"Una ventaja pequeña","Volvamos a la panadería. Tu modelo ha ganado por medio saco de media en febrero. Con solo dos semanas de prueba, ¿te fiarías de esa ventaja?"],
+    [11.12,"Dos papeles","Coge dos papelitos. En el primero, apunta los errores absolutos de ambos modelos en la primera semana, dos y cero. En el segundo, los de la segunda semana, dos y tres."],
+    [25.1,"Con devolución","Mete los papeles en una taza. Saca uno, anota las dos cifras y devuélvelo antes de sacar el siguiente. Acabas de hacer una réplica de lo que llamamos bootstrap por pares."],
+    [39.25,"Semanas repetidas","Hay cuatro secuencias igual de probables. Si repites la primera semana, el segundo modelo gana por dos sacos. Si repites la segunda, pierde por uno."],
+    [51.85,"El resultado mixto","En las dos secuencias mixtas, vuelve a ganar por medio saco. Gana en tres de las cuatro. Eso no quiere decir que tenga un setenta y cinco por ciento de probabilidades de ganar en marzo."],
+    [66.16,"Semanas conectadas","¿Y si una huelga de reparto dura varias semanas? Conviene extraer bloques de semanas consecutivas para conservar parte de esa dependencia. Con solo dos semanas, antes de sacar conclusiones, ampliaría la prueba."]
   ])
 };

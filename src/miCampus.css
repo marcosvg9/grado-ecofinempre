@@ -130,3 +130,10 @@
  .filaGuardar .guardaRecurso,.filaGuardar>a{font-size:13px;padding:10px}
 }
 @media print{.filaGuardar,.mesaLibros aside,.papelLibros+.papelLibros{display:none}}
+.mallaCasos{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+.mallaCasos a{height:auto;min-height:54px;padding:7px;line-height:1.35;font-variant-numeric:tabular-nums}
+.mallaCasos b{font-size:12px;font-weight:450}
+@media(min-width:851px){
+ .rama[data-unica=true] h2{position:absolute;bottom:100%;margin-bottom:12px}
+ .rama[data-unica=true]::before,.rama[data-unica=true] :is(a,p)::before{display:none}
+}

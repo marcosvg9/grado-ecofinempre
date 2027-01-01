@@ -20,7 +20,9 @@ function Comparacion({codigo,m}){
     <div className="mmLeyenda"><span>○ Referencia</span><span>● Escenario</span></div>
     {m.datos.map(([nombre,valor,u],i)=>{
       const base=ref[i][1],valores=limites.map(t=>t[i][1]);
-      const min=Math.min(0,...valores),max=Math.max(0,...valores);
+      // Los empates pueden tener su máximo en el interior del dominio.
+      const porcentaje=codigo==="4.03"&&u==="%";
+      const min=porcentaje?0:Math.min(0,...valores),max=porcentaje?100:Math.max(0,...valores);
       const x=v=>100*(v-min)/(max-min||1);
       return <div key={nombre} className="mmMagnitud">
         <div className="mmFila"><b>{nombre}</b><span>{formato(base)} → <strong>{formato(valor)} {u}</strong></span></div>

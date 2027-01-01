@@ -83,6 +83,7 @@ export default function Inicio({estado,banco,cambiar}){
     <div className="titFila"><h2>Aprendizaje aplicado</h2></div>
     <div className="enlacesCampus">
       <a href="#/multimedia"><Icono id="audio"/> Economía en voz alta · {codigos.length} episodios</a>
+      <a href="#/multimedia/prediccion">Predicción · Dos episodios para comparar modelos</a>
       <a href="#/proyectos/pib">Previsión del PIB trimestral</a><a href="#/laboratorio/datos">Datos del INE, Eurostat y Banco de España</a>
       <a href="#/laboratorio/avanzado">Simuladores con R y Python</a><a href="#/laboratorio/arlanza">Dirige una empresa durante cinco años</a>
       <a href="#/laboratorio/tfg">Trabajos de fin de grado · Calendario y defensa</a>

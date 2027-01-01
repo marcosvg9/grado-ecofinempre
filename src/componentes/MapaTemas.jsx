@@ -8,7 +8,7 @@ import {Guardar} from "./Estanteria.jsx";
 function Rama({nombre,temas,filas,vacio}){
  const [abierta,mostrar]=useState(false);
  const visibles=abierta?temas:temas.slice(0,4);
- return <section className="rama">
+ return <section className="rama" data-unica={temas.length<=1}>
   <h2>{nombre} · {temas.length}</h2>
   {!temas.length&&<p>{vacio}</p>}
   {visibles.map(t=>{

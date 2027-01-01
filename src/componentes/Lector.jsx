@@ -2,6 +2,8 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {tonos,cuerpos,ubicacion,recuperarLectura,guardarLectura} from "../lectura.js";
 import "./lector.css";
 
+const useDisposicion=typeof window==="undefined"?React.useEffect:useLayoutEffect;
+
 export function useLector(ficha){
   const [foco,cambiarFoco]=useState(false);
   const [{opciones:inicio,marca}]=useState(()=>recuperarLectura(ficha.codigo,ficha.secciones.length));
@@ -19,7 +21,7 @@ export function useLector(ficha){
     else recordar();
     cambiarFoco(activo);
   }
-  useLayoutEffect(()=>{
+  useDisposicion(()=>{
     if(!ancla.current)return;
     const [el,dy]=ancla.current;
     ancla.current=null;

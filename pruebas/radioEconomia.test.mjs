@@ -8,7 +8,7 @@ import {validarProgreso} from "../src/almacen.js";
 import {TEMAS} from "../src/datos/temario.js";
 
 const valores=(id,a,b)=>calcular(id,[a,b]).datos.map(f=>f[1]);
-test("Tres parejas con ficha, ruta, seis escenas, aplicación y respaldo de la posición",()=>{
+test("Cuatro parejas con ficha, ruta, seis escenas, aplicación y respaldo de la posición",()=>{
   const pistas=Object.values(colecciones).flatMap(c=>c.lista);
   assert.deepEqual(pistas,Object.keys(radio));
   for(const [serie,c] of Object.entries(colecciones)){
@@ -42,6 +42,12 @@ test("Cada combinación de controles conserva las identidades del episodio",()=>
       if(id==="3.11")cerca(z*y/100,103-b);
       if(id==="11.04")cerca(y*a/100,x);
       if(id==="11.06")cerca(y-100,z);
+      if(id==="23.12"){cerca(x,b/2);cerca(y+x,a);cerca(z+b*b/2,a*a);}
+      if(id==="4.03"){
+        cerca(x,2-(a+b)/2);
+        const v=[2-a,2-b,2-(a+b)/2,2-(a+b)/2];
+        cerca(y,25*v.filter(d=>d>0).length);cerca(z,25*v.filter(d=>!d).length);
+      }
       total++;
     }
   }
@@ -54,4 +60,7 @@ test("Las soluciones de los retos se reproducen con los controles",()=>{
   assert.equal(valores("3.11",-2,5)[2],100);
   assert.equal(valores("11.04",5,25)[1],1500);
   assert.equal(valores("11.06",4,75)[1],100);
+  assert.deepEqual(valores("23.12",2,3),[1.5,.5,-.5]);
+  assert.deepEqual(valores("4.03",0,3),[.5,75,0]);
+  assert.deepEqual(valores("4.03",0,4),[0,25,50]);
 });

@@ -6,7 +6,7 @@ import {siguientePaso} from "../competencias.js";
 export function Huella({grupo}){
  return <div className="huellaCasos">
   <div className="mallaCasos">{grupo.filas.map(f=><a key={f.tema.codigo} href={"#/practicar/"+f.tema.codigo} data-casos={f.casos}
-   title={f.tema.codigo+" · "+f.tema.t+" · "+f.casos+"/3"} aria-label={f.tema.codigo+" · "+f.tema.t+" · "+f.casos+" casos resueltos"}>{f.casos}</a>)}</div>
+   title={f.tema.codigo+" · "+f.tema.t+" · "+f.casos+"/3"} aria-label={f.tema.codigo+" · "+f.tema.t+" · "+f.casos+" casos resueltos"}><span>{f.tema.codigo}</span><b>{f.casos}/3</b></a>)}</div>
   <div className="leyendaMalla"><span>Casos por ficha</span>{[0,1,2,3].map(n=><span key={n}><i data-casos={n}/>{n}</span>)}</div>
  </div>;
 }

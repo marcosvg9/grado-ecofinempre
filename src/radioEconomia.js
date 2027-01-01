@@ -1,7 +1,8 @@
 export const colecciones={
   macro:{nombre:"Macroeconomía",titulo:"Del titular del PIB a la economía de casa",descripcion:"Compara el crecimiento medio con el ritmo trimestral y distingue los intereses de la cuota de una hipoteca.",lista:["3.14","3.16"]},
   fiscal:{nombre:"Finanzas públicas",titulo:"¿En qué año cuenta la factura?",descripcion:"Sigue el gasto de un ayuntamiento desde la entrega hasta el pago. Después cambia de escala y examina la deuda de un país.",lista:["18.09","3.11"]},
-  historia:{nombre:"Historia económica",titulo:"Dos crisis vistas desde el mostrador",descripcion:"Una panadería durante la Gran Depresión y una fábrica ante la crisis del petróleo. Separa las cifras históricas de los supuestos de cada negocio.",lista:["11.04","11.06"]}
+  historia:{nombre:"Historia económica",titulo:"Dos crisis vistas desde el mostrador",descripcion:"Una panadería durante la Gran Depresión y una fábrica ante la crisis del petróleo. Separa las cifras históricas de los supuestos de cada negocio.",lista:["11.04","11.06"]},
+  prediccion:{nombre:"Predicción",titulo:"¿Cuánta harina pedirías?",descripcion:"Elige un modelo antes de abrir el sobre de febrero. Después, usa dos papeles y una taza para averiguar cuánto depende tu decisión de cada semana.",lista:["23.12","4.03"]}
 };
 export const serieDe=codigo=>Object.keys(colecciones).find(k=>colecciones[k].lista.includes(codigo));
 const prueba=(pregunta,opciones,correcta,razon)=>({pregunta,opciones,correcta,razon});
@@ -79,5 +80,29 @@ export const radio={
     reto:"Mantén el precio multiplicado por cuatro. ¿Cuánto combustible habría que ahorrar para recuperar el coste inicial sin contar la inversión?",
     calcular:(p,q)=>{const energia=10*p*(1-q/100);return [["Combustible",energia,"$/pieza"],["Coste total",90+energia,"$/pieza"],["Variación del coste",energia-10,"%"]];},
     prueba:prueba("Con un precio cuatro veces mayor, ¿qué ahorro físico deja el gasto energético en 10 dólares?",["75 %","50 %","25 %"],0,"Hay que consumir una cuarta parte. Así, 10 × 4 × 0,25 = 10. Esto no demuestra que la inversión sea rentable.")
+  },
+"23.12":{
+    titulo:"El sobre de febrero",materia:"Validación temporal y función de pérdida",
+    pregunta:"El modelo A se desvía dos sacos en cada semana. B se desvía cero y tres. ¿Por qué cambia el ganador según la pérdida que utilices?",
+    modelo:"El error absoluto medio de B es 1,5 sacos frente a 2 de A. La pérdida cuadrática media de B es 4,5 sacos² frente a 4 de A. La segunda penaliza más el error grande. Fijaría el criterio según los costes antes de abrir febrero. Si lo cambio después, necesitaré una prueba nueva.",
+    clave:"¿Separé la selección de enero de la prueba de febrero y justifiqué la pérdida antes de comparar?",
+    reglas:"Caso ficticio. A tiene errores absolutos (a, a) y B (0, b). Mostramos ventajas de B en pérdida media, calculadas como A menos B. En valor absoluto, a − b/2. En cuadrados, a² − b²/2. Una cifra positiva favorece a B. El coste real del envío urgente puede requerir una función por tramos.",
+    controles:[["Error de A cada semana",0,5,0.5,"sacos"],["Error de B la segunda semana",0,6,0.5,"sacos"]],
+    base:[2,2],fin:[2,3],escenas:[[2,2],[2,2],[2,2],[2,2],[2,3],[2,3]],
+    reto:"Fija A en dos sacos. Aumenta el segundo error de B hasta que B gane en valor absoluto y pierda en cuadrados.",
+    calcular:(a,b)=>[["Error absoluto medio de B",b/2,"sacos"],["Ventaja absoluta de B",a-b/2,"sacos"],["Ventaja cuadrática de B",a*a-b*b/2,"sacos²"]],
+    prueba:prueba("Tras ver febrero decides usar la pérdida que favorece a tu modelo. ¿Cómo evaluarías ahora la elección?",["Usaría enero","Reservaría otro periodo posterior","Volvería a medir febrero"],1,"Febrero ya influyó en la elección del criterio. Fija primero la regla y aplica la nueva prueba una sola vez.")
+  },
+  "4.03":{
+    titulo:"Dos papeles en una taza",materia:"Bootstrap por pares e incertidumbre",
+    pregunta:"En dos semanas A registra errores absolutos 2 y 2, y B registra 0 y 3. Al remuestrear semanas, ¿qué significa que B gane tres veces de cuatro?",
+    modelo:"Los pares son (2, 0) y (2, 3). Con devolución, las secuencias 11, 12, 21 y 22 dan ventajas medias de B de 2, 0,5, 0,5 y −1 sacos. Es una frecuencia en la distribución empírica de esos dos pares. No estima directamente la probabilidad de ganar el mes siguiente.",
+    clave:"¿Conservé los errores emparejados de cada semana y distinguí remuestreo de predicción?",
+    reglas:"Caso ficticio. A falla en dos sacos cada semana. Los controles fijan los errores absolutos de B. Se enumeran las cuatro secuencias equiprobables con devolución. B gana si su error medio es estrictamente inferior a dos. Los empates quedan fuera de las victorias. Con dependencia temporal se necesitan más observaciones para poder remuestrear bloques.",
+    controles:[["Error de B la primera semana",0,5,0.5,"sacos"],["Error de B la segunda semana",0,5,0.5,"sacos"]],
+    base:[2,2],fin:[0,3],escenas:[[0,3],[0,3],[0,3],[0,3],[0,3],[0,3]],
+    reto:"Mantén el primer error en cero. Lleva el segundo de tres a cuatro. ¿En cuántas secuencias gana B y en cuántas empata?",
+    calcular:(a,b)=>{const errores=[a,(a+b)/2,(a+b)/2,b];return [["Ventaja media de B",2-(a+b)/2,"sacos"],["Victorias de B",25*errores.filter(x=>x<2).length,"%"],["Empates",25*errores.filter(x=>x===2).length,"%"]];},
+    prueba:prueba("Si B tiene errores absolutos de cero y cuatro sacos, ¿en cuántas secuencias empata?",["Dos","Una","Tres"],0,"En 12 y 21, B promedia dos sacos, igual que A. En 11 gana y en 22 pierde.")
   }
 };

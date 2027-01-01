@@ -69,7 +69,7 @@ export function Estanteria({campus,cambiar}){
       <div>{lista.urls.length>1&&<><button aria-label={"Subir "+r.titulo} disabled={j===0} onClick={()=>mover(j,-1)}>↑</button><button aria-label={"Bajar "+r.titulo} disabled={j===lista.urls.length-1} onClick={()=>mover(j,1)}>↓</button></>}
       <button aria-label={"Quitar "+r.titulo} onClick={()=>poner(u)}>Quitar</button></div></div>;
     })}
-    {!!lista.urls.length&&<a className="exportaLista" download="coleccion-grado.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(resumenColeccion(lista,base).toWellFormed())}>Descargar índice con notas y enlaces ↓</a>}
+    {!!lista.urls.length&&<a className="exportaLista" download="coleccion-grado.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(resumenColeccion(lista,base).replace(/[\uD800-\uDFFF]/gu,"�"))}>Descargar índice con notas y enlaces ↓</a>}
    </section>
    <section className="papelLibros"><h2>Añadir a {lista.nombre}</h2>
     <div className="filtrosMapa"><input aria-label="Buscar en el catálogo" type="search" value={q} placeholder="Buscar por título, tema o código" onChange={e=>{buscar(e.target.value);ver(6);}}/>

@@ -2,6 +2,8 @@ import React,{useLayoutEffect,useRef,useState} from "react";
 import {centroNuevo,escalas,zoomInicial} from "../lectura.js";
 import "./ampliable.css";
 
+const useDisposicion=typeof window==="undefined"?React.useEffect:useLayoutEffect;
+
 // Los estados del modelo viven en el padre. Al mover la figura al diálogo
 // solo existe una copia de sus marcadores, ejes y controles en el documento.
 export default function Ampliable({titulo,children,panel}){
@@ -19,7 +21,7 @@ export default function Ampliable({titulo,children,panel}){
     previo.current=[c.scrollLeft,c.scrollTop,c.scrollWidth,c.scrollHeight];
     escala(n);
   }
-  useLayoutEffect(()=>{
+  useDisposicion(()=>{
     if(!abierto){
       hueco.current.style.height="";
       return;

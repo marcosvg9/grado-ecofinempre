@@ -17,7 +17,7 @@ Actualización del 1 de enero de 2027. La primera temporada recorre las seis pri
 
 ## 1. Universidad multimedia
 
-- [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con 28 episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
+- [x] [Aula](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia) con 30 episodios, gráficos interactivos, transcripciones, descarga y entrenamiento oral.
 - [x] Primera temporada de diez episodios con escucha continua y tres preguntas de aplicación. El episodio 06 combina lectura y audio.
 - [x] Dos clases magistrales sobre PIB y transmisión monetaria con siete pausas, modelos y defensa de las conclusiones.
 - [x] [Tres episodios de econometría causal](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia/causal) con datos simulados y [listas personales](https://marcosvg9.github.io/grado-ecofinempre/#/multimedia/listas) que conservan orden y velocidad en la copia de progreso. Los controles externos dependen del navegador.
@@ -148,3 +148,11 @@ El comando `npm run contrastar:territorio` verifica los 38 escenarios en R base 
 - [x] Seis mandatos de política monetaria, evaluación fiscal, competencia, supervisión bancaria, dirección financiera y gestión de fondos.
 - [x] Noticias al confirmar, efectos diferidos, acta con motivos, evaluación desglosada y comparación retrospectiva bajo los mismos acontecimientos. Integración en Mis trabajos y en la copia de progreso.
 - [x] Contraste de las 1.458 trayectorias con R base y Python 3 mediante `npm run contrastar:mandatos`.
+
+## Fase 5 · Estudio personalizado
+
+- [x] Objetivo de estudio y tiempo persistentes en la portada, indicadores por competencia y acceso a los casos de cada ficha.
+- [x] Mapa de requisitos, aplicaciones directas y conexiones transversales en las 360 fichas.
+- [x] Favoritos y colecciones con notas, orden manual, descarga del índice e integración en la copia de progreso.
+- [x] Lectura inmersiva, temas de color, marcador por apartado y visor de gráficos con zoom.
+- [x] Dos episodios de predicción con transcripciones, seis capítulos por sesión y simulaciones verificadas en R y Python.
