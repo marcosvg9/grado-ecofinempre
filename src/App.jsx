@@ -4,6 +4,7 @@ const Evidencias=React.lazy(()=>import("./componentes/Evidencias.jsx"));
 const Estudios=React.lazy(()=>import("./componentes/Estudios.jsx"));
 const Cola=React.lazy(()=>import("./componentes/Cola.jsx"));
 const Multimedia=React.lazy(()=>import("./componentes/Multimedia.jsx"));
+const Especializaciones=React.lazy(()=>import("./componentes/Especializaciones.jsx"));
 const Recorridos=React.lazy(()=>import("./componentes/Recorridos.jsx"));
 const Proyectos=React.lazy(()=>import("./componentes/Proyectos.jsx"));
 import Trabajos,{RevisarCopia} from "./componentes/Trabajos.jsx";
@@ -278,6 +279,12 @@ export default function App() {
         Quedan borradores de esta pestaña por comparar antes de cerrarla.
         <button className="botonMini" onClick={()=>mostrarCopia(origen.copia)}>Revisar ahora</button>
       </div>}
+      {ruta.vista==="especializaciones"&&<React.Suspense fallback={<p role="status">Abriendo especializaciones…</p>}>
+        <Especializaciones key={ruta.id||"lista"} id={ruta.id} registros={estado.especializaciones} guardar={v=>{
+          const ms=Date.now();
+          setEstado(prev=>conFecha({...prev,especializaciones:{...prev.especializaciones,[ruta.id]:v}},"especializaciones/"+ruta.id,ms));
+        }}/>
+      </React.Suspense>}
       {ruta.vista==="recorridos"&&<React.Suspense fallback={<p role="status">Abriendo recorrido…</p>}>
         <Recorridos id={ruta.id} registros={estado.recorridos} guardar={guardarRecorrido}/>
       </React.Suspense>}

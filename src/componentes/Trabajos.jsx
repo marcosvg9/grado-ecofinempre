@@ -15,7 +15,7 @@ export default function Trabajos({estado,exportar}){
     <div className="filaTrabajo"><h1 className="titular">Mis trabajos</h1>
       <a className="cta" href="#/evidencias">Carpeta de evidencias →</a>
       <button className="cta suave" onClick={exportar}>Exportar progreso ↓</button></div>
-    <p>Recupera el cuaderno del consejo, talleres de ediciones y SQL, recorridos, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
+    <p>Recupera el cuaderno del consejo, talleres de ediciones y SQL, recorridos, especializaciones, proyectos, estudios, simulaciones, exámenes integradores y TFG. Cada trimestre del PIB se guarda por separado.</p>
     {trabajos.length>0?<><div className="filaTrabajo">
       <div className="opcionesTiempo" role="group" aria-label="Estado del trabajo">{grupos.map(g=>
         <button key={g} aria-pressed={g===filtro} onClick={()=>filtrar(g)}>{g} · {coincidencias.filter(t=>g==="Todos"||g===t.fase).length}</button>
@@ -27,7 +27,7 @@ export default function Trabajos({estado,exportar}){
       <div><small>{t.tipo} · {fechaCorta(t.fecha)}</small><h2>{t.titulo}</h2><p>{t.paso}</p></div>
       <span data-fase={t.fase}>{t.fase}</span><Icono id="ir"/>
     </a>)}</div></>:<section className="panelLab"><h2>Empieza tu primer trabajo</h2><p>Al escribir una respuesta o tomar una decisión aparecerá aquí. Si ya tienes una copia, puedes recuperarla en Preferencias.</p></section>}
-    <div className="enlacesCampus"><a href="#/recorridos">Recorridos profesionales →</a><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/investigacion">Investigación →</a>
+    <div className="enlacesCampus"><a href="#/especializaciones">Especializaciones →</a><a href="#/recorridos">Recorridos profesionales →</a><a href="#/proyectos">Proyectos profesionales →</a><a href="#/laboratorio/investigacion">Investigación →</a>
       <a href="#/laboratorio/simulaciones">Simulaciones →</a><a href="#/laboratorio/integradores">Integradores →</a>
       <a href="#/laboratorio/tfg">Trabajos de fin de grado →</a><a href="#/ajustes">Borradores e importación →</a></div>
     <p className="nota">Última edición en hora local. Solo se recuperan los borradores antiguos que sigan disponibles en esta pestaña. Las versiones antiguas pueden carecer de fecha. «Terminados» indica que has completado la actividad, con independencia de la nota.</p>

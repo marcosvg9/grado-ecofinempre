@@ -69,6 +69,7 @@ export default function Inicio({estado,banco,cambiar}){
       <a href="#/diagnostico">Diagnóstico</a>
       <a href="#/repaso">Repaso{cola?" · "+cola:""}</a>
       <a href="#/desarrollo">{aula.escrito?aula.escrito.fin?"Revisar entrega":"Continuar examen":"Examen de desarrollo"}</a>
+      <a href="#/especializaciones">Especializaciones avanzadas</a>
       <a href="#/recorridos">Recorridos profesionales</a>
       <a href="#/buscar">Buscar recursos</a>
     </div>

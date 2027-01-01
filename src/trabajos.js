@@ -1,4 +1,5 @@
 import {fuentes} from "./datos/fuentesCasos.js";
+import {avance} from "./especializaciones.js";
 import {situacion} from "./recorridos.js";
 import {esquemas,recursos} from "./datos/recursosCampus.js";
 import {periodos,nombres} from "./avanzado/mesaPIB.js";
@@ -96,8 +97,8 @@ export function grupoBorrador(k){
   const m=/^(inv|sim)-([a-z]+)-/.exec(k);
   if(m)return (m[1]==="inv"?"investigacion/":"simulaciones/")+m[2];
 }
-const grupos=["recorridos","proyectos","tfg","integradores"];
-const clavesFecha=new Set(["estudios/pge","estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>r.tipo==="Recorrido").map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
+const grupos=["especializaciones","recorridos","proyectos","tfg","integradores"];
+const clavesFecha=new Set(["estudios/pge","estudios/nike",...Object.keys(fuentes).map(id=>"estudios/"+id),...recursos.filter(r=>["Especialización","Recorrido"].includes(r.tipo)).map(r=>r.url.slice(2)),...idsProyecto.map(id=>"proyectos/"+id),...recursos.filter(r=>["TFG","Estudio","Integrador","Simulación"].includes(r.tipo)).map(r=>r.url.slice(14))]);
 for(const id of ["carpeta","datos/cnae","datos/fuentes","datos/produccion","datos/ediciones","datos/sql","multimedia/9.01"])clavesFecha.add(id);
 export function validarEdiciones(datos){
   return Object.fromEntries(Object.entries(datos||{}).filter(([k,v])=>clavesFecha.has(k)&&entero(v,1,8640000000000000)));
@@ -156,10 +157,15 @@ export function listarTrabajos(estado){
       continue;
     }
     const [grupo,id,periodo]=clave.split("/");
-    const base=grupo==="multimedia"||grupo==="estudios"||grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
+    const base=grupo==="especializaciones"||grupo==="multimedia"||grupo==="estudios"||grupo==="proyectos"||grupo==="recorridos"?"#/"+grupo+"/":"#/laboratorio/"+grupo+"/";
     const recurso=porURL.get(grupo==="arlanza"?"#/laboratorio/arlanza":base+id);
     if(!recurso)continue;
     let fase="En curso",paso,plazo=null;
+    if(grupo==="especializaciones"){
+      const {n,paso}=avance(id,v);
+      filas.push({...recurso,clave,fecha:estado.ediciones?.[clave],fase:n===5?"Terminados":"En curso",paso});
+      continue;
+    }
     if(grupo==="recorridos"){
       const estadoRuta=situacion(v);
       filas.push({...recurso,clave,...estadoRuta,fecha:estado.ediciones?.[clave]});

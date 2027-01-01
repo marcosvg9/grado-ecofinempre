@@ -66,5 +66,37 @@ export default {
     [39.25,"Semanas repetidas","Hay cuatro secuencias igual de probables. Si repites la primera semana, el segundo modelo gana por dos sacos. Si repites la segunda, pierde por uno."],
     [51.85,"El resultado mixto","En las dos secuencias mixtas, vuelve a ganar por medio saco. Gana en tres de las cuatro. Eso no quiere decir que tenga un setenta y cinco por ciento de probabilidades de ganar en marzo."],
     [66.16,"Semanas conectadas","¿Y si una huelga de reparto dura varias semanas? Conviene extraer bloques de semanas consecutivas para conservar parte de esa dependencia. Con solo dos semanas, antes de sacar conclusiones, ampliaría la prueba."]
+  ]),
+  "4.15":episodio(66.1,[
+    [0,"La ventanilla","En una oficina de empleo quieren saber cuántas personas encontrarán trabajo tras un curso. Solo han terminado diez. ¿Qué dirías si seis ya tienen contrato?"],
+    [11.43,"La primera cifra","La proporción observada es del sesenta por ciento. Ahora bien, diez personas son muy pocas. Imagina que dispones de información anterior."],
+    [21.5,"El punto de partida","Tu distribución previa es una beta con parámetros dos y dos. Está centrada en la mitad. Le das un peso equivalente a cuatro observaciones."],
+    [32.7,"Llegan los datos","Sumas los seis contratos al primer parámetro y los cuatro casos restantes al segundo. Obtienes una beta con parámetros ocho y seis."],
+    [43.32,"La predicción","¿Qué probabilidad asignas a que la siguiente persona encuentre trabajo? Si los casos son comparables e independientes dado el parámetro, divides ocho entre catorce."],
+    [54.35,"La pregunta pendiente","Sale algo más del cincuenta y siete por ciento. Pero cuidado. Para decir que el curso funciona, aún falta saber qué habría ocurrido sin él."]
+  ]),
+  "20.06":episodio(64.2,[
+    [0,"La lista de espera","Volvamos a la oficina de empleo. Esta vez hay más solicitudes que plazas. Para acceder al curso hace falta sacar setenta puntos en una prueba."],
+    [9.48,"A ambos lados","Imagina a dos aspirantes. Una saca sesenta y nueve coma nueve. La otra, setenta coma uno. Solo la segunda entra en el curso."],
+    [20.4,"El salto","Al acercarte al corte desde abajo, la tasa estimada de empleo llega al cuarenta por ciento. Desde arriba, al cincuenta y dos."],
+    [30.8,"La comparación","La diferencia son doce puntos porcentuales. ¿Se la puedes atribuir al curso? Necesitas que, sin el programa, la tasa evolucionara de forma continua."],
+    [41.94,"La beca","Y ahora descubres algo. Quien alcanza los setenta puntos recibe también una beca de transporte. La beca podría facilitar la búsqueda de trabajo."],
+    [52.6,"El alcance","En ese caso, el salto recoge el efecto conjunto cerca del corte. Antes de extrapolar, pregunta qué otras reglas cambian justo en el mismo sitio."]
+  ]),
+  "3.13":episodio(66.1,[
+    [0,"El consejo","Imagina que hoy tienes voto en el banco central. La inflación está en el tres por ciento. El objetivo es el dos. ¿Qué tipo propones?"],
+    [11.54,"La referencia","Toma una regla de Taylor sencilla. Supón que el tipo real neutral es del uno por ciento. Añade la inflación actual. Ya tienes cuatro."],
+    [22.8,"Los precios","La inflación supera el objetivo en un punto. La regla añade la mitad de esa desviación. De momento, llevas cuatro y medio."],
+    [33.16,"La actividad","Pero la economía produce un dos por ciento menos que su potencial. Multiplicas esa brecha por un medio. Toca restar un punto."],
+    [43.58,"El voto","El resultado es un tipo nominal del tres y medio por ciento. ¿Qué pasaría si la brecha fuese cero? Volverías al cuatro y medio."],
+    [54.68,"El matiz","La dificultad está en que nadie observa directamente el producto potencial. Antes de votar, yo pediría otra estimación de la brecha. ¿Cambiaría tu decisión?"]
+  ]),
+  "23.03":episodio(69.2,[
+    [0,"La sorpresa","Es jueves. El banco central acaba de subir los tipos medio punto. En la mesa de análisis te preguntan cuánto de esa subida ha sido una sorpresa."],
+    [10.67,"La víspera","Ayer el mercado ya esperaba una subida de un cuarto de punto. La decisión supera esa previsión en veinticinco puntos básicos."],
+    [20.52,"El modelo","Imagina que has identificado una perturbación monetaria. En tu modelo, una sorpresa de un punto reduce la producción un cero coma ocho por ciento al cabo de un año."],
+    [33.95,"La escala","Si la respuesta es lineal, divide esa caída entre cuatro. Para nuestra sorpresa, obtienes una caída del cero coma dos por ciento."],
+    [44.4,"La referencia","¿Significa eso que dentro de un año la producción será menor que hoy? No necesariamente. Comparas con la trayectoria que habría seguido sin esa perturbación."],
+    [56.3,"Otra noticia","Durante la rueda de prensa también se anunció una revisión del crecimiento. ¿Puedes separar el efecto de los tipos del efecto de esa noticia? Ahí empieza la identificación."]
   ])
 };

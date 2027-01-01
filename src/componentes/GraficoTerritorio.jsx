@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {nombres} from "../avanzado/motorTerritorio.js";
 import {fmt} from "../avanzado/comun.js";
@@ -37,9 +38,17 @@ export default function GraficoTerritorio({r}){
  const y=v=>234-210*v/max;
  const etiquetas=lorenz?["Antes","Después"]:["País Vasco","Sintético"];
  const label=lorenz?"Gasto acumulado (%)":"PIB por habitante · Miles de dólares de 1986";
+ const panel=<>
+  <label>{lorenz?"Hogares acumulados":"Año"} · <b>{t}{lorenz?" %":""}</b>
+   <input type="range" min="0" max={datos.length-1} value={i} aria-valuetext={t+(lorenz?" %":"")} onChange={e=>ver(+e.target.value)}/>
+  </label>
+  <output><span>{etiquetas[0]} · {fmt(a,4)}</span><span>{etiquetas[1]} · {fmt(b,4)}</span></output>
+  <p role="status">{lorenz?"Cambio en la cuota · "+fmt(b-a,4)+" pp. La diagonal indica igualdad.":"Brecha · "+fmt(a-b,4)+". La vertical discontinua marca el corte de 1970."}</p>
+ </>;
  return <figure className="mtPerfil">
   <figcaption>{label}</figcaption>
-  <svg viewBox="0 0 558 270" aria-hidden="true">
+  <Ampliable titulo={label} panel={panel}>
+   <svg viewBox="0 0 558 270" aria-hidden="true">
    {[0,.25,.5,.75,1].map(k=><g key={k}><path d={"M46 "+y(k*max)+"H532"} stroke="#c1d9d3"/><text x="39" textAnchor="end" y={y(k*max)+5} fontSize="16" fill="currentColor">{fmt(k*max,k*max%1?2:0)}</text></g>)}
    {lorenz?<path d="M46 234L532 24" stroke="#829790" strokeWidth="2"/>:<path d={"M"+x(15)+" 24V234"} stroke="#455664" strokeDasharray="4 4" strokeWidth="2"/>}
    {(lorenz?[0,25,50,75,100]:[0,15,30,42]).map(j=><text key={j} x={x(j)} y="258" textAnchor="middle" fill="currentColor" fontSize="16">{datos[j][0]}</text>)}
@@ -49,10 +58,7 @@ export default function GraficoTerritorio({r}){
     <circle cx={x(i)} cy={y(datos[i][k])} r={k===1?6:3} fill="white" strokeWidth="2.5"/>
    </g>)}
   </svg>
-  <label>{lorenz?"Hogares acumulados":"Año"} · <b>{t}{lorenz?" %":""}</b>
-   <input type="range" min="0" max={datos.length-1} value={i} aria-valuetext={t+(lorenz?" %":"")} onChange={e=>ver(+e.target.value)}/>
-  </label>
-  <output><span>{etiquetas[0]} · {fmt(a,4)}</span><span>{etiquetas[1]} · {fmt(b,4)}</span></output>
-  <p role="status">{lorenz?"Cambio en la cuota · "+fmt(b-a,4)+" pp. La diagonal indica igualdad.":"Brecha · "+fmt(a-b,4)+". La vertical discontinua marca el corte de 1970."}</p>
- </figure>;
+   </Ampliable>
+   {panel}
+   </figure>;
 }

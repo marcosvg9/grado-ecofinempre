@@ -1,6 +1,7 @@
 // Solo metadatos. Los datos, modelos y soluciones permanecen en sus módulos.
 import {casos as biblioteca} from "../src/datos/biblioteca.js";
 import {existsSync,writeFileSync} from "node:fs";
+import {especializaciones} from "../src/especializaciones.js";
 import {nombres} from "../src/casosRecorridos.js";
 import {expedientes} from "../src/avanzado/expedientes.js";
 import {casos} from "../src/avanzado/modelos.js";
@@ -19,6 +20,7 @@ const recursos=[],esquemas={};
 function agregar(tipo,ruta,titulo,duracion,nivel,fuente,temas="",fichas=[]){
   recursos.push({tipo,url:"#/"+ruta,titulo,duracion,nivel,fuente,temas,fichas});
 }
+for(const [id,e] of Object.entries(especializaciones))agregar("Especialización","especializaciones/"+id,e.titulo,"4 seminarios",4,e.fuente,e.tema+" proyecto defensa oral R Python máster",e.fichas);
 agregar("Estudio de caso","estudios/pge","Presupuestos Generales del Estado · 2023","14 capítulos",2,"BOE · IGAE · Eurostat","PGE Hacienda pública presupuesto ejecución gasto impuestos ingresos becas pensiones vivienda deuda déficit PIB SEC 2010",["18.01","18.02","18.03","18.04","18.05","18.06","18.07","18.08","18.09","3.11","13.01"]);
 agregar("Caso empresarial","estudios/telefonica","Telefónica · Inversión y ventas","25 min",3,"Telefónica 2024","CapEx ingresos intensidad inversión R Python",["7.03"]);
 agregar("Caso empresarial","estudios/santander","Santander · Ratio de eficiencia","25 min",3,"Santander 2024","Costes entidad bancaria ingresos R Python",["6.08"]);

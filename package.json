@@ -26,6 +26,7 @@
     "contrastar:360": "node herramientas/contrastar-360.mjs",
     "contrastar:regimenes": "node herramientas/contrastar-regimenes.mjs",
     "contrastar:mandatos": "node herramientas/contrastar-mandatos.mjs",
+    "contrastar:especializaciones": "node herramientas/contrastar-especializaciones.mjs",
     "contrastar:prediccion": "node herramientas/contrastar-prediccion.mjs",
     "contrastar:robustez": "node herramientas/contrastar-robustez.mjs",
     "contrastar:mesa": "node herramientas/contrastar-mesa.mjs",

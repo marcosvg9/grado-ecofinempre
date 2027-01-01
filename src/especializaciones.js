@@ -1,0 +1,60 @@
+// El progreso se deriva de las respuestas. Nunca se importa una nota precalculada.
+export const especializaciones={
+  econometria:{
+    titulo:"Econometría avanzada y ciencia de datos",serie:"inferencia",
+    pregunta:"¿Cómo distinguir una buena predicción de una explicación causal?",
+    tema:"Control sintético para el País Vasco",fuente:"Synth · 1955–1997",
+    fichas:["4.15","4.16","4.12","23.12","20.01","20.06","20.07","20.04"],
+    claves:[1,2,0,1],soluciones:[2,0,1,2,1,0],
+    objetivos:[0.07696564,0.18033933,-0.82641233,-0.58105787]
+  },
+  macro:{
+    titulo:"Macroeconomía y bancos centrales",serie:"bancos",
+    pregunta:"¿Qué parte de la caída industrial atribuirías a la política monetaria?",
+    tema:"La industria de EE. UU. en abril de 2020",fuente:"FRED · 1989–2024",
+    fichas:["3.13","3.16","23.01","23.10","23.03","23.04","23.05","23.13"],
+    claves:[2,1,0,2],soluciones:[1,2,0,1,0,2],
+    objetivos:[-18.43246236,-17.35417963,-1.07828273,-7.12817939]
+  }
+};
+export const etapas=["Diagnóstico","Seminarios","Examen","Proyecto","Defensa"];
+const elegida=x=>Number.isInteger(x)&&x>=0&&x<=2;
+const vector=(v,n,regla)=>Array.isArray(v)&&v.length===n&&Array.from(v).every(regla);
+const texto=n=>x=>typeof x==="string"&&x.length<=n;
+export function validarEspecializaciones(datos){
+  const validos={};let omitidos=0;
+  if(!datos||typeof datos!=="object"||Array.isArray(datos))return {validos,omitidos:1};
+  for(const [id,v] of Object.entries(datos)){
+    if(!Object.hasOwn(especializaciones,id)||!v||typeof v!=="object"||Array.isArray(v)){omitidos++;continue;}
+    const r={};
+    const reglas={
+      etapa:x=>Number.isInteger(x)&&x>=0&&x<etapas.length,
+      entrada:x=>vector(x,4,y=>y===null||elegida(y)),examen:x=>vector(x,6,y=>y===null||elegida(y)),
+      diagnostico:x=>x===true,corregido:x=>x===true,comprobado:x=>x===true,
+      notas:x=>vector(x,4,texto(1500)),valores:x=>vector(x,4,texto(22)),
+      informe:texto(5000),rubrica:x=>vector(x,4,elegida)
+    };
+    for(const [k,x] of Object.entries(v)){
+      if(Object.hasOwn(reglas,k)&&reglas[k](x))r[k]=x;else omitidos++;
+    }
+    if(Object.keys(r).length)validos[id]=r;
+  }
+  return {validos,omitidos};
+}
+export function coincide(texto,valor){
+  const s=(texto??"").trim().replace(",",".").replace("−","-");
+  return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(s)&&Math.abs(Number(s)-valor)<=0.00051;
+}
+export const caracteres=s=>(s||"").replace(/\s+/g," ").trim().length;
+export function avance(id,r={}){
+  const {claves,soluciones,objetivos}=especializaciones[id];
+  const nota=(clave,respuestas,entregado)=>entregado&&vector(respuestas,clave.length,elegida)?clave.filter((n,i)=>n===respuestas[i]).length:null;
+  const diagnostico=nota(claves,r.entrada,r.diagnostico),examen=nota(soluciones,r.examen,r.corregido);
+  const notas=claves.map((_,i)=>caracteres(r.notas?.[i])>=80);
+  const cifras=objetivos.map((v,i)=>coincide(r.valores?.[i],v));
+  const defensa=r.rubrica?.reduce((a,b)=>a+b,0)??null;
+  const hitos=[diagnostico!==null,notas.every(Boolean),examen>=5,!!r.comprobado&&cifras.every(Boolean)&&caracteres(r.informe)>=300,defensa>=6&&r.rubrica.every(Boolean)];
+  const n=hitos.filter(Boolean).length,pendiente=hitos.indexOf(false);
+  return {diagnostico,examen,notas,cifras,defensa,hitos,n,pendiente,
+    paso:n+"/5 · "+(pendiente<0?"Recorrido completado":"Siguiente paso · "+etapas[pendiente])};
+}

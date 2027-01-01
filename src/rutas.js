@@ -79,6 +79,8 @@ export function parsearRuta(hash) {
   if(pge)return {vista:"estudios",idCaso:"pge",capitulo:Number(pge[1]||0)};
   const nike=/^estudios\/nike(?:\/([1-9]|10))?$/.exec(h);
   if(nike)return {vista:"estudios",capitulo:Number(nike[1]||1)};
+  if(h==="especializaciones")return {vista:h};
+  if(/^especializaciones\/(econometria|macro)$/.test(h))return {vista:"especializaciones",id:h.split("/")[1]};
   if(h==="recorridos")return {vista:h};
   if(/^recorridos\/(cierre|consejo)$/.test(h))return {vista:"recorridos",id:h.split("/")[1]};
   if(h==="evidencias")return {vista:h};

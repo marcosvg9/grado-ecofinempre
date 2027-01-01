@@ -2,7 +2,9 @@ export const colecciones={
   macro:{nombre:"Macroeconomía",titulo:"Del titular del PIB a la economía de casa",descripcion:"Compara el crecimiento medio con el ritmo trimestral y distingue los intereses de la cuota de una hipoteca.",lista:["3.14","3.16"]},
   fiscal:{nombre:"Finanzas públicas",titulo:"¿En qué año cuenta la factura?",descripcion:"Sigue el gasto de un ayuntamiento desde la entrega hasta el pago. Después cambia de escala y examina la deuda de un país.",lista:["18.09","3.11"]},
   historia:{nombre:"Historia económica",titulo:"Dos crisis vistas desde el mostrador",descripcion:"Una panadería durante la Gran Depresión y una fábrica ante la crisis del petróleo. Separa las cifras históricas de los supuestos de cada negocio.",lista:["11.04","11.06"]},
-  prediccion:{nombre:"Predicción",titulo:"¿Cuánta harina pedirías?",descripcion:"Elige un modelo antes de abrir el sobre de febrero. Después, usa dos papeles y una taza para averiguar cuánto depende tu decisión de cada semana.",lista:["23.12","4.03"]}
+  prediccion:{nombre:"Predicción",titulo:"¿Cuánta harina pedirías?",descripcion:"Elige un modelo antes de abrir el sobre de febrero. Después, usa dos papeles y una taza para averiguar cuánto depende tu decisión de cada semana.",lista:["23.12","4.03"]},
+  inferencia:{nombre:"Inferencia",titulo:"¿Funciona el curso de empleo?",descripcion:"Estima la probabilidad de encontrar trabajo y averigua qué se puede atribuir al programa cuando las plazas dependen de una nota de corte.",lista:["4.15","20.06"]},
+  bancos:{nombre:"Bancos centrales",titulo:"El día de la decisión",descripcion:"Vota con una regla sencilla. Después, pasa a la mesa de análisis y separa el movimiento previsto de la sorpresa monetaria.",lista:["3.13","23.03"]}
 };
 export const serieDe=codigo=>Object.keys(colecciones).find(k=>colecciones[k].lista.includes(codigo));
 const prueba=(pregunta,opciones,correcta,razon)=>({pregunta,opciones,correcta,razon});
@@ -104,5 +106,53 @@ export const radio={
     reto:"Mantén el primer error en cero. Lleva el segundo de tres a cuatro. ¿En cuántas secuencias gana B y en cuántas empata?",
     calcular:(a,b)=>{const errores=[a,(a+b)/2,(a+b)/2,b];return [["Ventaja media de B",2-(a+b)/2,"sacos"],["Victorias de B",25*errores.filter(x=>x<2).length,"%"],["Empates",25*errores.filter(x=>x===2).length,"%"]];},
     prueba:prueba("Si B tiene errores absolutos de cero y cuatro sacos, ¿en cuántas secuencias empata?",["Dos","Una","Tres"],0,"En 12 y 21, B promedia dos sacos, igual que A. En 11 gana y en 22 pierde.")
+  },
+  "4.15":{
+    titulo:"Seis contratos entre diez",materia:"Predicción beta-binomial",
+    pregunta:"¿Qué le dirías a la siguiente persona que va a terminar el curso?",
+    modelo:"Con una previa Beta(2, 2) y seis éxitos entre diez, la posterior es Beta(8, 6). Su media, 8/14, predice un contrato con probabilidad del 57,14 % si la nueva persona comparte la misma tasa. La selección de participantes limita la extrapolación.",
+    clave:"¿Separé la predicción de la eficacia causal del curso?",
+    reglas:"Ejemplo simulado. Diez ensayos independientes condicionalmente a una tasa común. La previa Beta(k, k) aporta un peso de 2k. Con s contratos, la probabilidad predictiva es (k + s)/(2k + 10).",
+    controles:[["Parámetro previo k",1,10,1,""],["Contratos entre diez",0,10,1,""]],
+    base:[1,6],fin:[2,6],escenas:[[1,6],[1,6],[2,6],[2,6],[2,6],[2,6]],
+    reto:"Fija ocho contratos. ¿Por qué aumenta la distancia entre la predicción y el 80 % al subir k?",
+    calcular:(a,b)=>[["Alfa posterior",a+b,""],["Beta posterior",a+10-b,""],["Probabilidad predictiva",100*(a+b)/(2*a+10),"%"]],
+    prueba:prueba("¿Cuándo deja de importar k para la media posterior?",["Con diez contratos","Con cinco contratos","Con cero contratos"],1,"Cinco de diez coincide con el centro de la previa. La incertidumbre sí cambia con k.")
+  },
+  "20.06":{
+    titulo:"A una décima de la plaza",materia:"Discontinuidad en el umbral",
+    pregunta:"¿Aprobarías la extensión del curso a partir del salto de doce puntos?",
+    modelo:"Cerca de 70, la diferencia estimada es de 52 − 40 = 12 puntos porcentuales. Si curso y beca cambian juntos, se identifica el paquete bajo continuidad y ausencia de selección precisa. Pediría intervalos, densidad y balance local antes de decidir.",
+    clave:"¿Expliqué qué cambia al cruzar el umbral y a quién se aplica el resultado?",
+    reglas:"Ejemplo simulado de asignación determinista. Las tasas son límites estimados a ambos lados de 70. El salto en puntos es el límite superior menos el inferior. Se omite el error muestral.",
+    controles:[["Desde abajo",10,90,1,"%"],["Desde arriba",10,90,1,"%"]],
+    base:[40,40],fin:[40,52],escenas:[[40,40],[40,40],[40,52],[40,52],[40,52],[40,52]],
+    reto:"Reproduce el mismo salto desde una tasa del 60 %. ¿Se mantiene el aumento relativo?",
+    calcular:(a,b)=>[["Por debajo",a,"%"],["Por encima",b,"%"],["Salto",b-a,"pp"]],
+    prueba:prueba("Con 40 % y 52 %, ¿cuánto aumenta la tasa respecto a la inferior?",["12 %","23,08 %","30 %"],2,"El incremento de 12 puntos se divide entre 40 para obtener el cambio relativo.")
+  },
+  "3.13":{
+    titulo:"Tu voto en el consejo",materia:"Regla de Taylor",
+    pregunta:"Revisan la brecha de −2 % a −1 %. ¿Qué cambia en tu voto con una inflación del 3 %?",
+    modelo:"Con neutral real del 1 % y objetivo del 2 %, pasaría de 3,5 % a 4 %. El cambio de medio punto viene de la estimación del potencial. Pediría una banda de escenarios y explicaría la sensibilidad del voto.",
+    clave:"¿He cuantificado el efecto de revisar la brecha sin cambiar la inflación?",
+    reglas:"Regla ilustrativa sin suavizado ni límite inferior. Tipo nominal = 1 + inflación + 0,5 × (inflación − 2) + 0,5 × brecha. La brecha mide la desviación porcentual respecto del potencial.",
+    controles:[["Inflación",-1,7,0.5,"%"],["Brecha de producto",-6,6,0.5,"%"]],
+    base:[3,0],fin:[3,-2],escenas:[[3,0],[3,0],[3,0],[3,-2],[3,0],[3,-2]],
+    reto:"Fija la inflación en el 4 %. ¿Qué brecha deja el tipo nominal en el 3 %?",
+    calcular:(a,b)=>[["Ajuste por precios",(a-2)/2,"pp"],["Ajuste por actividad",b/2,"pp"],["Tipo nominal",1.5*a+b/2,"%"]],
+    prueba:prueba("Con brecha constante, un punto más de inflación eleva el tipo en…",["1,5 puntos","0,5 puntos","1 punto"],0,"La inflación entra directamente y también a través de la desviación respecto al objetivo.")
+  },
+  "23.03":{
+    titulo:"La subida que ya se esperaba",materia:"Sorpresa y respuesta dinámica",
+    pregunta:"El banco sube 25 pb y se esperaban 50. ¿Por qué podría aumentar la producción frente al escenario previsto?",
+    modelo:"La sorpresa es de −25 pb. Con una respuesta lineal de −0,8 % por punto, la producción quedaría un 0,2 % por encima del contrafactual al año. La interpretación monetaria exige separar noticias simultáneas sobre la coyuntura.",
+    clave:"¿Identifiqué la sorpresa y la base de comparación?",
+    reglas:"Escenario ficticio lineal. Cien puntos básicos equivalen a un punto porcentual. La respuesta supuesta a doce meses es −0,8 % por punto de sorpresa identificada. Se mantiene el resto de perturbaciones.",
+    controles:[["Cambio esperado",-75,100,5,"pb"],["Cambio anunciado",-75,100,5,"pb"]],
+    base:[0,50],fin:[25,50],escenas:[[0,50],[25,50],[0,100],[25,50],[25,50],[25,50]],
+    reto:"Consigue una respuesta positiva aunque el tipo suba. Después anula la sorpresa sin cambiar el anuncio.",
+    calcular:(a,b)=>[["Sorpresa",b-a,"pb"],["Sorpresa en puntos",(b-a)/100,"pp"],["Producción al año",(a-b)*0.008,"%"]],
+    prueba:prueba("Se esperaba una bajada de 25 pb y el tipo queda igual. ¿Qué sorpresa hay?",["0 pb","−25 pb","+25 pb"],2,"El anuncio supera en 25 pb el cambio previsto, aunque el tipo observado no se mueva.")
   }
 };

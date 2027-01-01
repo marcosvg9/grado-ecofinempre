@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {fmt} from "../practica.js";
 import "./estructural.css";
@@ -29,35 +30,42 @@ export default function Estructural({r,config,cambiar}){
   const H=config[5],i=H-1,{serie}=r,a=serie[i];
   const limites=signos?["min","max"]:["lo","hi"];
   const mover=h=>cambiar([...config.slice(0,5),h].join("|"));
-  return <section className="estComparar">
-    <figure>
-      <figcaption>{r.variable} · {r.un}</figcaption>
-      <div className="estModos" role="group" aria-label="Zona sombreada">
+  const modos=<div className="estModos" role="group" aria-label="Zona sombreada">
         <button type="button" aria-pressed={!signos} onClick={()=>mostrar(false)}>IC del 95 % de Jordà</button>
         <button type="button" aria-pressed={signos} onClick={()=>mostrar(true)}>Rango por signos</button>
-      </div>
-      <Trazado {...{serie,i,limites}} lineas={["bvar","lp"]} titulo="Respuesta del BVAR y de las proyecciones locales a 24 meses"/>
-      <output aria-live="polite">
+      </div>;
+  const panel0=<> <output aria-live="polite">
         <span>BVAR · {f(a.bvar)}</span><span>Jordà · {f(a.lp)}</span>
         <small>{!signos&&H===1?"Impacto fijado por construcción":(signos?"Mínimo y máximo de la malla":"Intervalo puntual de Jordà")+" · "+f(a[limites[0]])+" a "+f(a[limites[1]])}</small>
       </output>
       <label>Horizonte · H = {H} {H===1?"(impacto)":""}
         <input type="range" min="1" max="24" value={H} onChange={e=>mover(+e.target.value)}/>
       </label>
-      <small>El horizonte también selecciona el mes del episodio. Al moverlo se reinician los cálculos del cuaderno y la autoevaluación.</small>
-    </figure>
-    <h3>¿Qué habría ocurrido sin las sorpresas monetarias?</h3>
-    <p>La curva discontinua conserva las demás innovaciones. Cada punto mide el cambio desde diciembre de {config[3]-1}. El tamaño del impulso hipotético no modifica esta reconstrucción.</p>
-    <figure>
-      <figcaption>{a.fecha} · {r.variable} en {r.un}</figcaption>
-      <Trazado {...{serie,i}} limites={[]} lineas={["observado","sin"]} titulo="Variación observada y trayectoria sin las perturbaciones monetarias"/>
-      <output aria-live="polite"><span>Observado · {f(a.observado)}</span><span>Sin monetaria · {f(a.sin)}</span></output>
+      <small>El horizonte también selecciona el mes del episodio. Al moverlo se reinician los cálculos del cuaderno y la autoevaluación.</small></>;
+  const panel1=<> <output aria-live="polite"><span>Observado · {f(a.observado)}</span><span>Sin monetaria · {f(a.sin)}</span></output>
       <label>Mes del episodio · {a.fecha}
         <input type="range" min="1" max="24" value={H} aria-valuetext={a.fecha} onChange={e=>mover(+e.target.value)}/>
       </label>
       <div className="estPartes">{[["Base",a.base],["Monetaria",a.mon],["Otras",a.otras]].map(([t,v])=>
         <div key={t}><small>{t}</small><b>{v>0?"+":""}{f(v)}</b></div>)}</div>
-      <small>La suma de los tres componentes reproduce el cambio observado, salvo redondeo.</small>
+      <small>La suma de los tres componentes reproduce el cambio observado, salvo redondeo.</small></>;
+  return <section className="estComparar">
+    <figure>
+      <figcaption>{r.variable} · {r.un}</figcaption>
+      {modos}
+      <Ampliable titulo={"Respuesta dinámica · "+r.variable+" · "+r.un} panel={<> {modos}{panel0}</>}>
+        <Trazado {...{serie,i,limites}} lineas={["bvar","lp"]} titulo="Respuesta del BVAR y de las proyecciones locales a 24 meses"/>
+      </Ampliable>
+      {panel0}
+    </figure>
+    <h3>¿Qué habría ocurrido sin las sorpresas monetarias?</h3>
+    <p>La curva discontinua conserva las demás innovaciones. Cada punto mide el cambio desde diciembre de {config[3]-1}. El tamaño del impulso hipotético no modifica esta reconstrucción.</p>
+    <figure>
+      <figcaption>{a.fecha} · {r.variable} en {r.un}</figcaption>
+      <Ampliable titulo={"Descomposición histórica · "+r.variable+" · "+r.un} panel={<> <small>Al cambiar de mes se reinician los cálculos del cuaderno y la autoevaluación.</small>{panel1}</>}>
+        <Trazado {...{serie,i}} limites={[]} lineas={["observado","sin"]} titulo="Variación observada y trayectoria sin las perturbaciones monetarias"/>
+      </Ampliable>
+      {panel1}
     </figure>
   </section>;
 }

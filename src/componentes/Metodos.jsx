@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {Replica} from "./Seminario.jsx";
 import {fmt} from "../practica.js";
@@ -49,8 +50,18 @@ function Perfil({r}){
   const borde=j=>r.banda.map((f,i)=>x(i)+","+y(f[j]));
   const x=i=>14+612*i/(r.perfil.length-1);
   const y=v=>107-91*v/escala;
+  const panel=<>
+    <label>Explorar el gráfico · <strong>{fila[0]}</strong>
+      <input type="range" min="0" max={r.perfil.length-1} value={indice} aria-valuetext={fila[0]} onChange={e=>seleccionar(+e.target.value)}/>
+    </label>
+    <div className="extremosPerfil"><small>{r.perfil[0][0]}</small><small>{r.perfil.at(-1)[0]}</small></div>
+    <output>{r.etiquetas.map((t,i)=><span key={t}>{t} · <b>{fmt(fila[i+1],3)}</b></span>)}</output>
+    {r.banda&&<p role="status">Banda predictiva del 95 % en naranja claro · {fmt(r.banda[indice][0],3)} a {fmt(r.banda[indice][1],3)} · {fila[1]>=r.banda[indice][0]&&fila[1]<=r.banda[indice][1]?"Dentro":"Fuera"}</p>}
+    {r.recesion&&<p role="status">Fondo sombreado en meses objetivo de recesión · Umbral punteado de {r.corte} pb<br/>{fila[0]} · {r.recesion[indice]?"Recesión":"Expansión"} · {r.etiquetas.map((t,j)=>t+" ("+(fila[j+1]<r.corte?"aviso":"sin aviso")+")").join(" · ")}</p>}
+    </>;
   return <figure className="mtPerfil">
     <figcaption>{r.eje}</figcaption>
+    <Ampliable titulo={r.eje} panel={panel}>
     <svg viewBox="0 0 640 214" aria-hidden="true">
       {r.recesion?.map((v,i)=>v?<rect key={i} x={x(i)-306/(r.perfil.length-1)} y="8" width={612/(r.perfil.length-1)} height="198" fill="#e1d3c4"/>:null)}
       {r.banda&&<polygon points={[...borde(0),...borde(1).reverse()].join(" ")} fill="#f3d9bd"/>}
@@ -62,13 +73,8 @@ function Perfil({r}){
         <circle cx={x(indice)} cy={y(fila[j+1])} r="5" fill="white" strokeWidth="3"/>
       </g>)}
     </svg>
-    <label>Explorar el gráfico · <strong>{fila[0]}</strong>
-      <input type="range" min="0" max={r.perfil.length-1} value={indice} aria-valuetext={fila[0]} onChange={e=>seleccionar(+e.target.value)}/>
-    </label>
-    <div><small>{r.perfil[0][0]}</small><small>{r.perfil.at(-1)[0]}</small></div>
-    <output>{r.etiquetas.map((t,i)=><span key={t}>{t} · <b>{fmt(fila[i+1],3)}</b></span>)}</output>
-    {r.banda&&<p role="status">Banda predictiva del 95 % en naranja claro · {fmt(r.banda[indice][0],3)} a {fmt(r.banda[indice][1],3)} · {fila[1]>=r.banda[indice][0]&&fila[1]<=r.banda[indice][1]?"Dentro":"Fuera"}</p>}
-    {r.recesion&&<p role="status">Fondo sombreado en meses objetivo de recesión · Umbral punteado de {r.corte} pb<br/>{fila[0]} · {r.recesion[indice]?"Recesión":"Expansión"} · {r.etiquetas.map((t,j)=>t+" ("+(fila[j+1]<r.corte?"aviso":"sin aviso")+")").join(" · ")}</p>}
+    </Ampliable>
+    {panel}
     {r.clasificacion&&<CalendarioCiclo filas={r.clasificacion} indice={indice} seleccionar={seleccionar}/>}
   </figure>;
 }
@@ -78,8 +84,15 @@ function Supervivencia({r}){
   const fila=r.perfil[indice],fin=r.perfil.length-1;
   const x=i=>36+382*i/fin,y=v=>174-1.56*v;
   const marcas=[0,Math.floor(fin/2),fin];
+  const panel=<>
+    <label>Tiempo hasta el reempleo · <strong>{fila[0]}</strong>
+      <input type="range" min="0" max={fin} value={indice} aria-valuetext={fila[0]} onChange={e=>seleccionar(+e.target.value)}/>
+    </label>
+    <output>{r.etiquetas.map((t,j)=><span key={t}>{t} · <b>{fmt(fila[j+1],2)} %</b><br/>{r.riesgos[indice][j]} en seguimiento al cierre</span>)}</output>
+  </>;
   return <figure className="mtPerfil">
     <figcaption>{r.eje}</figcaption>
+    <Ampliable titulo={r.eje} panel={panel}>
     <svg viewBox="0 0 442 203" role="img" aria-label="Curvas escalonadas de Kaplan–Meier. La tabla por intervalos ofrece los valores exactos de seguimiento.">
       {[0,25,50,75,100].map(v=><g key={v}>
         <path d={"M36 "+y(v)+"H418"} stroke="#79918e" opacity={v===50?1:.4}/>
@@ -92,11 +105,9 @@ function Supervivencia({r}){
         <circle cx={x(indice)} cy={y(fila[j+1])} r="4" fill="white"/>
       </g>)}
     </svg>
-    <label>Tiempo hasta el reempleo · <strong>{fila[0]}</strong>
-      <input type="range" min="0" max={fin} value={indice} aria-valuetext={fila[0]} onChange={e=>seleccionar(+e.target.value)}/>
-    </label>
-    <output>{r.etiquetas.map((t,j)=><span key={t}>{t} · <b>{fmt(fila[j+1],2)} %</b><br/>{r.riesgos[indice][j]} en seguimiento al cierre</span>)}</output>
-  </figure>;
+    </Ampliable>
+    {panel}
+    </figure>;
 }
 
 function MapaBanca({r,config,cambiar}){

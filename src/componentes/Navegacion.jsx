@@ -36,7 +36,7 @@ export function Icono({id,tam=20}){
 }
 const menu=[
   ["Estudio",[["inicio","Inicio",""],["libro","Plan de estudios","plan"],["red","Mapa de temas","mapa"],["marca","Colecciones","colecciones"],["ruta","Mi ruta","ruta"],["avance","Tutor","tutor"],["repaso","Repaso","repaso"],["audio","Multimedia","multimedia"]]],
-  ["Práctica",[["lab","Laboratorio","laboratorio"],["empresa","Estudios de caso","estudios"],["datos","Datos reales","laboratorio/datos"],["proyectos","Proyectos","proyectos"],["recorridos","Recorridos","recorridos"],["trabajos","Mis trabajos","trabajos"]]],
+  ["Práctica",[["lab","Laboratorio","laboratorio"],["empresa","Estudios de caso","estudios"],["datos","Datos reales","laboratorio/datos"],["proyectos","Proyectos","proyectos"],["recorridos","Recorridos","recorridos"],["competencias","Especializaciones","especializaciones"],["trabajos","Mis trabajos","trabajos"]]],
   ["Evaluación",[["diagnostico","Diagnóstico","diagnostico"],["examen","Exámenes","examen"],["refuerzo","Mis errores","refuerzo"],["progreso","Mi progreso","progreso"],["competencias","Competencias","competencias"]]]
 ];
 export default function Navegacion({ruta,estudiados,vencidas,guardar}){

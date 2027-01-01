@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {fmt} from "../practica.js";
 import "./impulsoMonetario.css";
@@ -16,10 +17,24 @@ export default function ImpulsoMonetario({r,config,cambiar}){
   const linea=p=>r.serie.map((f,k)=>x(k)+","+y(p(f,k)));
   const puntos=linea(f=>f.lo).concat(linea(f=>f.hi).reverse()).join(" ");
   const nombres=[...r.etiquetas,"Banda del 90 %"];
+  const clave=<div className="impClave">{nombres.map(t=><span key={t}>{t}</span>)}</div>;
+  const cuotas=<div className="impCuotas">
+      {etiquetas.map((t,j)=><span key={t}><i style={{background:colores[j]}}/>{t} · {fmt(seleccion.partes[j])} %</span>)}
+    </div>;
+  const aviso=<small>Cada columna suma el 100 %. El cursor actualiza ambos gráficos y el escenario del cuaderno. Al cambiarlo se reinician tus cálculos y la autoevaluación.</small>;
+  const cursor=<label>Horizonte · H = {H}{H===1?" (impacto)":""}
+      <input type="range" min="1" max="24" value={H} onChange={e=>mover(+e.target.value)}/>
+    </label>;
+  const control=<>{cursor}<output aria-live="polite">
+      <strong>{r.etiquetas[0]} · {fmt(seleccion.ir,4)}</strong>
+      <span>{r.etiquetas[1]} · {fmt(r.otra[i].ir,4)}</span>
+      <span>Banda · [{fmt(seleccion.lo,4)} a {fmt(seleccion.hi,4)}]</span>
+    </output></>;
   return <figure className="impMon">
     <figcaption>{etiquetas[config[4]]} · respuesta en {r.unidadRespuesta}</figcaption>
-    <div className="impClave">{nombres.map(t=><span key={t}>{t}</span>)}</div>
-    <svg viewBox="-22 0 610 210" role="img" aria-label="Respuesta a la perturbación en ambos órdenes. Usa el control de horizonte para leer los valores.">
+    {clave}
+    <Ampliable titulo={"Respuesta al impulso · "+etiquetas[config[4]]} panel={<>{clave}{control}{aviso}</>}>
+      <svg viewBox="-22 0 610 210" role="img" aria-label="Respuesta a la perturbación en ambos órdenes. Usa el control de horizonte para leer los valores.">
       <polygon fill="#c6e3da" points={puntos}/>
       {marcasY.map(z=><g key={z}>
         <path d={"M60 "+y(z)+" H579"} stroke={z===0?"#49645b":"#b3c9c4"} strokeDasharray={z===0?"":"3 4"}/>
@@ -32,19 +47,12 @@ export default function ImpulsoMonetario({r,config,cambiar}){
       </g>)}
       {marcas.map(h=><text key={h} x={x(h-1)} y="202" textAnchor="middle">{h}</text>)}
     </svg>
-    <label>Horizonte · H = {H}{H===1?" (impacto)":""}
-      <input type="range" min="1" max="24" value={H} onChange={e=>mover(+e.target.value)}/>
-    </label>
-    <output aria-live="polite">
-      <strong>{r.etiquetas[0]} · {fmt(seleccion.ir,4)}</strong>
-      <span>{r.etiquetas[1]} · {fmt(r.otra[i].ir,4)}</span>
-      <span>Banda · [{fmt(seleccion.lo,4)} a {fmt(seleccion.hi,4)}]</span>
-    </output>
+    </Ampliable>
+    {control}
     <h3>Origen de la varianza del error</h3>
-    <div className="impCuotas">
-      {etiquetas.map((t,j)=><span key={t}><i style={{background:colores[j]}}/>{t} · {fmt(seleccion.partes[j])} %</span>)}
-    </div>
-    <svg viewBox="-22 0 610 141" role="img" aria-label="Cada columna suma el cien por cien de la varianza del error en ese horizonte.">
+    {cuotas}
+    <Ampliable titulo={"Varianza del error · "+etiquetas[config[4]]} panel={<>{cursor}{cuotas}{aviso}</>}>
+      <svg viewBox="-22 0 610 141" role="img" aria-label="Cada columna suma el cien por cien de la varianza del error en ese horizonte.">
       <text x="54" y="20" textAnchor="end">100 %</text>
       <text x="54" y="111" textAnchor="end">0 %</text>
       {r.serie.map(({partes},k)=><g key={k} opacity={i===k?1:.72}>
@@ -53,6 +61,7 @@ export default function ImpulsoMonetario({r,config,cambiar}){
       </g>)}
       {marcas.map(h=><text key={h} x={x(h-1)} y="134" textAnchor="middle">{h}</text>)}
     </svg>
-    <small>Cada columna suma el 100 %. El cursor actualiza ambos gráficos y el escenario del cuaderno. Al cambiarlo se reinician tus cálculos y la autoevaluación.</small>
+    </Ampliable>
+    {aviso}
   </figure>;
 }

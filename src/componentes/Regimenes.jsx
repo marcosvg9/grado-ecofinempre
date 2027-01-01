@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React from "react";
 import {Replica} from "./Seminario.jsx";
 import {costes} from "../avanzado/validacionCiclo.js";
@@ -14,17 +15,7 @@ function Trayectoria({filas,umbrales}){
   const x=i=>48+542*i/ultimo,y=p=>201-184*p;
   const fechas=[0,Math.floor(ultimo/2),ultimo];
   const inicio=filas.findIndex(v=>v.y),fin=filas.findLastIndex(v=>v.y);
-  return <figure className="serieReg">
-    <figcaption>Probabilidad mensual · La franja sombreada indica recesión según USREC</figcaption>
-    <svg viewBox="-8 0 660 240" aria-hidden="true">
-      <rect x={x(inicio-.5)} y="17" width={x(fin+.5)-x(inicio-.5)} height="184" fill="#e2dbce"/>
-      {[0,.25,.5,.75,1].map(p=><g key={p}><path stroke="#b6c8c0" d={"M48 "+y(p)+"H590"}/><text x="40" y={y(p)+5} textAnchor="end">{p*100}</text></g>)}
-      {fechas.map(i=><text x={x(i)} key={i} y="227" textAnchor="middle">{filas[i].mes}</text>)}
-      {tintas.map((color,j)=><polyline key={j} stroke={color} fill="none" strokeWidth={j?2.8:3.3}
-        strokeDasharray={["","8 4","2 4"][j]} points={filas.map((v,i)=>x(i)+","+y(v.prob[j])).join(" ")}/>)}
-      <path d={"M"+x(indice)+" 10V209"} stroke="#1b3030" strokeWidth="1.5"/>
-      {tintas.map((color,j)=><circle key={j} cx={x(indice)} cy={y(f.prob[j])} r={7-2*j} stroke={color} strokeWidth="2" fill="white"/>)}
-    </svg>
+  const panel=<>
     <label>Explorar mes · <strong>{f.mes} · {f.y?"Recesión":"Expansión"}</strong>
       <input type="range" min="0" max={ultimo} value={indice} aria-valuetext={f.mes} onChange={e=>mover(+e.target.value)}/>
     </label>
@@ -39,7 +30,22 @@ function Trayectoria({filas,umbrales}){
     </div>)}</div>
     <p>Δ paro <b>{fmt(f.d[0])} pp</b> · Caída industrial <b>{fmt(f.d[1])} %</b>. Una caída negativa indica crecimiento.</p>
     <p>Markov asignaba <b>{porcentaje(f.previa)}</b> al régimen adverso antes de observar el mes. Con los dos datos, la probabilidad filtrada pasa a <b>{porcentaje(f.prob[0])}</b>.</p>
-  </figure>;
+  </>;
+  return <figure className="serieReg">
+    <figcaption>Probabilidad mensual · La franja sombreada indica recesión según USREC</figcaption>
+    <Ampliable titulo="Probabilidad de recesión · USREC" panel={panel}>
+    <svg viewBox="-8 0 660 240" aria-hidden="true">
+      <rect x={x(inicio-.5)} y="17" width={x(fin+.5)-x(inicio-.5)} height="184" fill="#e2dbce"/>
+      {[0,.25,.5,.75,1].map(p=><g key={p}><path stroke="#b6c8c0" d={"M48 "+y(p)+"H590"}/><text x="40" y={y(p)+5} textAnchor="end">{p*100}</text></g>)}
+      {fechas.map(i=><text x={x(i)} key={i} y="227" textAnchor="middle">{filas[i].mes}</text>)}
+      {tintas.map((color,j)=><polyline key={j} stroke={color} fill="none" strokeWidth={j?2.8:3.3}
+        strokeDasharray={["","8 4","2 4"][j]} points={filas.map((v,i)=>x(i)+","+y(v.prob[j])).join(" ")}/>)}
+      <path d={"M"+x(indice)+" 10V209"} stroke="#1b3030" strokeWidth="1.5"/>
+      {tintas.map((color,j)=><circle key={j} cx={x(indice)} cy={y(f.prob[j])} r={7-2*j} stroke={color} strokeWidth="2" fill="white"/>)}
+    </svg>
+    </Ampliable>
+    {panel}
+    </figure>;
 }
 
 export default function Regimenes({a,r,abierto,guardar,Tabla}){
