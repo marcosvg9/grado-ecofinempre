@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React,{useState,useMemo} from "react";
 import {tension,auditoria,reservas,reposiciones,pesos,ventanas,niveles} from "../avanzado/calculos2526.js";
 const num=(x,d=2)=>x.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -48,12 +49,13 @@ export function SuministroGas({origenes}){
   </div>;
 }
 
-function GraficoRiesgo({filas,actual}){
+function GraficoRiesgo({filas,actual,panel}){
   const max=Math.ceil(Math.max(...filas.map(f=>Math.max(f.perdida,f.umbral))));
   const min=Math.floor(Math.min(0,...filas.map(f=>f.perdida)));
   const y=v=>12+150*(max-v)/(max-min);
   const x=i=>36+i*520/(filas.length-1);
   return <figure className="serieRiesgo">
+    <Ampliable titulo="Pérdida diaria y VaR histórico · DAX y CAC" panel={panel}>
     <svg viewBox="0 0 568 192" role="img" aria-label="Pérdida diaria y VaR histórico en porcentaje. Los puntos indican excepciones.">
       {[max,0,min].map(v=><g key={v}><text x="30" y={y(v)+4} textAnchor="end">{v}%</text>
         <line x1="36" x2="556" y1={y(v)} y2={y(v)} stroke="var(--linea)"/></g>)}
@@ -63,6 +65,7 @@ function GraficoRiesgo({filas,actual}){
       <line x1={x(actual)} x2={x(actual)} y1="8" y2="166" stroke="currentColor" strokeDasharray="3 2"/>
       <text x="36" y="185">1361</text><text x="296" y="185" textAnchor="middle">Sesión</text><text x="556" y="185" textAnchor="end">1860</text>
     </svg>
+    </Ampliable>
     <figcaption>Barras de pérdidas · línea de VaR · puntos de excepción · marca vertical de la sesión elegida</figcaption>
   </figure>;
 }
@@ -76,18 +79,7 @@ export function RiesgoDiario({indices}){
   const f=a.filas[i];
   const siguiente=a.filas.findIndex((v,j)=>j>i && v.excepcion);
   const anterior=a.filas.slice(0,i).map(v=>v.excepcion).lastIndexOf(1);
-  return <div className="seminario previsionPIB proyectoAplicado">
-    <div className="controlesProyecto">
-      <Selector titulo="Peso del DAX (%)" valor={peso} cambiar={ponderar} opciones={pesos}/>
-      <Selector titulo="Ventana (sesiones)" valor={ventana} cambiar={ampliar} opciones={ventanas}/>
-      <Selector titulo="Confianza (%)" valor={nivel} cambiar={fijar} opciones={niveles}/>
-    </div>
-    <div role="status" className="saldoProyecto">
-      <b>{a.x} excepciones en 500 sesiones</b> · {num(a.x/5)} % observado frente a {100-nivel} % nominal
-      <div>Esperadas al nivel nominal · {a.esperadas} · Racha máxima · {a.maxima}</div>
-      <div>Kupiec · {num(a.lr,3)} · {a.lr>3.841459?"Supera":"No supera"} el umbral asintótico al 5 %</div>
-    </div>
-    <GraficoRiesgo filas={a.filas} actual={i}/>
+  const panel=<>
     <label>Auditar sesión {f.sesion}
       <input type="range" min={1361} max={1860} value={f.sesion} onChange={e=>ver(+e.target.value-1361)} style={{width:"100%",accentColor:"var(--acento)"}}/>
     </label>
@@ -105,5 +97,19 @@ export function RiesgoDiario({indices}){
       </table></div>
     </div>
     <small>Los signos negativos corresponden a ganancias. Se compara antes de redondear.</small>
+  </>;
+  return <div className="seminario previsionPIB proyectoAplicado">
+    <div className="controlesProyecto">
+      <Selector titulo="Peso del DAX (%)" valor={peso} cambiar={ponderar} opciones={pesos}/>
+      <Selector titulo="Ventana (sesiones)" valor={ventana} cambiar={ampliar} opciones={ventanas}/>
+      <Selector titulo="Confianza (%)" valor={nivel} cambiar={fijar} opciones={niveles}/>
+    </div>
+    <div role="status" className="saldoProyecto">
+      <b>{a.x} excepciones en 500 sesiones</b> · {num(a.x/5)} % observado frente a {100-nivel} % nominal
+      <div>Esperadas al nivel nominal · {a.esperadas} · Racha máxima · {a.maxima}</div>
+      <div>Kupiec · {num(a.lr,3)} · {a.lr>3.841459?"Supera":"No supera"} el umbral asintótico al 5 %</div>
+    </div>
+    <GraficoRiesgo filas={a.filas} actual={i} panel={panel}/>
+    {panel}
   </div>;
 }

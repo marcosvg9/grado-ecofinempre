@@ -15,6 +15,22 @@ export const especializaciones={
     fichas:["3.13","3.16","23.01","23.10","23.03","23.04","23.05","23.13"],
     claves:[2,1,0,2],soluciones:[1,2,0,1,0,2],
     objetivos:[-18.43246236,-17.35417963,-1.07828273,-7.12817939]
+  },
+  finanzas:{
+    titulo:"Finanzas cuantitativas",serie:"riesgo",
+    pregunta:"¿Puede un modelo de riesgo acertar la frecuencia de pérdidas y fallar cuando más importa?",
+    tema:"Auditoría del VaR de una cartera europea",fuente:"EuStockMarkets · DAX y CAC",
+    fichas:["8.05","26.01","26.03","8.10","26.04","26.05","26.13","26.14"],
+    claves:[2,0,1,2],soluciones:[1,0,2,1,2,0],
+    objetivos:[38,6.18106588,36,4.51103050]
+  },
+  politicas:{
+    titulo:"Políticas públicas",serie:"bienestar",
+    pregunta:"¿Qué hogares ganan con una transferencia y cuánto influye la escala elegida?",
+    tema:"Redistribución y tamaño del hogar en España",fuente:"BudgetFood · España, 1980",
+    fichas:["10.11","12.06","17.11","17.12","20.04","20.05","20.10","18.01"],
+    claves:[1,2,0,1],soluciones:[2,1,0,2,0,1],
+    objetivos:[0.29710169,4.52338767,0.31116252,4.70518114]
   }
 };
 export const etapas=["Diagnóstico","Seminarios","Examen","Proyecto","Defensa"];

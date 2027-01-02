@@ -6,10 +6,24 @@ import Oral from "./Oral.jsx";
 import "./especializaciones.css";
 
 const ReplicaProyecto=React.lazy(()=>import("./ReplicaProyecto.jsx"));
-const lab="#/laboratorio/investigacion/";
+const destino=id=>id.startsWith("#/")?id:"#/laboratorio/investigacion/"+id;
 const ficha=c=><a key={c} href={"#/ficha/"+c}>{c} · {TEMAS.find(f=>f.codigo===c).t}</a>;
 const sustituir=(a,i,x)=>a.map((v,j)=>i===j?x:v);
 function Senda({id}){
+  if(id==="finanzas"||id==="politicas")return <svg viewBox="0 0 360 94" aria-hidden="true" className="espSenda">
+    <path d="M0 22H360M0 47H360M0 72H360M55 0V94M120 0V94M185 0V94M250 0V94M315 0V94" stroke="white" opacity=".14"/>
+    {id==="finanzas"?<>
+      <path d="M0 53H360" stroke="white" opacity=".4"/>
+      <path d="M0 31H93V22H251V27H360" fill="none" stroke="#f1c783" strokeWidth="2"/>
+      {[12,-9,19,6,36,-16,11,8,-11,15,23,-12,-19,8,16,24,44,12,39,-20,26,12,-15,6,9,21,-4,18,8,-25,19,11,17,32,14,9].map((h,i)=>
+        <path key={i} d={"M"+(i*10+5)+" 53v"+(-h)} stroke={h>30?"#f1c783":"white"} strokeWidth="3"/>)}
+    </>:<>
+      <path d="M16 86L344 7" stroke="white" strokeDasharray="5 4" opacity=".65"/>
+      <path d="M16 86Q236 86 344 7Q178 75 16 86" fill="#f1c783" opacity=".3"/>
+      <path d="M16 86Q236 86 344 7" stroke="white" strokeWidth="2.6" fill="none"/>
+      <path d="M16 86Q178 75 344 7" stroke="#f1c783" strokeWidth="2" fill="none"/>
+    </>}
+  </svg>;
   const macro=id==="macro";
   return <svg viewBox="0 0 360 94" aria-hidden="true" className="espSenda">
     <path d="M0 22H360M0 47H360M0 72H360M55 0V94M120 0V94M185 0V94M250 0V94M315 0V94" stroke="white" opacity=".14"/>
@@ -67,7 +81,7 @@ function Seminarios({e,p,r,a,cambiar}){
       <h3>{titulo}</h3><div className="espFichas">{e.fichas.slice(i*2,i*2+2).map(ficha)}</div>
       <p><b>Lectura</b> · <a href={url} target="_blank" rel="noreferrer">{autor} ↗</a></p><p>{pregunta}</p>
       <p><b>Práctica</b> · {reto}</p>
-      <div className="espFila"><a className="cta suave" href={lab+id}>Abrir laboratorio →</a>{audio&&<a href={"#/multimedia/"+audio}>Escuchar el caso</a>}</div>
+      <div className="espFila"><a className="cta suave" href={destino(id)}>{id.startsWith("#/proyectos")?"Abrir proyecto":id.startsWith("#/ficha")?"Abrir ficha":"Abrir laboratorio"} →</a>{audio&&<a href={"#/multimedia/"+audio}>Escuchar el caso</a>}</div>
       <label>Nota de investigación · {caracteres(notas[i])}/80 mínimo<textarea rows="4" maxLength={1500} value={notas[i]} onChange={ev=>cambiar({notas:sustituir(notas,i,ev.target.value)})}/></label>
     </article>)}
   </section>;
@@ -76,9 +90,9 @@ function Proyecto({e,p,r,a,cambiar}){
   const d=p.proyecto,vs=r.valores||d.campos.map(()=>"");
   return <section className="espCaja"><p className="selloCampus">{e.fuente}</p><h2>{e.tema}</h2>
     <ol>{d.pasos.map(s=><li key={s}>{s}</li>)}</ol>
-    <a className="cta" href={lab+d.lab}>Abrir laboratorio →</a>
+    <a className="cta" href={destino(d.url||d.lab)}>{d.url?"Ver la auditoría en la ficha 26.04":"Abrir laboratorio"} →</a>
     <React.Suspense fallback={<p>Preparando réplicas…</p>}><ReplicaProyecto proyecto={d}/></React.Suspense>
-    <h3>Contrasta los dos escenarios</h3><p>Introduce al menos tres decimales. Se admite coma o punto y una desviación de 0,00051 por redondeo.</p>
+    <h3>Contrasta los dos escenarios</h3><p>Usa enteros para recuentos y al menos tres decimales para los demás resultados. Se admite coma o punto y una desviación de 0,00051 por redondeo.</p>
     <div className="espGrid">{d.campos.map((t,i)=><label key={t}>{t}
       <input type="text" maxLength={22} value={vs[i]} onChange={ev=>cambiar({valores:sustituir(vs,i,ev.target.value),comprobado:undefined,rubrica:undefined})}/>
       {r.comprobado&&<small>{a.cifras[i]?"✓ Coincide":"Revisa el signo, la columna y el escenario"}</small>}

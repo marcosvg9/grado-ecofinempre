@@ -66,6 +66,8 @@ export default function Biblioteca({serie,medios,escuchar,segunda,otros,listas,c
       <Lista lista={lista} medios={medios}/>
       {serie==="inferencia"&&<p><a href="#/especializaciones/econometria">Especialización en Econometría avanzada →</a></p>}
       {serie==="bancos"&&<p><a href="#/especializaciones/macro">Especialización en Macroeconomía →</a></p>}
+      {serie==="riesgo"&&<p><a href="#/especializaciones/finanzas">Especialización en Finanzas cuantitativas →</a></p>}
+      {serie==="bienestar"&&<p><a href="#/especializaciones/politicas">Especialización en Políticas públicas →</a></p>}
       {serie==="prediccion"&&<p><a href="#/laboratorio/investigacion/mesa">Continuar con la mesa de análisis y el bootstrap por bloques →</a></p>}
       {coleccion&&<p className="nota">Cada episodio incluye seis capítulos, una simulación con cifras didácticas, una pregunta de aplicación y una defensa oral. Puedes cambiar los supuestos o saltar a un capítulo desde la transcripción.</p>}
     </section>:segunda?<>

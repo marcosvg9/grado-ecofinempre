@@ -98,5 +98,37 @@ export default {
     [33.95,"La escala","Si la respuesta es lineal, divide esa caída entre cuatro. Para nuestra sorpresa, obtienes una caída del cero coma dos por ciento."],
     [44.4,"La referencia","¿Significa eso que dentro de un año la producción será menor que hoy? No necesariamente. Comparas con la trayectoria que habría seguido sin esa perturbación."],
     [56.3,"Otra noticia","Durante la rueda de prensa también se anunció una revisión del crecimiento. ¿Puedes separar el efecto de los tipos del efecto de esa noticia? Ahí empieza la identificación."]
+  ]),
+  "26.03":episodio(63.60,[
+    [0,"La pregunta del comité","Al cerrar la sesión, el comité de riesgos te hace una pregunta. Si mañana tenemos un mal día, ¿cuánto podríamos perder?"],
+    [10.03,"El umbral","Ordena las pérdidas de cien sesiones, de menor a mayor. En el puesto noventa y cinco aparece una pérdida de diez mil euros."],
+    [18.6,"Cinco días difíciles","Ese es nuestro umbral histórico al noventa y cinco por ciento. Quedan cinco días peores. ¿Qué pasó en esas cinco sesiones?"],
+    [29.25,"Mirar la cola","En cuatro perdimos doce mil euros cada día. En la última, treinta y dos mil. En total, ochenta mil euros."],
+    [40.43,"Dos cifras","Divide entre cinco. La pérdida media en esa cola fue de dieciséis mil euros. Ahora puedes dar al comité dos cifras distintas."],
+    [51.36,"El día extremo","Imagina que en la peor sesión hubiéramos perdido el doble. El umbral seguiría en diez mil. ¿Cuánto cambiaría la media de los cinco peores días?"]
+  ]),
+  "26.04":episodio(65.40,[
+    [0,"El sobre cerrado","Hoy vas a comprobar si el modelo de riesgos funciona. Antes de abrir la sesión, escribe el límite previsto y guárdalo en un sobre."],
+    [9.38,"La excepción","Al cierre, abre el sobre. Si la pérdida supera lo que habías escrito, marca una cruz en el calendario. Acabas de registrar una excepción."],
+    [20.82,"La referencia","Hazlo durante quinientas sesiones. Con un nivel de confianza del noventa y cinco por ciento, esperarías unas veinticinco cruces si el modelo está bien calibrado."],
+    [32.1,"Dos calendarios","Dos equipos te entregan sus calendarios. Los dos tienen veinticinco cruces. En el primero están repartidas a lo largo de los dos años."],
+    [42.01,"La racha","En el segundo aparecen todas seguidas. La proporción de excepciones es idéntica, pero durante semanas el modelo ha llegado tarde al riesgo."],
+    [53.6,"Qué comprobar","Además de contar las cruces, mira qué ocurre al día siguiente de cada una. ¿Es más frecuente volver a superar el límite después de haberlo superado ayer?"]
+  ]),
+  "10.11":episodio(70.60,[
+    [0,"El reparto","Imagina tres hogares. El primero gasta seiscientos euros al mes. El segundo, mil. Y el tercero, mil cuatrocientos. La media es de mil euros."],
+    [11.58,"La propuesta","El ayuntamiento propone retirar una décima parte de cada gasto y repartir lo recaudado a partes iguales entre los tres hogares."],
+    [21.35,"Las cuentas","Entran sesenta euros del primero, cien del segundo y ciento cuarenta del tercero. Salen cien euros para cada hogar. Las cuentas cuadran."],
+    [32.7,"Después del reparto","El primero gana cuarenta euros. El segundo se queda como estaba. El último pierde cuarenta. La distancia entre los extremos baja de ochocientos a setecientos veinte euros."],
+    [46.07,"La desigualdad","Todas las distancias se reducen un diez por ciento y la media se mantiene. Así que el índice de desigualdad de Gini también cae un diez por ciento."],
+    [58.16,"La unidad de análisis","Antes de recomendar la medida, pregunta cuántas personas viven en cada casa. Si una familia tiene cuatro miembros y otra solo uno, ¿compararías directamente sus gastos?"]
+  ]),
+  "20.10":episodio(64.58,[
+    [0,"La propuesta","Tu municipio estudia abrir una línea de autobús. Ponemos todas las cifras en euros de hoy. Prestar el servicio cuesta cien mil euros."],
+    [8.42,"El tiempo","El estudio de movilidad estima un ahorro total de ocho mil horas. ¿Qué valor tendría que tener cada hora para justificar el proyecto solo con ese ahorro?"],
+    [17.99,"El umbral","Divide cien mil entre ocho mil. Necesitas doce euros y medio por hora. Ese es el umbral que te interesa discutir con el equipo."],
+    [29.14,"El escenario central","Si valoras cada hora en quince euros, el ahorro suma ciento veinte mil. Al descontar el coste del servicio, quedan veinte mil euros de beneficio social neto."],
+    [41.78,"La taquilla","Alguien propone sumar también la venta de billetes. Cuidado. Si viajeros y operador están dentro del análisis, lo que paga uno lo recibe el otro."],
+    [53.29,"La decisión","Ahora imagina que el autobús ahorra solo seis mil horas. Mantén los quince euros por hora y vuelve a hacer las cuentas. ¿Cambiarías tu recomendación?"]
   ])
 };

@@ -4,7 +4,9 @@ export const colecciones={
   historia:{nombre:"Historia económica",titulo:"Dos crisis vistas desde el mostrador",descripcion:"Una panadería durante la Gran Depresión y una fábrica ante la crisis del petróleo. Separa las cifras históricas de los supuestos de cada negocio.",lista:["11.04","11.06"]},
   prediccion:{nombre:"Predicción",titulo:"¿Cuánta harina pedirías?",descripcion:"Elige un modelo antes de abrir el sobre de febrero. Después, usa dos papeles y una taza para averiguar cuánto depende tu decisión de cada semana.",lista:["23.12","4.03"]},
   inferencia:{nombre:"Inferencia",titulo:"¿Funciona el curso de empleo?",descripcion:"Estima la probabilidad de encontrar trabajo y averigua qué se puede atribuir al programa cuando las plazas dependen de una nota de corte.",lista:["4.15","20.06"]},
-  bancos:{nombre:"Bancos centrales",titulo:"El día de la decisión",descripcion:"Vota con una regla sencilla. Después, pasa a la mesa de análisis y separa el movimiento previsto de la sorpresa monetaria.",lista:["3.13","23.03"]}
+  bancos:{nombre:"Bancos centrales",titulo:"El día de la decisión",descripcion:"Vota con una regla sencilla. Después, pasa a la mesa de análisis y separa el movimiento previsto de la sorpresa monetaria.",lista:["3.13","23.03"]},
+  riesgo:{nombre:"Riesgo financiero",titulo:"Un mal día en la cartera",descripcion:"Compara el umbral de pérdidas con la gravedad de los peores días. Después, audita un modelo que acierta el número de excepciones pero falla durante semanas.",lista:["26.03","26.04"]},
+  bienestar:{nombre:"Políticas públicas",titulo:"¿A quién beneficia la medida?",descripcion:"Sigue el dinero entre tres hogares y valora una nueva línea de autobús. Pon a prueba la conclusión cambiando la unidad de análisis y el valor del tiempo.",lista:["10.11","20.10"]}
 };
 export const serieDe=codigo=>Object.keys(colecciones).find(k=>colecciones[k].lista.includes(codigo));
 const prueba=(pregunta,opciones,correcta,razon)=>({pregunta,opciones,correcta,razon});
@@ -154,5 +156,53 @@ export const radio={
     reto:"Consigue una respuesta positiva aunque el tipo suba. Después anula la sorpresa sin cambiar el anuncio.",
     calcular:(a,b)=>[["Sorpresa",b-a,"pb"],["Sorpresa en puntos",(b-a)/100,"pp"],["Producción al año",(a-b)*0.008,"%"]],
     prueba:prueba("Se esperaba una bajada de 25 pb y el tipo queda igual. ¿Qué sorpresa hay?",["0 pb","−25 pb","+25 pb"],2,"El anuncio supera en 25 pb el cambio previsto, aunque el tipo observado no se mueva.")
+  },
+  "26.03":{
+    titulo:"Más allá del límite",materia:"VaR y pérdida media en la cola",
+    pregunta:"La peor pérdida aumenta de 32 a 64 mil euros. ¿Cómo pueden los dos indicadores contar historias distintas?",
+    modelo:"El umbral empírico sigue en diez mil euros. El ES pasa de (4 × 12 + 32)/5 = 16 a 22,4 miles de euros. La media de la cola incorpora la gravedad de esa pérdida. Solo hay cinco observaciones en la cola y la peor observada no es una cota.",
+    clave:"¿Separé la frecuencia de exceder el umbral de la magnitud de las pérdidas?",
+    reglas:"Cien sesiones simuladas. El percentil empírico 95 sin interpolar es la pérdida número 95 en orden ascendente, fijada en 10 mil euros. Las cuatro siguientes pierden a y la última b. El ES al 95 % es (4a + b)/5.",
+    controles:[["Cada una de las cuatro pérdidas",11,16,1,"miles de €"],["Peor pérdida",16,80,1,"miles de €"]],
+    base:[12,32],fin:[12,64],escenas:[[12,32],[12,32],[12,32],[12,32],[12,32],[12,64]],
+    reto:"Duplica la pérdida extrema de 32 a 64 mil euros. Después reduce las otras cuatro hasta el mínimo. ¿Puedes recuperar el ES inicial?",
+    calcular:(a,b)=>[["VaR al 95 %",10,"miles de €"],["ES al 95 %",(4*a+b)/5,"miles de €"],["Pérdida máxima",b,"miles de €"]],
+    prueba:prueba("Si solo la mayor pérdida sube diez mil euros, ¿cuánto aumenta el ES?",["Diez mil euros","Dos mil euros","Nada"],1,"Los diez mil euros adicionales se reparten entre las cinco observaciones de la cola.")
+  },
+  "26.04":{
+    titulo:"Las cruces del calendario",materia:"Validación retrospectiva del VaR",
+    pregunta:"Dos modelos aciertan la frecuencia del 5 %. ¿Qué mirarías antes de recomendarlos?",
+    modelo:"En 500 días hay 25 excepciones. Si están aisladas, ninguna precede a otra. Si forman una sola racha interior, 24 de los 25 días siguientes vuelven a superar el VaR. La cobertura marginal es idéntica. Examinaría las transiciones y la dependencia introducida por las ventanas móviles.",
+    clave:"¿Expliqué por qué contar excepciones deja fuera su orden temporal?",
+    reglas:"Simulación de 500 días. El primero y el último son normales. Hay n excepciones, una racha de longitud r y las demás aisladas. Entre las 499 transiciones hay r − 1 repeticiones y n − r + 1 inicios de racha. Se comparan frecuencias empíricas condicionales.",
+    controles:[["Excepciones",25,50,1,"días"],["Racha máxima",1,25,1,"días"]],
+    base:[25,1],fin:[25,25],escenas:[[25,1],[25,1],[25,1],[25,1],[25,25],[25,25]],
+    reto:"Fija 25 excepciones. Compara rachas de uno, cinco y veinticinco días. ¿Qué información perderías si solo publicases la primera fila?",
+    calcular:(n,r)=>[["Tasa de excepciones",n/5,"%"],["Tras otra excepción",100*(r-1)/n,"%"],["Tras un día normal",100*(n-r+1)/(499-n),"%"]],
+    prueba:prueba("De 25 excepciones interiores, 10 van seguidas y las demás están aisladas. ¿Cuántas transiciones hay de excepción a excepción?",["10","25","9"],2,"Una racha de diez contiene nueve pares consecutivos. Las excepciones aisladas no añaden ninguno.")
+  },
+  "10.11":{
+    titulo:"Tres hogares y un reparto",materia:"Gini y redistribución",
+    pregunta:"El Gini baja un 10 %. ¿Es correcto afirmar que ha caído diez puntos en la escala de 0 a 100?",
+    modelo:"El Gini inicial es 0,1778 para gastos de 600, 1.000 y 1.400 euros. La transferencia conserva la media y multiplica las distancias por 0,9. El Gini queda en 0,16. La bajada es de 1,78 puntos en la escala de 0 a 100 y del 10 % en términos relativos.",
+    clave:"¿Precisaste la escala del índice y la unidad de análisis?",
+    reglas:"Tres hogares ficticios de igual peso con gastos de 1.000 − d, 1.000 y 1.000 + d euros. Se retira una fracción t del gasto y se devuelve t × 1.000 a cada hogar. El Gini poblacional es la suma de las tres diferencias absolutas entre pares dividida por nueve veces la media. Se muestra multiplicado por 100.",
+    controles:[["Distancia a la media",100,900,50,"€"],["Fracción repartida",0,100,5,"%"]],
+    base:[400,0],fin:[400,10],escenas:[[400,0],[400,10],[400,10],[400,10],[400,10],[400,10]],
+    reto:"Duplica la distancia inicial y fija el reparto en el 25 %. ¿Cambia el descenso relativo del Gini? ¿Y la ganancia en euros?",
+    calcular:(d,t)=>[["Ganancia del primer hogar",d*t/100,"€"],["Distancia final entre extremos",2*d*(1-t/100),"€"],["Gini final · escala 0–100",4*d*(100-t)/9000,"puntos"]],
+    prueba:prueba("Si todos aportan un 25 % y reciben lo mismo, ¿qué sucede con el Gini del ejemplo?",["Se multiplica por 0,75","Baja 25 puntos","No cambia"],0,"La media permanece fija y cada distancia se reduce en una cuarta parte.")
+  },
+  "20.10":{
+    titulo:"¿Abrimos la línea de autobús?",materia:"Coste de oportunidad y valor del tiempo",
+    pregunta:"Solo se ahorran seis mil horas. ¿Qué tendría que aportar la línea para justificar el coste si cada hora vale quince euros?",
+    modelo:"El ahorro vale 90.000 euros frente a un coste de 100.000. Faltan 10.000 euros de beneficios netos adicionales para empatar. Estudiaría accesibilidad, congestión y emisiones sin duplicar partidas. Los billetes son una transferencia interna bajo el perímetro supuesto.",
+    clave:"¿Separé los recursos reales de los pagos entre agentes y señalé las partidas omitidas?",
+    reglas:"Caso ficticio en valor presente. El coste real del servicio es 100.000 euros. El beneficio por tiempo es horas × valor unitario. Sin otras externalidades y con los viajes dados, los billetes se compensan dentro del perímetro social.",
+    controles:[["Horas ahorradas",4000,12000,250,"h"],["Valor de cada hora",5,30,0.5,"€/h"]],
+    base:[8000,15],fin:[6000,15],escenas:[[8000,15],[8000,15],[8000,12.5],[8000,15],[8000,15],[6000,15]],
+    reto:"Busca dos combinaciones de horas y valor del tiempo que dejen el beneficio neto en cero. Comprueba qué cambia si las horas se reducen un 25 %.",
+    calcular:(h,v)=>[["Valor de equilibrio",100000/h,"€/h"],["Ahorro valorado",h*v,"€"],["Beneficio social neto",h*v-100000,"€"]],
+    prueba:prueba("Si el valor de cada hora es 20 €, ¿cuántas horas hay que ahorrar para cubrir el coste?",["4.000","5.000","8.000"],1,"El valor de equilibrio se obtiene dividiendo 100.000 euros entre 20 euros por hora.")
   }
 };

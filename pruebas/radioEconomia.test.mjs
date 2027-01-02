@@ -8,7 +8,7 @@ import {validarProgreso} from "../src/almacen.js";
 import {TEMAS} from "../src/datos/temario.js";
 
 const valores=(id,a,b)=>calcular(id,[a,b]).datos.map(f=>f[1]);
-test("Seis parejas con ficha, ruta, seis escenas, aplicación y respaldo de la posición",()=>{
+test("Ocho parejas con ficha, ruta, seis escenas, aplicación y respaldo de la posición",()=>{
   const pistas=Object.values(colecciones).flatMap(c=>c.lista);
   assert.deepEqual(pistas,Object.keys(radio));
   for(const [serie,c] of Object.entries(colecciones)){
@@ -52,6 +52,10 @@ test("Cada combinación de controles conserva las identidades del episodio",()=>
       if(id==="20.06")cerca(y-x,z);
       if(id==="3.13")cerca(z,1+a+x+y);
       if(id==="23.03"){cerca(x,b-a);cerca(z,-0.8*y);}
+      if(id==="26.03"){cerca(x,10);cerca(5*y,4*a+z);}
+      if(id==="26.04"){cerca(x,a/5);cerca(y*a+z*(499-a),a*100);}
+      if(id==="10.11"){cerca(y+2*x,2*a);cerca(45*z,y);}
+      if(id==="20.10"){cerca(x*a,100000);cerca(y/a,b);cerca(z,y-100000);}
       total++;
     }
   }

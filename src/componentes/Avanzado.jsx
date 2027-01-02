@@ -1,3 +1,4 @@
+import Ampliable from "./Ampliable.jsx";
 import React,{useState,useRef} from "react";
 import {casos,porBloque,escenario,archivos,fmt} from "../avanzado/modelos.js";
 import {numero} from "../practica.js";
@@ -75,9 +76,7 @@ function Grafico({c,s,mini=false}){
   const y=v=>14+alto*(max-v)/(max-min||1);
   const punto=filas[i];
   const marcas=[0,Math.floor((filas.length-1)/2),filas.length-1];
-  return <div className="figuraAv">
-    {!mini&&<><h2>{contextoGrafico[c.id]}</h2><p>{c.unidad} · {punto[0]}</p></>}
-    <svg viewBox={mini?"0 0 560 108":"0 0 625 255"} role="img" aria-label={contextoGrafico[c.id]+". "+cab.join(", ")}>
+  const grafico=<svg viewBox={mini?"0 0 560 108":"0 0 625 255"} role="img" aria-label={contextoGrafico[c.id]+". "+cab.join(", ")}>
       {(!mini?[0,.25,.5,.75,1]:[0,.5,1]).map(frac=>{
         const v=min+frac*(max-min);
         return <g key={frac}><line x1={izq} x2={izq+ancho} y1={y(v)} y2={y(v)} stroke="#d4e0db"/>
@@ -93,10 +92,16 @@ function Grafico({c,s,mini=false}){
         {!barras&&series.map((serie,j)=><circle key={j} cx={x(i)} cy={y(serie[i])} r={5} stroke={colores[j]} strokeWidth="3" fill="white"/>)}
         {filas.map((f,k)=><rect key={k} x={x(k)-(x(1)-x(0))/2} width={x(1)-x(0)} y={8} height={207} fill="transparent" onPointerEnter={()=>seleccionar(k)} onClick={()=>seleccionar(k)}/>)}
       </>}
-    </svg>
-    {!mini&&<>
+    </svg>;
+  const panel=<>
       <div className="leyendaAv">{series.map((v,j)=><span key={j} style={{borderColor:colores[j]}}>{cab[j+1]} <b>{fmt(v[i])}</b></span>)}</div>
       <label className="cursorAv">Explorar · {punto[0]}<input type="range" min="0" max={filas.length-1} aria-valuetext={punto[0]} value={i} onChange={ev=>seleccionar(+ev.target.value)}/></label>
+  </>;
+  return <div className="figuraAv">
+    {!mini&&<><h2>{contextoGrafico[c.id]}</h2><p>{c.unidad} · {punto[0]}</p></>}
+    {mini?grafico:<>
+      <Ampliable titulo={contextoGrafico[c.id]+" · "+c.unidad} panel={panel}>{grafico}</Ampliable>
+      {panel}
       <details><summary>Ver tabla del gráfico</summary><Tabla cab={cab} filas={filas}/></details>
     </>}
   </div>;

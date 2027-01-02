@@ -9,6 +9,8 @@
 .espCard header{background:var(--bosque);color:#fff;font:600 12px var(--sans);letter-spacing:.09em;padding-top:18px;text-transform:uppercase}
 .espCard header span{padding-left:24px}
 .espCard:nth-child(2) header{background:#324662}
+.espCard:nth-child(3) header{background:#493f63}
+.espCard:nth-child(4) header{background:#844333}
 .espSenda{width:100%;margin-top:12px;display:block}
 .espCard>div,.espCaja{padding:clamp(16px,3vw,32px)}
 .espCard>div{display:flex;flex-direction:column;flex:1}
@@ -39,3 +41,14 @@
 .esp summary{font-weight:600;color:var(--acento)}
 .esp .multimedia{width:100%;margin:16px 0;padding:0}
 @media(max-width:740px){.espGrid{grid-template-columns:1fr}.esp nav button{font-size:14px;padding:11px 8px}.espCaja ol{padding-left:20px}.espReplica{padding:10px}}
+.espGraf{margin:24px 0;padding:clamp(12px,2vw,24px);background:#f0f6f2;color:#183e36;border-radius:12px}
+.espGraf figcaption{font:400 25px/1.18 var(--serif)}
+.espGraf svg,.espGraf input[type=range]{display:block;width:100%;margin:12px 0;accent-color:#096958}
+.espGraf svg text{font:16px var(--sans);fill:#183e36}
+.espPares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.espPares div{border-top:3px solid;padding-top:7px}
+.espPares div+div{border-top-style:dashed}
+.espPares small{display:block;color:#385549}
+.espGraf .espFila{gap:8px}
+.espGraf .espFila button{flex:1}
+@media(max-width:600px){.espGraf svg text{font-size:20px}.espPares{gap:8px;font-size:14px}.espGraf .espFila button{padding:9px 5px}}
