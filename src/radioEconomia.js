@@ -6,7 +6,9 @@ export const colecciones={
   inferencia:{nombre:"Inferencia",titulo:"¿Funciona el curso de empleo?",descripcion:"Estima la probabilidad de encontrar trabajo y averigua qué se puede atribuir al programa cuando las plazas dependen de una nota de corte.",lista:["4.15","20.06"]},
   bancos:{nombre:"Bancos centrales",titulo:"El día de la decisión",descripcion:"Vota con una regla sencilla. Después, pasa a la mesa de análisis y separa el movimiento previsto de la sorpresa monetaria.",lista:["3.13","23.03"]},
   riesgo:{nombre:"Riesgo financiero",titulo:"Un mal día en la cartera",descripcion:"Compara el umbral de pérdidas con la gravedad de los peores días. Después, audita un modelo que acierta el número de excepciones pero falla durante semanas.",lista:["26.03","26.04"]},
-  bienestar:{nombre:"Políticas públicas",titulo:"¿A quién beneficia la medida?",descripcion:"Sigue el dinero entre tres hogares y valora una nueva línea de autobús. Pon a prueba la conclusión cambiando la unidad de análisis y el valor del tiempo.",lista:["10.11","20.10"]}
+  bienestar:{nombre:"Políticas públicas",titulo:"¿A quién beneficia la medida?",descripcion:"Sigue el dinero entre tres hogares y valora una nueva línea de autobús. Pon a prueba la conclusión cambiando la unidad de análisis y el valor del tiempo.",lista:["10.11","20.10"]},
+  direccion:{nombre:"Dirección de empresas",titulo:"¿Fabricar, comprar o crecer?",descripcion:"Decide qué hacer con una máquina que puede recibir otro pedido. Después, comprueba cuándo una inversión que aumenta las ventas deja intacto el valor de la empresa.",lista:["9.12","7.09"]},
+  encuestas:{nombre:"Estadística oficial",titulo:"Antes de publicar una encuesta",descripcion:"Asigna la última entrevista del presupuesto y vuelve a calcular un titular al descubrir qué hogares están sobrerrepresentados.",lista:["31.01","31.02"]}
 };
 export const serieDe=codigo=>Object.keys(colecciones).find(k=>colecciones[k].lista.includes(codigo));
 const prueba=(pregunta,opciones,correcta,razon)=>({pregunta,opciones,correcta,razon});
@@ -204,5 +206,53 @@ export const radio={
     reto:"Busca dos combinaciones de horas y valor del tiempo que dejen el beneficio neto en cero. Comprueba qué cambia si las horas se reducen un 25 %.",
     calcular:(h,v)=>[["Valor de equilibrio",100000/h,"€/h"],["Ahorro valorado",h*v,"€"],["Beneficio social neto",h*v-100000,"€"]],
     prueba:prueba("Si el valor de cada hora es 20 €, ¿cuántas horas hay que ahorrar para cubrir el coste?",["4.000","5.000","8.000"],1,"El valor de equilibrio se obtiene dividiendo 100.000 euros entre 20 euros por hora.")
+  },
+  "9.12":{
+    titulo:"La máquina que queda libre",materia:"Costes evitables y capacidad",
+    pregunta:"¿Qué margen debe dejar el segundo pedido para que te dé igual fabricar o comprar a nueve euros?",
+    modelo:"Comprar cuesta 9.000 euros frente a los 7.000 que evitaría. El alquiler se paga de todas formas. Si el segundo pedido deja 2.000 euros de margen, empato. Con 3.000, comprar gana por 1.000, siempre que los plazos sean compatibles y el margen sea realizable.",
+    clave:"¿He excluido el alquiler común y contado una sola vez el uso alternativo de la máquina?",
+    reglas:"Caso simulado de mil piezas. El coste completo de once euros incluye cuatro de alquiler comprometido. Comprar libera capacidad para un segundo pedido. El margen introducido ya descuenta todos sus costes adicionales.",
+    controles:[["Precio de compra",7,13,.5,"€/ud"],["Margen del otro pedido",0,5000,250,"€"]],
+    base:[9,0],fin:[9,2000],escenas:[[9,0],[9,0],[9,0],[9,3000],[9,3000],[9,2000]],
+    reto:"Sube la oferta del proveedor a 10,50 €. ¿Sigue compensando comprar si la nueva venta deja 3.000 €?",
+    calcular:(a,b)=>[["Sobrecoste de compra",1000*(a-7),"€"],["Margen liberado",b,"€"],["Ventaja de comprar",b-1000*(a-7),"€"]],
+    prueba:prueba("A 10,50 € por pieza y con 3.000 € de margen adicional, ¿qué harías?",["Comprar para ahorrar 500 €","Fabricar para ahorrar 500 €","Ambas opciones empatan"],1,"Comprar cuesta 3.500 € más y solo recuperas 3.000 € con el segundo pedido.")
+  },
+  "7.09":{
+    titulo:"El precio de crecer",materia:"Valor terminal y reinversión",
+    pregunta:"Si el coste de capital vuelve al 8 %, ¿qué ocurre al doblar la reinversión del 25 al 50 %?",
+    modelo:"El primer flujo baja de seis a cuatro millones. El crecimiento sube del 2 al 4 %. En ambos casos el valor es cien millones. Cada euro adicional rinde justo el coste de financiarlo, bajo el supuesto de rentabilidad marginal constante.",
+    clave:"¿Ajusté también el flujo de caja al cambiar el crecimiento?",
+    reglas:"Caso simulado. Beneficio operativo neto del año uno de 8 M€. La rentabilidad de cada nueva inversión es del 8 %. El crecimiento es esa rentabilidad por la fracción reinvertida. El valor hoy es el primer flujo libre dividido por el coste de capital menos el crecimiento, ambos en tanto por uno.",
+    controles:[["Coste de capital",6,12,.5,"%"],["Reinversión",0,60,5,"%"]],
+    base:[8,25],fin:[8,50],escenas:[[8,25],[8,25],[8,25],[9,25],[9,50],[8,50]],
+    reto:"Fija el coste de capital en 7 % y después en 9 %. Explica por qué el efecto de reinvertir cambia de signo.",
+    calcular:(a,b)=>[["Primer flujo",8*(1-b/100),"M€"],["Crecimiento",.08*b,"%"],["Valor hoy",800*(1-b/100)/(a-.08*b),"M€"]],
+    prueba:prueba("Con coste de capital del 9 % y rentabilidad incremental del 8 %, ¿qué hace una reinversión mayor?",["Reduce el valor","Deja intacto el valor","Eleva siempre el valor"],0,"La rentabilidad incremental queda por debajo del coste de capital. El crecimiento adicional no compensa la caja sacrificada.")
+  },
+  "31.01":{
+    titulo:"La última entrevista",materia:"Afijación y coste de campo",
+    pregunta:"Si la dispersión se duplica y cada entrevista del segundo grupo cuesta cinco veces lo que cuesta en el primero, ¿dónde rinde más el siguiente euro?",
+    modelo:"Partiendo de diez entrevistas en cada grupo y pesos iguales, la reducción de varianza del segundo es cuatro veces la del primero. Por euro es 4/5, es decir, el 80 % de la del primero. Priorizaría el primero en ese margen y recalcularía tras cada entrevista. Un presupuesto indivisible exige comprobar las combinaciones factibles.",
+    clave:"¿Distinguí la reducción por entrevista de la reducción por euro?",
+    reglas:"Dos estratos de igual población de hogares, con muestreo aleatorio simple independiente sin reposición y diez entrevistas en cada uno. Desviación típica del gasto en el primero de 100 €. La caída de varianza de la media por una entrevista adicional es el peso al cuadrado por la varianza del estrato dividido por 10 × 11.",
+    controles:[["Desviación relativa del segundo",1,4,.5,"×"],["Coste relativo del segundo",1,8,.5,"×"]],
+    base:[2,1],fin:[2,5],escenas:[[1,1],[1,1],[2,1],[2,1],[2,1],[2,5]],
+    reto:"Con desviación doble, busca el coste relativo que iguala el rendimiento por euro. Después repite con una desviación 2,5 veces mayor y acota el umbral entre dos posiciones.",
+    calcular:(a,b)=>[["Reducción en el primero",2500/110,"€²"],["Reducción en el segundo",2500*a*a/110,"€²"],["Razón por euro (2/1)",a*a/b,"×"]],
+    prueba:prueba("Si el segundo tiene el doble de desviación, ¿a qué coste relativo empatan por euro?",["Dos veces","Ocho veces","Cuatro veces"],2,"La varianza se multiplica por cuatro. El coste relativo debe multiplicarse por cuatro para compensarlo.")
+  },
+  "31.02":{
+    titulo:"Quién contestó a la encuesta",materia:"Postestratificación y falta de respuesta",
+    pregunta:"La media ajustada es de 125 €. ¿Qué revisarías antes de darla por buena?",
+    modelo:"El ajuste reduce el peso urbano del 80 al 50 % y la media cae de 140 a 125 euros. Si dentro del grupo rural faltan los hogares que menos gastan, su media puede seguir sobreestimada. Compararía una submuestra de seguimiento con los primeros respondentes dentro de cada zona.",
+    clave:"¿Separé la composición conocida del sesgo que puede persistir dentro de cada grupo?",
+    reglas:"Encuesta simulada con pesos iniciales iguales. Gasto medio observado de 150 € en ciudad y 100 € en zonas rurales. El ajuste sustituye las participaciones de las respuestas por las de la población, manteniendo las medias observadas en cada zona.",
+    controles:[["Respuestas urbanas",10,90,5,"%"],["Población urbana",10,90,5,"%"]],
+    base:[80,50],fin:[80,50],escenas:[[80,80],[80,50],[80,80],[80,50],[80,50],[80,50]],
+    reto:"Invierte las proporciones. ¿Cuándo cambia el signo del ajuste? ¿Puede quedar sesgo aunque la media no cambie?",
+    calcular:(a,b)=>[["Media inicial",100+a/2,"€"],["Media ajustada",100+b/2,"€"],["Cambio",(b-a)/2,"€"]],
+    prueba:prueba("Si solo el 40 % de la población es urbano, ¿qué media ajustada resulta?",["120 €","130 €","140 €"],0,"El cálculo es 0,4 × 150 + 0,6 × 100. El resultado depende de que las medias observadas representen bien a cada grupo.")
   }
 };

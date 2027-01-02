@@ -8,7 +8,7 @@ import {replica} from "../src/avanzado/replicaTerritorio.js";
 import {estudioEstructural} from "../src/avanzado/estructural.js";
 
 const filas=[];
-for(const [i,id] of ["4.15","20.06","3.13","23.03","26.03","26.04","10.11","20.10"].entries()){
+for(const [i,id] of ["4.15","20.06","3.13","23.03","26.03","26.04","10.11","20.10","9.12","7.09","31.01","31.02"].entries()){
   const f=radio[id],[[,x0,x1,dx],[,y0,y1,dy]]=f.controles;
   for(let a=x0;a<=x1;a+=dx)for(let b=y0;b<=y1;b+=dy)
     filas.push([i,a,b,...f.calcular(a,b).map(d=>d[1])]);
@@ -35,7 +35,17 @@ for row in sys.stdin:
         v=[1000+d*(1-b/100) for d in [-a,0,a]]
         g=sum(abs(x-y) for x in v for y in v)/(6*sum(v))
         print(v[0]-1000+a,max(v)-min(v),100*g)
-    if i==7: print(1e5/a,a*b,a*(b-1e5/a))`;
+    if i==7: print(1e5/a,a*b,a*(b-1e5/a))
+    if i==8: print(a*1000-7000,b,7000+b-1000*a)
+    if i==9:
+        g=.08*b/100
+        print(8-.08*b,100*g,(8-.08*b)/(a/100-g))
+    if i==10:
+        v=[(.5*s)**2*(1/10-1/11) for s in (100,100*a)]
+        print(*v,v[1]/b/v[0])
+    if i==11:
+        m=[(150*x+100*(100-x))/100 for x in (a,b)]
+        print(*m,m[1]-m[0])`;
 const R=`d=read.table(file("stdin"))
 options(digits=15)
 for(i in seq_len(nrow(d))){
@@ -50,7 +60,11 @@ for(i in seq_len(nrow(d))){
   c(mean(z),mean(z[-1][z[-500]==1]),mean(z[-1][z[-500]==0]))*100},
  {u=c(1000-a,1000,1000+a); v=u*(1-b/100)+mean(u)*b/100
   c(v[1]-u[1],diff(range(v)),100*mean(abs(outer(v,v,"-")))/(2*mean(v)))},
- c(1e5/a,a*b,a*b-1e5)), "\\n")
+ c(1e5/a,a*b,a*b-1e5),
+ c((a-7)*1000,b,b-(a-7)*1000),
+ {caja=8*(1-b/100); g=8*b/100; c(caja,g,caja*100/(a-g))},
+ {v=(c(100,100*a)/2)^2*(1/10-1/11); c(v,v[2]/v[1]/b)},
+ {m=cbind(c(a,b),100-c(a,b))%*%c(150,100)/100; c(m,diff(as.vector(m)))}), "\\n")
 }`;
 const revisar=(obtenidos,esperados)=>{
   assert.equal(obtenidos.length,esperados.length);
@@ -85,5 +99,15 @@ for(const [cmd,lang,args] of [["python3","py",["-c",py]],["Rscript","R",["--vani
     revisar([v[5],v[7]],especializaciones.politicas.objetivos.slice(2*j,2*j+2));
     revisar(v.slice(40),lorenz.filas.flatMap(f=>[f.x,f.previos[j],f.y[j]]));
   }
-  console.log(cmd,filas.length,"escenarios, 16 resultados y las dos comparaciones completas");
+  for(const id of ["empresa","estadistica"]){
+    const proyecto=programa[id].proyecto;
+    const salida=ejecutar(archivosProyecto(proyecto.lab)).split("\n").slice(1).map(s=>s.trim().split(/\s+/).map(Number));
+    const {filas,inicio}=compararProyecto(proyecto);
+    const esperado=filas.flatMap(f=>f.modelos.map((m,j)=>id==="empresa"?
+      [f.x,proyecto.disenos[j][0],m.flujo,m.terminal,m.ev]:[f.x,j,...m.a,m.ee]));
+    revisar(salida.flat(),esperado.flat());
+    const [u,v]=salida.slice(2*inicio,2*inicio+2);
+    revisar(id==="empresa"?[u[2],u[4],v[2],v[4]]:[u[6],v[6],v[4],100*(1-(v[6]/u[6])**2)],especializaciones[id].objetivos);
+  }
+  console.log(cmd,filas.length,"escenarios, 24 resultados y las cuatro comparaciones completas");
 }

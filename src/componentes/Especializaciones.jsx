@@ -10,6 +10,15 @@ const destino=id=>id.startsWith("#/")?id:"#/laboratorio/investigacion/"+id;
 const ficha=c=><a key={c} href={"#/ficha/"+c}>{c} · {TEMAS.find(f=>f.codigo===c).t}</a>;
 const sustituir=(a,i,x)=>a.map((v,j)=>i===j?x:v);
 function Senda({id}){
+  if(id==="empresa"||id==="estadistica"){
+    const empresa=id==="empresa";
+    return <svg viewBox="0 0 360 94" aria-hidden="true" className="espSenda" fill="none">
+      <path d="M0 22H360M0 47H360M0 72H360M55 0V94M120 0V94M185 0V94M250 0V94M315 0V94" stroke="white" opacity=".14"/>
+      <path d={empresa?"M8 42Q235 41 352 86Q235 4 8 42":"M8 7Q48 62 352 87Q42 83 8 7"} fill="#f1c783" opacity=".22"/>
+      <path d={empresa?"M8 42Q225 37 352 86":"M8 7Q48 62 352 87"} stroke="white" strokeWidth="2.5"/>
+      <path d={empresa?"M8 42Q225 39 352 4":"M8 7Q42 83 352 87"} stroke="#f1c783" strokeWidth="3" strokeDasharray="7 4"/>
+    </svg>;
+  }
   if(id==="finanzas"||id==="politicas")return <svg viewBox="0 0 360 94" aria-hidden="true" className="espSenda">
     <path d="M0 22H360M0 47H360M0 72H360M55 0V94M120 0V94M185 0V94M250 0V94M315 0V94" stroke="white" opacity=".14"/>
     {id==="finanzas"?<>
@@ -90,7 +99,7 @@ function Proyecto({e,p,r,a,cambiar}){
   const d=p.proyecto,vs=r.valores||d.campos.map(()=>"");
   return <section className="espCaja"><p className="selloCampus">{e.fuente}</p><h2>{e.tema}</h2>
     <ol>{d.pasos.map(s=><li key={s}>{s}</li>)}</ol>
-    <a className="cta" href={destino(d.url||d.lab)}>{d.url?"Ver la auditoría en la ficha 26.04":"Abrir laboratorio"} →</a>
+    <a className="cta" href={destino(d.url||d.lab)}>{d.acceso||(d.url?"Ver la auditoría en la ficha 26.04":"Abrir laboratorio")} →</a>
     <React.Suspense fallback={<p>Preparando réplicas…</p>}><ReplicaProyecto proyecto={d}/></React.Suspense>
     <h3>Contrasta los dos escenarios</h3><p>Usa enteros para recuentos y al menos tres decimales para los demás resultados. Se admite coma o punto y una desviación de 0,00051 por redondeo.</p>
     <div className="espGrid">{d.campos.map((t,i)=><label key={t}>{t}

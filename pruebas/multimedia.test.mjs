@@ -7,7 +7,7 @@ import {parsearRuta} from "../src/rutas.js";
 import {validarProgreso} from "../src/almacen.js";
 
 test("Cada episodio tiene audio, una ruta y un escenario válido por capítulo",()=>{
-  assert.equal(codigos.length,38);
+  assert.equal(codigos.length,42);
   assert.deepEqual(Object.keys(guiones),codigos);
   assert.deepEqual(parsearRuta("#/multimedia"),{vista:"multimedia"});
   assert.equal(parsearRuta("#/multimedia/99.99").vista,"plan");

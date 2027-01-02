@@ -160,5 +160,75 @@ export const programa={
     clave:"¿Expliqué quién tiene peso uno, cómo se ajusta el gasto y por qué las dos simulaciones no tienen necesariamente el mismo coste en dinero?",
     modelo:"Con raíz del tamaño obtengo un Gini final de 0,2971 y un S80/S20 de 4,523. Por persona son 0,3112 y 4,705. El reparto reduce el Gini un 10 % en ambas escalas, pero el nivel cambia. Cada hogar tiene un voto estadístico. Se conserva la suma de gasto equivalente en cada ejercicio, lo que no garantiza equilibrio en euros corrientes. La muestra histórica no representa la España actual."
   }
+ },
+ empresa:{
+  entrada:[
+    ["Dos competidores se fusionan. ¿Qué necesitas para anticipar el cambio de precio en Cournot?","Solo las ventas conjuntas","Demanda, competidores y costes antes y después","El dividendo del año anterior","La reducción de competencia y las eficiencias de coste pueden empujar el precio en sentidos opuestos."],
+    ["Al externalizar, se mantiene el alquiler. ¿Qué importe del alquiler ahorras?","Cero","La cuota imputada al producto","Todo el alquiler anual","La decisión no cambia ese pago."],
+    ["¿Puede subir el resultado operativo y bajar la caja libre?","Solo si suben los intereses","Nunca","Sí, por ejemplo si aumenta la inversión","La inversión consume caja y su coste se reconoce en resultados a lo largo del tiempo."],
+    ["¿Qué tasa corresponde a los flujos libres para toda la empresa?","Rentabilidad del accionista","Coste medio ponderado de capital coherente con el riesgo","Tipo del impuesto","El flujo antes de pagos a financiadores remunera conjuntamente deuda y capital propio."]
+  ],
+  seminarios:[
+    ["De la rivalidad al precio","fusiones","Harvard Business School · Las cinco fuerzas de Porter","https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-five-forces.aspx","Separa rivalidad entre productores y poder de sus proveedores. ¿Qué supuesto sobre la entrada hace duradero el efecto de una fusión?","Con cuatro productores de helado, compara el precio por pinta con ahorros del 0 y del 20 %. Identifica el umbral que compensa la pérdida de un rival y explica por qué la pendiente observada podría no ser causal."],
+    ["Un pedido que desplaza a otro","#/ficha/9.12","OpenStax · Fabricar o comprar","https://openstax.org/books/principles-managerial-accounting/pages/10-3-evaluate-and-determine-whether-to-make-or-buy-a-component","Clasifica el alquiler, los materiales y el margen perdido según cambien entre alternativas.","En el audio, sube el proveedor a 10,50 € por pieza. Con un margen alternativo de 3.000 €, calcula cuánto tendría que bajar el precio de compra para empatar. Indica qué capacidad requiere tu decisión.","9.12"],
+    ["Del resultado operativo a la caja","#/proyectos/valoracion","Inditex · Resultados del ejercicio 2024","https://www.inditex.com/itxcomweb/api/media/03727673-c4f6-473c-8ac4-561a0630b7a6/INDITEXResultadosEjercicio2024.pdf?t=1741760451383#page=4","Localiza la caja generada por las operaciones y la inversión de 2023 y 2024. ¿Qué explica que el flujo libre baje de 5.062 a 4.814 M€ mientras sube el EBIT?","Reconstruye la variación en euros y en porcentaje. Compara el flujo publicado con el que obtendrías aplicando un impuesto del 25 % y una reinversión del 30 % al beneficio operativo después de impuestos."],
+    ["¿Qué rentabilidad exige el crecimiento?","#/ficha/7.09","A. Damodaran · Determinantes del crecimiento","https://pages.stern.nyu.edu/adamodar/New_Home_Page/valquestions/growth.htm","Distingue la rentabilidad histórica del capital y la esperada en las nuevas inversiones. Deriva la reinversión necesaria para sostener un crecimiento dado.","Con el simulador del audio, lleva la reinversión del 25 al 50 % para costes de capital del 7, 8 y 9 %. Explica el caso en que el valor no cambia.","7.09"]
+  ],
+  examen:[
+    ["En Cournot con producto homogéneo y costes idénticos constantes, dos de cuatro firmas se fusionan sin ahorrar costes. La demanda lineal decrece y no hay entrada. ¿Qué ocurre?","Precio constante","Precio menor","Precio mayor","Con menos empresas independientes baja la cantidad agregada de equilibrio.",0],
+    ["Fabricar 800 unidades evita pagar 12 € por unidad al proveedor. Los costes evitables propios son 9 € por unidad y comprar libera un margen de 2.700 €. ¿Qué conviene?","Fabricar por 2.400 €","Comprar por una ventaja de 300 €","Comprar por una ventaja de 2.700 €","El sobrecoste de 2.400 € se compensa con los 2.700 € de margen alternativo.",1],
+    ["La caja de operaciones sube 400 y los pagos de inversión aumentan 650. ¿Cómo cambia la diferencia?","−250","+250","+1.050","Resta los pagos adicionales a los cobros netos adicionales.",2],
+    ["Beneficio operativo después de impuestos de 120 y reinversión del 35 %. ¿Qué flujo queda para financiadores?","42","78","120","Queda el 65 % de 120.",2],
+    ["Para crecer al 3 % con retorno marginal del 12 %, ¿qué fracción del beneficio se reinvierte?","36 %","4 %","25 %","En régimen estable, crecimiento dividido por rentabilidad incremental es 3/12.",3],
+    ["El primer flujo estable es 5 en el año cuatro. Con coste del 8 % y crecimiento del 3 %, ¿cuánto vale la perpetuidad al cierre del tercer año?","100","103","92,59","El numerador ya es el flujo del año cuatro. Descontar tres años más lo llevaría al presente.",3]
+  ],
+  proyecto:{
+    lab:"crecimiento",url:"#/proyectos/valoracion",acceso:"Consultar las cuentas y la valoración inicial",
+    disenos:[[6],[12]],nombres:["ROIC del 6 %","ROIC del 12 %"],
+    pasos:["Prepara una nota al comité de inversiones. Parte del EBIT de Inditex de 7.554 M€ en el ejercicio cerrado el 31 de enero de 2025. Los parámetros siguientes son supuestos docentes.",
+      "Aplica un impuesto del 25 %. En los años 1 a 3 aumenta el beneficio operativo neto un 4 % anual y reinvierte el 30 %. Descuenta la caja restante al 8 %.",
+      "Fija el beneficio del año 4 un 2 % por encima del año 3 en ambos escenarios. Para crecer a partir del año 5 a tasa g, reinvierte desde el año 4 la fracción g/ROIC. Compara retornos incrementales del 6 y del 12 %.",
+      "Registra el flujo libre del año 4 y el valor de empresa hoy para g = 3 %. Repite con g = 0 % para aislar el efecto de crecer. No sumes caja neta ni deduzcas deuda."],
+    campos:["Flujo 4 · ROIC 6 % (M€)","Valor hoy · ROIC 6 % (M€)","Flujo 4 · ROIC 12 % (M€)","Valor hoy · ROIC 12 % (M€)"],
+    informe:"Explica al comité qué expansión financiarías. Cuantifica el peso del terminal descontado, contrasta con crecimiento cero y señala una evidencia que pedirías antes de aceptar el retorno supuesto.",
+    pregunta:"¿Por qué las dos valoraciones coinciden cuando no hay crecimiento estable y se separan al crecer al 3 %?",
+    clave:"¿Separé el beneficio común del año cuatro, la caja reinvertida y el coste de financiar la expansión?",
+    modelo:"Al crecer al 3 %, reinvertiría el 50 % con retorno del 6 % y el 25 % con retorno del 12 %. El mismo beneficio deja flujos de 3.250 y 4.875 M€. Frente a unos 75.540 M€ sin crecimiento, el valor cae a 62.640 o sube a 88.441. Solo el segundo retorno supera el coste del 8 %. Son escenarios condicionados a mantener esos retornos, no precios objetivo de la acción."
+  }
+ },
+ estadistica:{
+  entrada:[
+    ["Muestreas estados y calculas la media simple de sus rentas por habitante. ¿Cuál es la unidad que recibe el mismo peso en esa media?","Habitante","Hogar","Estado","Una media de tasas estatales y una tasa nacional ponderada por población son objetivos distintos."],
+    ["¿Qué reproduce el calibrado cuando hay solución exacta?","La distribución de toda variable de interés","Los totales auxiliares impuestos","Todas las respuestas ausentes","Las restricciones se aplican a las variables auxiliares elegidas."],
+    ["¿Qué riesgo tiene sustituir todos los gastos ausentes por la misma media?","Reducir artificialmente la dispersión","Aumentar siempre la dispersión","Eliminar toda la incertidumbre real","Los valores constantes no reflejan la variabilidad individual que falta."],
+    ["Una tabla suprime una celda pero mantiene su total y todas las demás. ¿Está protegida la cifra?","Sí, por estar vacía","Sí, si es pequeña","Puede deducirse por diferencia","Hay que revisar también las relaciones entre celdas y tablas."]
+  ],
+  seminarios:[
+    ["La entrevista que más informa","#/ficha/31.01","Penn State · Muestreo estratificado","https://online.stat.psu.edu/stat506/Lesson06","Deriva la afijación continua de Neyman para costes iguales. ¿Por qué interviene la desviación típica y no la varianza?","En el audio, compara una entrevista adicional con un euro adicional. Si el segundo estrato duplica la desviación y quintuplica el coste, calcula la razón de ganancias por euro y explica por qué cambia al ampliar la muestra.","31.01"],
+    ["Lo que pueden corregir los pesos","#/laboratorio/avanzado/31","Statistics Canada · Calibración","https://www150.statcan.gc.ca/n1/pub/12-001-x/2019003/article/00006/02-eng.htm","Indica qué totales externos usarías y qué harías si una zona de población positiva no tuviera ningún respondente.","Reproduce el paso de 140 a 125 € en el audio. Supón después que la verdadera media rural es 80 €. Calcula el sesgo restante y busca en el taller cómo cambia la estimación al ajustar los pesos.","31.02"],
+    ["La incertidumbre que falta","#/ficha/31.03","Eurostat · Manual de informes de calidad y metadatos","https://ec.europa.eu/eurostat/documents/3859598/13925930/KS-GQ-21-021-EN-N.pdf#page=101","Separa falta de respuesta de unidad y de ítem. Propón un indicador para cada una y especifica su denominador.","Con gastos de 50, 100, 150 y un ausente, compara la varianza muestral antes y después de imputar la media. Explica qué incertidumbre omite tratar el valor imputado como observado."],
+    ["Un protocolo para difundir resultados","#/ficha/31.10","Naciones Unidas · Principios fundamentales de las estadísticas oficiales","https://unstats.un.org/fpos","Relaciona transparencia metodológica y confidencialidad. ¿Qué información del diseño puede acompañar una tabla sin publicar registros individuales?","Una fila ficticia suma 100 y muestra 36, 61 y una celda suprimida. Explica el problema y plantea una segunda supresión. Revisa si los totales de columna permitirían recuperar las cifras."]
+  ],
+  examen:[
+    ["Con costes iguales, dos estratos de igual tamaño tienen desviaciones 20 y 40. Para n = 30 sin mínimos ni saturación, ¿qué asignación minimiza la varianza?","10 y 20","15 y 15","6 y 24","La afijación continua es proporcional a NₕSₕ. Aquí la razón es uno a dos.",0],
+    ["En un estrato se seleccionan todas sus unidades. ¿Qué aporta al error de muestreo con respuesta completa?","Su desviación típica","Su varianza dividida por el tamaño","Cero","La corrección por población finita anula esa componente.",0],
+    ["Las medias observadas son 150 y 100, con pesos poblacionales iguales. La segunda media real es 80 y la primera es correcta. ¿Cuánto sobrestima la media ajustada?","20","10","0","La estimación es 125 y el objetivo es 115.",1],
+    ["Una zona sin respuestas debe recibir peso positivo. ¿Qué basta para representarla exactamente con sus propias respuestas?","Duplicar pesos de otras zonas","Normalizar todos los pesos","Ningún ajuste de pesos sobre una celda vacía","Hace falta recoger información, redefinir grupos o explicitar un modelo.",1],
+    ["¿Qué varianza muestral resulta al añadir 100 a los datos 50, 100, 150?","1.666,67","2.500","1.250","La suma de cuadrados permanece en 5.000 y se divide por cuatro menos uno.",2],
+    ["Tras una supresión complementaria en una fila, ¿qué control queda pendiente?","Ninguno","Revisar márgenes y otras tablas relacionadas","Publicar los identificadores","Los totales cruzados pueden volver a revelar un valor suprimido.",3]
+  ],
+  proyecto:{
+    lab:"afijacion",url:"#/laboratorio/avanzado/31",acceso:"Comparar con la postestratificación",
+    disenos:[[0],[1]],nombres:["Proporcional","Óptima entera"],
+    pasos:["Usa las rentas por habitante de 1974 de los 50 estados de EE. UU. Cada estado pesa lo mismo en la población objetivo. Estima la media de las 50 rentas estatales, distinta de la renta por habitante del país.",
+      "Selecciona 20 estados con coste unitario idéntico. Dentro de cada región se aplica muestreo aleatorio simple sin reposición, independiente entre regiones, con un mínimo de dos estados por región.",
+      "Compara el reparto proporcional redondeado con el que minimiza la varianza. En ambos calcula la media estratificada ponderando las medias regionales por Nₕ/50. Trabaja con su error teórico de diseño, sin extraer una muestra concreta.",
+      "Anota los dos errores estándar, el tamaño óptimo del Sur y la reducción porcentual de varianza respecto al proporcional. Lleva después el selector a 50 para comprobar el límite censal."],
+    campos:["Error proporcional (USD)","Error óptimo (USD)","Estados del Sur · óptima","Reducción de varianza (%)"],
+    informe:"Justifica la asignación ante el equipo de campo. Distingue varianza y error estándar, señala qué región pierde precisión propia y explica cómo estimarías las dispersiones antes de recoger los datos.",
+    pregunta:"¿Recomendarías el reparto óptimo para publicar también resultados por región?",
+    clave:"¿Separé precisión global de precisión regional y reconocí qué información no conocería al diseñar la encuesta?",
+    modelo:"Para veinte estados paso de 5, 4, 6 y 5 a 3, 4, 7 y 6. El error estándar baja de 97,582 a 90,834 dólares y la varianza un 13,353 %. Centro Norte pierde dos observaciones y sube su varianza regional. Si hay objetivos regionales exigiría mínimos de precisión. Las dispersiones proceden aquí de la población completa. En producción usaría un piloto y probaría escenarios de error."
+  }
  }
 };

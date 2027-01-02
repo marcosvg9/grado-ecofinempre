@@ -1,3 +1,4 @@
+import {archivosEmpresa,archivosMuestra,estudiar} from "./disenosEspecialidad.js";
 import {indices,replica as replicaRiesgo} from "./datos26.js";
 import {auditoria} from "./calculos2526.js";
 import {desigualdad} from "./motorTerritorio.js";
@@ -5,12 +6,15 @@ import {replica} from "./replicaTerritorio.js";
 import {estudioEstructural} from "./estructural.js";
 
 export function archivosProyecto(lab,config){
+  if(lab==="crecimiento")return archivosEmpresa;
+  if(lab==="afijacion")return archivosMuestra;
   if(lab==="riesgo")return replicaRiesgo;
   if(lab==="estructural")return estudioEstructural(config).archivos;
   return replica(lab,config);
 }
 
 export function compararProyecto({lab,disenos}){
+  if(lab==="crecimiento"||lab==="afijacion")return estudiar(lab);
   if(lab==="riesgo"){
     const modelos=disenos.map(c=>auditoria(indices,...c));
     const acumulados=[0,0];

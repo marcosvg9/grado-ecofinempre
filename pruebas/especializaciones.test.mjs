@@ -1,3 +1,4 @@
+import {afijar,estratos,negocio} from "../src/avanzado/disenosEspecialidad.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {especializaciones,avance,coincide,validarEspecializaciones} from "../src/especializaciones.js";
@@ -47,7 +48,7 @@ for(const [id,e] of Object.entries(especializaciones)){
     assert.equal(avance(id,{...r,informe:" ".repeat(350)}).n,4);
   });
 }
-test("Los cuatro encargos recuperan sus dieciséis magnitudes con los parámetros publicados",()=>{
+test("Los seis encargos recuperan sus 24 magnitudes con los parámetros publicados",()=>{
   const [a,b]=programa.econometria.proyecto.disenos.map(v=>sintetico(v));
   const [c,d]=programa.macro.proyecto.disenos.map(v=>estudioEstructural(v).serie[v[5]-1]);
   const v=[a.pre,b.pre,a.delta,b.delta,c.observado,c.sin,c.observado-c.sin,d.mon];
@@ -59,9 +60,21 @@ test("Los cuatro encargos recuperan sus dieciséis magnitudes con los parámetro
     const {fin}=desigualdad(diseno);
     v.push(fin.gini,fin.ratio);
   }
-  assert.equal(v.length,16);
+  for(const [r] of programa.empresa.proyecto.disenos){
+    const {flujo,ev}=negocio(.03,r/100);
+    v.push(flujo,ev);
+  }
+  const x=afijar(20,false),y=afijar(20,true);
+  v.push(x.ee,y.ee,y.a[2],100*(1-(y.ee/x.ee)**2));
+  assert.equal(v.length,24);
   v.forEach((x,i)=>assert.ok(Math.abs(x-Object.values(especializaciones).flatMap(e=>e.objetivos)[i])<1e-7));
   assert.ok(coincide("−7,128",-7.12818));
+  for(const x of especializaciones.empresa.objetivos){
+    assert.ok(coincide(x.toLocaleString("es-ES",{maximumFractionDigits:4}),x));
+    assert.ok(coincide(x.toFixed(4),x));
+  }
+  assert.ok(!coincide("62.63,884",6263.884));
+  assert.ok(coincide("1.234",1.234));
   for(const s of ["","  ","0x0","0,0,0","0abc"])assert.ok(!coincide(s,0));
 });
 test("Se conserva la especialización en copias y conflictos de Mis trabajos",()=>{
@@ -96,4 +109,36 @@ test("Cada curva posterior conserva el orden y combina la curva inicial con igua
     assert.ok(Math.abs(v-(0.9*f.previos[j]+0.1*i))<1e-8);
     assert.ok(v>=(filas[i-1]?.y[j]||0)&&v<=i+1e-8);
   }));
+});
+test("El óptimo entero coincide con la enumeración de todas las muestras por tamaños de estrato",()=>{
+  assert.deepEqual(estratos.map(h=>h.N),[12,9,16,13]);
+  const min=Array(51).fill(Infinity);
+  function recorrer(i,n,v){
+    if(i===4){min[n]=Math.min(v,min[n]);return;}
+    const {N,s2}=estratos[i];
+    for(let k=2;k<=N;k++)recorrer(i+1,n+k,v+(N/50)**2*(1-k/N)*s2/k);
+  }
+  recorrer(0,0,0);
+  for(let n=8;n<=50;n++){
+    const p=afijar(n,false),o=afijar(n,true);
+    assert.ok(Math.abs(o.ee**2-min[n])<1e-8);
+    assert.ok(o.ee<=p.ee+1e-10);
+    for(const {a} of [p,o]){
+      assert.equal(a.reduce((x,y)=>x+y),n);
+      assert.ok(a.every((k,j)=>k>=2&&k<=estratos[j].N));
+    }
+  }
+  assert.equal(afijar(50,true).ee,0);
+  for(const n of [7,20.5,51])assert.throws(()=>afijar(n,false),RangeError);
+});
+test("Reinvertir al coste de capital conserva el valor y los otros retornos invierten la pendiente",()=>{
+  const {filas,max}=compararProyecto(programa.empresa.proyecto);
+  const base=filas[0].y[0];
+  assert.equal(base,filas[0].y[1]);
+  filas.forEach(({x,y},i)=>{
+    assert.ok(Math.abs(negocio(x/100,.08).ev-base)<1e-8);
+    assert.ok(y[1]<max&&y[0]>0);
+    if(i)assert.ok(y[0]<filas[i-1].y[0]&&y[1]>filas[i-1].y[1]);
+  });
+  assert.throws(()=>negocio(.08,.12),RangeError);
 });

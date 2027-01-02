@@ -130,5 +130,37 @@ export default {
     [29.14,"El escenario central","Si valoras cada hora en quince euros, el ahorro suma ciento veinte mil. Al descontar el coste del servicio, quedan veinte mil euros de beneficio social neto."],
     [41.78,"La taquilla","Alguien propone sumar también la venta de billetes. Cuidado. Si viajeros y operador están dentro del análisis, lo que paga uno lo recibe el otro."],
     [53.29,"La decisión","Ahora imagina que el autobús ahorra solo seis mil horas. Mantén los quince euros por hora y vuelve a hacer las cuentas. ¿Cambiarías tu recomendación?"]
+  ]),
+  "9.12":episodio(69.4,[
+    [0,"El pedido","Una fábrica necesita mil piezas. El proveedor cobra nueve euros por cada una. En tu informe, fabricar la pieza cuesta once. ¿Firmas el pedido?"],
+    [11.23,"El desglose","Antes de firmar, pide el desglose. Siete euros son materiales y mano de obra que te ahorras si compras fuera. Los otros cuatro son alquiler."],
+    [22.58,"La nave","Aunque encargues las piezas al proveedor, seguirás pagando la nave. Con la máquina parada, fabricar te ahorra dos euros por pieza. Dos mil en total."],
+    [34.8,"La segunda oferta","Ahora llama otro cliente. Si liberas la máquina, puedes aceptar su pedido. Después de cubrir sus costes, te dejaría tres mil euros."],
+    [45.1,"La decisión","Comprar las piezas te cuesta dos mil euros más, pero te permite ganar tres mil con el otro pedido. El saldo a favor de comprar es de mil euros."],
+    [56.31,"Qué comprobar","Antes de recomendarlo, comprueba los plazos del proveedor. Y hazte una pregunta. ¿Cuánto margen tendría que dejar el nuevo pedido para que te diera igual fabricar o comprar?"]
+  ]),
+  "7.09":episodio(64.39,[
+    [0,"El informe","Te pasan una valoración de empresa. Casi todo el valor viene de los años para los que ya no hay un presupuesto detallado. ¿Por dónde empezarías a revisar?"],
+    [10.31,"La perpetuidad","Imagina que el primer flujo del año que viene es de seis millones de euros. A partir de ahí, se espera que crezca un dos por ciento cada año."],
+    [20.15,"La distancia","Con un coste de capital del ocho por ciento, resta dos puntos y te quedan seis. Divide los seis millones entre cero coma cero seis."],
+    [30.39,"Un punto más","Obtienes cien millones de euros. Ahora sube el coste de capital al nueve por ciento. El mismo negocio vale unos ochenta y seis millones."],
+    [41.92,"La inversión","Alguien propone elevar el crecimiento para recuperar la valoración anterior. Pregunta cuánto habrá que reinvertir para crecer más."],
+    [51.65,"La comprobación","Si los proyectos nuevos rinden lo mismo que cuesta financiarlos, crecer más puede dejar el valor intacto. Compruébalo cambiando a la vez el crecimiento y la reinversión."]
+  ]),
+  "31.01":episodio(65.11,[
+    [0,"El último cuestionario","Hoy te queda presupuesto para una entrevista más. Trabajas con dos grupos de municipios del mismo tamaño. ¿A cuál le darías esa última entrevista?"],
+    [10.45,"La muestra","Ya has entrevistado a diez hogares en cada grupo. En el primero, los gastos se parecen mucho. En el segundo hay diferencias enormes."],
+    [20.4,"La dispersión","Para concretar, imagina que la desviación típica del segundo grupo es el doble que la del primero. ¿Dónde ganarías más precisión?"],
+    [31.52,"La varianza","Con los mismos tamaños y costes, mira las varianzas. Si duplicas la desviación típica, multiplicas la varianza por cuatro."],
+    [41.17,"El beneficio","Añadir la entrevista al segundo grupo reduce la varianza de la media estimada cuatro veces más que añadirla al primero. Esa es la comparación que importa."],
+    [53.16,"El coste","Ahora imagina que llegar al segundo grupo cuesta cinco veces más. Si pudieras repartir un presupuesto amplio, ¿en qué grupo ganaría más precisión cada euro adicional al principio?"]
+  ]),
+  "31.02":episodio(70.62,[
+    [0,"El titular","Una encuesta estima un gasto medio de ciento cuarenta euros. Antes de publicar el titular, miras quién ha contestado. Y encuentras una sorpresa."],
+    [11.14,"Quién responde","Ocho de cada diez respuestas vienen de ciudades. Las otras dos, de zonas rurales. Pero en la población cada grupo representa la mitad."],
+    [21.65,"Las dos medias","El gasto medio en las ciudades es de ciento cincuenta euros. En las zonas rurales, de cien. Con las respuestas tal como llegan, obtienes ciento cuarenta."],
+    [34.12,"El ajuste","Usa ahora el reparto de la población. La mitad de ciento cincuenta más la mitad de cien. El resultado baja a ciento veinticinco euros."],
+    [45.06,"La pregunta","¿Ya puedes publicar tranquilo? Imagina que, dentro de las zonas rurales, solo contestan los hogares que más gastan. Su media podría seguir siendo demasiado alta."],
+    [57.45,"El límite","Ajustar los pesos corrige la mezcla de los dos grupos. Para saber si también hay sesgo dentro de cada uno, necesitarás otra fuente o volver a contactar con quienes no respondieron."]
   ])
 };
