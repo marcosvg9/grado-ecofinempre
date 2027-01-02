@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {statSync} from "node:fs";
-import {episodios,codigos,calcular,validarMedios,tiempo} from "../src/multimedia.js";
+import {episodios,codigos,calcular,validarMedios,tiempo,capituloActual} from "../src/multimedia.js";
 import guiones from "../src/datos/guiones.js";
 import {parsearRuta} from "../src/rutas.js";
 import {validarProgreso} from "../src/almacen.js";
 
 test("Cada episodio tiene audio, una ruta y un escenario válido por capítulo",()=>{
-  assert.equal(codigos.length,42);
+  assert.equal(codigos.length,44);
   assert.deepEqual(Object.keys(guiones),codigos);
   assert.deepEqual(parsearRuta("#/multimedia"),{vista:"multimedia"});
   assert.equal(parsearRuta("#/multimedia/99.99").vista,"plan");
@@ -17,9 +17,14 @@ test("Cada episodio tiene audio, una ruta y un escenario válido por capítulo",
     const bytes=statSync(new URL("../public/audio/"+codigo+".mp3",import.meta.url)).size;
     // MP3 codificados a 80 kbit/s. Detecta ficheros incompletos o guiones desfasados.
     assert.ok(bytes>600000&&Math.abs(bytes/10000-duracion)<1,codigo);
-    assert.equal(capitulos.length+(guiones[codigo].lectura?.length||0),6);
+    assert.equal(capitulos.length+(guiones[codigo].lectura?.length||0),["6.04","7.08"].includes(codigo)?12:6);
     assert.equal(f.escenas.length,capitulos.length);
     assert.equal(capitulos[0].inicio,0);
+    for(const [j,c] of capitulos.entries()){
+      assert.equal(capituloActual(capitulos,c.inicio),j);
+      assert.equal(capituloActual(capitulos,c.inicio-.015),j);
+      if(j)assert.equal(capituloActual(capitulos,c.inicio-.15),j-1);
+    }
     for(const [i,c] of capitulos.entries()){
       assert.ok(c.inicio<duracion&&(!i||c.inicio>capitulos[i-1].inicio));
       assert.ok(c.titulo&&c.texto.length>80);

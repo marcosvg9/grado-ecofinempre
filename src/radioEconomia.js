@@ -1,3 +1,4 @@
+import {festival,clasesFestival} from "./festival.js";
 export const colecciones={
   macro:{nombre:"Macroeconomía",titulo:"Del titular del PIB a la economía de casa",descripcion:"Compara el crecimiento medio con el ritmo trimestral y distingue los intereses de la cuota de una hipoteca.",lista:["3.14","3.16"]},
   fiscal:{nombre:"Finanzas públicas",titulo:"¿En qué año cuenta la factura?",descripcion:"Sigue el gasto de un ayuntamiento desde la entrega hasta el pago. Después cambia de escala y examina la deuda de un país.",lista:["18.09","3.11"]},
@@ -8,7 +9,8 @@ export const colecciones={
   riesgo:{nombre:"Riesgo financiero",titulo:"Un mal día en la cartera",descripcion:"Compara el umbral de pérdidas con la gravedad de los peores días. Después, audita un modelo que acierta el número de excepciones pero falla durante semanas.",lista:["26.03","26.04"]},
   bienestar:{nombre:"Políticas públicas",titulo:"¿A quién beneficia la medida?",descripcion:"Sigue el dinero entre tres hogares y valora una nueva línea de autobús. Pon a prueba la conclusión cambiando la unidad de análisis y el valor del tiempo.",lista:["10.11","20.10"]},
   direccion:{nombre:"Dirección de empresas",titulo:"¿Fabricar, comprar o crecer?",descripcion:"Decide qué hacer con una máquina que puede recibir otro pedido. Después, comprueba cuándo una inversión que aumenta las ventas deja intacto el valor de la empresa.",lista:["9.12","7.09"]},
-  encuestas:{nombre:"Estadística oficial",titulo:"Antes de publicar una encuesta",descripcion:"Asigna la última entrevista del presupuesto y vuelve a calcular un titular al descubrir qué hogares están sobrerrepresentados.",lista:["31.01","31.02"]}
+  encuestas:{nombre:"Estadística oficial",titulo:"Antes de publicar una encuesta",descripcion:"Asigna la última entrevista del presupuesto y vuelve a calcular un titular al descubrir qué hogares están sobrerrepresentados.",lista:["31.01","31.02"]},
+  festival:{nombre:"El festival",titulo:"¿Podemos pagar el festival?",descripcion:"Dos clases conectadas. Elige el precio de la entrada y lleva tus ventas a la mesa de financiación. Puedes escuchar las dos seguidas o abrir el caso para tomar decisiones. Cifras simuladas.",lista:festival,capitulos:12}
 };
 export const serieDe=codigo=>Object.keys(colecciones).find(k=>colecciones[k].lista.includes(codigo));
 const prueba=(pregunta,opciones,correcta,razon)=>({pregunta,opciones,correcta,razon});
@@ -254,5 +256,6 @@ export const radio={
     reto:"Invierte las proporciones. ¿Cuándo cambia el signo del ajuste? ¿Puede quedar sesgo aunque la media no cambie?",
     calcular:(a,b)=>[["Media inicial",100+a/2,"€"],["Media ajustada",100+b/2,"€"],["Cambio",(b-a)/2,"€"]],
     prueba:prueba("Si solo el 40 % de la población es urbano, ¿qué media ajustada resulta?",["120 €","130 €","140 €"],0,"El cálculo es 0,4 × 150 + 0,6 × 100. El resultado depende de que las medias observadas representen bien a cada grupo.")
-  }
+  },
+  ...clasesFestival
 };

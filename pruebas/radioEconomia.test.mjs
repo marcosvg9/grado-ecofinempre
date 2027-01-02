@@ -8,7 +8,7 @@ import {validarProgreso} from "../src/almacen.js";
 import {TEMAS} from "../src/datos/temario.js";
 
 const valores=(id,a,b)=>calcular(id,[a,b]).datos.map(f=>f[1]);
-test("Diez parejas con ficha, ruta, seis escenas, aplicación y respaldo de la posición",()=>{
+test("Once parejas con ficha, ruta, escenas, aplicación y respaldo de la posición",()=>{
   const pistas=Object.values(colecciones).flatMap(c=>c.lista);
   assert.deepEqual(pistas,Object.keys(radio));
   for(const [serie,c] of Object.entries(colecciones)){
@@ -19,7 +19,7 @@ test("Diez parejas con ficha, ruta, seis escenas, aplicación y respaldo de la p
       assert.equal(serieDe(id),serie);
       const f=radio[id],p=f.prueba;
       assert.ok(p.opciones[p.correcta]&&p.razon&&f.modelo&&f.clave);
-      assert.equal(guiones[id].capitulos.length,6);
+      assert.equal(guiones[id].capitulos.length,c.capitulos||6);
       if(serie==="historia")assert.match(f.fuente[1],/^https:\/\/www.federalreservehistory.org\//);
     }
   }

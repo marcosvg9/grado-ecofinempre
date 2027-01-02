@@ -2,11 +2,12 @@ import {colecciones,serieDe} from "../radioEconomia.js";
 import {causal} from "../causaAudio.js";
 import {velocidades} from "../podcast.js";
 import React,{useEffect,useRef,useState} from "react";
-import {episodios,tiempo} from "../multimedia.js";
+import {episodios,tiempo,capituloActual} from "../multimedia.js";
 import guiones from "../datos/guiones.js";
 import Magistral from "./Magistral.jsx";
 import ActividadEmpresa from "./ActividadEmpresa.jsx";
 import {empresa} from "../empresaAudio.js";
+import Festival from "./Festival.jsx";
 import Visual from "./Visual.jsx";
 import Oral from "./Oral.jsx";
 import {Icono} from "./Navegacion.jsx";
@@ -14,8 +15,9 @@ import {Icono} from "./Navegacion.jsx";
 import Biblioteca,{PreguntaClase} from "./Temporada.jsx";
 import {temporada,clases} from "../temporada.js";
 
-function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redactar}){
+function Clase({medios,podcast,configurar,codigo,registro,actualizar,borradores,redactar}){
   const serie=serieDe(codigo),coleccion=colecciones[serie];
+  const enlazada=serie==="festival";
   const segunda=empresa.includes(codigo),tercera=causal.includes(codigo),lista=coleccion?coleccion.lista:tercera?causal:segunda?empresa:temporada;
   const ficha=episodios[codigo],{capitulos,duracion,lectura}=guiones[codigo];
   const tramo=clases.find(c=>c.lista.at(-1)===codigo);
@@ -26,8 +28,7 @@ function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redacta
   const [modo,elegir]=useState("modelo");
   const enlace=globalThis.audiosGrado?.[codigo]||"./audio/"+codigo+".mp3";
   const guardar=parcial=>actualizar(codigo,parcial);
-  const capitulo=t=>capitulos.reduce((i,c,j)=>c.inicio<=t?j:i,0);
-  const indice=capitulo(pos);
+  const indice=capituloActual(capitulos,pos);
   const tiempoActual=(a,forzar=false)=>{
     if(!a.readyState)return;
     const t=a.currentTime;
@@ -61,7 +62,7 @@ function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redacta
     <div className="mmColumnas">
       <div>
         <section className="mmPlayer">
-          <div className="mmFila"><span className="selloCampus">{segunda?"Episodio 0"+(lista.indexOf(codigo)+1):"Repaso"} · {tiempo(duracion)} min</span><Icono id="audio" tam={24}/></div>
+          <div className="mmFila"><span className="selloCampus">{enlazada?"Clase 0"+(lista.indexOf(codigo)+1)+" de 2":segunda?"Episodio 0"+(lista.indexOf(codigo)+1):"Repaso"} · {tiempo(duracion)} min</span><Icono id="audio" tam={24}/></div>
           <h2>{capitulos[indice].titulo}</h2>
           <audio controls preload="metadata" ref={audio} src={enlace} aria-label={"Escuchar "+ficha.titulo}
             onLoadedMetadata={e=>{
@@ -97,13 +98,13 @@ function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redacta
         <div className="mmModos" role="group" aria-label="Actividad">
           {modos.map(([k,t])=><button key={k} disabled={ensayando&&k!=="oral"} aria-pressed={modo===k} onClick={()=>{if(k==="oral")audio.current.pause();elegir(k);}}>{t}</button>)}
         </div>
-        {segunda?<div hidden={modo!=="modelo"}><ActividadEmpresa codigo={codigo} escena={indice} borradores={borradores} redactar={redactar} exponer={()=>{audio.current.pause();elegir("oral");}}/></div>:modo==="modelo"&&<Visual key={indice} codigo={codigo} escena={indice}/>}
+        {enlazada?<div hidden={modo!=="modelo"}><Festival codigo={codigo} indice={indice} medios={medios} guardar={guardar} pausar={()=>audio.current.pause()} saltar={saltar}/></div>:segunda?<div hidden={modo!=="modelo"}><ActividadEmpresa codigo={codigo} escena={indice} borradores={borradores} redactar={redactar} exponer={()=>{audio.current.pause();elegir("oral");}}/></div>:modo==="modelo"&&<Visual key={indice} codigo={codigo} escena={indice}/>}
         {modo==="guion"&&<section className="mmPapel mmGuion"><h2>Transcripción</h2>{capitulos.map((c,i)=>
           <div key={i} data-actual={indice===i}>
             <button onClick={()=>saltar(c.inicio)}>{tiempo(c.inicio)} · {c.titulo}</button>
             <p>{c.texto}</p>
           </div>)}</section>}
-        <div hidden={modo!=="oral"}><Oral duracion={segunda?60:120} visible={modo==="oral"} bloquear={bloquear} ficha={ficha} registro={registro} guardar={guardar} alEmpezar={()=>audio.current.pause()}/></div>
+        <div hidden={modo!=="oral"}><Oral duracion={segunda||enlazada?60:120} visible={modo==="oral"} bloquear={bloquear} ficha={ficha} registro={registro} guardar={guardar} alEmpezar={()=>audio.current.pause()}/></div>
       </div>
     </div>
     {ficha.prueba&&<PreguntaClase clase={ficha.prueba}/>}
@@ -117,5 +118,5 @@ function Clase({podcast,configurar,codigo,registro,actualizar,borradores,redacta
 }
 export default function Multimedia({serie,podcast,configurar,listas,causa,otros,empresa:segunda,clase,borradores,redactar,episodio,medios={},actualizar,escuchar}){
   if(clase)return <Magistral key={clase} id={clase} borradores={borradores} redactar={redactar}/>;
-  return episodio?<Clase podcast={podcast} configurar={configurar} borradores={borradores} redactar={redactar} key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca serie={serie} podcast={podcast} configurar={configurar} listas={listas} causa={causa} otros={otros} segunda={segunda} medios={medios} escuchar={escuchar}/>;
+  return episodio?<Clase medios={medios} podcast={podcast} configurar={configurar} borradores={borradores} redactar={redactar} key={episodio} codigo={episodio} registro={medios[episodio]||{}} actualizar={actualizar}/>:<Biblioteca serie={serie} podcast={podcast} configurar={configurar} listas={listas} causa={causa} otros={otros} segunda={segunda} medios={medios} escuchar={escuchar}/>;
 }

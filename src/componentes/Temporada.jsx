@@ -1,3 +1,4 @@
+import {planGuardado,taquilla} from "../festival.js";
 import {colecciones,serieDe} from "../radioEconomia.js";
 import {causal} from "../causaAudio.js";
 import {retomar} from "../podcast.js";
@@ -34,6 +35,7 @@ function Lista({lista,medios}){
 
 export default function Biblioteca({serie,medios,escuchar,segunda,otros,listas,causa,podcast,configurar}){
   const coleccion=colecciones[serie];
+  const plan=planGuardado(medios);
   const seccion=serie|| (listas?"listas":causa?"causal":segunda?"empresa":otros?"otros":"serie");
   const lista=coleccion?coleccion.lista:causa?causal:segunda?empresa:otros?codigos.filter(k=>!temporada.includes(k)&&!empresa.includes(k)&&!causal.includes(k)&&!serieDe(k)):temporada;
   const vistos=lista.filter(k=>medios[k]?.fin).length;
@@ -42,6 +44,7 @@ export default function Biblioteca({serie,medios,escuchar,segunda,otros,listas,c
   return <main className="envoltorio multimedia">
     <p className="selloCampus">Aula multimedia · {codigos.length} episodios</p>
     <h1 className="titular">Economía en voz alta</h1>
+    {seccion==="serie"&&<a className="accesoMedios" href="#/multimedia/festival">Caso en dos clases · ¿Podemos pagar el festival? →</a>}
     {seccion==="serie"&&<div className="magOfertas">
       <a href="#/multimedia/clase/pib"><small>Clase magistral 01 · 4 pausas</small><strong>Del indicador al titular del PIB →</strong>Anticipa el dato, explica la revisión y prepara una nota.</a>
       <a href="#/multimedia/clase/tipos"><small>Clase magistral 02 · 3 pausas</small><strong>De la reunión del BCE a la cuota →</strong>Decide un tipo y calcula el impacto en una familia.</a>
@@ -63,15 +66,17 @@ export default function Biblioteca({serie,medios,escuchar,segunda,otros,listas,c
         <progress value={vistos} max={lista.length} aria-label="Episodios finalizados"/>
         <small>{vistos} de {lista.length} finalizados</small>
       </div>
+      {serie==="festival"&&plan&&<a className="accesoMedios" href="#/multimedia/7.08">Retomar mi caso · {taquilla(plan.precio,plan.ajuste).ventas} ventas a {plan.precio} €{plan.porcentaje!==null?" · Anticipo del "+plan.porcentaje+" %":""} →</a>}
       <Lista lista={lista} medios={medios}/>
       {serie==="inferencia"&&<p><a href="#/especializaciones/econometria">Especialización en Econometría avanzada →</a></p>}
       {serie==="bancos"&&<p><a href="#/especializaciones/macro">Especialización en Macroeconomía →</a></p>}
       {serie==="riesgo"&&<p><a href="#/especializaciones/finanzas">Especialización en Finanzas cuantitativas →</a></p>}
       {serie==="bienestar"&&<p><a href="#/especializaciones/politicas">Especialización en Políticas públicas →</a></p>}
+      {serie==="festival"&&<p>Abre la primera clase y pulsa «Mi decisión» para guardar tus cifras. La segunda clase las utiliza para calcular el crédito. <a href="#/especializaciones/empresa">Profundizar en dirección financiera →</a></p>}
       {serie==="direccion"&&<p><a href="#/especializaciones/empresa">Valorar el crecimiento de Inditex →</a></p>}
       {serie==="encuestas"&&<p><a href="#/especializaciones/estadistica">Diseñar una muestra de veinte estados →</a></p>}
       {serie==="prediccion"&&<p><a href="#/laboratorio/investigacion/mesa">Continuar con la mesa de análisis y el bootstrap por bloques →</a></p>}
-      {coleccion&&<p className="nota">Cada episodio incluye seis capítulos, una simulación con cifras didácticas, una pregunta de aplicación y una defensa oral. Puedes cambiar los supuestos o saltar a un capítulo desde la transcripción.</p>}
+      {coleccion&&<p className="nota">Cada episodio incluye {coleccion?.capitulos||6} capítulos, una simulación con cifras didácticas, una pregunta de aplicación y una defensa oral. Puedes cambiar los supuestos o saltar a un capítulo desde la transcripción.</p>}
     </section>:segunda?<>
       <section className="mmPlayer mmPortada empresa">
         <p className="selloCampus">Temporada 02 · 38 min de audio</p>

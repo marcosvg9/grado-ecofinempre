@@ -1,0 +1,21 @@
+.fest h2{margin:14px 0 5px;font:400 clamp(22px,3vw,30px)/1.16 var(--serif)}
+.fest svg{width:100%;display:block;margin:10px 0;font:17px var(--sans);fill:#143934}
+.fest small{display:block;color:#365b51;font:500 14px/1.4 var(--sans)}
+.festAyuda{margin:12px 0}
+.festModo,.festCambios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.festPasos{display:grid;grid-template-columns:44px 1fr 44px;text-align:center;margin-top:12px}
+.festDatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;font-variant-numeric:tabular-nums}
+.festDatos div{padding:10px 6px;border-radius:8px;background:#edf4ee}
+.festDatos b{display:block;margin-top:4px;font-size:clamp(14px,1.8vw,20px)}
+.fest input,.fest select{width:100%;display:block;min-height:40px;margin-top:4px;accent-color:var(--acento);font:500 16px var(--sans)}
+.fest select{background:white;border:1px solid var(--linea);color:var(--tinta);border-radius:8px}
+.festGuia,.festBalance{padding:14px 16px;border-left:3px solid #ba6628;background:#fbf6ed}
+.fest .replicaTaller pre{white-space:pre;overflow:auto;max-height:380px}
+.fest .descargasAv{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){
+  .fest svg{font-size:19px}
+  .festDatos small{font-size:12px}
+  .festDatos b{font-size:14px}
+  .festModo button{padding-inline:6px}
+  .fest select{font-size:14px}
+}

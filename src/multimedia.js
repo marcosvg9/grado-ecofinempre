@@ -1,3 +1,4 @@
+import {esPlan,anticipos} from "./festival.js";
 import {radio} from "./radioEconomia.js";
 import {casosCausa} from "./causaAudio.js";
 import {casosEmpresa} from "./empresaAudio.js";
@@ -62,6 +63,8 @@ export const episodios={
   }
 };
 export const codigos=Object.keys(episodios);
+// Algunos reproductores devuelven un instante ligeramente anterior al solicitado.
+export const capituloActual=(capitulos,t)=>capitulos.reduce((i,c,j)=>c.inicio<=t+.04?j:i,0);
 export const tiempo=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 export const formato=(x,d=2)=>Number(x.toFixed(d)).toLocaleString("es-ES",{maximumFractionDigits:d});
 export function calcular(codigo,valores){
@@ -101,6 +104,10 @@ export function validarMedios(bruto){
     const entrada={};
     if(Number.isFinite(v.pos)&&v.pos>=0&&v.pos<=3600)entrada.pos=v.pos;
     if(Number.isSafeInteger(v.ultima)&&v.ultima>0&&v.ultima<8640000000000000&&entrada.pos!==undefined)entrada.ultima=v.ultima;
+    if(esPlan(v.plan)&&(codigo==="6.04"||(codigo==="7.08"&&anticipos.includes(v.plan.porcentaje)))){
+      const {precio,ajuste,porcentaje}=v.plan;
+      entrada.plan=codigo==="6.04"?{precio,ajuste}:{precio,ajuste,porcentaje};
+    }
     if(v.fin===true)entrada.fin=true;
     if(Array.isArray(v.rubrica)&&v.rubrica.length===4&&v.rubrica.every(n=>[0,1,2].includes(n)))entrada.rubrica=v.rubrica;
     if(Object.keys(entrada).length)validos[codigo]=entrada;
